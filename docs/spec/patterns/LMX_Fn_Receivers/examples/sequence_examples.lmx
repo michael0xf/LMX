@@ -4,7 +4,6 @@
 FxSeqProbeEqualInts:
     @: actual
     @: expected
-    required: actual expected
     check:
         throws: FxArity FxIndex FxKernelFailure FxRecordArity FxTypeToken ReceiverIndex SequenceElement
         sys\assert(length(actual) = length(expected))
@@ -333,7 +332,6 @@ FxSeqProbeSpliceBadInsert:
 FxSeqProbeSpliceBadBounds:
     int: begin
     int: end
-    required: begin end
     return: int
     run:
         throws: copy(@FxThrows\mutationfixture)
@@ -396,7 +394,6 @@ FxSeqProbeZeroStep:
 # width is hard-coded into this boundary fixture or the range algorithm.
 FxSeqProbeRangeBoundary:
     int: maxInt
-    required: maxInt
     return: int
     run:
         throws: copy(@FxThrows\rangefixture)

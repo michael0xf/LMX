@@ -10,18 +10,18 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_stb.lm3) | Загрузка и обработка изображений, шрифты, геометрия и вспомогательные контейнеры. |
-| cute_png | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3) | Работа с PNG и распаковка DEFLATE. |
-| gifdec | [Справка](../../docs/core_catalog/bindings/graphics_gifdec.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_gifdec.lm3) | Декодирование кадров GIF и композиция RGB-изображений с использованием действующего декодера и его текущей палитры. |
-| libspng | [Справка](../../docs/core_catalog/bindings/graphics_libspng.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_libspng.lm3) | Декодирование и кодирование PNG с явными контекстами и проверкой выходных размеров. |
-| LodePNG | [Справка](../../docs/core_catalog/bindings/graphics_lodepng.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_lodepng.lm3) | Сжатие и распаковка PNG с явным выбором входного и выходного цветового режима. |
-| NanoJPEG | [Справка](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_nanojpeg.lm3) | Декодирование baseline JPEG в буферы библиотеки. |
-| QOI | [Справка](../../docs/core_catalog/bindings/graphics_qoi.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_qoi.lm3) | Кодирование и декодирование Quite OK Image. |
-| TJpgDec | [Справка](../../docs/core_catalog/bindings/graphics_tjpgdec.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_tjpgdec.lm3) | Декодирование baseline JPEG через синхронный обработчик потока и рабочий пул памяти вызывающего. |
-| libwebp | [Справка](../../docs/core_catalog/bindings/media_libwebp.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/media_libwebp.lm3) | Кодирование и декодирование WebP, преобразование цвета и работа с анимацией. |
-| LibNSBMP | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.lm3) | Анализ BMP и ICO, выбор ближайшего размера значка и декодирование через предоставленные приложением обработчики растровых изображений. |
-| LibNSGIF | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.lm3) | Сканирование и декодирование анимированного GIF с различением общей палитры и палитр отдельных кадров. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L92943) | Загрузка и обработка изображений, шрифты, геометрия и вспомогательные контейнеры. |
+| cute_png | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2669) | Работа с PNG и распаковка DEFLATE. |
+| gifdec | [Справка](../../docs/core_catalog/bindings/graphics_gifdec.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2993) | Декодирование кадров GIF и композиция RGB-изображений с использованием действующего декодера и его текущей палитры. |
+| libspng | [Справка](../../docs/core_catalog/bindings/graphics_libspng.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L82815) | Декодирование и кодирование PNG с явными контекстами и проверкой выходных размеров. |
+| LodePNG | [Справка](../../docs/core_catalog/bindings/graphics_lodepng.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L87221) | Сжатие и распаковка PNG с явным выбором входного и выходного цветового режима. |
+| NanoJPEG | [Справка](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L88885) | Декодирование baseline JPEG в буферы библиотеки. |
+| QOI | [Справка](../../docs/core_catalog/bindings/graphics_qoi.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L89630) | Кодирование и декодирование Quite OK Image. |
+| TJpgDec | [Справка](../../docs/core_catalog/bindings/graphics_tjpgdec.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L100542) | Декодирование baseline JPEG через синхронный обработчик потока и рабочий пул памяти вызывающего. |
+| libwebp | [Справка](../../docs/core_catalog/bindings/media_libwebp.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L84154) | Кодирование и декодирование WebP, преобразование цвета и работа с анимацией. |
+| LibNSBMP | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L82306) | Анализ BMP и ICO, выбор ближайшего размера значка и декодирование через предоставленные приложением обработчики растровых изображений. |
+| LibNSGIF | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L82507) | Сканирование и декодирование анимированного GIF с различением общей палитры и палитр отдельных кадров. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L90609) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 <a id="purpose-decoding"></a>
 ## Декодирование и чтение
@@ -45,20 +45,20 @@
 | `webp_data` | Описание входного массива байтов WebP-анимации. |
 | `arg1`, `arg2`, `arg3`, `arg4` | У WebPAnimDecoderNewInternal: данные WebP, настройки, версия ABI. У WebPGetFeaturesInternal: входные байты, их длина, выходные характеристики, версия ABI — в порядке arg1…arg4. |
 
-- [`image\WebPAnimDecoderDelete`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1439)
-- [`image\WebPAnimDecoderGetInfo`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1463)
-- [`image\WebPAnimDecoderNew`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1502)
-- [`image\WebPAnimDecoderNewInternal`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1515)
-- [`image\WebPAnimDecoderReset`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1554)
-- [`image\WebPGetFeatures`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2375)
-- [`image\WebPGetFeaturesInternal`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2389)
-- [`image\WebPGetInfo`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2404)
-- [`image\WebPIDecGetRGB`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2433)
-- [`image\WebPIDecGetYUV`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2449)
-- [`image\WebPIDecGetYUVA`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2468)
-- [`image\stbi_zlib_decode_malloc_guesssize_headerflag`](../../docs/core_catalog/bindings/base_stb.lm3#L4323)
-- [`image\stbi_zlib_decode_noheader_buffer`](../../docs/core_catalog/bindings/base_stb.lm3#L4339)
-- [`image\stbi_zlib_decode_noheader_malloc`](../../docs/core_catalog/bindings/base_stb.lm3#L4354)
+- [`image\WebPAnimDecoderDelete`](../../docs/core_catalog/bindings/image.lm2#L100726)
+- [`image\WebPAnimDecoderGetInfo`](../../docs/core_catalog/bindings/image.lm2#L100728)
+- [`image\WebPAnimDecoderNew`](../../docs/core_catalog/bindings/image.lm2#L100731)
+- [`image\WebPAnimDecoderNewInternal`](../../docs/core_catalog/bindings/image.lm2#L100732)
+- [`image\WebPAnimDecoderReset`](../../docs/core_catalog/bindings/image.lm2#L100735)
+- [`image\WebPGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L100796)
+- [`image\WebPGetFeaturesInternal`](../../docs/core_catalog/bindings/image.lm2#L100797)
+- [`image\WebPGetInfo`](../../docs/core_catalog/bindings/image.lm2#L100798)
+- [`image\WebPIDecGetRGB`](../../docs/core_catalog/bindings/image.lm2#L100801)
+- [`image\WebPIDecGetYUV`](../../docs/core_catalog/bindings/image.lm2#L100802)
+- [`image\WebPIDecGetYUVA`](../../docs/core_catalog/bindings/image.lm2#L100803)
+- [`image\stbi_zlib_decode_malloc_guesssize_headerflag`](../../docs/core_catalog/bindings/image.lm2#L101205)
+- [`image\stbi_zlib_decode_noheader_buffer`](../../docs/core_catalog/bindings/image.lm2#L101206)
+- [`image\stbi_zlib_decode_noheader_malloc`](../../docs/core_catalog/bindings/image.lm2#L101207)
 
 <a id="family-decoding-incremental"></a>
 ### Чтение кадрами и порциями
@@ -79,27 +79,27 @@
 | `output_stride`, `luma_stride`, `u_stride`, `v_stride`, `a_stride` | Шаг строки пикселей или отдельной плоскости в байтах. GetRGB/GetYUV возвращает шаг вместе с адресами готового результата; Into/New принимает шаг предоставленной памяти. |
 | `arg1`, `arg2` | У WebPInitDecBufferInternal/WebPInitDecoderConfigInternal: arg1 — заполняемое описание буфера/конфигурации, arg2 — версия ABI декодера. |
 
-- [`image\WebPAnimDecoderGetNext`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1476)
-- [`image\WebPAnimDecoderHasMoreFrames`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1490)
-- [`image\WebPIAppend`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2419)
-- [`image\WebPIDecode`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2489)
-- [`image\WebPIDecodedArea`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2503)
-- [`image\WebPIDelete`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2519)
-- [`image\WebPINewDecoder`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2531)
-- [`image\WebPINewRGB`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2543)
-- [`image\WebPINewYUV`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2558)
-- [`image\WebPINewYUVA`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2578)
-- [`image\WebPIUpdate`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2601)
-- [`image\WebPInitDecBuffer`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2615)
-- [`image\WebPInitDecBufferInternal`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2627)
-- [`image\WebPInitDecoderConfig`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2640)
-- [`image\WebPInitDecoderConfigInternal`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2652)
-- [`image\WebPIsAlphaMode`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2665)
-- [`image\WebPIsPremultipliedMode`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2677)
-- [`image\WebPIsRGBMode`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2689)
-- [`image\spng_decode_row`](../../docs/core_catalog/bindings/graphics_libspng.lm3#L650)
-- [`image\spng_decode_scanline`](../../docs/core_catalog/bindings/graphics_libspng.lm3#L664)
-- [`image\stbi_load_gif_from_memory`](../../docs/core_catalog/bindings/base_stb.lm3#L3835)
+- [`image\WebPAnimDecoderGetNext`](../../docs/core_catalog/bindings/image.lm2#L100729)
+- [`image\WebPAnimDecoderHasMoreFrames`](../../docs/core_catalog/bindings/image.lm2#L100730)
+- [`image\WebPIAppend`](../../docs/core_catalog/bindings/image.lm2#L100800)
+- [`image\WebPIDecode`](../../docs/core_catalog/bindings/image.lm2#L100804)
+- [`image\WebPIDecodedArea`](../../docs/core_catalog/bindings/image.lm2#L100805)
+- [`image\WebPIDelete`](../../docs/core_catalog/bindings/image.lm2#L100806)
+- [`image\WebPINewDecoder`](../../docs/core_catalog/bindings/image.lm2#L100807)
+- [`image\WebPINewRGB`](../../docs/core_catalog/bindings/image.lm2#L100808)
+- [`image\WebPINewYUV`](../../docs/core_catalog/bindings/image.lm2#L100809)
+- [`image\WebPINewYUVA`](../../docs/core_catalog/bindings/image.lm2#L100810)
+- [`image\WebPIUpdate`](../../docs/core_catalog/bindings/image.lm2#L100811)
+- [`image\WebPInitDecBuffer`](../../docs/core_catalog/bindings/image.lm2#L100812)
+- [`image\WebPInitDecBufferInternal`](../../docs/core_catalog/bindings/image.lm2#L100813)
+- [`image\WebPInitDecoderConfig`](../../docs/core_catalog/bindings/image.lm2#L100814)
+- [`image\WebPInitDecoderConfigInternal`](../../docs/core_catalog/bindings/image.lm2#L100815)
+- [`image\WebPIsAlphaMode`](../../docs/core_catalog/bindings/image.lm2#L100816)
+- [`image\WebPIsPremultipliedMode`](../../docs/core_catalog/bindings/image.lm2#L100817)
+- [`image\WebPIsRGBMode`](../../docs/core_catalog/bindings/image.lm2#L100818)
+- [`image\spng_decode_row`](../../docs/core_catalog/bindings/image.lm2#L101047)
+- [`image\spng_decode_scanline`](../../docs/core_catalog/bindings/image.lm2#L101048)
+- [`image\stbi_load_gif_from_memory`](../../docs/core_catalog/bindings/image.lm2#L101175)
 
 <a id="family-decoding-files"></a>
 ### Чтение из файла или потока
@@ -116,23 +116,23 @@
 | `x`, `y` | Выходные размеры изображения в stbi_load*. |
 | `infunc`, `dev`, `pool`, `sz_pool` | Callback чтения JPEG, его контекст и рабочая память с размером в байтах. pool сохраняется на время работы декодера jd. |
 
-- [`image\SDL_LoadBMP`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51459) — Загрузить изображение BMP из файла.
-- [`image\SDL_LoadBMP_IO`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51471) — Загрузить изображение BMP из потока SDL с поддержкой изменения позиции.
-- [`image\SDL_LoadPNG`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51550) — Загрузить изображение PNG из файла.
-- [`image\SDL_LoadPNG_IO`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51562) — Загрузить изображение PNG из потока SDL с поддержкой изменения позиции.
-- [`image\SDL_LoadSurface`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51575) — Загрузить изображение BMP или PNG из файла.
-- [`image\SDL_LoadSurface_IO`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51587) — Загрузить изображение BMP или PNG из потока SDL с поддержкой изменения позиции.
-- [`image\jd_prepare`](../../docs/core_catalog/bindings/graphics_tjpgdec.lm3#L41)
-- [`image\lodepng_decode24_file`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1142)
-- [`image\lodepng_decode32_file`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1173)
-- [`image\lodepng_decode_file`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1188)
-- [`image\lodepng_load_file`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1586)
-- [`image\stbi_load_16_from_callbacks`](../../docs/core_catalog/bindings/base_stb.lm3#L3735)
-- [`image\stbi_load_from_callbacks`](../../docs/core_catalog/bindings/base_stb.lm3#L3769)
-- [`image\stbi_load_from_file`](../../docs/core_catalog/bindings/base_stb.lm3#L3786)
-- [`image\stbi_load_from_file_16`](../../docs/core_catalog/bindings/base_stb.lm3#L3802)
-- [`image\stbi_loadf_from_callbacks`](../../docs/core_catalog/bindings/base_stb.lm3#L3870)
-- [`image\stbi_loadf_from_file`](../../docs/core_catalog/bindings/base_stb.lm3#L3887)
+- [`image\LoadBMP`](../../docs/core_catalog/bindings/image.lm2#L100675) — Загрузить изображение BMP из файла.
+- [`image\LoadBMP_IO`](../../docs/core_catalog/bindings/image.lm2#L100676) — Загрузить изображение BMP из потока SDL с поддержкой изменения позиции.
+- [`image\LoadPNG`](../../docs/core_catalog/bindings/image.lm2#L100677) — Загрузить изображение PNG из файла.
+- [`image\LoadPNG_IO`](../../docs/core_catalog/bindings/image.lm2#L100678) — Загрузить изображение PNG из потока SDL с поддержкой изменения позиции.
+- [`image\LoadSurface`](../../docs/core_catalog/bindings/image.lm2#L100679) — Загрузить изображение BMP или PNG из файла.
+- [`image\LoadSurface_IO`](../../docs/core_catalog/bindings/image.lm2#L100680) — Загрузить изображение BMP или PNG из потока SDL с поддержкой изменения позиции.
+- [`image\jd_prepare`](../../docs/core_catalog/bindings/image.lm2#L100906)
+- [`image\lodepng_decode24_file`](../../docs/core_catalog/bindings/image.lm2#L100944)
+- [`image\lodepng_decode32_file`](../../docs/core_catalog/bindings/image.lm2#L100946)
+- [`image\lodepng_decode_file`](../../docs/core_catalog/bindings/image.lm2#L100947)
+- [`image\lodepng_load_file`](../../docs/core_catalog/bindings/image.lm2#L100975)
+- [`image\stbi_load_16_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L101169)
+- [`image\stbi_load_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L101171)
+- [`image\stbi_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L101172)
+- [`image\stbi_load_from_file_16`](../../docs/core_catalog/bindings/image.lm2#L101173)
+- [`image\stbi_loadf_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L101177)
+- [`image\stbi_loadf_from_file`](../../docs/core_catalog/bindings/image.lm2#L101178)
 
 <a id="example-capi_2d369764c2d816c7"></a>
 #### Пример: `image\jd_prepare`
@@ -143,12 +143,11 @@
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_graphics_tjpgdec\capi_2d369764c2d816c7(request := activeRequest)
+            return: image\tjpgdec\prepared\jd_prepare(request := activeRequest)
 ```
 
 Подготовленный request содержит следующие нативные аргументы:
@@ -168,7 +167,7 @@ Examples:
 
 В проверке примера ожидается: `2`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/graphics_tjpgdec.help.lmx#L63) · [Тест на LMX](../../docs/core_catalog/bindings/graphics_tjpgdec.help.lmx#L85)
+[Пример на LMX](../../docs/core_catalog/bindings/graphics_tjpgdec.help.lmx#L65) · [Тест на LMX](../../docs/core_catalog/bindings/graphics_tjpgdec.help.lmx#L86)
 
 <a id="family-decoding-memory"></a>
 ### Декодирование памяти и чтение пикселей
@@ -192,61 +191,61 @@ Examples:
 | `flags`, `flag_true_if_should_flip`, `flag_true_if_should_unpremultiply` | Флаги декодирования и включение вертикального отражения/снятия premultiplied alpha в stb_image. |
 | `arg1`, `arg2` | У WebPAnimDecoderOptionsInitInternal: arg1 — заполняемые настройки анимации, arg2 — версия ABI. |
 
-- [`image\SDL_ReadSurfacePixel`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52703) — Прочитать один пиксель поверхности.
-- [`image\SDL_ReadSurfacePixelFloat`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52721) — Прочитать один пиксель поверхности.
-- [`image\WebPAnimDecoderGetDemuxer`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1451)
-- [`image\WebPAnimDecoderOptionsInit`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1529)
-- [`image\WebPAnimDecoderOptionsInitInternal`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1541)
-- [`image\WebPDecode`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1830)
-- [`image\WebPDecodeARGB`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1844)
-- [`image\WebPDecodeARGBInto`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1859)
-- [`image\WebPDecodeBGR`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1875)
-- [`image\WebPDecodeBGRA`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1890)
-- [`image\WebPDecodeBGRAInto`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1905)
-- [`image\WebPDecodeBGRInto`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1921)
-- [`image\WebPDecodeRGB`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1937)
-- [`image\WebPDecodeRGBA`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1952)
-- [`image\WebPDecodeRGBAInto`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1967)
-- [`image\WebPDecodeRGBInto`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1983)
-- [`image\WebPDecodeYUV`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1999)
-- [`image\WebPDecodeYUVInto`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2018) — Декодировать WebP в YUV непосредственно в заранее выделенные буферы яркости и цветности.
-- [`image\WebPGetDecoderVersion`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1307)
-- [`image\WebPValidateDecoderConfig`](../../docs/core_catalog/bindings/media_libwebp.lm3#L3332)
-- [`image\bmp_decode`](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.lm3#L117)
-- [`image\bmp_decode_trans`](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.lm3#L129) — Декодировать BMP с ограниченной прозрачностью.
-- [`image\cp_inflate`](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3#L218)
-- [`image\cp_load_blank`](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3#L233)
-- [`image\cp_load_indexed_png`](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3#L246)
-- [`image\cp_load_indexed_png_mem`](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3#L258)
-- [`image\cp_load_png`](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3#L271)
-- [`image\cp_load_png_mem`](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3#L283)
-- [`image\cp_load_png_wh`](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3#L296)
-- [`image\jd_decomp`](../../docs/core_catalog/bindings/graphics_tjpgdec.lm3#L27)
-- [`image\lodepng_decode`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1109)
-- [`image\lodepng_decode24`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1126)
-- [`image\lodepng_decode32`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1157)
-- [`image\lodepng_decode_memory`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1205)
-- [`image\lodepng_decoder_settings_init`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1223)
-- [`image\lodepng_inflate`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1466)
-- [`image\njDecode`](../../docs/core_catalog/bindings/graphics_nanojpeg.lm3#L81)
-- [`image\nsgif_frame_decode`](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.lm3#L187) — Декодировать кадр GIF.
-- [`image\qoi_decode`](../../docs/core_catalog/bindings/graphics_qoi.lm3#L45)
-- [`image\spng_decode_chunks`](../../docs/core_catalog/bindings/graphics_libspng.lm3#L622)
-- [`image\spng_decode_image`](../../docs/core_catalog/bindings/graphics_libspng.lm3#L634)
-- [`image\spng_decoded_image_size`](../../docs/core_catalog/bindings/graphics_libspng.lm3#L678)
-- [`image\stbi_load`](../../docs/core_catalog/bindings/base_stb.lm3#L3703)
-- [`image\stbi_load_16`](../../docs/core_catalog/bindings/base_stb.lm3#L3719)
-- [`image\stbi_load_16_from_memory`](../../docs/core_catalog/bindings/base_stb.lm3#L3752)
-- [`image\stbi_load_from_memory`](../../docs/core_catalog/bindings/base_stb.lm3#L3818)
-- [`image\stbi_loadf`](../../docs/core_catalog/bindings/base_stb.lm3#L3854)
-- [`image\stbi_loadf_from_memory`](../../docs/core_catalog/bindings/base_stb.lm3#L3903)
-- [`image\stbi_set_flip_vertically_on_load`](../../docs/core_catalog/bindings/base_stb.lm3#L3920)
-- [`image\stbi_set_flip_vertically_on_load_thread`](../../docs/core_catalog/bindings/base_stb.lm3#L3932)
-- [`image\stbi_set_unpremultiply_on_load`](../../docs/core_catalog/bindings/base_stb.lm3#L3944)
-- [`image\stbi_set_unpremultiply_on_load_thread`](../../docs/core_catalog/bindings/base_stb.lm3#L3956)
-- [`image\stbi_zlib_decode_buffer`](../../docs/core_catalog/bindings/base_stb.lm3#L4279)
-- [`image\stbi_zlib_decode_malloc`](../../docs/core_catalog/bindings/base_stb.lm3#L4294)
-- [`image\stbi_zlib_decode_malloc_guesssize`](../../docs/core_catalog/bindings/base_stb.lm3#L4308)
+- [`image\ReadSurfacePixel`](../../docs/core_catalog/bindings/image.lm2#L100690) — Прочитать один пиксель поверхности.
+- [`image\ReadSurfacePixelFloat`](../../docs/core_catalog/bindings/image.lm2#L100691) — Прочитать один пиксель поверхности.
+- [`image\WebPAnimDecoderGetDemuxer`](../../docs/core_catalog/bindings/image.lm2#L100727)
+- [`image\WebPAnimDecoderOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L100733)
+- [`image\WebPAnimDecoderOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L100734)
+- [`image\WebPDecode`](../../docs/core_catalog/bindings/image.lm2#L100756)
+- [`image\WebPDecodeARGB`](../../docs/core_catalog/bindings/image.lm2#L100757)
+- [`image\WebPDecodeARGBInto`](../../docs/core_catalog/bindings/image.lm2#L100758)
+- [`image\WebPDecodeBGR`](../../docs/core_catalog/bindings/image.lm2#L100759)
+- [`image\WebPDecodeBGRA`](../../docs/core_catalog/bindings/image.lm2#L100760)
+- [`image\WebPDecodeBGRAInto`](../../docs/core_catalog/bindings/image.lm2#L100761)
+- [`image\WebPDecodeBGRInto`](../../docs/core_catalog/bindings/image.lm2#L100762)
+- [`image\WebPDecodeRGB`](../../docs/core_catalog/bindings/image.lm2#L100763)
+- [`image\WebPDecodeRGBA`](../../docs/core_catalog/bindings/image.lm2#L100764)
+- [`image\WebPDecodeRGBAInto`](../../docs/core_catalog/bindings/image.lm2#L100765)
+- [`image\WebPDecodeRGBInto`](../../docs/core_catalog/bindings/image.lm2#L100766)
+- [`image\WebPDecodeYUV`](../../docs/core_catalog/bindings/image.lm2#L100767)
+- [`image\WebPDecodeYUVInto`](../../docs/core_catalog/bindings/image.lm2#L100768) — Декодировать WebP в YUV непосредственно в заранее выделенные буферы яркости и цветности.
+- [`image\WebPGetDecoderVersion`](../../docs/core_catalog/bindings/image.lm2#L100793)
+- [`image\WebPValidateDecoderConfig`](../../docs/core_catalog/bindings/image.lm2#L100866)
+- [`image\bmp_decode`](../../docs/core_catalog/bindings/image.lm2#L100871)
+- [`image\bmp_decode_trans`](../../docs/core_catalog/bindings/image.lm2#L100872) — Декодировать BMP с ограниченной прозрачностью.
+- [`image\cp_inflate`](../../docs/core_catalog/bindings/image.lm2#L100879)
+- [`image\cp_load_blank`](../../docs/core_catalog/bindings/image.lm2#L100880)
+- [`image\cp_load_indexed_png`](../../docs/core_catalog/bindings/image.lm2#L100881)
+- [`image\cp_load_indexed_png_mem`](../../docs/core_catalog/bindings/image.lm2#L100882)
+- [`image\cp_load_png`](../../docs/core_catalog/bindings/image.lm2#L100883)
+- [`image\cp_load_png_mem`](../../docs/core_catalog/bindings/image.lm2#L100884)
+- [`image\cp_load_png_wh`](../../docs/core_catalog/bindings/image.lm2#L100885)
+- [`image\jd_decomp`](../../docs/core_catalog/bindings/image.lm2#L100905)
+- [`image\lodepng_decode`](../../docs/core_catalog/bindings/image.lm2#L100942)
+- [`image\lodepng_decode24`](../../docs/core_catalog/bindings/image.lm2#L100943)
+- [`image\lodepng_decode32`](../../docs/core_catalog/bindings/image.lm2#L100945)
+- [`image\lodepng_decode_memory`](../../docs/core_catalog/bindings/image.lm2#L100948)
+- [`image\lodepng_decoder_settings_init`](../../docs/core_catalog/bindings/image.lm2#L100949)
+- [`image\lodepng_inflate`](../../docs/core_catalog/bindings/image.lm2#L100966)
+- [`image\njDecode`](../../docs/core_catalog/bindings/image.lm2#L100993)
+- [`image\nsgif_frame_decode`](../../docs/core_catalog/bindings/image.lm2#L101005) — Декодировать кадр GIF.
+- [`image\qoi_decode`](../../docs/core_catalog/bindings/image.lm2#L101038)
+- [`image\spng_decode_chunks`](../../docs/core_catalog/bindings/image.lm2#L101045)
+- [`image\spng_decode_image`](../../docs/core_catalog/bindings/image.lm2#L101046)
+- [`image\spng_decoded_image_size`](../../docs/core_catalog/bindings/image.lm2#L101049)
+- [`image\stbi_load`](../../docs/core_catalog/bindings/image.lm2#L101167)
+- [`image\stbi_load_16`](../../docs/core_catalog/bindings/image.lm2#L101168)
+- [`image\stbi_load_16_from_memory`](../../docs/core_catalog/bindings/image.lm2#L101170)
+- [`image\stbi_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L101174)
+- [`image\stbi_loadf`](../../docs/core_catalog/bindings/image.lm2#L101176)
+- [`image\stbi_loadf_from_memory`](../../docs/core_catalog/bindings/image.lm2#L101179)
+- [`image\stbi_set_flip_vertically_on_load`](../../docs/core_catalog/bindings/image.lm2#L101180)
+- [`image\stbi_set_flip_vertically_on_load_thread`](../../docs/core_catalog/bindings/image.lm2#L101181)
+- [`image\stbi_set_unpremultiply_on_load`](../../docs/core_catalog/bindings/image.lm2#L101182)
+- [`image\stbi_set_unpremultiply_on_load_thread`](../../docs/core_catalog/bindings/image.lm2#L101183)
+- [`image\stbi_zlib_decode_buffer`](../../docs/core_catalog/bindings/image.lm2#L101202)
+- [`image\stbi_zlib_decode_malloc`](../../docs/core_catalog/bindings/image.lm2#L101203)
+- [`image\stbi_zlib_decode_malloc_guesssize`](../../docs/core_catalog/bindings/image.lm2#L101204)
 
 <a id="example-capi_b4fa37c89c11a23d"></a>
 #### Пример: `image\WebPGetDecoderVersion`
@@ -258,7 +257,7 @@ Examples:
     usage:
         return: int
         run:
-            return: C99Direct_capi_b4fa37c89c11a23d\invoke()
+            return: image\WebPGetDecoderVersion()
 ```
 
 Условия примера:
@@ -267,7 +266,7 @@ Examples:
 
 В проверке примера ожидается: `67072`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/media_libwebp.help.lmx#L40) · [Тест на LMX](../../docs/core_catalog/bindings/media_libwebp.help.lmx#L53)
+[Пример на LMX](../../docs/core_catalog/bindings/media_libwebp.help.lmx#L42) · [Тест на LMX](../../docs/core_catalog/bindings/media_libwebp.help.lmx#L55)
 
 <a id="example-capi_aaeba1d4aaa853bc"></a>
 #### Пример: `image\cp_inflate`
@@ -278,12 +277,11 @@ Examples:
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_bundles_extra_cute_png\capi_aaeba1d4aaa853bc(request := activeRequest)
+            return: image\cute_png\prepared\cp_inflate(request := activeRequest)
 ```
 
 Подготовленный request содержит следующие нативные аргументы:
@@ -301,7 +299,7 @@ Examples:
 
 В проверке примера ожидается: `1`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lmx#L60) · [Тест на LMX](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lmx#L82)
+[Пример на LMX](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lmx#L62) · [Тест на LMX](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lmx#L83)
 
 <a id="example-capi_3d56ff4bdb00c6eb"></a>
 #### Пример: `image\qoi_decode`
@@ -312,12 +310,11 @@ Examples:
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_graphics_qoi\capi_3d56ff4bdb00c6eb(request := activeRequest)
+            return: image\qoi\prepared\qoi_decode(request := activeRequest)
 ```
 
 Подготовленный request содержит следующие нативные аргументы:
@@ -331,7 +328,7 @@ Examples:
 
 В проверке примера ожидается: `1`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/graphics_qoi.help.lmx#L59) · [Тест на LMX](../../docs/core_catalog/bindings/graphics_qoi.help.lmx#L81)
+[Пример на LMX](../../docs/core_catalog/bindings/graphics_qoi.help.lmx#L61) · [Тест на LMX](../../docs/core_catalog/bindings/graphics_qoi.help.lmx#L82)
 
 <a id="example-capi_990f3d70ee3bd816"></a>
 #### Пример: `image\spng_decoded_image_size`
@@ -342,12 +339,11 @@ Examples:
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_graphics_libspng\capi_990f3d70ee3bd816(request := activeRequest)
+            return: image\libspng\prepared\spng_decoded_image_size(request := activeRequest)
 ```
 
 Подготовленный request содержит следующие нативные аргументы:
@@ -364,7 +360,7 @@ Examples:
 
 В проверке примера ожидается: `0`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/graphics_libspng.help.lmx#L56) · [Тест на LMX](../../docs/core_catalog/bindings/graphics_libspng.help.lmx#L78)
+[Пример на LMX](../../docs/core_catalog/bindings/graphics_libspng.help.lmx#L58) · [Тест на LMX](../../docs/core_catalog/bindings/graphics_libspng.help.lmx#L79)
 
 <a id="family-decoding-container"></a>
 ### Подготовка изображения и освобождение буфера
@@ -379,10 +375,10 @@ Examples:
 | `desc`, `channels` | Выходное описание QOI и требуемое число цветовых каналов. |
 | `buffer` | Описание декодированного буфера WebP, память которого освобождает WebPFreeDecBuffer. |
 
-- [`image\WebPFreeDecBuffer`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2363)
-- [`image\bmp_analyse`](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.lm3#L90) — Проанализировать BMP перед декодированием.
-- [`image\gd_open_gif`](../../docs/core_catalog/bindings/graphics_gifdec.lm3#L100)
-- [`image\ico_analyse`](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.lm3#L154) — Проанализировать ICO перед декодированием.
-- [`image\qoi_read`](../../docs/core_catalog/bindings/graphics_qoi.lm3#L74)
+- [`image\WebPFreeDecBuffer`](../../docs/core_catalog/bindings/image.lm2#L100792)
+- [`image\bmp_analyse`](../../docs/core_catalog/bindings/image.lm2#L100869) — Проанализировать BMP перед декодированием.
+- [`image\gd_open_gif`](../../docs/core_catalog/bindings/image.lm2#L100893)
+- [`image\ico_analyse`](../../docs/core_catalog/bindings/image.lm2#L100901) — Проанализировать ICO перед декодированием.
+- [`image\qoi_read`](../../docs/core_catalog/bindings/image.lm2#L101040)
 
 [Все группы операторов](../operators.ru.md) · [Изображения](image.ru.md)

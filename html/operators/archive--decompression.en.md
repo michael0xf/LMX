@@ -10,12 +10,12 @@ Group: `archive`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| LZMA SDK | [Help](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lmx) | [Adapters](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3) | LZMA/LZMA2 coding, archive primitives and checksums. |
-| Zstandard | [Help](../../docs/core_catalog/bindings/archives_zstd.help.lmx) | [Adapters](../../docs/core_catalog/bindings/archives_zstd.lm3) | Fast lossless compression with one-shot and streaming contexts. |
-| zlib | [Help](../../docs/core_catalog/bindings/base_zlib.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_zlib.lm3) | DEFLATE/zlib compression with checksums and streaming state. |
-| heatshrink | [Help](../../docs/core_catalog/bindings/storage_extra_heatshrink.help.lmx) | [Adapters](../../docs/core_catalog/bindings/storage_extra_heatshrink.lm3) | Streaming compression for constrained systems uses sink, poll and finish states rather than assuming one input call produces all output. |
-| LZ4 | [Help](../../docs/core_catalog/bindings/systems_lz4.help.lmx) | [Adapters](../../docs/core_catalog/bindings/systems_lz4.lm3) | Fast lossless block compression. |
-| miniz | [Help](../../docs/core_catalog/bindings/systems_miniz.help.lmx) | [Adapters](../../docs/core_catalog/bindings/systems_miniz.lm3) | Deflate, zlib-compatible compression and ZIP support include standalone checksums. |
+| LZMA SDK | [Help](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lmx) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L3441) | LZMA/LZMA2 coding, archive primitives and checksums. |
+| Zstandard | [Help](../../docs/core_catalog/bindings/archives_zstd.help.lmx) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L15366) | Fast lossless compression with one-shot and streaming contexts. |
+| zlib | [Help](../../docs/core_catalog/bindings/base_zlib.help.lmx) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L13469) | DEFLATE/zlib compression with checksums and streaming state. |
+| heatshrink | [Help](../../docs/core_catalog/bindings/storage_extra_heatshrink.help.lmx) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L17) | Streaming compression for constrained systems uses sink, poll and finish states rather than assuming one input call produces all output. |
+| LZ4 | [Help](../../docs/core_catalog/bindings/systems_lz4.help.lmx) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L1123) | Fast lossless block compression. |
+| miniz | [Help](../../docs/core_catalog/bindings/systems_miniz.help.lmx) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L9339) | Deflate, zlib-compatible compression and ZIP support include standalone checksums. |
 
 <a id="purpose-decompression"></a>
 ## Decompression
@@ -32,12 +32,12 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 | `data`, `numBlocks`, `state`, `delta`, `size` | AES transforms `data` in place; `numBlocks` counts 16-byte blocks. Delta also transforms `data` in place: `size` is the byte count, `delta` is the backward distance and `state` retains history between chunks. |
 | `p` | BCJ2 state holds its input and output stream positions. `Init` prepares the state; `Encode` or `Decode` processes available data. |
 
-- [`archive\AesCbc_Decode`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L2750)
-- [`archive\AesCbc_Decode_HW`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L2764)
-- [`archive\AesCbc_Decode_HW_256`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L2778)
-- [`archive\Bcj2Dec_Decode`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L2963)
-- [`archive\Bcj2Dec_Init`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L2975)
-- [`archive\Delta_Decode`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L3398)
+- [`archive\AesCbc_Decode`](../../docs/core_catalog/bindings/archive.lm2#L18976)
+- [`archive\AesCbc_Decode_HW`](../../docs/core_catalog/bindings/archive.lm2#L18977)
+- [`archive\AesCbc_Decode_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L18978)
+- [`archive\Bcj2Dec_Decode`](../../docs/core_catalog/bindings/archive.lm2#L18992)
+- [`archive\Bcj2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L18993)
+- [`archive\Delta_Decode`](../../docs/core_catalog/bindings/archive.lm2#L19066)
 
 ### Size bounds and parameters
 
@@ -48,20 +48,20 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 | `unpackSize`, `folderIndex` | `Lzma86_GetUnpackSize` writes the decompressed byte size to `unpackSize`. `folderIndex` selects the 7z archive folder whose size is requested. |
 | `maxBlockSize`, `windowSize`, `frameContentSize` | Maximum LZ4 block size, Zstandard window size and decompressed frame size, in bytes. They determine the required decoding-buffer capacity. |
 
-- [`archive\LZ4_decoderRingBufferSize`](../../docs/core_catalog/bindings/systems_lz4.lm3#L975)
-- [`archive\Lzma2DecMtProps_Init`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L3858)
-- [`archive\Lzma86_GetUnpackSize`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L4197) — In: src - input data srcLen - input data size Out: unpackSize - size of uncompressed stream Return code: SZ_OK - OK SZ_ERROR_INPUT_EOF - Error in headers
-- [`archive\LzmaProps_Decode`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L4531) — LzmaProps_Decode - decodes properties
-- [`archive\SzAr_GetFolderUnpackSize`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L5641)
-- [`archive\XzDecMtProps_Init`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L5871)
-- [`archive\XzUnpacker_GetExtraSize`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L6104) — XzUnpacker_GetExtraSize() returns then number of unconfirmed bytes, if it's in (XZ_STATE_STREAM_HEADER) state or in (XZ_STATE_STREAM_PADDING) state.
-- [`archive\Xz_GetUnpackSize`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L6242)
-- [`archive\Xzs_GetUnpackSize`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L6359)
-- [`archive\ZSTD_decodingBufferSize_min`](../../docs/core_catalog/bindings/archives_zstd.lm3#L2860)
-- [`archive\ZSTD_decompressBound`](../../docs/core_catalog/bindings/archives_zstd.lm3#L2943) — `src` should point to the start of a series of ZSTD encoded and/or skippable frames `srcSize` must be the _exact_ size of this series (i.e. there should be a frame boundary at `src + srcSize`)
-- [`archive\ZSTD_findDecompressedSize`](../../docs/core_catalog/bindings/archives_zstd.lm3#L3169) — `src` should point to the start of a series of ZSTD encoded and/or skippable frames `srcSize` must be the _exact_ size of this series (i.e. there should be a frame boundary at `src + srcSize`)
-- [`archive\ZSTD_getDecompressedSize`](../../docs/core_catalog/bindings/archives_zstd.lm3#L3359)
-- [`archive\ZSTD_nextSrcSizeToDecompress`](../../docs/core_catalog/bindings/archives_zstd.lm3#L3803)
+- [`archive\decoderRingBufferSize`](../../docs/core_catalog/bindings/archive.lm2#L19444)
+- [`archive\Lzma2DecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L19148)
+- [`archive\Lzma86_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L19171) — In: src - input data srcLen - input data size Out: unpackSize - size of uncompressed stream Return code: SZ_OK - OK SZ_ERROR_INPUT_EOF - Error in headers
+- [`archive\LzmaProps_Decode`](../../docs/core_catalog/bindings/archive.lm2#L19193) — LzmaProps_Decode - decodes properties
+- [`archive\SzAr_GetFolderUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L19280)
+- [`archive\XzDecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L19316)
+- [`archive\XzUnpacker_GetExtraSize`](../../docs/core_catalog/bindings/archive.lm2#L19333) — XzUnpacker_GetExtraSize() returns then number of unconfirmed bytes, if it's in (XZ_STATE_STREAM_HEADER) state or in (XZ_STATE_STREAM_PADDING) state.
+- [`archive\Xz_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L19344)
+- [`archive\Xzs_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L19353)
+- [`archive\decodingBufferSize_min`](../../docs/core_catalog/bindings/archive.lm2#L19445)
+- [`archive\decompressBound`](../../docs/core_catalog/bindings/archive.lm2#L19451) — `src` should point to the start of a series of ZSTD encoded and/or skippable frames `srcSize` must be the _exact_ size of this series (i.e. there should be a frame boundary at `src + srcSize`)
+- [`archive\findDecompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L19504) — `src` should point to the start of a series of ZSTD encoded and/or skippable frames `srcSize` must be the _exact_ size of this series (i.e. there should be a frame boundary at `src + srcSize`)
+- [`archive\getDecompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L19522)
+- [`archive\nextSrcSizeToDecompress`](../../docs/core_catalog/bindings/archive.lm2#L19743)
 
 ### Creating, resetting and releasing contexts
 
@@ -76,47 +76,47 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 | `dctxPtr`, `version`, `stream_size`, `window` | `dctxPtr` receives a new LZ4F context; `version` supplies `LZ4F_VERSION`. For zlib, `version` is `ZLIB_VERSION`, `stream_size` is the size of `z_stream`, and `inflateBackInit_` takes supplied window storage in `window`. |
 | `pp`, `t`, `LZ4_stream`, `pDecomp` | LZMA2 state, an LZMA worker, an LZ4 stream and miniz state, respectively; pass an object created for that method family. |
 
-- [`archive\LZ4F_createDecompressionContext`](../../docs/core_catalog/bindings/systems_lz4.lm3#L1214) — Create an LZ4F_dctx object, to track all decompression operations. @version provided MUST be LZ4F_VERSION. @dctxPtr MUST be valid.
-- [`archive\LZ4F_createDecompressionContext_advanced`](../../docs/core_catalog/bindings/systems_lz4.lm3#L1227)
-- [`archive\LZ4F_freeDecompressionContext`](../../docs/core_catalog/bindings/systems_lz4.lm3#L1327)
-- [`archive\LZ4F_resetDecompressionContext`](../../docs/core_catalog/bindings/systems_lz4.lm3#L1468) — added in v1.8.0 In case of an error, the context is left in "undefined" state.
-- [`archive\LZ4_createStreamDecode`](../../docs/core_catalog/bindings/systems_lz4.lm3#L1844)
-- [`archive\LZ4_freeStreamDecode`](../../docs/core_catalog/bindings/systems_lz4.lm3#L2018)
-- [`archive\Lzma2DecMt_Create`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L3870)
-- [`archive\Lzma2DecMt_Destroy`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L3904)
-- [`archive\Lzma2DecMt_Init`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L3916)
-- [`archive\Lzma2Dec_Allocate`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L3948)
-- [`archive\Lzma2Dec_AllocateProbs`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L3962)
-- [`archive\Lzma2Dec_Init`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L4011)
-- [`archive\LzmaDec_Allocate`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L4235)
-- [`archive\LzmaDec_AllocateProbs`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L4250)
-- [`archive\LzmaDec_Free`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L4300)
-- [`archive\LzmaDec_FreeProbs`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L4313)
-- [`archive\LzmaDec_Init`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L4326)
-- [`archive\MtDecThread_FreeInBufs`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L4879)
-- [`archive\Ppmd7a_RangeDec_Init`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L5228)
-- [`archive\Ppmd7z_RangeDec_Init`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L5290)
-- [`archive\XzDecMt_Create`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L5883)
-- [`archive\XzDecMt_Destroy`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L5916)
-- [`archive\XzUnpacker_Free`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L6092)
-- [`archive\XzUnpacker_Init`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L6116)
-- [`archive\heatshrink_decoder_alloc`](../../docs/core_catalog/bindings/storage_extra_heatshrink.lm3#L117)
-- [`archive\heatshrink_decoder_free`](../../docs/core_catalog/bindings/storage_extra_heatshrink.lm3#L143)
-- [`archive\heatshrink_decoder_reset`](../../docs/core_catalog/bindings/storage_extra_heatshrink.lm3#L170)
-- [`archive\inflateBackInit_`](../../docs/core_catalog/bindings/base_zlib.lm3#L1823)
-- [`archive\inflateInit`](../../docs/core_catalog/bindings/systems_miniz.lm3#L1391)
-- [`archive\inflateInit2`](../../docs/core_catalog/bindings/systems_miniz.lm3#L1403)
-- [`archive\inflateInit2_`](../../docs/core_catalog/bindings/base_zlib.lm3#L1903)
-- [`archive\inflateInit_`](../../docs/core_catalog/bindings/base_zlib.lm3#L1918)
-- [`archive\inflateReset2`](../../docs/core_catalog/bindings/base_zlib.lm3#L1970) — This function is the same as inflateReset, but it also permits changing the wrap and window size requests.
-- [`archive\inflateResetKeep`](../../docs/core_catalog/bindings/base_zlib.lm3#L1983)
-- [`archive\miniz__inflateReset`](../../docs/core_catalog/bindings/systems_miniz.lm3#L1416)
-- [`archive\mz_inflateInit`](../../docs/core_catalog/bindings/systems_miniz.lm3#L1670)
-- [`archive\mz_inflateInit2`](../../docs/core_catalog/bindings/systems_miniz.lm3#L1682)
-- [`archive\mz_inflateReset`](../../docs/core_catalog/bindings/systems_miniz.lm3#L1695)
-- [`archive\tinfl_decompressor_alloc`](../../docs/core_catalog/bindings/systems_miniz.lm3#L3055)
-- [`archive\tinfl_decompressor_free`](../../docs/core_catalog/bindings/systems_miniz.lm3#L3066)
-- [`archive\zlib__inflateReset`](../../docs/core_catalog/bindings/base_zlib.lm3#L1958) — This function is equivalent to inflateEnd followed by inflateInit, but does not free and reallocate the internal decompression state.
+- [`archive\LZ4F_createDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L19111) — Create an LZ4F_dctx object, to track all decompression operations. @version provided MUST be LZ4F_VERSION. @dctxPtr MUST be valid.
+- [`archive\LZ4F_createDecompressionContext_advanced`](../../docs/core_catalog/bindings/archive.lm2#L19112)
+- [`archive\LZ4F_freeDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L19119)
+- [`archive\LZ4F_resetDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L19132) — added in v1.8.0 In case of an error, the context is left in "undefined" state.
+- [`archive\createStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L19440)
+- [`archive\freeStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L19516)
+- [`archive\Lzma2DecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L19149)
+- [`archive\Lzma2DecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L19151)
+- [`archive\Lzma2DecMt_Init`](../../docs/core_catalog/bindings/archive.lm2#L19152)
+- [`archive\Lzma2Dec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L19154)
+- [`archive\Lzma2Dec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L19155)
+- [`archive\Lzma2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L19158)
+- [`archive\LzmaDec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L19173)
+- [`archive\LzmaDec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L19174)
+- [`archive\LzmaDec_Free`](../../docs/core_catalog/bindings/archive.lm2#L19177)
+- [`archive\LzmaDec_FreeProbs`](../../docs/core_catalog/bindings/archive.lm2#L19178)
+- [`archive\LzmaDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L19179)
+- [`archive\MtDecThread_FreeInBufs`](../../docs/core_catalog/bindings/archive.lm2#L19220)
+- [`archive\Ppmd7a_RangeDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L19248)
+- [`archive\Ppmd7z_RangeDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L19253)
+- [`archive\XzDecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L19317)
+- [`archive\XzDecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L19319)
+- [`archive\XzUnpacker_Free`](../../docs/core_catalog/bindings/archive.lm2#L19332)
+- [`archive\XzUnpacker_Init`](../../docs/core_catalog/bindings/archive.lm2#L19334)
+- [`archive\heatshrink_decoder_alloc`](../../docs/core_catalog/bindings/archive.lm2#L19569)
+- [`archive\heatshrink_decoder_free`](../../docs/core_catalog/bindings/archive.lm2#L19571)
+- [`archive\heatshrink_decoder_reset`](../../docs/core_catalog/bindings/archive.lm2#L19573)
+- [`archive\inflateBackInit_`](../../docs/core_catalog/bindings/archive.lm2#L19584)
+- [`archive\inflateInit`](../../docs/core_catalog/bindings/archive.lm2#L19590)
+- [`archive\inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L19591)
+- [`archive\inflateInit2_`](../../docs/core_catalog/bindings/archive.lm2#L19592)
+- [`archive\inflateInit_`](../../docs/core_catalog/bindings/archive.lm2#L19593)
+- [`archive\inflateReset2`](../../docs/core_catalog/bindings/archive.lm2#L19597) — This function is the same as inflateReset, but it also permits changing the wrap and window size requests.
+- [`archive\inflateResetKeep`](../../docs/core_catalog/bindings/archive.lm2#L19598)
+- [`archive\inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L19596)
+- [`archive\mz_inflateInit`](../../docs/core_catalog/bindings/archive.lm2#L19664)
+- [`archive\mz_inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L19665)
+- [`archive\mz_inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L19666)
+- [`archive\tinfl_decompressor_alloc`](../../docs/core_catalog/bindings/archive.lm2#L19782)
+- [`archive\tinfl_decompressor_free`](../../docs/core_catalog/bindings/archive.lm2#L19783)
+- [`archive\zlib\inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L15351) — This function is equivalent to inflateEnd followed by inflateInit, but does not free and reallocate the internal decompression state.
 
 ### Dictionaries and prepared states
 
@@ -130,16 +130,16 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 | `originalSize`, `targetOutputSize`, `maxOutputSize`, `compressedSize` | In LZ4, `originalSize` is the exact decompressed size and `compressedSize` the compressed input size. Partial forms separately take desired output `targetOutputSize` and its limit `maxOutputSize`. All sizes are in bytes. |
 | `decompressOptionsPtr` | Options for this LZ4F call, including the promise to keep output storage stable between calls when `stableDst` is set. |
 
-- [`archive\LZ4F_decompress_usingDict`](../../docs/core_catalog/bindings/systems_lz4.lm3#L1269)
-- [`archive\LZ4_decompress_fast_usingDict`](../../docs/core_catalog/bindings/systems_lz4.lm3#L1895)
-- [`archive\LZ4_decompress_safe_partial_usingDict`](../../docs/core_catalog/bindings/systems_lz4.lm3#L1958) — Behaves the same as LZ4_decompress_safe_partial() with the added ability to specify a memory segment for past data.
-- [`archive\LZ4_decompress_safe_usingDict`](../../docs/core_catalog/bindings/systems_lz4.lm3#L1976) — Works the same as a combination of LZ4_setStreamDecode() followed by LZ4_decompress_safe_continue() However, it's stateless: it doesn't need any LZ4_streamDecode_t state.
-- [`archive\ZSTD_decompressBegin_usingDDict`](../../docs/core_catalog/bindings/archives_zstd.lm3#L2900)
-- [`archive\ZSTD_decompressBegin_usingDict`](../../docs/core_catalog/bindings/archives_zstd.lm3#L2913)
-- [`archive\ZSTD_decompress_usingDDict`](../../docs/core_catalog/bindings/archives_zstd.lm3#L3020) — Decompression using a digested Dictionary.
-- [`archive\ZSTD_decompress_usingDict`](../../docs/core_catalog/bindings/archives_zstd.lm3#L3037) — Decompression using a known Dictionary.
-- [`archive\inflateGetDictionary`](../../docs/core_catalog/bindings/base_zlib.lm3#L1876)
-- [`archive\inflateSetDictionary`](../../docs/core_catalog/bindings/base_zlib.lm3#L1995) — Initializes the decompression dictionary from the given uncompressed byte sequence.
+- [`archive\LZ4F_decompress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L19115)
+- [`archive\decompress_fast_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L19458)
+- [`archive\decompress_safe_partial_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L19462) — Behaves the same as LZ4_decompress_safe_partial() with the added ability to specify a memory segment for past data.
+- [`archive\decompress_safe_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L19463) — Works the same as a combination of LZ4_setStreamDecode() followed by LZ4_decompress_safe_continue() However, it's stateless: it doesn't need any LZ4_streamDecode_t state.
+- [`archive\decompressBegin_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L19448)
+- [`archive\decompressBegin_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L19449)
+- [`archive\decompress_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L19464) — Decompression using a digested Dictionary.
+- [`archive\decompress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L19465) — Decompression using a known Dictionary.
+- [`archive\inflateGetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L19588)
+- [`archive\inflateSetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L19599) — Initializes the decompression dictionary from the given uncompressed byte sequence.
 
 ### Processing successive chunks
 
@@ -155,30 +155,30 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 | `bits`, `value` | In `*Prime`, `bits` is the number of low bits of `value` to insert into the stream’s bit buffer. |
 | `srcFinished`, `finishMode`, `status` | XZ: `srcFinished` marks exhausted input, `finishMode` selects the completion requirement, and `status` receives the decoder state after processing. |
 
-- [`archive\LZ4_decompress_fast_continue`](../../docs/core_catalog/bindings/systems_lz4.lm3#L1880)
-- [`archive\LZ4_decompress_safe_continue`](../../docs/core_catalog/bindings/systems_lz4.lm3#L1926) — This decoding function allows decompression of consecutive blocks in "streaming" mode.
-- [`archive\LZ4_setStreamDecode`](../../docs/core_catalog/bindings/systems_lz4.lm3#L2201) — An LZ4_streamDecode_t context can be allocated once and re-used multiple times.
-- [`archive\XzUnpacker_Code`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L6042)
-- [`archive\XzUnpacker_CodeFull`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L6061)
-- [`archive\XzUnpacker_Construct`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L6079)
-- [`archive\XzUnpacker_IsBlockFinished`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L6128)
-- [`archive\XzUnpacker_IsStreamWasFinished`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L6140)
-- [`archive\XzUnpacker_PrepareToRandomBlockDecoding`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L6152)
-- [`archive\XzUnpacker_SetOutBuf`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L6164)
-- [`archive\ZSTD_decompressBegin`](../../docs/core_catalog/bindings/archives_zstd.lm3#L2888) — Initialize the bufferless decoder to start a new frame without a dictionary.
-- [`archive\ZSTD_decompressContinue`](../../docs/core_catalog/bindings/archives_zstd.lm3#L2956) — Decode the next part of a frame initialized with ZSTD_decompressBegin() or one of its dictionary-taking variants.
-- [`archive\ZSTD_decompressStream`](../../docs/core_catalog/bindings/archives_zstd.lm3#L2988)
-- [`archive\ZSTD_decompressStream_simpleArgs`](../../docs/core_catalog/bindings/archives_zstd.lm3#L3002) — Same as ZSTD_decompressStream(), but using only integral types as arguments.
-- [`archive\heatshrink_decoder_finish`](../../docs/core_catalog/bindings/storage_extra_heatshrink.lm3#L131)
-- [`archive\heatshrink_decoder_poll`](../../docs/core_catalog/bindings/storage_extra_heatshrink.lm3#L155)
-- [`archive\heatshrink_decoder_sink`](../../docs/core_catalog/bindings/storage_extra_heatshrink.lm3#L182)
-- [`archive\inflateBackEnd`](../../docs/core_catalog/bindings/base_zlib.lm3#L1811) — All memory allocated by inflateBackInit() is freed.
-- [`archive\inflateCodesUsed`](../../docs/core_catalog/bindings/base_zlib.lm3#L1839)
-- [`archive\inflateCopy`](../../docs/core_catalog/bindings/base_zlib.lm3#L1851) — Sets the destination stream as a complete copy of the source stream.
-- [`archive\inflatePrime`](../../docs/core_catalog/bindings/base_zlib.lm3#L1944) — This function inserts bits in the inflate input stream.
-- [`archive\miniz__inflateEnd`](../../docs/core_catalog/bindings/systems_miniz.lm3#L1379)
-- [`archive\mz_inflateEnd`](../../docs/core_catalog/bindings/systems_miniz.lm3#L1658)
-- [`archive\zlib__inflateEnd`](../../docs/core_catalog/bindings/base_zlib.lm3#L1864) — All dynamically allocated data structures for this stream are freed.
+- [`archive\decompress_fast_continue`](../../docs/core_catalog/bindings/archive.lm2#L19457)
+- [`archive\decompress_safe_continue`](../../docs/core_catalog/bindings/archive.lm2#L19460) — This decoding function allows decompression of consecutive blocks in "streaming" mode.
+- [`archive\setStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L19756) — An LZ4_streamDecode_t context can be allocated once and re-used multiple times.
+- [`archive\XzUnpacker_Code`](../../docs/core_catalog/bindings/archive.lm2#L19329)
+- [`archive\XzUnpacker_CodeFull`](../../docs/core_catalog/bindings/archive.lm2#L19330)
+- [`archive\XzUnpacker_Construct`](../../docs/core_catalog/bindings/archive.lm2#L19331)
+- [`archive\XzUnpacker_IsBlockFinished`](../../docs/core_catalog/bindings/archive.lm2#L19335)
+- [`archive\XzUnpacker_IsStreamWasFinished`](../../docs/core_catalog/bindings/archive.lm2#L19336)
+- [`archive\XzUnpacker_PrepareToRandomBlockDecoding`](../../docs/core_catalog/bindings/archive.lm2#L19337)
+- [`archive\XzUnpacker_SetOutBuf`](../../docs/core_catalog/bindings/archive.lm2#L19338)
+- [`archive\decompressBegin`](../../docs/core_catalog/bindings/archive.lm2#L19447) — Initialize the bufferless decoder to start a new frame without a dictionary.
+- [`archive\decompressContinue`](../../docs/core_catalog/bindings/archive.lm2#L19452) — Decode the next part of a frame initialized with ZSTD_decompressBegin() or one of its dictionary-taking variants.
+- [`archive\decompressStream`](../../docs/core_catalog/bindings/archive.lm2#L19454)
+- [`archive\decompressStream_simpleArgs`](../../docs/core_catalog/bindings/archive.lm2#L19455) — Same as ZSTD_decompressStream(), but using only integral types as arguments.
+- [`archive\heatshrink_decoder_finish`](../../docs/core_catalog/bindings/archive.lm2#L19570)
+- [`archive\heatshrink_decoder_poll`](../../docs/core_catalog/bindings/archive.lm2#L19572)
+- [`archive\heatshrink_decoder_sink`](../../docs/core_catalog/bindings/archive.lm2#L19574)
+- [`archive\inflateBackEnd`](../../docs/core_catalog/bindings/archive.lm2#L19583) — All memory allocated by inflateBackInit() is freed.
+- [`archive\inflateCodesUsed`](../../docs/core_catalog/bindings/archive.lm2#L19585)
+- [`archive\inflateCopy`](../../docs/core_catalog/bindings/archive.lm2#L19586) — Sets the destination stream as a complete copy of the source stream.
+- [`archive\inflatePrime`](../../docs/core_catalog/bindings/archive.lm2#L19595) — This function inserts bits in the inflate input stream.
+- [`archive\inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L19587)
+- [`archive\mz_inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L19663)
+- [`archive\zlib\inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L15344) — All dynamically allocated data structures for this stream are freed.
 
 <a id="example-capi_0789c79a656d9661"></a>
 #### Example: `archive\heatshrink_decoder_finish`
@@ -189,12 +189,11 @@ Check that finish reports MORE while a literal-A compressed stream has been sunk
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_storage_extra_heatshrink\capi_0789c79a656d9661(request := activeRequest)
+            return: archive\heatshrink\prepared\heatshrink_decoder_finish(request := activeRequest)
 ```
 
 The prepared request contains these native arguments:
@@ -211,7 +210,7 @@ Conditions of this example:
 
 The example check expects: `1`.
 
-[LMX example](../../docs/core_catalog/bindings/storage_extra_heatshrink.help.lmx#L53) · [LMX test](../../docs/core_catalog/bindings/storage_extra_heatshrink.help.lmx#L85)
+[LMX example](../../docs/core_catalog/bindings/storage_extra_heatshrink.help.lmx#L55) · [LMX test](../../docs/core_catalog/bindings/storage_extra_heatshrink.help.lmx#L86)
 
 ### Processing a complete block
 
@@ -224,49 +223,49 @@ The example check expects: `1`.
 | `srcLen`, `finishMode`, `destLen`, `status`, `flush`, `srcSizePtr`, `dstSizePtr` | Size pointers initially supply available input and output capacity, then receive consumed and written bytes. `finishMode` selects the LZMA completion requirement; `status` receives decoder state, and `flush` selects the zlib/miniz processing mode. |
 | `alloc`, `progress`, `pPut_buf_func`, `pPut_buf_user` | Allocators, a progress handler or a data-transfer callback. Supply callback state together with its handler. |
 
-- [`archive\LZ4F_decompress`](../../docs/core_catalog/bindings/systems_lz4.lm3#L1252) — Incrementally decompresses an LZ4 frame into user-provided buffers.
-- [`archive\LZ4_decompress_fast`](../../docs/core_catalog/bindings/systems_lz4.lm3#L1866)
-- [`archive\LZ4_decompress_safe`](../../docs/core_catalog/bindings/systems_lz4.lm3#L1911)
-- [`archive\LZ4_decompress_safe_partial`](../../docs/core_catalog/bindings/systems_lz4.lm3#L1942) — Decompress an LZ4 compressed block, of size 'srcSize' at position 'src', into destination buffer 'dst' of size 'dstCapacity'.
-- [`archive\LZ4_favorDecompressionSpeed`](../../docs/core_catalog/bindings/systems_lz4.lm3#L1993)
-- [`archive\Lzma2DecMt_Decode`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L3883)
-- [`archive\Lzma2DecMt_Read`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L3933)
-- [`archive\Lzma2Dec_DecodeToBuf`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L3976)
-- [`archive\Lzma2Dec_DecodeToDic`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L3994)
-- [`archive\Lzma2Dec_Parse`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L4023)
-- [`archive\Lzma2Decode`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L4039)
-- [`archive\Lzma86_Decode`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L4164) — In: dest - output data destLen - output data size src - input data srcLen - input data size Out: destLen - processed output size srcLen - processed input size Return code: SZ_OK - OK SZ_ERROR_DATA - Data error SZ_ERROR_MEM - Memory allocation error SZ_ERROR_UNSUPPORTED - unsupported file SZ_ERROR_INPUT_EOF - it needs more bytes in input buffer
-- [`archive\LzmaDec_DecodeToBuf`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L4265)
-- [`archive\LzmaDec_DecodeToDic`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L4283)
-- [`archive\LzmaDecode`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L4338)
-- [`archive\MtDec_Code`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L4891) — MtDec_Code() returns: SZ_OK - in most cases MY_SRes_HRESULT_FROM_WRes(WRes_error) - in case of unexpected error in threading function
-- [`archive\MtDec_Construct`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L4903)
-- [`archive\MtDec_Destruct`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L4915)
-- [`archive\MtDec_GetCrossBuff`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L4927)
-- [`archive\MtDec_PrepareRead`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L4939)
-- [`archive\MtDec_Read`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L4951)
-- [`archive\Ppmd7a_DecodeSymbol`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L5216)
-- [`archive\Ppmd7z_DecodeSymbol`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L5240)
-- [`archive\SzAr_DecodeFolder`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L5623)
-- [`archive\XzDecMt_Decode`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L5896)
-- [`archive\ZSTD_decompress`](../../docs/core_catalog/bindings/archives_zstd.lm3#L2873) — `compressedSize` : must be the _exact_ size of some number of compressed and/or skippable frames.
-- [`archive\ZSTD_decompressBlock`](../../docs/core_catalog/bindings/archives_zstd.lm3#L2927)
-- [`archive\ZSTD_decompressDCtx`](../../docs/core_catalog/bindings/archives_zstd.lm3#L2972)
-- [`archive\ZSTD_decompressionMargin`](../../docs/core_catalog/bindings/archives_zstd.lm3#L3055) — Zstd supports in-place decompression, where the input and output buffers overlap.
-- [`archive\inflateBack`](../../docs/core_catalog/bindings/base_zlib.lm3#L1795) — inflateBack() does a raw inflate with a single call using a call-back interface for input and output.
-- [`archive\inflateGetHeader`](../../docs/core_catalog/bindings/base_zlib.lm3#L1890) — inflateGetHeader() requests that gzip header information be stored in the provided gz_header structure. inflateGetHeader() may be called after inflateInit2() or inflateReset(), and before the first call of inflate().
-- [`archive\inflateMark`](../../docs/core_catalog/bindings/base_zlib.lm3#L1932) — This function returns two values, one in the lower 16 bits of the return value, and the other in the remaining upper bits, obtained by shifting the return value down 16 bits.
-- [`archive\inflateSync`](../../docs/core_catalog/bindings/base_zlib.lm3#L2009)
-- [`archive\inflateSyncPoint`](../../docs/core_catalog/bindings/base_zlib.lm3#L2021)
-- [`archive\inflateUndermine`](../../docs/core_catalog/bindings/base_zlib.lm3#L2033)
-- [`archive\inflateValidate`](../../docs/core_catalog/bindings/base_zlib.lm3#L2046)
-- [`archive\miniz__inflate`](../../docs/core_catalog/bindings/systems_miniz.lm3#L1366)
-- [`archive\mz_inflate`](../../docs/core_catalog/bindings/systems_miniz.lm3#L1645)
-- [`archive\tinfl_decompress`](../../docs/core_catalog/bindings/systems_miniz.lm3#L2990)
-- [`archive\tinfl_decompress_mem_to_callback`](../../docs/core_catalog/bindings/systems_miniz.lm3#L3008)
-- [`archive\tinfl_decompress_mem_to_heap`](../../docs/core_catalog/bindings/systems_miniz.lm3#L3024)
-- [`archive\tinfl_decompress_mem_to_mem`](../../docs/core_catalog/bindings/systems_miniz.lm3#L3039)
-- [`archive\zlib__inflate`](../../docs/core_catalog/bindings/base_zlib.lm3#L1782) — inflate decompresses as much data as possible, and stops when the input buffer becomes empty or the output buffer becomes full.
-- [`archive\LzmaUncompress`](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3#L4545)
+- [`archive\LZ4F_decompress`](../../docs/core_catalog/bindings/archive.lm2#L19114) — Incrementally decompresses an LZ4 frame into user-provided buffers.
+- [`archive\decompress_fast`](../../docs/core_catalog/bindings/archive.lm2#L19456)
+- [`archive\decompress_safe`](../../docs/core_catalog/bindings/archive.lm2#L19459)
+- [`archive\decompress_safe_partial`](../../docs/core_catalog/bindings/archive.lm2#L19461) — Decompress an LZ4 compressed block, of size 'srcSize' at position 'src', into destination buffer 'dst' of size 'dstCapacity'.
+- [`archive\favorDecompressionSpeed`](../../docs/core_catalog/bindings/archive.lm2#L19500)
+- [`archive\Lzma2DecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L19150)
+- [`archive\Lzma2DecMt_Read`](../../docs/core_catalog/bindings/archive.lm2#L19153)
+- [`archive\Lzma2Dec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L19156)
+- [`archive\Lzma2Dec_DecodeToDic`](../../docs/core_catalog/bindings/archive.lm2#L19157)
+- [`archive\Lzma2Dec_Parse`](../../docs/core_catalog/bindings/archive.lm2#L19159)
+- [`archive\Lzma2Decode`](../../docs/core_catalog/bindings/archive.lm2#L19160)
+- [`archive\Lzma86_Decode`](../../docs/core_catalog/bindings/archive.lm2#L19169) — In: dest - output data destLen - output data size src - input data srcLen - input data size Out: destLen - processed output size srcLen - processed input size Return code: SZ_OK - OK SZ_ERROR_DATA - Data error SZ_ERROR_MEM - Memory allocation error SZ_ERROR_UNSUPPORTED - unsupported file SZ_ERROR_INPUT_EOF - it needs more bytes in input buffer
+- [`archive\LzmaDec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L19175)
+- [`archive\LzmaDec_DecodeToDic`](../../docs/core_catalog/bindings/archive.lm2#L19176)
+- [`archive\LzmaDecode`](../../docs/core_catalog/bindings/archive.lm2#L19180)
+- [`archive\MtDec_Code`](../../docs/core_catalog/bindings/archive.lm2#L19221) — MtDec_Code() returns: SZ_OK - in most cases MY_SRes_HRESULT_FROM_WRes(WRes_error) - in case of unexpected error in threading function
+- [`archive\MtDec_Construct`](../../docs/core_catalog/bindings/archive.lm2#L19222)
+- [`archive\MtDec_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L19223)
+- [`archive\MtDec_GetCrossBuff`](../../docs/core_catalog/bindings/archive.lm2#L19224)
+- [`archive\MtDec_PrepareRead`](../../docs/core_catalog/bindings/archive.lm2#L19225)
+- [`archive\MtDec_Read`](../../docs/core_catalog/bindings/archive.lm2#L19226)
+- [`archive\Ppmd7a_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L19247)
+- [`archive\Ppmd7z_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L19249)
+- [`archive\SzAr_DecodeFolder`](../../docs/core_catalog/bindings/archive.lm2#L19279)
+- [`archive\XzDecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L19318)
+- [`archive\decompress`](../../docs/core_catalog/bindings/archive.lm2#L19446) — `compressedSize` : must be the _exact_ size of some number of compressed and/or skippable frames.
+- [`archive\decompressBlock`](../../docs/core_catalog/bindings/archive.lm2#L19450)
+- [`archive\decompressDCtx`](../../docs/core_catalog/bindings/archive.lm2#L19453)
+- [`archive\decompressionMargin`](../../docs/core_catalog/bindings/archive.lm2#L19466) — Zstd supports in-place decompression, where the input and output buffers overlap.
+- [`archive\inflateBack`](../../docs/core_catalog/bindings/archive.lm2#L19582) — inflateBack() does a raw inflate with a single call using a call-back interface for input and output.
+- [`archive\inflateGetHeader`](../../docs/core_catalog/bindings/archive.lm2#L19589) — inflateGetHeader() requests that gzip header information be stored in the provided gz_header structure. inflateGetHeader() may be called after inflateInit2() or inflateReset(), and before the first call of inflate().
+- [`archive\inflateMark`](../../docs/core_catalog/bindings/archive.lm2#L19594) — This function returns two values, one in the lower 16 bits of the return value, and the other in the remaining upper bits, obtained by shifting the return value down 16 bits.
+- [`archive\inflateSync`](../../docs/core_catalog/bindings/archive.lm2#L19600)
+- [`archive\inflateSyncPoint`](../../docs/core_catalog/bindings/archive.lm2#L19601)
+- [`archive\inflateUndermine`](../../docs/core_catalog/bindings/archive.lm2#L19602)
+- [`archive\inflateValidate`](../../docs/core_catalog/bindings/archive.lm2#L19603)
+- [`archive\inflate`](../../docs/core_catalog/bindings/archive.lm2#L19581)
+- [`archive\mz_inflate`](../../docs/core_catalog/bindings/archive.lm2#L19662)
+- [`archive\tinfl_decompress`](../../docs/core_catalog/bindings/archive.lm2#L19778)
+- [`archive\tinfl_decompress_mem_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L19779)
+- [`archive\tinfl_decompress_mem_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L19780)
+- [`archive\tinfl_decompress_mem_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L19781)
+- [`archive\zlib\inflate`](../../docs/core_catalog/bindings/archive.lm2#L15338) — inflate decompresses as much data as possible, and stops when the input buffer becomes empty or the output buffer becomes full.
+- [`archive\LzmaUncompress`](../../docs/core_catalog/bindings/archive.lm2#L19194)
 
 [All operator groups](../operators.en.md) · [Archives and compression](archive.en.md)

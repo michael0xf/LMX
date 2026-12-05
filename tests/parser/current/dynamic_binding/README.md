@@ -1,6 +1,6 @@
 # Точные входы из документации: dynamic и явные actuals
 
-Десять `.lmx` файлов — побайтовые копии семи canonical dynamic-примеров,
+Двенадцать `.lmx` файлов — побайтовые копии девяти canonical dynamic-примеров,
 `array_expressions/fused_update.lm3` и
 `assignment_forms/012_fused_assignment.lm3`, а также исправленного
 `array_expressions/matrix_bridge_models.lm3`. Соответствие путей и SHA-256
@@ -9,8 +9,8 @@
 Статус production P0 и runtime: **NOT_RUN**. В снимке есть устаревший
 `selfbuild`, предоставленный для справки; соответствие его Graph/P0 текущей
 норме не установлено. Для новых байтов `.tree` и `.out` не придумываются.
-Эти десять файлов пока **не зарегистрированы** в `current/expectations.json`;
-его 531 неизменённая точная запись и её goldens сохранены.
+Эти двенадцать файлов пока **не зарегистрированы** в `current/expectations.json`;
+его 556 неизменённых точных записей и её goldens сохранены.
 Список pending не подаётся существующему runner вместо его штатной схемы.
 
 Для включения в текущий `parser-suite` сначала снять фактические деревья
@@ -25,7 +25,7 @@ P0 отвечает за общий граф; position/formal/own/external и п
 семантическому требованию. Не считать произвольное падение P0 их успешной
 приёмкой.
 
-18 семантических наблюдений и проверки signature/reflection/partial указаны в
+22 семантических наблюдения и проверки signature/reflection/partial указаны в
 [L2 pending expectations](../../../l2/dynamic_binding/expectations.pending.json).
 Отдельного парсера, типов-заглушек, нового вызывающего протокола и runtime
 receipt из статической синхронизации здесь нет.

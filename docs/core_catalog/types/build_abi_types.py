@@ -46,7 +46,7 @@ def adapter_text(c_type, lmx_type, suffix, optional):
     symbol_read = "lmx_abi_parse_" + suffix if suffix in ("intmax", "uintmax") else "lmx_abi_read_" + suffix
     symbol_write = "lmx_abi_format_" + suffix if suffix in ("intmax", "uintmax") else "lmx_abi_write_" + suffix
     title = "".join(part[:1].upper() + part[1:] for part in suffix.split("_"))
-    return "\n".join([
+    lines = [
         "# DRAFT; actual typed C99 converter exists in ../abi_value_bridge.c.",
         "# Native type: " + c_type + "; LMX runtime execution: NOT_RUN.",
         "# Load only after target admission" + (" and presence of " + optional if optional else "") + ".",
@@ -56,7 +56,6 @@ def adapter_text(c_type, lmx_type, suffix, optional):
         "    include: " + quote("<stdlib.h>"),
         "    BridgeAbi" + title + "Read:",
         "        @BridgeAbi\\Integer: source",
-        "        required: source",
         "        return: " + lmx_type,
         "        read:",
         "            throws: BridgeAbiError",
@@ -71,7 +70,6 @@ def adapter_text(c_type, lmx_type, suffix, optional):
         "    ---",
         "    BridgeAbi" + title + "Write:",
         "        " + lmx_type + ": value",
-        "        required: value",
         "        return: @BridgeAbi\\Integer",
         "        write:",
         "            throws: BridgeAbiError",
@@ -98,15 +96,18 @@ def adapter_text(c_type, lmx_type, suffix, optional):
         "    BridgeAbi" + title + "ReadSignature :: BridgeAbi" + title + "Read",
         "    BridgeAbi" + title + "WriteSignature :: BridgeAbi" + title + "Write",
         "",
-    ])
+    ]
+    return "\n".join(line[4:] if line.startswith("    ") else line for line in lines if line != "L2:")
 
 
 def main():
     output = ROOT / "native_adapters"
     output.mkdir(exist_ok=True)
+    for old in output.glob("abi_*.lmx"):
+        old.unlink()
     adapters = []
     for c_type, lmx_type, suffix, optional in integer_adapters():
-        name = f"abi_{suffix}.lmx"
+        name = f"abi_{suffix}.lm2"
         (output / name).write_text(adapter_text(c_type, lmx_type, suffix, optional), encoding="utf-8")
         adapters.append({"c_type": c_type, "lmx_native_type": lmx_type, "converter_suffix": suffix,
                          "capability_macro": optional or None, "file": "native_adapters/" + name,

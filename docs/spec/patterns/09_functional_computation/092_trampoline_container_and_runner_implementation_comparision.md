@@ -20,7 +20,6 @@ FxBounce:
 
 FxDone:
     @: value
-    required: value
     return: @FxBounce
     done:
         @: result (int: done 0; @: value 0; @: next 0)
@@ -104,7 +103,7 @@ object Bounce {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — общая реализация | 574 | 34 |
+| LMX — общая реализация | 560 | 33 |
 | Haskell | <span style="color:#176233"><u>198</u></span> | 9 |
 | Scala | 303 | 13 |
 

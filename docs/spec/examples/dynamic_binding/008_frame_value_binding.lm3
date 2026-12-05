@@ -2,7 +2,6 @@ FrameValueReader:
     dynamic: int: value
     return: int
     read:
-        required: value
         return: value
 
 FrameValueCaller:
@@ -18,7 +17,6 @@ LexicalFrameValue:
     int: value
     return: int
     read:
-        required: value
         return: value
     run:
         value := 7

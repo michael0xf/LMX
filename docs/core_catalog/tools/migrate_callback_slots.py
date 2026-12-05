@@ -101,6 +101,7 @@ def migrate(project, check=False):
                 allowed["parameters"][position] = deepcopy(new["parameters"][position])
             if new != allowed:
                 raise ValueError("Unrelated plan fields changed: " + entry["id"])
+            new.update(adapters.grouped_route(entry, place, new))
             errors = adapters.plan_contract_errors(new, entry, place)
             if errors:
                 raise ValueError(entry["id"] + ": " + repr(errors))
@@ -108,16 +109,16 @@ def migrate(project, check=False):
             pending.extend({"id": eid, "position": position, "component": component.cid}
                            for eid, position in changed)
             outputs.append((component, plan_path, after,
-                adapters.encode_component(component, after),
-                catalog.binding_text(component) + adapters.typed_facades(after)))
+                adapters.encode_component(component, after)))
     if any(sha256(Path(path)) != digest for path, digest in fingerprints.items()):
         raise RuntimeError("Migration inputs changed during traversal; rerun after source edits finish")
     if not check:
-        for component, plan_path, after, plan_text, binding_text in outputs:
+        for component, plan_path, after, plan_text in outputs:
             catalog.write(plan_path, plan_text)
-            catalog.write(root / "bindings" / (component.ci + ".lm3"), binding_text)
             if list(adapters._read_component(plan_path)) != after:
                 raise ValueError("Migration roundtrip differs: " + component.cid)
+    if not check and outputs:
+        adapters.generate_bindings_only(root)
     report = {"status": "CALLBACK_SLOTS_PENDING" if check and pending else "CALLBACK_SLOTS_PASS",
         "mode": "CHECK" if check else "MIGRATE", "counts": dict(counts), "slots": rows,
         "slots_by_component": dict(Counter(row["component"] for row in rows)),

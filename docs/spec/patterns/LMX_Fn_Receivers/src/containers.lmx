@@ -9,7 +9,6 @@ FxMaybe:
 
 FxSome:
     @: value
-    required: value
     return: @FxMaybe
     some:
         @: result (int: present 0; @: value 0)
@@ -25,7 +24,6 @@ FxNone:
 FxBind:
     @FxMaybe: input
     @: next
-    required: input next
     return: @FxMaybe
     bind:
         throws: copy(@FxThrows\call)
@@ -45,7 +43,6 @@ FxResult:
 
 FxOk:
     @: value
-    required: value
     return: @FxResult
     ok:
         @: result (int: ok 0; @: value 0; @: reason 0)
@@ -55,7 +52,6 @@ FxOk:
 
 FxErr:
     @: reason
-    required: reason
     return: @FxResult
     err:
         @: result (int: ok 0; @: value 0; @: reason 0)
@@ -65,7 +61,6 @@ FxErr:
 FxBindResult:
     @FxResult: input
     @: next
-    required: input next
     return: @FxResult
     bind:
         throws: copy(@FxThrows\call)
@@ -84,7 +79,6 @@ FxBindResult:
 # Its input is now any admitted Array, including dense values, via one @.
 FxList:
     @: values
-    required: values
     return: @
     list:
         throws: copy(@FxThrows\sequence)
@@ -93,7 +87,6 @@ FxList:
 FxListBind:
     []: input
     @: next
-    required: input next
     return: []@
     bind:
         throws: copy(@FxThrows\traversal)
@@ -113,7 +106,6 @@ FxBounce:
 
 FxDone:
     @: value
-    required: value
     return: @FxBounce
     done:
         @: result (int: done 0; @: value 0; @: next 0)

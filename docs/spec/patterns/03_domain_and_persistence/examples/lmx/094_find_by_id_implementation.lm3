@@ -1,7 +1,6 @@
 FxFindFirst:
     @: items
     @: accepts
-    required: items accepts
     return: @
     findFirst:
         throws: copy(@FxThrows\predicate)

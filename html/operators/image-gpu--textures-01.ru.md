@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L3117) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 <a id="purpose-textures"></a>
 ## Текстуры, изображения и sampler
@@ -43,54 +43,54 @@ TextureRow:
 | `coord`, `texCoordSet`, `params`, `pname`, `value`, `values` | Генерация координат или выбранное свойство текстуры: набор/компоненты, коэффициенты и значение. |
 | `s0`, `t0`, `s1`, `t1`, `x0`, `y0`, `x1`, `y1`, `z`, `w`, `h` | Границы текстурной и экранной областей либо объект, подготовленный для управления изображением. |
 
-- [`image\gpu\SDL_BindGPUComputeStorageTextures`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43748) — Привязать текстуры хранения к вычислительному конвейеру только для чтения.
-- [`image\gpu\SDL_BindGPUFragmentStorageTextures`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43793) — Привязать текстуры хранения к фрагментному шейдеру.
-- [`image\gpu\SDL_BindGPUVertexStorageTextures`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43880) — Привязать текстуры хранения к вершинному шейдеру.
-- [`image\gpu\SDL_CalculateGPUTextureFormatSize`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L44035) — Вычислить размер текстуры в байтах по формату и размерам.
-- [`image\gpu\SDL_CreateGPUSampler`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L44715) — Создать сэмплер для привязки текстур в графическом конвейере.
-- [`image\gpu\SDL_CreateGPUTexture`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L44741) — Создать текстуру для графики или вычислений.
-- [`image\gpu\SDL_CreateTexture`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L44983) — Создать текстуру для контекста отрисовки.
-- [`image\gpu\SDL_CreateTextureFromSurface`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L44999) — Создать текстуру из существующей поверхности.
-- [`image\gpu\SDL_CreateTextureWithProperties`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45012) — Создать текстуру для контекста отрисовки с указанными свойствами.
-- [`image\gpu\SDL_DestroyTexture`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45415) — Уничтожить указанную текстуру.
-- [`image\gpu\SDL_GPUTextureFormatTexelBlockSize`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46145) — Получить размер блока текселей для указанного формата текстуры.
-- [`image\gpu\SDL_GPUTextureSupportsFormat`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46157) — Проверить поддержку формата текстуры для указанного типа и назначения.
-- [`image\gpu\SDL_GPUTextureSupportsSampleCount`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46172) — Проверить поддержку числа отсчётов для указанного формата текстуры.
-- [`image\gpu\SDL_GenerateMipmapsForGPUTexture`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46275) — Создать уровни mipmap для текстуры.
-- [`image\gpu\SDL_GetGPUTextureFormatFromPixelFormat`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L47384) — Получить формат текстуры GPU, соответствующий формату пикселей SDL.
-- [`image\gpu\SDL_GetPixelFormatFromGPUTextureFormat`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L48958) — Получить формат пикселей SDL, соответствующий формату текстуры GPU.
-- [`image\gpu\SDL_GetTextureSize`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50124) — Получить размеры текстуры как числа с плавающей точкой.
-- [`image\gpu\SDL_ReleaseGPUSampler`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52998) — Освободить сэмплер после завершения использующих его операций.
-- [`image\gpu\SDL_ReleaseGPUTexture`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L53024) — Освободить текстуру после завершения использующих её операций.
-- [`image\gpu\glBindTexGenParameterEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L62194)
-- [`image\gpu\glClearPixelLocalStorageuiEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L63874)
-- [`image\gpu\glCreateSamplers`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L67229)
-- [`image\gpu\glCreateTextures`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L67347)
-- [`image\gpu\glDeleteSamplers`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L68059)
-- [`image\gpu\glDeleteTextures`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L68134)
-- [`image\gpu\glDeleteTexturesEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L68147)
-- [`image\gpu\glDrawVkImageNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L69677)
-- [`image\gpu\glEGLImageTargetTexStorageEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L69712)
-- [`image\gpu\glEGLImageTargetTextureStorageEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L69739)
-- [`image\gpu\glGenSamplers`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L72455)
-- [`image\gpu\glGenTextures`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L72496)
-- [`image\gpu\glGenTexturesEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L72509)
-- [`image\gpu\glGenerateMipmap`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L72599)
-- [`image\gpu\glGenerateMipmapEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L72611)
-- [`image\gpu\glGenerateMultiTexMipmapEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L72623)
-- [`image\gpu\glGenerateTextureMipmap`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L72636)
-- [`image\gpu\glGenerateTextureMipmapEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L72648)
-- [`image\gpu\glGetMultiTexGendvEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L75069)
-- [`image\gpu\glGetMultiTexGenfvEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L75084)
-- [`image\gpu\glGetMultiTexGenivEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L75099)
-- [`image\gpu\glGetPathTexGenfvNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L75942)
-- [`image\gpu\glGetPathTexGenivNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L75956)
-- [`image\gpu\glGetPixelTexGenParameterfvSGIS`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L76184)
-- [`image\gpu\glGetPixelTexGenParameterivSGIS`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L76197)
-- [`image\gpu\glGetTexGendv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77573)
-- [`image\gpu\glGetTexGenfv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77587)
-- [`image\gpu\glGetTexGeniv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77601)
-- [`image\gpu\glGetTexGenxvOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77615)
+- [`image\gpu\BindGPUComputeStorageTextures`](../../docs/core_catalog/bindings/image.lm2#L77923) — Привязать текстуры хранения к вычислительному конвейеру только для чтения.
+- [`image\gpu\BindGPUFragmentStorageTextures`](../../docs/core_catalog/bindings/image.lm2#L77926) — Привязать текстуры хранения к фрагментному шейдеру.
+- [`image\gpu\BindGPUVertexStorageTextures`](../../docs/core_catalog/bindings/image.lm2#L77932) — Привязать текстуры хранения к вершинному шейдеру.
+- [`image\gpu\CalculateGPUTextureFormatSize`](../../docs/core_catalog/bindings/image.lm2#L77934) — Вычислить размер текстуры в байтах по формату и размерам.
+- [`image\gpu\CreateGPUSampler`](../../docs/core_catalog/bindings/image.lm2#L77948) — Создать сэмплер для привязки текстур в графическом конвейере.
+- [`image\gpu\CreateGPUTexture`](../../docs/core_catalog/bindings/image.lm2#L77950) — Создать текстуру для графики или вычислений.
+- [`image\gpu\CreateTexture`](../../docs/core_catalog/bindings/image.lm2#L77955) — Создать текстуру для контекста отрисовки.
+- [`image\gpu\CreateTextureFromSurface`](../../docs/core_catalog/bindings/image.lm2#L77956) — Создать текстуру из существующей поверхности.
+- [`image\gpu\CreateTextureWithProperties`](../../docs/core_catalog/bindings/image.lm2#L77957) — Создать текстуру для контекста отрисовки с указанными свойствами.
+- [`image\gpu\DestroyTexture`](../../docs/core_catalog/bindings/image.lm2#L77962) — Уничтожить указанную текстуру.
+- [`image\gpu\GPUTextureFormatTexelBlockSize`](../../docs/core_catalog/bindings/image.lm2#L77979) — Получить размер блока текселей для указанного формата текстуры.
+- [`image\gpu\GPUTextureSupportsFormat`](../../docs/core_catalog/bindings/image.lm2#L77980) — Проверить поддержку формата текстуры для указанного типа и назначения.
+- [`image\gpu\GPUTextureSupportsSampleCount`](../../docs/core_catalog/bindings/image.lm2#L77981) — Проверить поддержку числа отсчётов для указанного формата текстуры.
+- [`image\gpu\GenerateMipmapsForGPUTexture`](../../docs/core_catalog/bindings/image.lm2#L77982) — Создать уровни mipmap для текстуры.
+- [`image\gpu\GetGPUTextureFormatFromPixelFormat`](../../docs/core_catalog/bindings/image.lm2#L77991) — Получить формат текстуры GPU, соответствующий формату пикселей SDL.
+- [`image\gpu\GetPixelFormatFromGPUTextureFormat`](../../docs/core_catalog/bindings/image.lm2#L77994) — Получить формат пикселей SDL, соответствующий формату текстуры GPU.
+- [`image\gpu\GetTextureSize`](../../docs/core_catalog/bindings/image.lm2#L78025) — Получить размеры текстуры как числа с плавающей точкой.
+- [`image\gpu\ReleaseGPUSampler`](../../docs/core_catalog/bindings/image.lm2#L78043) — Освободить сэмплер после завершения использующих его операций.
+- [`image\gpu\ReleaseGPUTexture`](../../docs/core_catalog/bindings/image.lm2#L78045) — Освободить текстуру после завершения использующих её операций.
+- [`image\gpu\glBindTexGenParameterEXT`](../../docs/core_catalog/bindings/image.lm2#L78365)
+- [`image\gpu\glClearPixelLocalStorageuiEXT`](../../docs/core_catalog/bindings/image.lm2#L78482)
+- [`image\gpu\glCreateSamplers`](../../docs/core_catalog/bindings/image.lm2#L78693)
+- [`image\gpu\glCreateTextures`](../../docs/core_catalog/bindings/image.lm2#L78702)
+- [`image\gpu\glDeleteSamplers`](../../docs/core_catalog/bindings/image.lm2#L78753)
+- [`image\gpu\glDeleteTextures`](../../docs/core_catalog/bindings/image.lm2#L78759)
+- [`image\gpu\glDeleteTexturesEXT`](../../docs/core_catalog/bindings/image.lm2#L78760)
+- [`image\gpu\glDrawVkImageNV`](../../docs/core_catalog/bindings/image.lm2#L78867)
+- [`image\gpu\glEGLImageTargetTexStorageEXT`](../../docs/core_catalog/bindings/image.lm2#L78869)
+- [`image\gpu\glEGLImageTargetTextureStorageEXT`](../../docs/core_catalog/bindings/image.lm2#L78871)
+- [`image\gpu\glGenSamplers`](../../docs/core_catalog/bindings/image.lm2#L79074)
+- [`image\gpu\glGenTextures`](../../docs/core_catalog/bindings/image.lm2#L79077)
+- [`image\gpu\glGenTexturesEXT`](../../docs/core_catalog/bindings/image.lm2#L79078)
+- [`image\gpu\glGenerateMipmap`](../../docs/core_catalog/bindings/image.lm2#L79085)
+- [`image\gpu\glGenerateMipmapEXT`](../../docs/core_catalog/bindings/image.lm2#L79086)
+- [`image\gpu\glGenerateMultiTexMipmapEXT`](../../docs/core_catalog/bindings/image.lm2#L79087)
+- [`image\gpu\glGenerateTextureMipmap`](../../docs/core_catalog/bindings/image.lm2#L79088)
+- [`image\gpu\glGenerateTextureMipmapEXT`](../../docs/core_catalog/bindings/image.lm2#L79089)
+- [`image\gpu\glGetMultiTexGendvEXT`](../../docs/core_catalog/bindings/image.lm2#L79257)
+- [`image\gpu\glGetMultiTexGenfvEXT`](../../docs/core_catalog/bindings/image.lm2#L79258)
+- [`image\gpu\glGetMultiTexGenivEXT`](../../docs/core_catalog/bindings/image.lm2#L79259)
+- [`image\gpu\glGetPathTexGenfvNV`](../../docs/core_catalog/bindings/image.lm2#L79316)
+- [`image\gpu\glGetPathTexGenivNV`](../../docs/core_catalog/bindings/image.lm2#L79317)
+- [`image\gpu\glGetPixelTexGenParameterfvSGIS`](../../docs/core_catalog/bindings/image.lm2#L79332)
+- [`image\gpu\glGetPixelTexGenParameterivSGIS`](../../docs/core_catalog/bindings/image.lm2#L79333)
+- [`image\gpu\glGetTexGendv`](../../docs/core_catalog/bindings/image.lm2#L79429)
+- [`image\gpu\glGetTexGenfv`](../../docs/core_catalog/bindings/image.lm2#L79430)
+- [`image\gpu\glGetTexGeniv`](../../docs/core_catalog/bindings/image.lm2#L79431)
+- [`image\gpu\glGetTexGenxvOES`](../../docs/core_catalog/bindings/image.lm2#L79432)
 
 <a id="family-textures-pixels"></a>
 ### Передача и чтение пикселей
@@ -112,168 +112,168 @@ TextureRow:
 | `pname`, `param`, `params`, `info`, `index`, `count`, `numTextures`, `maxTextures`, `handle` | Селектор и значение свойства, индекс записи, количество объектов и ёмкость массива; handle — bindless-идентификатор. |
 | `r`, `g`, `b`, `alpha`, `blendMode`, `u_mode`, `v_mode`, `weights`, `points`, `d`, `bits`, `access` | Цветовая модуляция, смешивание и адресация текстуры либо параметры фильтра/доступа выбранного метода. |
 
-- [`image\gpu\SDL_BlitGPUTexture`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43895) — Перенести область исходной текстуры в область целевой текстуры.
-- [`image\gpu\SDL_CopyGPUTextureToTexture`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L44474) — Скопировать данные из одной текстуры в другую.
-- [`image\gpu\SDL_DownloadFromGPUTexture`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45541) — Запланировать на GPU копирование данных из текстуры в буфер передачи.
-- [`image\gpu\SDL_GetDefaultTextureScaleMode`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L47039) — Получить режим масштабирования текстур по умолчанию.
-- [`image\gpu\SDL_GetRenderTextureAddressMode`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L49494) — Получить режим адресации текстур, используемый SDL_RenderGeometry().
-- [`image\gpu\SDL_GetTextureAlphaMod`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50018) — Получить дополнительный множитель альфа-канала при копировании текстуры.
-- [`image\gpu\SDL_GetTextureAlphaModFloat`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50031) — Получить дополнительный множитель альфа-канала при копировании текстуры.
-- [`image\gpu\SDL_GetTextureBlendMode`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50044) — Получить режим смешивания при копировании текстуры.
-- [`image\gpu\SDL_GetTextureColorMod`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50057) — Получить дополнительный цветовой множитель при копировании текстуры.
-- [`image\gpu\SDL_GetTextureColorModFloat`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50072) — Получить дополнительный цветовой множитель при копировании текстуры.
-- [`image\gpu\SDL_GetTexturePalette`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50087) — Получить палитру текстуры.
-- [`image\gpu\SDL_GetTextureProperties`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50099) — Получить свойства текстуры.
-- [`image\gpu\SDL_GetTextureScaleMode`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50111) — Получить режим масштабирования текстуры.
-- [`image\gpu\SDL_UploadToGPUTexture`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L56636) — Загрузить данные из передаточного буфера в текстуру.
-- [`image\gpu\glBindImageTexture`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L61977)
-- [`image\gpu\glBindImageTextureEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L61995)
-- [`image\gpu\glBindImageTextures`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L62013)
-- [`image\gpu\glClearTexImage`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L63900)
-- [`image\gpu\glClearTexImageEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L63916)
-- [`image\gpu\glClearTexSubImage`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L63932)
-- [`image\gpu\glClearTexSubImageEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L63954)
-- [`image\gpu\glCompressedMultiTexImage1DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L65378)
-- [`image\gpu\glCompressedMultiTexImage2DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L65397)
-- [`image\gpu\glCompressedMultiTexImage3DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L65417)
-- [`image\gpu\glCompressedMultiTexSubImage1DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L65438)
-- [`image\gpu\glCompressedMultiTexSubImage2DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L65457)
-- [`image\gpu\glCompressedMultiTexSubImage3DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L65478)
-- [`image\gpu\glCompressedTexImage1D`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L65501)
-- [`image\gpu\glCompressedTexImage1DARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L65519)
-- [`image\gpu\glCompressedTexImage2D`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L65537)
-- [`image\gpu\glCompressedTexImage2DARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L65556)
-- [`image\gpu\glCompressedTexImage3D`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L65575)
-- [`image\gpu\glCompressedTexImage3DARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L65595)
-- [`image\gpu\glCompressedTexImage3DOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L65615)
-- [`image\gpu\glCompressedTexSubImage1D`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L65635)
-- [`image\gpu\glCompressedTexSubImage1DARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L65653)
-- [`image\gpu\glCompressedTexSubImage2D`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L65671)
-- [`image\gpu\glCompressedTexSubImage2DARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L65691)
-- [`image\gpu\glCompressedTexSubImage3D`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L65711)
-- [`image\gpu\glCompressedTexSubImage3DARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L65733)
-- [`image\gpu\glCompressedTexSubImage3DOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L65755)
-- [`image\gpu\glCompressedTextureImage1DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L65777)
-- [`image\gpu\glCompressedTextureImage2DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L65796)
-- [`image\gpu\glCompressedTextureImage3DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L65816)
-- [`image\gpu\glCompressedTextureSubImage1D`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L65837)
-- [`image\gpu\glCompressedTextureSubImage1DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L65855)
-- [`image\gpu\glCompressedTextureSubImage2D`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L65874)
-- [`image\gpu\glCompressedTextureSubImage2DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L65894)
-- [`image\gpu\glCompressedTextureSubImage3D`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L65915)
-- [`image\gpu\glCompressedTextureSubImage3DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L65937)
-- [`image\gpu\glCopyImageSubData`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L66358)
-- [`image\gpu\glCopyImageSubDataEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L66384)
-- [`image\gpu\glCopyImageSubDataNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L66410)
-- [`image\gpu\glCopyImageSubDataOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L66436)
-- [`image\gpu\glCopyMultiTexImage1DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L66462)
-- [`image\gpu\glCopyMultiTexImage2DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L66481)
-- [`image\gpu\glCopyMultiTexSubImage1DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L66501)
-- [`image\gpu\glCopyMultiTexSubImage2DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L66519)
-- [`image\gpu\glCopyMultiTexSubImage3DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L66539)
-- [`image\gpu\glCopyTexImage1D`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L66605)
-- [`image\gpu\glCopyTexImage1DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L66623)
-- [`image\gpu\glCopyTexImage2D`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L66641)
-- [`image\gpu\glCopyTexImage2DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L66660)
-- [`image\gpu\glCopyTexSubImage1D`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L66679)
-- [`image\gpu\glCopyTexSubImage1DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L66696)
-- [`image\gpu\glCopyTexSubImage2D`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L66713)
-- [`image\gpu\glCopyTexSubImage2DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L66732)
-- [`image\gpu\glCopyTexSubImage3D`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L66751)
-- [`image\gpu\glCopyTexSubImage3DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L66771)
-- [`image\gpu\glCopyTexSubImage3DOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L66791)
-- [`image\gpu\glCopyTextureImage1DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L66811)
-- [`image\gpu\glCopyTextureImage2DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L66830)
-- [`image\gpu\glCopyTextureLevelsAPPLE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L66850)
-- [`image\gpu\glCopyTextureSubImage1D`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L66865)
-- [`image\gpu\glCopyTextureSubImage1DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L66882)
-- [`image\gpu\glCopyTextureSubImage2D`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L66900)
-- [`image\gpu\glCopyTextureSubImage2DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L66919)
-- [`image\gpu\glCopyTextureSubImage3D`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L66939)
-- [`image\gpu\glCopyTextureSubImage3DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L66959)
-- [`image\gpu\glEGLImageTargetTexture2DOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L69726)
-- [`image\gpu\glExtGetTexLevelParameterivQCOM`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70627)
-- [`image\gpu\glExtGetTexSubImageQCOM`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70643)
-- [`image\gpu\glExtGetTexturesQCOM`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70665)
-- [`image\gpu\glGetCompressedMultiTexImageEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L73389)
-- [`image\gpu\glGetCompressedTexImage`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L73404)
-- [`image\gpu\glGetCompressedTexImageARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L73418)
-- [`image\gpu\glGetCompressedTextureImage`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L73432)
-- [`image\gpu\glGetCompressedTextureImageEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L73447)
-- [`image\gpu\glGetCompressedTextureSubImage`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L73462)
-- [`image\gpu\glGetDetailTexFuncSGIS`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L73671)
-- [`image\gpu\glGetImageHandleARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L74323)
-- [`image\gpu\glGetImageHandleNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L74339)
-- [`image\gpu\glGetImageTransformParameterfvHP`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L74355)
-- [`image\gpu\glGetImageTransformParameterivHP`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L74369)
-- [`image\gpu\glGetMultiTexEnvfvEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L75039)
-- [`image\gpu\glGetMultiTexEnvivEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L75054)
-- [`image\gpu\glGetMultiTexImageEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L75114)
-- [`image\gpu\glGetMultiTexLevelParameterfvEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L75131)
-- [`image\gpu\glGetMultiTexLevelParameterivEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L75147)
-- [`image\gpu\glGetMultiTexParameterIivEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L75163)
-- [`image\gpu\glGetMultiTexParameterIuivEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L75178)
-- [`image\gpu\glGetMultiTexParameterfvEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L75193)
-- [`image\gpu\glGetMultiTexParameterivEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L75208)
-- [`image\gpu\glGetSharpenTexFuncSGIS`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77381)
-- [`image\gpu\glGetTexBumpParameterfvATI`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77491)
-- [`image\gpu\glGetTexBumpParameterivATI`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77504)
-- [`image\gpu\glGetTexEnvfv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77517)
-- [`image\gpu\glGetTexEnviv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77531)
-- [`image\gpu\glGetTexEnvxvOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77545)
-- [`image\gpu\glGetTexFilterFuncSGIS`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77559)
-- [`image\gpu\glGetTexImage`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77629)
-- [`image\gpu\glGetTexLevelParameterfv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77645)
-- [`image\gpu\glGetTexLevelParameteriv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77660)
-- [`image\gpu\glGetTexLevelParameterxvOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77675)
-- [`image\gpu\glGetTexParameterIiv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77690)
-- [`image\gpu\glGetTexParameterIivEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77704)
-- [`image\gpu\glGetTexParameterIivOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77718)
-- [`image\gpu\glGetTexParameterIuiv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77732)
-- [`image\gpu\glGetTexParameterIuivEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77746)
-- [`image\gpu\glGetTexParameterIuivOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77760)
-- [`image\gpu\glGetTexParameterPointervAPPLE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77774)
-- [`image\gpu\glGetTexParameterfv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77788)
-- [`image\gpu\glGetTexParameteriv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77802)
-- [`image\gpu\glGetTexParameterxvOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77816)
-- [`image\gpu\glGetTextureHandleARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77830)
-- [`image\gpu\glGetTextureHandleIMG`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77842)
-- [`image\gpu\glGetTextureHandleNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77854)
-- [`image\gpu\glGetTextureImage`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77866)
-- [`image\gpu\glGetTextureImageEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77883)
-- [`image\gpu\glGetTextureLevelParameterfv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77900)
-- [`image\gpu\glGetTextureLevelParameterfvEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77915)
-- [`image\gpu\glGetTextureLevelParameteriv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77931)
-- [`image\gpu\glGetTextureLevelParameterivEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77946)
-- [`image\gpu\glGetTextureParameterIiv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77962)
-- [`image\gpu\glGetTextureParameterIivEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77976)
-- [`image\gpu\glGetTextureParameterIuiv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77991)
-- [`image\gpu\glGetTextureParameterIuivEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L78005)
-- [`image\gpu\glGetTextureParameterfv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L78020)
-- [`image\gpu\glGetTextureParameterfvEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L78034)
-- [`image\gpu\glGetTextureParameteriv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L78049)
-- [`image\gpu\glGetTextureParameterivEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L78063)
-- [`image\gpu\glGetTextureSamplerHandleARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L78078)
-- [`image\gpu\glGetTextureSamplerHandleIMG`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L78091)
-- [`image\gpu\glGetTextureSamplerHandleNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L78104)
-- [`image\gpu\glGetTextureSubImage`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L78117)
-- [`image\gpu\glGetnCompressedTexImage`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L79219)
-- [`image\gpu\glGetnCompressedTexImageARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L79234)
-- [`image\gpu\glGetnTexImage`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L79587)
-- [`image\gpu\glGetnTexImageARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L79604)
-- [`image\gpu\glImageTransformParameterfHP`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L80011)
-- [`image\gpu\glImageTransformParameterfvHP`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L80025)
-- [`image\gpu\glImageTransformParameteriHP`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L80039)
-- [`image\gpu\glImageTransformParameterivHP`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L80053)
-- [`image\gpu\glInvalidateTexImage`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L80577)
-- [`image\gpu\glInvalidateTexSubImage`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L80590)
-- [`image\gpu\glIsImageHandleResidentARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L80794)
-- [`image\gpu\glIsImageHandleResidentNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L80806)
-- [`image\gpu\glLGPUCopyImageSubDataNVX`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L81271)
-- [`image\gpu\glMakeImageHandleNonResidentARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L81859)
-- [`image\gpu\glMakeImageHandleNonResidentNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L81871)
-- [`image\gpu\glMakeImageHandleResidentARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L81883)
-- [`image\gpu\glMakeImageHandleResidentNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L81896)
+- [`image\gpu\BlitGPUTexture`](../../docs/core_catalog/bindings/image.lm2#L77933) — Перенести область исходной текстуры в область целевой текстуры.
+- [`image\gpu\CopyGPUTextureToTexture`](../../docs/core_catalog/bindings/image.lm2#L77940) — Скопировать данные из одной текстуры в другую.
+- [`image\gpu\DownloadFromGPUTexture`](../../docs/core_catalog/bindings/image.lm2#L77966) — Запланировать на GPU копирование данных из текстуры в буфер передачи.
+- [`image\gpu\GetDefaultTextureScaleMode`](../../docs/core_catalog/bindings/image.lm2#L77984) — Получить режим масштабирования текстур по умолчанию.
+- [`image\gpu\GetRenderTextureAddressMode`](../../docs/core_catalog/bindings/image.lm2#L78009) — Получить режим адресации текстур, используемый SDL_RenderGeometry().
+- [`image\gpu\GetTextureAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L78017) — Получить дополнительный множитель альфа-канала при копировании текстуры.
+- [`image\gpu\GetTextureAlphaModFloat`](../../docs/core_catalog/bindings/image.lm2#L78018) — Получить дополнительный множитель альфа-канала при копировании текстуры.
+- [`image\gpu\GetTextureBlendMode`](../../docs/core_catalog/bindings/image.lm2#L78019) — Получить режим смешивания при копировании текстуры.
+- [`image\gpu\GetTextureColorMod`](../../docs/core_catalog/bindings/image.lm2#L78020) — Получить дополнительный цветовой множитель при копировании текстуры.
+- [`image\gpu\GetTextureColorModFloat`](../../docs/core_catalog/bindings/image.lm2#L78021) — Получить дополнительный цветовой множитель при копировании текстуры.
+- [`image\gpu\GetTexturePalette`](../../docs/core_catalog/bindings/image.lm2#L78022) — Получить палитру текстуры.
+- [`image\gpu\GetTextureProperties`](../../docs/core_catalog/bindings/image.lm2#L78023) — Получить свойства текстуры.
+- [`image\gpu\GetTextureScaleMode`](../../docs/core_catalog/bindings/image.lm2#L78024) — Получить режим масштабирования текстуры.
+- [`image\gpu\UploadToGPUTexture`](../../docs/core_catalog/bindings/image.lm2#L78110) — Загрузить данные из передаточного буфера в текстуру.
+- [`image\gpu\glBindImageTexture`](../../docs/core_catalog/bindings/image.lm2#L78349)
+- [`image\gpu\glBindImageTextureEXT`](../../docs/core_catalog/bindings/image.lm2#L78350)
+- [`image\gpu\glBindImageTextures`](../../docs/core_catalog/bindings/image.lm2#L78351)
+- [`image\gpu\glClearTexImage`](../../docs/core_catalog/bindings/image.lm2#L78484)
+- [`image\gpu\glClearTexImageEXT`](../../docs/core_catalog/bindings/image.lm2#L78485)
+- [`image\gpu\glClearTexSubImage`](../../docs/core_catalog/bindings/image.lm2#L78486)
+- [`image\gpu\glClearTexSubImageEXT`](../../docs/core_catalog/bindings/image.lm2#L78487)
+- [`image\gpu\glCompressedMultiTexImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L78587)
+- [`image\gpu\glCompressedMultiTexImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L78588)
+- [`image\gpu\glCompressedMultiTexImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L78589)
+- [`image\gpu\glCompressedMultiTexSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L78590)
+- [`image\gpu\glCompressedMultiTexSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L78591)
+- [`image\gpu\glCompressedMultiTexSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L78592)
+- [`image\gpu\glCompressedTexImage1D`](../../docs/core_catalog/bindings/image.lm2#L78593)
+- [`image\gpu\glCompressedTexImage1DARB`](../../docs/core_catalog/bindings/image.lm2#L78594)
+- [`image\gpu\glCompressedTexImage2D`](../../docs/core_catalog/bindings/image.lm2#L78595)
+- [`image\gpu\glCompressedTexImage2DARB`](../../docs/core_catalog/bindings/image.lm2#L78596)
+- [`image\gpu\glCompressedTexImage3D`](../../docs/core_catalog/bindings/image.lm2#L78597)
+- [`image\gpu\glCompressedTexImage3DARB`](../../docs/core_catalog/bindings/image.lm2#L78598)
+- [`image\gpu\glCompressedTexImage3DOES`](../../docs/core_catalog/bindings/image.lm2#L78599)
+- [`image\gpu\glCompressedTexSubImage1D`](../../docs/core_catalog/bindings/image.lm2#L78600)
+- [`image\gpu\glCompressedTexSubImage1DARB`](../../docs/core_catalog/bindings/image.lm2#L78601)
+- [`image\gpu\glCompressedTexSubImage2D`](../../docs/core_catalog/bindings/image.lm2#L78602)
+- [`image\gpu\glCompressedTexSubImage2DARB`](../../docs/core_catalog/bindings/image.lm2#L78603)
+- [`image\gpu\glCompressedTexSubImage3D`](../../docs/core_catalog/bindings/image.lm2#L78604)
+- [`image\gpu\glCompressedTexSubImage3DARB`](../../docs/core_catalog/bindings/image.lm2#L78605)
+- [`image\gpu\glCompressedTexSubImage3DOES`](../../docs/core_catalog/bindings/image.lm2#L78606)
+- [`image\gpu\glCompressedTextureImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L78607)
+- [`image\gpu\glCompressedTextureImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L78608)
+- [`image\gpu\glCompressedTextureImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L78609)
+- [`image\gpu\glCompressedTextureSubImage1D`](../../docs/core_catalog/bindings/image.lm2#L78610)
+- [`image\gpu\glCompressedTextureSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L78611)
+- [`image\gpu\glCompressedTextureSubImage2D`](../../docs/core_catalog/bindings/image.lm2#L78612)
+- [`image\gpu\glCompressedTextureSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L78613)
+- [`image\gpu\glCompressedTextureSubImage3D`](../../docs/core_catalog/bindings/image.lm2#L78614)
+- [`image\gpu\glCompressedTextureSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L78615)
+- [`image\gpu\glCopyImageSubData`](../../docs/core_catalog/bindings/image.lm2#L78642)
+- [`image\gpu\glCopyImageSubDataEXT`](../../docs/core_catalog/bindings/image.lm2#L78643)
+- [`image\gpu\glCopyImageSubDataNV`](../../docs/core_catalog/bindings/image.lm2#L78644)
+- [`image\gpu\glCopyImageSubDataOES`](../../docs/core_catalog/bindings/image.lm2#L78645)
+- [`image\gpu\glCopyMultiTexImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L78646)
+- [`image\gpu\glCopyMultiTexImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L78647)
+- [`image\gpu\glCopyMultiTexSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L78648)
+- [`image\gpu\glCopyMultiTexSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L78649)
+- [`image\gpu\glCopyMultiTexSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L78650)
+- [`image\gpu\glCopyTexImage1D`](../../docs/core_catalog/bindings/image.lm2#L78654)
+- [`image\gpu\glCopyTexImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L78655)
+- [`image\gpu\glCopyTexImage2D`](../../docs/core_catalog/bindings/image.lm2#L78656)
+- [`image\gpu\glCopyTexImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L78657)
+- [`image\gpu\glCopyTexSubImage1D`](../../docs/core_catalog/bindings/image.lm2#L78658)
+- [`image\gpu\glCopyTexSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L78659)
+- [`image\gpu\glCopyTexSubImage2D`](../../docs/core_catalog/bindings/image.lm2#L78660)
+- [`image\gpu\glCopyTexSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L78661)
+- [`image\gpu\glCopyTexSubImage3D`](../../docs/core_catalog/bindings/image.lm2#L78662)
+- [`image\gpu\glCopyTexSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L78663)
+- [`image\gpu\glCopyTexSubImage3DOES`](../../docs/core_catalog/bindings/image.lm2#L78664)
+- [`image\gpu\glCopyTextureImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L78665)
+- [`image\gpu\glCopyTextureImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L78666)
+- [`image\gpu\glCopyTextureLevelsAPPLE`](../../docs/core_catalog/bindings/image.lm2#L78667)
+- [`image\gpu\glCopyTextureSubImage1D`](../../docs/core_catalog/bindings/image.lm2#L78668)
+- [`image\gpu\glCopyTextureSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L78669)
+- [`image\gpu\glCopyTextureSubImage2D`](../../docs/core_catalog/bindings/image.lm2#L78670)
+- [`image\gpu\glCopyTextureSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L78671)
+- [`image\gpu\glCopyTextureSubImage3D`](../../docs/core_catalog/bindings/image.lm2#L78672)
+- [`image\gpu\glCopyTextureSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L78673)
+- [`image\gpu\glEGLImageTargetTexture2DOES`](../../docs/core_catalog/bindings/image.lm2#L78870)
+- [`image\gpu\glExtGetTexLevelParameterivQCOM`](../../docs/core_catalog/bindings/image.lm2#L78942)
+- [`image\gpu\glExtGetTexSubImageQCOM`](../../docs/core_catalog/bindings/image.lm2#L78943)
+- [`image\gpu\glExtGetTexturesQCOM`](../../docs/core_catalog/bindings/image.lm2#L78944)
+- [`image\gpu\glGetCompressedMultiTexImageEXT`](../../docs/core_catalog/bindings/image.lm2#L79139)
+- [`image\gpu\glGetCompressedTexImage`](../../docs/core_catalog/bindings/image.lm2#L79140)
+- [`image\gpu\glGetCompressedTexImageARB`](../../docs/core_catalog/bindings/image.lm2#L79141)
+- [`image\gpu\glGetCompressedTextureImage`](../../docs/core_catalog/bindings/image.lm2#L79142)
+- [`image\gpu\glGetCompressedTextureImageEXT`](../../docs/core_catalog/bindings/image.lm2#L79143)
+- [`image\gpu\glGetCompressedTextureSubImage`](../../docs/core_catalog/bindings/image.lm2#L79144)
+- [`image\gpu\glGetDetailTexFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L79157)
+- [`image\gpu\glGetImageHandleARB`](../../docs/core_catalog/bindings/image.lm2#L79205)
+- [`image\gpu\glGetImageHandleNV`](../../docs/core_catalog/bindings/image.lm2#L79206)
+- [`image\gpu\glGetImageTransformParameterfvHP`](../../docs/core_catalog/bindings/image.lm2#L79207)
+- [`image\gpu\glGetImageTransformParameterivHP`](../../docs/core_catalog/bindings/image.lm2#L79208)
+- [`image\gpu\glGetMultiTexEnvfvEXT`](../../docs/core_catalog/bindings/image.lm2#L79255)
+- [`image\gpu\glGetMultiTexEnvivEXT`](../../docs/core_catalog/bindings/image.lm2#L79256)
+- [`image\gpu\glGetMultiTexImageEXT`](../../docs/core_catalog/bindings/image.lm2#L79260)
+- [`image\gpu\glGetMultiTexLevelParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L79261)
+- [`image\gpu\glGetMultiTexLevelParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L79262)
+- [`image\gpu\glGetMultiTexParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L79263)
+- [`image\gpu\glGetMultiTexParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L79264)
+- [`image\gpu\glGetMultiTexParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L79265)
+- [`image\gpu\glGetMultiTexParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L79266)
+- [`image\gpu\glGetSharpenTexFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L79415)
+- [`image\gpu\glGetTexBumpParameterfvATI`](../../docs/core_catalog/bindings/image.lm2#L79423)
+- [`image\gpu\glGetTexBumpParameterivATI`](../../docs/core_catalog/bindings/image.lm2#L79424)
+- [`image\gpu\glGetTexEnvfv`](../../docs/core_catalog/bindings/image.lm2#L79425)
+- [`image\gpu\glGetTexEnviv`](../../docs/core_catalog/bindings/image.lm2#L79426)
+- [`image\gpu\glGetTexEnvxvOES`](../../docs/core_catalog/bindings/image.lm2#L79427)
+- [`image\gpu\glGetTexFilterFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L79428)
+- [`image\gpu\glGetTexImage`](../../docs/core_catalog/bindings/image.lm2#L79433)
+- [`image\gpu\glGetTexLevelParameterfv`](../../docs/core_catalog/bindings/image.lm2#L79434)
+- [`image\gpu\glGetTexLevelParameteriv`](../../docs/core_catalog/bindings/image.lm2#L79435)
+- [`image\gpu\glGetTexLevelParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L79436)
+- [`image\gpu\glGetTexParameterIiv`](../../docs/core_catalog/bindings/image.lm2#L79437)
+- [`image\gpu\glGetTexParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L79438)
+- [`image\gpu\glGetTexParameterIivOES`](../../docs/core_catalog/bindings/image.lm2#L79439)
+- [`image\gpu\glGetTexParameterIuiv`](../../docs/core_catalog/bindings/image.lm2#L79440)
+- [`image\gpu\glGetTexParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L79441)
+- [`image\gpu\glGetTexParameterIuivOES`](../../docs/core_catalog/bindings/image.lm2#L79442)
+- [`image\gpu\glGetTexParameterPointervAPPLE`](../../docs/core_catalog/bindings/image.lm2#L79443)
+- [`image\gpu\glGetTexParameterfv`](../../docs/core_catalog/bindings/image.lm2#L79444)
+- [`image\gpu\glGetTexParameteriv`](../../docs/core_catalog/bindings/image.lm2#L79445)
+- [`image\gpu\glGetTexParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L79446)
+- [`image\gpu\glGetTextureHandleARB`](../../docs/core_catalog/bindings/image.lm2#L79447)
+- [`image\gpu\glGetTextureHandleIMG`](../../docs/core_catalog/bindings/image.lm2#L79448)
+- [`image\gpu\glGetTextureHandleNV`](../../docs/core_catalog/bindings/image.lm2#L79449)
+- [`image\gpu\glGetTextureImage`](../../docs/core_catalog/bindings/image.lm2#L79450)
+- [`image\gpu\glGetTextureImageEXT`](../../docs/core_catalog/bindings/image.lm2#L79451)
+- [`image\gpu\glGetTextureLevelParameterfv`](../../docs/core_catalog/bindings/image.lm2#L79452)
+- [`image\gpu\glGetTextureLevelParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L79453)
+- [`image\gpu\glGetTextureLevelParameteriv`](../../docs/core_catalog/bindings/image.lm2#L79454)
+- [`image\gpu\glGetTextureLevelParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L79455)
+- [`image\gpu\glGetTextureParameterIiv`](../../docs/core_catalog/bindings/image.lm2#L79456)
+- [`image\gpu\glGetTextureParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L79457)
+- [`image\gpu\glGetTextureParameterIuiv`](../../docs/core_catalog/bindings/image.lm2#L79458)
+- [`image\gpu\glGetTextureParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L79459)
+- [`image\gpu\glGetTextureParameterfv`](../../docs/core_catalog/bindings/image.lm2#L79460)
+- [`image\gpu\glGetTextureParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L79461)
+- [`image\gpu\glGetTextureParameteriv`](../../docs/core_catalog/bindings/image.lm2#L79462)
+- [`image\gpu\glGetTextureParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L79463)
+- [`image\gpu\glGetTextureSamplerHandleARB`](../../docs/core_catalog/bindings/image.lm2#L79464)
+- [`image\gpu\glGetTextureSamplerHandleIMG`](../../docs/core_catalog/bindings/image.lm2#L79465)
+- [`image\gpu\glGetTextureSamplerHandleNV`](../../docs/core_catalog/bindings/image.lm2#L79466)
+- [`image\gpu\glGetTextureSubImage`](../../docs/core_catalog/bindings/image.lm2#L79467)
+- [`image\gpu\glGetnCompressedTexImage`](../../docs/core_catalog/bindings/image.lm2#L79544)
+- [`image\gpu\glGetnCompressedTexImageARB`](../../docs/core_catalog/bindings/image.lm2#L79545)
+- [`image\gpu\glGetnTexImage`](../../docs/core_catalog/bindings/image.lm2#L79568)
+- [`image\gpu\glGetnTexImageARB`](../../docs/core_catalog/bindings/image.lm2#L79569)
+- [`image\gpu\glImageTransformParameterfHP`](../../docs/core_catalog/bindings/image.lm2#L79598)
+- [`image\gpu\glImageTransformParameterfvHP`](../../docs/core_catalog/bindings/image.lm2#L79599)
+- [`image\gpu\glImageTransformParameteriHP`](../../docs/core_catalog/bindings/image.lm2#L79600)
+- [`image\gpu\glImageTransformParameterivHP`](../../docs/core_catalog/bindings/image.lm2#L79601)
+- [`image\gpu\glInvalidateTexImage`](../../docs/core_catalog/bindings/image.lm2#L79640)
+- [`image\gpu\glInvalidateTexSubImage`](../../docs/core_catalog/bindings/image.lm2#L79641)
+- [`image\gpu\glIsImageHandleResidentARB`](../../docs/core_catalog/bindings/image.lm2#L79657)
+- [`image\gpu\glIsImageHandleResidentNV`](../../docs/core_catalog/bindings/image.lm2#L79658)
+- [`image\gpu\glLGPUCopyImageSubDataNVX`](../../docs/core_catalog/bindings/image.lm2#L79696)
+- [`image\gpu\glMakeImageHandleNonResidentARB`](../../docs/core_catalog/bindings/image.lm2#L79740)
+- [`image\gpu\glMakeImageHandleNonResidentNV`](../../docs/core_catalog/bindings/image.lm2#L79741)
+- [`image\gpu\glMakeImageHandleResidentARB`](../../docs/core_catalog/bindings/image.lm2#L79742)
+- [`image\gpu\glMakeImageHandleResidentNV`](../../docs/core_catalog/bindings/image.lm2#L79743)
 
 <a id="family-textures-sampling"></a>
 ### Sampler, фильтрация и параметры
@@ -286,21 +286,21 @@ TextureRow:
 | `pname`, `params`, `value` | pname/attribute выбирает свойство. В Set/Parameter передаётся новое значение; Get/Query записывает результат в выходной параметр. |
 | `texture_sampler_bindings`, `compute_pass`, `render_pass`, `first_slot`, `num_bindings`, `count` | Пары «текстура — sampler», проход, первый слот и количество привязок/объектов. |
 
-- [`image\gpu\SDL_BindGPUComputeSamplers`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43718) — Привязать пары текстура–сэмплер к вычислительному шейдеру.
-- [`image\gpu\SDL_BindGPUFragmentSamplers`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43763) — Привязать пары текстура–сэмплер к фрагментному шейдеру.
-- [`image\gpu\SDL_BindGPUVertexSamplers`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43850) — Привязать пары текстура–сэмплер к вершинному шейдеру.
-- [`image\gpu\glBindSampler`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L62155)
-- [`image\gpu\glBindSamplers`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L62168)
-- [`image\gpu\glBindTextureUnitParameterEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L62247)
-- [`image\gpu\glGetSamplerParameterIiv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77104)
-- [`image\gpu\glGetSamplerParameterIivEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77118)
-- [`image\gpu\glGetSamplerParameterIivOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77132)
-- [`image\gpu\glGetSamplerParameterIuiv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77146)
-- [`image\gpu\glGetSamplerParameterIuivEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77160)
-- [`image\gpu\glGetSamplerParameterIuivOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77174)
-- [`image\gpu\glGetSamplerParameterfv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77188)
-- [`image\gpu\glGetSamplerParameteriv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77202)
-- [`image\gpu\glIsSampler`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L81065)
+- [`image\gpu\BindGPUComputeSamplers`](../../docs/core_catalog/bindings/image.lm2#L77921) — Привязать пары текстура–сэмплер к вычислительному шейдеру.
+- [`image\gpu\BindGPUFragmentSamplers`](../../docs/core_catalog/bindings/image.lm2#L77924) — Привязать пары текстура–сэмплер к фрагментному шейдеру.
+- [`image\gpu\BindGPUVertexSamplers`](../../docs/core_catalog/bindings/image.lm2#L77930) — Привязать пары текстура–сэмплер к вершинному шейдеру.
+- [`image\gpu\glBindSampler`](../../docs/core_catalog/bindings/image.lm2#L78362)
+- [`image\gpu\glBindSamplers`](../../docs/core_catalog/bindings/image.lm2#L78363)
+- [`image\gpu\glBindTextureUnitParameterEXT`](../../docs/core_catalog/bindings/image.lm2#L78369)
+- [`image\gpu\glGetSamplerParameterIiv`](../../docs/core_catalog/bindings/image.lm2#L79396)
+- [`image\gpu\glGetSamplerParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L79397)
+- [`image\gpu\glGetSamplerParameterIivOES`](../../docs/core_catalog/bindings/image.lm2#L79398)
+- [`image\gpu\glGetSamplerParameterIuiv`](../../docs/core_catalog/bindings/image.lm2#L79399)
+- [`image\gpu\glGetSamplerParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L79400)
+- [`image\gpu\glGetSamplerParameterIuivOES`](../../docs/core_catalog/bindings/image.lm2#L79401)
+- [`image\gpu\glGetSamplerParameterfv`](../../docs/core_catalog/bindings/image.lm2#L79402)
+- [`image\gpu\glGetSamplerParameteriv`](../../docs/core_catalog/bindings/image.lm2#L79403)
+- [`image\gpu\glIsSampler`](../../docs/core_catalog/bindings/image.lm2#L79679)
 
 <a id="family-textures-binding"></a>
 ### Подключение текстур
@@ -313,23 +313,23 @@ TextureRow:
 | `count`, `n` | Количество последовательных привязок либо объектов для проверки. |
 | `handle`, `residences` | Bindless-идентификатор и выходные признаки доступности текстур в памяти GPU. |
 
-- [`image\gpu\glActiveTexture`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L61116)
-- [`image\gpu\glActiveTextureARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L61128)
-- [`image\gpu\glAreTexturesResident`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L61301)
-- [`image\gpu\glAreTexturesResidentEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L61315)
-- [`image\gpu\glBindMultiTextureEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L62053)
-- [`image\gpu\glBindTexture`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L62208)
-- [`image\gpu\glBindTextureEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L62221)
-- [`image\gpu\glBindTextureUnit`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L62234)
-- [`image\gpu\glBindTextures`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L62260)
-- [`image\gpu\glClientActiveTexture`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L63976)
-- [`image\gpu\glClientActiveTextureARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L63988)
-- [`image\gpu\glIsTextureHandleResidentARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L81161)
-- [`image\gpu\glIsTextureHandleResidentNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L81173)
-- [`image\gpu\glMakeTextureHandleNonResidentARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L81934)
-- [`image\gpu\glMakeTextureHandleNonResidentNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L81946)
-- [`image\gpu\glMakeTextureHandleResidentARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L81958)
-- [`image\gpu\glMakeTextureHandleResidentNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L81970)
+- [`image\gpu\glActiveTexture`](../../docs/core_catalog/bindings/image.lm2#L78288)
+- [`image\gpu\glActiveTextureARB`](../../docs/core_catalog/bindings/image.lm2#L78289)
+- [`image\gpu\glAreTexturesResident`](../../docs/core_catalog/bindings/image.lm2#L78301)
+- [`image\gpu\glAreTexturesResidentEXT`](../../docs/core_catalog/bindings/image.lm2#L78302)
+- [`image\gpu\glBindMultiTextureEXT`](../../docs/core_catalog/bindings/image.lm2#L78354)
+- [`image\gpu\glBindTexture`](../../docs/core_catalog/bindings/image.lm2#L78366)
+- [`image\gpu\glBindTextureEXT`](../../docs/core_catalog/bindings/image.lm2#L78367)
+- [`image\gpu\glBindTextureUnit`](../../docs/core_catalog/bindings/image.lm2#L78368)
+- [`image\gpu\glBindTextures`](../../docs/core_catalog/bindings/image.lm2#L78370)
+- [`image\gpu\glClientActiveTexture`](../../docs/core_catalog/bindings/image.lm2#L78488)
+- [`image\gpu\glClientActiveTextureARB`](../../docs/core_catalog/bindings/image.lm2#L78489)
+- [`image\gpu\glIsTextureHandleResidentARB`](../../docs/core_catalog/bindings/image.lm2#L79687)
+- [`image\gpu\glIsTextureHandleResidentNV`](../../docs/core_catalog/bindings/image.lm2#L79688)
+- [`image\gpu\glMakeTextureHandleNonResidentARB`](../../docs/core_catalog/bindings/image.lm2#L79746)
+- [`image\gpu\glMakeTextureHandleNonResidentNV`](../../docs/core_catalog/bindings/image.lm2#L79747)
+- [`image\gpu\glMakeTextureHandleResidentARB`](../../docs/core_catalog/bindings/image.lm2#L79748)
+- [`image\gpu\glMakeTextureHandleResidentNV`](../../docs/core_catalog/bindings/image.lm2#L79749)
 
 <a id="family-textures-coordinates"></a>
 ### Текстурные координаты
@@ -341,33 +341,33 @@ TextureRow:
 | `s`, `t`, `v`, `coords` | Компоненты текстурной координаты либо массив компонентов. Векторные варианты читают из массива число компонентов, указанное в имени метода. |
 | `target`, `texture` | Текстурный слот или объект, для которого задаются/читаются координаты. |
 
-- [`image\gpu\glMultiTexCoord1bOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L83631)
-- [`image\gpu\glMultiTexCoord1bvOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L83644)
-- [`image\gpu\glMultiTexCoord1d`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L83657)
-- [`image\gpu\glMultiTexCoord1dARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L83670)
-- [`image\gpu\glMultiTexCoord1dv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L83683)
-- [`image\gpu\glMultiTexCoord1dvARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L83696)
-- [`image\gpu\glMultiTexCoord1f`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L83709)
-- [`image\gpu\glMultiTexCoord1fARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L83722)
-- [`image\gpu\glMultiTexCoord1fv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L83735)
-- [`image\gpu\glMultiTexCoord1fvARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L83748)
-- [`image\gpu\glMultiTexCoord1hNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L83761)
-- [`image\gpu\glMultiTexCoord1hvNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L83774)
-- [`image\gpu\glMultiTexCoord1i`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L83787)
-- [`image\gpu\glMultiTexCoord1iARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L83800)
-- [`image\gpu\glMultiTexCoord1iv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L83813)
-- [`image\gpu\glMultiTexCoord1ivARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L83826)
-- [`image\gpu\glMultiTexCoord1s`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L83839)
-- [`image\gpu\glMultiTexCoord1sARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L83852)
-- [`image\gpu\glMultiTexCoord1sv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L83865)
-- [`image\gpu\glMultiTexCoord1svARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L83878)
-- [`image\gpu\glMultiTexCoord1xOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L83891)
-- [`image\gpu\glMultiTexCoord1xvOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L83904)
-- [`image\gpu\glMultiTexCoord2bOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L83917)
-- [`image\gpu\glMultiTexCoord2bvOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L83931)
-- [`image\gpu\glMultiTexCoord2d`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L83944)
-- [`image\gpu\glMultiTexCoord2dARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L83958)
-- [`image\gpu\glMultiTexCoord2dv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L83972)
+- [`image\gpu\glMultiTexCoord1bOES`](../../docs/core_catalog/bindings/image.lm2#L79862)
+- [`image\gpu\glMultiTexCoord1bvOES`](../../docs/core_catalog/bindings/image.lm2#L79863)
+- [`image\gpu\glMultiTexCoord1d`](../../docs/core_catalog/bindings/image.lm2#L79864)
+- [`image\gpu\glMultiTexCoord1dARB`](../../docs/core_catalog/bindings/image.lm2#L79865)
+- [`image\gpu\glMultiTexCoord1dv`](../../docs/core_catalog/bindings/image.lm2#L79866)
+- [`image\gpu\glMultiTexCoord1dvARB`](../../docs/core_catalog/bindings/image.lm2#L79867)
+- [`image\gpu\glMultiTexCoord1f`](../../docs/core_catalog/bindings/image.lm2#L79868)
+- [`image\gpu\glMultiTexCoord1fARB`](../../docs/core_catalog/bindings/image.lm2#L79869)
+- [`image\gpu\glMultiTexCoord1fv`](../../docs/core_catalog/bindings/image.lm2#L79870)
+- [`image\gpu\glMultiTexCoord1fvARB`](../../docs/core_catalog/bindings/image.lm2#L79871)
+- [`image\gpu\glMultiTexCoord1hNV`](../../docs/core_catalog/bindings/image.lm2#L79872)
+- [`image\gpu\glMultiTexCoord1hvNV`](../../docs/core_catalog/bindings/image.lm2#L79873)
+- [`image\gpu\glMultiTexCoord1i`](../../docs/core_catalog/bindings/image.lm2#L79874)
+- [`image\gpu\glMultiTexCoord1iARB`](../../docs/core_catalog/bindings/image.lm2#L79875)
+- [`image\gpu\glMultiTexCoord1iv`](../../docs/core_catalog/bindings/image.lm2#L79876)
+- [`image\gpu\glMultiTexCoord1ivARB`](../../docs/core_catalog/bindings/image.lm2#L79877)
+- [`image\gpu\glMultiTexCoord1s`](../../docs/core_catalog/bindings/image.lm2#L79878)
+- [`image\gpu\glMultiTexCoord1sARB`](../../docs/core_catalog/bindings/image.lm2#L79879)
+- [`image\gpu\glMultiTexCoord1sv`](../../docs/core_catalog/bindings/image.lm2#L79880)
+- [`image\gpu\glMultiTexCoord1svARB`](../../docs/core_catalog/bindings/image.lm2#L79881)
+- [`image\gpu\glMultiTexCoord1xOES`](../../docs/core_catalog/bindings/image.lm2#L79882)
+- [`image\gpu\glMultiTexCoord1xvOES`](../../docs/core_catalog/bindings/image.lm2#L79883)
+- [`image\gpu\glMultiTexCoord2bOES`](../../docs/core_catalog/bindings/image.lm2#L79884)
+- [`image\gpu\glMultiTexCoord2bvOES`](../../docs/core_catalog/bindings/image.lm2#L79885)
+- [`image\gpu\glMultiTexCoord2d`](../../docs/core_catalog/bindings/image.lm2#L79886)
+- [`image\gpu\glMultiTexCoord2dARB`](../../docs/core_catalog/bindings/image.lm2#L79887)
+- [`image\gpu\glMultiTexCoord2dv`](../../docs/core_catalog/bindings/image.lm2#L79888)
 
 <a id="family-textures-drawing"></a>
 ### Рисование текстуры
@@ -383,14 +383,14 @@ TextureRow:
 | `flip`, `origin`, `right`, `down` | Поворот с центром, отражение либо три точки для аффинного размещения текстуры. |
 | `top_height`, `bottom_height`, `left_width`, `right_width`, `scale`, `tileScale`, `u_mode`, `v_mode` | Ширины краёв девятичастного изображения, масштаб и режим повторения по осям. |
 
-- [`image\gpu\SDL_RenderTexture`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L53453) — Скопировать часть текстуры в текущую цель отрисовки с субпиксельной точностью.
-- [`image\gpu\SDL_RenderTexture9Grid`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L53468) — Скопировать с масштабированием по сетке 3×3 в текущую цель рендеринга с субпиксельной точностью.
-- [`image\gpu\SDL_RenderTexture9GridTiled`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L53488) — Скопировать с масштабированием по сетке 3×3 в текущую цель рендеринга с субпиксельной точностью.
-- [`image\gpu\SDL_RenderTextureAffine`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L53509) — Скопировать часть текстуры в текущую цель отрисовки с аффинным преобразованием и субпиксельной точностью.
-- [`image\gpu\SDL_RenderTextureRotated`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L53526) — Скопировать часть текстуры в текущую цель отрисовки с поворотом, отражением и субпиксельной точностью.
-- [`image\gpu\SDL_RenderTextureTiled`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L53544) — Повторить часть текстуры плиткой в текущей цели рендеринга с субпиксельной точностью.
-- [`image\gpu\SDL_SetRenderTextureAddressMode`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55017) — Задать режим адресации текстуры для `SDL_RenderGeometry()`.
-- [`image\gpu\glDrawTextureNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L69559)
+- [`image\gpu\RenderTexture`](../../docs/core_catalog/bindings/image.lm2#L78066) — Скопировать часть текстуры в текущую цель отрисовки с субпиксельной точностью.
+- [`image\gpu\RenderTexture9Grid`](../../docs/core_catalog/bindings/image.lm2#L78067) — Скопировать с масштабированием по сетке 3×3 в текущую цель рендеринга с субпиксельной точностью.
+- [`image\gpu\RenderTexture9GridTiled`](../../docs/core_catalog/bindings/image.lm2#L78068) — Скопировать с масштабированием по сетке 3×3 в текущую цель рендеринга с субпиксельной точностью.
+- [`image\gpu\RenderTextureAffine`](../../docs/core_catalog/bindings/image.lm2#L78069) — Скопировать часть текстуры в текущую цель отрисовки с аффинным преобразованием и субпиксельной точностью.
+- [`image\gpu\RenderTextureRotated`](../../docs/core_catalog/bindings/image.lm2#L78070) — Скопировать часть текстуры в текущую цель отрисовки с поворотом, отражением и субпиксельной точностью.
+- [`image\gpu\RenderTextureTiled`](../../docs/core_catalog/bindings/image.lm2#L78071) — Повторить часть текстуры плиткой в текущей цели рендеринга с субпиксельной точностью.
+- [`image\gpu\SetRenderTextureAddressMode`](../../docs/core_catalog/bindings/image.lm2#L78092) — Задать режим адресации текстуры для `SDL_RenderGeometry()`.
+- [`image\gpu\glDrawTextureNV`](../../docs/core_catalog/bindings/image.lm2#L78859)
 
 <a id="family-textures-access"></a>
 ### Доступ к пикселям и обновление
@@ -404,13 +404,13 @@ TextureRow:
 | `Yplane`, `Uplane`, `Vplane`, `UVplane`, `Ypitch`, `Upitch`, `Vpitch`, `UVpitch` | Плоскости YUV и шаг каждой плоскости в байтах; UVplane хранит чередующиеся компоненты. |
 | `access`, `layout` | Режим доступа к нативному ресурсу и требуемое размещение изображения. |
 
-- [`image\gpu\SDL_LockTexture`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51715) — Заблокировать область текстуры только для записи пикселей.
-- [`image\gpu\SDL_LockTextureToSurface`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51730) — Заблокировать область текстуры для записи пикселей и представить её как поверхность SDL.
-- [`image\gpu\SDL_UnlockTexture`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L56492) — Разблокировать текстуру, при необходимости загрузив изменения в видеопамять.
-- [`image\gpu\SDL_UpdateNVTexture`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L56544) — Обновить пиксели прямоугольной области плоскостной текстуры NV12 или NV21.
-- [`image\gpu\SDL_UpdateTexture`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L56561) — Обновить пиксели заданной прямоугольной области текстуры.
-- [`image\gpu\SDL_UpdateYUVTexture`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L56602) — Обновить пиксели прямоугольной области плоскостной текстуры YV12 или IYUV.
-- [`image\gpu\glMapTexture2DINTEL`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L82373)
+- [`image\gpu\LockTexture`](../../docs/core_catalog/bindings/image.lm2#L78027) — Заблокировать область текстуры только для записи пикселей.
+- [`image\gpu\LockTextureToSurface`](../../docs/core_catalog/bindings/image.lm2#L78028) — Заблокировать область текстуры для записи пикселей и представить её как поверхность SDL.
+- [`image\gpu\UnlockTexture`](../../docs/core_catalog/bindings/image.lm2#L78104) — Разблокировать текстуру, при необходимости загрузив изменения в видеопамять.
+- [`image\gpu\UpdateNVTexture`](../../docs/core_catalog/bindings/image.lm2#L78106) — Обновить пиксели прямоугольной области плоскостной текстуры NV12 или NV21.
+- [`image\gpu\UpdateTexture`](../../docs/core_catalog/bindings/image.lm2#L78107) — Обновить пиксели заданной прямоугольной области текстуры.
+- [`image\gpu\UpdateYUVTexture`](../../docs/core_catalog/bindings/image.lm2#L78108) — Обновить пиксели прямоугольной области плоскостной текстуры YV12 или IYUV.
+- [`image\gpu\glMapTexture2DINTEL`](../../docs/core_catalog/bindings/image.lm2#L79775)
 
 <a id="family-textures-settings"></a>
 ### Параметры цвета, чтения и окружения
@@ -426,17 +426,17 @@ TextureRow:
 | `blendMode`, `scaleMode`, `scale_mode` | Режим смешивания/масштабирования или выбираемая грань/режим текстурного окружения. |
 | `n`, `palette`, `points`, `text` | Число текстур и их приоритеты, таблица цветов/контрольных точек либо отладочное имя текстуры. |
 
-- [`image\gpu\SDL_SetDefaultTextureScaleMode`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L54237) — Задать режим масштабирования новых текстур по умолчанию для данного рендерера.
-- [`image\gpu\SDL_SetGPUTextureName`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L54440) — Задать произвольную строковую метку текстуры.
-- [`image\gpu\SDL_SetTextureAlphaMod`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55219) — Задать дополнительный множитель альфа-канала для операций копирования при рендеринге.
-- [`image\gpu\SDL_SetTextureAlphaModFloat`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55232) — Задать дополнительный множитель альфа-канала для операций копирования при рендеринге.
-- [`image\gpu\SDL_SetTextureBlendMode`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55245) — Задать режим смешивания текстуры для `SDL_RenderTexture()`.
-- [`image\gpu\SDL_SetTextureColorMod`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55258) — Задать дополнительный цветовой множитель для копирования при рендеринге.
-- [`image\gpu\SDL_SetTextureColorModFloat`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55273) — Задать дополнительный цветовой множитель для копирования при рендеринге.
-- [`image\gpu\SDL_SetTexturePalette`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55288) — Задать палитру текстуры.
-- [`image\gpu\SDL_SetTextureScaleMode`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55301) — Задать режим масштабирования текстуры.
-- [`image\gpu\glDetailTexFuncSGIS`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L68490)
-- [`image\gpu\glExtTexObjectStateOverrideiQCOM`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70691)
+- [`image\gpu\SetDefaultTextureScaleMode`](../../docs/core_catalog/bindings/image.lm2#L78073) — Задать режим масштабирования новых текстур по умолчанию для данного рендерера.
+- [`image\gpu\SetGPUTextureName`](../../docs/core_catalog/bindings/image.lm2#L78082) — Задать произвольную строковую метку текстуры.
+- [`image\gpu\SetTextureAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L78095) — Задать дополнительный множитель альфа-канала для операций копирования при рендеринге.
+- [`image\gpu\SetTextureAlphaModFloat`](../../docs/core_catalog/bindings/image.lm2#L78096) — Задать дополнительный множитель альфа-канала для операций копирования при рендеринге.
+- [`image\gpu\SetTextureBlendMode`](../../docs/core_catalog/bindings/image.lm2#L78097) — Задать режим смешивания текстуры для `SDL_RenderTexture()`.
+- [`image\gpu\SetTextureColorMod`](../../docs/core_catalog/bindings/image.lm2#L78098) — Задать дополнительный цветовой множитель для копирования при рендеринге.
+- [`image\gpu\SetTextureColorModFloat`](../../docs/core_catalog/bindings/image.lm2#L78099) — Задать дополнительный цветовой множитель для копирования при рендеринге.
+- [`image\gpu\SetTexturePalette`](../../docs/core_catalog/bindings/image.lm2#L78100) — Задать палитру текстуры.
+- [`image\gpu\SetTextureScaleMode`](../../docs/core_catalog/bindings/image.lm2#L78101) — Задать режим масштабирования текстуры.
+- [`image\gpu\glDetailTexFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L78786)
+- [`image\gpu\glExtTexObjectStateOverrideiQCOM`](../../docs/core_catalog/bindings/image.lm2#L78946)
 
 <a id="family-textures-view"></a>
 ### Представления и размещение памяти
@@ -449,7 +449,7 @@ TextureRow:
 | `internalformat` | Формат хранения и тип передаваемых компонентов. internalformat определяет хранение на GPU; format/type — представление данных при передаче. |
 | `buffer` | Буфер/объект памяти, смещение и длина диапазона в байтах; pointer — адрес внешней памяти. |
 
-- [`image\gpu\glMultiTexBufferEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L83616)
+- [`image\gpu\glMultiTexBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L79861)
 
 <a id="family-textures-state"></a>
 ### Состояние текстур
@@ -460,9 +460,9 @@ TextureRow:
 | --- | --- |
 | `texture`, `mode` | Текстура для проверки/управления mipmap и выбранный режим подготовки. |
 
-- [`image\gpu\glApplyTextureEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L61275)
-- [`image\gpu\glIsTexture`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L81137)
-- [`image\gpu\glIsTextureEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L81149)
+- [`image\gpu\glApplyTextureEXT`](../../docs/core_catalog/bindings/image.lm2#L78299)
+- [`image\gpu\glIsTexture`](../../docs/core_catalog/bindings/image.lm2#L79685)
+- [`image\gpu\glIsTextureEXT`](../../docs/core_catalog/bindings/image.lm2#L79686)
 
 <a id="family-textures-motion"></a>
 ### Оценка и экстраполяция движения
@@ -474,6 +474,6 @@ TextureRow:
 | `src1`, `src2`, `output` | Два предшествующих кадра в хронологическом порядке и текстура для вычисленного кадра. Все три текстуры имеют одинаковые размер и формат; используется базовый mip-уровень. |
 | `scaleFactor` | Время прогноза относительно src2 в долях интервала между src1 и src2: 1.0 — ещё один такой интервал, 0.5 — половина интервала. Значение должно отличаться от нуля. |
 
-- [`image\gpu\glExtrapolateTex2DQCOM`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70719)
+- [`image\gpu\glExtrapolateTex2DQCOM`](../../docs/core_catalog/bindings/image.lm2#L78948)
 
 [Все группы операторов](../operators.ru.md) · [Графика и GPU](image-gpu.ru.md)

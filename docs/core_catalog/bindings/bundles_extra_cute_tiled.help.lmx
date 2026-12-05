@@ -4,8 +4,8 @@ C99Help_bundles_extra_cute_tiled:
     int: formatVersion 1
     []char: language "en"
     []char: component "bundles_extra:cute_tiled"
-    []char: revision "2026-11-30"
-    []char: adapterFile "bundles_extra_cute_tiled.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "document.lm2"
     []char: catalogFile "../catalog/bundles_extra_cute_tiled.lmx"
     []char: plansFile "../adapter_plans/bundles_extra_cute_tiled.lmx"
     []char: signaturesFile "../signatures/components/bundles_extra_cute_tiled.lmx"
@@ -21,20 +21,22 @@ C99Help_bundles_extra_cute_tiled:
         []char: version "1.06"
         []char: license "zlib (selected alternative; public-domain alternative also retained)"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
-        []char: resultNote "The generic C declaration scanner recorded NativeValue because of CUTE_TILED_INLINE/FUSION_INLINE; the existing C99Direct adapter explicitly returns the scalar shown here."
+        []char: resultNote "The generic C declaration scanner recorded NativeValue because of CUTE_TILED_INLINE/FUSION_INLINE; the grouped scalar adapter explicitly returns the scalar shown here."
     ---
     BriefTranslations:
         ru:
             []char: title "cute_tiled — карты"
             []char: summary "Чтение карт и наборов тайлов Tiled, просмотр слоёв, объектов и идентификаторов тайлов. Загруженная карта владеет разобранными данными и освобождается своей операцией free."
             []char: operation "Удаление бита вертикального отражения из GID тайла 0x40000007."
-            []char: resultNote "Общий анализатор объявлений C указал NativeValue из-за CUTE_TILED_INLINE/FUSION_INLINE. Адаптер C99Direct явно возвращает приведённый здесь скалярный тип."
+            []char: resultNote "Общий анализатор объявлений C указал NativeValue из-за CUTE_TILED_INLINE/FUSION_INLINE. Сгруппированный скалярный адаптер явно возвращает приведённый здесь тип результата."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
     ---
     Fixture:
         []char: entry "capi_1ff8f679298e1845"
+        []char: adapter "document\\map\\cute_tiled_unset_flags"
+        []char: call "document\\map\\cute_tiled_unset_flags"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         []char: arguments "No external argument fixture is needed for the shown literal calls."
     ---
@@ -43,7 +45,7 @@ C99Help_bundles_extra_cute_tiled:
             int: tile_data_gid 1073741831
             return: int
             run:
-                return: C99Direct_capi_1ff8f679298e1845\invoke(tile_data_gid := tile_data_gid)
+                return: document\map\cute_tiled_unset_flags(tile_data_gid := tile_data_gid)
     ---
     Tests:
         []char: file "bundles_extra_cute_tiled.help.lmx"
@@ -77,11 +79,11 @@ C99Help_bundles_extra_cute_tiled:
             []char: note "Masks all three flip bits to recover the underlying tile index."
             []char: sha256 "9e050b42d5f9c929d5834d2eee7907156d511a142bdd0d77b2dfee094902b733"
         local002:
-            []char: file "bundles_extra_cute_tiled.lm3"
-            int: line 82
+            []char: file "document.lm2"
+            int: line 79679
             []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "Authoritative actual C99Direct header and invoke body, including scalar return type."
-            []char: sha256 "4b0c6e923962f1e28ddde9de8424961f53ef08a823a47001cece52a65563e6ac"
+            []char: note "Authoritative grouped scalar adapter DATA and method body, including the scalar return type."
+            []char: sha256 "f4fad81f9d647032b6faf29b613d8a4f7bd291484d8eaf7b1f254210f0ad0e2b"
         upstream000:
             []char: url "https://github.com/RandyGaul/cute_headers/tree/476d688d8cdcaf1c3890a106a6421849a29ed988"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

@@ -1,7 +1,7 @@
 {
   "suite": "SBCL",
   "foreign_language": "Common Lisp (SBCL)",
-  "edition": "2026-12-02",
+  "edition": "2026-12-05",
   "runtime_profile": "ANSI Common Lisp; S24 additionally requires SBCL threads and sb-concurrency. Changed workflows have NOT_RUN status; the earlier SBCL 2.2.9 report applies only to its recorded source hashes.",
   "methodology": {
     "code_scope": "Every source file is loaded into a fresh package using CL by the test harness. Harness package names, test assertions and host bootstrap are not client code. All helper definitions used by a primary are included in that primary.",

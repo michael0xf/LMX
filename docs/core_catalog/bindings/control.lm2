@@ -1,0 +1,58 @@
+# Generated from the pinned C catalogue and typed plans by build_adapter_drafts.py.
+# This .lm2 file supplies the L2 profile; grouping names are ordinary DATA.
+# Native ABI admission and runtime acceptance retain their per-entry contracts.
+
+control:
+    pid:
+        context_mixed_ref_BridgeAbi_Pointer_float_float:
+            arg_pid_arg_setpoint_arg_measurement:
+                @: context
+                @BridgeAbi\Pointer: arg_pid
+                float: arg_setpoint
+                float: arg_measurement
+                return: @BridgeData\CallResult
+                # capi_939f3e869425716a | PIDController_Update
+                PIDController_Update:
+                    throws: BridgeLowerError
+                    @: argumentsVector (copy(()); arg_pid; arg_setpoint; arg_measurement)
+                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
+                    return: control\pid\prepared\PIDController_Update(request := request)
+        ---
+        context_ref_BridgeAbi_Pointer:
+            arg_pid:
+                @: context
+                @BridgeAbi\Pointer: arg_pid
+                return: @BridgeData\CallResult
+                # capi_3b81ddd5a532c191 | PIDController_Init
+                PIDController_Init:
+                    throws: BridgeLowerError
+                    @: argumentsVector (copy(()); arg_pid)
+                    @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
+                    return: control\pid\prepared\PIDController_Init(request := request)
+        ---
+        prepared:
+            @BridgeData\CallRequest: request
+            return: @BridgeData\CallResult
+            # capi_3b81ddd5a532c191 | native gate
+            PIDController_Init:
+                throws: BridgeLowerError
+                @: f BridgeLower\open(request, @C99Catalog_control_extra_pid, @C99Catalog_control_extra_pid\Entries\capi_3b81ddd5a532c191)
+                finally:
+                    BridgeLower\release(f)
+                int: s c.lmx_bridge_PIDController_Init_3b81ddd5a532c191(f)
+                return: BridgeLower\finish(f, s)
+            # capi_939f3e869425716a | native gate
+            PIDController_Update:
+                throws: BridgeLowerError
+                @: f BridgeLower\open(request, @C99Catalog_control_extra_pid, @C99Catalog_control_extra_pid\Entries\capi_939f3e869425716a)
+                finally:
+                    BridgeLower\release(f)
+                int: s c.lmx_bridge_PIDController_Update_939f3e869425716a(f)
+                return: BridgeLower\finish(f, s)
+        ---
+        pid_context_mixed_ref_BridgeAbi_Pointer_float_float_arg_pid_arg_setpoint_arg_measurement :: control\pid\context_mixed_ref_BridgeAbi_Pointer_float_float\arg_pid_arg_setpoint_arg_measurement
+        pid_context_ref_BridgeAbi_Pointer_arg_pid :: control\pid\context_ref_BridgeAbi_Pointer\arg_pid
+        @pid_context_ref_BridgeAbi_Pointer_arg_pid: PIDController_Init control\pid\context_ref_BridgeAbi_Pointer\arg_pid\PIDController_Init
+        @pid_context_mixed_ref_BridgeAbi_Pointer_float_float_arg_pid_arg_setpoint_arg_measurement: PIDController_Update control\pid\context_mixed_ref_BridgeAbi_Pointer_float_float\arg_pid_arg_setpoint_arg_measurement\PIDController_Update
+    @control\pid\pid_context_ref_BridgeAbi_Pointer_arg_pid: PIDController_Init control\pid\context_ref_BridgeAbi_Pointer\arg_pid\PIDController_Init
+    @control\pid\pid_context_mixed_ref_BridgeAbi_Pointer_float_float_arg_pid_arg_setpoint_arg_measurement: PIDController_Update control\pid\context_mixed_ref_BridgeAbi_Pointer_float_float\arg_pid_arg_setpoint_arg_measurement\PIDController_Update

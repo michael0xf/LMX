@@ -6,15 +6,15 @@
 
 ### Сравнения
 
-| ID | Паттерн | LMX | TypeScript | C# | Граница |
-| ---: | --- | ---: | ---: | ---: | --- |
-| 001 | [MVC (Model-View-Controller)](001_mvc_comparision.md) | 210 / 19 | 302 / 14 | 422 / 21 | Ядро сценария |
-| 002 | [MVP (Model-View-Presenter)](002_mvp_comparision.md) | 254 / 20 | 390 / 17 | 478 / 21 | Ядро сценария |
-| 003 | [MVVM (Model-View-ViewModel)](003_mvvm_comparision.md) | 208 / 17 | 268 / 16 | 463 / 20 | Ядро сценария |
-| 004 | [Flux / Redux](004_flux_redux_comparision.md) | 273 / 19 | 402 / 14 | 366 / 14 | Ядро сценария |
-| 035 | [Front Controller](035_front_controller_comparision.md) | 120 / 12 | 147 / 6 | 153 / 8 | Протокол и порты |
-| 036 | [Page Controller](036_page_controller_comparision.md) | 99 / 9 | 128 / 7 | 160 / 9 | Протокол и порты |
-| 037 | [Application Controller](037_application_controller_comparision.md) | 148 / 11 | 165 / 8 | 177 / 10 | Ядро сценария |
+| ID | Сценарий | LMX | TypeScript | C# | Слой |
+| --- | --- | --- | --- | --- | --- |
+| 001 | MVC (Model-View-Controller) | <span style="color:#176233"><u>210</u></span> | 302 | 422 | Сценарий |
+| 002 | MVP (Model-View-Presenter) | <span style="color:#176233"><u>254</u></span> | 390 | 478 | Сценарий |
+| 003 | MVVM (Model-View-ViewModel) | <span style="color:#176233"><u>208</u></span> | 268 | 463 | Сценарий |
+| 004 | Flux / Redux | <span style="color:#176233"><u>273</u></span> | 402 | 366 | Сценарий |
+| 035 | Front Controller | <span style="color:#176233"><u>120</u></span> | 147 | 153 | Сценарий |
+| 036 | Page Controller | <span style="color:#176233"><u>99</u></span> | 128 | 160 | Сценарий |
+| 037 | Application Controller | <span style="color:#176233"><u>148</u></span> | 165 | 177 | Сценарий |
 
 TypeScript показывает типичный браузерный стиль с функциями и объектами; C# — явные контракты и стандартные уведомления .NET. Оба языка допускают UI без привязки сравнения к конкретному toolkit.
 

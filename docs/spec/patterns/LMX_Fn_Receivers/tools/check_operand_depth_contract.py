@@ -71,9 +71,9 @@ def main():
             '@: left' in body('FxRecordOperands') and
             not re.search(r'(?m)^\s+@:\s+right', body('FxRecordOperands')),
             'The suffix ABI is left/depth')
-    require('bilateral sources require both structural sides',
-            'required: left right' in builder and 'required: right' in builder,
-            'The builder publishes one selected form, preserving optional depth')
+    require('generated operands keep ordinary input policy',
+            'required:' not in builder,
+            'Structural sides use ordinary admission; no blanket explicit-actual-only policy is added')
     require('empty TYPE right group is diagnosed',
             'length(tail) = 0' in body('FxToOperand') and
             'throw: FxArity()' in body('FxToOperand'), 'src/fn_operand.lmx')

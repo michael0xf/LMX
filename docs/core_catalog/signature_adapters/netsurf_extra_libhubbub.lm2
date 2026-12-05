@@ -1,0 +1,247 @@
+# Typed LMX callback adapters; identical complete DATA is shared.
+# Native registration requires the admitted provider; this is not a C trampoline.
+
+C99CallbackAdapters_netsurf_extra_libhubbub:
+    Callbacks:
+        hubbub_error_handler:
+            @C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_error_handler: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_error_handler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libhubbub\capi_b13836d861741391; sourceId := "capi_b13836d861741391"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        hubbub_token_handler:
+            @C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_token_handler: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_token_handler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libhubbub\capi_db07fc46a95ac9f3; sourceId := "capi_db07fc46a95ac9f3"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        hubbub_tree_add_attributes:
+            @C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_tree_add_attributes: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_tree_add_attributes; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libhubbub\capi_945b23eb29aae862; sourceId := "capi_945b23eb29aae862"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        hubbub_tree_append_child:
+            @C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_tree_append_child: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_tree_append_child; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libhubbub\capi_4d5623faf170a0d5; sourceId := "capi_4d5623faf170a0d5"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        hubbub_tree_clone_node:
+            @C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_tree_clone_node: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_tree_clone_node; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libhubbub\capi_41633e340abbdd75; sourceId := "capi_41633e340abbdd75"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        hubbub_tree_complete_script:
+            @C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_tree_complete_script: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_tree_complete_script; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libhubbub\capi_d4da3cd90db7c892; sourceId := "capi_d4da3cd90db7c892"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        hubbub_tree_create_comment:
+            @C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_tree_create_comment: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_tree_create_comment; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libhubbub\capi_58dd279f9c71edcc; sourceId := "capi_58dd279f9c71edcc"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        hubbub_tree_create_doctype:
+            @C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_tree_create_doctype: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_tree_create_doctype; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libhubbub\capi_cde0ad319b8855c3; sourceId := "capi_cde0ad319b8855c3"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        hubbub_tree_create_element:
+            @C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_tree_create_element: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_tree_create_element; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libhubbub\capi_0f4bd33a3acf338a; sourceId := "capi_0f4bd33a3acf338a"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        hubbub_tree_create_text:
+            @C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_tree_create_text: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_tree_create_text; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libhubbub\capi_f1005abf291a0a2b; sourceId := "capi_f1005abf291a0a2b"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        hubbub_tree_encoding_change:
+            @C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_tree_encoding_change: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_tree_encoding_change; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libhubbub\capi_15dad2cc201ddd75; sourceId := "capi_15dad2cc201ddd75"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        hubbub_tree_form_associate:
+            @C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_tree_form_associate: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_tree_form_associate; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libhubbub\capi_e9a41020cd421a7a; sourceId := "capi_e9a41020cd421a7a"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        hubbub_tree_get_parent:
+            @C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_tree_get_parent: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_tree_get_parent; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libhubbub\capi_66eda7dcfb23ee5d; sourceId := "capi_66eda7dcfb23ee5d"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        hubbub_tree_has_children:
+            @C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_tree_has_children: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_tree_has_children; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libhubbub\capi_bea6db75f42d188e; sourceId := "capi_bea6db75f42d188e"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        hubbub_tree_insert_before:
+            @C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_tree_insert_before: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_tree_insert_before; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libhubbub\capi_6f81fbdcbf0e2b57; sourceId := "capi_6f81fbdcbf0e2b57"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        hubbub_tree_ref_node:
+            @C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_tree_ref_node: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_tree_ref_node; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libhubbub\capi_52bf303ddbd8bf82; sourceId := "capi_52bf303ddbd8bf82"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        hubbub_tree_remove_child:
+            @C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_tree_remove_child: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_tree_remove_child; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libhubbub\capi_150d6b02cd3642c7; sourceId := "capi_150d6b02cd3642c7"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        hubbub_tree_reparent_children:
+            @C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_tree_reparent_children: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_tree_reparent_children; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libhubbub\capi_f3ec49d78a23c826; sourceId := "capi_f3ec49d78a23c826"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        hubbub_tree_set_quirks_mode:
+            @C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_tree_set_quirks_mode: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_tree_set_quirks_mode; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libhubbub\capi_2451f17dae54b8ed; sourceId := "capi_2451f17dae54b8ed"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        hubbub_tree_unref_node:
+            @C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_tree_unref_node: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libhubbub\Callbacks\hubbub_tree_unref_node; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libhubbub\capi_ef2c32d447551511; sourceId := "capi_ef2c32d447551511"; context := context; owner := owner; lifetime := lifetime)
+
+C99CallbackBuilderSignatures_netsurf_extra_libhubbub:
+    Callbacks:
+        hubbub_error_handler :: C99CallbackAdapters_netsurf_extra_libhubbub\Callbacks\hubbub_error_handler
+        hubbub_token_handler :: C99CallbackAdapters_netsurf_extra_libhubbub\Callbacks\hubbub_token_handler
+        hubbub_tree_add_attributes :: C99CallbackAdapters_netsurf_extra_libhubbub\Callbacks\hubbub_tree_add_attributes
+        hubbub_tree_append_child :: C99CallbackAdapters_netsurf_extra_libhubbub\Callbacks\hubbub_tree_append_child
+        hubbub_tree_clone_node :: C99CallbackAdapters_netsurf_extra_libhubbub\Callbacks\hubbub_tree_clone_node
+        hubbub_tree_complete_script :: C99CallbackAdapters_netsurf_extra_libhubbub\Callbacks\hubbub_tree_complete_script
+        hubbub_tree_create_comment :: C99CallbackAdapters_netsurf_extra_libhubbub\Callbacks\hubbub_tree_create_comment
+        hubbub_tree_create_doctype :: C99CallbackAdapters_netsurf_extra_libhubbub\Callbacks\hubbub_tree_create_doctype
+        hubbub_tree_create_element :: C99CallbackAdapters_netsurf_extra_libhubbub\Callbacks\hubbub_tree_create_element
+        hubbub_tree_create_text :: C99CallbackAdapters_netsurf_extra_libhubbub\Callbacks\hubbub_tree_create_text
+        hubbub_tree_encoding_change :: C99CallbackAdapters_netsurf_extra_libhubbub\Callbacks\hubbub_tree_encoding_change
+        hubbub_tree_form_associate :: C99CallbackAdapters_netsurf_extra_libhubbub\Callbacks\hubbub_tree_form_associate
+        hubbub_tree_get_parent :: C99CallbackAdapters_netsurf_extra_libhubbub\Callbacks\hubbub_tree_get_parent
+        hubbub_tree_has_children :: C99CallbackAdapters_netsurf_extra_libhubbub\Callbacks\hubbub_tree_has_children
+        hubbub_tree_insert_before :: C99CallbackAdapters_netsurf_extra_libhubbub\Callbacks\hubbub_tree_insert_before
+        hubbub_tree_ref_node :: C99CallbackAdapters_netsurf_extra_libhubbub\Callbacks\hubbub_tree_ref_node
+        hubbub_tree_remove_child :: C99CallbackAdapters_netsurf_extra_libhubbub\Callbacks\hubbub_tree_remove_child
+        hubbub_tree_reparent_children :: C99CallbackAdapters_netsurf_extra_libhubbub\Callbacks\hubbub_tree_reparent_children
+        hubbub_tree_set_quirks_mode :: C99CallbackAdapters_netsurf_extra_libhubbub\Callbacks\hubbub_tree_set_quirks_mode
+        hubbub_tree_unref_node :: C99CallbackAdapters_netsurf_extra_libhubbub\Callbacks\hubbub_tree_unref_node

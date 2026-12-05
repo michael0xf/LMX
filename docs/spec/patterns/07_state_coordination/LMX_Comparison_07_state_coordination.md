@@ -1,19 +1,19 @@
 # Координация состояния: Message и общая память
 
-Редакция 29 ноября 2026 года. Полные размеры листингов.
+Редакция 5 декабря 2026 года. Полные размеры листингов.
 
 ## Координация состояния: Message и общая память
 
 ### Сравнения
 
-| ID | Паттерн | LMX | Java | Rust | Граница |
-| ---: | --- | ---: | ---: | ---: | --- |
-| 065 | [Read-Write Lock](065_read_write_lock_comparision.md) | 107 / 9 | 348 / 14 | 239 / 10 | Протокол и порты |
-| 066 | [Double-Checked Locking](066_double_checked_locking_comparision.md) | 117 / 10 | 292 / 15 | 179 / 8 | Протокол и порты |
-| 067 | [Guarded Suspension](067_guarded_suspension_comparision.md) | 273 / 19 | 208 / 11 | 386 / 14 | Протокол и порты |
-| 068 | [Balking](068_balking_comparision.md) | 106 / 11 | 211 / 6 | 296 / 9 | Протокол и порты |
-| 069 | [Thread-Local Storage](069_thread_local_storage_comparision.md) | 70 / 6 | 202 / 7 | 157 / 5 | Протокол и порты |
-| 070 | [Monitor Object](070_monitor_object_comparision.md) | 143 / 11 | 184 / 8 | 299 / 11 | Протокол и порты |
+| ID | Сценарий | LMX | Java | Rust | Слой |
+| --- | --- | --- | --- | --- | --- |
+| 065 | Read-Write Lock | <span style="color:#176233"><u>107</u></span> | 348 | 239 | Сценарий |
+| 066 | Double-Checked Locking | <span style="color:#176233"><u>117</u></span> | 292 | 179 | Сценарий |
+| 067 | Guarded Suspension | 253 | <span style="color:#176233"><u>208</u></span> | 386 | Сценарий |
+| 068 | Balking | <span style="color:#176233"><u>106</u></span> | 211 | 296 | Сценарий |
+| 069 | Thread-Local Storage | <span style="color:#176233"><u>70</u></span> | 202 | 157 | Сценарий |
+| 070 | Monitor Object | <span style="color:#176233"><u>143</u></span> | 184 | 299 | Сценарий |
 
 Java показывает мониторы, volatile и TLS; Rust — Mutex/RwLock, OnceLock и безопасные области доступа. Они делают видимыми свойства, которые у LMX заменяются владением Message, а не исчезают бесплатно.
 

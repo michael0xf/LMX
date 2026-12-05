@@ -55,7 +55,6 @@ FxArrayRevisionFixedReplaceRange:
 FxArrayRevisionFixedSizeChange:
     @[]int: target
     @[]int: replacement
-    required: target replacement
     run:
         throws: copy(@FxThrows\mutation)
         FxSeqReplaceRange\replaceRange(target; 1; 1; replacement)
@@ -65,7 +64,6 @@ FxArrayRevisionFixedSizeChange:
 FxArrayRevisionLengthMismatch:
     @[]int: target
     @[]int: source
-    required: target source
     run:
         target := \source
 

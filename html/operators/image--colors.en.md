@@ -10,14 +10,14 @@ Group: `image`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_stb.lm3) | Image loading and processing, fonts, geometry and utility containers. |
-| cute_png | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3) | PNG processing and DEFLATE decompression. |
-| LodePNG | [Help](../../docs/core_catalog/bindings/graphics_lodepng.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_lodepng.lm3) | LodePNG handles PNG compression, decompression and explicit input/output color modes. |
-| NanoJPEG | [Help](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_nanojpeg.lm3) | Decode baseline JPEG images into library-owned buffers; the retained decoder keeps one global image state. |
-| Olive.c | [Help](../../docs/core_catalog/bindings/graphics_olive.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_olive.lm3) | Draw into caller-owned pixel canvases with explicit width, height and row stride. |
-| tPNG | [Help](../../docs/core_catalog/bindings/graphics_tpng.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_tpng.lm3) | Decode a PNG byte buffer into allocated RGBA pixels with explicit width and height outputs. |
-| libwebp | [Help](../../docs/core_catalog/bindings/media_libwebp.help.lmx) | [Adapters](../../docs/core_catalog/bindings/media_libwebp.lm3) | WebP encoding and decoding, color conversion and animation containers. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L92943) | Image loading and processing, fonts, geometry and utility containers. |
+| cute_png | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2669) | PNG processing and DEFLATE decompression. |
+| LodePNG | [Help](../../docs/core_catalog/bindings/graphics_lodepng.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L87221) | LodePNG handles PNG compression, decompression and explicit input/output color modes. |
+| NanoJPEG | [Help](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L88885) | Decode baseline JPEG images into library-owned buffers; the retained decoder keeps one global image state. |
+| Olive.c | [Help](../../docs/core_catalog/bindings/graphics_olive.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L89024) | Draw into caller-owned pixel canvases with explicit width, height and row stride. |
+| tPNG | [Help](../../docs/core_catalog/bindings/graphics_tpng.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L100597) | Decode a PNG byte buffer into allocated RGBA pixels with explicit width and height outputs. |
+| libwebp | [Help](../../docs/core_catalog/bindings/media_libwebp.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L84154) | WebP encoding and decoding, color conversion and animation containers. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L90609) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 <a id="purpose-colors"></a>
 ## Colors, palettes and pixel formats
@@ -43,17 +43,17 @@ Red:
 | `colors`, `firstcolor`, `ncolors` | Color array, first modified index and number of colors to write. |
 | `r`, `g`, `b`, `a` | A color or its components. Separate channels and packed colors use the representation specified by the method signature. |
 
-- [`image\SDL_CreatePalette`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L44791) — Create a palette structure with the specified number of color entries.
-- [`image\SDL_CreateSurfacePalette`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L44959) — Create a palette and associate it with a surface.
-- [`image\SDL_DestroyPalette`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45331) — Free a palette created with SDL_CreatePalette().
-- [`image\SDL_GetSurfacePalette`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L49957) — Get the palette used by a surface.
-- [`image\SDL_SetPaletteColors`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L54834) — Set a range of colors in a palette.
-- [`image\SDL_SetSurfacePalette`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55165) — Set the palette used by a surface.
-- [`image\cp_depallete_indexed_image`](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3#L170)
-- [`image\lodepng_has_palette_alpha`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1439)
-- [`image\lodepng_is_palette_type`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1574)
-- [`image\lodepng_palette_add`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1600)
-- [`image\lodepng_palette_clear`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1616)
+- [`image\CreatePalette`](../../docs/core_catalog/bindings/image.lm2#L100640) — Create a palette structure with the specified number of color entries.
+- [`image\CreateSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L100643) — Create a palette and associate it with a surface.
+- [`image\DestroyPalette`](../../docs/core_catalog/bindings/image.lm2#L100644) — Free a palette created with SDL_CreatePalette().
+- [`image\GetSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L100671) — Get the palette used by a surface.
+- [`image\SetPaletteColors`](../../docs/core_catalog/bindings/image.lm2#L100705) — Set a range of colors in a palette.
+- [`image\SetSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L100712) — Set the palette used by a surface.
+- [`image\cp_depallete_indexed_image`](../../docs/core_catalog/bindings/image.lm2#L100875)
+- [`image\lodepng_has_palette_alpha`](../../docs/core_catalog/bindings/image.lm2#L100964)
+- [`image\lodepng_is_palette_type`](../../docs/core_catalog/bindings/image.lm2#L100974)
+- [`image\lodepng_palette_add`](../../docs/core_catalog/bindings/image.lm2#L100976)
+- [`image\lodepng_palette_clear`](../../docs/core_catalog/bindings/image.lm2#L100977)
 
 <a id="family-colors-layout"></a>
 ### Channels and pixel formats
@@ -67,17 +67,17 @@ Red:
 | `info`, `color`, `source`, `dest` | Color-mode description; source/dest select the source and destination descriptions when copying. |
 | `w`, `h` | Width and height in pixels. A conversion specifies its input and output dimensions separately. |
 
-- [`image\SDL_GetMasksForPixelFormat`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L48642) — Convert one of the enumerated pixel formats to a bpp value and RGBA masks.
-- [`image\SDL_GetPixelFormatDetails`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L48930) — Create an SDL_PixelFormatDetails structure corresponding to a pixel format.
-- [`image\SDL_GetPixelFormatForMasks`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L48942) — Convert a bpp value and RGBA masks to an enumerated pixel format.
-- [`image\SDL_GetPixelFormatName`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L48970) — Get the human readable name of a pixel format.
-- [`image\lodepng_color_mode_cleanup`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L989)
-- [`image\lodepng_color_mode_copy`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1001)
-- [`image\lodepng_color_mode_init`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1014)
-- [`image\lodepng_color_mode_make`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1026)
-- [`image\lodepng_get_bpp`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1401)
-- [`image\lodepng_get_channels`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1413)
-- [`image\lodepng_get_raw_size`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1425)
+- [`image\GetMasksForPixelFormat`](../../docs/core_catalog/bindings/image.lm2#L100650) — Convert one of the enumerated pixel formats to a bpp value and RGBA masks.
+- [`image\GetPixelFormatDetails`](../../docs/core_catalog/bindings/image.lm2#L100651) — Create an SDL_PixelFormatDetails structure corresponding to a pixel format.
+- [`image\GetPixelFormatForMasks`](../../docs/core_catalog/bindings/image.lm2#L100652) — Convert a bpp value and RGBA masks to an enumerated pixel format.
+- [`image\GetPixelFormatName`](../../docs/core_catalog/bindings/image.lm2#L100653) — Get the human readable name of a pixel format.
+- [`image\lodepng_color_mode_cleanup`](../../docs/core_catalog/bindings/image.lm2#L100933)
+- [`image\lodepng_color_mode_copy`](../../docs/core_catalog/bindings/image.lm2#L100934)
+- [`image\lodepng_color_mode_init`](../../docs/core_catalog/bindings/image.lm2#L100935)
+- [`image\lodepng_color_mode_make`](../../docs/core_catalog/bindings/image.lm2#L100936)
+- [`image\lodepng_get_bpp`](../../docs/core_catalog/bindings/image.lm2#L100961)
+- [`image\lodepng_get_channels`](../../docs/core_catalog/bindings/image.lm2#L100962)
+- [`image\lodepng_get_raw_size`](../../docs/core_catalog/bindings/image.lm2#L100963)
 
 <a id="example-capi_40c443e47b01356f"></a>
 #### Example: `image\lodepng_get_bpp`
@@ -88,12 +88,11 @@ Eight-bit RGBA has 32 bits per pixel.
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_graphics_lodepng\capi_40c443e47b01356f(request := activeRequest)
+            return: image\lodepng\prepared\lodepng_get_bpp(request := activeRequest)
 ```
 
 The prepared request contains these native arguments:
@@ -108,7 +107,7 @@ Conditions of this example:
 
 The example check expects: `32`.
 
-[LMX example](../../docs/core_catalog/bindings/graphics_lodepng.help.lmx#L44) · [LMX test](../../docs/core_catalog/bindings/graphics_lodepng.help.lmx#L61)
+[LMX example](../../docs/core_catalog/bindings/graphics_lodepng.help.lmx#L46) · [LMX test](../../docs/core_catalog/bindings/graphics_lodepng.help.lmx#L62)
 
 <a id="family-colors-convert"></a>
 ### Converting colors
@@ -128,38 +127,38 @@ The example check expects: `32`.
 | `rawSize`, `r_ptr`, `g_ptr`, `b_ptr`, `y_ptr`, `u_ptr`, `v_ptr`, `rgb_stride`, `rgb_step`, `y_stride`, `u_stride`, `v_stride`, `bufferlen` | Input and output storage. RGB/YUV planes are separate; stride is row spacing and rgb_step is spacing between consecutive samples of one channel. |
 | `pixelvalue`, `palette`, `gamma`, `linear`, `flag_true_if_should_convert` | Packed pixel and palette for component extraction, or conversion coefficients and an enable flag. |
 
-- [`image\SDL_ConvertPixels`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L44374) — Copy a block of pixels of one format to another format.
-- [`image\SDL_ConvertPixelsAndColorspace`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L44393) — Copy a block of pixels of one format and colorspace to another format and colorspace.
-- [`image\SDL_ConvertSurface`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L44416) — Copy an existing surface to a new surface of the specified format.
-- [`image\SDL_ConvertSurfaceAndColorspace`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L44429) — Copy an existing surface to a new surface of the specified format and colorspace.
-- [`image\SDL_GetRGB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L49116) — Get RGB values from a pixel in the specified format.
-- [`image\SDL_GetRGBA`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L49133) — Get RGBA values from a pixel in the specified format.
-- [`image\SDL_GetSurfaceAlphaMod`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L49865) — Get the additional alpha value used in blit operations.
-- [`image\SDL_MapRGB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51899) — Map an RGB triple to an opaque pixel value for a given pixel format.
-- [`image\SDL_MapRGBA`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51915) — Map an RGBA quadruple to a pixel value for a given pixel format.
-- [`image\SDL_MapSurfaceRGB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51932) — Map an RGB triple to an opaque pixel value for a surface.
-- [`image\SDL_MapSurfaceRGBA`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51947) — Map an RGBA quadruple to a pixel value for a surface.
-- [`image\SDL_PremultiplyAlpha`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52367) — Premultiply the alpha on a block of pixels.
-- [`image\SDL_PremultiplySurfaceAlpha`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52387) — Premultiply the alpha in a surface.
-- [`image\SDL_SetSurfaceAlphaMod`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55084) — Set an additional alpha value used in blit operations.
-- [`image\SharpYuvComputeConversionMatrix`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1333)
-- [`image\SharpYuvConvert`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1346)
-- [`image\SharpYuvConvertWithOptions`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1373)
-- [`image\SharpYuvGetConversionMatrix`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1400)
-- [`image\SharpYuvGetVersion`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1301)
-- [`image\SharpYuvOptionsInit`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1412)
-- [`image\SharpYuvOptionsInitInternal`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1425)
-- [`image\cp_premultiply`](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3#L327)
-- [`image\lodepng_can_have_alpha`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L723)
-- [`image\lodepng_convert`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1079)
-- [`image\lodepng_is_alpha_type`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1550)
-- [`image\stbi_convert_iphone_png_to_rgb`](../../docs/core_catalog/bindings/base_stb.lm3#L3370)
-- [`image\stbi_convert_wchar_to_utf8`](../../docs/core_catalog/bindings/base_stb.lm3#L3394)
-- [`image\stbi_hdr_to_ldr_gamma`](../../docs/core_catalog/bindings/base_stb.lm3#L3431)
-- [`image\stbi_ldr_to_hdr_gamma`](../../docs/core_catalog/bindings/base_stb.lm3#L3679)
-- [`image\stbvox_get_fragment_shader_alpha_only`](../../docs/core_catalog/bindings/base_stb.lm3#L6350)
-- [`image\tpng_get_rgba`](../../docs/core_catalog/bindings/graphics_tpng.lm3#L18)
-- [`image\stbi_convert_iphone_png_to_rgb_thread`](../../docs/core_catalog/bindings/base_stb.lm3#L3382)
+- [`image\ConvertPixels`](../../docs/core_catalog/bindings/image.lm2#L100636) — Copy a block of pixels of one format to another format.
+- [`image\ConvertPixelsAndColorspace`](../../docs/core_catalog/bindings/image.lm2#L100637) — Copy a block of pixels of one format and colorspace to another format and colorspace.
+- [`image\ConvertSurface`](../../docs/core_catalog/bindings/image.lm2#L100638) — Copy an existing surface to a new surface of the specified format.
+- [`image\ConvertSurfaceAndColorspace`](../../docs/core_catalog/bindings/image.lm2#L100639) — Copy an existing surface to a new surface of the specified format and colorspace.
+- [`image\GetRGB`](../../docs/core_catalog/bindings/image.lm2#L100654) — Get RGB values from a pixel in the specified format.
+- [`image\GetRGBA`](../../docs/core_catalog/bindings/image.lm2#L100655) — Get RGBA values from a pixel in the specified format.
+- [`image\GetSurfaceAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L100664) — Get the additional alpha value used in blit operations.
+- [`image\MapRGB`](../../docs/core_catalog/bindings/image.lm2#L100682) — Map an RGB triple to an opaque pixel value for a given pixel format.
+- [`image\MapRGBA`](../../docs/core_catalog/bindings/image.lm2#L100683) — Map an RGBA quadruple to a pixel value for a given pixel format.
+- [`image\MapSurfaceRGB`](../../docs/core_catalog/bindings/image.lm2#L100684) — Map an RGB triple to an opaque pixel value for a surface.
+- [`image\MapSurfaceRGBA`](../../docs/core_catalog/bindings/image.lm2#L100685) — Map an RGBA quadruple to a pixel value for a surface.
+- [`image\PremultiplyAlpha`](../../docs/core_catalog/bindings/image.lm2#L100688) — Premultiply the alpha on a block of pixels.
+- [`image\PremultiplySurfaceAlpha`](../../docs/core_catalog/bindings/image.lm2#L100689) — Premultiply the alpha in a surface.
+- [`image\SetSurfaceAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L100706) — Set an additional alpha value used in blit operations.
+- [`image\SharpYuvComputeConversionMatrix`](../../docs/core_catalog/bindings/image.lm2#L100714)
+- [`image\SharpYuvConvert`](../../docs/core_catalog/bindings/image.lm2#L100715)
+- [`image\SharpYuvConvertWithOptions`](../../docs/core_catalog/bindings/image.lm2#L100716)
+- [`image\SharpYuvGetConversionMatrix`](../../docs/core_catalog/bindings/image.lm2#L100717)
+- [`image\SharpYuvGetVersion`](../../docs/core_catalog/bindings/image.lm2#L100718)
+- [`image\SharpYuvOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L100719)
+- [`image\SharpYuvOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L100720)
+- [`image\cp_premultiply`](../../docs/core_catalog/bindings/image.lm2#L100887)
+- [`image\lodepng_can_have_alpha`](../../docs/core_catalog/bindings/image.lm2#L100912)
+- [`image\lodepng_convert`](../../docs/core_catalog/bindings/image.lm2#L100940)
+- [`image\lodepng_is_alpha_type`](../../docs/core_catalog/bindings/image.lm2#L100972)
+- [`image\stbi_convert_iphone_png_to_rgb`](../../docs/core_catalog/bindings/image.lm2#L101141)
+- [`image\stbi_convert_wchar_to_utf8`](../../docs/core_catalog/bindings/image.lm2#L101143)
+- [`image\stbi_hdr_to_ldr_gamma`](../../docs/core_catalog/bindings/image.lm2#L101146)
+- [`image\stbi_ldr_to_hdr_gamma`](../../docs/core_catalog/bindings/image.lm2#L101165)
+- [`image\stbvox_get_fragment_shader_alpha_only`](../../docs/core_catalog/bindings/image.lm2#L101266)
+- [`image\tpng_get_rgba`](../../docs/core_catalog/bindings/image.lm2#L101281)
+- [`image\stbi_convert_iphone_png_to_rgb_thread`](../../docs/core_catalog/bindings/image.lm2#L101142)
 
 <a id="example-capi_fccffc9fb2add23b"></a>
 #### Example: `image\tpng_get_rgba`
@@ -170,12 +169,11 @@ Reject an 8-byte zero signature and reset both output dimensions to zero.
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_graphics_tpng\capi_fccffc9fb2add23b(request := activeRequest)
+            return: image\tpng\prepared\tpng_get_rgba(request := activeRequest)
 ```
 
 The prepared request contains these native arguments:
@@ -189,7 +187,7 @@ The prepared request contains these native arguments:
 
 The example check expects: `1`.
 
-[LMX example](../../docs/core_catalog/bindings/graphics_tpng.help.lmx#L60) · [LMX test](../../docs/core_catalog/bindings/graphics_tpng.help.lmx#L92)
+[LMX example](../../docs/core_catalog/bindings/graphics_tpng.help.lmx#L62) · [LMX test](../../docs/core_catalog/bindings/graphics_tpng.help.lmx#L93)
 
 <a id="family-colors-surface-color"></a>
 ### Surface color keys and settings
@@ -203,13 +201,13 @@ The example check expects: `1`.
 | `key`, `enabled` | Color key and its enable flag: pixels of that color are skipped during blitting. |
 | `colorspace` | Surface color-space identifier. |
 
-- [`image\SDL_GetSurfaceColorKey`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L49904) — Get the color key (transparent pixel) for a surface.
-- [`image\SDL_GetSurfaceColorMod`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L49917) — Get the additional color value multiplied into blit operations.
-- [`image\SDL_GetSurfaceColorspace`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L49932) — Get the colorspace used by a surface.
-- [`image\SDL_SetSurfaceColorKey`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55123) — Set the color key (transparent pixel) in a surface.
-- [`image\SDL_SetSurfaceColorMod`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55137) — Set an additional color value multiplied into blit operations.
-- [`image\SDL_SetSurfaceColorspace`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55152) — Set the colorspace used by a surface.
-- [`image\SDL_SurfaceHasColorKey`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L56173)
+- [`image\GetSurfaceColorKey`](../../docs/core_catalog/bindings/image.lm2#L100667) — Get the color key (transparent pixel) for a surface.
+- [`image\GetSurfaceColorMod`](../../docs/core_catalog/bindings/image.lm2#L100668) — Get the additional color value multiplied into blit operations.
+- [`image\GetSurfaceColorspace`](../../docs/core_catalog/bindings/image.lm2#L100669) — Get the colorspace used by a surface.
+- [`image\SetSurfaceColorKey`](../../docs/core_catalog/bindings/image.lm2#L100709) — Set the color key (transparent pixel) in a surface.
+- [`image\SetSurfaceColorMod`](../../docs/core_catalog/bindings/image.lm2#L100710) — Set an additional color value multiplied into blit operations.
+- [`image\SetSurfaceColorspace`](../../docs/core_catalog/bindings/image.lm2#L100711) — Set the colorspace used by a surface.
+- [`image\SurfaceHasColorKey`](../../docs/core_catalog/bindings/image.lm2#L100723)
 
 <a id="family-colors-statistics"></a>
 ### Color composition and image statistics
@@ -222,10 +220,10 @@ The example check expects: `1`.
 | `info`, `mode_in` | Color-mode description used to read pixels or test a color type. |
 | `stats` | Mutable color statistics accumulated while analyzing the image. |
 
-- [`image\lodepng_color_stats_init`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1039)
-- [`image\lodepng_compute_color_stats`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1063)
-- [`image\njIsColor`](../../docs/core_catalog/bindings/graphics_nanojpeg.lm3#L160)
-- [`image\lodepng_is_greyscale_type`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1562)
+- [`image\lodepng_color_stats_init`](../../docs/core_catalog/bindings/image.lm2#L100937)
+- [`image\lodepng_compute_color_stats`](../../docs/core_catalog/bindings/image.lm2#L100939)
+- [`image\njIsColor`](../../docs/core_catalog/bindings/image.lm2#L101000)
+- [`image\lodepng_is_greyscale_type`](../../docs/core_catalog/bindings/image.lm2#L100973)
 
 <a id="family-colors-blend"></a>
 ### Color blending
@@ -237,6 +235,6 @@ The example check expects: `1`.
 | `c1` | Address of the packed color to modify; blending writes its result here. |
 | `c2` | Overlay color including its alpha. |
 
-- [`image\olivec_blend_color`](../../docs/core_catalog/bindings/graphics_olive.lm3#L238)
+- [`image\olivec_blend_color`](../../docs/core_catalog/bindings/image.lm2#L101016)
 
 [All operator groups](../operators.en.md) · [Images](image.en.md)

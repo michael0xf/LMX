@@ -1,0 +1,19 @@
+# Typed LMX callback adapters; identical complete DATA is shared.
+# Native registration requires the admitted provider; this is not a C trampoline.
+
+C99CallbackAdapters_netsurf_extra_libparserutils:
+    Callbacks:
+        parserutils_charset_detect_func:
+            @C99Signatures_netsurf_extra_libparserutils\Callbacks\parserutils_charset_detect_func: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libparserutils\Callbacks\parserutils_charset_detect_func; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libparserutils\capi_edc08138655d3750; sourceId := "capi_edc08138655d3750"; context := context; owner := owner; lifetime := lifetime)
+
+C99CallbackBuilderSignatures_netsurf_extra_libparserutils:
+    Callbacks:
+        parserutils_charset_detect_func :: C99CallbackAdapters_netsurf_extra_libparserutils\Callbacks\parserutils_charset_detect_func

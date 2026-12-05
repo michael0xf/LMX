@@ -3,7 +3,6 @@
 PythonMathDemo:
     @PythonGateContext: context
     @PythonSession: session
-    required: context session
     return: i64
     run:
         throws: copy(PythonBridgeThrows)
@@ -35,7 +34,6 @@ PythonMathDemo:
 PythonDirectExample:
     @PythonGateContext: context
     @PythonSession: session
-    required: context session
     return: i64
     run:
         throws: copy(PythonBridgeThrows)

@@ -1,6 +1,8 @@
 # netsurf_extra:libparserutils
 
-[Первичный LMX-каталог](../catalog/netsurf_extra_libparserutils.lmx) · [Тела LMX](../bindings/netsurf_extra_libparserutils.lm3) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
+[Первичный LMX-каталог](../catalog/netsurf_extra_libparserutils.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
+
+Адаптеры: [text\unicode](../bindings/text.lm2#L11393).
 
 Версия: `0.2.5`.
 Записей: **57**; кандидатов вызова: **55**; scalar prototypes: **0**.
@@ -21,4 +23,4 @@ CMake: `LMX::parserutils`.
 
 ## Типизированные черновики 2026-11-29
 
-[Планы параметров и результата](../adapter_plans/netsurf_extra_libparserutils.lmx) описывают все **57** записи этого компонента. Для **55** кандидатов есть конкретный `c.*` переход; сложные вызовы дополнены именованными типизированными DATA-контекстами. `C99Typed_<capi_id>\invoke` строит точный позиционный запрос и использует прежний `C99Calls_...` без дублирования native-тела. Метаданные callback/template не становятся вызываемыми API. [Договор и воспроизведение](../ADAPTER_DRAFTS_2026-11-29.ru.md). Статус исполнения LMX остаётся **NOT_RUN**.
+[Планы параметров и результата](../adapter_plans/netsurf_extra_libparserutils.lmx) описывают все **57** записи этого компонента. Для **55** кандидатов есть конкретный `c.*` переход; сложные вызовы дополнены именованными типизированными DATA-контекстами. Группированный метод строит точный позиционный запрос и использует библиотечную группу `prepared` без дублирования native-тела. Метаданные callback/template не становятся вызываемыми API. [Договор и воспроизведение](../ADAPTER_DRAFTS_2026-11-29.ru.md). Статус исполнения LMX остаётся **NOT_RUN**.

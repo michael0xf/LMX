@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| mdns | [Справка](../../docs/core_catalog/bindings/network_extra_mdns.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/network_extra_mdns.lm3) | Поиск служб в локальной сети и обработка пакетов Multicast DNS. |
+| mdns | [Справка](../../docs/core_catalog/bindings/network_extra_mdns.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L5639) | Поиск служб в локальной сети и обработка пакетов Multicast DNS. |
 
 ## Содержание
 
@@ -37,23 +37,23 @@
 | `answer`, `authority`, `authority_count`, `additional`, `additional_count`, `query`, `count` | Answer — основная запись ответа; authority/additional — дополнительные массивы с числом элементов. Multiquery получает массив query и число вопросов count. |
 | `callback`, `user_data`, `string_table` | Callback получает разобранные записи и user_data. String_table хранит позиции уже записанных DNS-имён для сжатия ссылками. |
 
-- [`net\discovery\mdns_answer_add_question_unicast`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L424)
-- [`net\discovery\mdns_answer_add_record`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L442)
-- [`net\discovery\mdns_answer_add_record_header`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L458)
-- [`net\discovery\mdns_answer_add_txt_record`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L474)
-- [`net\discovery\mdns_answer_multicast_rclass_ttl`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L506)
-- [`net\discovery\mdns_multiquery_send`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L640)
-- [`net\discovery\mdns_query_answer_multicast`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L681)
-- [`net\discovery\mdns_query_answer_unicast`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L700)
-- [`net\discovery\mdns_query_recv`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L725)
-- [`net\discovery\mdns_query_send`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L742)
-- [`net\discovery\mdns_record_parse_a`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L760)
-- [`net\discovery\mdns_record_parse_aaaa`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L776)
-- [`net\discovery\mdns_record_parse_ptr`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L792)
-- [`net\discovery\mdns_record_parse_srv`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L809)
-- [`net\discovery\mdns_record_parse_txt`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L826)
-- [`net\discovery\mdns_record_update_rclass_ttl`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L843)
-- [`net\discovery\mdns_records_parse`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L857)
+- [`net\discovery\mdns_answer_add_question_unicast`](../../docs/core_catalog/bindings/net.lm2#L6669)
+- [`net\discovery\mdns_answer_add_record`](../../docs/core_catalog/bindings/net.lm2#L6670)
+- [`net\discovery\mdns_answer_add_record_header`](../../docs/core_catalog/bindings/net.lm2#L6671)
+- [`net\discovery\mdns_answer_add_txt_record`](../../docs/core_catalog/bindings/net.lm2#L6672)
+- [`net\discovery\mdns_answer_multicast_rclass_ttl`](../../docs/core_catalog/bindings/net.lm2#L6674)
+- [`net\discovery\mdns_multiquery_send`](../../docs/core_catalog/bindings/net.lm2#L6683)
+- [`net\discovery\mdns_query_answer_multicast`](../../docs/core_catalog/bindings/net.lm2#L6686)
+- [`net\discovery\mdns_query_answer_unicast`](../../docs/core_catalog/bindings/net.lm2#L6687)
+- [`net\discovery\mdns_query_recv`](../../docs/core_catalog/bindings/net.lm2#L6688)
+- [`net\discovery\mdns_query_send`](../../docs/core_catalog/bindings/net.lm2#L6689)
+- [`net\discovery\mdns_record_parse_a`](../../docs/core_catalog/bindings/net.lm2#L6690)
+- [`net\discovery\mdns_record_parse_aaaa`](../../docs/core_catalog/bindings/net.lm2#L6691)
+- [`net\discovery\mdns_record_parse_ptr`](../../docs/core_catalog/bindings/net.lm2#L6692)
+- [`net\discovery\mdns_record_parse_srv`](../../docs/core_catalog/bindings/net.lm2#L6693)
+- [`net\discovery\mdns_record_parse_txt`](../../docs/core_catalog/bindings/net.lm2#L6694)
+- [`net\discovery\mdns_record_update_rclass_ttl`](../../docs/core_catalog/bindings/net.lm2#L6695)
+- [`net\discovery\mdns_records_parse`](../../docs/core_catalog/bindings/net.lm2#L6696)
 
 ### Чтение состояния и параметров
 
@@ -61,7 +61,7 @@
 
 `records` — массив записей ответа, `record_count` — число его элементов; результат сообщает число DNS records, которые формирует этот набор.
 
-- [`net\discovery\mdns_answer_get_record_count`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L493)
+- [`net\discovery\mdns_answer_get_record_count`](../../docs/core_catalog/bindings/net.lm2#L6673)
 
 <a id="purpose-events"></a>
 ## Соединения, события и параметры
@@ -81,27 +81,27 @@
 | `string_table`, `ref_offset`, `first_length`, `total_length` | String_table хранит позиции DNS-имён; ref_offset задаёт ссылку в пакете. First_length и total_length описывают первую метку и оставшееся имя в байтах. |
 | `val` | Htons/htonl записывает val в сетевом порядке в data; ntohs/ntohl читает число из data. |
 
-- [`net\discovery\mdns_announce_multicast`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L405)
-- [`net\discovery\mdns_discovery_recv`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L527)
-- [`net\discovery\mdns_discovery_send`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L543)
-- [`net\discovery\mdns_goodbye_multicast`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L569)
-- [`net\discovery\mdns_htonl`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L588)
-- [`net\discovery\mdns_htons`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L601)
-- [`net\discovery\mdns_multicast_send`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L626)
-- [`net\discovery\mdns_ntohl`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L657)
-- [`net\discovery\mdns_ntohs`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L669)
-- [`net\discovery\mdns_socket_listen`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L891)
-- [`net\discovery\mdns_socket_open_ipv4`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L907)
-- [`net\discovery\mdns_socket_open_ipv6`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L919)
-- [`net\discovery\mdns_string_equal`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L957)
-- [`net\discovery\mdns_string_extract`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L974)
-- [`net\discovery\mdns_string_find`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L990)
-- [`net\discovery\mdns_string_make`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L1005)
-- [`net\discovery\mdns_string_make_ref`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L1022)
-- [`net\discovery\mdns_string_skip`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L1036)
-- [`net\discovery\mdns_string_table_add`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L1050)
-- [`net\discovery\mdns_string_table_find`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L1063)
-- [`net\discovery\mdns_unicast_send`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L1080)
+- [`net\discovery\mdns_announce_multicast`](../../docs/core_catalog/bindings/net.lm2#L6668)
+- [`net\discovery\mdns_discovery_recv`](../../docs/core_catalog/bindings/net.lm2#L6675)
+- [`net\discovery\mdns_discovery_send`](../../docs/core_catalog/bindings/net.lm2#L6676)
+- [`net\discovery\mdns_goodbye_multicast`](../../docs/core_catalog/bindings/net.lm2#L6678)
+- [`net\discovery\mdns_htonl`](../../docs/core_catalog/bindings/net.lm2#L6679)
+- [`net\discovery\mdns_htons`](../../docs/core_catalog/bindings/net.lm2#L6680)
+- [`net\discovery\mdns_multicast_send`](../../docs/core_catalog/bindings/net.lm2#L6682)
+- [`net\discovery\mdns_ntohl`](../../docs/core_catalog/bindings/net.lm2#L6684)
+- [`net\discovery\mdns_ntohs`](../../docs/core_catalog/bindings/net.lm2#L6685)
+- [`net\discovery\mdns_socket_listen`](../../docs/core_catalog/bindings/net.lm2#L6698)
+- [`net\discovery\mdns_socket_open_ipv4`](../../docs/core_catalog/bindings/net.lm2#L6699)
+- [`net\discovery\mdns_socket_open_ipv6`](../../docs/core_catalog/bindings/net.lm2#L6700)
+- [`net\discovery\mdns_string_equal`](../../docs/core_catalog/bindings/net.lm2#L6703)
+- [`net\discovery\mdns_string_extract`](../../docs/core_catalog/bindings/net.lm2#L6704)
+- [`net\discovery\mdns_string_find`](../../docs/core_catalog/bindings/net.lm2#L6705)
+- [`net\discovery\mdns_string_make`](../../docs/core_catalog/bindings/net.lm2#L6706)
+- [`net\discovery\mdns_string_make_ref`](../../docs/core_catalog/bindings/net.lm2#L6707)
+- [`net\discovery\mdns_string_skip`](../../docs/core_catalog/bindings/net.lm2#L6708)
+- [`net\discovery\mdns_string_table_add`](../../docs/core_catalog/bindings/net.lm2#L6709)
+- [`net\discovery\mdns_string_table_find`](../../docs/core_catalog/bindings/net.lm2#L6710)
+- [`net\discovery\mdns_unicast_send`](../../docs/core_catalog/bindings/net.lm2#L6711)
 
 <a id="example-capi_37a84d2fbf02d1ca"></a>
 #### Пример: `net\discovery\mdns_ntohs`
@@ -112,12 +112,11 @@
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_network_extra_mdns\capi_37a84d2fbf02d1ca(request := activeRequest)
+            return: net\discovery\mdns\prepared\mdns_ntohs(request := activeRequest)
 ```
 
 Подготовленный request содержит следующие нативные аргументы:
@@ -132,7 +131,7 @@ Examples:
 
 В проверке примера ожидается: `4660`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/network_extra_mdns.help.lmx#L44) · [Тест на LMX](../../docs/core_catalog/bindings/network_extra_mdns.help.lmx#L61)
+[Пример на LMX](../../docs/core_catalog/bindings/network_extra_mdns.help.lmx#L46) · [Тест на LMX](../../docs/core_catalog/bindings/network_extra_mdns.help.lmx#L62)
 
 
 ### Чтение состояния и параметров
@@ -144,8 +143,8 @@ Examples:
 | `rawdata`, `size`, `offset` | Исходный DNS-пакет, его размер и байтовое смещение следующей метки имени. |
 | `val` | Байт длины/типа метки: is_string_ref проверяет признак сжатой ссылки. |
 
-- [`net\discovery\mdns_get_next_substring`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L555)
-- [`net\discovery\mdns_is_string_ref`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L614)
+- [`net\discovery\mdns_get_next_substring`](../../docs/core_catalog/bindings/net.lm2#L6677)
+- [`net\discovery\mdns_is_string_ref`](../../docs/core_catalog/bindings/net.lm2#L6681)
 
 ### Завершение и освобождение
 
@@ -153,7 +152,7 @@ Examples:
 
 `sock` — mDNS socket, который требуется закрыть.
 
-- [`net\discovery\mdns_socket_close`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L879)
+- [`net\discovery\mdns_socket_close`](../../docs/core_catalog/bindings/net.lm2#L6697)
 
 ### Настройки и обработчики
 
@@ -161,7 +160,7 @@ Examples:
 
 `sock` — открытый socket; `saddr` задаёт локальный IPv4/IPv6 address для настройки mDNS multicast.
 
-- [`net\discovery\mdns_socket_setup_ipv4`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L931)
-- [`net\discovery\mdns_socket_setup_ipv6`](../../docs/core_catalog/bindings/network_extra_mdns.lm3#L944)
+- [`net\discovery\mdns_socket_setup_ipv4`](../../docs/core_catalog/bindings/net.lm2#L6701)
+- [`net\discovery\mdns_socket_setup_ipv6`](../../docs/core_catalog/bindings/net.lm2#L6702)
 
 [Все группы операторов](../operators.ru.md)

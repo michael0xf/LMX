@@ -3,7 +3,7 @@
   "revision": "2026-12-05",
   "scope": "Exact surviving texts from the previous focused cohort, plus current LMX fences selected by explicit whole-document coverage or reviewed code hashes. This revision additionally registers changed Array-storage, main-semantics and TYPE-declaration snippets; separately catalogued example cohorts remain separate. A current block ordinal is a location, never an old fixture identity.",
   "identity_policy": "Exact normalized code bytes; old block numbers never identify a new text.",
-  "baseline_manifest_sha256": "cc322b9623d6cdea7a28e9f2f674a7ac25dca955ea6a7d9d2bfd081612b35023",
+  "baseline_manifest_sha256": "723fee5e3e6448c3f6afb7cbf7c54382bb129e63b4a40b88ceb6a5a794c6def4",
   "history_manifests": [
     {
       "path": "tests/spec_revision_examples/history/manifest_09fb6046cf83b804.json",
@@ -18,6 +18,10 @@
       "sha256": "2c4c0aa1381df91b5a1136bce2c7e960b35ebc1e754f8a363dbf4c9ef45aef5b"
     },
     {
+      "path": "tests/spec_revision_examples/history/manifest_723fee5e3e6448c3.json",
+      "sha256": "723fee5e3e6448c3f6afb7cbf7c54382bb129e63b4a40b88ceb6a5a794c6def4"
+    },
+    {
       "path": "tests/spec_revision_examples/history/manifest_c35e53625452f4d5.json",
       "sha256": "c35e53625452f4d591bccd4d8b4a387a01e7a33696065791962fbb74b880d685"
     },
@@ -27,20 +31,20 @@
     }
   ],
   "source_selection": "tests/spec_revision_examples/source_selection.json",
-  "source_selection_sha256": "f16a9cf0cc68b69c02d8b40d7f6603f1f1e36cb86eb5b7318eec7f842e2fd660",
-  "input_snapshot_sha256": "9cf04da15144547bab896013d1bc22383e890d9decc73fd7132dcdbad7bf527d",
+  "source_selection_sha256": "ea9996789ef00a06402cca1d23aaecff0977bd5a86f6d581d429e0a55656683e",
+  "input_snapshot_sha256": "c12196c70628515d5c46edb610ad1abd108cb670b04a53c0fe982c72e82a9d4b",
   "input_hashes": {
     "docs/spec/ARRAY_STORAGE.en.md": "0aa138b06c6aaa56018f58cc866cd72f187e324e24413b596cae9efabf422eee",
     "docs/spec/ARRAY_STORAGE.ru.md": "a86c6484a471ec3bd7798f7deb86ae6dcbcd67a32693759b9470f36a639b2fca",
-    "docs/spec/CORE.md": "0c8fa1f33a385af419c1eca853474dfbe6fbfe5fdc6328ea07aa23255b2b6cf9",
-    "docs/spec/GENERIC_EQUALITY.md": "413e7b8db5555f80bf47dd2acd6f33d1205c10fa247e10188d6950390282b403",
-    "docs/spec/GENERIC_OPERATIONS.md": "43d3e6cbc4294923c71ebfc9d4ffc9cf5a415dd801f0b91620164611827ad750",
-    "docs/spec/L2_L3_CODING_INSTRUCTION.md": "7fe69819a16090d81dff15319119626339d5867e5442bb0ab4993698f8f6a5c6",
+    "docs/spec/CORE.md": "973e684add1cb00ffad620906bbb139a61323bbbeebb36eea217f3f74c7013e0",
+    "docs/spec/GENERIC_EQUALITY.md": "5ca5f5f8c561fb5df0ebb03bcf00a108a8a9a3221925575fc51e8b5f3e4f216d",
+    "docs/spec/GENERIC_OPERATIONS.md": "0911d3436029ef37732901bd2d24cb1a65b43301c413d4c90c596283b82ba35d",
+    "docs/spec/L2_L3_CODING_INSTRUCTION.md": "8d64ffc5bcd42c9c09bff2e663d1c1d2ef50a4330d2e0fba2f14dea070853b82",
     "docs/spec/LMX_dynamic_binding_revision_2026-11-29.md": "03f89e8fa990392e31d65f1353b7491ca2fcde4d10a719e868098e78cb9f34c8",
-    "docs/spec/LMX_semantics.en.md": "1d7c8332734d42dfa789d6260625404d4b0687ed3a94ccf3fbfb4b1acf16d4de",
-    "docs/spec/LMX_semantics.ru.md": "104eb7947b6927e6a1d91ce13db9a9e516e793c575c8e1f485715e084e5147bc",
-    "docs/spec/MONADIC_OPERATIONS.md": "00054066151d9350ae9b1c67dcd69000810a0bf21e746110e0088b94ae641d71",
-    "docs/spec/TENSOR_EXPRESSIONS.md": "150fc8e4b54f5351460f32a5448fd8fc3948fa1e0a0cd9eb2bfa9079cf14d474",
+    "docs/spec/LMX_semantics.en.md": "409f71b93755fbfc2d58257f0c1e800b1e2998d45c1bf890638864618d30aa81",
+    "docs/spec/LMX_semantics.ru.md": "d585fda82e6730128f24f25640ecb7c9ac485e4b528a842d4d470da5e805e4dd",
+    "docs/spec/MONADIC_OPERATIONS.md": "1b60ab8c689b038b4d86c5403605350e0b23239c228304bfb14d167ce87b1a45",
+    "docs/spec/TENSOR_EXPRESSIONS.md": "d80ed5144d2c52ac70b5e9e163ba8ba15401b6868ad581cada6d50722ea1db79",
     "docs/spec/TYPE_DECLARATION_FORMS.md": "06d0c83e5cf2155949cab95f2d64976897667d889925c6da3519726f818b2d0d"
   },
   "normalization": "Existing audit_merged_catalogue.fenced_blocks: CRLF/CR to LF, exactly one final LF; all other bytes retained.",
@@ -48,7 +52,7 @@
   "extractor_sha256": "e7156d474d9b445fa5ab3df016620b34b14de6ec0379f7c88ff46070f2f84f62",
   "source_places": 36,
   "distinct_fixtures": 30,
-  "retired_fixtures": 19,
+  "retired_fixtures": 32,
   "parser_execution": "NOT_RUN",
   "build_execution": "NOT_RUN",
   "runtime_execution": "NOT_RUN",
@@ -98,10 +102,10 @@
         {
           "doc": "docs/spec/CORE.md",
           "block": 1,
-          "line": 320,
-          "open_line": 319,
-          "close_line": 330,
-          "source_sha256": "0c8fa1f33a385af419c1eca853474dfbe6fbfe5fdc6328ea07aa23255b2b6cf9",
+          "line": 315,
+          "open_line": 314,
+          "close_line": 325,
+          "source_sha256": "973e684add1cb00ffad620906bbb139a61323bbbeebb36eea217f3f74c7013e0",
           "normalized_code_sha256": "acd5a286a290c317ed0d00925fc34f38f5558e5994299052ef35b3c58cb979ee"
         }
       ],
@@ -118,33 +122,6 @@
       "scope_note": "Source synchronization only. Callable TYPE/admission and execution require the ordinary runtime and supplied context."
     },
     {
-      "fixture_kind": "fragment",
-      "ordinary_call": null,
-      "normative_observations": [],
-      "authority": [
-        "docs/spec/GENERIC_EQUALITY.md"
-      ],
-      "required_context": "Prepared declarations and the documented dependencies are required. This newly registered text has no inferred runtime result.",
-      "scope_note": "New source identity; parser/build/runtime NOT_RUN. No prior verdict or observation was transferred.",
-      "parser_execution": "NOT_RUN",
-      "build_execution": "NOT_RUN",
-      "runtime_execution": "NOT_RUN",
-      "id": "GENERIC_EQUALITY.s3bb8915410dc6b8a",
-      "sha256": "3bb8915410dc6b8ad17ef60f57a898ab113edb6d5a67e15339082a9ef7835aee",
-      "source": "tests/spec_revision_examples/src/GENERIC_EQUALITY.s3bb8915410dc6b8a.lm3",
-      "origins": [
-        {
-          "doc": "docs/spec/GENERIC_EQUALITY.md",
-          "block": 2,
-          "line": 91,
-          "open_line": 90,
-          "close_line": 123,
-          "source_sha256": "413e7b8db5555f80bf47dd2acd6f33d1205c10fa247e10188d6950390282b403",
-          "normalized_code_sha256": "3bb8915410dc6b8ad17ef60f57a898ab113edb6d5a67e15339082a9ef7835aee"
-        }
-      ]
-    },
-    {
       "fixture_kind": "implementation_listing",
       "ordinary_call": null,
       "normative_observations": [],
@@ -156,18 +133,45 @@
       "parser_execution": "NOT_RUN",
       "build_execution": "NOT_RUN",
       "runtime_execution": "NOT_RUN",
-      "id": "GENERIC_EQUALITY.s983eb6f07cf70634",
-      "sha256": "983eb6f07cf706342c906bc686308f503fa61d164825b6b62f3433b0b5fd3258",
-      "source": "tests/spec_revision_examples/src/GENERIC_EQUALITY.s983eb6f07cf70634.lm3",
+      "id": "GENERIC_EQUALITY.s05c8fc6f99e43d37",
+      "sha256": "05c8fc6f99e43d379576c74acc7061a8f13bc887374288ce25991209b0fe56ec",
+      "source": "tests/spec_revision_examples/src/GENERIC_EQUALITY.s05c8fc6f99e43d37.lm3",
       "origins": [
         {
           "doc": "docs/spec/GENERIC_EQUALITY.md",
           "block": 1,
           "line": 41,
           "open_line": 40,
-          "close_line": 68,
-          "source_sha256": "413e7b8db5555f80bf47dd2acd6f33d1205c10fa247e10188d6950390282b403",
-          "normalized_code_sha256": "983eb6f07cf706342c906bc686308f503fa61d164825b6b62f3433b0b5fd3258"
+          "close_line": 67,
+          "source_sha256": "5ca5f5f8c561fb5df0ebb03bcf00a108a8a9a3221925575fc51e8b5f3e4f216d",
+          "normalized_code_sha256": "05c8fc6f99e43d379576c74acc7061a8f13bc887374288ce25991209b0fe56ec"
+        }
+      ]
+    },
+    {
+      "fixture_kind": "fragment",
+      "ordinary_call": null,
+      "normative_observations": [],
+      "authority": [
+        "docs/spec/GENERIC_EQUALITY.md"
+      ],
+      "required_context": "Prepared declarations and the documented dependencies are required. This newly registered text has no inferred runtime result.",
+      "scope_note": "New source identity; parser/build/runtime NOT_RUN. No prior verdict or observation was transferred.",
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "id": "GENERIC_EQUALITY.sdbb95dfb0a7220de",
+      "sha256": "dbb95dfb0a7220defa69fb12c40d606a8de7d5177751a82be8b685ed82b7ce05",
+      "source": "tests/spec_revision_examples/src/GENERIC_EQUALITY.sdbb95dfb0a7220de.lm3",
+      "origins": [
+        {
+          "doc": "docs/spec/GENERIC_EQUALITY.md",
+          "block": 2,
+          "line": 90,
+          "open_line": 89,
+          "close_line": 121,
+          "source_sha256": "5ca5f5f8c561fb5df0ebb03bcf00a108a8a9a3221925575fc51e8b5f3e4f216d",
+          "normalized_code_sha256": "dbb95dfb0a7220defa69fb12c40d606a8de7d5177751a82be8b685ed82b7ce05"
         }
       ]
     },
@@ -190,38 +194,11 @@
         {
           "doc": "docs/spec/GENERIC_EQUALITY.md",
           "block": 3,
-          "line": 132,
-          "open_line": 131,
-          "close_line": 145,
-          "source_sha256": "413e7b8db5555f80bf47dd2acd6f33d1205c10fa247e10188d6950390282b403",
+          "line": 130,
+          "open_line": 129,
+          "close_line": 143,
+          "source_sha256": "5ca5f5f8c561fb5df0ebb03bcf00a108a8a9a3221925575fc51e8b5f3e4f216d",
           "normalized_code_sha256": "df93c5df4c16cee3d1e234cfdd2c638682cfcbc5c8ea20bd3c88913e0a39548d"
-        }
-      ]
-    },
-    {
-      "fixture_kind": "fragment",
-      "ordinary_call": null,
-      "normative_observations": [],
-      "authority": [
-        "docs/spec/GENERIC_OPERATIONS.md"
-      ],
-      "required_context": "Prepared declarations and the documented dependencies are required. This newly registered text has no inferred runtime result.",
-      "scope_note": "New source identity; parser/build/runtime NOT_RUN. No prior verdict or observation was transferred.",
-      "parser_execution": "NOT_RUN",
-      "build_execution": "NOT_RUN",
-      "runtime_execution": "NOT_RUN",
-      "id": "GENERIC_OPERATIONS.s1c7ec56d8c277f23",
-      "sha256": "1c7ec56d8c277f231cdf1ca3588f99b9ea1cbd8f275cb45d3bc3bdc7611b1cc0",
-      "source": "tests/spec_revision_examples/src/GENERIC_OPERATIONS.s1c7ec56d8c277f23.lm3",
-      "origins": [
-        {
-          "doc": "docs/spec/GENERIC_OPERATIONS.md",
-          "block": 6,
-          "line": 336,
-          "open_line": 335,
-          "close_line": 434,
-          "source_sha256": "43d3e6cbc4294923c71ebfc9d4ffc9cf5a415dd801f0b91620164611827ad750",
-          "normalized_code_sha256": "1c7ec56d8c277f231cdf1ca3588f99b9ea1cbd8f275cb45d3bc3bdc7611b1cc0"
         }
       ]
     },
@@ -244,11 +221,38 @@
         {
           "doc": "docs/spec/GENERIC_OPERATIONS.md",
           "block": 11,
-          "line": 627,
-          "open_line": 626,
-          "close_line": 630,
-          "source_sha256": "43d3e6cbc4294923c71ebfc9d4ffc9cf5a415dd801f0b91620164611827ad750",
+          "line": 611,
+          "open_line": 610,
+          "close_line": 614,
+          "source_sha256": "0911d3436029ef37732901bd2d24cb1a65b43301c413d4c90c596283b82ba35d",
           "normalized_code_sha256": "252ee6917e8e2e53dd67a40e8cbed79d07184989064b07f07cea8cba695afd5a"
+        }
+      ]
+    },
+    {
+      "fixture_kind": "fragment",
+      "ordinary_call": null,
+      "normative_observations": [],
+      "authority": [
+        "docs/spec/GENERIC_OPERATIONS.md"
+      ],
+      "required_context": "Prepared declarations and the documented dependencies are required. This newly registered text has no inferred runtime result.",
+      "scope_note": "New source identity; parser/build/runtime NOT_RUN. No prior verdict or observation was transferred.",
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "id": "GENERIC_OPERATIONS.s2c3f3890092d1e94",
+      "sha256": "2c3f3890092d1e9491f7a03fc3c3ca0a79c7239cabc14fa963a4dfdf8ae2c526",
+      "source": "tests/spec_revision_examples/src/GENERIC_OPERATIONS.s2c3f3890092d1e94.lm3",
+      "origins": [
+        {
+          "doc": "docs/spec/GENERIC_OPERATIONS.md",
+          "block": 5,
+          "line": 277,
+          "open_line": 276,
+          "close_line": 311,
+          "source_sha256": "0911d3436029ef37732901bd2d24cb1a65b43301c413d4c90c596283b82ba35d",
+          "normalized_code_sha256": "2c3f3890092d1e9491f7a03fc3c3ca0a79c7239cabc14fa963a4dfdf8ae2c526"
         }
       ]
     },
@@ -271,10 +275,10 @@
         {
           "doc": "docs/spec/GENERIC_OPERATIONS.md",
           "block": 13,
-          "line": 782,
-          "open_line": 781,
-          "close_line": 791,
-          "source_sha256": "43d3e6cbc4294923c71ebfc9d4ffc9cf5a415dd801f0b91620164611827ad750",
+          "line": 765,
+          "open_line": 764,
+          "close_line": 774,
+          "source_sha256": "0911d3436029ef37732901bd2d24cb1a65b43301c413d4c90c596283b82ba35d",
           "normalized_code_sha256": "306e5c80e18acecf81dcd6e7b2be6592e8c38ec2c79db5e0fb74fb7998be87a3"
         }
       ]
@@ -291,99 +295,18 @@
       "parser_execution": "NOT_RUN",
       "build_execution": "NOT_RUN",
       "runtime_execution": "NOT_RUN",
-      "id": "GENERIC_OPERATIONS.s3488659e0bb6c445",
-      "sha256": "3488659e0bb6c445f20feb8e41ec584abc7f2ab61b148ea6170010800589d02f",
-      "source": "tests/spec_revision_examples/src/GENERIC_OPERATIONS.s3488659e0bb6c445.lm3",
+      "id": "GENERIC_OPERATIONS.s4003df18ea1609c3",
+      "sha256": "4003df18ea1609c3debd84705bcece2340202ba8289e3781b8e94d3714808d90",
+      "source": "tests/spec_revision_examples/src/GENERIC_OPERATIONS.s4003df18ea1609c3.lm3",
       "origins": [
         {
           "doc": "docs/spec/GENERIC_OPERATIONS.md",
-          "block": 7,
-          "line": 447,
-          "open_line": 446,
-          "close_line": 474,
-          "source_sha256": "43d3e6cbc4294923c71ebfc9d4ffc9cf5a415dd801f0b91620164611827ad750",
-          "normalized_code_sha256": "3488659e0bb6c445f20feb8e41ec584abc7f2ab61b148ea6170010800589d02f"
-        }
-      ]
-    },
-    {
-      "fixture_kind": "fragment",
-      "ordinary_call": null,
-      "normative_observations": [],
-      "authority": [
-        "docs/spec/GENERIC_OPERATIONS.md"
-      ],
-      "required_context": "Prepared declarations and the documented dependencies are required. This newly registered text has no inferred runtime result.",
-      "scope_note": "New source identity; parser/build/runtime NOT_RUN. No prior verdict or observation was transferred.",
-      "parser_execution": "NOT_RUN",
-      "build_execution": "NOT_RUN",
-      "runtime_execution": "NOT_RUN",
-      "id": "GENERIC_OPERATIONS.s4c07c48d4ae3cc00",
-      "sha256": "4c07c48d4ae3cc001599b8e5fc8635cfcd8c893d19c78b7dd8a61c5ef587cc76",
-      "source": "tests/spec_revision_examples/src/GENERIC_OPERATIONS.s4c07c48d4ae3cc00.lm3",
-      "origins": [
-        {
-          "doc": "docs/spec/GENERIC_OPERATIONS.md",
-          "block": 5,
-          "line": 280,
-          "open_line": 279,
-          "close_line": 315,
-          "source_sha256": "43d3e6cbc4294923c71ebfc9d4ffc9cf5a415dd801f0b91620164611827ad750",
-          "normalized_code_sha256": "4c07c48d4ae3cc001599b8e5fc8635cfcd8c893d19c78b7dd8a61c5ef587cc76"
-        }
-      ]
-    },
-    {
-      "fixture_kind": "fragment",
-      "ordinary_call": null,
-      "normative_observations": [],
-      "authority": [
-        "docs/spec/GENERIC_OPERATIONS.md"
-      ],
-      "required_context": "Prepared declarations and the documented dependencies are required. This newly registered text has no inferred runtime result.",
-      "scope_note": "New source identity; parser/build/runtime NOT_RUN. No prior verdict or observation was transferred.",
-      "parser_execution": "NOT_RUN",
-      "build_execution": "NOT_RUN",
-      "runtime_execution": "NOT_RUN",
-      "id": "GENERIC_OPERATIONS.s55085315e7498ce1",
-      "sha256": "55085315e7498ce1ff4ca763683b4b5a0f3cd803ff80dc43ba9de8388a3c113d",
-      "source": "tests/spec_revision_examples/src/GENERIC_OPERATIONS.s55085315e7498ce1.lm3",
-      "origins": [
-        {
-          "doc": "docs/spec/GENERIC_OPERATIONS.md",
-          "block": 9,
-          "line": 516,
-          "open_line": 515,
-          "close_line": 564,
-          "source_sha256": "43d3e6cbc4294923c71ebfc9d4ffc9cf5a415dd801f0b91620164611827ad750",
-          "normalized_code_sha256": "55085315e7498ce1ff4ca763683b4b5a0f3cd803ff80dc43ba9de8388a3c113d"
-        }
-      ]
-    },
-    {
-      "fixture_kind": "fragment",
-      "ordinary_call": null,
-      "normative_observations": [],
-      "authority": [
-        "docs/spec/GENERIC_OPERATIONS.md"
-      ],
-      "required_context": "Prepared declarations and the documented dependencies are required. This newly registered text has no inferred runtime result.",
-      "scope_note": "New source identity; parser/build/runtime NOT_RUN. No prior verdict or observation was transferred.",
-      "parser_execution": "NOT_RUN",
-      "build_execution": "NOT_RUN",
-      "runtime_execution": "NOT_RUN",
-      "id": "GENERIC_OPERATIONS.s804b48b7c2bf44e5",
-      "sha256": "804b48b7c2bf44e5f0468fc309a2ee5f1597bc30d99823918bb6c791be0e5c79",
-      "source": "tests/spec_revision_examples/src/GENERIC_OPERATIONS.s804b48b7c2bf44e5.lm3",
-      "origins": [
-        {
-          "doc": "docs/spec/GENERIC_OPERATIONS.md",
-          "block": 8,
-          "line": 481,
-          "open_line": 480,
-          "close_line": 505,
-          "source_sha256": "43d3e6cbc4294923c71ebfc9d4ffc9cf5a415dd801f0b91620164611827ad750",
-          "normalized_code_sha256": "804b48b7c2bf44e5f0468fc309a2ee5f1597bc30d99823918bb6c791be0e5c79"
+          "block": 6,
+          "line": 332,
+          "open_line": 331,
+          "close_line": 424,
+          "source_sha256": "0911d3436029ef37732901bd2d24cb1a65b43301c413d4c90c596283b82ba35d",
+          "normalized_code_sha256": "4003df18ea1609c3debd84705bcece2340202ba8289e3781b8e94d3714808d90"
         }
       ]
     },
@@ -399,18 +322,18 @@
       "parser_execution": "NOT_RUN",
       "build_execution": "NOT_RUN",
       "runtime_execution": "NOT_RUN",
-      "id": "GENERIC_OPERATIONS.sd2f01b9c923b52a4",
-      "sha256": "d2f01b9c923b52a4dd02eb73acd840ebf3be3ae026ce3a9e5027084889509bfa",
-      "source": "tests/spec_revision_examples/src/GENERIC_OPERATIONS.sd2f01b9c923b52a4.lm3",
+      "id": "GENERIC_OPERATIONS.s4267abc6d949cacb",
+      "sha256": "4267abc6d949cacbba6aee8c51074241b77c0fea6486e25415692aa9d3dfd526",
+      "source": "tests/spec_revision_examples/src/GENERIC_OPERATIONS.s4267abc6d949cacb.lm3",
       "origins": [
         {
           "doc": "docs/spec/GENERIC_OPERATIONS.md",
           "block": 12,
-          "line": 684,
-          "open_line": 683,
-          "close_line": 700,
-          "source_sha256": "43d3e6cbc4294923c71ebfc9d4ffc9cf5a415dd801f0b91620164611827ad750",
-          "normalized_code_sha256": "d2f01b9c923b52a4dd02eb73acd840ebf3be3ae026ce3a9e5027084889509bfa"
+          "line": 668,
+          "open_line": 667,
+          "close_line": 683,
+          "source_sha256": "0911d3436029ef37732901bd2d24cb1a65b43301c413d4c90c596283b82ba35d",
+          "normalized_code_sha256": "4267abc6d949cacbba6aee8c51074241b77c0fea6486e25415692aa9d3dfd526"
         }
       ]
     },
@@ -426,18 +349,126 @@
       "parser_execution": "NOT_RUN",
       "build_execution": "NOT_RUN",
       "runtime_execution": "NOT_RUN",
-      "id": "GENERIC_OPERATIONS.sd903f1f64dca770a",
-      "sha256": "d903f1f64dca770a7e8323846b173002bed2f61295aea488557373b7d16fed3b",
-      "source": "tests/spec_revision_examples/src/GENERIC_OPERATIONS.sd903f1f64dca770a.lm3",
+      "id": "GENERIC_OPERATIONS.s54c76255a90c994c",
+      "sha256": "54c76255a90c994c0137b0b27488ce6d5e6910926182be4c7347fc75b45a079f",
+      "source": "tests/spec_revision_examples/src/GENERIC_OPERATIONS.s54c76255a90c994c.lm3",
+      "origins": [
+        {
+          "doc": "docs/spec/GENERIC_OPERATIONS.md",
+          "block": 8,
+          "line": 470,
+          "open_line": 469,
+          "close_line": 493,
+          "source_sha256": "0911d3436029ef37732901bd2d24cb1a65b43301c413d4c90c596283b82ba35d",
+          "normalized_code_sha256": "54c76255a90c994c0137b0b27488ce6d5e6910926182be4c7347fc75b45a079f"
+        }
+      ]
+    },
+    {
+      "fixture_kind": "fragment",
+      "ordinary_call": null,
+      "normative_observations": [],
+      "authority": [
+        "docs/spec/GENERIC_OPERATIONS.md"
+      ],
+      "required_context": "Prepared declarations and the documented dependencies are required. This newly registered text has no inferred runtime result.",
+      "scope_note": "New source identity; parser/build/runtime NOT_RUN. No prior verdict or observation was transferred.",
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "id": "GENERIC_OPERATIONS.s79a48730df357ccb",
+      "sha256": "79a48730df357ccbb8d7e5b30d0fdc87ebd2dd13bf49f11651dc768640cc9cb7",
+      "source": "tests/spec_revision_examples/src/GENERIC_OPERATIONS.s79a48730df357ccb.lm3",
+      "origins": [
+        {
+          "doc": "docs/spec/GENERIC_OPERATIONS.md",
+          "block": 9,
+          "line": 504,
+          "open_line": 503,
+          "close_line": 550,
+          "source_sha256": "0911d3436029ef37732901bd2d24cb1a65b43301c413d4c90c596283b82ba35d",
+          "normalized_code_sha256": "79a48730df357ccbb8d7e5b30d0fdc87ebd2dd13bf49f11651dc768640cc9cb7"
+        }
+      ]
+    },
+    {
+      "fixture_kind": "fragment",
+      "ordinary_call": null,
+      "normative_observations": [],
+      "authority": [
+        "docs/spec/GENERIC_OPERATIONS.md"
+      ],
+      "required_context": "Prepared declarations and the documented dependencies are required. This newly registered text has no inferred runtime result.",
+      "scope_note": "New source identity; parser/build/runtime NOT_RUN. No prior verdict or observation was transferred.",
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "id": "GENERIC_OPERATIONS.s7db18d053fd4735c",
+      "sha256": "7db18d053fd4735cd3485a106886842b68e2c9f9e6ffed299f48166746379c5b",
+      "source": "tests/spec_revision_examples/src/GENERIC_OPERATIONS.s7db18d053fd4735c.lm3",
       "origins": [
         {
           "doc": "docs/spec/GENERIC_OPERATIONS.md",
           "block": 10,
-          "line": 573,
-          "open_line": 572,
-          "close_line": 618,
-          "source_sha256": "43d3e6cbc4294923c71ebfc9d4ffc9cf5a415dd801f0b91620164611827ad750",
-          "normalized_code_sha256": "d903f1f64dca770a7e8323846b173002bed2f61295aea488557373b7d16fed3b"
+          "line": 559,
+          "open_line": 558,
+          "close_line": 602,
+          "source_sha256": "0911d3436029ef37732901bd2d24cb1a65b43301c413d4c90c596283b82ba35d",
+          "normalized_code_sha256": "7db18d053fd4735cd3485a106886842b68e2c9f9e6ffed299f48166746379c5b"
+        }
+      ]
+    },
+    {
+      "fixture_kind": "fragment",
+      "ordinary_call": null,
+      "normative_observations": [],
+      "authority": [
+        "docs/spec/GENERIC_OPERATIONS.md"
+      ],
+      "required_context": "Prepared declarations and the documented dependencies are required. This newly registered text has no inferred runtime result.",
+      "scope_note": "New source identity; parser/build/runtime NOT_RUN. No prior verdict or observation was transferred.",
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "id": "GENERIC_OPERATIONS.sa6dcf27e2ba357da",
+      "sha256": "a6dcf27e2ba357da40ad363fbcfe42fa24cdcb65f694694743ecb8f5e30034f5",
+      "source": "tests/spec_revision_examples/src/GENERIC_OPERATIONS.sa6dcf27e2ba357da.lm3",
+      "origins": [
+        {
+          "doc": "docs/spec/GENERIC_OPERATIONS.md",
+          "block": 7,
+          "line": 437,
+          "open_line": 436,
+          "close_line": 463,
+          "source_sha256": "0911d3436029ef37732901bd2d24cb1a65b43301c413d4c90c596283b82ba35d",
+          "normalized_code_sha256": "a6dcf27e2ba357da40ad363fbcfe42fa24cdcb65f694694743ecb8f5e30034f5"
+        }
+      ]
+    },
+    {
+      "fixture_kind": "fragment",
+      "ordinary_call": null,
+      "normative_observations": [],
+      "authority": [
+        "docs/spec/GENERIC_OPERATIONS.md"
+      ],
+      "required_context": "Prepared declarations and the documented dependencies are required. This newly registered text has no inferred runtime result.",
+      "scope_note": "New source identity; parser/build/runtime NOT_RUN. No prior verdict or observation was transferred.",
+      "parser_execution": "NOT_RUN",
+      "build_execution": "NOT_RUN",
+      "runtime_execution": "NOT_RUN",
+      "id": "GENERIC_OPERATIONS.saebb0ffc65bd2bdc",
+      "sha256": "aebb0ffc65bd2bdcdccf695c318e060e16e01248d6d383fc9be48d85fc8bd5c4",
+      "source": "tests/spec_revision_examples/src/GENERIC_OPERATIONS.saebb0ffc65bd2bdc.lm3",
+      "origins": [
+        {
+          "doc": "docs/spec/GENERIC_OPERATIONS.md",
+          "block": 1,
+          "line": 92,
+          "open_line": 91,
+          "close_line": 106,
+          "source_sha256": "0911d3436029ef37732901bd2d24cb1a65b43301c413d4c90c596283b82ba35d",
+          "normalized_code_sha256": "aebb0ffc65bd2bdcdccf695c318e060e16e01248d6d383fc9be48d85fc8bd5c4"
         }
       ]
     },
@@ -460,38 +491,11 @@
         {
           "doc": "docs/spec/GENERIC_OPERATIONS.md",
           "block": 3,
-          "line": 186,
-          "open_line": 185,
-          "close_line": 189,
-          "source_sha256": "43d3e6cbc4294923c71ebfc9d4ffc9cf5a415dd801f0b91620164611827ad750",
+          "line": 185,
+          "open_line": 184,
+          "close_line": 188,
+          "source_sha256": "0911d3436029ef37732901bd2d24cb1a65b43301c413d4c90c596283b82ba35d",
           "normalized_code_sha256": "e4493817000942669ad3226ed4183bc7dff44f5d5a4038ae4eb3b9f6b4094246"
-        }
-      ]
-    },
-    {
-      "fixture_kind": "fragment",
-      "ordinary_call": null,
-      "normative_observations": [],
-      "authority": [
-        "docs/spec/GENERIC_OPERATIONS.md"
-      ],
-      "required_context": "Prepared declarations and the documented dependencies are required. This newly registered text has no inferred runtime result.",
-      "scope_note": "New source identity; parser/build/runtime NOT_RUN. No prior verdict or observation was transferred.",
-      "parser_execution": "NOT_RUN",
-      "build_execution": "NOT_RUN",
-      "runtime_execution": "NOT_RUN",
-      "id": "GENERIC_OPERATIONS.sed4b34dc3160d280",
-      "sha256": "ed4b34dc3160d28098fbdb0ef413a200dacc8c61aecb98fd527b5c33e133089c",
-      "source": "tests/spec_revision_examples/src/GENERIC_OPERATIONS.sed4b34dc3160d280.lm3",
-      "origins": [
-        {
-          "doc": "docs/spec/GENERIC_OPERATIONS.md",
-          "block": 4,
-          "line": 213,
-          "open_line": 212,
-          "close_line": 269,
-          "source_sha256": "43d3e6cbc4294923c71ebfc9d4ffc9cf5a415dd801f0b91620164611827ad750",
-          "normalized_code_sha256": "ed4b34dc3160d28098fbdb0ef413a200dacc8c61aecb98fd527b5c33e133089c"
         }
       ]
     },
@@ -514,10 +518,10 @@
         {
           "doc": "docs/spec/GENERIC_OPERATIONS.md",
           "block": 2,
-          "line": 112,
-          "open_line": 111,
-          "close_line": 114,
-          "source_sha256": "43d3e6cbc4294923c71ebfc9d4ffc9cf5a415dd801f0b91620164611827ad750",
+          "line": 111,
+          "open_line": 110,
+          "close_line": 113,
+          "source_sha256": "0911d3436029ef37732901bd2d24cb1a65b43301c413d4c90c596283b82ba35d",
           "normalized_code_sha256": "f540aad9855aee818645fdb654d895db096b6195492d6b545382bf437f2a91ac"
         }
       ]
@@ -534,18 +538,18 @@
       "parser_execution": "NOT_RUN",
       "build_execution": "NOT_RUN",
       "runtime_execution": "NOT_RUN",
-      "id": "GENERIC_OPERATIONS.sfccb3c17a7a85e2f",
-      "sha256": "fccb3c17a7a85e2f47eb1d49715455ef047d84bc345dfd02cfae976e3b3c482f",
-      "source": "tests/spec_revision_examples/src/GENERIC_OPERATIONS.sfccb3c17a7a85e2f.lm3",
+      "id": "GENERIC_OPERATIONS.sfd0f901041346a11",
+      "sha256": "fd0f901041346a11e5a72061dc3b30d723afab09ca2b24275881226ad32d0f54",
+      "source": "tests/spec_revision_examples/src/GENERIC_OPERATIONS.sfd0f901041346a11.lm3",
       "origins": [
         {
           "doc": "docs/spec/GENERIC_OPERATIONS.md",
-          "block": 1,
-          "line": 92,
-          "open_line": 91,
-          "close_line": 107,
-          "source_sha256": "43d3e6cbc4294923c71ebfc9d4ffc9cf5a415dd801f0b91620164611827ad750",
-          "normalized_code_sha256": "fccb3c17a7a85e2f47eb1d49715455ef047d84bc345dfd02cfae976e3b3c482f"
+          "block": 4,
+          "line": 212,
+          "open_line": 211,
+          "close_line": 266,
+          "source_sha256": "0911d3436029ef37732901bd2d24cb1a65b43301c413d4c90c596283b82ba35d",
+          "normalized_code_sha256": "fd0f901041346a11e5a72061dc3b30d723afab09ca2b24275881226ad32d0f54"
         }
       ]
     },
@@ -558,10 +562,10 @@
         {
           "doc": "docs/spec/L2_L3_CODING_INSTRUCTION.md",
           "block": 1,
-          "line": 251,
-          "open_line": 250,
-          "close_line": 252,
-          "source_sha256": "7fe69819a16090d81dff15319119626339d5867e5442bb0ab4993698f8f6a5c6",
+          "line": 257,
+          "open_line": 256,
+          "close_line": 258,
+          "source_sha256": "8d64ffc5bcd42c9c09bff2e663d1c1d2ef50a4330d2e0fba2f14dea070853b82",
           "normalized_code_sha256": "32a3d3e181982a0a348ed86623a0f365c1c5554ea4375110c5d8d0eb6484e4f3"
         }
       ],
@@ -624,7 +628,7 @@
           "line": 1792,
           "open_line": 1791,
           "close_line": 1801,
-          "source_sha256": "1d7c8332734d42dfa789d6260625404d4b0687ed3a94ccf3fbfb4b1acf16d4de",
+          "source_sha256": "409f71b93755fbfc2d58257f0c1e800b1e2998d45c1bf890638864618d30aa81",
           "normalized_code_sha256": "0b4b8f315043ecaff567344862329324ed39d6c7eaedb53832ad0fa3fe577c3b"
         },
         {
@@ -633,7 +637,7 @@
           "line": 1709,
           "open_line": 1708,
           "close_line": 1718,
-          "source_sha256": "104eb7947b6927e6a1d91ce13db9a9e516e793c575c8e1f485715e084e5147bc",
+          "source_sha256": "d585fda82e6730128f24f25640ecb7c9ac485e4b528a842d4d470da5e805e4dd",
           "normalized_code_sha256": "0b4b8f315043ecaff567344862329324ed39d6c7eaedb53832ad0fa3fe577c3b"
         }
       ],
@@ -670,7 +674,7 @@
           "line": 1811,
           "open_line": 1810,
           "close_line": 1821,
-          "source_sha256": "1d7c8332734d42dfa789d6260625404d4b0687ed3a94ccf3fbfb4b1acf16d4de",
+          "source_sha256": "409f71b93755fbfc2d58257f0c1e800b1e2998d45c1bf890638864618d30aa81",
           "normalized_code_sha256": "eca668d24b959b6cfc23f47b075c2c4d858d0e705245a8f7877c5b2d974160bf"
         },
         {
@@ -679,7 +683,7 @@
           "line": 1728,
           "open_line": 1727,
           "close_line": 1738,
-          "source_sha256": "104eb7947b6927e6a1d91ce13db9a9e516e793c575c8e1f485715e084e5147bc",
+          "source_sha256": "d585fda82e6730128f24f25640ecb7c9ac485e4b528a842d4d470da5e805e4dd",
           "normalized_code_sha256": "eca668d24b959b6cfc23f47b075c2c4d858d0e705245a8f7877c5b2d974160bf"
         }
       ],
@@ -716,7 +720,7 @@
           "line": 1866,
           "open_line": 1865,
           "close_line": 1881,
-          "source_sha256": "1d7c8332734d42dfa789d6260625404d4b0687ed3a94ccf3fbfb4b1acf16d4de",
+          "source_sha256": "409f71b93755fbfc2d58257f0c1e800b1e2998d45c1bf890638864618d30aa81",
           "normalized_code_sha256": "2b973be1f906bfbf22f8b29e0ddfec6464568f86cbd54b4fdc049ef8e1e876e5"
         },
         {
@@ -725,7 +729,7 @@
           "line": 1783,
           "open_line": 1782,
           "close_line": 1798,
-          "source_sha256": "104eb7947b6927e6a1d91ce13db9a9e516e793c575c8e1f485715e084e5147bc",
+          "source_sha256": "d585fda82e6730128f24f25640ecb7c9ac485e4b528a842d4d470da5e805e4dd",
           "normalized_code_sha256": "2b973be1f906bfbf22f8b29e0ddfec6464568f86cbd54b4fdc049ef8e1e876e5"
         }
       ],
@@ -768,20 +772,20 @@
       "origins": [
         {
           "doc": "docs/spec/LMX_semantics.en.md",
-          "block": 22,
-          "line": 2486,
-          "open_line": 2485,
-          "close_line": 2489,
-          "source_sha256": "1d7c8332734d42dfa789d6260625404d4b0687ed3a94ccf3fbfb4b1acf16d4de",
+          "block": 23,
+          "line": 2489,
+          "open_line": 2488,
+          "close_line": 2492,
+          "source_sha256": "409f71b93755fbfc2d58257f0c1e800b1e2998d45c1bf890638864618d30aa81",
           "normalized_code_sha256": "1f9806b88e4f78e505ad85ee06a81a3053f7cce3ebd9466a2c152a5e9a3f2f3c"
         },
         {
           "doc": "docs/spec/LMX_semantics.ru.md",
-          "block": 22,
-          "line": 2397,
-          "open_line": 2396,
-          "close_line": 2400,
-          "source_sha256": "104eb7947b6927e6a1d91ce13db9a9e516e793c575c8e1f485715e084e5147bc",
+          "block": 23,
+          "line": 2400,
+          "open_line": 2399,
+          "close_line": 2403,
+          "source_sha256": "d585fda82e6730128f24f25640ecb7c9ac485e4b528a842d4d470da5e805e4dd",
           "normalized_code_sha256": "1f9806b88e4f78e505ad85ee06a81a3053f7cce3ebd9466a2c152a5e9a3f2f3c"
         }
       ]
@@ -798,18 +802,18 @@
       "parser_execution": "NOT_RUN",
       "build_execution": "NOT_RUN",
       "runtime_execution": "NOT_RUN",
-      "id": "MONADIC_OPERATIONS.s804a54eabdf6d26c",
-      "sha256": "804a54eabdf6d26cdfa0fd37f48336f06733204bf582542b7ca41e49d9523744",
-      "source": "tests/spec_revision_examples/src/MONADIC_OPERATIONS.s804a54eabdf6d26c.lm3",
+      "id": "MONADIC_OPERATIONS.s342dbfdef54d86e3",
+      "sha256": "342dbfdef54d86e32a19758cdaae8e4968d4d5ef2cbbb9664ce259fc6c3b2b9d",
+      "source": "tests/spec_revision_examples/src/MONADIC_OPERATIONS.s342dbfdef54d86e3.lm3",
       "origins": [
         {
           "doc": "docs/spec/MONADIC_OPERATIONS.md",
           "block": 2,
           "line": 60,
           "open_line": 59,
-          "close_line": 109,
-          "source_sha256": "00054066151d9350ae9b1c67dcd69000810a0bf21e746110e0088b94ae641d71",
-          "normalized_code_sha256": "804a54eabdf6d26cdfa0fd37f48336f06733204bf582542b7ca41e49d9523744"
+          "close_line": 107,
+          "source_sha256": "1b60ab8c689b038b4d86c5403605350e0b23239c228304bfb14d167ce87b1a45",
+          "normalized_code_sha256": "342dbfdef54d86e32a19758cdaae8e4968d4d5ef2cbbb9664ce259fc6c3b2b9d"
         }
       ]
     },
@@ -832,10 +836,10 @@
         {
           "doc": "docs/spec/MONADIC_OPERATIONS.md",
           "block": 4,
-          "line": 225,
-          "open_line": 224,
-          "close_line": 241,
-          "source_sha256": "00054066151d9350ae9b1c67dcd69000810a0bf21e746110e0088b94ae641d71",
+          "line": 223,
+          "open_line": 222,
+          "close_line": 239,
+          "source_sha256": "1b60ab8c689b038b4d86c5403605350e0b23239c228304bfb14d167ce87b1a45",
           "normalized_code_sha256": "bbf24d2739acd6e731d0aa90500ed581514bad541a63d3cf702ebe5960c79f3f"
         }
       ]
@@ -862,16 +866,16 @@
           "line": 14,
           "open_line": 13,
           "close_line": 15,
-          "source_sha256": "00054066151d9350ae9b1c67dcd69000810a0bf21e746110e0088b94ae641d71",
+          "source_sha256": "1b60ab8c689b038b4d86c5403605350e0b23239c228304bfb14d167ce87b1a45",
           "normalized_code_sha256": "f76a479a05cdb21cc0f10006eb720ad72550e4a3fe82fa2cba36b80d68fc9719"
         },
         {
           "doc": "docs/spec/MONADIC_OPERATIONS.md",
           "block": 3,
-          "line": 164,
-          "open_line": 163,
-          "close_line": 165,
-          "source_sha256": "00054066151d9350ae9b1c67dcd69000810a0bf21e746110e0088b94ae641d71",
+          "line": 162,
+          "open_line": 161,
+          "close_line": 163,
+          "source_sha256": "1b60ab8c689b038b4d86c5403605350e0b23239c228304bfb14d167ce87b1a45",
           "normalized_code_sha256": "f76a479a05cdb21cc0f10006eb720ad72550e4a3fe82fa2cba36b80d68fc9719"
         }
       ]
@@ -888,18 +892,18 @@
       "parser_execution": "NOT_RUN",
       "build_execution": "NOT_RUN",
       "runtime_execution": "NOT_RUN",
-      "id": "TENSOR_EXPRESSIONS.s1e62861effdce1c5",
-      "sha256": "1e62861effdce1c53b818acfc2025c4008b964f516c6de807f7f76c92a517ddd",
-      "source": "tests/spec_revision_examples/src/TENSOR_EXPRESSIONS.s1e62861effdce1c5.lm3",
+      "id": "TENSOR_EXPRESSIONS.sc5f0e0b279e08a6c",
+      "sha256": "c5f0e0b279e08a6cd7f275905ee9557700866acdea07ef031d0d1b2c0dc5763a",
+      "source": "tests/spec_revision_examples/src/TENSOR_EXPRESSIONS.sc5f0e0b279e08a6c.lm3",
       "origins": [
         {
           "doc": "docs/spec/TENSOR_EXPRESSIONS.md",
           "block": 32,
           "line": 1558,
           "open_line": 1557,
-          "close_line": 1593,
-          "source_sha256": "150fc8e4b54f5351460f32a5448fd8fc3948fa1e0a0cd9eb2bfa9079cf14d474",
-          "normalized_code_sha256": "1e62861effdce1c53b818acfc2025c4008b964f516c6de807f7f76c92a517ddd"
+          "close_line": 1592,
+          "source_sha256": "d80ed5144d2c52ac70b5e9e163ba8ba15401b6868ad581cada6d50722ea1db79",
+          "normalized_code_sha256": "c5f0e0b279e08a6cd7f275905ee9557700866acdea07ef031d0d1b2c0dc5763a"
         }
       ]
     },

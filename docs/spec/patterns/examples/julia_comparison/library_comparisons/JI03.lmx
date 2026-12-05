@@ -3,7 +3,6 @@ FxSeqReplaceRange:
     int: begin
     int: end
     @: values
-    required: target begin end values
     return: @
     replaceRange:
         throws: copy(@FxThrows\mutation)
@@ -66,7 +65,6 @@ FxSeqSplice:
     int: begin
     int: end
     @: values
-    required: target begin end values
     return: @
     splice:
         throws: copy(@FxThrows\mutation)
@@ -83,7 +81,6 @@ FxSeqSplice:
 FxSeqAppend:
     @: target
     @: values
-    required: target values
     return: @
     append:
         throws: copy(@FxThrows\mutation)

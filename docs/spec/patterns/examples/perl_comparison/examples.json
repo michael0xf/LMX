@@ -283,7 +283,7 @@
         "compress": {
           "root": "FxSeqCompress",
           "source": "../../LMX_Fn_Receivers/src/sequences.lmx",
-          "sha256": "519258cab8aab1c86bcec20fbae54251e09e784790e13b88479e5f1d0538d315",
+          "sha256": "16d639e3a5679d8ddcc07304eac1426e8ceb81b834e45de2166b95101899e9db",
           "all_definitions": [
             "FxSeqAllocate",
             "FxSeqCompress",
@@ -601,7 +601,7 @@
         "scanl": {
           "root": "FxScan",
           "source": "../../LMX_Fn_Receivers/src/collections.lmx",
-          "sha256": "1ef19acbb9e2ee43f97461f5701de3b3531b1a8c7631a16ac54391030c81770b",
+          "sha256": "3d30d5ba63a08e3426a838c4ecb9ff79559b7b48613cef1b9330a8543196f96a",
           "all_definitions": [
             "FxApply",
             "FxScan",
@@ -765,7 +765,7 @@
         "any": {
           "root": "FxSeqAny",
           "source": "../../LMX_Fn_Receivers/src/sequences.lmx",
-          "sha256": "9ebaece53b0479feeaa30160d7e98dd50409fc17882af90c6fa708691e490052",
+          "sha256": "09ec83a6669c1815f8b87e9da90b34a2a2367181f03c7c640efe8f00c9684ea0",
           "all_definitions": [
             "FxApply",
             "FxOne",
@@ -786,7 +786,7 @@
         "all": {
           "root": "FxSeqAll",
           "source": "../../LMX_Fn_Receivers/src/sequences.lmx",
-          "sha256": "3d963df3a0169936ae71b599a08fe8d0006b0f431d784a43268aa492c322470e",
+          "sha256": "ada8e50d13232ef5eecbb5b3880f51effb37ce7785750c135ad12af766b581e0",
           "all_definitions": [
             "FxApply",
             "FxOne",
@@ -1082,7 +1082,7 @@
         "select": {
           "root": "RxSelect",
           "source": "../../LMX_Fn_Receivers/src/structures.lmx",
-          "sha256": "1517951fa5e6d09809a8b2f60f83a9932ede207b9d0390e156438f3b6fda9c69",
+          "sha256": "e328e13c54828fe3bf60e7c8013b3b576b4c7c3f8a2eb69e54d3c080890915cf",
           "all_definitions": [
             "FxSeqAllocate",
             "FxSeqIndices",
@@ -1295,7 +1295,7 @@
         "splice": {
           "root": "FxSeqSplice",
           "source": "../../LMX_Fn_Receivers/src/sequences_mutation.lmx",
-          "sha256": "a4d427d4ed66dc46936b5da40bb3440b02fa7a3e366ec5ffec32819d98a53ef5",
+          "sha256": "ebb0313c4d39bdbe405f433def0739b3c90074907c5217255ea6aeaa8c09ca22",
           "all_definitions": [
             "FxSeqAdmit",
             "FxSeqAllocate",
@@ -1584,7 +1584,7 @@
         "sort": {
           "root": "FxSort",
           "source": "../../LMX_Fn_Receivers/src/corePerlExamples.lmx",
-          "sha256": "5fd8e822852b96695d4ef795d36b63377a9f7821d0d4c84e2dfb85c55bde4fb6",
+          "sha256": "52e0dd1a208fa263e9f466494c91a8f4ce3020bbdb802ca2f551bdd7b8b6d77d",
           "all_definitions": [
             "FxApply",
             "FxSeqAdmit",
@@ -1610,7 +1610,7 @@
         "take": {
           "root": "FxStdCut",
           "source": "../../LMX_Fn_Receivers/src/coreStandardFunctional.lmx",
-          "sha256": "aa8133df2bf392b02d5553a03a0a0cda1df5c8b13492a0e93dc0f6654e6a75bf",
+          "sha256": "0a19fe12bb3a3eb214ca7e5dff18bc8e2d794973ca70e15e764f3943f122ae9e",
           "all_definitions": [
             "FxSeqAllocate",
             "FxSeqBounds",
@@ -1630,7 +1630,7 @@
         "map": {
           "root": "FxMap",
           "source": "../../LMX_Fn_Receivers/src/collections.lmx",
-          "sha256": "523acaf87d8413337aaffb09004c0742adee4af1a11ac1f0e336d7b6b7ba9397",
+          "sha256": "86099b1fb4a4676e901fb9ff0ed10787f0518c7e16f2b97d9d1e7984464945be",
           "all_definitions": [
             "FxApply",
             "FxMap",
@@ -1847,7 +1847,7 @@
         "unique": {
           "root": "FxUnique",
           "source": "../../LMX_Fn_Receivers/src/corePerlExamples.lmx",
-          "sha256": "3bb8915410dc6b8ad17ef60f57a898ab113edb6d5a67e15339082a9ef7835aee",
+          "sha256": "dbb95dfb0a7220defa69fb12c40d606a8de7d5177751a82be8b685ed82b7ce05",
           "all_definitions": [
             "FxApply",
             "FxEqualFields",
@@ -2049,7 +2049,7 @@
         "groupBy": {
           "root": "FxGroupBy",
           "source": "../../LMX_Fn_Receivers/src/collections.lmx",
-          "sha256": "0d2675bb0a2a11fdedf9f023dfcc0ee3868e17a46aac1e2c01f8bc4999549876",
+          "sha256": "ee1907bef2a6414e33035d3608b6b7f068f36ddbbcd45001438ed472e706684f",
           "all_definitions": [
             "FxApply",
             "FxEqualFields",
@@ -2081,7 +2081,7 @@
         "map": {
           "root": "FxMap",
           "source": "../../LMX_Fn_Receivers/src/collections.lmx",
-          "sha256": "523acaf87d8413337aaffb09004c0742adee4af1a11ac1f0e336d7b6b7ba9397",
+          "sha256": "86099b1fb4a4676e901fb9ff0ed10787f0518c7e16f2b97d9d1e7984464945be",
           "all_definitions": [
             "FxApply",
             "FxMap",
@@ -2324,7 +2324,7 @@
         "groupBy": {
           "root": "FxGroupBy",
           "source": "../../LMX_Fn_Receivers/src/collections.lmx",
-          "sha256": "0d2675bb0a2a11fdedf9f023dfcc0ee3868e17a46aac1e2c01f8bc4999549876",
+          "sha256": "ee1907bef2a6414e33035d3608b6b7f068f36ddbbcd45001438ed472e706684f",
           "all_definitions": [
             "FxApply",
             "FxEqualFields",
@@ -2356,7 +2356,7 @@
         "map": {
           "root": "FxMap",
           "source": "../../LMX_Fn_Receivers/src/collections.lmx",
-          "sha256": "523acaf87d8413337aaffb09004c0742adee4af1a11ac1f0e336d7b6b7ba9397",
+          "sha256": "86099b1fb4a4676e901fb9ff0ed10787f0518c7e16f2b97d9d1e7984464945be",
           "all_definitions": [
             "FxApply",
             "FxMap",
@@ -2768,7 +2768,7 @@
         "concat": {
           "root": "FxSeqConcat",
           "source": "../../LMX_Fn_Receivers/src/sequences.lmx",
-          "sha256": "ea582807a3bbb6754d93c789d88fbc4ccfc01949f525a2254bed1907dac85b76",
+          "sha256": "35bc7854d8aade8b5a9e5032b336d933c5459c4b6d923ae9a9c2a8a3d8ce1f6a",
           "all_definitions": [
             "FxSeqAllocate",
             "FxSeqConcat",
@@ -2785,7 +2785,7 @@
         "map": {
           "root": "FxMap",
           "source": "../../LMX_Fn_Receivers/src/collections.lmx",
-          "sha256": "523acaf87d8413337aaffb09004c0742adee4af1a11ac1f0e336d7b6b7ba9397",
+          "sha256": "86099b1fb4a4676e901fb9ff0ed10787f0518c7e16f2b97d9d1e7984464945be",
           "all_definitions": [
             "FxApply",
             "FxMap",
@@ -2994,7 +2994,7 @@
         "split": {
           "root": "RxSplit",
           "source": "../../LMX_Fn_Receivers/src/regex/operations.lmx",
-          "sha256": "a5e6511ba6cf69ea1a67d9eb4355db6405ec0e87973c2f40c45a53cccbaf1793",
+          "sha256": "99afee80911d3655e067f11e905444475393e588e751f4060aa6648eb9976550",
           "all_definitions": [
             "FxApply",
             "FxEqualFields",
@@ -3046,7 +3046,7 @@
         "count": {
           "root": "FxSeqCount",
           "source": "../../LMX_Fn_Receivers/src/sequences.lmx",
-          "sha256": "638e09a67a6d316743ef4aac129d425d3a5b48ea68c7e13db9487b962289c8d7",
+          "sha256": "e4b55cb536efa0a5af6de77c92fd5cc3ec9f6a378365d768ef015932a04f271b",
           "all_definitions": [
             "FxApply",
             "FxOne",
@@ -3266,7 +3266,7 @@
         "matches": {
           "root": "RxMatches",
           "source": "../../LMX_Fn_Receivers/src/regex/operations.lmx",
-          "sha256": "b1ad9d2158a5c114161fb61f3e9def848089ecfa82171319b71b3075d75d0926",
+          "sha256": "cc8f11381ad0fe5278f778f4b349c9f067873e9b22ef21ace17cf758c6444973",
           "all_definitions": [
             "FxApply",
             "FxEqualFields",
@@ -3313,7 +3313,7 @@
         "filter": {
           "root": "FxFilter",
           "source": "../../LMX_Fn_Receivers/src/collections.lmx",
-          "sha256": "c512ac2e9777e024bb7c34f29eae47445134fb849a3fec805a47f8e5807f0643",
+          "sha256": "1b3245b5ef44a95e9311c9a70d96158bde633c593e0356a71e34b6053b08ef86",
           "all_definitions": [
             "FxApply",
             "FxFilter",
@@ -3491,7 +3491,7 @@
         "wholeMatch": {
           "root": "RxWholeMatch",
           "source": "../../LMX_Fn_Receivers/src/regex/operations.lmx",
-          "sha256": "c72ce2507256c22d3055edc56d1dcf70f9661513ab925773e9f3e96376f858ab",
+          "sha256": "24a05e26dc381568ca9d747dc5485265988450e35dc6b91b6f75a4ab1a8a3bbf",
           "all_definitions": [
             "FxApply",
             "FxEqualFields",
@@ -3537,7 +3537,7 @@
         "captureValue": {
           "root": "RxCaptureValue",
           "source": "../../LMX_Fn_Receivers/src/regex/operations.lmx",
-          "sha256": "8d03a9dfb2ebd892a60c777351ad351f540d6d4bc8eb52d00890562a44180a68",
+          "sha256": "c1bdd63345026c6e18566512e337cf33b00ea151c9e0b68124af57c7a3763742",
           "all_definitions": [
             "FxApply",
             "FxEqualFields",
@@ -3759,7 +3759,7 @@
         "eachMatch": {
           "root": "RxEachMatch",
           "source": "../../LMX_Fn_Receivers/src/regex/operations.lmx",
-          "sha256": "dc6ab4aed72fb7ae6c0490c50b432fa7cefe368041fee4c8f5cb7b20d24d56bf",
+          "sha256": "e77ec23914d691130db3ef9e5b46a279e617f07d70c3aa23870f8f4c61f16ee4",
           "all_definitions": [
             "FxApply",
             "FxEqualFields",
@@ -3808,7 +3808,7 @@
         "collect": {
           "root": "FxStdCollect",
           "source": "../../LMX_Fn_Receivers/src/coreStandardFunctional.lmx",
-          "sha256": "7eca4118a9ac50c94a5cb5fef37fb2d9204d33622db33fedd200d77fd93d32a6",
+          "sha256": "290063f8174fe2b06b4a4d80afc13b5abe45f58a09a04961fec9619e4e4289b0",
           "all_definitions": [
             "FxApply",
             "FxEqualFields",
@@ -3835,7 +3835,7 @@
         "map": {
           "root": "FxMap",
           "source": "../../LMX_Fn_Receivers/src/collections.lmx",
-          "sha256": "523acaf87d8413337aaffb09004c0742adee4af1a11ac1f0e336d7b6b7ba9397",
+          "sha256": "86099b1fb4a4676e901fb9ff0ed10787f0518c7e16f2b97d9d1e7984464945be",
           "all_definitions": [
             "FxApply",
             "FxMap",
@@ -3856,7 +3856,7 @@
         "filter": {
           "root": "FxFilter",
           "source": "../../LMX_Fn_Receivers/src/collections.lmx",
-          "sha256": "c512ac2e9777e024bb7c34f29eae47445134fb849a3fec805a47f8e5807f0643",
+          "sha256": "1b3245b5ef44a95e9311c9a70d96158bde633c593e0356a71e34b6053b08ef86",
           "all_definitions": [
             "FxApply",
             "FxFilter",
@@ -3877,7 +3877,7 @@
         "matchedValue": {
           "root": "RxMatchedValue",
           "source": "../../LMX_Fn_Receivers/src/regex/operations.lmx",
-          "sha256": "a922af23b0969a95e9088e603f3be6e26f7f4783cf48bdbadcd26e7e9a9992da",
+          "sha256": "21d5e7c6fbbab95c5af74a49c43431b1fe390e749a49021b3face304f977cdac",
           "all_definitions": [
             "FxThrows",
             "RxMatchedValue",
@@ -4126,7 +4126,7 @@
         "replace": {
           "root": "RxReplace",
           "source": "../../LMX_Fn_Receivers/src/regex/operations.lmx",
-          "sha256": "0a496855bea79e7b93562adb4e0711b28a8f10269c071ec7988ee6c0b4cf2a78",
+          "sha256": "1515c8b915a6122e7979cc0406a7ce40076be979b955879640ee6e899aadb82d",
           "all_definitions": [
             "FxApply",
             "FxEqualFields",
@@ -4367,7 +4367,7 @@
         "replace": {
           "root": "RxReplace",
           "source": "../../LMX_Fn_Receivers/src/regex/operations.lmx",
-          "sha256": "0a496855bea79e7b93562adb4e0711b28a8f10269c071ec7988ee6c0b4cf2a78",
+          "sha256": "1515c8b915a6122e7979cc0406a7ce40076be979b955879640ee6e899aadb82d",
           "all_definitions": [
             "FxApply",
             "FxEqualFields",
@@ -4427,7 +4427,7 @@
         "cycle": {
           "root": "FxTextCycle",
           "source": "../../LMX_Fn_Receivers/src/sequence_profiles.lmx",
-          "sha256": "062cf54aa86a985bbe244e68be86d8a9511b3d95e436aeb6b4c2ce6d4a8bea4f",
+          "sha256": "8f89eae1d7d0bbf629b23b47626c3fe10cbfbc65169dc21acd581bcbf95e9352",
           "all_definitions": [
             "FxSeqAllocate",
             "FxSeqConcat",
@@ -4664,7 +4664,7 @@
         "wholeMatch": {
           "root": "RxWholeMatch",
           "source": "../../LMX_Fn_Receivers/src/regex/operations.lmx",
-          "sha256": "c72ce2507256c22d3055edc56d1dcf70f9661513ab925773e9f3e96376f858ab",
+          "sha256": "24a05e26dc381568ca9d747dc5485265988450e35dc6b91b6f75a4ab1a8a3bbf",
           "all_definitions": [
             "FxApply",
             "FxEqualFields",
@@ -4710,7 +4710,7 @@
         "captureValue": {
           "root": "RxCaptureValue",
           "source": "../../LMX_Fn_Receivers/src/regex/operations.lmx",
-          "sha256": "8d03a9dfb2ebd892a60c777351ad351f540d6d4bc8eb52d00890562a44180a68",
+          "sha256": "c1bdd63345026c6e18566512e337cf33b00ea151c9e0b68124af57c7a3763742",
           "all_definitions": [
             "FxApply",
             "FxEqualFields",
@@ -4744,7 +4744,7 @@
         "filterMap": {
           "root": "FxStdMaybeMap",
           "source": "../../LMX_Fn_Receivers/src/coreStandardFunctional.lmx",
-          "sha256": "405680ec1310470622c808a83363bedafd9b5bb798dd8a93899be24a58b440c2",
+          "sha256": "79f93ab1c034296d2f2032ae07b386920347f22bdd8a04ab55af3411b8859384",
           "all_definitions": [
             "FxApply",
             "FxMaybe",
@@ -4903,7 +4903,7 @@
         "translate": {
           "root": "FxTranslate",
           "source": "../../LMX_Fn_Receivers/src/coreStandardText.lmx",
-          "sha256": "c212cd3f4a19859843dc41251733e2610e89b8b837ed700a6b801a99fec99500",
+          "sha256": "adb3cf4f04e44e2e511faf416586fe4b3162716cba4639c81c40214fe70dfc66",
           "all_definitions": [
             "FxApply",
             "FxEqualFields",
@@ -4933,7 +4933,7 @@
         "reverse": {
           "root": "FxSeqReverse",
           "source": "../../LMX_Fn_Receivers/src/sequences.lmx",
-          "sha256": "5b605dfe1bbd708a2232355575cd893d6d0e22a954c0760137b3a4650f26bad5",
+          "sha256": "3849f8ae41b6cccea8a40ecaa6d8edc5aed786e39dc52e0eeb7bed049ec84100",
           "all_definitions": [
             "FxSeqAllocate",
             "FxSeqInfo",
@@ -5205,7 +5205,7 @@
         "collect": {
           "root": "FxStdCollect",
           "source": "../../LMX_Fn_Receivers/src/coreStandardFunctional.lmx",
-          "sha256": "7eca4118a9ac50c94a5cb5fef37fb2d9204d33622db33fedd200d77fd93d32a6",
+          "sha256": "290063f8174fe2b06b4a4d80afc13b5abe45f58a09a04961fec9619e4e4289b0",
           "all_definitions": [
             "FxApply",
             "FxEqualFields",
@@ -5320,7 +5320,7 @@
           ]
         }
       ],
-      "lmx": "Resource:\n    int: value 42\n    int: width 8\n\nTrace:\n    int: mode 0\n    int: events 0\n    lib:\n        int: x\n        int: failureMode\n        eval:\n            Trace\\events := Trace\\events * 10 + x\n        code:\n            throws: ResourceFailure\n            eval(x)\n            if: Trace\\mode = failureMode\n                throw: ResourceFailure()\n        end: code\n    Acquire:\n        return: @\n        open:\n            throws: copy(@Trace\\lib\\code\\throws)\n            lib\\code(1; 2)\n        return: Resource\n    Action:\n        @: resource\n        return: int\n        use:\n            throws: copy(@Trace\\lib\\code\\throws)\n            lib\\code(2; 1)\n        return: resource\\value + resource\\width\n    Release:\n        @: resource\n        close:\n            lib\\eval(3)\n\nExample:\n    int: mode\n    return: @\n    run:\n        throws: copy(@bracket\\throws)\n        Trace\\mode := mode\n        Trace\\events := 0\n        int: value \\bracket(@Trace\\Acquire\\open; @Trace\\Release\\close; @Trace\\Action\\use)\n        return: (value; Trace\\events)\n        catch:\n            @: failure\n            FxCallFailure:\n                return: (0; Trace\\events)\n",
+      "lmx": "Resource:\n    int: value 42\n    int: width 8\n\nTrace:\n    int: mode 0\n    int: events 0\n    lib:\n        int: x\n        int: failureMode\n        eval:\n            Trace\\events := Trace\\events * 10 + x\n        code:\n            throws: ResourceFailure\n            eval()\n            if: Trace\\mode = failureMode\n                throw: ResourceFailure()\n        end: code\n    Acquire:\n        return: @\n        open:\n            throws: copy(@Trace\\lib\\code\\throws)\n            lib\\code(1; 2)\n        return: Resource\n    Action:\n        @: resource\n        return: int\n        use:\n            throws: copy(@Trace\\lib\\code\\throws)\n            lib\\code(2; 1)\n        return: resource\\value + resource\\width\n    Release:\n        @: resource\n        close:\n            lib\\eval(3)\n\nExample:\n    int: mode\n    return: @\n    run:\n        throws: copy(@bracket\\throws)\n        Trace\\mode := mode\n        Trace\\events := 0\n        int: value \\bracket(@Trace\\Acquire\\open; @Trace\\Release\\close; @Trace\\Action\\use)\n        return: (value; Trace\\events)\n        catch:\n            @: failure\n            FxCallFailure:\n                return: (0; Trace\\events)\n",
       "foreign": "use strict;\nuse warnings;\nuse feature 'defer';\nno warnings 'experimental::defer';\nsub example {\n    my ($mode) = @_;\n    my ($events, $value) = (0, 0);\n    eval {\n        $events = $events * 10 + 1;\n        die \"ResourceFailure\\n\" if $mode == 2;\n        my $resource = {value => 42, width => 8};\n        defer { $events = $events * 10 + 3 }\n        $events = $events * 10 + 2;\n        die \"ResourceFailure\\n\" if $mode == 1;\n        $value = $resource->{value} + $resource->{width};\n    };\n    return [$value, $events];\n}\n",
       "core_functions": [
         "bracket"
@@ -5347,8 +5347,8 @@
       },
       "counts": {
         "lmx": {
-          "characters": 1150,
-          "nonwhitespace": 683,
+          "characters": 1149,
+          "nonwhitespace": 682,
           "nonblank_lines": 47
         },
         "foreign": {
@@ -5392,16 +5392,16 @@
       },
       "lmx_variants": {
         "procedural": {
-          "code": "Resource:\n    int: value 42\n    int: width 8\n\nTrace:\n    int: mode 0\n    int: events 0\n    lib:\n        int: x\n        int: failureMode\n        eval:\n            Trace\\events := Trace\\events * 10 + x\n        code:\n            throws: ResourceFailure\n            eval(x)\n            if: Trace\\mode = failureMode\n                throw: ResourceFailure()\n        end: code\n    Acquire:\n        return: @\n        open:\n            throws: copy(@Trace\\lib\\code\\throws)\n            lib\\code(1; 2)\n        return: Resource\n    Action:\n        @: resource\n        return: int\n        use:\n            throws: copy(@Trace\\lib\\code\\throws)\n            lib\\code(2; 1)\n        return: resource\\value + resource\\width\n    Release:\n        @: resource\n        close:\n            lib\\eval(3)\n\n\nUse:\n    return: int\n    run:\n        throws: copy(@Trace\\Acquire\\open\\throws) copy(@Trace\\Action\\use\\throws)\n        @: resource Trace\\Acquire\\open()\n        finally:\n            Trace\\Release\\close(resource)\n        return: Trace\\Action\\use(resource)\n\n\nExample:\n    int: mode\n    return: @\n    run:\n        throws: copy(@Use\\run\\throws)\n        Trace\\mode := mode\n        Trace\\events := 0\n        int: value Use\\run()\n        return: (value; Trace\\events)\n        catch:\n            ResourceFailure:\n                return: (0; Trace\\events)\n",
+          "code": "Resource:\n    int: value 42\n    int: width 8\n\nTrace:\n    int: mode 0\n    int: events 0\n    lib:\n        int: x\n        int: failureMode\n        eval:\n            Trace\\events := Trace\\events * 10 + x\n        code:\n            throws: ResourceFailure\n            eval()\n            if: Trace\\mode = failureMode\n                throw: ResourceFailure()\n        end: code\n    Acquire:\n        return: @\n        open:\n            throws: copy(@Trace\\lib\\code\\throws)\n            lib\\code(1; 2)\n        return: Resource\n    Action:\n        @: resource\n        return: int\n        use:\n            throws: copy(@Trace\\lib\\code\\throws)\n            lib\\code(2; 1)\n        return: resource\\value + resource\\width\n    Release:\n        @: resource\n        close:\n            lib\\eval(3)\n\n\nUse:\n    return: int\n    run:\n        throws: copy(@Trace\\Acquire\\open\\throws) copy(@Trace\\Action\\use\\throws)\n        @: resource Trace\\Acquire\\open()\n        finally:\n            Trace\\Release\\close(resource)\n        return: Trace\\Action\\use(resource)\n\n\nExample:\n    int: mode\n    return: @\n    run:\n        throws: copy(@Use\\run\\throws)\n        Trace\\mode := mode\n        Trace\\events := 0\n        int: value Use\\run()\n        return: (value; Trace\\events)\n        catch:\n            ResourceFailure:\n                return: (0; Trace\\events)\n",
           "source_file": "source/lmx/procedural/P24.lm3",
           "contract_id": "P24",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 804,
-            "characters_with_whitespace": 1324,
+            "characters": 803,
+            "characters_with_whitespace": 1323,
             "nonblank_lines": 54,
-            "utf8_bytes": 1324,
-            "sha256": "71884e5229e6806f9db7f425185f431ee6be8a7a07b36a15ddb7145c9be45533"
+            "utf8_bytes": 1323,
+            "sha256": "fc75977f5ff123c6c768f1cf23b6a65be97d0401620ac681ff442c6cc9e9d87a"
           },
           "core_functions": [
             "copy"
@@ -5409,16 +5409,16 @@
           "low_level_operations": []
         },
         "functional": {
-          "code": "Resource:\n    int: value 42\n    int: width 8\n\nTrace:\n    int: mode 0\n    int: events 0\n    lib:\n        int: x\n        int: failureMode\n        eval:\n            Trace\\events := Trace\\events * 10 + x\n        code:\n            throws: ResourceFailure\n            eval(x)\n            if: Trace\\mode = failureMode\n                throw: ResourceFailure()\n        end: code\n    Acquire:\n        return: @\n        open:\n            throws: copy(@Trace\\lib\\code\\throws)\n            lib\\code(1; 2)\n        return: Resource\n    Action:\n        @: resource\n        return: int\n        use:\n            throws: copy(@Trace\\lib\\code\\throws)\n            lib\\code(2; 1)\n        return: resource\\value + resource\\width\n    Release:\n        @: resource\n        close:\n            lib\\eval(3)\n\nExample:\n    int: mode\n    return: @\n    run:\n        throws: copy(@bracket\\throws)\n        Trace\\mode := mode\n        Trace\\events := 0\n        int: value \\bracket(@Trace\\Acquire\\open; @Trace\\Release\\close; @Trace\\Action\\use)\n        return: (value; Trace\\events)\n        catch:\n            @: failure\n            FxCallFailure:\n                return: (0; Trace\\events)\n",
+          "code": "Resource:\n    int: value 42\n    int: width 8\n\nTrace:\n    int: mode 0\n    int: events 0\n    lib:\n        int: x\n        int: failureMode\n        eval:\n            Trace\\events := Trace\\events * 10 + x\n        code:\n            throws: ResourceFailure\n            eval()\n            if: Trace\\mode = failureMode\n                throw: ResourceFailure()\n        end: code\n    Acquire:\n        return: @\n        open:\n            throws: copy(@Trace\\lib\\code\\throws)\n            lib\\code(1; 2)\n        return: Resource\n    Action:\n        @: resource\n        return: int\n        use:\n            throws: copy(@Trace\\lib\\code\\throws)\n            lib\\code(2; 1)\n        return: resource\\value + resource\\width\n    Release:\n        @: resource\n        close:\n            lib\\eval(3)\n\nExample:\n    int: mode\n    return: @\n    run:\n        throws: copy(@bracket\\throws)\n        Trace\\mode := mode\n        Trace\\events := 0\n        int: value \\bracket(@Trace\\Acquire\\open; @Trace\\Release\\close; @Trace\\Action\\use)\n        return: (value; Trace\\events)\n        catch:\n            @: failure\n            FxCallFailure:\n                return: (0; Trace\\events)\n",
           "source_file": "source/lmx/P24.lm3",
           "contract_id": "P24",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 683,
-            "characters_with_whitespace": 1150,
+            "characters": 682,
+            "characters_with_whitespace": 1149,
             "nonblank_lines": 47,
-            "utf8_bytes": 1150,
-            "sha256": "e46818f071a87fe08a58e48180f0c8e2a54fe283461d16f9a8d9c958e59b2c77"
+            "utf8_bytes": 1149,
+            "sha256": "a1e03683e9414055ddf9029b1c9a38445e5c740993e7bf59525b5765ce9c02dc"
           },
           "core_functions": [
             "bracket"
@@ -5455,7 +5455,7 @@
         "all",
         "bind"
       ],
-      "lmx": "FxMap:\n    @: items\n    @: transform\n    required: items transform\n    return: @\n    map:\n        throws: copy(@FxThrows\\traversal)\n        @: sourceItems items\n        FxSeqInfo\\get(sourceItems)\n        int: count length(sourceItems)\n        @: result FxSeqAllocate\\make([]@; count)\n        if: count = 0\n            return: result\n        @: callback transform\n        int: i 0\n        while: i < count\n            @: item FxSeqRead\\read(sourceItems; i)\n            result[i] := FxApply\\apply(callback; FxOne\\make(item))\n            i += 1\n        return: result\n\nFxFilter:\n    @: items\n    @: accepts\n    required: items accepts\n    return: @\n    filter:\n        throws: copy(@FxThrows\\traversal)\n        @: sourceItems items\n        @: info FxSeqInfo\\get(sourceItems)\n        int: count length(sourceItems)\n        @: result FxSeqAllocate\\make(info\\arrayType; count)\n        int: used 0\n        if: count = 0\n            return: result\n        @: callback accepts\n        int: i 0\n        while: i < count\n            @: item FxSeqRead\\read(sourceItems; i)\n            @: flagRecord FxApply\\apply(callback; FxOne\\make(item))\n            # Keep filter's established ordinary int-result admission channel.\n            int: flag \\flagRecord\n            if: flag != 0\n                FxKernel\\arrayWrite(target := result; index := used; value := item)\n                used += 1\n            i += 1\n        sys\\resize(result; used)\n        return: result\n\nFxFold:\n    @: items\n    @: seed\n    @: step\n    required: items seed step\n    return: @\n    fold:\n        throws: FxCallFailure FxKernelFailure FxTypeToken ReceiverIndex\n        @: sourceItems items\n        FxSeqInfo\\get(sourceItems)\n        int: count length(sourceItems)\n        @: accumulator seed\n        if: count = 0\n            return: accumulator\n        @: callback step\n        int: i 0\n        while: i < count\n            @: item FxSeqRead\\read(sourceItems; i)\n            accumulator := FxApply\\apply(callback; FxTwo\\make(accumulator; item))\n            i += 1\n        return: accumulator\n\nFxScan:\n    @: items\n    @: seed\n    @: step\n    required: items seed step\n    return: @\n    scan:\n        throws: copy(@FxThrows\\traversal)\n        @: sourceItems items\n        FxSeqInfo\\get(sourceItems)\n        int: count length(sourceItems)\n        @: result FxSeqAllocate\\make([]@; 0)\n        @: info FxSeqInfo\\get(result)\n        int: total FxSeqSize\\sum(count; 1; info\\maxLength)\n        sys\\resize(result; total)\n        @: accumulator seed\n        result[0] := accumulator\n        if: count = 0\n            return: result\n        @: callback step\n        int: i 0\n        while: i < count\n            @: item FxSeqRead\\read(sourceItems; i)\n            accumulator := FxApply\\apply(callback; FxTwo\\make(accumulator; item))\n            result[i + 1] := accumulator\n            i += 1\n        return: result\n\nFxSeqAny:\n    @: items\n    @: accepts\n    required: items accepts\n    return: int\n    any:\n        throws: copy(@FxThrows\\predicate)\n        @: sourceItems items\n        FxSeqInfo\\get(sourceItems)\n        int: count length(sourceItems)\n        if: count = 0\n            return: 0\n        @: callback accepts\n        int: i 0\n        while: i < count\n            @: item FxSeqRead\\read(sourceItems; i)\n            @: value FxApply\\apply(callback; FxOne\\make(item))\n            if: FxSeqPredicate\\truth(value) != 0\n                return: 1\n            i += 1\n        return: 0\n\nFxSeqAll:\n    @: items\n    @: accepts\n    required: items accepts\n    return: int\n    all:\n        throws: copy(@FxThrows\\predicate)\n        @: sourceItems items\n        FxSeqInfo\\get(sourceItems)\n        int: count length(sourceItems)\n        if: count = 0\n            return: 1\n        @: callback accepts\n        int: i 0\n        while: i < count\n            @: item FxSeqRead\\read(sourceItems; i)\n            @: value FxApply\\apply(callback; FxOne\\make(item))\n            if: FxSeqPredicate\\truth(value) = 0\n                return: 0\n            i += 1\n        return: 1\n\nFxSeqBind:\n    @: items\n    @: next\n    required: items next\n    return: @\n    bind:\n        throws: copy(@FxThrows\\traversal)\n        @: heldItems items\n        FxSeqInfo\\get(heldItems)\n        int: count length(heldItems)\n        @: out FxSeqAllocate\\make([]@; 0)\n        @: info FxSeqInfo\\get(out)\n        if: count = 0\n            return: out\n        @: heldNext next\n        int: i 0\n        while: i < count\n            @: item FxSeqRead\\read(heldItems; i)\n            @: part FxApply\\apply(heldNext; FxOne\\make(item))\n            FxSeqInfo\\get(part)\n            int: before length(out)\n            int: added length(part)\n            int: after FxSeqSize\\sum(before; added; info\\maxLength)\n            sys\\resize(out; after)\n            int: j 0\n            while: j < added\n                out[before + j] := FxSeqRead\\read(part; j)\n                j += 1\n            i += 1\n        return: out\n",
+      "lmx": "FxMap:\n    @: items\n    @: transform\n    return: @\n    map:\n        throws: copy(@FxThrows\\traversal)\n        @: sourceItems items\n        FxSeqInfo\\get(sourceItems)\n        int: count length(sourceItems)\n        @: result FxSeqAllocate\\make([]@; count)\n        if: count = 0\n            return: result\n        @: callback transform\n        int: i 0\n        while: i < count\n            @: item FxSeqRead\\read(sourceItems; i)\n            result[i] := FxApply\\apply(callback; FxOne\\make(item))\n            i += 1\n        return: result\n\nFxFilter:\n    @: items\n    @: accepts\n    return: @\n    filter:\n        throws: copy(@FxThrows\\traversal)\n        @: sourceItems items\n        @: info FxSeqInfo\\get(sourceItems)\n        int: count length(sourceItems)\n        @: result FxSeqAllocate\\make(info\\arrayType; count)\n        int: used 0\n        if: count = 0\n            return: result\n        @: callback accepts\n        int: i 0\n        while: i < count\n            @: item FxSeqRead\\read(sourceItems; i)\n            @: flagRecord FxApply\\apply(callback; FxOne\\make(item))\n            # Keep filter's established ordinary int-result admission channel.\n            int: flag \\flagRecord\n            if: flag != 0\n                FxKernel\\arrayWrite(target := result; index := used; value := item)\n                used += 1\n            i += 1\n        sys\\resize(result; used)\n        return: result\n\nFxFold:\n    @: items\n    @: seed\n    @: step\n    return: @\n    fold:\n        throws: FxCallFailure FxKernelFailure FxTypeToken ReceiverIndex\n        @: sourceItems items\n        FxSeqInfo\\get(sourceItems)\n        int: count length(sourceItems)\n        @: accumulator seed\n        if: count = 0\n            return: accumulator\n        @: callback step\n        int: i 0\n        while: i < count\n            @: item FxSeqRead\\read(sourceItems; i)\n            accumulator := FxApply\\apply(callback; FxTwo\\make(accumulator; item))\n            i += 1\n        return: accumulator\n\nFxScan:\n    @: items\n    @: seed\n    @: step\n    return: @\n    scan:\n        throws: copy(@FxThrows\\traversal)\n        @: sourceItems items\n        FxSeqInfo\\get(sourceItems)\n        int: count length(sourceItems)\n        @: result FxSeqAllocate\\make([]@; 0)\n        @: info FxSeqInfo\\get(result)\n        int: total FxSeqSize\\sum(count; 1; info\\maxLength)\n        sys\\resize(result; total)\n        @: accumulator seed\n        result[0] := accumulator\n        if: count = 0\n            return: result\n        @: callback step\n        int: i 0\n        while: i < count\n            @: item FxSeqRead\\read(sourceItems; i)\n            accumulator := FxApply\\apply(callback; FxTwo\\make(accumulator; item))\n            result[i + 1] := accumulator\n            i += 1\n        return: result\n\nFxSeqAny:\n    @: items\n    @: accepts\n    return: int\n    any:\n        throws: copy(@FxThrows\\predicate)\n        @: sourceItems items\n        FxSeqInfo\\get(sourceItems)\n        int: count length(sourceItems)\n        if: count = 0\n            return: 0\n        @: callback accepts\n        int: i 0\n        while: i < count\n            @: item FxSeqRead\\read(sourceItems; i)\n            @: value FxApply\\apply(callback; FxOne\\make(item))\n            if: FxSeqPredicate\\truth(value) != 0\n                return: 1\n            i += 1\n        return: 0\n\nFxSeqAll:\n    @: items\n    @: accepts\n    return: int\n    all:\n        throws: copy(@FxThrows\\predicate)\n        @: sourceItems items\n        FxSeqInfo\\get(sourceItems)\n        int: count length(sourceItems)\n        if: count = 0\n            return: 1\n        @: callback accepts\n        int: i 0\n        while: i < count\n            @: item FxSeqRead\\read(sourceItems; i)\n            @: value FxApply\\apply(callback; FxOne\\make(item))\n            if: FxSeqPredicate\\truth(value) = 0\n                return: 0\n            i += 1\n        return: 1\n\nFxSeqBind:\n    @: items\n    @: next\n    return: @\n    bind:\n        throws: copy(@FxThrows\\traversal)\n        @: heldItems items\n        FxSeqInfo\\get(heldItems)\n        int: count length(heldItems)\n        @: out FxSeqAllocate\\make([]@; 0)\n        @: info FxSeqInfo\\get(out)\n        if: count = 0\n            return: out\n        @: heldNext next\n        int: i 0\n        while: i < count\n            @: item FxSeqRead\\read(heldItems; i)\n            @: part FxApply\\apply(heldNext; FxOne\\make(item))\n            FxSeqInfo\\get(part)\n            int: before length(out)\n            int: added length(part)\n            int: after FxSeqSize\\sum(before; added; info\\maxLength)\n            sys\\resize(out; after)\n            int: j 0\n            while: j < added\n                out[before + j] := FxSeqRead\\read(part; j)\n                j += 1\n            i += 1\n        return: out\n",
       "lmx_extract": [
         {
           "file": "collections.lmx",
@@ -5499,8 +5499,8 @@
             "FxFold",
             "FxScan"
           ],
-          "file_sha256": "5128976bad1683821b6c46c05c96a7c0082201ba14e45a6e91ab5b839b155e34",
-          "extract_sha256": "59bcbf62fea5f0d54fcd01d9f28eb9f4494828d990aebf642226d21555058ec8"
+          "file_sha256": "518cbe3bd8cbde5f1fd7ad5751960ba593bf81bb322f53eb4f1e141bdea188fd",
+          "extract_sha256": "9b01cb7190e6de75d3e24927e63aa4162e1138a859fa2b336e9ac32aba17925c"
         },
         {
           "file": "patterns/LMX_Fn_Receivers/src/sequences.lmx",
@@ -5508,16 +5508,16 @@
             "FxSeqAny",
             "FxSeqAll"
           ],
-          "file_sha256": "3471317cc95013497af35c922c84eefb1089ff874f8931a1b7c3e4a52226e7f1",
-          "extract_sha256": "6eee893d1ff47e806b7b124c5f26f9c0ea3af6cc43b2927a42a09757ec248191"
+          "file_sha256": "a1f4f51fc0fceafcba12e13be33fed1ddad9899ec356200968a460cdd953675c",
+          "extract_sha256": "5b2abb4cb0fabe319351b494a9914154f851778d94399f175467c910b0d649fe"
         },
         {
           "file": "patterns/LMX_Fn_Receivers/src/sequences_selection.lmx",
           "roots": [
             "FxSeqBind"
           ],
-          "file_sha256": "815b44c45025e99c129d9a8c7f3bef0b33065a17b01ee3b01de42f4aafc3b561",
-          "extract_sha256": "f8513fbfd0ca527697cd8a9e3c33e40608d236dee52f9834f2be7bda33e4b166"
+          "file_sha256": "254a5e09f81c9759a2b1bfa5b781b97dc61f4a296858a76891b6aaf926a6c020",
+          "extract_sha256": "17d630542001b47434ab03ae11c28f30d31495a75a2877be6356e306cc2effdf"
         }
       ],
       "source_files": [
@@ -5547,7 +5547,7 @@
         "select",
         "splice"
       ],
-      "lmx": "FxSeqIndices:\n    @: source\n    @: indices\n    required: source indices\n    return: @\n    check:\n        throws: copy(@FxThrows\\sequence)\n        FxSeqInfo\\get(source)\n        FxSeqInfo\\get(indices)\n        int: total length(source)\n        int: count length(indices)\n        @: checked FxSeqAllocate\\make([]int; count)\n        int: i 0\n        while: i < count\n            @: value FxSeqRead\\read(indices; i)\n            int: at \\value\n            if: at < 0 || at >= total\n                throw: ReceiverIndex()\n            checked[i] := at\n            i += 1\n        return: checked\n\nFxSeqSelection:\n    @: source\n    []int: positions\n    required: source positions\n    return: @\n    copySelected:\n        throws: copy(@FxThrows\\sequence)\n        @: info FxSeqInfo\\get(source)\n        int: count length(positions)\n        @: out FxSeqAllocate\\make(info\\arrayType; count)\n        int: i 0\n        while: i < count\n            @: value FxSeqRead\\read(source; positions[i])\n            FxKernel\\arrayWrite(target := out; index := i; value := value)\n            i += 1\n        return: out\n\nFxSeqSelect:\n    @: source\n    @: indices\n    required: source indices\n    return: @\n    select:\n        throws: copy(@FxThrows\\sequence)\n        @: positions FxSeqIndices\\check(source; indices)\n        return: FxSeqSelection\\copySelected(source; positions)\n\nFxSeqSlice:\n    @: source\n    int: begin\n    int: end\n    required: source begin end\n    return: @\n    slice:\n        throws: copy(@FxThrows\\sequence)\n        int: count FxSeqBounds\\count(source; begin; end)\n        @: info FxSeqInfo\\get(source)\n        @: out FxSeqAllocate\\make(info\\arrayType; count)\n        int: i 0\n        while: i < count\n            @: value FxSeqRead\\read(source; begin + i)\n            FxKernel\\arrayWrite(target := out; index := i; value := value)\n            i += 1\n        return: out\n\nFxSeqReplaceRange:\n    @: target\n    int: begin\n    int: end\n    @: values\n    required: target begin end values\n    return: @\n    replaceRange:\n        throws: copy(@FxThrows\\mutation)\n        @: info FxSeqInfo\\get(target)\n        FxSeqInfo\\get(values)\n        int: removed FxSeqBounds\\count(target; begin; end)\n        int: oldSize length(target)\n        int: added length(values)\n        int: retained oldSize - removed\n        int: newSize FxSeqSize\\sum(retained; added; info\\maxLength)\n        @: stage FxSeqAllocate\\make(info\\arrayType; added)\n        int: i 0\n        # This conservative overlap-safe path buffers only the inserted range.\n        # Dense preparation keeps dense T storage; []@ keeps direct references.\n        # No hidden user converter or initializer is called by arrayAdmit.\n        # Full ordinary admission belongs here, never in the commit loop.\n        while: i < added\n            @: sourceValue FxSeqRead\\read(values; i)\n            @: ready FxSeqAdmit\\admit(target; sourceValue)\n            FxKernel\\arrayWrite(target := stage; index := i; value := ready)\n            i += 1\n        # Equal-size replacement needs no capacity operation, including for a\n        # fixed Array. A size-changing fixed target rejects reserve before any\n        # target write. Dynamic reserve retains the same descriptor.\n        # Resource failure is ordinary; this is not a general transaction.\n        if: newSize != oldSize\n            sys\\reserve(target; newSize)\n        if: newSize > oldSize\n            int: shift newSize - oldSize\n            sys\\resize(target; newSize)\n            i := oldSize\n            # Move the tail backwards before inserting, like a typed memmove.\n            while: i > end\n                i -= 1\n                @: value FxSeqRead\\read(target; i)\n                FxKernel\\arrayWrite(target := target; index := i + shift; value := value)\n        ---\n        else:\n            int: destination begin + added\n            i := end\n            # For shrink/equal length the forward order does not overwrite a\n            # source tail element that has not yet been read.\n            while: i < oldSize\n                @: value FxSeqRead\\read(target; i)\n                FxKernel\\arrayWrite(target := target; index := destination; value := value)\n                destination += 1\n                i += 1\n            if: newSize < oldSize\n                sys\\resize(target; newSize)\n        ---\n        i := 0\n        while: i < added\n            @: value FxSeqRead\\read(stage; i)\n            FxKernel\\arrayWrite(target := target; index := begin + i; value := value)\n            i += 1\n        return: target\n\nFxSeqSplice:\n    @: target\n    int: begin\n    int: end\n    @: values\n    required: target begin end values\n    return: @\n    splice:\n        throws: copy(@FxThrows\\mutation)\n        # Snapshot the removed range before reserve, resize, or any target\n        # write. Slice preserves the complete physical element profile and\n        # copies outer slots only: referenced targets remain shared.\n        @: removed FxSeqSlice\\slice(target; begin; end)\n        # The common replacement path prepares all inserted values before\n        # commit, including values = target and other overlapping sources.\n        # Failure during preparation leaves target's contents unchanged.\n        FxSeqReplaceRange\\replaceRange(target; begin; end; values)\n        return: removed\n",
+      "lmx": "FxSeqIndices:\n    @: source\n    @: indices\n    return: @\n    check:\n        throws: copy(@FxThrows\\sequence)\n        FxSeqInfo\\get(source)\n        FxSeqInfo\\get(indices)\n        int: total length(source)\n        int: count length(indices)\n        @: checked FxSeqAllocate\\make([]int; count)\n        int: i 0\n        while: i < count\n            @: value FxSeqRead\\read(indices; i)\n            int: at \\value\n            if: at < 0 || at >= total\n                throw: ReceiverIndex()\n            checked[i] := at\n            i += 1\n        return: checked\n\nFxSeqSelection:\n    @: source\n    []int: positions\n    return: @\n    copySelected:\n        throws: copy(@FxThrows\\sequence)\n        @: info FxSeqInfo\\get(source)\n        int: count length(positions)\n        @: out FxSeqAllocate\\make(info\\arrayType; count)\n        int: i 0\n        while: i < count\n            @: value FxSeqRead\\read(source; positions[i])\n            FxKernel\\arrayWrite(target := out; index := i; value := value)\n            i += 1\n        return: out\n\nFxSeqSelect:\n    @: source\n    @: indices\n    return: @\n    select:\n        throws: copy(@FxThrows\\sequence)\n        @: positions FxSeqIndices\\check(source; indices)\n        return: FxSeqSelection\\copySelected(source; positions)\n\nFxSeqSlice:\n    @: source\n    int: begin\n    int: end\n    return: @\n    slice:\n        throws: copy(@FxThrows\\sequence)\n        int: count FxSeqBounds\\count(source; begin; end)\n        @: info FxSeqInfo\\get(source)\n        @: out FxSeqAllocate\\make(info\\arrayType; count)\n        int: i 0\n        while: i < count\n            @: value FxSeqRead\\read(source; begin + i)\n            FxKernel\\arrayWrite(target := out; index := i; value := value)\n            i += 1\n        return: out\n\nFxSeqReplaceRange:\n    @: target\n    int: begin\n    int: end\n    @: values\n    return: @\n    replaceRange:\n        throws: copy(@FxThrows\\mutation)\n        @: info FxSeqInfo\\get(target)\n        FxSeqInfo\\get(values)\n        int: removed FxSeqBounds\\count(target; begin; end)\n        int: oldSize length(target)\n        int: added length(values)\n        int: retained oldSize - removed\n        int: newSize FxSeqSize\\sum(retained; added; info\\maxLength)\n        @: stage FxSeqAllocate\\make(info\\arrayType; added)\n        int: i 0\n        # This conservative overlap-safe path buffers only the inserted range.\n        # Dense preparation keeps dense T storage; []@ keeps direct references.\n        # No hidden user converter or initializer is called by arrayAdmit.\n        # Full ordinary admission belongs here, never in the commit loop.\n        while: i < added\n            @: sourceValue FxSeqRead\\read(values; i)\n            @: ready FxSeqAdmit\\admit(target; sourceValue)\n            FxKernel\\arrayWrite(target := stage; index := i; value := ready)\n            i += 1\n        # Equal-size replacement needs no capacity operation, including for a\n        # fixed Array. A size-changing fixed target rejects reserve before any\n        # target write. Dynamic reserve retains the same descriptor.\n        # Resource failure is ordinary; this is not a general transaction.\n        if: newSize != oldSize\n            sys\\reserve(target; newSize)\n        if: newSize > oldSize\n            int: shift newSize - oldSize\n            sys\\resize(target; newSize)\n            i := oldSize\n            # Move the tail backwards before inserting, like a typed memmove.\n            while: i > end\n                i -= 1\n                @: value FxSeqRead\\read(target; i)\n                FxKernel\\arrayWrite(target := target; index := i + shift; value := value)\n        ---\n        else:\n            int: destination begin + added\n            i := end\n            # For shrink/equal length the forward order does not overwrite a\n            # source tail element that has not yet been read.\n            while: i < oldSize\n                @: value FxSeqRead\\read(target; i)\n                FxKernel\\arrayWrite(target := target; index := destination; value := value)\n                destination += 1\n                i += 1\n            if: newSize < oldSize\n                sys\\resize(target; newSize)\n        ---\n        i := 0\n        while: i < added\n            @: value FxSeqRead\\read(stage; i)\n            FxKernel\\arrayWrite(target := target; index := begin + i; value := value)\n            i += 1\n        return: target\n\nFxSeqSplice:\n    @: target\n    int: begin\n    int: end\n    @: values\n    return: @\n    splice:\n        throws: copy(@FxThrows\\mutation)\n        # Snapshot the removed range before reserve, resize, or any target\n        # write. Slice preserves the complete physical element profile and\n        # copies outer slots only: referenced targets remain shared.\n        @: removed FxSeqSlice\\slice(target; begin; end)\n        # The common replacement path prepares all inserted values before\n        # commit, including values = target and other overlapping sources.\n        # Failure during preparation leaves target's contents unchanged.\n        FxSeqReplaceRange\\replaceRange(target; begin; end; values)\n        return: removed\n",
       "lmx_extract": [
         {
           "file": "sequences_selection.lmx",
@@ -5588,16 +5588,16 @@
             "FxSeqSelection",
             "FxSeqSelect"
           ],
-          "file_sha256": "815b44c45025e99c129d9a8c7f3bef0b33065a17b01ee3b01de42f4aafc3b561",
-          "extract_sha256": "e89f741c3b8fc0176d3ea60f7c91736fc22b44b6c3ef6b7fe64a93e18a39bb17"
+          "file_sha256": "254a5e09f81c9759a2b1bfa5b781b97dc61f4a296858a76891b6aaf926a6c020",
+          "extract_sha256": "1d0aa30d025fcf3dcba99a46645d9788bf37e439f957ba604198c9dae1af1988"
         },
         {
           "file": "patterns/LMX_Fn_Receivers/src/sequences.lmx",
           "roots": [
             "FxSeqSlice"
           ],
-          "file_sha256": "3471317cc95013497af35c922c84eefb1089ff874f8931a1b7c3e4a52226e7f1",
-          "extract_sha256": "bd4a68e22c1386d6468012089758a9c782bbe9dbd9c318572556090d2a59cae3"
+          "file_sha256": "a1f4f51fc0fceafcba12e13be33fed1ddad9899ec356200968a460cdd953675c",
+          "extract_sha256": "56bd9e863fb49ecedf35b3e745c41fca8552da345826eb7812f5ccfbbb1533da"
         },
         {
           "file": "patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx",
@@ -5605,8 +5605,8 @@
             "FxSeqReplaceRange",
             "FxSeqSplice"
           ],
-          "file_sha256": "26762b8e49427b5bc2f7ad6febdfa854501f5c07b356cade2ce13ab26f2a0c15",
-          "extract_sha256": "84c0172fed9d899238b1e787b7e1eb64742b6fd7edba5ed94bc27fba2b90d5e2"
+          "file_sha256": "1270904ee9a37b5fd6107d009b38c15ac238f21a4c572f6c092e543a6b65a563",
+          "extract_sha256": "d5a8acba42356985e7e59f63cacfa4bc698afa0668b119ba28843a6dd4c365a7"
         }
       ],
       "source_files": [
@@ -5633,7 +5633,7 @@
         "sort",
         "unique"
       ],
-      "lmx": "FxSort:\n    @: items\n    @: compare\n    required: items compare\n    return: @\n    sort:\n        throws: FxCallFailure FxKernelFailure FxTypeToken ReceiverIndex SequenceElement SequenceSize\n        @: info FxSeqInfo\\get(items)\n        int: count length(items)\n        @: current FxSeqSlice\\slice(items; 0; count)\n        if: count < 2\n            return: current\n        @: heldCompare compare\n        @: scratch FxSeqAllocate\\make(info\\arrayType; count)\n        int: width 1\n        while: width < count\n            int: start 0\n            while: start < count\n                int: middle count\n                if: width < count - start\n                    middle := start + width\n                int: end count\n                if: width < count - middle\n                    end := middle + width\n                int: left start\n                int: right middle\n                int: at start\n                while: at < end\n                    int: takeLeft 0\n                    if: right = end\n                        takeLeft := 1\n                    else:\n                        if: left < middle\n                            @: a FxSeqRead\\read(current; left)\n                            @: b FxSeqRead\\read(current; right)\n                            @: answer FxApply\\apply(heldCompare; FxTwo\\make(a; b))\n                            int: order FxSeqInteger\\read(answer)\n                            takeLeft := order <= 0\n                    ---\n                    @: selected 0\n                    if: takeLeft != 0\n                        selected := FxSeqRead\\read(current; left)\n                        left += 1\n                    else:\n                        selected := FxSeqRead\\read(current; right)\n                        right += 1\n                    FxSeqStore\\write(scratch; at; selected)\n                    at += 1\n                start := end\n            @: previous current\n            current := scratch\n            scratch := previous\n            # Guard before doubling: count bounds the array length and bytes.\n            if: width > count - width\n                width := count\n            else:\n                width += width\n        ---\n        return: current\n\nFxUnique:\n    @: items\n    @: same 0\n    required: items\n    return: @\n    unique:\n        throws: copy(@FxThrows\\predicate) SequenceElement SequenceSize\n        @: heldItems items\n        @: info FxSeqInfo\\get(heldItems)\n        int: count length(heldItems)\n        @: result FxSeqAllocate\\make(info\\arrayType; count)\n        @: heldSame 0\n        if: count > 1\n            heldSame := same\n        int: used 0\n        int: i 0\n        while: i < count\n            @: item FxSeqRead\\read(heldItems; i)\n            int: duplicate 0\n            int: j 0\n            while: j < used\n                @: previous FxSeqRead\\read(result; j)\n                if: FxValueSame\\test(previous; item; heldSame) != 0\n                    duplicate := 1\n                    break\n                j += 1\n            if: duplicate = 0\n                FxSeqStore\\write(result; used; item)\n                used += 1\n            i += 1\n        sys\\resize(result; used)\n        return: result\n",
+      "lmx": "FxSort:\n    @: items\n    @: compare\n    return: @\n    sort:\n        throws: FxCallFailure FxKernelFailure FxTypeToken ReceiverIndex SequenceElement SequenceSize\n        @: info FxSeqInfo\\get(items)\n        int: count length(items)\n        @: current FxSeqSlice\\slice(items; 0; count)\n        if: count < 2\n            return: current\n        @: heldCompare compare\n        @: scratch FxSeqAllocate\\make(info\\arrayType; count)\n        int: width 1\n        while: width < count\n            int: start 0\n            while: start < count\n                int: middle count\n                if: width < count - start\n                    middle := start + width\n                int: end count\n                if: width < count - middle\n                    end := middle + width\n                int: left start\n                int: right middle\n                int: at start\n                while: at < end\n                    int: takeLeft 0\n                    if: right = end\n                        takeLeft := 1\n                    else:\n                        if: left < middle\n                            @: a FxSeqRead\\read(current; left)\n                            @: b FxSeqRead\\read(current; right)\n                            @: answer FxApply\\apply(heldCompare; FxTwo\\make(a; b))\n                            int: order FxSeqInteger\\read(answer)\n                            takeLeft := order <= 0\n                    ---\n                    @: selected 0\n                    if: takeLeft != 0\n                        selected := FxSeqRead\\read(current; left)\n                        left += 1\n                    else:\n                        selected := FxSeqRead\\read(current; right)\n                        right += 1\n                    FxSeqStore\\write(scratch; at; selected)\n                    at += 1\n                start := end\n            @: previous current\n            current := scratch\n            scratch := previous\n            # Guard before doubling: count bounds the array length and bytes.\n            if: width > count - width\n                width := count\n            else:\n                width += width\n        ---\n        return: current\n\nFxUnique:\n    @: items\n    @: same 0\n    return: @\n    unique:\n        throws: copy(@FxThrows\\predicate) SequenceElement SequenceSize\n        @: heldItems items\n        @: info FxSeqInfo\\get(heldItems)\n        int: count length(heldItems)\n        @: result FxSeqAllocate\\make(info\\arrayType; count)\n        @: heldSame 0\n        if: count > 1\n            heldSame := same\n        int: used 0\n        int: i 0\n        while: i < count\n            @: item FxSeqRead\\read(heldItems; i)\n            int: duplicate 0\n            int: j 0\n            while: j < used\n                @: previous FxSeqRead\\read(result; j)\n                if: FxValueSame\\test(previous; item; heldSame) != 0\n                    duplicate := 1\n                    break\n                j += 1\n            if: duplicate = 0\n                FxSeqStore\\write(result; used; item)\n                used += 1\n            i += 1\n        sys\\resize(result; used)\n        return: result\n",
       "lmx_extract": [
         {
           "file": "corePerlExamples.lmx",
@@ -5659,8 +5659,8 @@
             "FxSort",
             "FxUnique"
           ],
-          "file_sha256": "9549338d0e674e2849a8465ab83a589341f0a54c41fcfd5c86eb4aace2915f99",
-          "extract_sha256": "0e1f86f0b34b6feef87186003a233d4a6537d69362a56b620b1113de9f166c46"
+          "file_sha256": "41c2dfd6e1ac8f5e5bfc7474bd6bf10122eec07cf24b1b507542c957c8c19100",
+          "extract_sha256": "37185653502b4516aefaa6d23755ca9a9d605f3b2133de52d3a0c95d3c6e26de"
         }
       ],
       "source_files": [
@@ -5694,7 +5694,7 @@
       "core_functions": [
         "groupBy"
       ],
-      "lmx": "FxGroup:\n    @: key 0\n    @: items 0\n\nFxGroupBy:\n    @: items\n    @: keyOf 0\n    @: sameKey 0\n    required: items\n    return: @\n    groupBy:\n        throws: copy(@FxThrows\\predicate) SequenceElement SequenceSize\n        @: sourceItems items\n        FxSeqInfo\\get(sourceItems)\n        int: count length(sourceItems)\n        @: result FxSeqAllocate\\make([]@; 0)\n        if: count = 0\n            return: result\n        @: projectKey keyOf\n        @: equalKey 0\n        if: count > 1\n            equalKey := sameKey\n        int: i 0\n        while: i < count\n            @: item FxSeqRead\\read(sourceItems; i)\n            @: key FxProjectValue\\get(item; projectKey)\n            @: group 0\n            int: j 0\n            while: j < length(result)\n                @FxGroup: candidate result[j]\n                int: flag FxValueSame\\test(candidate\\key; key; equalKey)\n                if: flag != 0\n                    group := candidate\n                    break\n                j += 1\n            if: group = 0\n                @: freshGroup (@: key 0; @: items 0)\n                group := freshGroup\n                group\\key := key\n                group\\items := FxSeqAllocate\\make([]@; 0)\n                FxSeqPush\\append(result; group)\n            FxSeqPush\\append(group\\items; item)\n            i += 1\n        return: result\n",
+      "lmx": "FxGroup:\n    @: key 0\n    @: items 0\n\nFxGroupBy:\n    @: items\n    @: keyOf 0\n    @: sameKey 0\n    return: @\n    groupBy:\n        throws: copy(@FxThrows\\predicate) SequenceElement SequenceSize\n        @: sourceItems items\n        FxSeqInfo\\get(sourceItems)\n        int: count length(sourceItems)\n        @: result FxSeqAllocate\\make([]@; 0)\n        if: count = 0\n            return: result\n        @: projectKey keyOf\n        @: equalKey 0\n        if: count > 1\n            equalKey := sameKey\n        int: i 0\n        while: i < count\n            @: item FxSeqRead\\read(sourceItems; i)\n            @: key FxProjectValue\\get(item; projectKey)\n            @: group 0\n            int: j 0\n            while: j < length(result)\n                @FxGroup: candidate result[j]\n                int: flag FxValueSame\\test(candidate\\key; key; equalKey)\n                if: flag != 0\n                    group := candidate\n                    break\n                j += 1\n            if: group = 0\n                @: freshGroup (@: key 0; @: items 0)\n                group := freshGroup\n                group\\key := key\n                group\\items := FxSeqAllocate\\make([]@; 0)\n                FxSeqPush\\append(result; group)\n            FxSeqPush\\append(group\\items; item)\n            i += 1\n        return: result\n",
       "lmx_extract": [
         {
           "file": "collections.lmx",
@@ -5719,8 +5719,8 @@
             "FxGroup",
             "FxGroupBy"
           ],
-          "file_sha256": "5128976bad1683821b6c46c05c96a7c0082201ba14e45a6e91ab5b839b155e34",
-          "extract_sha256": "cbeae8b6bbe7da488f62565efd7bd64c9b60c9e742905682c2891989369ac5c1"
+          "file_sha256": "518cbe3bd8cbde5f1fd7ad5751960ba593bf81bb322f53eb4f1e141bdea188fd",
+          "extract_sha256": "82bd39baeaf6d6e2ed607db6216e21511bbf4276a3eed15e95ce6788481f6f5e"
         }
       ],
       "source_files": [
@@ -5778,7 +5778,7 @@
           "roots": [
             "RxDerive"
           ],
-          "file_sha256": "69f97cca9388e102cf1239af3082ea2aad4a5a7947b0b98a16abb4e3e594b844",
+          "file_sha256": "7b19da514c0fd02814dfc59e66e8664b2fd605c35e959d9218eb0a4b54942ff7",
           "extract_sha256": "4ed27df02fe433d37390af11adba8b6211a78882f8407bc15630ee82a3da4209"
         }
       ],
@@ -5852,7 +5852,7 @@
         "matchedValue",
         "replace"
       ],
-      "lmx": "RxTextViewMake:\n    []char: source\n    int: profile\n    return: @\n    make:\n        @: validated RxTextBuild\\make(source := source; profile := profile)\n        @: out (@: prepare @RxTextPrepareSource\\make; int: profile 0; []char: source \"\")\n        sys\\resize(out\\source; length(source))\n        out\\source := source\n        out\\profile := profile\n        return: out\n\nRxPrepare:\n    @TextView: source\n    required: source\n    return: @\n    make:\n        @: prepared RxTextBuild\\make(source := source\\source; profile := source\\profile)\n        prepared\\view := source\n        return: prepared\n\nRxByteText:\n    []char: source\n    required: source\n    return: @\n    byteText:\n        return: RxTextViewMake\\make(source := source; profile := 1)\n\nRxPrimitiveConfig:\n    @: probe 0\n    @: payload 0\n\nRxLiteral:\n    @: value\n    required: value\n    return: @\n    literal:\n        return: RxPrimitiveMake\\make(@RxLiteralProbe\\probe; value)\n\nRxSameAs:\n    []char: name\n    required: name\n    return: @\n    sameAs:\n        @: payload ([]char: name \"\")\n        sys\\resize(payload\\name; length(name))\n        payload\\name := name\n        return: RxPrimitiveMake\\make(@RxSameAsProbe\\probe; payload)\n\nRxPartsConfig:\n    @: originalParts 0\n    []@: parts []\n\nRxPartsPrepare:\n    @: patterns\n    return: @\n    prepare:\n        throws: copy(@FxThrows\\pattern)\n        @: info FxSeqInfo\\get(source := patterns)\n        []@: parts []\n        sys\\resize(parts; length(patterns))\n        int: i 0\n        while: i < length(patterns)\n            @: item FxSeqRead\\read(patterns; i)\n            parts[i] := RxNormalize\\make(value := item)\n            i += 1\n        @: config (@: originalParts 0; []@: parts [])\n        config\\originalParts := patterns\n        sys\\resize(config\\parts; length(parts))\n        config\\parts := parts\n        return: config\n\nRxSequence:\n    @: patterns\n    required: patterns\n    return: @\n    then:\n        throws: copy(@FxThrows\\pattern)\n        @: config RxPartsPrepare\\prepare(patterns := patterns)\n        if: length(config\\parts) = 0\n            return: emptyPattern\n        if: length(config\\parts) = 1\n            return: config\\parts[0]\n        return: RxPatternFactory\\make(@RxSequenceOpen\\open; config)\n\nRxRepeatConfig:\n    @: pattern 0\n    int: minimum 0\n    int: bounded 0\n    int: maximum 0\n    int: order 0\n\nRxRepeated:\n    @: pattern\n    int: minimum 0\n    @: maximum unbounded\n    int: order extendFirst\n    required: pattern\n    return: @\n    repeated:\n        throws: copy(@FxThrows\\pattern)\n        if: minimum < 0\n            throw: PatternArgument()\n        if: order != extendFirst && order != stopFirst\n            throw: PatternArgument()\n        @: config (@: pattern 0; int: minimum 0; int: bounded 0; int: maximum 0; int: order 0)\n        config\\pattern := RxNormalize\\make(value := pattern)\n        config\\minimum := minimum\n        config\\order := order\n        # A copied configuration keeps its role; identity is not its contract.\n        if: FxKernel\\acceptsRequirement(candidate := maximum; requirement := @RxUnbounded) = 0\n            int: bound \\maximum\n            if: bound < minimum || bound < 0\n                throw: PatternArgument()\n            config\\bounded := 1\n            config\\maximum := bound\n        return: RxPatternFactory\\make(@RxRepeatOpen\\open; config)\n\nRxCaptureConfig:\n    []char: name \"\"\n    @: pattern 0\n\nRxCapture:\n    []char: name\n    @: pattern\n    required: name pattern\n    return: @\n    capture:\n        throws: copy(@FxThrows\\pattern)\n        @: config ([]char: name \"\"; @: pattern 0)\n        sys\\resize(config\\name; length(name))\n        config\\name := name\n        config\\pattern := RxNormalize\\make(value := pattern)\n        return: RxPatternFactory\\make(@RxCaptureOpen\\open; config)\n\nRxLogicalArguments:\n    @: left\n    @: right\n    required: left right\n    return: []@\n    collect:\n        return: [left right]\n\nRxThenOperand:\n    @: left\n    int: depth\n    @: right\n    required: left right\n    const: int: PRIORITY sys\\priority(\"+\")\n    return: @\n    then:\n        throws: copy(@FxThrows\\pattern)\n        return: RxSequence\\then(patterns := [left right])\n\nRxRepeatOperands:\n    @: left\n    int: depth\n    @: right\n    required: left right\n    const: int: PRIORITY sys\\priority(\"*\")\n    return: @\n    times:\n        throws: copy(@FxThrows\\pattern)\n        int: count \\right\n        return: RxRepeated\\repeated(pattern := left; minimum := count; maximum := right)\n    atLeast:\n        throws: copy(@FxThrows\\pattern)\n        int: count \\right\n        return: RxRepeated\\repeated(pattern := left; minimum := count)\n    atMost:\n        throws: copy(@FxThrows\\pattern)\n        int: count \\right\n        if: count < 0\n            throw: PatternArgument()\n        return: RxRepeated\\repeated(pattern := left; maximum := right)\n\nRxSelectAt:\n    @RxPreparedSource: source\n    @Pattern: pattern\n    int: position\n    int: whole 0\n    int: nonEmpty 0\n    return: @\n    select:\n        # heldWhole filters the END heldPosition only; the supplied start may be nonzero.\n        @: heldSource source\n        @: heldPattern pattern\n        int: heldPosition position\n        int: heldWhole whole\n        int: heldNonEmpty nonEmpty\n        @: cursor RxOpen\\open(heldPattern; heldSource; heldPosition; 0)\n        @: next cursor()\n        while: next\\present != 0\n            @: candidate next\\value\n            int: accepted 1\n            if: heldWhole != 0 && candidate\\position != length(heldSource\\units)\n                accepted := 0\n            if: heldNonEmpty != 0 && candidate\\position = heldPosition\n                accepted := 0\n            if: accepted != 0\n                return: FxSome\\some(value := RxMatchMake\\make(heldSource; heldPosition; candidate))\n            next := cursor()\n        return: FxNone\\none()\n\nRxWholeMatch:\n    @: source\n    @: pattern\n    required: source pattern\n    return: @\n    wholeMatch:\n        throws: copy(@FxThrows\\pattern)\n        @: prepared RxPrepareSource\\make(source := source)\n        @: ready RxNormalize\\make(value := pattern)\n        return: RxSelectAt\\select(source := prepared; pattern := ready; position := 0; whole := 1)\n\nRxFindState:\n    @: source 0\n    @: pattern 0\n    int: position 0\n    int: nonEmpty 0\n    int: finished 0\n\nRxFindStateMake:\n    @RxPreparedSource: source\n    @Pattern: pattern\n    return: @\n    make:\n        @: out (@: source 0; @: pattern 0; int: position 0; int: nonEmpty 0; int: finished 0)\n        out\\source := source\n        out\\pattern := pattern\n        return: out\n\nRxFindNext:\n    @: state\n    return: @\n    step:\n        @: heldState state\n        if: heldState\\finished != 0\n            return: FxNone\\none()\n        int: end length(heldState\\source\\units)\n        while: heldState\\position <= end\n            @: selected RxSelectAt\\select(source := heldState\\source; pattern := heldState\\pattern; position := heldState\\position; nonEmpty := heldState\\nonEmpty)\n            if: selected\\present != 0\n                @: matched selected\\value\n                if: matched\\end > matched\\begin\n                    heldState\\position := matched\\end\n                    heldState\\nonEmpty := 0\n                else:\n                    if: matched\\end = end\n                        heldState\\finished := 1\n                    else:\n                        heldState\\nonEmpty := 1\n                ---\n                return: selected\n            heldState\\nonEmpty := 0\n            if: heldState\\position = end\n                heldState\\finished := 1\n                return: FxNone\\none()\n            heldState\\position += 1\n        heldState\\finished := 1\n        return: FxNone\\none()\n\nRxFindAllOwner:\n    @: state 0\n    Next:\n        return: @\n        next:\n            throws: Stop\n            @: owner parent()\n            @: state owner\\state\n            while: 1\n                @: selected RxFindNext\\step(state := state)\n                if: selected\\present = 0\n                    throw: Stop()\n                yield: selected\\value\n\nRxEachMatch:\n    @: source\n    @: pattern\n    required: source pattern\n    return: @\n    eachMatch:\n        throws: copy(@FxThrows\\pattern)\n        @: prepared RxPrepareSource\\make(source := source)\n        @: ready RxNormalize\\make(value := pattern)\n        # Construct the graph before installing this search state.\n        @: owner (merge(@RxFindAllOwner; ()))\n        owner := parent(parent(@owner\\Next\\next))\n        owner\\state := RxFindStateMake\\make(prepared; ready)\n        return: @owner\\Next\\next\n\nRxMatches:\n    @: source\n    @: pattern\n    required: source pattern\n    return: int\n    matches:\n        throws: copy(@FxThrows\\pattern)\n        @: found RxWholeMatch\\wholeMatch(source := source; pattern := pattern)\n        return: found\\present\n\nRxMatchedValue:\n    @Match: result\n    required: result\n    return: @\n    matchedValue:\n        return: RxSourceSlice\\copyValue(result\\prepared; result\\begin; result\\end)\n\nRxLastCapture:\n    @Match: result\n    []char: name\n    required: result name\n    return: @\n    lastCapture:\n        @: latest RxCaptureLatest\\find(result\\captures; name)\n        if: latest\\present = 0\n            return: latest\n        @: entry latest\\value\n        return: FxSome\\some(value := RxSpanMake\\make(result\\prepared; entry\\begin; entry\\end))\n\nRxCaptureValue:\n    @Match: result\n    []char: name\n    required: result name\n    return: @\n    captureValue:\n        @: latest RxLastCapture\\lastCapture(result; name)\n        if: latest\\present = 0\n            return: latest\n        @: span latest\\value\n        @: text RxSourceSlice\\copyValue(span\\prepared; span\\begin; span\\end)\n        return: FxSome\\some(value := text)\n\nRxReplace:\n    @: source\n    @: pattern\n    @RxReplacementInput: replacement\n    required: source pattern replacement\n    return: @\n    replace:\n        throws: copy(@FxThrows\\pattern)\n        @: admittedReplacement replacement\n        @: prepared RxPrepareSource\\make(source := source)\n        @: ready RxNormalize\\make(value := pattern)\n        @: state RxFindStateMake\\make(prepared; ready)\n        @: out RxSourceSlice\\copyValue(prepared; 0; 0)\n        int: copiedUntil 0\n        @: selected RxFindNext\\step(state := state)\n        while: selected\\present != 0\n            @: matched selected\\value\n            @: replacementValue RxReplacementValue\\make(admittedReplacement; matched)\n            RxSourceAppendSpan\\append(out; prepared; copiedUntil; matched\\begin)\n            RxSourceAppend\\append(out; replacementValue; prepared)\n            copiedUntil := matched\\end\n            selected := RxFindNext\\step(state := state)\n        # Search position and source-copy position remain separate.\n        RxSourceAppendSpan\\append(out; prepared; copiedUntil; length(prepared\\units))\n        return: out\n\nRxSplit:\n    @: source\n    @: pattern\n    required: source pattern\n    return: @\n    split:\n        throws: copy(@FxThrows\\pattern)\n        @: prepared RxPrepareSource\\make(source := source)\n        @: ready RxNormalize\\make(value := pattern)\n        @: state RxFindStateMake\\make(prepared; ready)\n        []@: parts []\n        int: copiedUntil 0\n        @: selected RxFindNext\\step(state := state)\n        while: selected\\present != 0\n            @: matched selected\\value\n            @: text RxSourceSlice\\copyValue(prepared; copiedUntil; matched\\begin)\n            FxSeqPush\\append(parts; text)\n            copiedUntil := matched\\end\n            selected := RxFindNext\\step(state := state)\n        @: tail RxSourceSlice\\copyValue(prepared; copiedUntil; length(prepared\\units))\n        FxSeqPush\\append(parts; tail)\n        return: parts\n\nRxReplacementInput:\n    @: literal 0\n    @: operation 0\n\nRxReplacementLiteral:\n    @: value\n    required: value\n    return: @\n    accept:\n        throws: copy(@FxThrows\\pattern)\n        FxSeqInfo\\get(value)\n        @: result (@: literal 0; @: operation 0)\n        result\\literal := value\n        return: result\n\nRxReplacementCallable:\n    @: operation\n    required: operation\n    return: @\n    accept:\n        throws: copy(@FxThrows\\pattern)\n        @: shape FxKernel\\signature(operation)\n        if: length(shape\\inputTypes) != 1 || shape\\hasResult = 0\n            throw: FxArity()\n        @: result (@: literal 0; @: operation 0)\n        result\\operation := operation\n        return: result\n\nRxReplacementValue:\n    @RxReplacementInput: replacement\n    @Match: matched\n    required: replacement matched\n    return: @\n    make:\n        throws: copy(@FxThrows\\pattern)\n        @: result replacement\\literal\n        if: replacement\\operation != 0\n            result := FxApply\\apply(replacement\\operation; FxOne\\make(matched))\n        @RxPreparedSource: source matched\\prepared\n        @: validate source\\domain\\literalUnits\n        validate(value := result; profile := source\\profile)\n        return: result\n",
+      "lmx": "RxTextViewMake:\n    []char: source\n    int: profile\n    return: @\n    make:\n        @: validated RxTextBuild\\make(source := source; profile := profile)\n        @: out (@: prepare @RxTextPrepareSource\\make; int: profile 0; []char: source \"\")\n        sys\\resize(out\\source; length(source))\n        out\\source := source\n        out\\profile := profile\n        return: out\n\nRxPrepare:\n    @TextView: source\n    return: @\n    make:\n        @: prepared RxTextBuild\\make(source := source\\source; profile := source\\profile)\n        prepared\\view := source\n        return: prepared\n\nRxByteText:\n    []char: source\n    return: @\n    byteText:\n        return: RxTextViewMake\\make(source := source; profile := 1)\n\nRxPrimitiveConfig:\n    @: probe 0\n    @: payload 0\n\nRxLiteral:\n    @: value\n    return: @\n    literal:\n        return: RxPrimitiveMake\\make(@RxLiteralProbe\\probe; value)\n\nRxSameAs:\n    []char: name\n    return: @\n    sameAs:\n        @: payload ([]char: name \"\")\n        sys\\resize(payload\\name; length(name))\n        payload\\name := name\n        return: RxPrimitiveMake\\make(@RxSameAsProbe\\probe; payload)\n\nRxPartsConfig:\n    @: originalParts 0\n    []@: parts []\n\nRxPartsPrepare:\n    @: patterns\n    return: @\n    prepare:\n        throws: copy(@FxThrows\\pattern)\n        @: info FxSeqInfo\\get(source := patterns)\n        []@: parts []\n        sys\\resize(parts; length(patterns))\n        int: i 0\n        while: i < length(patterns)\n            @: item FxSeqRead\\read(patterns; i)\n            parts[i] := RxNormalize\\make(value := item)\n            i += 1\n        @: config (@: originalParts 0; []@: parts [])\n        config\\originalParts := patterns\n        sys\\resize(config\\parts; length(parts))\n        config\\parts := parts\n        return: config\n\nRxSequence:\n    @: patterns\n    return: @\n    then:\n        throws: copy(@FxThrows\\pattern)\n        @: config RxPartsPrepare\\prepare(patterns := patterns)\n        if: length(config\\parts) = 0\n            return: emptyPattern\n        if: length(config\\parts) = 1\n            return: config\\parts[0]\n        return: RxPatternFactory\\make(@RxSequenceOpen\\open; config)\n\nRxRepeatConfig:\n    @: pattern 0\n    int: minimum 0\n    int: bounded 0\n    int: maximum 0\n    int: order 0\n\nRxRepeated:\n    @: pattern\n    int: minimum 0\n    @: maximum unbounded\n    int: order extendFirst\n    return: @\n    repeated:\n        throws: copy(@FxThrows\\pattern)\n        if: minimum < 0\n            throw: PatternArgument()\n        if: order != extendFirst && order != stopFirst\n            throw: PatternArgument()\n        @: config (@: pattern 0; int: minimum 0; int: bounded 0; int: maximum 0; int: order 0)\n        config\\pattern := RxNormalize\\make(value := pattern)\n        config\\minimum := minimum\n        config\\order := order\n        # A copied configuration keeps its role; identity is not its contract.\n        if: FxKernel\\acceptsRequirement(candidate := maximum; requirement := @RxUnbounded) = 0\n            int: bound \\maximum\n            if: bound < minimum || bound < 0\n                throw: PatternArgument()\n            config\\bounded := 1\n            config\\maximum := bound\n        return: RxPatternFactory\\make(@RxRepeatOpen\\open; config)\n\nRxCaptureConfig:\n    []char: name \"\"\n    @: pattern 0\n\nRxCapture:\n    []char: name\n    @: pattern\n    return: @\n    capture:\n        throws: copy(@FxThrows\\pattern)\n        @: config ([]char: name \"\"; @: pattern 0)\n        sys\\resize(config\\name; length(name))\n        config\\name := name\n        config\\pattern := RxNormalize\\make(value := pattern)\n        return: RxPatternFactory\\make(@RxCaptureOpen\\open; config)\n\nRxLogicalArguments:\n    @: left\n    @: right\n    return: []@\n    collect:\n        return: [left right]\n\nRxThenOperand:\n    @: left\n    int: depth\n    @: right\n    const: int: PRIORITY sys\\priority(\"+\")\n    return: @\n    then:\n        throws: copy(@FxThrows\\pattern)\n        return: RxSequence\\then(patterns := [left right])\n\nRxRepeatOperands:\n    @: left\n    int: depth\n    @: right\n    const: int: PRIORITY sys\\priority(\"*\")\n    return: @\n    times:\n        throws: copy(@FxThrows\\pattern)\n        int: count \\right\n        return: RxRepeated\\repeated(pattern := left; minimum := count; maximum := right)\n    atLeast:\n        throws: copy(@FxThrows\\pattern)\n        int: count \\right\n        return: RxRepeated\\repeated(pattern := left; minimum := count)\n    atMost:\n        throws: copy(@FxThrows\\pattern)\n        int: count \\right\n        if: count < 0\n            throw: PatternArgument()\n        return: RxRepeated\\repeated(pattern := left; maximum := right)\n\nRxSelectAt:\n    @RxPreparedSource: source\n    @Pattern: pattern\n    int: position\n    int: whole 0\n    int: nonEmpty 0\n    return: @\n    select:\n        # heldWhole filters the END heldPosition only; the supplied start may be nonzero.\n        @: heldSource source\n        @: heldPattern pattern\n        int: heldPosition position\n        int: heldWhole whole\n        int: heldNonEmpty nonEmpty\n        @: cursor RxOpen\\open(heldPattern; heldSource; heldPosition; 0)\n        @: next cursor()\n        while: next\\present != 0\n            @: candidate next\\value\n            int: accepted 1\n            if: heldWhole != 0 && candidate\\position != length(heldSource\\units)\n                accepted := 0\n            if: heldNonEmpty != 0 && candidate\\position = heldPosition\n                accepted := 0\n            if: accepted != 0\n                return: FxSome\\some(value := RxMatchMake\\make(heldSource; heldPosition; candidate))\n            next := cursor()\n        return: FxNone\\none()\n\nRxWholeMatch:\n    @: source\n    @: pattern\n    return: @\n    wholeMatch:\n        throws: copy(@FxThrows\\pattern)\n        @: prepared RxPrepareSource\\make(source := source)\n        @: ready RxNormalize\\make(value := pattern)\n        return: RxSelectAt\\select(source := prepared; pattern := ready; position := 0; whole := 1)\n\nRxFindState:\n    @: source 0\n    @: pattern 0\n    int: position 0\n    int: nonEmpty 0\n    int: finished 0\n\nRxFindStateMake:\n    @RxPreparedSource: source\n    @Pattern: pattern\n    return: @\n    make:\n        @: out (@: source 0; @: pattern 0; int: position 0; int: nonEmpty 0; int: finished 0)\n        out\\source := source\n        out\\pattern := pattern\n        return: out\n\nRxFindNext:\n    @: state\n    return: @\n    step:\n        @: heldState state\n        if: heldState\\finished != 0\n            return: FxNone\\none()\n        int: end length(heldState\\source\\units)\n        while: heldState\\position <= end\n            @: selected RxSelectAt\\select(source := heldState\\source; pattern := heldState\\pattern; position := heldState\\position; nonEmpty := heldState\\nonEmpty)\n            if: selected\\present != 0\n                @: matched selected\\value\n                if: matched\\end > matched\\begin\n                    heldState\\position := matched\\end\n                    heldState\\nonEmpty := 0\n                else:\n                    if: matched\\end = end\n                        heldState\\finished := 1\n                    else:\n                        heldState\\nonEmpty := 1\n                ---\n                return: selected\n            heldState\\nonEmpty := 0\n            if: heldState\\position = end\n                heldState\\finished := 1\n                return: FxNone\\none()\n            heldState\\position += 1\n        heldState\\finished := 1\n        return: FxNone\\none()\n\nRxFindAllOwner:\n    @: state 0\n    Next:\n        return: @\n        next:\n            throws: Stop\n            @: owner parent()\n            @: state owner\\state\n            while: 1\n                @: selected RxFindNext\\step(state := state)\n                if: selected\\present = 0\n                    throw: Stop()\n                yield: selected\\value\n\nRxEachMatch:\n    @: source\n    @: pattern\n    return: @\n    eachMatch:\n        throws: copy(@FxThrows\\pattern)\n        @: prepared RxPrepareSource\\make(source := source)\n        @: ready RxNormalize\\make(value := pattern)\n        # Construct the graph before installing this search state.\n        @: owner (merge(@RxFindAllOwner; ()))\n        owner := parent(parent(@owner\\Next\\next))\n        owner\\state := RxFindStateMake\\make(prepared; ready)\n        return: @owner\\Next\\next\n\nRxMatches:\n    @: source\n    @: pattern\n    return: int\n    matches:\n        throws: copy(@FxThrows\\pattern)\n        @: found RxWholeMatch\\wholeMatch(source := source; pattern := pattern)\n        return: found\\present\n\nRxMatchedValue:\n    @Match: result\n    return: @\n    matchedValue:\n        return: RxSourceSlice\\copyValue(result\\prepared; result\\begin; result\\end)\n\nRxLastCapture:\n    @Match: result\n    []char: name\n    return: @\n    lastCapture:\n        @: latest RxCaptureLatest\\find(result\\captures; name)\n        if: latest\\present = 0\n            return: latest\n        @: entry latest\\value\n        return: FxSome\\some(value := RxSpanMake\\make(result\\prepared; entry\\begin; entry\\end))\n\nRxCaptureValue:\n    @Match: result\n    []char: name\n    return: @\n    captureValue:\n        @: latest RxLastCapture\\lastCapture(result; name)\n        if: latest\\present = 0\n            return: latest\n        @: span latest\\value\n        @: text RxSourceSlice\\copyValue(span\\prepared; span\\begin; span\\end)\n        return: FxSome\\some(value := text)\n\nRxReplace:\n    @: source\n    @: pattern\n    @RxReplacementInput: replacement\n    return: @\n    replace:\n        throws: copy(@FxThrows\\pattern)\n        @: admittedReplacement replacement\n        @: prepared RxPrepareSource\\make(source := source)\n        @: ready RxNormalize\\make(value := pattern)\n        @: state RxFindStateMake\\make(prepared; ready)\n        @: out RxSourceSlice\\copyValue(prepared; 0; 0)\n        int: copiedUntil 0\n        @: selected RxFindNext\\step(state := state)\n        while: selected\\present != 0\n            @: matched selected\\value\n            @: replacementValue RxReplacementValue\\make(admittedReplacement; matched)\n            RxSourceAppendSpan\\append(out; prepared; copiedUntil; matched\\begin)\n            RxSourceAppend\\append(out; replacementValue; prepared)\n            copiedUntil := matched\\end\n            selected := RxFindNext\\step(state := state)\n        # Search position and source-copy position remain separate.\n        RxSourceAppendSpan\\append(out; prepared; copiedUntil; length(prepared\\units))\n        return: out\n\nRxSplit:\n    @: source\n    @: pattern\n    return: @\n    split:\n        throws: copy(@FxThrows\\pattern)\n        @: prepared RxPrepareSource\\make(source := source)\n        @: ready RxNormalize\\make(value := pattern)\n        @: state RxFindStateMake\\make(prepared; ready)\n        []@: parts []\n        int: copiedUntil 0\n        @: selected RxFindNext\\step(state := state)\n        while: selected\\present != 0\n            @: matched selected\\value\n            @: text RxSourceSlice\\copyValue(prepared; copiedUntil; matched\\begin)\n            FxSeqPush\\append(parts; text)\n            copiedUntil := matched\\end\n            selected := RxFindNext\\step(state := state)\n        @: tail RxSourceSlice\\copyValue(prepared; copiedUntil; length(prepared\\units))\n        FxSeqPush\\append(parts; tail)\n        return: parts\n\nRxReplacementInput:\n    @: literal 0\n    @: operation 0\n\nRxReplacementLiteral:\n    @: value\n    return: @\n    accept:\n        throws: copy(@FxThrows\\pattern)\n        FxSeqInfo\\get(value)\n        @: result (@: literal 0; @: operation 0)\n        result\\literal := value\n        return: result\n\nRxReplacementCallable:\n    @: operation\n    return: @\n    accept:\n        throws: copy(@FxThrows\\pattern)\n        @: shape FxKernel\\signature(operation)\n        if: length(shape\\inputTypes) != 1 || shape\\hasResult = 0\n            throw: FxArity()\n        @: result (@: literal 0; @: operation 0)\n        result\\operation := operation\n        return: result\n\nRxReplacementValue:\n    @RxReplacementInput: replacement\n    @Match: matched\n    return: @\n    make:\n        throws: copy(@FxThrows\\pattern)\n        @: result replacement\\literal\n        if: replacement\\operation != 0\n            result := FxApply\\apply(replacement\\operation; FxOne\\make(matched))\n        @RxPreparedSource: source matched\\prepared\n        @: validate source\\domain\\literalUnits\n        validate(value := result; profile := source\\profile)\n        return: result\n",
       "lmx_extract": [
         {
           "file": "regex/text.lmx",
@@ -5937,8 +5937,8 @@
             "RxPrepare",
             "RxByteText"
           ],
-          "file_sha256": "05eed0005501c753c29aa78376ee8c7ba6d1808593a3c396e29fd852da3ee224",
-          "extract_sha256": "f80a7f2e4c290be7d015ede3c41c640a045b7ff8a8cc2f7429a2ac550871e238"
+          "file_sha256": "daf48aa5f8cec312105e17d7d361fdf97117efc5fbb1cc47888361351bb0fb42",
+          "extract_sha256": "1e0b38a9cdbd32792894e2d5978aac750d13d9095f282dee3def001e08668c08"
         },
         {
           "file": "patterns/LMX_Fn_Receivers/src/regex/primitives.lmx",
@@ -5947,8 +5947,8 @@
             "RxLiteral",
             "RxSameAs"
           ],
-          "file_sha256": "2bcde8e4de7ad84263e95bc05c4d483de4bf1bc2c157ce719f58c995f22ebdc1",
-          "extract_sha256": "042de1d4f3f32f138c4ff60a947da7df8c8833f1e828ca5245c6577e5607b59e"
+          "file_sha256": "74e606b63079f8c533ca8ccd225192346d21fad683563753e2e392aeb7d68dd4",
+          "extract_sha256": "5d473791808cce1443900c891638271109e0511e61b996f20fd4a08bf438b3cc"
         },
         {
           "file": "patterns/LMX_Fn_Receivers/src/regex/combinators.lmx",
@@ -5961,8 +5961,8 @@
             "RxCaptureConfig",
             "RxCapture"
           ],
-          "file_sha256": "c64fcd3e891db2ec37e2e69e8938aa96aab09311550a6ef44a9ae47a49ab7d6a",
-          "extract_sha256": "03785c667f63f3495e6536411abe6f4b4d213becf884fe811dfacb46c3ebc320"
+          "file_sha256": "97c6de34fd6c61dce9aa44e80362f3c7f6f2e10a5bf1890fdd06c0dc5afee839",
+          "extract_sha256": "4731fc579fe5535276a75991fab3c69793c3dd8bd3627379a1d5e60ed2f1ac0b"
         },
         {
           "file": "patterns/LMX_Fn_Receivers/src/regex/operands.lmx",
@@ -5971,8 +5971,8 @@
             "RxThenOperand",
             "RxRepeatOperands"
           ],
-          "file_sha256": "e57767b92b7c27ef91119e7c8945c2175b7a2d1b9adbcd03359c592165eb7a90",
-          "extract_sha256": "35b84c1b03569292dbf97e48e8b205aa8f9aa604acee887a5e281fbf4241dc62"
+          "file_sha256": "e79909fac1403ee73cfa0e14d0df88f55629ddf4cf5ceb3c9c0ca67bb7bac84e",
+          "extract_sha256": "155c2089842c1920bc88484449c7bc81c03728920b0996b462de7ff7adbcd3fb"
         },
         {
           "file": "patterns/LMX_Fn_Receivers/src/regex/operations.lmx",
@@ -5991,8 +5991,8 @@
             "RxReplace",
             "RxSplit"
           ],
-          "file_sha256": "5ce05d854e1133cef9b51de728d9638f70b49609cfe6450ed24de7335ed769af",
-          "extract_sha256": "1ffaa746806baaff88393209947ced4a67c0075d90bb7db3bf366a64dc7c8ed4"
+          "file_sha256": "38eeb45597ac2e87c2359168cf20c9c70f5e92816bbc70fef12a64a0c428b150",
+          "extract_sha256": "6dad65a50034a6d1d038a5260bf91b69ab754786a8e705b2bd0f09e44cf48672"
         },
         {
           "file": "patterns/LMX_Fn_Receivers/src/regex/source.lmx",
@@ -6002,8 +6002,8 @@
             "RxReplacementCallable",
             "RxReplacementValue"
           ],
-          "file_sha256": "85462f33b4d91c68e7eb0504d3ed6462675bc0bfeaa4d38ed3e8a9b0398550af",
-          "extract_sha256": "1411058d5094049eb7e70b4bc7a591e4d92881b69ed957e59578ab43144dc4b5"
+          "file_sha256": "347d7efe9134bb39d2aa6ddc74eb2a42749d0f8560445de1fcb636eef5c7d68a",
+          "extract_sha256": "0b7f08845449ea39fac6775e563cc302cf1bdbd018ce7f0871a9a76755ef33a0"
         }
       ],
       "source_files": [

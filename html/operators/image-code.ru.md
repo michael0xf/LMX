@@ -10,8 +10,8 @@ QR-коды — библиотеки QR Code Generator и quirc.
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| QR Code Generator | [Справка](../../docs/core_catalog/bindings/extras_qrcodegen.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/extras_qrcodegen.lm3) | Генерация QR-кодов с рабочими буферами вызывающего и выбором компактного режима сегментов. |
-| quirc | [Справка](../../docs/core_catalog/bindings/extras_quirc.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/extras_quirc.lm3) | Обнаружение и декодирование QR-кодов в полутоновых изображениях из буферов декодера quirc. |
+| QR Code Generator | [Справка](../../docs/core_catalog/bindings/extras_qrcodegen.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2099) | Генерация QR-кодов с рабочими буферами вызывающего и выбором компактного режима сегментов. |
+| quirc | [Справка](../../docs/core_catalog/bindings/extras_quirc.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2416) | Обнаружение и декодирование QR-кодов в полутоновых изображениях из буферов декодера quirc. |
 
 ## Содержание
 
@@ -35,14 +35,14 @@ QR можно построить из текста, бинарных данны�
 | `qrcode`, `tempBuffer`, `dataAndTemp` | Массив результата и рабочая память кодера. Для qrcodegen размеры выбираются по максимальной разрешённой версии QR. |
 | `ecl`, `boostEcl`, `minVersion`, `maxVersion`, `mask` | Уровень исправления ошибок, разрешение его повышения, диапазон версий QR и маска модулей. |
 
-- [`image\code\qrcodegen_encodeBinary`](../../docs/core_catalog/bindings/extras_qrcodegen.lm3#L139)
-- [`image\code\qrcodegen_encodeSegments`](../../docs/core_catalog/bindings/extras_qrcodegen.lm3#L158)
-- [`image\code\qrcodegen_encodeSegmentsAdvanced`](../../docs/core_catalog/bindings/extras_qrcodegen.lm3#L174)
-- [`image\code\qrcodegen_encodeText`](../../docs/core_catalog/bindings/extras_qrcodegen.lm3#L194)
-- [`image\code\qrcodegen_makeAlphanumeric`](../../docs/core_catalog/bindings/extras_qrcodegen.lm3#L263)
-- [`image\code\qrcodegen_makeBytes`](../../docs/core_catalog/bindings/extras_qrcodegen.lm3#L276)
-- [`image\code\qrcodegen_makeEci`](../../docs/core_catalog/bindings/extras_qrcodegen.lm3#L290)
-- [`image\code\qrcodegen_makeNumeric`](../../docs/core_catalog/bindings/extras_qrcodegen.lm3#L303)
+- [`image\code\qrcodegen_encodeBinary`](../../docs/core_catalog/bindings/image.lm2#L2646)
+- [`image\code\qrcodegen_encodeSegments`](../../docs/core_catalog/bindings/image.lm2#L2647)
+- [`image\code\qrcodegen_encodeSegmentsAdvanced`](../../docs/core_catalog/bindings/image.lm2#L2648)
+- [`image\code\qrcodegen_encodeText`](../../docs/core_catalog/bindings/image.lm2#L2649)
+- [`image\code\qrcodegen_makeAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L2654)
+- [`image\code\qrcodegen_makeBytes`](../../docs/core_catalog/bindings/image.lm2#L2655)
+- [`image\code\qrcodegen_makeEci`](../../docs/core_catalog/bindings/image.lm2#L2656)
+- [`image\code\qrcodegen_makeNumeric`](../../docs/core_catalog/bindings/image.lm2#L2657)
 
 <a id="purpose-modules"></a>
 ## Модули и геометрия кода
@@ -59,10 +59,10 @@ QR можно построить из текста, бинарных данны�
 | `w`, `h` | Размеры изображения распознавателя. |
 | `mode`, `numChars` | Режим сегмента и число символов для расчёта размера. |
 
-- [`image\code\qrcodegen_calcSegmentBufferSize`](../../docs/core_catalog/bindings/extras_qrcodegen.lm3#L126)
-- [`image\code\qrcodegen_getModule`](../../docs/core_catalog/bindings/extras_qrcodegen.lm3#L213)
-- [`image\code\qrcodegen_getSize`](../../docs/core_catalog/bindings/extras_qrcodegen.lm3#L227)
-- [`image\code\quirc_resize`](../../docs/core_catalog/bindings/extras_quirc.lm3#L208)
+- [`image\code\qrcodegen_calcSegmentBufferSize`](../../docs/core_catalog/bindings/image.lm2#L2645)
+- [`image\code\qrcodegen_getModule`](../../docs/core_catalog/bindings/image.lm2#L2650)
+- [`image\code\qrcodegen_getSize`](../../docs/core_catalog/bindings/image.lm2#L2651)
+- [`image\code\quirc_resize`](../../docs/core_catalog/bindings/image.lm2#L2666)
 
 <a id="purpose-configuration"></a>
 ## Данные и параметры
@@ -78,18 +78,18 @@ QR можно построить из текста, бинарных данны�
 | `text` | Проверяемый текст для выбора режима QR. |
 | `err` | Код ошибки, преобразуемый в сообщение. |
 
-- [`image\code\qrcodegen_isAlphanumeric`](../../docs/core_catalog/bindings/extras_qrcodegen.lm3#L239)
-- [`image\code\qrcodegen_isNumeric`](../../docs/core_catalog/bindings/extras_qrcodegen.lm3#L251)
-- [`image\code\quirc_begin`](../../docs/core_catalog/bindings/extras_quirc.lm3#L108)
-- [`image\code\quirc_count`](../../docs/core_catalog/bindings/extras_quirc.lm3#L122)
-- [`image\code\quirc_decode`](../../docs/core_catalog/bindings/extras_quirc.lm3#L134)
-- [`image\code\quirc_destroy`](../../docs/core_catalog/bindings/extras_quirc.lm3#L147)
-- [`image\code\quirc_end`](../../docs/core_catalog/bindings/extras_quirc.lm3#L159)
-- [`image\code\quirc_extract`](../../docs/core_catalog/bindings/extras_quirc.lm3#L171)
-- [`image\code\quirc_flip`](../../docs/core_catalog/bindings/extras_quirc.lm3#L185)
-- [`image\code\quirc_new`](../../docs/core_catalog/bindings/extras_quirc.lm3#L197)
-- [`image\code\quirc_strerror`](../../docs/core_catalog/bindings/extras_quirc.lm3#L222)
-- [`image\code\quirc_version`](../../docs/core_catalog/bindings/extras_quirc.lm3#L234)
+- [`image\code\qrcodegen_isAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L2652)
+- [`image\code\qrcodegen_isNumeric`](../../docs/core_catalog/bindings/image.lm2#L2653)
+- [`image\code\quirc_begin`](../../docs/core_catalog/bindings/image.lm2#L2658)
+- [`image\code\quirc_count`](../../docs/core_catalog/bindings/image.lm2#L2659)
+- [`image\code\quirc_decode`](../../docs/core_catalog/bindings/image.lm2#L2660)
+- [`image\code\quirc_destroy`](../../docs/core_catalog/bindings/image.lm2#L2661)
+- [`image\code\quirc_end`](../../docs/core_catalog/bindings/image.lm2#L2662)
+- [`image\code\quirc_extract`](../../docs/core_catalog/bindings/image.lm2#L2663)
+- [`image\code\quirc_flip`](../../docs/core_catalog/bindings/image.lm2#L2664)
+- [`image\code\quirc_new`](../../docs/core_catalog/bindings/image.lm2#L2665)
+- [`image\code\quirc_strerror`](../../docs/core_catalog/bindings/image.lm2#L2667)
+- [`image\code\quirc_version`](../../docs/core_catalog/bindings/image.lm2#L2668)
 
 <a id="example-capi_4768e115539dce6b"></a>
 ### Пример: `image\code\qrcodegen_isNumeric`
@@ -100,12 +100,11 @@ QR можно построить из текста, бинарных данны�
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_extras_qrcodegen\capi_4768e115539dce6b(request := activeRequest)
+            return: image\code\qrcodegen\prepared\qrcodegen_isNumeric(request := activeRequest)
 ```
 
 Подготовленный request содержит следующие нативные аргументы:
@@ -116,7 +115,7 @@ Examples:
 
 В проверке примера ожидается: `1`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/extras_qrcodegen.help.lmx#L43) · [Тест на LMX](../../docs/core_catalog/bindings/extras_qrcodegen.help.lmx#L60)
+[Пример на LMX](../../docs/core_catalog/bindings/extras_qrcodegen.help.lmx#L45) · [Тест на LMX](../../docs/core_catalog/bindings/extras_qrcodegen.help.lmx#L61)
 
 <a id="example-capi_ec93b02db9ed6c17"></a>
 ### Пример: `image\code\quirc_count`
@@ -127,12 +126,11 @@ Examples:
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_extras_quirc\capi_ec93b02db9ed6c17(request := activeRequest)
+            return: image\code\quirc\prepared\quirc_count(request := activeRequest)
 ```
 
 Подготовленный request содержит следующие нативные аргументы:
@@ -147,6 +145,6 @@ Examples:
 
 В проверке примера ожидается: `0`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/extras_quirc.help.lmx#L44) · [Тест на LMX](../../docs/core_catalog/bindings/extras_quirc.help.lmx#L61)
+[Пример на LMX](../../docs/core_catalog/bindings/extras_quirc.help.lmx#L46) · [Тест на LMX](../../docs/core_catalog/bindings/extras_quirc.help.lmx#L62)
 
 [Все группы операторов](../operators.ru.md)

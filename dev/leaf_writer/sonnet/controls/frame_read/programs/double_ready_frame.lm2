@@ -1,10 +1,9 @@
-# double_ready_frame: a declaration receives the value read by a path and passes required (double).
+# double_ready_frame: a declaration receives the value read by a path (double).
 # FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
 @: S (
     double: x 1.5
 )
 double: v S\x
-required: v
 int: a 42
 send: exit(exit_code: a; stdout: ""; stderr: "")
 return

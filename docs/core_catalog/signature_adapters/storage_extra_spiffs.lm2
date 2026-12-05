@@ -1,0 +1,69 @@
+# Typed LMX callback adapters; identical complete DATA is shared.
+# Native registration requires the admitted provider; this is not a C trampoline.
+
+C99CallbackAdapters_storage_extra_spiffs:
+    Callbacks:
+        spiffs_file_callback:
+            @C99Signatures_storage_extra_spiffs\Callbacks\spiffs_file_callback: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_storage_extra_spiffs\Callbacks\spiffs_file_callback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_storage_extra_spiffs\capi_ecb5a4b713878281; sourceId := "capi_ecb5a4b713878281"; context := context; owner := owner; lifetime := lifetime)
+    ---
+    Frames:
+        spiffs_check_callback:
+            @C99Signatures_storage_extra_spiffs\CallbackFrames\spiffs_check_callback: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_storage_extra_spiffs\capi_8c9db1f04384068a; sourceId := "capi_8c9db1f04384068a"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        spiffs_erase:
+            @C99Signatures_storage_extra_spiffs\CallbackFrames\spiffs_erase: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_storage_extra_spiffs\capi_f7ce2c631f2e34b1; sourceId := "capi_f7ce2c631f2e34b1"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        spiffs_read:
+            @C99Signatures_storage_extra_spiffs\CallbackFrames\spiffs_read: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_storage_extra_spiffs\capi_b171abfe6148d273; sourceId := "capi_b171abfe6148d273"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        spiffs_write:
+            @C99Signatures_storage_extra_spiffs\CallbackFrames\spiffs_write: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_storage_extra_spiffs\capi_0e98d703e3aece10; sourceId := "capi_0e98d703e3aece10"; context := context; owner := owner; lifetime := lifetime)
+
+C99CallbackBuilderSignatures_storage_extra_spiffs:
+    Callbacks:
+        spiffs_file_callback :: C99CallbackAdapters_storage_extra_spiffs\Callbacks\spiffs_file_callback
+    Frames:
+        spiffs_check_callback :: C99CallbackAdapters_storage_extra_spiffs\Frames\spiffs_check_callback
+        spiffs_erase :: C99CallbackAdapters_storage_extra_spiffs\Frames\spiffs_erase
+        spiffs_read :: C99CallbackAdapters_storage_extra_spiffs\Frames\spiffs_read
+        spiffs_write :: C99CallbackAdapters_storage_extra_spiffs\Frames\spiffs_write

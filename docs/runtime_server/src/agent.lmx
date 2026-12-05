@@ -45,7 +45,6 @@ LmxServerAgentJob:
     ---
     OnModel:
         @LmxServerModelAnswer: answer
-        required: answer
         accept:
             @: job parent(node)
             if: job\stopped != 0
@@ -76,7 +75,6 @@ LmxServerAgentJob:
     ---
     OnReceipt:
         @LmxServerReceipt: receipt
-        required: receipt
         accept:
             @: job parent(node)
             if: job\stopped != 0
@@ -117,7 +115,6 @@ LmxServerAgentJob:
     ---
     PortFailure:
         @: cause
-        required: cause
         model:
             @: job parent(node)
             job\Stop\finish(kind := "model-failure"; payload := cause)
@@ -128,7 +125,6 @@ LmxServerAgentJob:
     Stop:
         []char: kind
         @: payload
-        required: kind payload
         finish:
             @: job parent(node)
             if: job\stopped != 0
@@ -140,7 +136,6 @@ LmxServerAgentJob:
     Events:
         []char: kind
         @: payload
-        required: kind payload
         emit:
             @: job parent(node)
             @: event (merge(@LmxServerEvent; ()))
@@ -162,7 +157,6 @@ LmxServerAgentJob:
     ---
     Control:
         @: reason
-        required: reason
         cancel:
             @: job parent(node)
             job\Stop\finish(kind := "agent-stopped"; payload := reason)
@@ -183,7 +177,6 @@ LmxServerAgent:
     @: question
     int: roundLimit
     int: timeoutMs
-    required: service model sink question roundLimit timeoutMs
     return: @LmxServerAgentJob
     ask:
         @: job (merge(@LmxServerAgentJob; ()))

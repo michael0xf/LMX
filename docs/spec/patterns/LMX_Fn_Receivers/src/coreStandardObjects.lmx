@@ -7,7 +7,6 @@
 FxMapOption:
     @FxMaybe: input
     @: transform
-    required: input transform
     return: @
     mapOption:
         throws: copy(@FxThrows\call)
@@ -19,7 +18,6 @@ FxMapOption:
 FxFilterOption:
     @FxMaybe: input
     @: accepts
-    required: input accepts
     return: @
     filterOption:
         throws: copy(@FxThrows\predicate)
@@ -36,7 +34,6 @@ FxFilterOption:
 FxOrElse:
     @FxMaybe: input
     @: fallback
-    required: input fallback
     return: @
     orElse:
         if: input\present != 0
@@ -46,7 +43,6 @@ FxOrElse:
 FxOrElseGet:
     @FxMaybe: input
     @: fallback
-    required: input fallback
     return: @
     orElseGet:
         throws: copy(@FxThrows\call)
@@ -59,7 +55,6 @@ FxOrElseGet:
 FxOrElseOption:
     @FxMaybe: input
     @: fallback
-    required: input fallback
     return: @
     orElseOption:
         throws: copy(@FxThrows\call)
@@ -75,7 +70,6 @@ FxFoldOption:
     @FxMaybe: input
     @: whenEmpty
     @: whenPresent
-    required: input whenEmpty whenPresent
     return: @
     foldOption:
         throws: copy(@FxThrows\call)
@@ -84,7 +78,6 @@ FxFoldOption:
 
 FxFlattenOption:
     @FxMaybe: input
-    required: input
     return: @
     flattenOption:
         if: input\present = 0
@@ -95,7 +88,6 @@ FxFlattenOption:
 FxMapResult:
     @FxResult: input
     @: transform
-    required: input transform
     return: @
     mapResult:
         throws: copy(@FxThrows\call)
@@ -107,7 +99,6 @@ FxMapResult:
 FxMapErr:
     @FxResult: input
     @: transform
-    required: input transform
     return: @
     mapErr:
         throws: copy(@FxThrows\call)
@@ -121,7 +112,6 @@ FxMapErr:
 FxOrElseResult:
     @FxResult: input
     @: fallback
-    required: input fallback
     return: @
     orElseResult:
         throws: copy(@FxThrows\call)
@@ -135,7 +125,6 @@ FxFoldResult:
     @FxResult: input
     @: onError
     @: onSuccess
-    required: input onError onSuccess
     return: @
     foldResult:
         throws: copy(@FxThrows\call)
@@ -156,7 +145,6 @@ FxFoldResult:
 FxAttemptResult:
     @: operation
     @: args ()
-    required: operation
     return: @
     attempt:
         throws: copy(@FxThrows\kernel) FxRecordArity
@@ -171,7 +159,6 @@ FxAttemptResult:
 FxTap:
     @: value
     @: action
-    required: value action
     return: @
     tap:
         throws: copy(@FxThrows\call)
@@ -186,7 +173,6 @@ FxFieldArguments:
     @: source
     []char: label
     int: occurrence
-    required: source label occurrence
 
 FxFindField:
     copy(@FxFieldArguments)

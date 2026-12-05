@@ -11,7 +11,6 @@ PythonProblem:
 PythonProblemMake:
     []char: reason
     @: detail
-    required: reason detail
     return: @PythonProblem
     make:
         private: @: result (copy(PythonProblem))

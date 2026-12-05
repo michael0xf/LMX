@@ -15,7 +15,7 @@
 | [003_computed_local.lm3](003_computed_local.lm3) | dynamic без явного типа в CODE объявляет собственный локал | 95 |
 | [004_external_place.lm3](004_external_place.lm3) | Дальнее видимое dynamic-объявление допускает место caller | 9 |
 | [005_lexical_and_default.lm3](005_lexical_and_default.lm3) | Непомеченный получатель лексический; свой default имеет приоритет | 10, 7, 20 |
-| [006_unmarked_missing.lm3](006_unmarked_missing.lm3) | Обычный пустой вход не заполняется от caller | Отказ reached required |
+| [006_unmarked_missing.lm3](006_unmarked_missing.lm3) | Обычный пустой вход не заполняется от caller | Отказ допуска uninit:int к int |
 | [007_source_write_permission.lm3](007_source_write_permission.lm3) | Обычный источник разрешает чтение, но не прямую динамическую запись | 5, Отказ прямой динамической записи |
 | [008_frame_value_binding.lm3](008_frame_value_binding.lm3) | Значение кадра без публикации: связывание, явный actual, общий DATA и LMX-проверка | 77, 7, 1 |
 | [009_uninit_graph_write_rejected.lm3](009_uninit_graph_write_rejected.lm3) | Запись в отсутствующий payload исходного графа | Обычный отказ графовой записи |
@@ -37,7 +37,7 @@ CODE вызывающего. Это не означает создание но�
 
 ## Связывание вместо явного actual
 
-Связывание позволяет не писать аргумент в вызове, если его значение уже доступно
+Для обычного входа без required связывание позволяет не писать аргумент в вызове, если его значение уже доступно
 по обычным правилам. В 008 caller объявляет `int: value` без инициализатора,
 а CODE устанавливает `value := 7`. `FrameValueReader\read()` получает это
 значение через принимающий `dynamic`, а `read(value := value)` показывает
@@ -46,9 +46,9 @@ CODE вызывающего. Это не означает создание но�
 
 Ни кадровое присваивание, ни передача не создают значения в исходной записи
 графа. Отрицательный 009 специально пытается записать в неё значение и должен
-быть отвергнут. Эти примеры не меняют выбор вызова, приём типов и `required`: в
-читателе 008 проверка `required` находится в достигнутом CODE, после обычного
-заполнения. Пустое поле графа не заменяется фиктивным нулём.
+быть отвергнут. Обычные читатели 008 не помечены `required` и используют допустимые
+значения выбранных мест кадра. `required` требовал бы явный actual каждого вызова
+и отверг бы пропуск независимо от связывания или удержанного значения. Пустое поле графа не заменяется фиктивным нулём.
 
 Синхронизация исходников, полных блоков README и локальных копий:
 `python3 -B docs/spec/examples/dynamic_binding/register.py`; проверка — `--check`.
@@ -183,14 +183,13 @@ RunDefaultActual:
 
 ## 006_unmarked_missing: Обычный пустой вход не заполняется от caller
 
-Вызов `RunUnmarkedMissing\run()`: ожидается "ordinary reached required refuses uninit:int". Отрицательный случай: x остаётся uninit:int и reached CODE required отказывает. Caller x=21 не спасает обычный вход. Конкретное имя диагностики не выдумывается; это требование к поведению нового договора.
+Вызов `RunUnmarkedMissing\run()`: ожидается "uninit:int is not admitted as int". Обычный пустой вход не получает одноимённый caller local. Возврат требует int, поэтому отдельный тип uninit:int отвергается обычным допуском; required не используется.
 
 ```lmx
 PlainInput:
     int: x
     return: int
     read:
-        required: x
         return: x
 
 RunUnmarkedMissing:
@@ -232,7 +231,7 @@ RunUnmarkedWrite:
 
 ## 008_frame_value_binding: Неявный и явный actual используют значение кадра
 
-Вызов `FrameValueCaller\run()`: ожидается 77. Обычное int:value без инициализатора получает 7 только в кадре. Reader с принимающим dynamic получает 7 без actual, затем явная передача даёт 7. Исходные записи обоих value остаются uninit; required достигается внутри CODE читателя.
+Вызов `FrameValueCaller\run()`: ожидается 77. Обычное int:value без инициализатора получает 7 только в кадре. Reader с принимающим dynamic получает 7 без actual, затем явная передача даёт 7. Исходные записи обоих value остаются uninit; ordinary type admission достигается внутри CODE читателя.
 
 Вызов `LexicalFrameValue\run()`: ожидается 7. read и run используют активный DATA LexicalFrameValue. После value:=7 read() читает готовое кадровое значение без actual и без dynamic; исходный граф по-прежнему uninit.
 
@@ -243,7 +242,6 @@ FrameValueReader:
     dynamic: int: value
     return: int
     read:
-        required: value
         return: value
 
 FrameValueCaller:
@@ -259,7 +257,6 @@ LexicalFrameValue:
     int: value
     return: int
     read:
-        required: value
         return: value
     run:
         value := 7

@@ -72,6 +72,70 @@
     },
     {
       "fixture": {
+        "fixture_kind": "fragment",
+        "ordinary_call": null,
+        "normative_observations": [],
+        "authority": [
+          "docs/spec/GENERIC_EQUALITY.md"
+        ],
+        "required_context": "Prepared declarations and the documented dependencies are required. This newly registered text has no inferred runtime result.",
+        "scope_note": "New source identity; parser/build/runtime NOT_RUN. No prior verdict or observation was transferred.",
+        "parser_execution": "NOT_RUN",
+        "build_execution": "NOT_RUN",
+        "runtime_execution": "NOT_RUN",
+        "id": "GENERIC_EQUALITY.s3bb8915410dc6b8a",
+        "sha256": "3bb8915410dc6b8ad17ef60f57a898ab113edb6d5a67e15339082a9ef7835aee",
+        "source": "tests/spec_revision_examples/retired/src/GENERIC_EQUALITY.s3bb8915410dc6b8a.lm3",
+        "origins": [
+          {
+            "doc": "docs/spec/GENERIC_EQUALITY.md",
+            "block": 2,
+            "line": 91,
+            "open_line": 90,
+            "close_line": 123,
+            "source_sha256": "413e7b8db5555f80bf47dd2acd6f33d1205c10fa247e10188d6950390282b403",
+            "normalized_code_sha256": "3bb8915410dc6b8ad17ef60f57a898ab113edb6d5a67e15339082a9ef7835aee"
+          }
+        ]
+      },
+      "retired_reason": "no_exact_current_occurrence_in_registered_documents",
+      "provenance_status": "historical_not_current",
+      "replacement_policy": "No replacement inferred from an old block ordinal."
+    },
+    {
+      "fixture": {
+        "fixture_kind": "implementation_listing",
+        "ordinary_call": null,
+        "normative_observations": [],
+        "authority": [
+          "docs/spec/GENERIC_EQUALITY.md"
+        ],
+        "required_context": "Prepared declarations and the documented dependencies are required. This newly registered text has no inferred runtime result.",
+        "scope_note": "New source identity; parser/build/runtime NOT_RUN. No prior verdict or observation was transferred.",
+        "parser_execution": "NOT_RUN",
+        "build_execution": "NOT_RUN",
+        "runtime_execution": "NOT_RUN",
+        "id": "GENERIC_EQUALITY.s983eb6f07cf70634",
+        "sha256": "983eb6f07cf706342c906bc686308f503fa61d164825b6b62f3433b0b5fd3258",
+        "source": "tests/spec_revision_examples/retired/src/GENERIC_EQUALITY.s983eb6f07cf70634.lm3",
+        "origins": [
+          {
+            "doc": "docs/spec/GENERIC_EQUALITY.md",
+            "block": 1,
+            "line": 41,
+            "open_line": 40,
+            "close_line": 68,
+            "source_sha256": "413e7b8db5555f80bf47dd2acd6f33d1205c10fa247e10188d6950390282b403",
+            "normalized_code_sha256": "983eb6f07cf706342c906bc686308f503fa61d164825b6b62f3433b0b5fd3258"
+          }
+        ]
+      },
+      "retired_reason": "no_exact_current_occurrence_in_registered_documents",
+      "provenance_status": "historical_not_current",
+      "replacement_policy": "No replacement inferred from an old block ordinal."
+    },
+    {
+      "fixture": {
         "id": "GENERIC_OPERATIONS.b01",
         "source": "tests/spec_revision_examples/retired/src/GENERIC_OPERATIONS.b01.lm3",
         "sha256": "254b302257e73710084a814765f557331b9bd4c77f79c5bdb0498d884c73ce46",
@@ -480,6 +544,294 @@
     },
     {
       "fixture": {
+        "fixture_kind": "fragment",
+        "ordinary_call": null,
+        "normative_observations": [],
+        "authority": [
+          "docs/spec/GENERIC_OPERATIONS.md"
+        ],
+        "required_context": "Prepared declarations and the documented dependencies are required. This newly registered text has no inferred runtime result.",
+        "scope_note": "New source identity; parser/build/runtime NOT_RUN. No prior verdict or observation was transferred.",
+        "parser_execution": "NOT_RUN",
+        "build_execution": "NOT_RUN",
+        "runtime_execution": "NOT_RUN",
+        "id": "GENERIC_OPERATIONS.s1c7ec56d8c277f23",
+        "sha256": "1c7ec56d8c277f231cdf1ca3588f99b9ea1cbd8f275cb45d3bc3bdc7611b1cc0",
+        "source": "tests/spec_revision_examples/retired/src/GENERIC_OPERATIONS.s1c7ec56d8c277f23.lm3",
+        "origins": [
+          {
+            "doc": "docs/spec/GENERIC_OPERATIONS.md",
+            "block": 6,
+            "line": 336,
+            "open_line": 335,
+            "close_line": 434,
+            "source_sha256": "43d3e6cbc4294923c71ebfc9d4ffc9cf5a415dd801f0b91620164611827ad750",
+            "normalized_code_sha256": "1c7ec56d8c277f231cdf1ca3588f99b9ea1cbd8f275cb45d3bc3bdc7611b1cc0"
+          }
+        ]
+      },
+      "retired_reason": "no_exact_current_occurrence_in_registered_documents",
+      "provenance_status": "historical_not_current",
+      "replacement_policy": "No replacement inferred from an old block ordinal."
+    },
+    {
+      "fixture": {
+        "fixture_kind": "fragment",
+        "ordinary_call": null,
+        "normative_observations": [],
+        "authority": [
+          "docs/spec/GENERIC_OPERATIONS.md"
+        ],
+        "required_context": "Prepared declarations and the documented dependencies are required. This newly registered text has no inferred runtime result.",
+        "scope_note": "New source identity; parser/build/runtime NOT_RUN. No prior verdict or observation was transferred.",
+        "parser_execution": "NOT_RUN",
+        "build_execution": "NOT_RUN",
+        "runtime_execution": "NOT_RUN",
+        "id": "GENERIC_OPERATIONS.s3488659e0bb6c445",
+        "sha256": "3488659e0bb6c445f20feb8e41ec584abc7f2ab61b148ea6170010800589d02f",
+        "source": "tests/spec_revision_examples/retired/src/GENERIC_OPERATIONS.s3488659e0bb6c445.lm3",
+        "origins": [
+          {
+            "doc": "docs/spec/GENERIC_OPERATIONS.md",
+            "block": 7,
+            "line": 447,
+            "open_line": 446,
+            "close_line": 474,
+            "source_sha256": "43d3e6cbc4294923c71ebfc9d4ffc9cf5a415dd801f0b91620164611827ad750",
+            "normalized_code_sha256": "3488659e0bb6c445f20feb8e41ec584abc7f2ab61b148ea6170010800589d02f"
+          }
+        ]
+      },
+      "retired_reason": "no_exact_current_occurrence_in_registered_documents",
+      "provenance_status": "historical_not_current",
+      "replacement_policy": "No replacement inferred from an old block ordinal."
+    },
+    {
+      "fixture": {
+        "fixture_kind": "fragment",
+        "ordinary_call": null,
+        "normative_observations": [],
+        "authority": [
+          "docs/spec/GENERIC_OPERATIONS.md"
+        ],
+        "required_context": "Prepared declarations and the documented dependencies are required. This newly registered text has no inferred runtime result.",
+        "scope_note": "New source identity; parser/build/runtime NOT_RUN. No prior verdict or observation was transferred.",
+        "parser_execution": "NOT_RUN",
+        "build_execution": "NOT_RUN",
+        "runtime_execution": "NOT_RUN",
+        "id": "GENERIC_OPERATIONS.s4c07c48d4ae3cc00",
+        "sha256": "4c07c48d4ae3cc001599b8e5fc8635cfcd8c893d19c78b7dd8a61c5ef587cc76",
+        "source": "tests/spec_revision_examples/retired/src/GENERIC_OPERATIONS.s4c07c48d4ae3cc00.lm3",
+        "origins": [
+          {
+            "doc": "docs/spec/GENERIC_OPERATIONS.md",
+            "block": 5,
+            "line": 280,
+            "open_line": 279,
+            "close_line": 315,
+            "source_sha256": "43d3e6cbc4294923c71ebfc9d4ffc9cf5a415dd801f0b91620164611827ad750",
+            "normalized_code_sha256": "4c07c48d4ae3cc001599b8e5fc8635cfcd8c893d19c78b7dd8a61c5ef587cc76"
+          }
+        ]
+      },
+      "retired_reason": "no_exact_current_occurrence_in_registered_documents",
+      "provenance_status": "historical_not_current",
+      "replacement_policy": "No replacement inferred from an old block ordinal."
+    },
+    {
+      "fixture": {
+        "fixture_kind": "fragment",
+        "ordinary_call": null,
+        "normative_observations": [],
+        "authority": [
+          "docs/spec/GENERIC_OPERATIONS.md"
+        ],
+        "required_context": "Prepared declarations and the documented dependencies are required. This newly registered text has no inferred runtime result.",
+        "scope_note": "New source identity; parser/build/runtime NOT_RUN. No prior verdict or observation was transferred.",
+        "parser_execution": "NOT_RUN",
+        "build_execution": "NOT_RUN",
+        "runtime_execution": "NOT_RUN",
+        "id": "GENERIC_OPERATIONS.s55085315e7498ce1",
+        "sha256": "55085315e7498ce1ff4ca763683b4b5a0f3cd803ff80dc43ba9de8388a3c113d",
+        "source": "tests/spec_revision_examples/retired/src/GENERIC_OPERATIONS.s55085315e7498ce1.lm3",
+        "origins": [
+          {
+            "doc": "docs/spec/GENERIC_OPERATIONS.md",
+            "block": 9,
+            "line": 516,
+            "open_line": 515,
+            "close_line": 564,
+            "source_sha256": "43d3e6cbc4294923c71ebfc9d4ffc9cf5a415dd801f0b91620164611827ad750",
+            "normalized_code_sha256": "55085315e7498ce1ff4ca763683b4b5a0f3cd803ff80dc43ba9de8388a3c113d"
+          }
+        ]
+      },
+      "retired_reason": "no_exact_current_occurrence_in_registered_documents",
+      "provenance_status": "historical_not_current",
+      "replacement_policy": "No replacement inferred from an old block ordinal."
+    },
+    {
+      "fixture": {
+        "fixture_kind": "fragment",
+        "ordinary_call": null,
+        "normative_observations": [],
+        "authority": [
+          "docs/spec/GENERIC_OPERATIONS.md"
+        ],
+        "required_context": "Prepared declarations and the documented dependencies are required. This newly registered text has no inferred runtime result.",
+        "scope_note": "New source identity; parser/build/runtime NOT_RUN. No prior verdict or observation was transferred.",
+        "parser_execution": "NOT_RUN",
+        "build_execution": "NOT_RUN",
+        "runtime_execution": "NOT_RUN",
+        "id": "GENERIC_OPERATIONS.s804b48b7c2bf44e5",
+        "sha256": "804b48b7c2bf44e5f0468fc309a2ee5f1597bc30d99823918bb6c791be0e5c79",
+        "source": "tests/spec_revision_examples/retired/src/GENERIC_OPERATIONS.s804b48b7c2bf44e5.lm3",
+        "origins": [
+          {
+            "doc": "docs/spec/GENERIC_OPERATIONS.md",
+            "block": 8,
+            "line": 481,
+            "open_line": 480,
+            "close_line": 505,
+            "source_sha256": "43d3e6cbc4294923c71ebfc9d4ffc9cf5a415dd801f0b91620164611827ad750",
+            "normalized_code_sha256": "804b48b7c2bf44e5f0468fc309a2ee5f1597bc30d99823918bb6c791be0e5c79"
+          }
+        ]
+      },
+      "retired_reason": "no_exact_current_occurrence_in_registered_documents",
+      "provenance_status": "historical_not_current",
+      "replacement_policy": "No replacement inferred from an old block ordinal."
+    },
+    {
+      "fixture": {
+        "fixture_kind": "implementation_listing",
+        "ordinary_call": null,
+        "normative_observations": [],
+        "authority": [
+          "docs/spec/GENERIC_OPERATIONS.md"
+        ],
+        "required_context": "Prepared declarations and the documented dependencies are required. This newly registered text has no inferred runtime result.",
+        "scope_note": "New source identity; parser/build/runtime NOT_RUN. No prior verdict or observation was transferred.",
+        "parser_execution": "NOT_RUN",
+        "build_execution": "NOT_RUN",
+        "runtime_execution": "NOT_RUN",
+        "id": "GENERIC_OPERATIONS.sd2f01b9c923b52a4",
+        "sha256": "d2f01b9c923b52a4dd02eb73acd840ebf3be3ae026ce3a9e5027084889509bfa",
+        "source": "tests/spec_revision_examples/retired/src/GENERIC_OPERATIONS.sd2f01b9c923b52a4.lm3",
+        "origins": [
+          {
+            "doc": "docs/spec/GENERIC_OPERATIONS.md",
+            "block": 12,
+            "line": 684,
+            "open_line": 683,
+            "close_line": 700,
+            "source_sha256": "43d3e6cbc4294923c71ebfc9d4ffc9cf5a415dd801f0b91620164611827ad750",
+            "normalized_code_sha256": "d2f01b9c923b52a4dd02eb73acd840ebf3be3ae026ce3a9e5027084889509bfa"
+          }
+        ]
+      },
+      "retired_reason": "no_exact_current_occurrence_in_registered_documents",
+      "provenance_status": "historical_not_current",
+      "replacement_policy": "No replacement inferred from an old block ordinal."
+    },
+    {
+      "fixture": {
+        "fixture_kind": "fragment",
+        "ordinary_call": null,
+        "normative_observations": [],
+        "authority": [
+          "docs/spec/GENERIC_OPERATIONS.md"
+        ],
+        "required_context": "Prepared declarations and the documented dependencies are required. This newly registered text has no inferred runtime result.",
+        "scope_note": "New source identity; parser/build/runtime NOT_RUN. No prior verdict or observation was transferred.",
+        "parser_execution": "NOT_RUN",
+        "build_execution": "NOT_RUN",
+        "runtime_execution": "NOT_RUN",
+        "id": "GENERIC_OPERATIONS.sd903f1f64dca770a",
+        "sha256": "d903f1f64dca770a7e8323846b173002bed2f61295aea488557373b7d16fed3b",
+        "source": "tests/spec_revision_examples/retired/src/GENERIC_OPERATIONS.sd903f1f64dca770a.lm3",
+        "origins": [
+          {
+            "doc": "docs/spec/GENERIC_OPERATIONS.md",
+            "block": 10,
+            "line": 573,
+            "open_line": 572,
+            "close_line": 618,
+            "source_sha256": "43d3e6cbc4294923c71ebfc9d4ffc9cf5a415dd801f0b91620164611827ad750",
+            "normalized_code_sha256": "d903f1f64dca770a7e8323846b173002bed2f61295aea488557373b7d16fed3b"
+          }
+        ]
+      },
+      "retired_reason": "no_exact_current_occurrence_in_registered_documents",
+      "provenance_status": "historical_not_current",
+      "replacement_policy": "No replacement inferred from an old block ordinal."
+    },
+    {
+      "fixture": {
+        "fixture_kind": "fragment",
+        "ordinary_call": null,
+        "normative_observations": [],
+        "authority": [
+          "docs/spec/GENERIC_OPERATIONS.md"
+        ],
+        "required_context": "Prepared declarations and the documented dependencies are required. This newly registered text has no inferred runtime result.",
+        "scope_note": "New source identity; parser/build/runtime NOT_RUN. No prior verdict or observation was transferred.",
+        "parser_execution": "NOT_RUN",
+        "build_execution": "NOT_RUN",
+        "runtime_execution": "NOT_RUN",
+        "id": "GENERIC_OPERATIONS.sed4b34dc3160d280",
+        "sha256": "ed4b34dc3160d28098fbdb0ef413a200dacc8c61aecb98fd527b5c33e133089c",
+        "source": "tests/spec_revision_examples/retired/src/GENERIC_OPERATIONS.sed4b34dc3160d280.lm3",
+        "origins": [
+          {
+            "doc": "docs/spec/GENERIC_OPERATIONS.md",
+            "block": 4,
+            "line": 213,
+            "open_line": 212,
+            "close_line": 269,
+            "source_sha256": "43d3e6cbc4294923c71ebfc9d4ffc9cf5a415dd801f0b91620164611827ad750",
+            "normalized_code_sha256": "ed4b34dc3160d28098fbdb0ef413a200dacc8c61aecb98fd527b5c33e133089c"
+          }
+        ]
+      },
+      "retired_reason": "no_exact_current_occurrence_in_registered_documents",
+      "provenance_status": "historical_not_current",
+      "replacement_policy": "No replacement inferred from an old block ordinal."
+    },
+    {
+      "fixture": {
+        "fixture_kind": "fragment",
+        "ordinary_call": null,
+        "normative_observations": [],
+        "authority": [
+          "docs/spec/GENERIC_OPERATIONS.md"
+        ],
+        "required_context": "Prepared declarations and the documented dependencies are required. This newly registered text has no inferred runtime result.",
+        "scope_note": "New source identity; parser/build/runtime NOT_RUN. No prior verdict or observation was transferred.",
+        "parser_execution": "NOT_RUN",
+        "build_execution": "NOT_RUN",
+        "runtime_execution": "NOT_RUN",
+        "id": "GENERIC_OPERATIONS.sfccb3c17a7a85e2f",
+        "sha256": "fccb3c17a7a85e2f47eb1d49715455ef047d84bc345dfd02cfae976e3b3c482f",
+        "source": "tests/spec_revision_examples/retired/src/GENERIC_OPERATIONS.sfccb3c17a7a85e2f.lm3",
+        "origins": [
+          {
+            "doc": "docs/spec/GENERIC_OPERATIONS.md",
+            "block": 1,
+            "line": 92,
+            "open_line": 91,
+            "close_line": 107,
+            "source_sha256": "43d3e6cbc4294923c71ebfc9d4ffc9cf5a415dd801f0b91620164611827ad750",
+            "normalized_code_sha256": "fccb3c17a7a85e2f47eb1d49715455ef047d84bc345dfd02cfae976e3b3c482f"
+          }
+        ]
+      },
+      "retired_reason": "no_exact_current_occurrence_in_registered_documents",
+      "provenance_status": "historical_not_current",
+      "replacement_policy": "No replacement inferred from an old block ordinal."
+    },
+    {
+      "fixture": {
         "id": "MONADIC_OPERATIONS.b02",
         "source": "tests/spec_revision_examples/retired/src/MONADIC_OPERATIONS.b02.lm3",
         "sha256": "d4c7488876e7c372f080f221227d0b52f65fac32cb74d3fef98c4988d8d19e66",
@@ -614,6 +966,38 @@
     },
     {
       "fixture": {
+        "fixture_kind": "implementation_listing",
+        "ordinary_call": null,
+        "normative_observations": [],
+        "authority": [
+          "docs/spec/MONADIC_OPERATIONS.md"
+        ],
+        "required_context": "Prepared declarations and the documented dependencies are required. This newly registered text has no inferred runtime result.",
+        "scope_note": "New source identity; parser/build/runtime NOT_RUN. No prior verdict or observation was transferred.",
+        "parser_execution": "NOT_RUN",
+        "build_execution": "NOT_RUN",
+        "runtime_execution": "NOT_RUN",
+        "id": "MONADIC_OPERATIONS.s804a54eabdf6d26c",
+        "sha256": "804a54eabdf6d26cdfa0fd37f48336f06733204bf582542b7ca41e49d9523744",
+        "source": "tests/spec_revision_examples/retired/src/MONADIC_OPERATIONS.s804a54eabdf6d26c.lm3",
+        "origins": [
+          {
+            "doc": "docs/spec/MONADIC_OPERATIONS.md",
+            "block": 2,
+            "line": 60,
+            "open_line": 59,
+            "close_line": 109,
+            "source_sha256": "00054066151d9350ae9b1c67dcd69000810a0bf21e746110e0088b94ae641d71",
+            "normalized_code_sha256": "804a54eabdf6d26cdfa0fd37f48336f06733204bf582542b7ca41e49d9523744"
+          }
+        ]
+      },
+      "retired_reason": "no_exact_current_occurrence_in_registered_documents",
+      "provenance_status": "historical_not_current",
+      "replacement_policy": "No replacement inferred from an old block ordinal."
+    },
+    {
+      "fixture": {
         "id": "TENSOR_EXPRESSIONS.b32",
         "source": "tests/spec_revision_examples/retired/src/TENSOR_EXPRESSIONS.b32.lm3",
         "sha256": "b9fd52c8d9f6f365c7565f970dd77e4c4a025321700a2a0b4b1735c032394b4d",
@@ -640,6 +1024,38 @@
         "runtime_execution": "NOT_RUN",
         "required_context": "Prepared LMX declarations and the documented core/bridge dependencies are required. This isolated listing is not assigned a fabricated standalone runtime result.",
         "scope_note": "Exact source synchronization is checked separately from parsing, build and runtime behavior."
+      },
+      "retired_reason": "no_exact_current_occurrence_in_registered_documents",
+      "provenance_status": "historical_not_current",
+      "replacement_policy": "No replacement inferred from an old block ordinal."
+    },
+    {
+      "fixture": {
+        "fixture_kind": "implementation_listing",
+        "ordinary_call": null,
+        "normative_observations": [],
+        "authority": [
+          "docs/spec/TENSOR_EXPRESSIONS.md#view-context"
+        ],
+        "required_context": "Prepared declarations and the documented dependencies are required. This newly registered text has no inferred runtime result.",
+        "scope_note": "New source identity; parser/build/runtime NOT_RUN. No prior verdict or observation was transferred.",
+        "parser_execution": "NOT_RUN",
+        "build_execution": "NOT_RUN",
+        "runtime_execution": "NOT_RUN",
+        "id": "TENSOR_EXPRESSIONS.s1e62861effdce1c5",
+        "sha256": "1e62861effdce1c53b818acfc2025c4008b964f516c6de807f7f76c92a517ddd",
+        "source": "tests/spec_revision_examples/retired/src/TENSOR_EXPRESSIONS.s1e62861effdce1c5.lm3",
+        "origins": [
+          {
+            "doc": "docs/spec/TENSOR_EXPRESSIONS.md",
+            "block": 32,
+            "line": 1558,
+            "open_line": 1557,
+            "close_line": 1593,
+            "source_sha256": "150fc8e4b54f5351460f32a5448fd8fc3948fa1e0a0cd9eb2bfa9079cf14d474",
+            "normalized_code_sha256": "1e62861effdce1c53b818acfc2025c4008b964f516c6de807f7f76c92a517ddd"
+          }
+        ]
       },
       "retired_reason": "no_exact_current_occurrence_in_registered_documents",
       "provenance_status": "historical_not_current",

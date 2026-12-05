@@ -4,8 +4,8 @@ C99Help_numeric_extra_libfixmath:
     int: formatVersion 1
     []char: language "en"
     []char: component "numeric_extra:libfixmath"
-    []char: revision "2026-11-30"
-    []char: adapterFile "numeric_extra_libfixmath.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "number.lm2"
     []char: catalogFile "../catalog/numeric_extra_libfixmath.lmx"
     []char: plansFile "../adapter_plans/numeric_extra_libfixmath.lmx"
     []char: signaturesFile "../signatures/components/numeric_extra_libfixmath.lmx"
@@ -29,13 +29,15 @@ C99Help_numeric_extra_libfixmath:
             []char: operation "Преобразование кода 98304 в точно представимое float 1.5."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: request "Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture."
         []char: bridge "BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer."
         []char: condition00 "Resolve fix16_t to the pinned signed 32-bit typedef before constructing the prepared argument."
     ---
     Fixture:
         []char: entry "capi_1dd2bf772f44f74d"
+        []char: adapter "number\\fixed\\fix16_to_float"
+        []char: call "number\\fixed\\libfixmath\\prepared\\fix16_to_float"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         argument00:
             []char: name "arg_a"
@@ -45,12 +47,11 @@ C99Help_numeric_extra_libfixmath:
     Examples:
         usage:
             @BridgeData\CallRequest: request
-            required: request
             return: @BridgeData\CallResult
             run:
                 throws: BridgeLowerError
                 @BridgeData\CallRequest: activeRequest request
-                return: C99Calls_numeric_extra_libfixmath\capi_1dd2bf772f44f74d(request := activeRequest)
+                return: number\fixed\libfixmath\prepared\fix16_to_float(request := activeRequest)
     ---
     Tests:
         []char: file "numeric_extra_libfixmath.help.lmx"
@@ -61,7 +62,6 @@ C99Help_numeric_extra_libfixmath:
         []char: oracle "Convert the fixed-point encoding 98304 to the exactly representable float 1.5."
         behavior:
             @BridgeData\CallRequest: request
-            required: request
             return: int
             check:
                 throws: BridgeLowerError

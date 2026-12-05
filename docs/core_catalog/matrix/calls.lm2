@@ -1,0 +1,47 @@
+# Real LMX orchestration over admitted CODE references. Required providers are
+# in ports.lmx; candidate profile DATA is in backend_profiles.lmx.
+# Concrete c.lmx_bridge_* calls already have one body in ../bindings/*.lm2.
+# Reuse those bodies; do not duplicate C lowering or choose a symbol by string.
+MatrixBackendCall:
+    @MatrixBackendPort: port
+    @: profile
+    @[]@: operands
+    @: context
+    return: @BridgeData\CallResult
+    run:
+        throws: copy(@MatrixBackendThrows)
+        @MatrixBackendPort: activePort port
+        @MatrixPreparedCall: prepared activePort\prepare(profile := profile; operands := operands; context := context)
+        @MatrixNativeCallAPI: selected prepared\call
+        @BridgeData\CallResult: result selected(request := prepared\request)
+        return: activePort\finish(prepared := prepared; result := result)
+
+# The following named facade has no native algorithm or success stub.
+# The caller supplies a managed request for the exact catalogue entry.
+MatrixNativePrepared:
+    @BridgeData\CallRequest: request
+    return: @BridgeData\CallResult
+    liquidFloatMul:
+        throws: BridgeLowerError
+        return: audio\dsp\liquid_dsp\prepared\matrixf_mul(request := request)
+    liquidComplexFloatTranspose:
+        throws: BridgeLowerError
+        return: audio\dsp\liquid_dsp\prepared\matrixcf_hermitian(request := request)
+    liquidComplexFloatAdjoint:
+        throws: BridgeLowerError
+        return: audio\dsp\liquid_dsp\prepared\matrixcf_trans(request := request)
+    fixedPointMul:
+        throws: BridgeLowerError
+        return: math\linear\libfixmatrix\prepared\mf16_mul(request := request)
+    qrHouseholder:
+        throws: BridgeLowerError
+        return: math\fit\cminpack\prepared\qrfac(request := request)
+    complexFloatGramColumns:
+        throws: BridgeLowerError
+        return: audio\dsp\liquid_dsp\prepared\matrixcf_transpose_mul(request := request)
+    symmetricTridiagonal:
+        throws: BridgeLowerError
+        return: seq\klib\prepared\ke_core_strq(request := request)
+    tridiagonalEigen:
+        throws: BridgeLowerError
+        return: seq\klib\prepared\ke_core_sstq(request := request)

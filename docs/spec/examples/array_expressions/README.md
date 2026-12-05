@@ -267,7 +267,6 @@ MatrixReverseAxisAccessAPI :: (@: array; size_t: axis; return: @; throws: Bridge
 
 ReverseMatrixView:
     @MatrixReverseAxisAccessAPI: reverseAxisAccess
-    required: reverseAxisAccess
     return: @
     make:
         throws: BridgeLowerError

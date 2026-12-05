@@ -2464,7 +2464,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     char@@: checks_names c.calloc(6U, sizeof(char@))
     char@@: language_names c.calloc(3U, sizeof(char@))
     char@@: graph_names c.calloc(116U, sizeof(char@))
-    char@@: graph_run_names c.calloc(98U, sizeof(char@))
+    char@@: graph_run_names c.calloc(99U, sizeof(char@))
     char@: src txt_path(stage, "src")
     if: list_names = 0 || range_names = 0 || pool_names = 0 || block_names = 0 || arena_names = 0 || src = 0
         return: 1
@@ -2708,6 +2708,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
     graph_run_names[95] := "lmx_graph_normalize_array_type"
     graph_run_names[96] := "lmx_graph_reach_array_place"
     graph_run_names[97] := "lmx_graph_array_literal"
+    graph_run_names[98] := "lmx_graph_required_actual"
     platform_names[0] := "lmx_platform_clock_read"
     platform_names[1] := "lmx_platform_deadline_arm"
     platform_names[2] := "lmx_platform_deadline_disarm"
@@ -3571,7 +3572,7 @@ fn: bld_kernel_l2 (c.FILE@: rec; char@: repo; char@: stage; char@: base; char@: 
         return: 1
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph", graph_names, 116, 1) != 0
         return: 1
-    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph_run", graph_run_names, 98, 1) != 0
+    if: bld_machine_module(rec, fe, src, base, out, res, "lmx_graph_run", graph_run_names, 99, 1) != 0
         return: 1
     if: bld_machine_module(rec, fe, src, base, out, res, "lmx_ids", ids_names, 6, 0) != 0
         return: 1

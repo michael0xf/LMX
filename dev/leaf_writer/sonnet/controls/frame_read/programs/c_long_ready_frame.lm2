@@ -1,10 +1,9 @@
-# c_long_ready_frame: a declaration receives the value read by a path and passes required (c.long).
+# c_long_ready_frame: a declaration receives the value read by a path (c.long).
 # FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
 @: S (
     c.long: x -3L
 )
 c.long: v S\x
-required: v
 int: a 42
 send: exit(exit_code: a; stdout: ""; stderr: "")
 return

@@ -1,6 +1,6 @@
 # Функциональные вычисления
 
-Редакция 2 декабря 2026 года. Полные размеры листингов.
+Редакция 5 декабря 2026 года. Полные размеры листингов.
 
 ## Функциональные вычисления
 
@@ -8,18 +8,18 @@
 
 | ID | Сценарий | LMX процедурный | LMX функциональный | Haskell | Scala |
 | --- | --- | --- | --- | --- | --- |
-| 082 | Monad | 192 | 183 | <span style="color:#176233"><u>125</u></span> | 135 |
+| 082 | Monad | 191 | 183 | <span style="color:#176233"><u>125</u></span> | 135 |
 | 083 | Trampoline | <span style="color:#176233"><u>82</u></span> | 357 | 307 | 265 |
-| 084 | Execute Around | 748 | 626 | 642 | <span style="color:#176233"><u>521</u></span> |
+| 084 | Execute Around | 747 | 625 | 642 | <span style="color:#176233"><u>521</u></span> |
 | 085 | Currying | 502 | 207 | <span style="color:#176233"><u>131</u></span> | 169 |
-| Итого | — | 1524 | 1373 | 1205 | <span style="color:#176233"><u>1090</u></span> |
+| Итого | — | 1522 | 1372 | 1205 | <span style="color:#176233"><u>1090</u></span> |
 
 ### Общие реализации библиотеки
 
 | ID | Компонент | LMX — реализация | Haskell | Scala |
 | --- | --- | --- | --- | --- |
-| 091 | Maybe container and bind implementation | 421 | 271 | <span style="color:#176233"><u>265</u></span> |
-| 092 | Trampoline container and runner implementation | 574 | <span style="color:#176233"><u>198</u></span> | 303 |
+| 091 | Maybe container and bind implementation | 389 | 271 | <span style="color:#176233"><u>265</u></span> |
+| 092 | Trampoline container and runner implementation | 560 | <span style="color:#176233"><u>198</u></span> | 303 |
 | 098 | Execute Around implementation | 404 | <span style="color:#176233"><u>390</u></span> | 836 |
 | 099 | General partial-application implementation | 500 | 699 | <span style="color:#176233"><u>263</u></span> |
 

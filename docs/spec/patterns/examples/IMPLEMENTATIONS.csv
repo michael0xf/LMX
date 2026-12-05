@@ -1,25 +1,25 @@
 ﻿suite,id,title,LMX_characters,foreign_language,foreign_characters,LMX_nonblank_lines,foreign_nonblank_lines,scope
-julia,JI01,"Упорядоченные обходы, предикаты и свёртки",5356,Julia,2758,293,125,implementation_only
-julia,JI02,"Границы, маски и устройство массивов",3747,Julia,2529,188,114,implementation_only
-julia,JI03,Изменение диапазона с сохранением target,2512,Julia,1230,90,50,implementation_only
-julia,JI04,"Сортировка, уникальность и группировка",2418,Julia,1614,134,86,implementation_only
-perl,PI01,Общие последовательные коллекции,3105,Perl,1387,167,85,implementation_only
-perl,PI02,Срез и изменение диапазона,3554,Perl,1168,143,50,implementation_only
-perl,PI03,Стабильная сортировка и unique,1656,Perl,1174,91,55,implementation_only
-perl,PI04,Группировка с произвольным ключом,762,Perl,568,43,26,implementation_only
+julia,JI01,"Упорядоченные обходы, предикаты и свёртки",5074,Julia,2758,279,125,implementation_only
+julia,JI02,"Границы, маски и устройство массивов",3645,Julia,2529,182,114,implementation_only
+julia,JI03,Изменение диапазона с сохранением target,2433,Julia,1230,87,50,implementation_only
+julia,JI04,"Сортировка, уникальность и группировка",2369,Julia,1614,131,86,implementation_only
+perl,PI01,Общие последовательные коллекции,2957,Perl,1387,160,85,implementation_only
+perl,PI02,Срез и изменение диапазона,3405,Perl,1168,137,50,implementation_only
+perl,PI03,Стабильная сортировка и unique,1621,Perl,1174,89,55,implementation_only
+perl,PI04,Группировка с произвольным ключом,748,Perl,568,42,26,implementation_only
 perl,PI05,Композиция записей и копирование data-графа,71,Perl,1002,6,44,implementation_only
 perl,PI06,Полный синхронный bracket,404,Perl,454,18,23,implementation_only
-perl,PI07,Построение шаблонов и операции над regex-движком,8943,Perl,3999,392,168,implementation_only
-sbcl,SI01,"Обходы, фильтрация и свёртка",2537,Common Lisp (SBCL),1503,127,47,implementation_only
-sbcl,SI02,"Короткие предикаты, первый индекс и запись значения",1499,Common Lisp (SBCL),674,87,24,implementation_only
-sbcl,SI03,Устойчивая сортировка и первые уникальные элементы,1656,Common Lisp (SBCL),1218,91,43,implementation_only
-sbcl,SI04,Замена диапазона и сохранение target,1749,Common Lisp (SBCL),1262,62,38,implementation_only
+perl,PI07,Построение шаблонов и операции над regex-движком,8546,Perl,3999,371,168,implementation_only
+sbcl,SI01,"Обходы, фильтрация и свёртка",2425,Common Lisp (SBCL),1503,122,47,implementation_only
+sbcl,SI02,"Короткие предикаты, первый индекс и запись значения",1409,Common Lisp (SBCL),674,82,24,implementation_only
+sbcl,SI03,Устойчивая сортировка и первые уникальные элементы,1621,Common Lisp (SBCL),1218,89,43,implementation_only
+sbcl,SI04,Замена диапазона и сохранение target,1720,Common Lisp (SBCL),1262,61,38,implementation_only
 sbcl,SI05,Частичное применение произвольной конечной функции,500,Common Lisp (SBCL),454,18,13,implementation_only
-sbcl,SI06,Мемоизация с явным равенством полного ключа,1152,Common Lisp (SBCL),508,49,15,implementation_only
+sbcl,SI06,Мемоизация с явным равенством полного ключа,1134,Common Lisp (SBCL),508,48,15,implementation_only
 haskell,H01,apply,2053,Haskell,79,165,3,implementation_only
-haskell,H03,partial,15750,Haskell,699,813,17,implementation_only
-haskell,H06,compose,13823,Haskell,389,732,15,implementation_only
-haskell,H07,"lazy, once",14104,Haskell,1309,745,35,implementation_only
+haskell,H03,partial,15473,Haskell,699,798,17,implementation_only
+haskell,H06,compose,13575,Haskell,389,719,15,implementation_only
+haskell,H07,"lazy, once",13856,Haskell,1309,732,35,implementation_only
 haskell,H09,Cycles\iterate,75,Haskell,644,11,19,implementation_only
 haskell,V02,between,240,Haskell,315,14,6,implementation_only
 haskell,R01,derive / record composition,71,Haskell,108,6,3,implementation_only

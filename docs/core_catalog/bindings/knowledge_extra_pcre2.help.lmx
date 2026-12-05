@@ -4,8 +4,8 @@ C99Help_knowledge_extra_pcre2:
     int: formatVersion 1
     []char: language "en"
     []char: component "knowledge_extra:pcre2"
-    []char: revision "2026-11-30"
-    []char: adapterFile "knowledge_extra_pcre2.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "text.lm2"
     []char: catalogFile "../catalog/knowledge_extra_pcre2.lmx"
     []char: plansFile "../adapter_plans/knowledge_extra_pcre2.lmx"
     []char: signaturesFile "../signatures/components/knowledge_extra_pcre2.lmx"
@@ -29,13 +29,15 @@ C99Help_knowledge_extra_pcre2:
             []char: operation "Проверка хранилища результата, рассчитанного на три пары смещений захваченных групп."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: request "Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture."
         []char: bridge "BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer."
         []char: condition00 "Use the 8-bit PCRE2 profile consistently; free the match data with pcre2_match_data_free_8 after use."
     ---
     Fixture:
         []char: entry "capi_0000e6895c02782f"
+        []char: adapter "text\\regex\\pcre2_get_ovector_count_8"
+        []char: call "text\\regex\\pcre2\\prepared\\pcre2_get_ovector_count_8"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         argument00:
             []char: name "arg1"
@@ -44,12 +46,11 @@ C99Help_knowledge_extra_pcre2:
     Examples:
         usage:
             @BridgeData\CallRequest: request
-            required: request
             return: @BridgeData\CallResult
             run:
                 throws: BridgeLowerError
                 @BridgeData\CallRequest: activeRequest request
-                return: C99Calls_knowledge_extra_pcre2\capi_0000e6895c02782f(request := activeRequest)
+                return: text\regex\pcre2\prepared\pcre2_get_ovector_count_8(request := activeRequest)
     ---
     Tests:
         []char: file "knowledge_extra_pcre2.help.lmx"
@@ -60,7 +61,6 @@ C99Help_knowledge_extra_pcre2:
         []char: oracle "Inspect match data with room for three capture-offset pairs."
         behavior:
             @BridgeData\CallRequest: request
-            required: request
             return: int
             check:
                 throws: BridgeLowerError

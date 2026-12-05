@@ -4,8 +4,8 @@ C99Help_media_jo_gif:
     int: formatVersion 1
     []char: language "en"
     []char: component "media:jo_gif"
-    []char: revision "2026-11-30"
-    []char: adapterFile "media_jo_gif.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "image.lm2"
     []char: catalogFile "../catalog/media_jo_gif.lmx"
     []char: plansFile "../adapter_plans/media_jo_gif.lmx"
     []char: signaturesFile "../signatures/components/media_jo_gif.lmx"
@@ -29,7 +29,7 @@ C99Help_media_jo_gif:
             []char: operation "Создание GIF 16 × 16, добавление кадра, завершение и проверка размеров заголовка GIF89a и конечного маркера."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: request "Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture."
         []char: bridge "BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer."
         []char: condition00 "Admit the exact by-value jo_gif_t return layout; the saved plan uses NativeValue."
@@ -41,6 +41,8 @@ C99Help_media_jo_gif:
     ---
     Fixture:
         []char: entry "capi_004a3b6330597532"
+        []char: adapter "image\\jo_gif_start"
+        []char: call "image\\jo_gif\\prepared\\jo_gif_start"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         argument00:
             []char: name "filename"
@@ -71,12 +73,11 @@ C99Help_media_jo_gif:
     Examples:
         usage:
             @BridgeData\CallRequest: request
-            required: request
             return: @BridgeData\CallResult
             run:
                 throws: BridgeLowerError
                 @BridgeData\CallRequest: activeRequest request
-                return: C99Calls_media_jo_gif\capi_004a3b6330597532(request := activeRequest)
+                return: image\jo_gif\prepared\jo_gif_start(request := activeRequest)
     ---
     Tests:
         []char: file "media_jo_gif.help.lmx"
@@ -111,7 +112,6 @@ C99Help_media_jo_gif:
             @C99Help_media_jo_gif\Contracts\ObserveHeaderBytes: observeHeaderBytes
             @C99Help_media_jo_gif\Contracts\ObserveHeight: observeHeight
             @C99Help_media_jo_gif\Contracts\ObserveTrailer: observeTrailer
-            required: request observeWidth observeHeaderBytes observeHeight observeTrailer
             return: int
             check:
                 throws: BridgeLowerError copy(@observeWidth\throws) copy(@observeHeaderBytes\throws) copy(@observeHeight\throws) copy(@observeTrailer\throws)

@@ -1,0 +1,31 @@
+# Typed LMX callback adapters; identical complete DATA is shared.
+# Native registration requires the admitted provider; this is not a C trampoline.
+
+C99CallbackAdapters_documents_tomlc99:
+    Callbacks:
+        toml_set_memutil__arg_xxfree:
+            @C99Signatures_documents_tomlc99\Callbacks\toml_set_memutil__arg_xxfree: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_documents_tomlc99\Callbacks\toml_set_memutil__arg_xxfree; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_documents_tomlc99\capi_6addb3a4df304d5a_arg1; sourceId := "capi_6addb3a4df304d5a"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        toml_set_memutil__arg_xxmalloc:
+            @C99Signatures_documents_tomlc99\Callbacks\toml_set_memutil__arg_xxmalloc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_documents_tomlc99\Callbacks\toml_set_memutil__arg_xxmalloc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_documents_tomlc99\capi_6addb3a4df304d5a_arg0; sourceId := "capi_6addb3a4df304d5a"; context := context; owner := owner; lifetime := lifetime)
+
+C99CallbackBuilderSignatures_documents_tomlc99:
+    Callbacks:
+        toml_set_memutil__arg_xxfree :: C99CallbackAdapters_documents_tomlc99\Callbacks\toml_set_memutil__arg_xxfree
+        toml_set_memutil__arg_xxmalloc :: C99CallbackAdapters_documents_tomlc99\Callbacks\toml_set_memutil__arg_xxmalloc

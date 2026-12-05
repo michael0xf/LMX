@@ -1,7 +1,6 @@
 FxSeqLast:
     @: items
     int: count
-    required: items count
     return: @
     last:
         throws: copy(@FxStdCut\drop\throws)

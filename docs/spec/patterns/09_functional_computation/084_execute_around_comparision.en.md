@@ -42,7 +42,7 @@ Trace:
             Trace\events := Trace\events * 10 + x
         code:
             throws: ResourceFailure
-            eval(x)
+            eval()
             if: Trace\mode = failureMode
                 throw: ResourceFailure()
         end: code
@@ -77,7 +77,7 @@ Trace:
                     return: -Trace\events
 ```
 
-[Full source](examples/lmx/procedural/084_execute_around.lm3). 748 non-whitespace characters; 56 non-empty lines. All declarations and Throws are included.
+[Full source](examples/lmx/procedural/084_execute_around.lm3). 747 non-whitespace characters; 56 non-empty lines. All declarations and Throws are included.
 
 ## LMX — functional
 
@@ -95,7 +95,7 @@ Trace:
             Trace\events := Trace\events * 10 + x
         code:
             throws: ResourceFailure
-            eval(x)
+            eval()
             if: Trace\mode = failureMode
                 throw: ResourceFailure()
         end: code
@@ -132,7 +132,7 @@ Trace:
                     return: -Trace\events
 ```
 
-[Full source](examples/lmx/084_execute_around.lm3). 626 non-whitespace characters; 47 non-empty lines. All declarations and Throws are included.
+[Full source](examples/lmx/084_execute_around.lm3). 625 non-whitespace characters; 47 non-empty lines. All declarations and Throws are included.
 
 
 ## Haskell
@@ -208,8 +208,8 @@ The client uses an existing language/library facility. The adjacent standalone i
 
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX — procedural | 748 | 56 |
-| LMX — functional | 626 | 47 |
+| LMX — procedural | 747 | 56 |
+| LMX — functional | 625 | 47 |
 | Haskell | 642 | 21 |
 | Scala | <span style="color:#176233"><u>521</u></span> | 27 |
 

@@ -41,7 +41,7 @@ typedef, исходные ID, условия доступности и марш�
 
 ## Обычные LMX-дескрипторы ячейки
 
-[callback_slots.lmx](../bridge/callback_slots.lmx) содержит два настоящих
+[callback_slots.lm2](../bridge/callback_slots.lm2) содержит два настоящих
 LMX-конструктора и их `::`-сигнатуры через существующий DATA.
 `BridgeCallbackCellMake\make` получает допущенный `BridgeAbi\Type`,
 существующую `BridgeData\ScalarCell` и направление `in`, `out` либо `inout`.
@@ -62,7 +62,7 @@ payload в неинициализированное объявление чис�
 заменяет. Для LMX callback сначала требуется обычный допущенный trampoline
 с владельцем; подпись `::` сама его не создаёт.
 
-[callback_cells.lm3](examples/callback_cells.lm3) использует конструкторы и
+[callback_cells.lm2](examples/callback_cells.lm2) использует конструкторы и
 типизированную ссылку на существующий façade `json_get_alloc_funcs`.
 Вызывающий предоставляет две writable-ячейки и точные типы
 `json_malloc_t*`/`json_free_t*` выбранного Jansson ABI. Façade возвращает

@@ -14,7 +14,6 @@
 FxMap:
     @: items
     @: transform
-    required: items transform
     return: @
     map:
         throws: copy(@FxThrows\traversal)
@@ -35,7 +34,6 @@ FxMap:
 FxFilter:
     @: items
     @: accepts
-    required: items accepts
     return: @
     filter:
         throws: copy(@FxThrows\traversal)
@@ -64,7 +62,6 @@ FxFold:
     @: items
     @: seed
     @: step
-    required: items seed step
     return: @
     fold:
         throws: FxCallFailure FxKernelFailure FxTypeToken ReceiverIndex
@@ -86,7 +83,6 @@ FxScan:
     @: items
     @: seed
     @: step
-    required: items seed step
     return: @
     scan:
         throws: copy(@FxThrows\traversal)
@@ -117,7 +113,6 @@ FxPair:
 FxZip:
     @: first
     @: second
-    required: first second
     return: @
     zip:
         throws: copy(@FxThrows\sequence)
@@ -140,7 +135,6 @@ FxZipWith:
     @: first
     @: second
     @: combine
-    required: first second combine
     return: @
     zipWith:
         throws: copy(@FxThrows\traversal)
@@ -166,7 +160,6 @@ FxZipWith:
 FxListBind:
     []: input
     @: next
-    required: input next
     return: []@
     bind:
         throws: copy(@FxThrows\traversal)
@@ -176,7 +169,6 @@ FxListBind:
 FxSeqBind:
     @: items
     @: next
-    required: items next
     return: @
     bind:
         throws: copy(@FxThrows\traversal)
@@ -207,7 +199,6 @@ FxSeqBind:
 FxSeqAny:
     @: items
     @: accepts
-    required: items accepts
     return: int
     any:
         throws: copy(@FxThrows\predicate)
@@ -229,7 +220,6 @@ FxSeqAny:
 FxSeqAll:
     @: items
     @: accepts
-    required: items accepts
     return: int
     all:
         throws: copy(@FxThrows\predicate)
@@ -251,7 +241,6 @@ FxSeqAll:
 FxSeqIndex:
     @: items
     @: accepts
-    required: items accepts
     return: @
     index:
         throws: FxCallFailure FxKernelFailure FxPredicate FxRecordArity FxTypeToken ReceiverIndex
@@ -273,7 +262,6 @@ FxSeqIndex:
 FxSeqCount:
     @: items
     @: accepts
-    required: items accepts
     return: int
     count:
         throws: copy(@FxThrows\predicate)
@@ -297,7 +285,6 @@ FxRecordOperands:
     @: left
     int: depth
     const: int: PRIORITY sys\priority("+")
-    required: left
     return: @
     record:
         return: left
@@ -308,7 +295,6 @@ FxMaybe:
 
 FxSome:
     @: value
-    required: value
     return: @FxMaybe
     some:
         @: result (int: present 0; @: value 0)
@@ -457,7 +443,7 @@ end
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 5356 | 8395 | 293 |
+| LMX | 5074 | 8014 | 279 |
 | Julia | <span style="color:#176233"><u>2758</u></span> | 3610 | 125 |
 
 Общие зависимости считаются один раз; отдельные style-копии библиотечных тел не создаются. Runtime execution: NOT_RUN.

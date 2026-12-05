@@ -1,5 +1,5 @@
-# A reached `required: value` checks the place it denotes (the book, #required-receiver): the caller's place has no value,
-# the line refuses 5, as a read of it does.
+# Required refuses the missing current actual. Whether the caller place has a value is irrelevant.
+# The refusal is the explicit-actual contract, not an ordinary read of caller state.
 (
     Observed:
         int: seen 0

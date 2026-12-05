@@ -1,0 +1,131 @@
+FxMap:
+    @: items
+    @: transform
+    required: items transform
+    return: @
+    map:
+        throws: copy(@FxThrows\traversal)
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
+        @: result FxSeqAllocate\make([]@; count)
+        if: count = 0
+            return: result
+        @: callback transform
+        int: i 0
+        while: i < count
+            @: item FxSeqRead\read(sourceItems; i)
+            result[i] := FxApply\apply(callback; FxOne\make(item))
+            i += 1
+        return: result
+
+FxFilter:
+    @: items
+    @: accepts
+    required: items accepts
+    return: @
+    filter:
+        throws: copy(@FxThrows\traversal)
+        @: sourceItems items
+        @: info FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
+        @: result FxSeqAllocate\make(info\arrayType; count)
+        int: used 0
+        if: count = 0
+            return: result
+        @: callback accepts
+        int: i 0
+        while: i < count
+            @: item FxSeqRead\read(sourceItems; i)
+            @: flagRecord FxApply\apply(callback; FxOne\make(item))
+            # Keep filter's established ordinary int-result admission channel.
+            int: flag \flagRecord
+            if: flag != 0
+                FxKernel\arrayWrite(target := result; index := used; value := item)
+                used += 1
+            i += 1
+        sys\resize(result; used)
+        return: result
+
+FxSeqCompress:
+    @: source
+    @: mask
+    required: source mask
+    return: @
+    compress:
+        throws: FxKernelFailure FxShape FxTypeToken ReceiverIndex SequenceElement SequenceSize
+        @: info FxSeqInfo\get(source)
+        FxSeqInfo\get(mask)
+        int: count length(source)
+        if: length(mask) != count
+            throw: FxShape()
+        @: flags FxSeqAllocate\make([]int; count)
+        int: accepted 0
+        int: i 0
+        # Validate every mask value before constructing the selected result.
+        while: i < count
+            @: value FxSeqRead\read(mask; i)
+            int: flag FxSeqInteger\read(value)
+            flags[i] := flag
+            if: flag != 0
+                accepted += 1
+            i += 1
+        @: out FxSeqAllocate\make(info\arrayType; accepted)
+        int: written 0
+        i := 0
+        while: i < count
+            if: flags[i] != 0
+                @: value FxSeqRead\read(source; i)
+                FxKernel\arrayWrite(target := out; index := written; value := value)
+                written += 1
+            i += 1
+        return: out
+
+FxFold:
+    @: items
+    @: seed
+    @: step
+    required: items seed step
+    return: @
+    fold:
+        throws: FxCallFailure FxKernelFailure FxTypeToken ReceiverIndex
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
+        @: accumulator seed
+        if: count = 0
+            return: accumulator
+        @: callback step
+        int: i 0
+        while: i < count
+            @: item FxSeqRead\read(sourceItems; i)
+            accumulator := FxApply\apply(callback; FxTwo\make(accumulator; item))
+            i += 1
+        return: accumulator
+
+FxZipWith:
+    @: first
+    @: second
+    @: combine
+    required: first second combine
+    return: @
+    zipWith:
+        throws: copy(@FxThrows\traversal)
+        @: leftItems first
+        @: rightItems second
+        FxSeqInfo\get(leftItems)
+        FxSeqInfo\get(rightItems)
+        int: count length(leftItems)
+        if: length(rightItems) < count
+            count := length(rightItems)
+        @: result FxSeqAllocate\make([]@; count)
+        if: count = 0
+            return: result
+        @: callback combine
+        int: i 0
+        while: i < count
+            @: leftValue FxSeqRead\read(leftItems; i)
+            @: rightValue FxSeqRead\read(rightItems; i)
+            result[i] := FxApply\apply(callback; FxTwo\make(leftValue; rightValue))
+            i += 1
+        return: result

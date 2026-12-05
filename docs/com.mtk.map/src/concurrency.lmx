@@ -43,7 +43,6 @@ MapSubscription:
 MapNoticeBuild:
     @: change
     int: subscriberId
-    required: change subscriberId
     return: @
     build:
         throws: copy(@MapThrows)
@@ -70,7 +69,6 @@ MapNoticeBuild:
 
 MapOwnerPublish:
     @: owner
-    required: owner
     return: @
     publish:
         throws: copy(@MapThrows)
@@ -102,7 +100,6 @@ MapOwnerPublish:
 MapOwnerApply:
     @: owner
     @: request
-    required: owner request
     return: @
     apply:
         throws: copy(@MapThrows)
@@ -138,7 +135,6 @@ MapOwnerSubscribe:
     @: owner
     @: target
     int: since
-    required: owner target since
     return: @
     subscribe:
         throws: copy(@MapThrows)
@@ -161,7 +157,6 @@ MapOwnerSubscribe:
 MapOwnerAcknowledge:
     @: owner
     @: receipt
-    required: owner receipt
     return: @
     acknowledge:
         throws: copy(@MapThrows)
@@ -187,7 +182,6 @@ MapOwnerAcknowledge:
 MapOwnerReplay:
     @: owner
     int: subscriberId
-    required: owner subscriberId
     return: @
     replay:
         throws: copy(@MapThrows)
@@ -246,7 +240,6 @@ MapDocumentMessage:
 
 MapDocumentMessageCreate:
     @: document
-    required: document
     return: @
     create:
         throws: copy(@MapThrows)

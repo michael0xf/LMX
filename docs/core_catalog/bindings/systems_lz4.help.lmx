@@ -4,8 +4,8 @@ C99Help_systems_lz4:
     int: formatVersion 1
     []char: language "en"
     []char: component "systems:lz4"
-    []char: revision "2026-11-30"
-    []char: adapterFile "systems_lz4.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "archive.lm2"
     []char: catalogFile "../catalog/systems_lz4.lmx"
     []char: plansFile "../adapter_plans/systems_lz4.lmx"
     []char: signaturesFile "../signatures/components/systems_lz4.lmx"
@@ -33,11 +33,13 @@ C99Help_systems_lz4:
             []char: upstreamNote01 "В LZ4_decompress_safe передавайте полный размер сжатого блока и известную ёмкость выходного буфера."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: condition00 "A positive compressBound result is a safe destination capacity for this raw block API; it is not the compressed byte count or the size of an LZ4 frame."
     ---
     Fixture:
         []char: entry "capi_0ee85d15bc2c0093"
+        []char: adapter "archive\\compressBound"
+        []char: call "archive\\compressBound"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         []char: arguments "No external argument fixture is needed for the shown literal calls."
     ---
@@ -46,7 +48,7 @@ C99Help_systems_lz4:
             int: inputSize 10
             return: int
             run:
-                return: C99Direct_capi_0ee85d15bc2c0093\invoke(inputSize := inputSize)
+                return: archive\compressBound(inputSize := inputSize)
     ---
     Tests:
         []char: file "systems_lz4.help.lmx"

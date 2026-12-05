@@ -191,7 +191,7 @@ def expected_shape(parameters, returned):
 
 def run(root, project):
     root, project = Path(root).resolve(), Path(project).resolve()
-    errors, counts, inputs = [], Counter(), {}
+    errors, counts, inputs, source_cache, definition_cache = [], Counter(), {}, {}, {}
 
     def check(condition, context):
         counts["assertions"] += 1
@@ -201,12 +201,17 @@ def run(root, project):
                 errors.append(context)
 
     def read(path):
+        if path in source_cache:
+            return source_cache[path]
         blob = path.read_bytes()
         inputs[path.relative_to(root).as_posix()] = sha(blob)
-        return blob.decode("utf-8")
+        source_cache[path] = blob.decode("utf-8")
+        return source_cache[path]
 
     all_definitions, generated_signatures = set(), {}
     components, _ = catalog.read_catalog(root)
+    binding_index = adapters.binding_index(root)
+    inputs["bindings/index.json.gz"] = sha((root / "bindings/index.json.gz").read_bytes())
     for component in components:
         ci = component.ci
         source = root / "signatures/components" / (ci + ".lmx")
@@ -223,9 +228,16 @@ def run(root, project):
         definitions, _ = simple_definitions(text)
         all_definitions.update(definitions)
         generated_signatures.update(data["signatures"])
-        binding_definitions, _ = simple_definitions(read(root / "bindings" / (ci + ".lm3")))
+        plans = {p["id"]: p for p in adapters._read_component(root / "adapter_plans" / (ci + ".lmx"))}
+        binding_definitions = set()
+        for relative in sorted({binding_index["entries"][p["id"]]["adapter_file"]
+                                for p in plans.values() if p["callable"]}):
+            binding_file = root / relative
+            if binding_file not in definition_cache:
+                definition_cache[binding_file] = simple_definitions(read(binding_file))[0]
+            binding_definitions.update(definition_cache[binding_file])
         all_definitions.update(binding_definitions)
-        wrapper = root / "signature_adapters" / (ci + ".lm3")
+        wrapper = root / "signature_adapters" / (ci + ".lm2")
         builder_definitions = set()
         if wrapper.is_file():
             builder_definitions, builder_signatures = simple_definitions(read(wrapper))
@@ -235,7 +247,6 @@ def run(root, project):
                 check(rhs in builder_definitions, ci + ": missing builder DATA: " + name)
         read(root / "catalog" / (ci + ".lmx"))
         read(root / "adapter_plans" / (ci + ".lmx"))
-        plans = {p["id"]: p for p in adapters._read_component(root / "adapter_plans" / (ci + ".lmx"))}
         decoded = {eid: component.decode_entry(eid, raw) for eid, raw in component.entries.items()}
         check(set(data["entries"]) == set(decoded) == set(plans), ci + ": entry identities differ")
         row_maps = {eid: dict(zip(ENTRY_COLUMNS, row)) for eid, row in data["entries"].items()}
@@ -254,6 +265,8 @@ def run(root, project):
                 parent = plan["binding_path"].rsplit("\\", 1)[0]
                 check(data["signatures"].get(row["facade"]) == parent and parent in binding_definitions,
                       eid + ": facade does not reference its actual binding DATA")
+                check(binding_index["entries"][eid]["data_path"] == parent,
+                      eid + ": signature source differs from grouped binding index")
             empty = bool(re.search(r"\b" + re.escape(entry["name"]) + r"\s*\(\s*\)", entry.get("signature", "")))
             varargs = any(p.get("variadic") for p in entry.get("parameters", ()))
             native_expected = (entry["classification"] in FUNCTION_KINDS and not empty and not varargs
@@ -334,7 +347,7 @@ def run(root, project):
     # examples. This inventory does not attempt full lexical/runtime lookup.
     manual_signatures = {}
     for directory in ("bridge", "types", "matrix", "sqlite_catalog/src"):
-        for path in sorted((root / directory).glob("*.lmx")):
+        for path in sorted(p for p in (root / directory).iterdir() if p.suffix in {".lmx", ".lm2"}):
             definitions, _ = simple_definitions(read(path))
             all_definitions.update(definitions)
     for path in sorted((root / "signatures").glob("*.lmx")):
@@ -349,7 +362,7 @@ def run(root, project):
         check(bool(re.fullmatch(r"[A-Za-z_]\w*(?:\\[A-Za-z_]\w*)*", rhs)) and rhs in all_definitions,
               name + ": generated signature DATA reference missing: " + rhs)
         counts["generated_signature_references"] += 1
-    for path in sorted((root / "signatures/examples").glob("*.lm3")):
+    for path in sorted((root / "signatures/examples").glob("*.lm2")):
         text = read(path)
         for ref in set(re.findall(r"\bC99(?:Signatures|CallbackAdapter|CallbackFrameAdapter|HandwrittenSignatures|MatrixSignatures)[A-Za-z_0-9]*(?:\\[A-Za-z_]\w*)+", text)):
             check(ref in all_definitions, path.name + ": example reference missing: " + ref)

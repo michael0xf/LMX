@@ -282,8 +282,8 @@ def main():
     plan_file = root / "adapter_plans" / (CI + ".lmx")
     catalog.write(plan_file, adapters.encode_component(component, plans))
     if list(adapters._read_component(plan_file)) != plans: raise ValueError("Typed plan roundtrip failed")
-    binding_file = root / "bindings" / (CI + ".lm3")
-    catalog.write(binding_file, catalog.binding_text(component) + adapters.typed_facades(plans))
+    adapters.generate_bindings_only(root)
+    binding_file = root / "bindings/ml.lm2"
     catalog.write(root / SYMBOL_REPORT, json.dumps(profile, ensure_ascii=False, indent=2) + "\n")
     # The hand-maintained component guide contains native-profile and ownership
     # details. Generation updates a small factual receipt instead of replacing it.

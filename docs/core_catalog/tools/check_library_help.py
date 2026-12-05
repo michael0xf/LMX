@@ -13,7 +13,7 @@ import json
 from pathlib import Path
 import re
 
-from build_adapter_drafts import _read_component
+from build_adapter_drafts import _read_component, binding_index
 from check_lmx_sources import check as lexical_check
 
 PRIMITIVES = set('int unsigned long ulong llong ullong size_t i8 u8 i16 u16 i32 u32 i64 u64 float double short ushort char uchar bool _Bool ptrdiff_t'.split())
@@ -164,14 +164,17 @@ def audit_brief(text, root, topic, languages, default):
 
 def header(text, root):
     parent = block(text, root)
-    before, separator, _ = parent.partition('    invoke:')
-    if not separator:
-        raise ValueError('adapter has no invoke body: ' + root)
+    prefix = '    ' * len(root.split('\\'))
     formals, required, result = [], [], 'void'
-    for line in before.splitlines():
-        match = re.fullmatch(r'    ([^:]+): (.+)', line)
+    for line in parent.splitlines():
+        if not line.startswith(prefix) or line.startswith(prefix + ' '):
+            continue
+        owned = line[len(prefix):]
+        if re.fullmatch(r'[^:]+:', owned):
+            break
+        match = re.fullmatch(r'([^:]+): (.+)', owned)
         if not match:
-            if line.strip() and not line.lstrip().startswith('#'):
+            if owned.strip() and not owned.startswith('#') and owned != '---':
                 raise ValueError('unsupported adapter header line: ' + line)
             continue
         typ, value = match.groups()
@@ -190,6 +193,8 @@ def run(project):
     project = Path(project).resolve()
     core = project / 'docs/core_catalog'
     errors, inputs, bounded, cache, counts = [], {}, [], {}, Counter()
+    grouped_bindings = binding_index(core)['entries']
+    inputs['docs/core_catalog/bindings/index.json.gz'] = hashlib.sha256((core / 'bindings/index.json.gz').read_bytes()).hexdigest()
     def require(condition, scope, message):
         if not condition:
             errors.append({'scope': scope, 'error': message})
@@ -261,15 +266,21 @@ def run(project):
                 key = re.sub('[^A-Za-z0-9_]', '_', cid)
                 root = 'C99Help_' + key
                 selected = topic['selected_candidate']
+                binding = grouped_bindings[selected['id']]
+                for selected_field, index_field in (('binding_path', 'body_path'), ('public_path', 'public_path'),
+                                                     ('prepared_binding_path', 'prepared_binding_path')):
+                    require(selected[selected_field] == binding[index_field], cid, 'help route differs from grouped adapter index: ' + selected_field)
                 direct = selected['adapter_mode'] == 'direct_scalar'
                 paths = {name: core / directory / (key + suffix) for name, directory, suffix in (
-                    ('binding', 'bindings', '.lm3'), ('catalog', 'catalog', '.lmx'),
+                    ('catalog', 'catalog', '.lmx'),
                     ('plan', 'adapter_plans', '.lmx'), ('signatures', 'signatures/components', '.lmx'))}
+                paths['binding'] = project / selected['binding_source']['path']
+                require(paths['binding'].suffix == '.lm2', cid, 'adapter is not an L2 source')
                 bodies = {name: read(path) for name, path in paths.items()}
                 plans = [p for p in _read_component(paths['plan']) if p['id'] == topic['call_id']]
                 require(len(plans) == 1, cid, 'selected call not unique in primary adapter plan')
                 plan = plans[0]
-                for field in ('component', 'id', 'symbol', 'signature', 'binding_path', 'adapter_mode', 'c_gate', 'availability'):
+                for field in ('component', 'id', 'symbol', 'signature', 'binding_path', 'prepared_binding_path', 'adapter_mode', 'c_gate', 'availability'):
                     require(normalized(str(selected[field])) == normalized(str(plan[field])), cid, 'candidate differs from primary plan: ' + field)
                 require(selected['source'] == plan['source'] and selected['native_return_c'] == plan['return']['c_type'], cid, 'selected C source/return differs from primary plan')
                 require(plan['callable'] and not selected['excluded_reason'], cid, 'selected call unavailable')
@@ -280,12 +291,12 @@ def run(project):
                 provenance(selected['binding_source'], cid)
                 provenance(selected['source'], cid, False)
                 require((project / selected['binding_source']['path']).resolve() == paths['binding'].resolve(), cid, 'binding source is not adjacent adapter')
-                parent, entry = selected['binding_path'].split('\\')
+                parent, entry = selected['binding_path'].rsplit('\\', 1)
                 observed = header(bodies['binding'], parent)
                 require(observed == selected['actual_data_header'], cid, 'actual adapter DATA header differs')
-                require(bodies['binding'].splitlines()[selected['binding_source']['line'] - 1] == parent + ':', cid, 'binding provenance line is not selected parent')
+                require(observed['formals'] == binding['data'] and not observed['required'], cid, 'grouped adapter DATA declarations differ')
+                require(bodies['binding'].splitlines()[selected['binding_source']['line'] - 1].strip() == entry + ':', cid, 'binding provenance line is not selected body')
                 invoke = block(bodies['binding'], selected['binding_path'])
-                require(entry == 'invoke', cid, 'unsupported adapter entry')
                 native_type = normalized(plan['return']['lmx_type'])
                 require(selected['native_return_lmx'] == native_type, cid, 'native result metadata differs')
                 require(topic['result_type'] == (observed['return_type'] if direct else native_type), cid, 'help result differs from actual selected return contract')
@@ -304,10 +315,15 @@ def run(project):
                 help_paths.append(help_path)
                 fields = [(k, json.loads(v)) for k, v in STRINGS.findall(text)]
                 root_fields = direct_strings(text, root)
+                fixture_fields = direct_strings(text, root + '\\Fixture')
+                require(fixture_fields.get('adapter') == selected['public_path'] and
+                        fixture_fields.get('call') == (selected['public_path'] if direct else selected['prepared_binding_path']),
+                        cid, 'fixture does not expose its real public and call routes')
+                require(not re.search(r'^\s*required:', text, re.M), cid, 'help adds a blanket required declaration')
                 require(root_fields.get('language') == manifest['language'] and root_fields.get('component') == cid, cid, 'help identity/language differs')
                 counts['translated_brief_fields'] += audit_brief(text, root, topic, languages, manifest['language'])
                 counts['brief_translations'] += len(languages) - 1
-                for field, location in (('adapterFile', key + '.lm3'), ('catalogFile', '../catalog/' + key + '.lmx'), ('plansFile', '../adapter_plans/' + key + '.lmx'), ('signaturesFile', '../signatures/components/' + key + '.lmx')):
+                for field, location in (('adapterFile', paths['binding'].relative_to(core / 'bindings').as_posix()), ('catalogFile', '../catalog/' + key + '.lmx'), ('plansFile', '../adapter_plans/' + key + '.lmx'), ('signaturesFile', '../signatures/components/' + key + '.lmx')):
                     require(root_fields.get(field) == location, cid, 'wrong adjacent companion link: ' + field)
                 for name, value in fields:
                     if name in ('file', 'adapterFile', 'catalogFile', 'plansFile', 'signaturesFile'):
@@ -330,7 +346,7 @@ def run(project):
                 if direct:
                     require(selected['c_gate'] + '(' in invoke, cid, 'direct adapter body does not call selected native gate')
                     require(observed['return_type'] == selected['exposed_return_lmx'] and observed['return_type'] in PRIMITIVES, cid, 'direct result is not its actual scalar header type')
-                    calls = re.findall(re.escape(selected['binding_path']) + r'\(([^\n]*)\)', example)
+                    calls = re.findall(re.escape(selected['public_path']) + r'\(([^\n]*)\)', example)
                     require(len(calls) == 1, cid, 'example does not call selected direct adapter once')
                     if calls:
                         require(re.findall(r'(\w+)\s*:=', calls[0]) == [f['name'] for f in formals], cid, 'direct actual names differ from binding DATA')
@@ -346,10 +362,10 @@ def run(project):
                             require(written == expected_actuals, cid, 'direct test literals differ from source-grounded scenario')
                         comparison(check, f'actual{i:02}', dict(topic, **case), cid)
                 else:
-                    prepared_path = 'C99Calls_' + key + '\\' + topic['call_id']
+                    prepared_path = selected['prepared_binding_path']
                     prepared = block(bodies['binding'], prepared_path)
-                    prepared_header = block(bodies['binding'], 'C99Calls_' + key).split('    capi_', 1)[0]
-                    require(all(line in prepared_header for line in ('    @BridgeData\\CallRequest: request', '    required: request', '    return: @BridgeData\\CallResult')), cid, 'prepared DATA header differs from single-request contract')
+                    prepared_header = header(bodies['binding'], prepared_path.rsplit('\\', 1)[0])
+                    require(prepared_header == {'formals': [{'name': 'request', 'type': '@BridgeData\\CallRequest'}], 'required': [], 'return_type': '@BridgeData\\CallResult'}, cid, 'prepared DATA header differs from single-request contract')
                     require(selected['c_gate'] + '(' in prepared and prepared_path + '(request := activeRequest)' in example, cid, 'prepared example/native gate mismatch')
                     require('outcome\\ok != 1' in check, cid, 'prepared bridge failure is not checked')
                     if native_type not in ('void', '@BridgeAbi\\Pointer'):

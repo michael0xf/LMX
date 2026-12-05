@@ -80,11 +80,11 @@ client,J26,Хвостовое окно истории в выбранном на
 client,J27,Сдвиг истории на месте и маска неизменившихся позиций,LMX процедурный,procedural,242,438,18,438,95b6c9bb2e224c9f6336f79efa55cda12fa1fef5bf1e25ecb5d9621f322f5194
 client,J27,Сдвиг истории на месте и маска неизменившихся позиций,LMX функциональный,functional,207,305,11,305,e7ae7acac9ab60265163d26f4d364330c5b19a2c8d134fe50020ec1e78215a7a
 client,J27,Сдвиг истории на месте и маска неизменившихся позиций,Julia,foreign,130,181,8,181,8c01f79aaa2992014f673ecf5f1ce78b67d2cbe7c9b5136961e83af60a99e40f
-implementation,JI01,"Упорядоченные обходы, предикаты и свёртки",LMX,shared,5356,8395,293,8395,314d3c1f2dccd7cd8bd958ac74efb5bf9a332cd9d1cea6ad59c36d6e6cf4c645
+implementation,JI01,"Упорядоченные обходы, предикаты и свёртки",LMX,shared,5074,8014,279,8014,6500ee271868f3ac9a0d5140831eb990a1c120ec16a1057098d0094d8a6a8504
 implementation,JI01,"Упорядоченные обходы, предикаты и свёртки",Julia,shared,2758,3610,125,3610,ff20a5f236f441932d3eede2cb4f7ace67bd4e87d5df2d0dd58b35afc20767d3
-implementation,JI02,"Границы, маски и устройство массивов",LMX,shared,3747,6069,188,6069,c36272665745245779f3e39d97acf084921dee95080e2c5c50095cbab8f5e48d
+implementation,JI02,"Границы, маски и устройство массивов",LMX,shared,3645,5927,182,5927,67df32123986a67d9eb332184ea60f25583f1fb670e4292d0c7ac2151ed5f4e2
 implementation,JI02,"Границы, маски и устройство массивов",Julia,shared,2529,3417,114,3417,67f1fb0db946e383ccba05cd74347277b9b9e30e128412bb663ada11bf60cfae
-implementation,JI03,Изменение диапазона с сохранением target,LMX,shared,2512,3684,90,3684,f3347e94333eec26881d4edf1f000bfbd5dd0ac77bc934ebfad506f329f28ee9
+implementation,JI03,Изменение диапазона с сохранением target,LMX,shared,2433,3580,87,3580,e87237d7ba3d66bedbb0b27091fad5e90b52b5da2c4b6bbcad65b64c76004209
 implementation,JI03,Изменение диапазона с сохранением target,Julia,shared,1230,1668,50,1668,e88c2ab937fc84e16d223c05330678f01e067cfe96a8025e11219014126727f9
-implementation,JI04,"Сортировка, уникальность и группировка",LMX,shared,2418,4496,134,4496,45a821970723c8428bd8fc296662c6a0a18233bb418fcec59a41af0d588f1235
+implementation,JI04,"Сортировка, уникальность и группировка",LMX,shared,2369,4428,131,4428,12aa35321a30daaf430828c48711126ce0dc309c3bb8f3a42b289b69724baa74
 implementation,JI04,"Сортировка, уникальность и группировка",Julia,shared,1614,2610,86,2610,b1c4d3cef636f77daa0238732c6c6568c087e960584bf20d3f72c056e4023408

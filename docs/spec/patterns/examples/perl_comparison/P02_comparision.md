@@ -38,7 +38,7 @@
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
 | LMX процедурный | 239 | 399 | 14 |
-| LMX — функциональный | 181 | 252 | 8 |
+| LMX функциональный | <span style="color:#176233"><u>144</u></span> | 205 | 7 |
 | Perl | 145 | 191 | 8 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -71,13 +71,12 @@ Example:
     []int: items
     return: @
     run:
-        throws: copy(@compress\throws) copy(@FxSum\sum\throws)
-        @: accepted compress(items, (items >= 0) * (items % 2 = 0))
-        @: total FxSum\sum(accepted)
-        return: (accepted, \total)
+        throws: copy(@compress\throws)
+        @: accepted compress(items; (items >= 0) * (items % 2 = 0))
+        return: (accepted; (+ 0 copy(accepted)))
 ```
 
-Показанный листинг: 181 непробельных символов; 8 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P02.lm3). 144 непробельных символов; 7 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 
@@ -95,8 +94,6 @@ sub example {
 ```
 
 ## Общие библиотечные реализации
-
-- `FxSum\sum`: [общий цикл с бинарным сложением](../../LMX_Fn_Receivers/src/coreStandardNumeric.lmx); результат — числовая запись, которую клиент читает через `\total`.
 
 - compress: [полное тело ядра](../../LMX_Fn_Receivers/src/sequences.lmx); [общие зависимости](library_comparisons/shared_dependencies.lmx).
 

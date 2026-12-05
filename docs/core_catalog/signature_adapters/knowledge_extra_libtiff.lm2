@@ -1,0 +1,211 @@
+# Typed LMX callback adapters; identical complete DATA is shared.
+# Native registration requires the admitted provider; this is not a C trampoline.
+
+C99CallbackAdapters_knowledge_extra_libtiff:
+    Callbacks:
+        TIFFCloseProc:
+            @C99Signatures_knowledge_extra_libtiff\Callbacks\TIFFCloseProc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_knowledge_extra_libtiff\Callbacks\TIFFCloseProc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_knowledge_extra_libtiff\capi_1e5e96c7783bf8e4; sourceId := "capi_1e5e96c7783bf8e4"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        TIFFErrorHandler:
+            @C99Signatures_knowledge_extra_libtiff\Callbacks\TIFFErrorHandler: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_knowledge_extra_libtiff\Callbacks\TIFFErrorHandler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_knowledge_extra_libtiff\capi_0f7e20d25613e449; sourceId := "capi_0f7e20d25613e449"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        TIFFErrorHandlerExt:
+            @C99Signatures_knowledge_extra_libtiff\Callbacks\TIFFErrorHandlerExt: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_knowledge_extra_libtiff\Callbacks\TIFFErrorHandlerExt; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_knowledge_extra_libtiff\capi_755a159f3d06a124; sourceId := "capi_755a159f3d06a124"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        TIFFErrorHandlerExtR:
+            @C99Signatures_knowledge_extra_libtiff\Callbacks\TIFFErrorHandlerExtR: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_knowledge_extra_libtiff\Callbacks\TIFFErrorHandlerExtR; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_knowledge_extra_libtiff\capi_f73a62fbb0c8a3f2; sourceId := "capi_f73a62fbb0c8a3f2"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        TIFFExtendProc:
+            @C99Signatures_knowledge_extra_libtiff\Callbacks\TIFFExtendProc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_knowledge_extra_libtiff\Callbacks\TIFFExtendProc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_knowledge_extra_libtiff\capi_78f29d5d90257503; sourceId := "capi_78f29d5d90257503"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        TIFFInitMethod:
+            @C99Signatures_knowledge_extra_libtiff\Callbacks\TIFFInitMethod: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_knowledge_extra_libtiff\Callbacks\TIFFInitMethod; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_knowledge_extra_libtiff\capi_015e87351ceeb024; sourceId := "capi_015e87351ceeb024"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        TIFFMapFileProc:
+            @C99Signatures_knowledge_extra_libtiff\Callbacks\TIFFMapFileProc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_knowledge_extra_libtiff\Callbacks\TIFFMapFileProc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_knowledge_extra_libtiff\capi_af0aa547f1eb42f9; sourceId := "capi_af0aa547f1eb42f9"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        TIFFPrintMethod:
+            @C99Signatures_knowledge_extra_libtiff\Callbacks\TIFFPrintMethod: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_knowledge_extra_libtiff\Callbacks\TIFFPrintMethod; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_knowledge_extra_libtiff\capi_ee74762e32441a45; sourceId := "capi_ee74762e32441a45"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        TIFFReadWriteProc:
+            @C99Signatures_knowledge_extra_libtiff\Callbacks\TIFFReadWriteProc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_knowledge_extra_libtiff\Callbacks\TIFFReadWriteProc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_knowledge_extra_libtiff\capi_a1a7887662a5a57d; sourceId := "capi_a1a7887662a5a57d"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        TIFFSeekProc:
+            @C99Signatures_knowledge_extra_libtiff\Callbacks\TIFFSeekProc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_knowledge_extra_libtiff\Callbacks\TIFFSeekProc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_knowledge_extra_libtiff\capi_8c64afaeeba31727; sourceId := "capi_8c64afaeeba31727"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        TIFFSizeProc:
+            @C99Signatures_knowledge_extra_libtiff\Callbacks\TIFFSizeProc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_knowledge_extra_libtiff\Callbacks\TIFFSizeProc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_knowledge_extra_libtiff\capi_f360786039e0ede6; sourceId := "capi_f360786039e0ede6"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        TIFFUnmapFileProc:
+            @C99Signatures_knowledge_extra_libtiff\Callbacks\TIFFUnmapFileProc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_knowledge_extra_libtiff\Callbacks\TIFFUnmapFileProc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_knowledge_extra_libtiff\capi_098a2644ef169b1e; sourceId := "capi_098a2644ef169b1e"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        TIFFVGetMethod:
+            @C99Signatures_knowledge_extra_libtiff\Callbacks\TIFFVGetMethod: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_knowledge_extra_libtiff\Callbacks\TIFFVGetMethod; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_knowledge_extra_libtiff\capi_2b8ed1f4aa28db20; sourceId := "capi_2b8ed1f4aa28db20"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        TIFFVSetMethod:
+            @C99Signatures_knowledge_extra_libtiff\Callbacks\TIFFVSetMethod: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_knowledge_extra_libtiff\Callbacks\TIFFVSetMethod; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_knowledge_extra_libtiff\capi_22df770377face2c; sourceId := "capi_22df770377face2c"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        get:
+            @C99Signatures_knowledge_extra_libtiff\Callbacks\get: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_knowledge_extra_libtiff\Callbacks\get; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_knowledge_extra_libtiff\capi_2bf26bb047594dd0; sourceId := "capi_2bf26bb047594dd0"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        tileContigRoutine:
+            @C99Signatures_knowledge_extra_libtiff\Callbacks\tileContigRoutine: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_knowledge_extra_libtiff\Callbacks\tileContigRoutine; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_knowledge_extra_libtiff\capi_9d727048dc63f559; sourceId := "capi_9d727048dc63f559"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        tileSeparateRoutine:
+            @C99Signatures_knowledge_extra_libtiff\Callbacks\tileSeparateRoutine: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_knowledge_extra_libtiff\Callbacks\tileSeparateRoutine; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_knowledge_extra_libtiff\capi_560d12cb678aefc2; sourceId := "capi_560d12cb678aefc2"; context := context; owner := owner; lifetime := lifetime)
+
+C99CallbackBuilderSignatures_knowledge_extra_libtiff:
+    Callbacks:
+        TIFFCloseProc :: C99CallbackAdapters_knowledge_extra_libtiff\Callbacks\TIFFCloseProc
+        TIFFErrorHandler :: C99CallbackAdapters_knowledge_extra_libtiff\Callbacks\TIFFErrorHandler
+        TIFFErrorHandlerExt :: C99CallbackAdapters_knowledge_extra_libtiff\Callbacks\TIFFErrorHandlerExt
+        TIFFErrorHandlerExtR :: C99CallbackAdapters_knowledge_extra_libtiff\Callbacks\TIFFErrorHandlerExtR
+        TIFFExtendProc :: C99CallbackAdapters_knowledge_extra_libtiff\Callbacks\TIFFExtendProc
+        TIFFInitMethod :: C99CallbackAdapters_knowledge_extra_libtiff\Callbacks\TIFFInitMethod
+        TIFFMapFileProc :: C99CallbackAdapters_knowledge_extra_libtiff\Callbacks\TIFFMapFileProc
+        TIFFPrintMethod :: C99CallbackAdapters_knowledge_extra_libtiff\Callbacks\TIFFPrintMethod
+        TIFFReadWriteProc :: C99CallbackAdapters_knowledge_extra_libtiff\Callbacks\TIFFReadWriteProc
+        TIFFSeekProc :: C99CallbackAdapters_knowledge_extra_libtiff\Callbacks\TIFFSeekProc
+        TIFFSizeProc :: C99CallbackAdapters_knowledge_extra_libtiff\Callbacks\TIFFSizeProc
+        TIFFUnmapFileProc :: C99CallbackAdapters_knowledge_extra_libtiff\Callbacks\TIFFUnmapFileProc
+        TIFFVGetMethod :: C99CallbackAdapters_knowledge_extra_libtiff\Callbacks\TIFFVGetMethod
+        TIFFVSetMethod :: C99CallbackAdapters_knowledge_extra_libtiff\Callbacks\TIFFVSetMethod
+        get :: C99CallbackAdapters_knowledge_extra_libtiff\Callbacks\get
+        tileContigRoutine :: C99CallbackAdapters_knowledge_extra_libtiff\Callbacks\tileContigRoutine
+        tileSeparateRoutine :: C99CallbackAdapters_knowledge_extra_libtiff\Callbacks\tileSeparateRoutine

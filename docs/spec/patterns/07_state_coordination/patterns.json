@@ -176,14 +176,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "ReadyMessage:\n    int: requestId\n    int: next\n    int: ready 0\n    int: value 0\n    @: waiters\n    @: replies\n    reply:\n        replies\\send(requestId; node\\value)\n    awaitValue:\n        if: node\\ready = 1\n            reply(requestId := requestId)\n            return\n        waiters\\push(requestId)\n    publish:\n        node\\value := next\n        node\\ready := 1\n        while: waiters\\size() > 0\n            reply(waiters\\pop())\n",
+          "code": "ReadyMessage:\n    int: requestId\n    int: next\n    int: ready 0\n    int: value 0\n    @: waiters\n    @: replies\n    reply:\n        replies\\send(requestId; node\\value)\n    awaitValue:\n        if: node\\ready = 1\n            reply()\n            return\n        waiters\\push(requestId)\n    publish:\n        node\\value := next\n        node\\ready := 1\n        while: waiters\\size() > 0\n            reply(waiters\\pop())\n",
           "notes_ru": "LMX реализует координацию через отдельный Message-владелец; методы вызываются адресованными письмами, mutable state меняется только на его полосе. Шаблон явно создаётся хостом как исполняемый Thread со своей ареной. MESSAGE_HTTP_PROFILE.md описывает запуск и общий post/HTTP контур; листинги являются ядрами протоколов, а не полными серверами. waiters.push(int)/pop():int/size():int — owner-local FIFO логических ID запросов. replies.send(id:int,value:int):void — supplied reliable delivery конкретному живому ожидающему Message. ID — прикладной идентификатор этого явно выбранного deferred protocol, не замена корреляции штатного post. Нельзя блокировать owner на собственной очереди. Общий reply целиком показан и учтён: готовый запрос явно передаёт requestId, а publish передаёт очередной ID из FIFO позиционно. Это не добавляет ожидания и не меняет правило повторной публикации.",
           "notes_en": "LMX coordinates through a separate owner Message; methods are invoked by addressed mail and mutate state only on its lane. The host explicitly creates an executable Thread with its own arena. MESSAGE_HTTP_PROFILE.md describes launch and shared post/HTTP integration; listings are protocol cores, not complete servers. waiters.push(int)/pop():int/size():int is an owner-local FIFO of logical request IDs. replies.send(id:int,value:int):void is supplied reliable delivery to a specific live waiting Message. IDs belong to this explicitly selected deferred protocol, not a replacement for built-in post correlation. The owner must not block on its own queue. The complete counted reply body is shared: an already-ready request explicitly supplies requestId, while publish supplies each FIFO ID positionally. This adds no wait and does not change republishing policy.",
           "metrics": {
-            "characters": 273,
+            "characters": 253,
             "nonblank_lines": 19,
-            "utf8_bytes": 433,
-            "sha256": "8e3292d093f6786d13782c999e73addb3fc26bddfa93ba96a3057a162ae7df6c"
+            "utf8_bytes": 411,
+            "sha256": "02b0a99d22e953c2ee2bd1d6dbfafd8198c86e3508c0be14fbe51629180a3841"
           }
         },
         {

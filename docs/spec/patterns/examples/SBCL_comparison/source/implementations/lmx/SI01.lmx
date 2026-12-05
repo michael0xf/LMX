@@ -1,7 +1,6 @@
 FxMap:
     @: items
     @: transform
-    required: items transform
     return: @
     map:
         throws: copy(@FxThrows\traversal)
@@ -22,7 +21,6 @@ FxMap:
 FxFilter:
     @: items
     @: accepts
-    required: items accepts
     return: @
     filter:
         throws: copy(@FxThrows\traversal)
@@ -50,7 +48,6 @@ FxFilter:
 FxSeqCompress:
     @: source
     @: mask
-    required: source mask
     return: @
     compress:
         throws: FxKernelFailure FxShape FxTypeToken ReceiverIndex SequenceElement SequenceSize
@@ -85,7 +82,6 @@ FxFold:
     @: items
     @: seed
     @: step
-    required: items seed step
     return: @
     fold:
         throws: FxCallFailure FxKernelFailure FxTypeToken ReceiverIndex
@@ -107,7 +103,6 @@ FxZipWith:
     @: first
     @: second
     @: combine
-    required: first second combine
     return: @
     zipWith:
         throws: copy(@FxThrows\traversal)

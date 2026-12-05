@@ -10,8 +10,8 @@ Group: `image\sprite`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| cute_aseprite | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.lm3) | Load Aseprite animation documents into an owned ase_t containing frames, layers and pixel data. |
-| cute_spritebatch | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3) | Texture atlas bookkeeping and sprite batching through host-supplied texture and submission callbacks. |
+| cute_aseprite | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L92584) | Load Aseprite animation documents into an owned ase_t containing frames, layers and pixel data. |
+| cute_spritebatch | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L92657) | Texture atlas bookkeeping and sprite batching through host-supplied texture and submission callbacks. |
 
 ## Contents
 
@@ -31,7 +31,7 @@ An atlas packs several images into one texture. Register a premade atlas when av
 | `texture_id`, `w`, `h` | Existing atlas texture ID and dimensions. |
 | `sprites`, `sprite_count` | Atlas sprite descriptions and their count. |
 
-- [`image\sprite\spritebatch_register_premade_atlas`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L232)
+- [`image\sprite\spritebatch_register_premade_atlas`](../../docs/core_catalog/bindings/image.lm2#L92938)
 
 <a id="purpose-sprites"></a>
 ## Sprites and animation
@@ -47,21 +47,21 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 | `generate_texture_callback`, `delete_texture_callback`, `get_pixels_callback`, `batch_callback`, `sprites_sorter_callback`, `udata` | Callbacks for texture creation/release, pixel access, batch output and sorting; udata carries application data. |
 | `aseprite`, `memory`, `size`, `path`, `mem_ctx` | Aseprite document, memory/file source and allocation context. |
 
-- [`image\sprite\cute_aseprite_free`](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.lm3#L36)
-- [`image\sprite\cute_aseprite_load_from_file`](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.lm3#L48)
-- [`image\sprite\cute_aseprite_load_from_memory`](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.lm3#L61)
-- [`image\sprite\spritebatch_clear`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L126)
-- [`image\sprite\spritebatch_defrag`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L138)
-- [`image\sprite\spritebatch_fetch`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L150)
-- [`image\sprite\spritebatch_flush`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L165)
-- [`image\sprite\spritebatch_init`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L177)
-- [`image\sprite\spritebatch_invalidate`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L191)
-- [`image\sprite\spritebatch_prefetch`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L204)
-- [`image\sprite\spritebatch_push`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L219)
-- [`image\sprite\spritebatch_reset_function_ptrs`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L249)
-- [`image\sprite\spritebatch_set_default_config`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L266)
-- [`image\sprite\spritebatch_term`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L278)
-- [`image\sprite\spritebatch_tick`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L290)
+- [`image\sprite\cute_aseprite_free`](../../docs/core_catalog/bindings/image.lm2#L92927)
+- [`image\sprite\cute_aseprite_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L92928)
+- [`image\sprite\cute_aseprite_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L92929)
+- [`image\sprite\spritebatch_clear`](../../docs/core_catalog/bindings/image.lm2#L92930)
+- [`image\sprite\spritebatch_defrag`](../../docs/core_catalog/bindings/image.lm2#L92931)
+- [`image\sprite\spritebatch_fetch`](../../docs/core_catalog/bindings/image.lm2#L92932)
+- [`image\sprite\spritebatch_flush`](../../docs/core_catalog/bindings/image.lm2#L92933)
+- [`image\sprite\spritebatch_init`](../../docs/core_catalog/bindings/image.lm2#L92934)
+- [`image\sprite\spritebatch_invalidate`](../../docs/core_catalog/bindings/image.lm2#L92935)
+- [`image\sprite\spritebatch_prefetch`](../../docs/core_catalog/bindings/image.lm2#L92936)
+- [`image\sprite\spritebatch_push`](../../docs/core_catalog/bindings/image.lm2#L92937)
+- [`image\sprite\spritebatch_reset_function_ptrs`](../../docs/core_catalog/bindings/image.lm2#L92939)
+- [`image\sprite\spritebatch_set_default_config`](../../docs/core_catalog/bindings/image.lm2#L92940)
+- [`image\sprite\spritebatch_term`](../../docs/core_catalog/bindings/image.lm2#L92941)
+- [`image\sprite\spritebatch_tick`](../../docs/core_catalog/bindings/image.lm2#L92942)
 
 <a id="example-capi_b2567857a78fadec"></a>
 ### Example: `image\sprite\cute_aseprite_load_from_file`
@@ -72,12 +72,11 @@ Verify that a guaranteed absent input file returns a native null document.
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_bundles_extra_cute_aseprite\capi_b2567857a78fadec(request := activeRequest)
+            return: image\sprite\cute_aseprite\prepared\cute_aseprite_load_from_file(request := activeRequest)
 ```
 
 The prepared request contains these native arguments:
@@ -93,7 +92,7 @@ Conditions of this example:
 
 The example check expects: `1`.
 
-[LMX example](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lmx#L53) · [LMX test](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lmx#L75)
+[LMX example](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lmx#L55) · [LMX test](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lmx#L76)
 
 <a id="example-capi_edf027e54d5ea7ce"></a>
 ### Example: `image\sprite\spritebatch_flush`
@@ -104,12 +103,11 @@ Flush an initialized batch with no submitted sprites and verify that it emits ze
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_bundles_extra_cute_spritebatch\capi_edf027e54d5ea7ce(request := activeRequest)
+            return: image\sprite\cute_spritebatch\prepared\spritebatch_flush(request := activeRequest)
 ```
 
 The prepared request contains these native arguments:
@@ -124,6 +122,6 @@ Conditions of this example:
 
 The example check expects: `0`.
 
-[LMX example](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lmx#L49) · [LMX test](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lmx#L71)
+[LMX example](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lmx#L51) · [LMX test](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lmx#L72)
 
 [All operator groups](../operators.en.md)

@@ -17,7 +17,6 @@ FxEqualFields:
     @: first
     @: second
     @: same 0
-    required: first second
     return: int
     equalFields:
         throws: copy(@FxThrows\predicate)
@@ -105,7 +104,7 @@ public readonly struct Money : IEquatable<Money> {
 
 | Язык | Непробельные символы |
 | --- | ---: |
-| LMX | 285 |
+| LMX | 266 |
 | Python | 637 |
 | C# | 1037 |
 

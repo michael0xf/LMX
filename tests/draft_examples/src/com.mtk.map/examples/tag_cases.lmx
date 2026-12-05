@@ -3,7 +3,6 @@
 
 MapExampleDocument:
     int: amount 12
-    required: amount
     return: @
     create:
         throws: copy(@MapThrows)

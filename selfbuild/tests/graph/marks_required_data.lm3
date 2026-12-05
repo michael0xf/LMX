@@ -1,6 +1,5 @@
-# Witness: the declarations given to M as its arguments -- one argument and two arguments, in the short, the compact and the block form -- are root variables.
-# Norm: the book #data-root-declaration-execution, #qualification; the author 2026-11-18 #marking-receivers-execute, #two-kinds-of-receivers.
-# Slice M1 (plan #one-graph-plan): the declarations of a field under its marks.
+# Required DATA declarations all need explicit actuals, including declarations with defaults.
+# Expected: missing-actual refusal; main() does not execute its body.
 (
     Observed:
         int: seen 0

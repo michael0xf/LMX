@@ -6,7 +6,6 @@
 LmxServerExampleStop:
     @LmxServerAgentJob: job
     @: reason
-    required: job reason
     stop:
         post:
             ask:
@@ -19,6 +18,5 @@ LmxServerExampleStop:
 LmxServerExampleObserveActualReceipt:
     @LmxServerAgentJob: job
     @LmxServerReceipt: receipt
-    required: job receipt
     observe:
         job\OnReceipt\accept(receipt := receipt)

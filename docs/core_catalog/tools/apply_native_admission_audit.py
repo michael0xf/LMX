@@ -70,6 +70,7 @@ def apply(project, findings, check_only=False):
                              if key not in {'parameters', 'return'}})
                 if plan['parameters'] != previous_plan['parameters'] or plan['return'] != previous_plan['return']:
                     raise ValueError('Admission migration changed ABI facts')
+                plan.update(adapters.grouped_route(entry, placement, plan))
                 errors = adapters.plan_contract_errors(plan, entry, placement)
                 if errors:
                     raise ValueError(entry['id'] + ': ' + repr(errors))
@@ -93,8 +94,6 @@ def apply(project, findings, check_only=False):
             continue
         catalog.write(root / 'catalog' / (component.ci + '.lmx'), rebuilt.text())
         catalog.write(root / 'adapter_plans' / (component.ci + '.lmx'), adapters.encode_component(rebuilt, plans))
-        catalog.write(root / 'bindings' / (component.ci + '.lm3'),
-                      catalog.binding_text(rebuilt) + adapters.typed_facades(plans))
         reread = catalog.read_catalog(root, component.cid)[0][0]
         if [reread.decode_entry(eid, raw) for eid, raw in reread.entries.items()] != expected_entries:
             raise ValueError('Canonical roundtrip changed source facts: ' + component.cid)
@@ -102,6 +101,8 @@ def apply(project, findings, check_only=False):
             raise ValueError('Typed plan roundtrip changed ABI facts: ' + component.cid)
     if seen != set(by_id):
         raise ValueError('Unknown entry IDs: ' + ', '.join(sorted(set(by_id) - seen)))
+    if not check_only:
+        adapters.generate_bindings_only(root)
     return {'status': 'NATIVE_ADMISSION_CHECK_PASS' if check_only else 'NATIVE_ADMISSION_MIGRATION_PASS',
             'entries': receipts, 'declarations_and_ids': 'PRESERVED',
             'lmx_runtime': 'NOT_RUN',

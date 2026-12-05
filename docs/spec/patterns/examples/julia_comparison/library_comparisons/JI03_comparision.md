@@ -16,7 +16,6 @@ FxSeqReplaceRange:
     int: begin
     int: end
     @: values
-    required: target begin end values
     return: @
     replaceRange:
         throws: copy(@FxThrows\mutation)
@@ -79,7 +78,6 @@ FxSeqSplice:
     int: begin
     int: end
     @: values
-    required: target begin end values
     return: @
     splice:
         throws: copy(@FxThrows\mutation)
@@ -96,7 +94,6 @@ FxSeqSplice:
 FxSeqAppend:
     @: target
     @: values
-    required: target values
     return: @
     append:
         throws: copy(@FxThrows\mutation)
@@ -165,7 +162,7 @@ end
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 2512 | 3684 | 90 |
+| LMX | 2433 | 3580 | 87 |
 | Julia | <span style="color:#176233"><u>1230</u></span> | 1668 | 50 |
 
 Общие зависимости считаются один раз; отдельные style-копии библиотечных тел не создаются. Runtime execution: NOT_RUN.

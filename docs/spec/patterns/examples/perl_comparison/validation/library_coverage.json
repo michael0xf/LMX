@@ -225,7 +225,7 @@
       "compress": {
         "root": "FxSeqCompress",
         "source": "../../LMX_Fn_Receivers/src/sequences.lmx",
-        "sha256": "519258cab8aab1c86bcec20fbae54251e09e784790e13b88479e5f1d0538d315",
+        "sha256": "16d639e3a5679d8ddcc07304eac1426e8ceb81b834e45de2166b95101899e9db",
         "all_definitions": [
           "FxSeqAllocate",
           "FxSeqCompress",
@@ -245,7 +245,7 @@
       "scanl": {
         "root": "FxScan",
         "source": "../../LMX_Fn_Receivers/src/collections.lmx",
-        "sha256": "1ef19acbb9e2ee43f97461f5701de3b3531b1a8c7631a16ac54391030c81770b",
+        "sha256": "3d30d5ba63a08e3426a838c4ecb9ff79559b7b48613cef1b9330a8543196f96a",
         "all_definitions": [
           "FxApply",
           "FxScan",
@@ -269,7 +269,7 @@
       "any": {
         "root": "FxSeqAny",
         "source": "../../LMX_Fn_Receivers/src/sequences.lmx",
-        "sha256": "9ebaece53b0479feeaa30160d7e98dd50409fc17882af90c6fa708691e490052",
+        "sha256": "09ec83a6669c1815f8b87e9da90b34a2a2367181f03c7c640efe8f00c9684ea0",
         "all_definitions": [
           "FxApply",
           "FxOne",
@@ -290,7 +290,7 @@
       "all": {
         "root": "FxSeqAll",
         "source": "../../LMX_Fn_Receivers/src/sequences.lmx",
-        "sha256": "3d963df3a0169936ae71b599a08fe8d0006b0f431d784a43268aa492c322470e",
+        "sha256": "ada8e50d13232ef5eecbb5b3880f51effb37ce7785750c135ad12af766b581e0",
         "all_definitions": [
           "FxApply",
           "FxOne",
@@ -369,7 +369,7 @@
       "select": {
         "root": "RxSelect",
         "source": "../../LMX_Fn_Receivers/src/structures.lmx",
-        "sha256": "1517951fa5e6d09809a8b2f60f83a9932ede207b9d0390e156438f3b6fda9c69",
+        "sha256": "e328e13c54828fe3bf60e7c8013b3b576b4c7c3f8a2eb69e54d3c080890915cf",
         "all_definitions": [
           "FxSeqAllocate",
           "FxSeqIndices",
@@ -392,7 +392,7 @@
       "splice": {
         "root": "FxSeqSplice",
         "source": "../../LMX_Fn_Receivers/src/sequences_mutation.lmx",
-        "sha256": "a4d427d4ed66dc46936b5da40bb3440b02fa7a3e366ec5ffec32819d98a53ef5",
+        "sha256": "ebb0313c4d39bdbe405f433def0739b3c90074907c5217255ea6aeaa8c09ca22",
         "all_definitions": [
           "FxSeqAdmit",
           "FxSeqAllocate",
@@ -417,7 +417,7 @@
       "sort": {
         "root": "FxSort",
         "source": "../../LMX_Fn_Receivers/src/corePerlExamples.lmx",
-        "sha256": "5fd8e822852b96695d4ef795d36b63377a9f7821d0d4c84e2dfb85c55bde4fb6",
+        "sha256": "52e0dd1a208fa263e9f466494c91a8f4ce3020bbdb802ca2f551bdd7b8b6d77d",
         "all_definitions": [
           "FxApply",
           "FxSeqAdmit",
@@ -443,7 +443,7 @@
       "take": {
         "root": "FxStdCut",
         "source": "../../LMX_Fn_Receivers/src/coreStandardFunctional.lmx",
-        "sha256": "aa8133df2bf392b02d5553a03a0a0cda1df5c8b13492a0e93dc0f6654e6a75bf",
+        "sha256": "0a19fe12bb3a3eb214ca7e5dff18bc8e2d794973ca70e15e764f3943f122ae9e",
         "all_definitions": [
           "FxSeqAllocate",
           "FxSeqBounds",
@@ -463,7 +463,7 @@
       "map": {
         "root": "FxMap",
         "source": "../../LMX_Fn_Receivers/src/collections.lmx",
-        "sha256": "523acaf87d8413337aaffb09004c0742adee4af1a11ac1f0e336d7b6b7ba9397",
+        "sha256": "86099b1fb4a4676e901fb9ff0ed10787f0518c7e16f2b97d9d1e7984464945be",
         "all_definitions": [
           "FxApply",
           "FxMap",
@@ -502,7 +502,7 @@
       "unique": {
         "root": "FxUnique",
         "source": "../../LMX_Fn_Receivers/src/corePerlExamples.lmx",
-        "sha256": "3bb8915410dc6b8ad17ef60f57a898ab113edb6d5a67e15339082a9ef7835aee",
+        "sha256": "dbb95dfb0a7220defa69fb12c40d606a8de7d5177751a82be8b685ed82b7ce05",
         "all_definitions": [
           "FxApply",
           "FxEqualFields",
@@ -532,7 +532,7 @@
       "groupBy": {
         "root": "FxGroupBy",
         "source": "../../LMX_Fn_Receivers/src/collections.lmx",
-        "sha256": "0d2675bb0a2a11fdedf9f023dfcc0ee3868e17a46aac1e2c01f8bc4999549876",
+        "sha256": "ee1907bef2a6414e33035d3608b6b7f068f36ddbbcd45001438ed472e706684f",
         "all_definitions": [
           "FxApply",
           "FxEqualFields",
@@ -564,7 +564,7 @@
       "map": {
         "root": "FxMap",
         "source": "../../LMX_Fn_Receivers/src/collections.lmx",
-        "sha256": "523acaf87d8413337aaffb09004c0742adee4af1a11ac1f0e336d7b6b7ba9397",
+        "sha256": "86099b1fb4a4676e901fb9ff0ed10787f0518c7e16f2b97d9d1e7984464945be",
         "all_definitions": [
           "FxApply",
           "FxMap",
@@ -587,7 +587,7 @@
       "groupBy": {
         "root": "FxGroupBy",
         "source": "../../LMX_Fn_Receivers/src/collections.lmx",
-        "sha256": "0d2675bb0a2a11fdedf9f023dfcc0ee3868e17a46aac1e2c01f8bc4999549876",
+        "sha256": "ee1907bef2a6414e33035d3608b6b7f068f36ddbbcd45001438ed472e706684f",
         "all_definitions": [
           "FxApply",
           "FxEqualFields",
@@ -619,7 +619,7 @@
       "map": {
         "root": "FxMap",
         "source": "../../LMX_Fn_Receivers/src/collections.lmx",
-        "sha256": "523acaf87d8413337aaffb09004c0742adee4af1a11ac1f0e336d7b6b7ba9397",
+        "sha256": "86099b1fb4a4676e901fb9ff0ed10787f0518c7e16f2b97d9d1e7984464945be",
         "all_definitions": [
           "FxApply",
           "FxMap",
@@ -643,7 +643,7 @@
       "concat": {
         "root": "FxSeqConcat",
         "source": "../../LMX_Fn_Receivers/src/sequences.lmx",
-        "sha256": "ea582807a3bbb6754d93c789d88fbc4ccfc01949f525a2254bed1907dac85b76",
+        "sha256": "35bc7854d8aade8b5a9e5032b336d933c5459c4b6d923ae9a9c2a8a3d8ce1f6a",
         "all_definitions": [
           "FxSeqAllocate",
           "FxSeqConcat",
@@ -660,7 +660,7 @@
       "map": {
         "root": "FxMap",
         "source": "../../LMX_Fn_Receivers/src/collections.lmx",
-        "sha256": "523acaf87d8413337aaffb09004c0742adee4af1a11ac1f0e336d7b6b7ba9397",
+        "sha256": "86099b1fb4a4676e901fb9ff0ed10787f0518c7e16f2b97d9d1e7984464945be",
         "all_definitions": [
           "FxApply",
           "FxMap",
@@ -683,7 +683,7 @@
       "split": {
         "root": "RxSplit",
         "source": "../../LMX_Fn_Receivers/src/regex/operations.lmx",
-        "sha256": "a5e6511ba6cf69ea1a67d9eb4355db6405ec0e87973c2f40c45a53cccbaf1793",
+        "sha256": "99afee80911d3655e067f11e905444475393e588e751f4060aa6648eb9976550",
         "all_definitions": [
           "FxApply",
           "FxEqualFields",
@@ -735,7 +735,7 @@
       "count": {
         "root": "FxSeqCount",
         "source": "../../LMX_Fn_Receivers/src/sequences.lmx",
-        "sha256": "638e09a67a6d316743ef4aac129d425d3a5b48ea68c7e13db9487b962289c8d7",
+        "sha256": "e4b55cb536efa0a5af6de77c92fd5cc3ec9f6a378365d768ef015932a04f271b",
         "all_definitions": [
           "FxApply",
           "FxOne",
@@ -756,7 +756,7 @@
       "matches": {
         "root": "RxMatches",
         "source": "../../LMX_Fn_Receivers/src/regex/operations.lmx",
-        "sha256": "b1ad9d2158a5c114161fb61f3e9def848089ecfa82171319b71b3075d75d0926",
+        "sha256": "cc8f11381ad0fe5278f778f4b349c9f067873e9b22ef21ace17cf758c6444973",
         "all_definitions": [
           "FxApply",
           "FxEqualFields",
@@ -803,7 +803,7 @@
       "filter": {
         "root": "FxFilter",
         "source": "../../LMX_Fn_Receivers/src/collections.lmx",
-        "sha256": "c512ac2e9777e024bb7c34f29eae47445134fb849a3fec805a47f8e5807f0643",
+        "sha256": "1b3245b5ef44a95e9311c9a70d96158bde633c593e0356a71e34b6053b08ef86",
         "all_definitions": [
           "FxApply",
           "FxFilter",
@@ -826,7 +826,7 @@
       "wholeMatch": {
         "root": "RxWholeMatch",
         "source": "../../LMX_Fn_Receivers/src/regex/operations.lmx",
-        "sha256": "c72ce2507256c22d3055edc56d1dcf70f9661513ab925773e9f3e96376f858ab",
+        "sha256": "24a05e26dc381568ca9d747dc5485265988450e35dc6b91b6f75a4ab1a8a3bbf",
         "all_definitions": [
           "FxApply",
           "FxEqualFields",
@@ -872,7 +872,7 @@
       "captureValue": {
         "root": "RxCaptureValue",
         "source": "../../LMX_Fn_Receivers/src/regex/operations.lmx",
-        "sha256": "8d03a9dfb2ebd892a60c777351ad351f540d6d4bc8eb52d00890562a44180a68",
+        "sha256": "c1bdd63345026c6e18566512e337cf33b00ea151c9e0b68124af57c7a3763742",
         "all_definitions": [
           "FxApply",
           "FxEqualFields",
@@ -908,7 +908,7 @@
       "eachMatch": {
         "root": "RxEachMatch",
         "source": "../../LMX_Fn_Receivers/src/regex/operations.lmx",
-        "sha256": "dc6ab4aed72fb7ae6c0490c50b432fa7cefe368041fee4c8f5cb7b20d24d56bf",
+        "sha256": "e77ec23914d691130db3ef9e5b46a279e617f07d70c3aa23870f8f4c61f16ee4",
         "all_definitions": [
           "FxApply",
           "FxEqualFields",
@@ -957,7 +957,7 @@
       "collect": {
         "root": "FxStdCollect",
         "source": "../../LMX_Fn_Receivers/src/coreStandardFunctional.lmx",
-        "sha256": "7eca4118a9ac50c94a5cb5fef37fb2d9204d33622db33fedd200d77fd93d32a6",
+        "sha256": "290063f8174fe2b06b4a4d80afc13b5abe45f58a09a04961fec9619e4e4289b0",
         "all_definitions": [
           "FxApply",
           "FxEqualFields",
@@ -984,7 +984,7 @@
       "map": {
         "root": "FxMap",
         "source": "../../LMX_Fn_Receivers/src/collections.lmx",
-        "sha256": "523acaf87d8413337aaffb09004c0742adee4af1a11ac1f0e336d7b6b7ba9397",
+        "sha256": "86099b1fb4a4676e901fb9ff0ed10787f0518c7e16f2b97d9d1e7984464945be",
         "all_definitions": [
           "FxApply",
           "FxMap",
@@ -1005,7 +1005,7 @@
       "filter": {
         "root": "FxFilter",
         "source": "../../LMX_Fn_Receivers/src/collections.lmx",
-        "sha256": "c512ac2e9777e024bb7c34f29eae47445134fb849a3fec805a47f8e5807f0643",
+        "sha256": "1b3245b5ef44a95e9311c9a70d96158bde633c593e0356a71e34b6053b08ef86",
         "all_definitions": [
           "FxApply",
           "FxFilter",
@@ -1026,7 +1026,7 @@
       "matchedValue": {
         "root": "RxMatchedValue",
         "source": "../../LMX_Fn_Receivers/src/regex/operations.lmx",
-        "sha256": "a922af23b0969a95e9088e603f3be6e26f7f4783cf48bdbadcd26e7e9a9992da",
+        "sha256": "21d5e7c6fbbab95c5af74a49c43431b1fe390e749a49021b3face304f977cdac",
         "all_definitions": [
           "FxThrows",
           "RxMatchedValue",
@@ -1100,7 +1100,7 @@
       "replace": {
         "root": "RxReplace",
         "source": "../../LMX_Fn_Receivers/src/regex/operations.lmx",
-        "sha256": "0a496855bea79e7b93562adb4e0711b28a8f10269c071ec7988ee6c0b4cf2a78",
+        "sha256": "1515c8b915a6122e7979cc0406a7ce40076be979b955879640ee6e899aadb82d",
         "all_definitions": [
           "FxApply",
           "FxEqualFields",
@@ -1218,7 +1218,7 @@
       "replace": {
         "root": "RxReplace",
         "source": "../../LMX_Fn_Receivers/src/regex/operations.lmx",
-        "sha256": "0a496855bea79e7b93562adb4e0711b28a8f10269c071ec7988ee6c0b4cf2a78",
+        "sha256": "1515c8b915a6122e7979cc0406a7ce40076be979b955879640ee6e899aadb82d",
         "all_definitions": [
           "FxApply",
           "FxEqualFields",
@@ -1278,7 +1278,7 @@
       "cycle": {
         "root": "FxTextCycle",
         "source": "../../LMX_Fn_Receivers/src/sequence_profiles.lmx",
-        "sha256": "062cf54aa86a985bbe244e68be86d8a9511b3d95e436aeb6b4c2ce6d4a8bea4f",
+        "sha256": "8f89eae1d7d0bbf629b23b47626c3fe10cbfbc65169dc21acd581bcbf95e9352",
         "all_definitions": [
           "FxSeqAllocate",
           "FxSeqConcat",
@@ -1301,7 +1301,7 @@
       "wholeMatch": {
         "root": "RxWholeMatch",
         "source": "../../LMX_Fn_Receivers/src/regex/operations.lmx",
-        "sha256": "c72ce2507256c22d3055edc56d1dcf70f9661513ab925773e9f3e96376f858ab",
+        "sha256": "24a05e26dc381568ca9d747dc5485265988450e35dc6b91b6f75a4ab1a8a3bbf",
         "all_definitions": [
           "FxApply",
           "FxEqualFields",
@@ -1347,7 +1347,7 @@
       "captureValue": {
         "root": "RxCaptureValue",
         "source": "../../LMX_Fn_Receivers/src/regex/operations.lmx",
-        "sha256": "8d03a9dfb2ebd892a60c777351ad351f540d6d4bc8eb52d00890562a44180a68",
+        "sha256": "c1bdd63345026c6e18566512e337cf33b00ea151c9e0b68124af57c7a3763742",
         "all_definitions": [
           "FxApply",
           "FxEqualFields",
@@ -1381,7 +1381,7 @@
       "filterMap": {
         "root": "FxStdMaybeMap",
         "source": "../../LMX_Fn_Receivers/src/coreStandardFunctional.lmx",
-        "sha256": "405680ec1310470622c808a83363bedafd9b5bb798dd8a93899be24a58b440c2",
+        "sha256": "79f93ab1c034296d2f2032ae07b386920347f22bdd8a04ab55af3411b8859384",
         "all_definitions": [
           "FxApply",
           "FxMaybe",
@@ -1408,7 +1408,7 @@
       "translate": {
         "root": "FxTranslate",
         "source": "../../LMX_Fn_Receivers/src/coreStandardText.lmx",
-        "sha256": "c212cd3f4a19859843dc41251733e2610e89b8b837ed700a6b801a99fec99500",
+        "sha256": "adb3cf4f04e44e2e511faf416586fe4b3162716cba4639c81c40214fe70dfc66",
         "all_definitions": [
           "FxApply",
           "FxEqualFields",
@@ -1438,7 +1438,7 @@
       "reverse": {
         "root": "FxSeqReverse",
         "source": "../../LMX_Fn_Receivers/src/sequences.lmx",
-        "sha256": "5b605dfe1bbd708a2232355575cd893d6d0e22a954c0760137b3a4650f26bad5",
+        "sha256": "3849f8ae41b6cccea8a40ecaa6d8edc5aed786e39dc52e0eeb7bed049ec84100",
         "all_definitions": [
           "FxSeqAllocate",
           "FxSeqInfo",
@@ -1457,7 +1457,7 @@
       "collect": {
         "root": "FxStdCollect",
         "source": "../../LMX_Fn_Receivers/src/coreStandardFunctional.lmx",
-        "sha256": "7eca4118a9ac50c94a5cb5fef37fb2d9204d33622db33fedd200d77fd93d32a6",
+        "sha256": "290063f8174fe2b06b4a4d80afc13b5abe45f58a09a04961fec9619e4e4289b0",
         "all_definitions": [
           "FxApply",
           "FxEqualFields",

@@ -24,7 +24,7 @@ ReadyMessage:
         replies\send(requestId; node\value)
     awaitValue:
         if: node\ready = 1
-            reply(requestId := requestId)
+            reply()
             return
         waiters\push(requestId)
     publish:
@@ -101,7 +101,7 @@ Java/Rust освобождают lock во время ожидания и пов
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 273 | 19 |
+| LMX | 253 | 19 |
 | Java | 208 | 11 |
 | Rust | 386 | 14 |
 

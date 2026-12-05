@@ -1,5 +1,5 @@
-# A reached `required: value` with no place for the name anywhere refuses 3, as a read of it does (book #required-receiver;
-# the book #dynamic: a used name with no source refuses).
+# Required refuses an omitted current actual even when no caller or lexical binding exists.
+# It checks invocation provenance; it does not perform free-name lookup.
 (
     Observed:
         int: seen 0

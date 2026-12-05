@@ -4,7 +4,6 @@ FxMaybe:
 
 FxSome:
     @: value
-    required: value
     return: @FxMaybe
     some:
         @: result (int: present 0; @: value 0)
@@ -20,7 +19,6 @@ FxNone:
 FxBind:
     @FxMaybe: input
     @: next
-    required: input next
     return: @FxMaybe
     bind:
         throws: copy(@FxThrows\call)

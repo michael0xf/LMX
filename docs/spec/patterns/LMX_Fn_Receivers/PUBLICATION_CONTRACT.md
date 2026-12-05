@@ -67,7 +67,7 @@ FxPreparedOperands:
 
 An explicit `copy: FxPreparedOperands` supplies these actual fields. Each
 consumer separately declares a ready constant `PRIORITY` and its own
-`required` and result policy. The fragment alone is not a complete operand;
+input and result policy. No blanket `required` is added. The fragment alone is not a complete operand;
 structural checking supplies neither a missing field nor a default priority.
 The transport inputs are explicit service inputs, not a rule that all inputs
 of a generated user callable must be dynamic or required.

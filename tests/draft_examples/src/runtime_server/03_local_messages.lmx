@@ -6,7 +6,6 @@ LmxServerExampleLocalText:
     @LmxServerService: service
     @: sink
     []char: source
-    required: service sink source
     start:
         post:
             ask:
@@ -22,7 +21,6 @@ LmxServerExampleLocalGraph:
     @LmxServerService: service
     @: sink
     @: readyGraph
-    required: service sink readyGraph
     start:
         post:
             ask:
@@ -42,14 +40,12 @@ LmxServerExampleReceiptSink:
         @: failure 0
     Receiver:
         @LmxServerReceipt: receipt
-        required: receipt
         accept:
             @: owner parent(node)
             owner\State\last := receipt
     ---
     Failure:
         @: cause
-        required: cause
         accept:
             @: owner parent(node)
             owner\State\failure := cause

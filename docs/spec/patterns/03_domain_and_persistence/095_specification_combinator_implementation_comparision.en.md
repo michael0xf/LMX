@@ -44,7 +44,6 @@ FxAllOfEngine:
 FxAllOf:
     @: predicates
     @: contract 0
-    required: predicates
     return: @
     allOf:
         throws: copy(@FxThrows\adapter)
@@ -137,7 +136,7 @@ LMX explicitly constructs a retained graph and selects its owner; Python closure
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 1580 | 65 |
+| LMX | 1561 | 64 |
 | Python | 83 | 4 |
 | C# | 176 | 8 |
 

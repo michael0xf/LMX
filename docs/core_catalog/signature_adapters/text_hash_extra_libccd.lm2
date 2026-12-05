@@ -1,0 +1,43 @@
+# Typed LMX callback adapters; identical complete DATA is shared.
+# Native registration requires the admitted provider; this is not a C trampoline.
+
+C99CallbackAdapters_text_hash_extra_libccd:
+    Callbacks:
+        ccd_center_fn:
+            @C99Signatures_text_hash_extra_libccd\Callbacks\ccd_center_fn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_text_hash_extra_libccd\Callbacks\ccd_center_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_text_hash_extra_libccd\capi_f069d9e933e05359; sourceId := "capi_f069d9e933e05359"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        ccd_first_dir_fn:
+            @C99Signatures_text_hash_extra_libccd\Callbacks\ccd_first_dir_fn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_text_hash_extra_libccd\Callbacks\ccd_first_dir_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_text_hash_extra_libccd\capi_d6c3136009cbe69b; sourceId := "capi_d6c3136009cbe69b"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        ccd_support_fn:
+            @C99Signatures_text_hash_extra_libccd\Callbacks\ccd_support_fn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_text_hash_extra_libccd\Callbacks\ccd_support_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_text_hash_extra_libccd\capi_4ae82dab98a4adf8; sourceId := "capi_4ae82dab98a4adf8"; context := context; owner := owner; lifetime := lifetime)
+
+C99CallbackBuilderSignatures_text_hash_extra_libccd:
+    Callbacks:
+        ccd_center_fn :: C99CallbackAdapters_text_hash_extra_libccd\Callbacks\ccd_center_fn
+        ccd_first_dir_fn :: C99CallbackAdapters_text_hash_extra_libccd\Callbacks\ccd_first_dir_fn
+        ccd_support_fn :: C99CallbackAdapters_text_hash_extra_libccd\Callbacks\ccd_support_fn

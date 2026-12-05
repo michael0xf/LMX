@@ -120,10 +120,10 @@
         "sha256": "06219f1c32ad86a0cdcf20af6bdaf4c3a01aa553dff94c1539e000c93ba8530f"
       },
       "lmx": {
-        "characters": 15750,
-        "nonblank_lines": 813,
-        "utf8_bytes": 23770,
-        "sha256": "a4472b8f7dea3d8ad39ab54467bbd82820f736883c33a29bcfbf16b0b77193f1"
+        "characters": 15473,
+        "nonblank_lines": 798,
+        "utf8_bytes": 23383,
+        "sha256": "9ab86060c737382a782133f955268751f2972338ee8203929a78096ac0f5ddb7"
       },
       "haskell": {
         "characters": 699,
@@ -207,10 +207,10 @@
         "sha256": "4652a73fd712e701065b19dde0f5c2362ec926a0cb8961082c0480765e68e477"
       },
       "lmx": {
-        "characters": 13823,
-        "nonblank_lines": 732,
-        "utf8_bytes": 21058,
-        "sha256": "0cd58032e10c90b76abb54ff47123dacd6a11df458979e8e366839f16a3770b6"
+        "characters": 13575,
+        "nonblank_lines": 719,
+        "utf8_bytes": 20720,
+        "sha256": "94ca15b09699df137c99ebe6e1ed970d586e5e8336e88f5b147554aac3fa9dfa"
       },
       "haskell": {
         "characters": 389,
@@ -297,10 +297,10 @@
         "sha256": "6c3b71dd66881409f9ce5da9b5241af9b7c9d21a9d584dbf1216aa9b35eb7bd4"
       },
       "lmx": {
-        "characters": 14104,
-        "nonblank_lines": 745,
-        "utf8_bytes": 21486,
-        "sha256": "88bbe51a23d309b3904ef516440aeb8af9540a65510fccd9831066f791af6fac"
+        "characters": 13856,
+        "nonblank_lines": 732,
+        "utf8_bytes": 21148,
+        "sha256": "b080de94007ff24b451dbecb4675996894e31ce083eef177c43b89ec0c6c560e"
       },
       "haskell": {
         "characters": 1309,
@@ -418,10 +418,10 @@
           "sha256": "47a5d87462cf4f56945ea5f8bf2fb1a7373196c740b7993dee74fe6187d37f2c"
         },
         "lmx": {
-          "characters": 13426,
-          "nonblank_lines": 714,
-          "utf8_bytes": 20553,
-          "sha256": "f66af828d4d3952130e74adae2f88201a891a5a19ff676ecbdb88546a223899d"
+          "characters": 13178,
+          "nonblank_lines": 701,
+          "utf8_bytes": 20215,
+          "sha256": "6905dfe23ee03b6ee2c7981f51e1f0784fab21f6ac0dc583a440a9fbbef582ef"
         },
         "different_failure_api": true,
         "included_in_primary_metric": false

@@ -4,8 +4,8 @@ C99Help_sqlite_vec_sqlite_vec:
     int: formatVersion 1
     []char: language "en"
     []char: component "sqlite_vec:sqlite_vec"
-    []char: revision "2026-11-30"
-    []char: adapterFile "sqlite_vec_sqlite_vec.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "db.lm2"
     []char: catalogFile "../catalog/sqlite_vec_sqlite_vec.lmx"
     []char: plansFile "../adapter_plans/sqlite_vec_sqlite_vec.lmx"
     []char: signaturesFile "../signatures/components/sqlite_vec_sqlite_vec.lmx"
@@ -29,7 +29,7 @@ C99Help_sqlite_vec_sqlite_vec:
             []char: operation "Регистрация sqlite-vec в новом соединении SQLite в памяти с проверкой SQLITE_OK."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: request "Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture."
         []char: bridge "BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer."
         []char: condition00 "The fixture must use the same SQLite library instance and ABI as the extension. The pApi contract differs between loadable and SQLITE_CORE builds."
@@ -40,6 +40,8 @@ C99Help_sqlite_vec_sqlite_vec:
     ---
     Fixture:
         []char: entry "capi_ed587c8c4b279f1f"
+        []char: adapter "db\\sql\\vector\\sqlite3_vec_init"
+        []char: call "db\\sql\\vector\\sqlite_vec\\prepared\\sqlite3_vec_init"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         argument00:
             []char: name "arg_db"
@@ -57,12 +59,11 @@ C99Help_sqlite_vec_sqlite_vec:
     Examples:
         usage:
             @BridgeData\CallRequest: request
-            required: request
             return: @BridgeData\CallResult
             run:
                 throws: BridgeLowerError
                 @BridgeData\CallRequest: activeRequest request
-                return: C99Calls_sqlite_vec_sqlite_vec\capi_ed587c8c4b279f1f(request := activeRequest)
+                return: db\sql\vector\sqlite_vec\prepared\sqlite3_vec_init(request := activeRequest)
     ---
     Tests:
         []char: file "sqlite_vec_sqlite_vec.help.lmx"
@@ -79,7 +80,6 @@ C99Help_sqlite_vec_sqlite_vec:
         behavior:
             @BridgeData\CallRequest: request
             @C99Help_sqlite_vec_sqlite_vec\Contracts\ObserveVecDistanceL2SQLResult: observeVecDistanceL2SQLResult
-            required: request observeVecDistanceL2SQLResult
             return: int
             check:
                 throws: BridgeLowerError copy(@observeVecDistanceL2SQLResult\throws)

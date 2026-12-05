@@ -3,7 +3,6 @@ PythonHandleLookup:
     @PythonNativePort: port
     @PythonSession: session
     @PythonHandle: handle
-    required: port session handle
     return: @PythonSlot
     slot:
         throws: copy(PythonBridgeThrows)
@@ -23,7 +22,6 @@ PythonHandleAdopt:
     @PythonNativePort: port
     @PythonSession: session
     @: token
-    required: port session token
     return: @PythonHandle
     take:
         throws: copy(PythonBridgeThrows)
@@ -72,7 +70,6 @@ PythonHandleRelease:
     @PythonNativePort: port
     @PythonSession: session
     @PythonHandle: handle
-    required: port session handle
     drop:
         throws: copy(PythonBridgeThrows)
         private: @PythonSlot: slot PythonHandleLookup\slot(port; session; handle)
@@ -94,7 +91,6 @@ PythonBufferAdopt:
     @PythonNativePort: port
     @PythonSession: session
     @: nativeLease
-    required: port session nativeLease
     return: @PythonBufferLease
     take:
         throws: copy(PythonBridgeThrows)

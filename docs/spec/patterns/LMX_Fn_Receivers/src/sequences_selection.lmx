@@ -5,7 +5,6 @@
 FxSeqIndices:
     @: source
     @: indices
-    required: source indices
     return: @
     check:
         throws: copy(@FxThrows\sequence)
@@ -29,7 +28,6 @@ FxSeqIndices:
 FxSeqSelection:
     @: source
     []int: positions
-    required: source positions
     return: @
     copySelected:
         throws: copy(@FxThrows\sequence)
@@ -46,7 +44,6 @@ FxSeqSelection:
 FxSeqSelect:
     @: source
     @: indices
-    required: source indices
     return: @
     select:
         throws: copy(@FxThrows\sequence)
@@ -56,7 +53,6 @@ FxSeqSelect:
 FxSeqOmit:
     @: source
     @: indices
-    required: source indices
     return: @
     omit:
         throws: copy(@FxThrows\sequence)
@@ -87,7 +83,6 @@ FxSeqOmit:
 FxSeqReorder:
     @: source
     @: permutation
-    required: source permutation
     return: @
     reorder:
         throws: copy(@FxThrows\reorder)
@@ -114,7 +109,6 @@ FxSeqReorder:
 FxSeqProject:
     @: source
     @: indices
-    required: source indices
     return: @
     project:
         throws: copy(@FxThrows\sequence)
@@ -125,7 +119,6 @@ FxSeqProject:
 
 FxSeqList:
     @: values
-    required: values
     return: @
     list:
         throws: copy(@FxThrows\sequence)
@@ -134,7 +127,6 @@ FxSeqList:
 FxSeqBind:
     @: items
     @: next
-    required: items next
     return: @
     bind:
         throws: copy(@FxThrows\traversal)

@@ -1,0 +1,47 @@
+# DRAFT; actual typed C99 converter exists in ../abi_value_bridge.c.
+# Native type: uint_least8_t; LMX runtime execution: NOT_RUN.
+# Load only after target admission.
+# All native pointers/temporaries stay in this synchronous L2 activation.
+include: "\"abi_value_bridge.h\""
+include: "<stdlib.h>"
+BridgeAbiUleast8Read:
+    @BridgeAbi\Integer: source
+    return: c.uint_least8_t
+    read:
+        throws: BridgeAbiError
+        []char: text source\decimal
+        @: fields sys\descriptor(text)
+        @char: bytes (cast: (@char) \(fields\storage))
+        c.uint_least8_t: value 0
+        int: status c.lmx_abi_read_uleast8(bytes; length(text); (@value))
+        if: status != 0
+            throw: BridgeAbiError(status; "Integer does not fit uint_least8_t")
+        return: value
+---
+BridgeAbiUleast8Write:
+    c.uint_least8_t: value
+    return: @BridgeAbi\Integer
+    write:
+        throws: BridgeAbiError
+        size_t: capacity c.lmx_abi_integer_text_capacity()
+        if: capacity = 0
+            throw: BridgeAbiError(3; "Integer text capacity overflow")
+        @char: bytes (cast: (@char) c.malloc(capacity))
+        if: bytes = 0
+            throw: BridgeAbiError(1; "Integer text allocation failed")
+        finally:
+            c.free(bytes)
+        size_t: written 0
+        int: status c.lmx_abi_write_uleast8(value; bytes; capacity; (@written))
+        if: status != 0
+            throw: BridgeAbiError(status; "Integer text conversion failed")
+        @: text ([]char: [])
+        sys\resize(text; written)
+        size_t: i 0
+        while: i < written
+            text[i] := bytes[i]
+            i += 1
+        return: BridgeAbiIntegerMake\make(text)
+---
+BridgeAbiUleast8ReadSignature :: BridgeAbiUleast8Read
+BridgeAbiUleast8WriteSignature :: BridgeAbiUleast8Write

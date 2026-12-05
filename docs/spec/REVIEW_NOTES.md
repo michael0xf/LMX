@@ -171,18 +171,7 @@ a conflict.
 
 ### D1. A no-RHS local in an inline nested scope
 
-The current activation has an outer x = 5. It enters an inline nested scope
-without making a new callable invocation. That scope declares a new int x with
-no RHS/default; the activation's actual caller has no same-named x.
-
-The new declaration creates a distinct inner place. The rules of
-[autofill](LMX_semantics.en.md#binding-autofill) and [declaration levels](LMX_semantics.en.md#shadowing-levels) permit
-own-place autofill from the actual caller, not from a newly invented caller for
-an inline lexical scope. Consequently the inner place is `uninit:int`; a reached
-required check refuses the absence. The outer place remains 5. The derivation
-does not depend on a previous executor report and introduces neither implicit
-zero nor universal copying of outer locals. This supplies the ordinary-algorithm
-derivation recorded in the [control example](LMX_semantics.en.md#inline-declaration-control).
+The [negative control](LMX_semantics.en.md#inline-declaration-control) has no available source named `missing`. Its new no-RHS local keeps the distinct `uninit:int` type, so ordinary int admission rejects its consumption. Initializing `missing` with 9 permits the use and leaves outer x unchanged. This does not assert that an empty graph declaration cancels lexical binding: the [frame-value control](examples/dynamic_binding/008_frame_value_binding.lm3) uses an initialized active lexical DATA place whose source graph still has `uninit:int`.
 
 ### D2. Classification of unit-root source forms
 

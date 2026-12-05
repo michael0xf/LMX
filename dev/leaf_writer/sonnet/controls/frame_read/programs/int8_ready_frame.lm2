@@ -1,10 +1,9 @@
-# int8_ready_frame: a declaration receives the value read by a path and passes required (int8).
+# int8_ready_frame: a declaration receives the value read by a path (int8).
 # FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
 @: S (
     int8: x -3
 )
 int8: v S\x
-required: v
 int: a 42
 send: exit(exit_code: a; stdout: ""; stderr: "")
 return

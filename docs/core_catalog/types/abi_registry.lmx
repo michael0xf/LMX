@@ -586,7 +586,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "char"
             []char: converter_suffix "char"
             []char: capability_macro ""
-            []char: file "native_adapters/abi_char.lmx"
+            []char: file "native_adapters/abi_char.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         schar:
@@ -594,7 +594,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "schar"
             []char: converter_suffix "schar"
             []char: capability_macro ""
-            []char: file "native_adapters/abi_schar.lmx"
+            []char: file "native_adapters/abi_schar.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         uchar:
@@ -602,7 +602,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "uchar"
             []char: converter_suffix "uchar"
             []char: capability_macro ""
-            []char: file "native_adapters/abi_uchar.lmx"
+            []char: file "native_adapters/abi_uchar.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         short:
@@ -610,7 +610,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "short"
             []char: converter_suffix "short"
             []char: capability_macro ""
-            []char: file "native_adapters/abi_short.lmx"
+            []char: file "native_adapters/abi_short.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         ushort:
@@ -618,7 +618,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "ushort"
             []char: converter_suffix "ushort"
             []char: capability_macro ""
-            []char: file "native_adapters/abi_ushort.lmx"
+            []char: file "native_adapters/abi_ushort.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         int:
@@ -626,7 +626,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "int"
             []char: converter_suffix "int"
             []char: capability_macro ""
-            []char: file "native_adapters/abi_int.lmx"
+            []char: file "native_adapters/abi_int.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         uint:
@@ -634,7 +634,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "unsigned"
             []char: converter_suffix "uint"
             []char: capability_macro ""
-            []char: file "native_adapters/abi_uint.lmx"
+            []char: file "native_adapters/abi_uint.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         long:
@@ -642,7 +642,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "long"
             []char: converter_suffix "long"
             []char: capability_macro ""
-            []char: file "native_adapters/abi_long.lmx"
+            []char: file "native_adapters/abi_long.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         ulong:
@@ -650,7 +650,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "ulong"
             []char: converter_suffix "ulong"
             []char: capability_macro ""
-            []char: file "native_adapters/abi_ulong.lmx"
+            []char: file "native_adapters/abi_ulong.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         llong:
@@ -658,7 +658,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "llong"
             []char: converter_suffix "llong"
             []char: capability_macro ""
-            []char: file "native_adapters/abi_llong.lmx"
+            []char: file "native_adapters/abi_llong.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         ullong:
@@ -666,7 +666,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "ullong"
             []char: converter_suffix "ullong"
             []char: capability_macro ""
-            []char: file "native_adapters/abi_ullong.lmx"
+            []char: file "native_adapters/abi_ullong.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         bool:
@@ -674,7 +674,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "_Bool"
             []char: converter_suffix "bool"
             []char: capability_macro ""
-            []char: file "native_adapters/abi_bool.lmx"
+            []char: file "native_adapters/abi_bool.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         size:
@@ -682,7 +682,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "size_t"
             []char: converter_suffix "size"
             []char: capability_macro ""
-            []char: file "native_adapters/abi_size.lmx"
+            []char: file "native_adapters/abi_size.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         ptrdiff:
@@ -690,7 +690,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "c.ptrdiff_t"
             []char: converter_suffix "ptrdiff"
             []char: capability_macro ""
-            []char: file "native_adapters/abi_ptrdiff.lmx"
+            []char: file "native_adapters/abi_ptrdiff.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         intmax:
@@ -698,7 +698,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "c.intmax_t"
             []char: converter_suffix "intmax"
             []char: capability_macro ""
-            []char: file "native_adapters/abi_intmax.lmx"
+            []char: file "native_adapters/abi_intmax.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         uintmax:
@@ -706,7 +706,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "c.uintmax_t"
             []char: converter_suffix "uintmax"
             []char: capability_macro ""
-            []char: file "native_adapters/abi_uintmax.lmx"
+            []char: file "native_adapters/abi_uintmax.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         wchar:
@@ -714,7 +714,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "c.wchar_t"
             []char: converter_suffix "wchar"
             []char: capability_macro ""
-            []char: file "native_adapters/abi_wchar.lmx"
+            []char: file "native_adapters/abi_wchar.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         wint:
@@ -722,7 +722,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "c.wint_t"
             []char: converter_suffix "wint"
             []char: capability_macro ""
-            []char: file "native_adapters/abi_wint.lmx"
+            []char: file "native_adapters/abi_wint.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         sig_atomic:
@@ -730,7 +730,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "c.sig_atomic_t"
             []char: converter_suffix "sig_atomic"
             []char: capability_macro ""
-            []char: file "native_adapters/abi_sig_atomic.lmx"
+            []char: file "native_adapters/abi_sig_atomic.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         intptr:
@@ -738,7 +738,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "c.intptr_t"
             []char: converter_suffix "intptr"
             []char: capability_macro "INTPTR_MAX"
-            []char: file "native_adapters/abi_intptr.lmx"
+            []char: file "native_adapters/abi_intptr.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         uintptr:
@@ -746,7 +746,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "c.uintptr_t"
             []char: converter_suffix "uintptr"
             []char: capability_macro "UINTPTR_MAX"
-            []char: file "native_adapters/abi_uintptr.lmx"
+            []char: file "native_adapters/abi_uintptr.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         i8:
@@ -754,7 +754,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "i8"
             []char: converter_suffix "i8"
             []char: capability_macro "INT8_MAX"
-            []char: file "native_adapters/abi_i8.lmx"
+            []char: file "native_adapters/abi_i8.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         least8:
@@ -762,7 +762,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "c.int_least8_t"
             []char: converter_suffix "least8"
             []char: capability_macro ""
-            []char: file "native_adapters/abi_least8.lmx"
+            []char: file "native_adapters/abi_least8.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         fast8:
@@ -770,7 +770,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "c.int_fast8_t"
             []char: converter_suffix "fast8"
             []char: capability_macro ""
-            []char: file "native_adapters/abi_fast8.lmx"
+            []char: file "native_adapters/abi_fast8.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         u8:
@@ -778,7 +778,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "u8"
             []char: converter_suffix "u8"
             []char: capability_macro "UINT8_MAX"
-            []char: file "native_adapters/abi_u8.lmx"
+            []char: file "native_adapters/abi_u8.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         uleast8:
@@ -786,7 +786,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "c.uint_least8_t"
             []char: converter_suffix "uleast8"
             []char: capability_macro ""
-            []char: file "native_adapters/abi_uleast8.lmx"
+            []char: file "native_adapters/abi_uleast8.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         ufast8:
@@ -794,7 +794,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "c.uint_fast8_t"
             []char: converter_suffix "ufast8"
             []char: capability_macro ""
-            []char: file "native_adapters/abi_ufast8.lmx"
+            []char: file "native_adapters/abi_ufast8.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         i16:
@@ -802,7 +802,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "i16"
             []char: converter_suffix "i16"
             []char: capability_macro "INT16_MAX"
-            []char: file "native_adapters/abi_i16.lmx"
+            []char: file "native_adapters/abi_i16.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         least16:
@@ -810,7 +810,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "c.int_least16_t"
             []char: converter_suffix "least16"
             []char: capability_macro ""
-            []char: file "native_adapters/abi_least16.lmx"
+            []char: file "native_adapters/abi_least16.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         fast16:
@@ -818,7 +818,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "c.int_fast16_t"
             []char: converter_suffix "fast16"
             []char: capability_macro ""
-            []char: file "native_adapters/abi_fast16.lmx"
+            []char: file "native_adapters/abi_fast16.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         u16:
@@ -826,7 +826,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "u16"
             []char: converter_suffix "u16"
             []char: capability_macro "UINT16_MAX"
-            []char: file "native_adapters/abi_u16.lmx"
+            []char: file "native_adapters/abi_u16.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         uleast16:
@@ -834,7 +834,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "c.uint_least16_t"
             []char: converter_suffix "uleast16"
             []char: capability_macro ""
-            []char: file "native_adapters/abi_uleast16.lmx"
+            []char: file "native_adapters/abi_uleast16.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         ufast16:
@@ -842,7 +842,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "c.uint_fast16_t"
             []char: converter_suffix "ufast16"
             []char: capability_macro ""
-            []char: file "native_adapters/abi_ufast16.lmx"
+            []char: file "native_adapters/abi_ufast16.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         i32:
@@ -850,7 +850,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "i32"
             []char: converter_suffix "i32"
             []char: capability_macro "INT32_MAX"
-            []char: file "native_adapters/abi_i32.lmx"
+            []char: file "native_adapters/abi_i32.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         least32:
@@ -858,7 +858,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "c.int_least32_t"
             []char: converter_suffix "least32"
             []char: capability_macro ""
-            []char: file "native_adapters/abi_least32.lmx"
+            []char: file "native_adapters/abi_least32.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         fast32:
@@ -866,7 +866,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "c.int_fast32_t"
             []char: converter_suffix "fast32"
             []char: capability_macro ""
-            []char: file "native_adapters/abi_fast32.lmx"
+            []char: file "native_adapters/abi_fast32.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         u32:
@@ -874,7 +874,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "u32"
             []char: converter_suffix "u32"
             []char: capability_macro "UINT32_MAX"
-            []char: file "native_adapters/abi_u32.lmx"
+            []char: file "native_adapters/abi_u32.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         uleast32:
@@ -882,7 +882,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "c.uint_least32_t"
             []char: converter_suffix "uleast32"
             []char: capability_macro ""
-            []char: file "native_adapters/abi_uleast32.lmx"
+            []char: file "native_adapters/abi_uleast32.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         ufast32:
@@ -890,7 +890,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "c.uint_fast32_t"
             []char: converter_suffix "ufast32"
             []char: capability_macro ""
-            []char: file "native_adapters/abi_ufast32.lmx"
+            []char: file "native_adapters/abi_ufast32.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         i64:
@@ -898,7 +898,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "i64"
             []char: converter_suffix "i64"
             []char: capability_macro "INT64_MAX"
-            []char: file "native_adapters/abi_i64.lmx"
+            []char: file "native_adapters/abi_i64.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         least64:
@@ -906,7 +906,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "c.int_least64_t"
             []char: converter_suffix "least64"
             []char: capability_macro ""
-            []char: file "native_adapters/abi_least64.lmx"
+            []char: file "native_adapters/abi_least64.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         fast64:
@@ -914,7 +914,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "c.int_fast64_t"
             []char: converter_suffix "fast64"
             []char: capability_macro ""
-            []char: file "native_adapters/abi_fast64.lmx"
+            []char: file "native_adapters/abi_fast64.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         u64:
@@ -922,7 +922,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "u64"
             []char: converter_suffix "u64"
             []char: capability_macro "UINT64_MAX"
-            []char: file "native_adapters/abi_u64.lmx"
+            []char: file "native_adapters/abi_u64.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         uleast64:
@@ -930,7 +930,7 @@ BridgeAbiRegistry:
             []char: lmx_native_type "c.uint_least64_t"
             []char: converter_suffix "uleast64"
             []char: capability_macro ""
-            []char: file "native_adapters/abi_uleast64.lmx"
+            []char: file "native_adapters/abi_uleast64.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"
         ufast64:
@@ -938,6 +938,6 @@ BridgeAbiRegistry:
             []char: lmx_native_type "c.uint_fast64_t"
             []char: converter_suffix "ufast64"
             []char: capability_macro ""
-            []char: file "native_adapters/abi_ufast64.lmx"
+            []char: file "native_adapters/abi_ufast64.lm2"
             []char: native_status "C99_REFERENCE"
             []char: lmx_status "NOT_RUN"

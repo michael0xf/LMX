@@ -17,6 +17,6 @@
 
 The runtime can switch on the fly between two execution modes for the same code: a **safe sandbox** (strictly controlled interpretation) and **native mode** (maximally optimized execution of compiled machine code).
 
-Unlike traditional languages, where brevity comes at the cost of control, LMX combines the expressiveness of dynamic languages with the rigor of systems languages. With explicit contracts, a type system, and pervasive low-level operations — such as taking an address (@) — LMX code across a set of 23 basic GoF patterns is, on average, 11.7% shorter than Python code without type annotations:
+Unlike traditional languages, where brevity comes at the cost of control, LMX combines the expressiveness of dynamic languages with the rigor of systems languages. With explicit contracts, a type system, and pervasive low-level operations — such as taking an address (@) — LMX code across a set of 23 basic GoF patterns is, on average, 10.8% shorter than Python code without type annotations:
 
 [Comparative examples of design pattern implementations in LMX](patterns.en.md)

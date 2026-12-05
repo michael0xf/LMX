@@ -1,0 +1,32 @@
+FrameValueReader:
+    dynamic: int: value
+    return: int
+    read:
+        return: value
+
+FrameValueCaller:
+    int: value
+    return: int
+    run:
+        value := 7
+        int: bound FrameValueReader\read()
+        int: direct FrameValueReader\read(value := value)
+        return: bound * 10 + direct
+
+LexicalFrameValue:
+    int: value
+    return: int
+    read:
+        return: value
+    run:
+        value := 7
+        return: read()
+
+BindingChecks:
+    return: int
+    check:
+        if: FrameValueCaller\run() != 77
+            return: 0
+        if: LexicalFrameValue\run() != 7
+            return: 0
+        return: 1

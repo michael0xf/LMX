@@ -4,8 +4,8 @@ C99Help_control_extra_fusion:
     int: formatVersion 1
     []char: language "en"
     []char: component "control_extra:fusion"
-    []char: revision "2026-11-30"
-    []char: adapterFile "control_extra_fusion.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "sensor.lm2"
     []char: catalogFile "../catalog/control_extra_fusion.lmx"
     []char: plansFile "../adapter_plans/control_extra_fusion.lmx"
     []char: signaturesFile "../signatures/components/control_extra_fusion.lmx"
@@ -21,20 +21,22 @@ C99Help_control_extra_fusion:
         []char: version "snapshot a8d7224f36a0"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
-        []char: resultNote "The generic C declaration scanner recorded NativeValue because of CUTE_TILED_INLINE/FUSION_INLINE; the existing C99Direct adapter explicitly returns the scalar shown here."
+        []char: resultNote "The generic C declaration scanner recorded NativeValue because of CUTE_TILED_INLINE/FUSION_INLINE; the grouped scalar adapter explicitly returns the scalar shown here."
     ---
     BriefTranslations:
         ru:
             []char: title "Fusion — ориентация по датчикам"
             []char: summary "Оценка ориентации по инерциальным датчикам, операции с векторами и кватернионами. Оцениватели сохраняют настройки; преобразования углов работают с float."
             []char: operation "Перевод 180 градусов в радианы."
-            []char: resultNote "Общий анализатор объявлений C указал NativeValue из-за CUTE_TILED_INLINE/FUSION_INLINE. Адаптер C99Direct явно возвращает приведённый здесь скалярный тип."
+            []char: resultNote "Общий анализатор объявлений C указал NativeValue из-за CUTE_TILED_INLINE/FUSION_INLINE. Сгруппированный скалярный адаптер явно возвращает приведённый здесь тип результата."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
     ---
     Fixture:
         []char: entry "capi_dfee8ba25a523c7d"
+        []char: adapter "sensor\\FusionDegreesToRadians"
+        []char: call "sensor\\FusionDegreesToRadians"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         []char: arguments "No external argument fixture is needed for the shown literal calls."
     ---
@@ -43,7 +45,7 @@ C99Help_control_extra_fusion:
             float: degrees 180.0
             return: float
             run:
-                return: C99Direct_capi_dfee8ba25a523c7d\invoke(degrees := degrees)
+                return: sensor\FusionDegreesToRadians(degrees := degrees)
     ---
     Tests:
         []char: file "control_extra_fusion.help.lmx"
@@ -70,11 +72,11 @@ C99Help_control_extra_fusion:
             []char: note "Returns degrees*((float)M_PI/180)."
             []char: sha256 "c7f8a14111418ccc2e8c81ab7718baa7c2b3a6f87756954a2922579405d056a0"
         local001:
-            []char: file "control_extra_fusion.lm3"
-            int: line 486
+            []char: file "sensor.lm2"
+            int: line 493
             []char: role "Source of this example and its expected behavior; not the LMX test entry."
-            []char: note "Authoritative actual C99Direct header and invoke body, including scalar return type."
-            []char: sha256 "70dc65d55eadab83bd9f8c2eca6c3564da594731aa856f63bfadbe60237e9395"
+            []char: note "Authoritative grouped scalar adapter DATA and method body, including the scalar return type."
+            []char: sha256 "998f329ef9f325883546a6cbf86e31b26003e6d378f4c83704ee6b5ec93ec2d8"
         upstream000:
             []char: url "https://github.com/xioTechnologies/Fusion"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

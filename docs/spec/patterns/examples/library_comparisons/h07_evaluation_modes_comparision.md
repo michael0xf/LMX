@@ -226,7 +226,7 @@ separate interruption models. All runtime statuses remain NOT_RUN.
 | Source boundary | Nonwhitespace characters | Nonblank lines | UTF-8 bytes |
 | --- | ---: | ---: | ---: |
 | LMX entry definitions shown above | 1022 | 47 | 1475 |
-| All reachable LMX source roots, counted once | 14104 | 745 | 21486 |
+| All reachable LMX source roots, counted once | 13856 | 732 | 21148 |
 | Complete Haskell comparison module | 1309 | 35 | 1639 |
 
 Every declaration, complete Throws list and copy reference is included in the full source size. Shared definitions are counted once in the declared complete dependency boundary.

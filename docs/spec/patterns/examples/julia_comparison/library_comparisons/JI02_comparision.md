@@ -15,7 +15,6 @@ FxSeqRange:
     int: start
     int: stop
     int: step 1
-    required: start stop
     return: @
     range:
         throws: FxKernelFailure FxTypeToken SequenceSize SequenceStep
@@ -57,7 +56,6 @@ FxSeqSlice:
     @: source
     int: begin
     int: end
-    required: source begin end
     return: @
     slice:
         throws: copy(@FxThrows\sequence)
@@ -73,7 +71,6 @@ FxSeqSlice:
 
 FxSeqReverse:
     @: source
-    required: source
     return: @
     reverse:
         throws: copy(@FxThrows\sequence)
@@ -90,7 +87,6 @@ FxSeqReverse:
 FxSeqCompress:
     @: source
     @: mask
-    required: source mask
     return: @
     compress:
         throws: FxKernelFailure FxShape FxTypeToken ReceiverIndex SequenceElement SequenceSize
@@ -123,7 +119,6 @@ FxSeqCompress:
 
 FxSeqConcat:
     @: parts
-    required: parts
     return: @
     concat:
         throws: copy(@FxThrows\sequence)
@@ -171,7 +166,6 @@ FxSeqConcat:
 
 FxTranspose:
     @: rows
-    required: rows
     return: @
     transpose:
         throws: FxKernelFailure FxShape FxTypeToken ReceiverIndex SequenceSize
@@ -330,7 +324,7 @@ end
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 3747 | 6069 | 188 |
+| LMX | 3645 | 5927 | 182 |
 | Julia | <span style="color:#176233"><u>2529</u></span> | 3417 | 114 |
 
 Общие зависимости считаются один раз; отдельные style-копии библиотечных тел не создаются. Runtime execution: NOT_RUN.

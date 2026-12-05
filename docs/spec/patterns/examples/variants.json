@@ -2234,7 +2234,7 @@
     {
       "original_source_sha256_at_import": "43af40df4f2b527213801e904efbdc223c8afcc927d06cbc6f17b2df5b28d972",
       "expected_ru": "sample даёт вердикт 1 при одном чтении; biased — 0 при одном чтении; readsTwice — 0 при двух чтениях. Повторная проверка сбрасывает счётчик.",
-      "retained_explanation_ru": "| Вызов | Вердикт | Число чтений |\n| --- | ---: | ---: |\n| `SamplingCheck\\check(candidate := Measurement\\sample)` | 1 | 1 |\n| `SamplingCheck\\check(candidate := Measurement\\biased)` | 0 | 1 |\n| `SamplingCheck\\check(candidate := Measurement\\readsTwice)` | 0 | 2 |\n\nВыполняется настоящий кандидат. Подменена его зависимость `read`, а не весь проверяемый алгоритм. Checker явно передаёт `gain := 4` и `read := fixedRead`; biased и readsTwice передают оба аргумента общему sample. Счётчик mock расположен в явно доступном лексическом состоянии.\n\nПоследний кандидат специально возвращает правильное число `28`, но делает два чтения. Проверка только результата пропустила бы дефект. Haskell-аналог — параметр `readSample :: IO Int` у `sample`, с тестовым действием, которое возвращает `7` и увеличивает `IORef`. Подмена зависимости не требует отдельного языка тестов ни в одном варианте.\n\nКонтрольный повтор первого вызова опять даёт `1` и ровно одно чтение: checker явно сбрасывает свой счётчик. [Основание](../LMX_semantics.en.md#binding-places); V02 английского корпуса.",
+      "retained_explanation_ru": "| Вызов | Вердикт | Число чтений |\n| --- | ---: | ---: |\n| `SamplingCheck\\check(candidate := Measurement\\sample)` | 1 | 1 |\n| `SamplingCheck\\check(candidate := Measurement\\biased)` | 0 | 1 |\n| `SamplingCheck\\check(candidate := Measurement\\readsTwice)` | 0 | 2 |\n\nВыполняется настоящий кандидат. Подменена его зависимость `read`, а не весь проверяемый алгоритм. Checker явно передаёт `gain := 4` и `read := fixedRead`; biased и readsTwice вызывают sample без повторных actuals, используя те же места активного DATA Measurement. Счётчик mock расположен в явно доступном лексическом состоянии.\n\nПоследний кандидат специально возвращает правильное число `28`, но делает два чтения. Проверка только результата пропустила бы дефект. Haskell-аналог — параметр `readSample :: IO Int` у `sample`, с тестовым действием, которое возвращает `7` и увеличивает `IORef`. Подмена зависимости не требует отдельного языка тестов ни в одном варианте.\n\nКонтрольный повтор первого вызова опять даёт `1` и ровно одно чтение: checker явно сбрасывает свой счётчик. [Основание](../LMX_semantics.en.md#binding-places); V02 английского корпуса.",
       "id": "V03",
       "title_ru": "Inject a read dependency and check interaction counts",
       "selected": "functional",
@@ -2248,13 +2248,13 @@
         {
           "id": "procedural",
           "label_ru": "Процедурный LMX",
-          "code": "Measurement:\n    int: gain\n    @: read\n    return: int\n    sample:\n        return: read() * gain\n    biased:\n        return: sample(gain; read) + 1\n    readsTwice:\n        int: discarded read()\n        return: sample(gain; read)\n\nSamplingCheck:\n    @: candidate\n    int: calls 0\n    return: int\n    fixedRead:\n        node\\calls += 1\n        return: 7\n    check:\n        node\\calls := 0\n        int: result candidate(gain := 4; read := fixedRead)\n        if: result != 28\n            return: 0\n        return: node\\calls = 1\n",
+          "code": "Measurement:\n    int: gain\n    @: read\n    return: int\n    sample:\n        return: read() * gain\n    biased:\n        return: sample() + 1\n    readsTwice:\n        int: discarded read()\n        return: sample()\n\nSamplingCheck:\n    @: candidate\n    int: calls 0\n    return: int\n    fixedRead:\n        node\\calls += 1\n        return: 7\n    check:\n        node\\calls := 0\n        int: result candidate(gain := 4; read := fixedRead)\n        if: result != 28\n            return: 0\n        return: node\\calls = 1\n",
           "metrics": {
-            "characters": 327,
-            "characters_with_whitespace": 525,
+            "characters": 309,
+            "characters_with_whitespace": 505,
             "nonblank_lines": 24,
-            "utf8_bytes": 525,
-            "sha256": "01bc10819056eb333207967392962fc1061a0878f3dd477390fb6910d6b2c1e5"
+            "utf8_bytes": 505,
+            "sha256": "a258c1fd3af2e73c6b8ef37bdbd5dd877bc96acfacbf6113e85bca86e796573c"
           },
           "correct_for_scenario": true,
           "cases": [
@@ -2280,13 +2280,13 @@
         {
           "id": "functional",
           "label_ru": "Функциональный LMX",
-          "code": "Measurement:\n    int: gain\n    @: read\n    return: int\n    sample:\n        return: read() * gain\n    biased:\n        return: sample(gain; read) + 1\n    readsTwice:\n        int: discarded read()\n        return: sample(gain; read)\n\nSamplingCheck:\n    @: candidate\n    int: calls 0\n    return: int\n    fixedRead:\n        node\\calls += 1\n        return: 7\n    check:\n        node\\calls := 0\n        int: result candidate(gain := 4; read := fixedRead)\n        return: result = 28 && node\\calls = 1\n",
+          "code": "Measurement:\n    int: gain\n    @: read\n    return: int\n    sample:\n        return: read() * gain\n    biased:\n        return: sample() + 1\n    readsTwice:\n        int: discarded read()\n        return: sample()\n\nSamplingCheck:\n    @: candidate\n    int: calls 0\n    return: int\n    fixedRead:\n        node\\calls += 1\n        return: 7\n    check:\n        node\\calls := 0\n        int: result candidate(gain := 4; read := fixedRead)\n        return: result = 28 && node\\calls = 1\n",
           "metrics": {
-            "characters": 317,
-            "characters_with_whitespace": 493,
+            "characters": 299,
+            "characters_with_whitespace": 473,
             "nonblank_lines": 22,
-            "utf8_bytes": 493,
-            "sha256": "1fc42673e5026eb905c7ee9842546943039d0209e2f118eade88c9db73477339"
+            "utf8_bytes": 473,
+            "sha256": "e8bd80ba43be8d3915e7b909667301159007dc009fcee5f90ae47cae69d120e4"
           },
           "correct_for_scenario": true,
           "cases": [
@@ -2312,34 +2312,34 @@
       ],
       "lmx_variants": {
         "procedural": {
-          "code": "Measurement:\n    int: gain\n    @: read\n    return: int\n    sample:\n        return: read() * gain\n    biased:\n        return: sample(gain; read) + 1\n    readsTwice:\n        int: discarded read()\n        return: sample(gain; read)\n\nSamplingCheck:\n    @: candidate\n    int: calls 0\n    return: int\n    fixedRead:\n        node\\calls += 1\n        return: 7\n    check:\n        node\\calls := 0\n        int: result candidate(gain := 4; read := fixedRead)\n        if: result != 28\n            return: 0\n        return: node\\calls = 1\n",
+          "code": "Measurement:\n    int: gain\n    @: read\n    return: int\n    sample:\n        return: read() * gain\n    biased:\n        return: sample() + 1\n    readsTwice:\n        int: discarded read()\n        return: sample()\n\nSamplingCheck:\n    @: candidate\n    int: calls 0\n    return: int\n    fixedRead:\n        node\\calls += 1\n        return: 7\n    check:\n        node\\calls := 0\n        int: result candidate(gain := 4; read := fixedRead)\n        if: result != 28\n            return: 0\n        return: node\\calls = 1\n",
           "source_file": "haskell_comparision/source/lmx/procedural/V03.lm3",
           "contract_id": "root/V03",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 327,
-            "characters_with_whitespace": 525,
+            "characters": 309,
+            "characters_with_whitespace": 505,
             "nonblank_lines": 24,
-            "utf8_bytes": 525,
-            "sha256": "01bc10819056eb333207967392962fc1061a0878f3dd477390fb6910d6b2c1e5"
+            "utf8_bytes": 505,
+            "sha256": "a258c1fd3af2e73c6b8ef37bdbd5dd877bc96acfacbf6113e85bca86e796573c"
           },
-          "source_sha256": "01bc10819056eb333207967392962fc1061a0878f3dd477390fb6910d6b2c1e5",
+          "source_sha256": "a258c1fd3af2e73c6b8ef37bdbd5dd877bc96acfacbf6113e85bca86e796573c",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
         "functional": {
-          "code": "Measurement:\n    int: gain\n    @: read\n    return: int\n    sample:\n        return: read() * gain\n    biased:\n        return: sample(gain; read) + 1\n    readsTwice:\n        int: discarded read()\n        return: sample(gain; read)\n\nSamplingCheck:\n    @: candidate\n    int: calls 0\n    return: int\n    fixedRead:\n        node\\calls += 1\n        return: 7\n    check:\n        node\\calls := 0\n        int: result candidate(gain := 4; read := fixedRead)\n        return: result = 28 && node\\calls = 1\n",
+          "code": "Measurement:\n    int: gain\n    @: read\n    return: int\n    sample:\n        return: read() * gain\n    biased:\n        return: sample() + 1\n    readsTwice:\n        int: discarded read()\n        return: sample()\n\nSamplingCheck:\n    @: candidate\n    int: calls 0\n    return: int\n    fixedRead:\n        node\\calls += 1\n        return: 7\n    check:\n        node\\calls := 0\n        int: result candidate(gain := 4; read := fixedRead)\n        return: result = 28 && node\\calls = 1\n",
           "source_file": "haskell_comparision/source/lmx/V03.lm3",
           "contract_id": "root/V03",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 317,
-            "characters_with_whitespace": 493,
+            "characters": 299,
+            "characters_with_whitespace": 473,
             "nonblank_lines": 22,
-            "utf8_bytes": 493,
-            "sha256": "1fc42673e5026eb905c7ee9842546943039d0209e2f118eade88c9db73477339"
+            "utf8_bytes": 473,
+            "sha256": "e8bd80ba43be8d3915e7b909667301159007dc009fcee5f90ae47cae69d120e4"
           },
-          "source_sha256": "1fc42673e5026eb905c7ee9842546943039d0209e2f118eade88c9db73477339",
+          "source_sha256": "e8bd80ba43be8d3915e7b909667301159007dc009fcee5f90ae47cae69d120e4",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         }

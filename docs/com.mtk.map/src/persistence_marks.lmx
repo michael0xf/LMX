@@ -32,7 +32,6 @@ MapSaveScope:
     @: scope
     int: base
     int: end
-    required: snapshot scope base end
     add:
         throws: copy(@MapThrows)
         if: scope = MapNil
@@ -59,7 +58,6 @@ MapSaveAnchors:
     @: snapshot
     int: begin
     int: end
-    required: document snapshot begin end
     save:
         throws: copy(@MapThrows)
         int: i 0
@@ -105,7 +103,6 @@ MapRestoreScopes:
     @: snapshot
     int: position
     @: mapping
-    required: document snapshot position mapping
     restore:
         throws: copy(@MapThrows)
         int: i 0
@@ -120,7 +117,6 @@ MapRestoreAnchors:
     @: snapshot
     int: position
     @: mapping
-    required: document snapshot position mapping
     restore:
         throws: copy(@MapThrows)
         int: i 0

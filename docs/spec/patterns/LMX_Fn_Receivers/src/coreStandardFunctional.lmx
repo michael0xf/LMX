@@ -9,7 +9,6 @@
 FxStdPair:
     @: first
     @: second
-    required: first second
     return: @
     make:
         @: pair (@: first 0; @: second 0)
@@ -20,7 +19,6 @@ FxStdPair:
 FxStdCutIndex:
     @: items
     int: count
-    required: items count
     return: int
     get:
         throws: copy(@FxThrows\kernel)
@@ -34,7 +32,6 @@ FxStdCutIndex:
 FxStdCut:
     @: items
     int: count
-    required: items count
     return: @
     take:
         throws: copy(@FxThrows\sequence)
@@ -44,13 +41,12 @@ FxStdCut:
         return: FxSeqSlice\slice(items; FxStdCutIndex\get(items; count); length(items))
     splitAt:
         throws: copy(@FxThrows\sequence)
-        return: FxStdPair\make(take(items; count); drop(items; count))
+        return: FxStdPair\make(take(); drop())
 
 # One ordered prefix scan; the first rejected item is tested exactly once.
 FxStdPrefixIndex:
     @: items
     @: accepts
-    required: items accepts
     return: int
     get:
         throws: copy(@FxThrows\predicate)
@@ -71,7 +67,6 @@ FxStdPrefixIndex:
 FxStdPrefix:
     @: items
     @: accepts
-    required: items accepts
     return: @
     takeWhile:
         throws: copy(@FxThrows\predicate) SequenceSize
@@ -89,7 +84,6 @@ FxStdPrefix:
 FxStdPartition:
     @: items
     @: accepts
-    required: items accepts
     return: @
     partition:
         throws: copy(@FxThrows\sequencefixture)
@@ -113,7 +107,6 @@ FxStdPartition:
 FxStdEnumerate:
     @: items
     int: start 0
-    required: items
     return: @
     enumerate:
         throws: copy(@FxThrows\sequencefixture)
@@ -138,7 +131,6 @@ FxStdWindows:
     int: width 2
     int: step 1
     int: partial 0
-    required: items
     return: @
     windows:
         throws: copy(@FxThrows\mutation) SequenceStep
@@ -165,7 +157,6 @@ FxStdChunks:
     @: items
     int: size
     int: strict 0
-    required: items size
     return: @
     chunks:
         throws: copy(@FxThrows\mutation) SequenceStep FxShape
@@ -179,7 +170,6 @@ FxStdChunks:
 FxStdIntersperse:
     @: items
     @: separator
-    required: items separator
     return: @
     intersperse:
         throws: copy(@FxThrows\mutation)
@@ -207,7 +197,6 @@ FxStdIntersperse:
 FxStdJoin:
     @: parts
     @: separator
-    required: parts separator
     return: @
     join:
         throws: copy(@FxThrows\mutation)
@@ -220,7 +209,6 @@ FxStdJoin:
 # Pair protocol is exactly FxZip's first/second typed-record fields.
 FxStdUnzip:
     @: pairs
-    required: pairs
     return: @
     unzip:
         throws: copy(@FxThrows\sequence)
@@ -241,7 +229,6 @@ FxStdRightFold:
     @: items
     @: seed
     @: step
-    required: items seed step
     return: @
     foldr:
         throws: copy(@FxThrows\sequencefixture)
@@ -258,7 +245,6 @@ FxStdMaybeMapEngine:
     @: transform
     int: stopOnNone
     int: firstOnly
-    required: items transform stopOnNone firstOnly
     return: @
     run:
         throws: copy(@FxThrows\traversal) SequenceElement
@@ -288,7 +274,6 @@ FxStdMaybeMapEngine:
 FxStdMaybeMap:
     @: items
     @: transform
-    required: items transform
     return: @
     filterMap:
         throws: copy(@FxThrows\traversal) SequenceElement
@@ -307,7 +292,6 @@ FxStdMapAccumEngine:
     @: seed
     @: step
     int: fromRight
-    required: items seed step fromRight
     return: @
     run:
         throws: copy(@FxThrows\traversal)
@@ -334,7 +318,6 @@ FxStdMapAccum:
     @: items
     @: seed
     @: step
-    required: items seed step
     return: @
     mapAccumL:
         throws: copy(@FxThrows\traversal)
@@ -349,7 +332,6 @@ FxStdGroupAdjacent:
     @: items
     @: keyOf 0
     @: sameKey 0
-    required: items
     return: @
     groupAdjacent:
         throws: copy(@FxThrows\sequencefixture)
@@ -388,7 +370,6 @@ FxStdGroupAdjacent:
 FxStdReplicate:
     @: value
     int: count
-    required: value count
     return: @
     replicate:
         throws: FxKernelFailure FxTypeToken SequenceSize
@@ -406,7 +387,6 @@ FxStdCycle:
     @: items
     int: count
     int: rejectNegative 0
-    required: items count
     return: @
     cycle:
         throws: copy(@FxThrows\sequence)
@@ -422,7 +402,6 @@ FxStdCycle:
 FxStdStarMap:
     @: rows
     @: operation
-    required: rows operation
     return: @
     starmap:
         throws: copy(@FxThrows\traversal)
@@ -443,7 +422,6 @@ FxStdZipLongest:
     @: first
     @: second
     @: fill
-    required: first second fill
     return: @
     zipLongest:
         throws: copy(@FxThrows\sequence)
@@ -471,7 +449,6 @@ FxStdZipLongest:
 FxStdCollect:
     @: next
     int: limit -1
-    required: next
     return: @
     collect:
         throws: copy(@FxThrows\mutation) FxCallFailure
@@ -497,7 +474,6 @@ FxStdMembership:
     @: items
     @: value
     @: same 0
-    required: items value
     return: int
     includes:
         throws: copy(@FxThrows\predicate) FxShape
@@ -507,7 +483,6 @@ FxStdAdjoin:
     @: items
     @: value
     @: same 0
-    required: items value 
     return: @
     adjoin:
         throws: copy(@FxThrows\sequencefixture)
@@ -522,7 +497,6 @@ FxStdSetSelect:
     @: other
     @: same 0
     int: keepPresent
-    required: items other  keepPresent
     return: @
     select:
         throws: copy(@FxThrows\sequencefixture)
@@ -541,7 +515,6 @@ FxStdSets:
     @: first
     @: second
     @: same 0
-    required: first second 
     return: @
     union:
         throws: copy(@FxThrows\sequencefixture)
@@ -560,7 +533,6 @@ FxStdSubset:
     @: first
     @: second
     @: same 0
-    required: first second 
     return: int
     isSubset:
         throws: copy(@FxThrows\sequencefixture)

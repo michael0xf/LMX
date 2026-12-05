@@ -8,7 +8,6 @@ LmxServerExampleTextOnlyHandler:
     @: scope
     int: sourceKind
     @: source
-    required: runtime scope sourceKind source
     return: @LmxServerReceipt
     execute:
         throws: copy(@LmxServerPortThrows)
@@ -18,7 +17,6 @@ LmxServerExampleTextOnlyHandler:
 
 LmxServerExampleReplace:
     @LmxServerService: service
-    required: service
     return: @LmxServerReceipt
     replace:
         throws: copy(@LmxServerPortThrows)
@@ -30,7 +28,6 @@ LmxServerExampleReplace:
 LmxServerExamplePostReplace:
     @LmxServerService: service
     @: sink
-    required: service sink
     replace:
         post:
             ask:

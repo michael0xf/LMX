@@ -4,8 +4,8 @@ C99Help_xlsxio_expat:
     int: formatVersion 1
     []char: language "en"
     []char: component "xlsxio:expat"
-    []char: revision "2026-11-30"
-    []char: adapterFile "xlsxio_expat.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "document.lm2"
     []char: catalogFile "../catalog/xlsxio_expat.lmx"
     []char: plansFile "../adapter_plans/xlsxio_expat.lmx"
     []char: signaturesFile "../signatures/components/xlsxio_expat.lmx"
@@ -29,7 +29,7 @@ C99Help_xlsxio_expat:
             []char: operation "Разбор трёхстрочного XML-документа и чтение конечного номера строки с нумерацией от 1."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: request "Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture."
         []char: bridge "BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer."
         []char: condition00 "Check parsing succeeded and keep the parser live. Use the retained XML_GetCurrentLineNumber64 API; the older accessor can truncate on some platforms."
@@ -37,6 +37,8 @@ C99Help_xlsxio_expat:
     ---
     Fixture:
         []char: entry "capi_34b7ef32abb4b031"
+        []char: adapter "document\\markup\\XML_GetCurrentLineNumber64"
+        []char: call "document\\markup\\expat\\prepared\\XML_GetCurrentLineNumber64"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         argument00:
             []char: name "arg_parser"
@@ -45,12 +47,11 @@ C99Help_xlsxio_expat:
     Examples:
         usage:
             @BridgeData\CallRequest: request
-            required: request
             return: @BridgeData\CallResult
             run:
                 throws: BridgeLowerError
                 @BridgeData\CallRequest: activeRequest request
-                return: C99Calls_xlsxio_expat\capi_34b7ef32abb4b031(request := activeRequest)
+                return: document\markup\expat\prepared\XML_GetCurrentLineNumber64(request := activeRequest)
     ---
     Tests:
         []char: file "xlsxio_expat.help.lmx"
@@ -61,7 +62,6 @@ C99Help_xlsxio_expat:
         []char: oracle "Parse a three-line XML document and read the final one-based line number."
         behavior:
             @BridgeData\CallRequest: request
-            required: request
             return: int
             check:
                 throws: BridgeLowerError

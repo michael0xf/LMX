@@ -1,6 +1,6 @@
 {
   "schema": "lmx-draft-examples-cases-v1",
-  "revision": "2026-12-02",
+  "revision": "2026-12-05",
   "status": "DRAFT_PENDING_PRODUCTION",
   "execution": {
     "production_p0": "NOT_RUN",
@@ -18,7 +18,7 @@
     "docs/com.mtk.map/examples/tag_cases.lmx",
     "docs/com.mtk.map/p0/example.lmx",
     "docs/com.mtk.map/p0/cases.lmx",
-    "docs/core_catalog/core/wrapper_examples.lm3"
+    "docs/core_catalog/core/wrapper_examples.lm2"
   ],
   "arity_contract": "The mapping records every written immediate DATA field, with written type/default, plus required inputs and declared return. It does not invent untyped @ inputs, flatten enclosing State into a Receiver, or equate declared arity with mandatory actual count.",
   "argument_representation": "Argument JSON values are fixture descriptions or exact scalar inputs for future ordinary LMX calls. They are test metadata, not an executable protocol or a replacement LMX program.",
@@ -133,8 +133,8 @@
       "id": "runtime_table",
       "canonical": "docs/runtime_server/examples/01_table_and_tree.lmx",
       "mirror": "src/runtime_server/01_table_and_tree.lmx",
-      "sha256": "9ea7c47505c626726fab207906ed844d11831bda9281b14e167d18ee0bb5d08d",
-      "bytes": 1399,
+      "sha256": "bc5080942b70112f5024269e15978dce879572b724593c8dedff61c4e2aceb8f",
+      "bytes": 1380,
       "execution": {
         "production_p0": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",
@@ -158,9 +158,7 @@
             }
           ],
           "declared_arity": 1,
-          "required_inputs": [
-            "rows"
-          ],
+          "required_inputs": [],
           "declared_return": "int"
         },
         {
@@ -179,8 +177,8 @@
       "id": "runtime_ask",
       "canonical": "docs/runtime_server/examples/02_user_ask.lmx",
       "mirror": "src/runtime_server/02_user_ask.lmx",
-      "sha256": "8b3a32c2b207891c644bb205460e37a49266c22992a7dacff04eab9d91d1520a",
-      "bytes": 1019,
+      "sha256": "a5ba62481473a49fa0a00a5d0ca1069d4b52f6bb6dcc02b1bfc4591247b46679",
+      "bytes": 972,
       "execution": {
         "production_p0": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",
@@ -221,9 +219,7 @@
             }
           ],
           "declared_arity": 4,
-          "required_inputs": [
-            "question"
-          ],
+          "required_inputs": [],
           "declared_return": "@LmxServerAgentJob"
         },
         {
@@ -237,9 +233,7 @@
             }
           ],
           "declared_arity": 1,
-          "required_inputs": [
-            "event"
-          ],
+          "required_inputs": [],
           "declared_return": null
         }
       ]
@@ -248,8 +242,8 @@
       "id": "runtime_messages",
       "canonical": "docs/runtime_server/examples/03_local_messages.lmx",
       "mirror": "src/runtime_server/03_local_messages.lmx",
-      "sha256": "8661b7c8231a2fbfc16a3ad892878096e2b8e0f88ac39186bbce518f9a6e8a7e",
-      "bytes": 1646,
+      "sha256": "0ad04a73c3c0d01d2a6f1e32f1f377334d521c17b78279682804a715ee8bb6a8",
+      "bytes": 1524,
       "execution": {
         "production_p0": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",
@@ -285,11 +279,7 @@
             }
           ],
           "declared_arity": 3,
-          "required_inputs": [
-            "service",
-            "sink",
-            "source"
-          ],
+          "required_inputs": [],
           "declared_return": null
         },
         {
@@ -313,11 +303,7 @@
             }
           ],
           "declared_arity": 3,
-          "required_inputs": [
-            "service",
-            "sink",
-            "readyGraph"
-          ],
+          "required_inputs": [],
           "declared_return": null
         },
         {
@@ -331,9 +317,7 @@
             }
           ],
           "declared_arity": 1,
-          "required_inputs": [
-            "receipt"
-          ],
+          "required_inputs": [],
           "declared_return": null
         },
         {
@@ -347,9 +331,7 @@
             }
           ],
           "declared_arity": 1,
-          "required_inputs": [
-            "cause"
-          ],
+          "required_inputs": [],
           "declared_return": null
         }
       ]
@@ -358,8 +340,8 @@
       "id": "map_messages",
       "canonical": "docs/com.mtk.map/examples/message_case.lmx",
       "mirror": "src/com.mtk.map/examples/message_case.lmx",
-      "sha256": "cf31b8e75bacdcc28aa07fa0040643d2d1f1b9941fa97327854e8945d173a91e",
-      "bytes": 1571,
+      "sha256": "d7900f674d8d761745184d28dd3c10ef190ad950c32e6818ff2a24d85c7d5b24",
+      "bytes": 1428,
       "execution": {
         "production_p0": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",
@@ -551,11 +533,7 @@
             }
           ],
           "declared_arity": 3,
-          "required_inputs": [
-            "owner",
-            "fileOwner",
-            "path"
-          ],
+          "required_inputs": [],
           "declared_return": "int"
         }
       ],
@@ -566,8 +544,8 @@
       "id": "map_tags",
       "canonical": "docs/com.mtk.map/examples/tag_cases.lmx",
       "mirror": "src/com.mtk.map/examples/tag_cases.lmx",
-      "sha256": "de1ee7af078714d044adbe32eb36ac50f35dc004d992d7874fb448fce0a34e45",
-      "bytes": 8011,
+      "sha256": "6a4c0d1acd38012827e07f9862049e0ed81b40114e4859b4c4c471c2a378b80f",
+      "bytes": 7990,
       "execution": {
         "production_p0": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",
@@ -593,9 +571,7 @@
             }
           ],
           "declared_arity": 1,
-          "required_inputs": [
-            "amount"
-          ],
+          "required_inputs": [],
           "declared_return": "@"
         },
         {
@@ -670,8 +646,8 @@
       "id": "p0_integration",
       "canonical": "docs/com.mtk.map/p0/example.lmx",
       "mirror": "src/com.mtk.map/p0/example.lmx",
-      "sha256": "3becaa80c6b260040ac72fe55b5355f6225aaf4f2460701724c50da389215514",
-      "bytes": 7937,
+      "sha256": "b828c6caa67fe4b1df18c452e9ab4573b7e910fd230a8da82f10525fc1c8467a",
+      "bytes": 7671,
       "execution": {
         "production_p0": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",
@@ -711,11 +687,7 @@
             }
           ],
           "declared_arity": 3,
-          "required_inputs": [
-            "engine",
-            "engineContext",
-            "sourceBytes"
-          ],
+          "required_inputs": [],
           "declared_return": "@"
         },
         {
@@ -744,12 +716,7 @@
             }
           ],
           "declared_arity": 4,
-          "required_inputs": [
-            "session",
-            "cursor",
-            "replacement",
-            "parserOwner"
-          ],
+          "required_inputs": [],
           "declared_return": "int"
         },
         {
@@ -763,9 +730,7 @@
             }
           ],
           "declared_arity": 1,
-          "required_inputs": [
-            "session"
-          ],
+          "required_inputs": [],
           "declared_return": "@P0MixReceipt"
         },
         {
@@ -784,10 +749,7 @@
             }
           ],
           "declared_arity": 2,
-          "required_inputs": [
-            "documentId",
-            "revision"
-          ],
+          "required_inputs": [],
           "declared_return": "@P0MixReceipt"
         },
         {
@@ -801,9 +763,7 @@
             }
           ],
           "declared_arity": 1,
-          "required_inputs": [
-            "receipt"
-          ],
+          "required_inputs": [],
           "declared_return": null
         },
         {
@@ -817,9 +777,7 @@
             }
           ],
           "declared_arity": 1,
-          "required_inputs": [
-            "cause"
-          ],
+          "required_inputs": [],
           "declared_return": null
         },
         {
@@ -833,9 +791,7 @@
             }
           ],
           "declared_arity": 1,
-          "required_inputs": [
-            "session"
-          ],
+          "required_inputs": [],
           "declared_return": "@"
         },
         {
@@ -854,10 +810,7 @@
             }
           ],
           "declared_arity": 2,
-          "required_inputs": [
-            "session",
-            "markBinding"
-          ],
+          "required_inputs": [],
           "declared_return": "@"
         }
       ],
@@ -868,8 +821,8 @@
       "id": "p0_cases",
       "canonical": "docs/com.mtk.map/p0/cases.lmx",
       "mirror": "src/com.mtk.map/p0/cases.lmx",
-      "sha256": "3349e9ab2ff16f8fda3926513263db1295ea9341866a170716cb620604ab425b",
-      "bytes": 3137,
+      "sha256": "f202411a57ec32df4c2e21b5e18e036adbcff4612fe0b5574e47c83a473af9b6",
+      "bytes": 3080,
       "execution": {
         "production_p0": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",
@@ -924,13 +877,7 @@
             }
           ],
           "declared_arity": 6,
-          "required_inputs": [
-            "changes",
-            "beforeRevision",
-            "begin",
-            "oldEnd",
-            "newEnd"
-          ],
+          "required_inputs": [],
           "declared_return": "@"
         },
         {
@@ -979,10 +926,10 @@
     },
     {
       "id": "c_sqrt_wrapper",
-      "canonical": "docs/core_catalog/core/wrapper_examples.lm3",
-      "mirror": "src/core_catalog/wrapper_examples.lm3",
-      "sha256": "d417e31d9c87959f1cfc0ff71585f67348d7d282240a691a57eda02224321836",
-      "bytes": 874,
+      "canonical": "docs/core_catalog/core/wrapper_examples.lm2",
+      "mirror": "src/core_catalog/wrapper_examples.lm2",
+      "sha256": "b033bfb1a3ee38b111192b785ca150044971f5ee787279b9ef2bbe4f6bf379a0",
+      "bytes": 850,
       "execution": {
         "production_p0": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",
@@ -1006,9 +953,7 @@
             }
           ],
           "declared_arity": 1,
-          "required_inputs": [
-            "value"
-          ],
+          "required_inputs": [],
           "declared_return": "double"
         },
         {
@@ -2603,12 +2548,12 @@
       }
     },
     {
-      "id": "CW04_missing_required",
+      "id": "CW04_fresh_value_absent",
       "source_id": "c_sqrt_wrapper",
       "entry": "mathExample\\sqrt",
       "arguments": {},
       "setup": [
-        "Do not prefill the DATA value and do not provide a dynamic receiving declaration or caller fallback."
+        "Use a fresh DATA context with no current value and no active lexical DATA owner supplying value."
       ],
       "requires": [
         "production_lmx",
@@ -2627,10 +2572,11 @@
       "expected": {
         "status": "PENDING_PRODUCTION_OBSERVATION",
         "observations": [
-          "On a fresh callable context without a value, required:value refuses admission before the wrapper can call c.sqrt.",
-          "The exact required-input diagnostic belongs to the production kernel; this case does not rename it NumericDomain."
+          "The wrapper declares an ordinary optional input without required.",
+          "Without a value in the fresh context or its lexical DATA chain, the guard cannot read value; ordinary reading refuses before c.sqrt.",
+          "The same source uninit declaration does not prohibit binding to an available active lexical frame; CW06 covers that positive case."
         ],
-        "outcome": "Required input refusal"
+        "outcome": "Ordinary missing-value read refusal"
       }
     },
     {
@@ -2660,6 +2606,37 @@
           "Its declared NumericDomain catch is present but is not reached by this positive-input case. The separate negative alias case does not count as execution of the client catch."
         ],
         "return_value": 3.0
+      }
+    },
+    {
+      "id": "CW06_lexical_value",
+      "source_id": "c_sqrt_wrapper",
+      "entry": "mathExample\\sqrt",
+      "arguments": {},
+      "setup": [
+        "Invoke while the actual lexical sqrtContext DATA frame is active and its value is 81.0 after ordinary argument admission; leave the source double:value declaration uninitialized."
+      ],
+      "requires": [
+        "production_lmx",
+        "c99_sqrt"
+      ],
+      "authorities": [
+        "wrapper_architecture",
+        "language"
+      ],
+      "execution": {
+        "production_p0": "NOT_RUN",
+        "type_effect_admission": "NOT_RUN",
+        "production_runtime": "NOT_RUN",
+        "native_gate_execution": "NOT_RUN"
+      },
+      "expected": {
+        "status": "PENDING_PRODUCTION_OBSERVATION",
+        "observations": [
+          "An omitted explicit actual uses the available lexical DATA-frame value 81.0.",
+          "The source uninit declaration does not cancel lexical binding and no required refusal is introduced."
+        ],
+        "return_value": 9.0
       }
     }
   ],

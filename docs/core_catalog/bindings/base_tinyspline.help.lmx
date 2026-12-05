@@ -4,8 +4,8 @@ C99Help_base_tinyspline:
     int: formatVersion 1
     []char: language "en"
     []char: component "base:tinyspline"
-    []char: revision "2026-11-30"
-    []char: adapterFile "base_tinyspline.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "math.lm2"
     []char: catalogFile "../catalog/base_tinyspline.lmx"
     []char: plansFile "../adapter_plans/base_tinyspline.lmx"
     []char: signaturesFile "../signatures/components/base_tinyspline.lmx"
@@ -29,13 +29,15 @@ C99Help_base_tinyspline:
             []char: operation "Чтение степени подготовленного кубического сплайна."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: request "Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture."
         []char: bridge "BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer."
         []char: condition00 "Construct the valid spline with ts_bspline_new and retain it through the query; free it with ts_bspline_free afterward."
     ---
     Fixture:
         []char: entry "capi_b9568333041150bd"
+        []char: adapter "math\\spline\\ts_bspline_degree"
+        []char: call "math\\spline\\tinyspline\\prepared\\ts_bspline_degree"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         argument00:
             []char: name "spline"
@@ -44,12 +46,11 @@ C99Help_base_tinyspline:
     Examples:
         usage:
             @BridgeData\CallRequest: request
-            required: request
             return: @BridgeData\CallResult
             run:
                 throws: BridgeLowerError
                 @BridgeData\CallRequest: activeRequest request
-                return: C99Calls_base_tinyspline\capi_b9568333041150bd(request := activeRequest)
+                return: math\spline\tinyspline\prepared\ts_bspline_degree(request := activeRequest)
     ---
     Tests:
         []char: file "base_tinyspline.help.lmx"
@@ -60,7 +61,6 @@ C99Help_base_tinyspline:
         []char: oracle "Read the degree of a prepared cubic spline."
         behavior:
             @BridgeData\CallRequest: request
-            required: request
             return: int
             check:
                 throws: BridgeLowerError

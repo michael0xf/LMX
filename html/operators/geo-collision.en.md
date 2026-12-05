@@ -12,8 +12,8 @@ Define each object's geometry and transform before testing a collision. Two-dime
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| cute_c2 | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_c2.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3) | Two-dimensional collision tests, manifolds and distance queries for primitive convex shapes. |
-| libccd | [Help](../../docs/core_catalog/bindings/text_hash_extra_libccd.help.lmx) | [Adapters](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3) | Collision detection for convex shapes uses application-supplied support mappings and GJK or MPR algorithms. |
+| cute_c2 | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_c2.help.lmx) | [Adapters](../../docs/core_catalog/bindings/geo.lm2#L7) | Two-dimensional collision tests, manifolds and distance queries for primitive convex shapes. |
+| libccd | [Help](../../docs/core_catalog/bindings/text_hash_extra_libccd.help.lmx) | [Adapters](../../docs/core_catalog/bindings/geo.lm2#L1518) | Collision detection for convex shapes uses application-supplied support mappings and GJK or MPR algorithms. |
 
 ## Contents
 
@@ -33,9 +33,9 @@ Supporting operations convert points and directions between object-local coordin
 | `shape`, `type`, `skin_factor` | 2D shape, shape type and boundary expansion amount. |
 | `p`, `h`, `radians` | Position, transform or angle in radians for constructing a coordinate transform. |
 
-- [`geo\collision\c2Inflate`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1213)
-- [`geo\collision\c2Project`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1609)
-- [`geo\collision\c2Transform`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1797)
+- [`geo\collision\c2Inflate`](../../docs/core_catalog/bindings/geo.lm2#L2319)
+- [`geo\collision\c2Project`](../../docs/core_catalog/bindings/geo.lm2#L2349)
+- [`geo\collision\c2Transform`](../../docs/core_catalog/bindings/geo.lm2#L2363)
 
 <a id="purpose-intersection"></a>
 ## Intersections and collisions
@@ -49,15 +49,15 @@ An intersection test reports whether contact exists. A contact-manifold or penet
 | `out`, `m`, `outA`, `outB` | Collision result, manifold or nearest points on the shapes. |
 | `use_radius`, `iterations`, `cache` | Whether to include shape radii, iteration-count destination and reusable GJK cache. |
 
-- [`geo\collision\c2CastRay`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L927)
-- [`geo\collision\c2Collide`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1067)
-- [`geo\collision\c2Collided`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1085)
-- [`geo\collision\c2GJK`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1154)
-- [`geo\collision\c2Intersect`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1227)
-- [`geo\collision\ccdGJKIntersect`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3#L378)
-- [`geo\collision\ccdGJKPenetration`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3#L392) — Computes penetration of obj2 into obj1.
-- [`geo\collision\ccdGJKSeparate`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3#L409) — This function computes separation vector of two objects.
-- [`geo\collision\ccdMPRIntersect`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3#L436)
+- [`geo\collision\c2CastRay`](../../docs/core_catalog/bindings/geo.lm2#L2299)
+- [`geo\collision\c2Collide`](../../docs/core_catalog/bindings/geo.lm2#L2309)
+- [`geo\collision\c2Collided`](../../docs/core_catalog/bindings/geo.lm2#L2310)
+- [`geo\collision\c2GJK`](../../docs/core_catalog/bindings/geo.lm2#L2315)
+- [`geo\collision\c2Intersect`](../../docs/core_catalog/bindings/geo.lm2#L2320)
+- [`geo\collision\ccdGJKIntersect`](../../docs/core_catalog/bindings/geo.lm2#L2368)
+- [`geo\collision\ccdGJKPenetration`](../../docs/core_catalog/bindings/geo.lm2#L2369) — Computes penetration of obj2 into obj1.
+- [`geo\collision\ccdGJKSeparate`](../../docs/core_catalog/bindings/geo.lm2#L2370) — This function computes separation vector of two objects.
+- [`geo\collision\ccdMPRIntersect`](../../docs/core_catalog/bindings/geo.lm2#L2372)
 
 <a id="example-capi_6bc0a889cada71cd"></a>
 ### Example: `geo\collision\ccdGJKIntersect`
@@ -68,12 +68,11 @@ Test two axis-aligned boxes with half-extent 1 and centers (0,0,0) and (3,0,0); 
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_text_hash_extra_libccd\capi_6bc0a889cada71cd(request := activeRequest)
+            return: geo\collision\libccd\prepared\ccdGJKIntersect(request := activeRequest)
 ```
 
 The prepared request contains these native arguments:
@@ -92,7 +91,7 @@ Conditions of this example:
 
 The example check expects: `0`.
 
-[LMX example](../../docs/core_catalog/bindings/text_hash_extra_libccd.help.lmx#L52) · [LMX test](../../docs/core_catalog/bindings/text_hash_extra_libccd.help.lmx#L69)
+[LMX example](../../docs/core_catalog/bindings/text_hash_extra_libccd.help.lmx#L54) · [LMX test](../../docs/core_catalog/bindings/text_hash_extra_libccd.help.lmx#L70)
 
 
 <a id="purpose-shapes"></a>
@@ -105,32 +104,32 @@ The example check expects: `0`.
 | `m`, `out` | Destinations for the manifold or intersection result. |
 | `verts`, `count`, `p` | Array of 2D vertices, vertex count and polygon being constructed. |
 
-- [`geo\collision\c2AABBtoAABB`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L738)
-- [`geo\collision\c2AABBtoAABBManifold`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L751)
-- [`geo\collision\c2AABBtoCapsule`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L765)
-- [`geo\collision\c2AABBtoCapsuleManifold`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L778)
-- [`geo\collision\c2AABBtoPoly`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L792)
-- [`geo\collision\c2AABBtoPolyManifold`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L806)
-- [`geo\collision\c2CapsuletoCapsule`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L871)
-- [`geo\collision\c2CapsuletoCapsuleManifold`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L884)
-- [`geo\collision\c2CapsuletoPoly`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L898)
-- [`geo\collision\c2CapsuletoPolyManifold`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L912)
-- [`geo\collision\c2CircletoAABB`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L943)
-- [`geo\collision\c2CircletoAABBManifold`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L956)
-- [`geo\collision\c2CircletoCapsule`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L970)
-- [`geo\collision\c2CircletoCapsuleManifold`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L983)
-- [`geo\collision\c2CircletoCircle`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L997)
-- [`geo\collision\c2CircletoCircleManifold`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1010)
-- [`geo\collision\c2CircletoPoly`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1024)
-- [`geo\collision\c2CircletoPolyManifold`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1038)
-- [`geo\collision\c2Hull`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1200)
-- [`geo\collision\c2MakePoly`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1268)
-- [`geo\collision\c2PolytoPoly`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1578)
-- [`geo\collision\c2PolytoPolyManifold`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1593)
-- [`geo\collision\c2RaytoAABB`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1622)
-- [`geo\collision\c2RaytoCapsule`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1636)
-- [`geo\collision\c2RaytoCircle`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1650)
-- [`geo\collision\c2RaytoPoly`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1664)
+- [`geo\collision\c2AABBtoAABB`](../../docs/core_catalog/bindings/geo.lm2#L2285)
+- [`geo\collision\c2AABBtoAABBManifold`](../../docs/core_catalog/bindings/geo.lm2#L2286)
+- [`geo\collision\c2AABBtoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L2287)
+- [`geo\collision\c2AABBtoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L2288)
+- [`geo\collision\c2AABBtoPoly`](../../docs/core_catalog/bindings/geo.lm2#L2289)
+- [`geo\collision\c2AABBtoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L2290)
+- [`geo\collision\c2CapsuletoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L2295)
+- [`geo\collision\c2CapsuletoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L2296)
+- [`geo\collision\c2CapsuletoPoly`](../../docs/core_catalog/bindings/geo.lm2#L2297)
+- [`geo\collision\c2CapsuletoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L2298)
+- [`geo\collision\c2CircletoAABB`](../../docs/core_catalog/bindings/geo.lm2#L2300)
+- [`geo\collision\c2CircletoAABBManifold`](../../docs/core_catalog/bindings/geo.lm2#L2301)
+- [`geo\collision\c2CircletoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L2302)
+- [`geo\collision\c2CircletoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L2303)
+- [`geo\collision\c2CircletoCircle`](../../docs/core_catalog/bindings/geo.lm2#L2304)
+- [`geo\collision\c2CircletoCircleManifold`](../../docs/core_catalog/bindings/geo.lm2#L2305)
+- [`geo\collision\c2CircletoPoly`](../../docs/core_catalog/bindings/geo.lm2#L2306)
+- [`geo\collision\c2CircletoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L2307)
+- [`geo\collision\c2Hull`](../../docs/core_catalog/bindings/geo.lm2#L2318)
+- [`geo\collision\c2MakePoly`](../../docs/core_catalog/bindings/geo.lm2#L2323)
+- [`geo\collision\c2PolytoPoly`](../../docs/core_catalog/bindings/geo.lm2#L2347)
+- [`geo\collision\c2PolytoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L2348)
+- [`geo\collision\c2RaytoAABB`](../../docs/core_catalog/bindings/geo.lm2#L2350)
+- [`geo\collision\c2RaytoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L2351)
+- [`geo\collision\c2RaytoCircle`](../../docs/core_catalog/bindings/geo.lm2#L2352)
+- [`geo\collision\c2RaytoPoly`](../../docs/core_catalog/bindings/geo.lm2#L2353)
 
 <a id="example-capi_c7c06695b6a0cf60"></a>
 ### Example: `geo\collision\c2CircletoCircle`
@@ -141,12 +140,11 @@ Test overlap of two unit circles whose centers are one unit apart.
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_bundles_extra_cute_c2\capi_c7c06695b6a0cf60(request := activeRequest)
+            return: geo\collision\cute_c2\prepared\c2CircletoCircle(request := activeRequest)
 ```
 
 The prepared request contains these native arguments:
@@ -158,7 +156,7 @@ The prepared request contains these native arguments:
 
 The example check expects: `1`.
 
-[LMX example](../../docs/core_catalog/bindings/bundles_extra_cute_c2.help.lmx#L46) · [LMX test](../../docs/core_catalog/bindings/bundles_extra_cute_c2.help.lmx#L63)
+[LMX example](../../docs/core_catalog/bindings/bundles_extra_cute_c2.help.lmx#L48) · [LMX test](../../docs/core_catalog/bindings/bundles_extra_cute_c2.help.lmx#L64)
 
 
 <a id="purpose-measures"></a>
@@ -172,12 +170,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 | `witness` | Destination for the closest point on the shape. |
 | `q`, `angle`, `axis` | Quaternion, angle in radians and rotation axis for setting/querying orientation. |
 
-- [`geo\collision\c2Dot`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1141)
-- [`geo\collision\ccdQuatSetAngleAxis`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3#L610)
-- [`geo\collision\ccdVec3Cross`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3#L662)
-- [`geo\collision\ccdVec3Dot`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3#L689) — Dot product of two vectors.
-- [`geo\collision\ccdVec3PointSegmentDist2`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3#L739)
-- [`geo\collision\ccdVec3PointTriDist2`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3#L754)
+- [`geo\collision\c2Dot`](../../docs/core_catalog/bindings/geo.lm2#L2314)
+- [`geo\collision\ccdQuatSetAngleAxis`](../../docs/core_catalog/bindings/geo.lm2#L2385)
+- [`geo\collision\ccdVec3Cross`](../../docs/core_catalog/bindings/geo.lm2#L2389)
+- [`geo\collision\ccdVec3Dot`](../../docs/core_catalog/bindings/geo.lm2#L2391) — Dot product of two vectors.
+- [`geo\collision\ccdVec3PointSegmentDist2`](../../docs/core_catalog/bindings/geo.lm2#L2395)
+- [`geo\collision\ccdVec3PointTriDist2`](../../docs/core_catalog/bindings/geo.lm2#L2396)
 
 <a id="purpose-support"></a>
 ## Contexts and calculation options
@@ -189,80 +187,80 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 | `x`, `y`, `z`, `radians` | Component coordinates and rotation angle in radians. |
 | `s`, `k`, `val`, `lo`, `hi` | Scalar multiplier, fill value or clamping bounds. |
 
-- [`geo\collision\c2Absv`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L821)
-- [`geo\collision\c2Add`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L833)
-- [`geo\collision\c2BBVerts`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L846)
-- [`geo\collision\c2CCW90`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L859)
-- [`geo\collision\c2Clampv`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1053)
-- [`geo\collision\c2Det2`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1102)
-- [`geo\collision\c2Dist`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1115)
-- [`geo\collision\c2Div`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1128)
-- [`geo\collision\c2Hmax`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1176)
-- [`geo\collision\c2Hmin`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1188)
-- [`geo\collision\c2Len`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1242)
-- [`geo\collision\c2Lerp`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1254)
-- [`geo\collision\c2Maxv`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1280)
-- [`geo\collision\c2Minv`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1293)
-- [`geo\collision\c2Mulmm`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1306)
-- [`geo\collision\c2MulmmT`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1319)
-- [`geo\collision\c2Mulmv`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1332)
-- [`geo\collision\c2MulmvT`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1345)
-- [`geo\collision\c2Mulrr`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1358)
-- [`geo\collision\c2MulrrT`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1371)
-- [`geo\collision\c2Mulrv`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1384)
-- [`geo\collision\c2MulrvT`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1397)
-- [`geo\collision\c2Mulvs`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1410)
-- [`geo\collision\c2Mulvv`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1423)
-- [`geo\collision\c2Mulxh`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1436)
-- [`geo\collision\c2MulxhT`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1449)
-- [`geo\collision\c2Mulxv`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1462)
-- [`geo\collision\c2MulxvT`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1475)
-- [`geo\collision\c2Mulxx`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1488)
-- [`geo\collision\c2MulxxT`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1501)
-- [`geo\collision\c2Neg`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1514)
-- [`geo\collision\c2Norm`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1526)
-- [`geo\collision\c2Norms`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1538)
-- [`geo\collision\c2Origin`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1552)
-- [`geo\collision\c2Parallel`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1564)
-- [`geo\collision\c2Rot`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1679)
-- [`geo\collision\c2RotIdentity`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1691)
-- [`geo\collision\c2RotX`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1702)
-- [`geo\collision\c2RotY`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1714)
-- [`geo\collision\c2SafeNorm`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1726)
-- [`geo\collision\c2SinCos`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1738)
-- [`geo\collision\c2Skew`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1752)
-- [`geo\collision\c2Sub`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1764)
-- [`geo\collision\c2TOI`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1777)
-- [`geo\collision\c2V`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1810)
-- [`geo\collision\c2xIdentity`](../../docs/core_catalog/bindings/bundles_extra_cute_c2.lm3#L1823)
-- [`geo\collision\ccdEq`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3#L351)
-- [`geo\collision\ccdFirstDirDefault`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3#L364)
-- [`geo\collision\ccdIsZero`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3#L424)
-- [`geo\collision\ccdMPRPenetration`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3#L450) — Computes penetration of obj2 into obj1.
-- [`geo\collision\ccdQuatCopy`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3#L467)
-- [`geo\collision\ccdQuatInvert`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3#L480)
-- [`geo\collision\ccdQuatInvert2`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3#L492)
-- [`geo\collision\ccdQuatLen`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3#L505)
-- [`geo\collision\ccdQuatLen2`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3#L517)
-- [`geo\collision\ccdQuatMul`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3#L529)
-- [`geo\collision\ccdQuatMul2`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3#L542)
-- [`geo\collision\ccdQuatNormalize`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3#L556)
-- [`geo\collision\ccdQuatRotVec`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3#L568) — Rotate vector v by quaternion q.
-- [`geo\collision\ccdQuatScale`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3#L581)
-- [`geo\collision\ccdQuatSet`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3#L594)
-- [`geo\collision\ccdSign`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3#L624)
-- [`geo\collision\ccdVec3Add`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3#L636) — Adds coordinates of vector w to vector v. v = v + w
-- [`geo\collision\ccdVec3Copy`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3#L649)
-- [`geo\collision\ccdVec3Dist2`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3#L676)
-- [`geo\collision\ccdVec3Eq`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3#L702)
-- [`geo\collision\ccdVec3Len2`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3#L715)
-- [`geo\collision\ccdVec3Normalize`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3#L727) — Normalizes given vector to unit length.
-- [`geo\collision\ccdVec3Scale`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3#L770)
-- [`geo\collision\ccdVec3Set`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3#L783)
-- [`geo\collision\ccdVec3Sub`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3#L798) — Substracts coordinates of vector w from vector v. v = v - w
-- [`geo\collision\ccdVec3Sub2`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3#L811)
-- [`geo\collision\ccdVec3X`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3#L825)
-- [`geo\collision\ccdVec3Y`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3#L837)
-- [`geo\collision\ccdVec3Z`](../../docs/core_catalog/bindings/text_hash_extra_libccd.lm3#L849)
+- [`geo\collision\c2Absv`](../../docs/core_catalog/bindings/geo.lm2#L2291)
+- [`geo\collision\c2Add`](../../docs/core_catalog/bindings/geo.lm2#L2292)
+- [`geo\collision\c2BBVerts`](../../docs/core_catalog/bindings/geo.lm2#L2293)
+- [`geo\collision\c2CCW90`](../../docs/core_catalog/bindings/geo.lm2#L2294)
+- [`geo\collision\c2Clampv`](../../docs/core_catalog/bindings/geo.lm2#L2308)
+- [`geo\collision\c2Det2`](../../docs/core_catalog/bindings/geo.lm2#L2311)
+- [`geo\collision\c2Dist`](../../docs/core_catalog/bindings/geo.lm2#L2312)
+- [`geo\collision\c2Div`](../../docs/core_catalog/bindings/geo.lm2#L2313)
+- [`geo\collision\c2Hmax`](../../docs/core_catalog/bindings/geo.lm2#L2316)
+- [`geo\collision\c2Hmin`](../../docs/core_catalog/bindings/geo.lm2#L2317)
+- [`geo\collision\c2Len`](../../docs/core_catalog/bindings/geo.lm2#L2321)
+- [`geo\collision\c2Lerp`](../../docs/core_catalog/bindings/geo.lm2#L2322)
+- [`geo\collision\c2Maxv`](../../docs/core_catalog/bindings/geo.lm2#L2324)
+- [`geo\collision\c2Minv`](../../docs/core_catalog/bindings/geo.lm2#L2325)
+- [`geo\collision\c2Mulmm`](../../docs/core_catalog/bindings/geo.lm2#L2326)
+- [`geo\collision\c2MulmmT`](../../docs/core_catalog/bindings/geo.lm2#L2327)
+- [`geo\collision\c2Mulmv`](../../docs/core_catalog/bindings/geo.lm2#L2328)
+- [`geo\collision\c2MulmvT`](../../docs/core_catalog/bindings/geo.lm2#L2329)
+- [`geo\collision\c2Mulrr`](../../docs/core_catalog/bindings/geo.lm2#L2330)
+- [`geo\collision\c2MulrrT`](../../docs/core_catalog/bindings/geo.lm2#L2331)
+- [`geo\collision\c2Mulrv`](../../docs/core_catalog/bindings/geo.lm2#L2332)
+- [`geo\collision\c2MulrvT`](../../docs/core_catalog/bindings/geo.lm2#L2333)
+- [`geo\collision\c2Mulvs`](../../docs/core_catalog/bindings/geo.lm2#L2334)
+- [`geo\collision\c2Mulvv`](../../docs/core_catalog/bindings/geo.lm2#L2335)
+- [`geo\collision\c2Mulxh`](../../docs/core_catalog/bindings/geo.lm2#L2336)
+- [`geo\collision\c2MulxhT`](../../docs/core_catalog/bindings/geo.lm2#L2337)
+- [`geo\collision\c2Mulxv`](../../docs/core_catalog/bindings/geo.lm2#L2338)
+- [`geo\collision\c2MulxvT`](../../docs/core_catalog/bindings/geo.lm2#L2339)
+- [`geo\collision\c2Mulxx`](../../docs/core_catalog/bindings/geo.lm2#L2340)
+- [`geo\collision\c2MulxxT`](../../docs/core_catalog/bindings/geo.lm2#L2341)
+- [`geo\collision\c2Neg`](../../docs/core_catalog/bindings/geo.lm2#L2342)
+- [`geo\collision\c2Norm`](../../docs/core_catalog/bindings/geo.lm2#L2343)
+- [`geo\collision\c2Norms`](../../docs/core_catalog/bindings/geo.lm2#L2344)
+- [`geo\collision\c2Origin`](../../docs/core_catalog/bindings/geo.lm2#L2345)
+- [`geo\collision\c2Parallel`](../../docs/core_catalog/bindings/geo.lm2#L2346)
+- [`geo\collision\c2Rot`](../../docs/core_catalog/bindings/geo.lm2#L2354)
+- [`geo\collision\c2RotIdentity`](../../docs/core_catalog/bindings/geo.lm2#L2355)
+- [`geo\collision\c2RotX`](../../docs/core_catalog/bindings/geo.lm2#L2356)
+- [`geo\collision\c2RotY`](../../docs/core_catalog/bindings/geo.lm2#L2357)
+- [`geo\collision\c2SafeNorm`](../../docs/core_catalog/bindings/geo.lm2#L2358)
+- [`geo\collision\c2SinCos`](../../docs/core_catalog/bindings/geo.lm2#L2359)
+- [`geo\collision\c2Skew`](../../docs/core_catalog/bindings/geo.lm2#L2360)
+- [`geo\collision\c2Sub`](../../docs/core_catalog/bindings/geo.lm2#L2361)
+- [`geo\collision\c2TOI`](../../docs/core_catalog/bindings/geo.lm2#L2362)
+- [`geo\collision\c2V`](../../docs/core_catalog/bindings/geo.lm2#L2364)
+- [`geo\collision\c2xIdentity`](../../docs/core_catalog/bindings/geo.lm2#L2365)
+- [`geo\collision\ccdEq`](../../docs/core_catalog/bindings/geo.lm2#L2366)
+- [`geo\collision\ccdFirstDirDefault`](../../docs/core_catalog/bindings/geo.lm2#L2367)
+- [`geo\collision\ccdIsZero`](../../docs/core_catalog/bindings/geo.lm2#L2371)
+- [`geo\collision\ccdMPRPenetration`](../../docs/core_catalog/bindings/geo.lm2#L2373) — Computes penetration of obj2 into obj1.
+- [`geo\collision\ccdQuatCopy`](../../docs/core_catalog/bindings/geo.lm2#L2374)
+- [`geo\collision\ccdQuatInvert`](../../docs/core_catalog/bindings/geo.lm2#L2375)
+- [`geo\collision\ccdQuatInvert2`](../../docs/core_catalog/bindings/geo.lm2#L2376)
+- [`geo\collision\ccdQuatLen`](../../docs/core_catalog/bindings/geo.lm2#L2377)
+- [`geo\collision\ccdQuatLen2`](../../docs/core_catalog/bindings/geo.lm2#L2378)
+- [`geo\collision\ccdQuatMul`](../../docs/core_catalog/bindings/geo.lm2#L2379)
+- [`geo\collision\ccdQuatMul2`](../../docs/core_catalog/bindings/geo.lm2#L2380)
+- [`geo\collision\ccdQuatNormalize`](../../docs/core_catalog/bindings/geo.lm2#L2381)
+- [`geo\collision\ccdQuatRotVec`](../../docs/core_catalog/bindings/geo.lm2#L2382) — Rotate vector v by quaternion q.
+- [`geo\collision\ccdQuatScale`](../../docs/core_catalog/bindings/geo.lm2#L2383)
+- [`geo\collision\ccdQuatSet`](../../docs/core_catalog/bindings/geo.lm2#L2384)
+- [`geo\collision\ccdSign`](../../docs/core_catalog/bindings/geo.lm2#L2386)
+- [`geo\collision\ccdVec3Add`](../../docs/core_catalog/bindings/geo.lm2#L2387) — Adds coordinates of vector w to vector v. v = v + w
+- [`geo\collision\ccdVec3Copy`](../../docs/core_catalog/bindings/geo.lm2#L2388)
+- [`geo\collision\ccdVec3Dist2`](../../docs/core_catalog/bindings/geo.lm2#L2390)
+- [`geo\collision\ccdVec3Eq`](../../docs/core_catalog/bindings/geo.lm2#L2392)
+- [`geo\collision\ccdVec3Len2`](../../docs/core_catalog/bindings/geo.lm2#L2393)
+- [`geo\collision\ccdVec3Normalize`](../../docs/core_catalog/bindings/geo.lm2#L2394) — Normalizes given vector to unit length.
+- [`geo\collision\ccdVec3Scale`](../../docs/core_catalog/bindings/geo.lm2#L2397)
+- [`geo\collision\ccdVec3Set`](../../docs/core_catalog/bindings/geo.lm2#L2398)
+- [`geo\collision\ccdVec3Sub`](../../docs/core_catalog/bindings/geo.lm2#L2399) — Substracts coordinates of vector w from vector v. v = v - w
+- [`geo\collision\ccdVec3Sub2`](../../docs/core_catalog/bindings/geo.lm2#L2400)
+- [`geo\collision\ccdVec3X`](../../docs/core_catalog/bindings/geo.lm2#L2401)
+- [`geo\collision\ccdVec3Y`](../../docs/core_catalog/bindings/geo.lm2#L2402)
+- [`geo\collision\ccdVec3Z`](../../docs/core_catalog/bindings/geo.lm2#L2403)
 
 [All operator groups](../operators.en.md)

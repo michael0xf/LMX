@@ -1,0 +1,427 @@
+# Typed LMX callback adapters; identical complete DATA is shared.
+# Native registration requires the admitted provider; this is not a C trampoline.
+
+C99CallbackAdapters_control_extra_lwip:
+    Callbacks:
+        acd_conflict_callback_t:
+            @C99Signatures_control_extra_lwip\Callbacks\acd_conflict_callback_t: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_lwip\Callbacks\acd_conflict_callback_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_lwip\capi_d1e3b043f6546e47; sourceId := "capi_d1e3b043f6546e47"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        altcp_accept_fn:
+            @C99Signatures_control_extra_lwip\Callbacks\altcp_accept_fn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_lwip\Callbacks\altcp_accept_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_lwip\capi_6dbbf0f5e92057cb; sourceId := "capi_6dbbf0f5e92057cb"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        altcp_connected_fn:
+            @C99Signatures_control_extra_lwip\Callbacks\altcp_connected_fn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_lwip\Callbacks\altcp_connected_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_lwip\capi_a621cef9fe0231fa; sourceId := "capi_a621cef9fe0231fa"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        altcp_err_fn:
+            @C99Signatures_control_extra_lwip\Callbacks\altcp_err_fn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_lwip\Callbacks\altcp_err_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_lwip\capi_688a6867aeb48f75; sourceId := "capi_688a6867aeb48f75"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        altcp_new_fn:
+            @C99Signatures_control_extra_lwip\Callbacks\altcp_new_fn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_lwip\Callbacks\altcp_new_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_lwip\capi_5cc9ffe241d992b2; sourceId := "capi_5cc9ffe241d992b2"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        altcp_poll_fn:
+            @C99Signatures_control_extra_lwip\Callbacks\altcp_poll_fn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_lwip\Callbacks\altcp_poll_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_lwip\capi_6da56a57f1cda83d; sourceId := "capi_6da56a57f1cda83d"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        altcp_recv_fn:
+            @C99Signatures_control_extra_lwip\Callbacks\altcp_recv_fn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_lwip\Callbacks\altcp_recv_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_lwip\capi_c281c08d233c633f; sourceId := "capi_c281c08d233c633f"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        altcp_sent_fn:
+            @C99Signatures_control_extra_lwip\Callbacks\altcp_sent_fn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_lwip\Callbacks\altcp_sent_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_lwip\capi_3477d7a7213f3a96; sourceId := "capi_3477d7a7213f3a96"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        dns_found_callback:
+            @C99Signatures_control_extra_lwip\Callbacks\dns_found_callback: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_lwip\Callbacks\dns_found_callback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_lwip\capi_63223e87a8cd51a6; sourceId := "capi_63223e87a8cd51a6"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        lwip_cyclic_timer_handler:
+            @C99Signatures_control_extra_lwip\Callbacks\lwip_cyclic_timer_handler: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_lwip\Callbacks\lwip_cyclic_timer_handler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_lwip\capi_1d5e92596ac05b08; sourceId := "capi_1d5e92596ac05b08"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        lwip_thread_fn:
+            @C99Signatures_control_extra_lwip\Callbacks\lwip_thread_fn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_lwip\Callbacks\lwip_thread_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_lwip\capi_d24942b4350d5baf; sourceId := "capi_d24942b4350d5baf"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        netconn_callback:
+            @C99Signatures_control_extra_lwip\Callbacks\netconn_callback: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_lwip\Callbacks\netconn_callback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_lwip\capi_a4d1dcdb1403f173; sourceId := "capi_a4d1dcdb1403f173"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        netif_ext_callback_fn:
+            @C99Signatures_control_extra_lwip\Callbacks\netif_ext_callback_fn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_lwip\Callbacks\netif_ext_callback_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_lwip\capi_67e84cd8d87178af; sourceId := "capi_67e84cd8d87178af"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        netif_igmp_mac_filter_fn:
+            @C99Signatures_control_extra_lwip\Callbacks\netif_igmp_mac_filter_fn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_lwip\Callbacks\netif_igmp_mac_filter_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_lwip\capi_3f97ac5828d361d5; sourceId := "capi_3f97ac5828d361d5"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        netif_init_fn:
+            @C99Signatures_control_extra_lwip\Callbacks\netif_init_fn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_lwip\Callbacks\netif_init_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_lwip\capi_5fb89acc2d96ea72; sourceId := "capi_5fb89acc2d96ea72"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        netif_input_fn:
+            @C99Signatures_control_extra_lwip\Callbacks\netif_input_fn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_lwip\Callbacks\netif_input_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_lwip\capi_54d82ef38adef51c; sourceId := "capi_54d82ef38adef51c"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        netif_linkoutput_fn:
+            @C99Signatures_control_extra_lwip\Callbacks\netif_linkoutput_fn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_lwip\Callbacks\netif_linkoutput_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_lwip\capi_580416ead801fd8f; sourceId := "capi_580416ead801fd8f"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        netif_mld_mac_filter_fn:
+            @C99Signatures_control_extra_lwip\Callbacks\netif_mld_mac_filter_fn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_lwip\Callbacks\netif_mld_mac_filter_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_lwip\capi_86c327b627c814dd; sourceId := "capi_86c327b627c814dd"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        netif_output_fn:
+            @C99Signatures_control_extra_lwip\Callbacks\netif_output_fn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_lwip\Callbacks\netif_output_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_lwip\capi_10863fa60f44ed0b; sourceId := "capi_10863fa60f44ed0b"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        netif_output_ip6_fn:
+            @C99Signatures_control_extra_lwip\Callbacks\netif_output_ip6_fn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_lwip\Callbacks\netif_output_ip6_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_lwip\capi_4b8e08d5e8d2fc7b; sourceId := "capi_4b8e08d5e8d2fc7b"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        netif_status_callback_fn:
+            @C99Signatures_control_extra_lwip\Callbacks\netif_status_callback_fn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_lwip\Callbacks\netif_status_callback_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_lwip\capi_f4337e3e53e3ed6e; sourceId := "capi_f4337e3e53e3ed6e"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        pbuf_free_custom_fn:
+            @C99Signatures_control_extra_lwip\Callbacks\pbuf_free_custom_fn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_lwip\Callbacks\pbuf_free_custom_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_lwip\capi_b575e8d7f2947550; sourceId := "capi_b575e8d7f2947550"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        raw_recv_fn:
+            @C99Signatures_control_extra_lwip\Callbacks\raw_recv_fn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_lwip\Callbacks\raw_recv_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_lwip\capi_09de6d2069dc8353; sourceId := "capi_09de6d2069dc8353"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        sys_timeout_handler:
+            @C99Signatures_control_extra_lwip\Callbacks\sys_timeout_handler: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_lwip\Callbacks\sys_timeout_handler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_lwip\capi_fc7e87e49d931e0d; sourceId := "capi_fc7e87e49d931e0d"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        tcp_accept_fn:
+            @C99Signatures_control_extra_lwip\Callbacks\tcp_accept_fn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_lwip\Callbacks\tcp_accept_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_lwip\capi_7cce6811082a94d8; sourceId := "capi_7cce6811082a94d8"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        tcp_connected_fn:
+            @C99Signatures_control_extra_lwip\Callbacks\tcp_connected_fn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_lwip\Callbacks\tcp_connected_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_lwip\capi_4157efc0e899b647; sourceId := "capi_4157efc0e899b647"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        tcp_err_fn:
+            @C99Signatures_control_extra_lwip\Callbacks\tcp_err_fn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_lwip\Callbacks\tcp_err_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_lwip\capi_701eed2da49343bb; sourceId := "capi_701eed2da49343bb"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        tcp_extarg_callback_passive_open_fn:
+            @C99Signatures_control_extra_lwip\Callbacks\tcp_extarg_callback_passive_open_fn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_lwip\Callbacks\tcp_extarg_callback_passive_open_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_lwip\capi_e13d61a3b2259b13; sourceId := "capi_e13d61a3b2259b13"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        tcp_extarg_callback_pcb_destroyed_fn:
+            @C99Signatures_control_extra_lwip\Callbacks\tcp_extarg_callback_pcb_destroyed_fn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_lwip\Callbacks\tcp_extarg_callback_pcb_destroyed_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_lwip\capi_9a9d6aabb74f943f; sourceId := "capi_9a9d6aabb74f943f"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        tcp_poll_fn:
+            @C99Signatures_control_extra_lwip\Callbacks\tcp_poll_fn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_lwip\Callbacks\tcp_poll_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_lwip\capi_502a4c6fdcb90275; sourceId := "capi_502a4c6fdcb90275"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        tcp_recv_fn:
+            @C99Signatures_control_extra_lwip\Callbacks\tcp_recv_fn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_lwip\Callbacks\tcp_recv_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_lwip\capi_3827fca6fea17316; sourceId := "capi_3827fca6fea17316"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        tcp_sent_fn:
+            @C99Signatures_control_extra_lwip\Callbacks\tcp_sent_fn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_lwip\Callbacks\tcp_sent_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_lwip\capi_fa12f7b2d2436d81; sourceId := "capi_fa12f7b2d2436d81"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        tcpip_callback_fn:
+            @C99Signatures_control_extra_lwip\Callbacks\tcpip_callback_fn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_lwip\Callbacks\tcpip_callback_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_lwip\capi_5ed0436dc5e33f16; sourceId := "capi_5ed0436dc5e33f16"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        tcpip_init_done_fn:
+            @C99Signatures_control_extra_lwip\Callbacks\tcpip_init_done_fn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_lwip\Callbacks\tcpip_init_done_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_lwip\capi_72aac7adad5d6893; sourceId := "capi_72aac7adad5d6893"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        udp_recv_fn:
+            @C99Signatures_control_extra_lwip\Callbacks\udp_recv_fn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_control_extra_lwip\Callbacks\udp_recv_fn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_control_extra_lwip\capi_a100dac13a8b0e21; sourceId := "capi_a100dac13a8b0e21"; context := context; owner := owner; lifetime := lifetime)
+
+C99CallbackBuilderSignatures_control_extra_lwip:
+    Callbacks:
+        acd_conflict_callback_t :: C99CallbackAdapters_control_extra_lwip\Callbacks\acd_conflict_callback_t
+        altcp_accept_fn :: C99CallbackAdapters_control_extra_lwip\Callbacks\altcp_accept_fn
+        altcp_connected_fn :: C99CallbackAdapters_control_extra_lwip\Callbacks\altcp_connected_fn
+        altcp_err_fn :: C99CallbackAdapters_control_extra_lwip\Callbacks\altcp_err_fn
+        altcp_new_fn :: C99CallbackAdapters_control_extra_lwip\Callbacks\altcp_new_fn
+        altcp_poll_fn :: C99CallbackAdapters_control_extra_lwip\Callbacks\altcp_poll_fn
+        altcp_recv_fn :: C99CallbackAdapters_control_extra_lwip\Callbacks\altcp_recv_fn
+        altcp_sent_fn :: C99CallbackAdapters_control_extra_lwip\Callbacks\altcp_sent_fn
+        dns_found_callback :: C99CallbackAdapters_control_extra_lwip\Callbacks\dns_found_callback
+        lwip_cyclic_timer_handler :: C99CallbackAdapters_control_extra_lwip\Callbacks\lwip_cyclic_timer_handler
+        lwip_thread_fn :: C99CallbackAdapters_control_extra_lwip\Callbacks\lwip_thread_fn
+        netconn_callback :: C99CallbackAdapters_control_extra_lwip\Callbacks\netconn_callback
+        netif_ext_callback_fn :: C99CallbackAdapters_control_extra_lwip\Callbacks\netif_ext_callback_fn
+        netif_igmp_mac_filter_fn :: C99CallbackAdapters_control_extra_lwip\Callbacks\netif_igmp_mac_filter_fn
+        netif_init_fn :: C99CallbackAdapters_control_extra_lwip\Callbacks\netif_init_fn
+        netif_input_fn :: C99CallbackAdapters_control_extra_lwip\Callbacks\netif_input_fn
+        netif_linkoutput_fn :: C99CallbackAdapters_control_extra_lwip\Callbacks\netif_linkoutput_fn
+        netif_mld_mac_filter_fn :: C99CallbackAdapters_control_extra_lwip\Callbacks\netif_mld_mac_filter_fn
+        netif_output_fn :: C99CallbackAdapters_control_extra_lwip\Callbacks\netif_output_fn
+        netif_output_ip6_fn :: C99CallbackAdapters_control_extra_lwip\Callbacks\netif_output_ip6_fn
+        netif_status_callback_fn :: C99CallbackAdapters_control_extra_lwip\Callbacks\netif_status_callback_fn
+        pbuf_free_custom_fn :: C99CallbackAdapters_control_extra_lwip\Callbacks\pbuf_free_custom_fn
+        raw_recv_fn :: C99CallbackAdapters_control_extra_lwip\Callbacks\raw_recv_fn
+        sys_timeout_handler :: C99CallbackAdapters_control_extra_lwip\Callbacks\sys_timeout_handler
+        tcp_accept_fn :: C99CallbackAdapters_control_extra_lwip\Callbacks\tcp_accept_fn
+        tcp_connected_fn :: C99CallbackAdapters_control_extra_lwip\Callbacks\tcp_connected_fn
+        tcp_err_fn :: C99CallbackAdapters_control_extra_lwip\Callbacks\tcp_err_fn
+        tcp_extarg_callback_passive_open_fn :: C99CallbackAdapters_control_extra_lwip\Callbacks\tcp_extarg_callback_passive_open_fn
+        tcp_extarg_callback_pcb_destroyed_fn :: C99CallbackAdapters_control_extra_lwip\Callbacks\tcp_extarg_callback_pcb_destroyed_fn
+        tcp_poll_fn :: C99CallbackAdapters_control_extra_lwip\Callbacks\tcp_poll_fn
+        tcp_recv_fn :: C99CallbackAdapters_control_extra_lwip\Callbacks\tcp_recv_fn
+        tcp_sent_fn :: C99CallbackAdapters_control_extra_lwip\Callbacks\tcp_sent_fn
+        tcpip_callback_fn :: C99CallbackAdapters_control_extra_lwip\Callbacks\tcpip_callback_fn
+        tcpip_init_done_fn :: C99CallbackAdapters_control_extra_lwip\Callbacks\tcpip_init_done_fn
+        udp_recv_fn :: C99CallbackAdapters_control_extra_lwip\Callbacks\udp_recv_fn

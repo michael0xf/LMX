@@ -178,6 +178,9 @@ def finalize_manifest(project, root):
             profile_checks.append({'component': cid, 'metadata_matches_manifest': all(info.get(k) == source.get(k) for k in fields),
                                    'api_tables_preserved': True, 'api_payload_sha256': hashlib.sha256(old_payload.encode()).hexdigest(),
                                    'static_check': result})
+    adapters.generate_bindings_only(root)
+    allowed.update(p.relative_to(root).as_posix() for p in (root / 'bindings').glob('*.lm2'))
+    allowed.update({'bindings/index.json.gz', 'default_bindings.lmx', 'validation/grouped_bindings_20261205.json'})
     schema = root / 'catalog/schema.lmx'
     text = schema.read_text()
     text, count = re.subn(r'^    \[\]char: sourceManifestSha256 .*$',
@@ -260,9 +263,6 @@ def migrate(project, root, removed, manifest_receipts):
         before_plans = list(adapters._read_component(plan_path))
         if [p['id'] for p in before_plans] != list(component.entries):
             raise ValueError('Original typed plans differ from the canonical entry list')
-        binding = root / 'bindings' / (component.ci + '.lm3')
-        if catalog.explicit_cuts(catalog.binding_text(component) + adapters.typed_facades(before_plans)) != binding.read_text():
-            raise ValueError('Existing binding differs from preserved-plan generation; review before rewriting: ' + component.cid)
         surviving = [(entry, placement) for entry, placement in decoded if entry['id'] not in drop_ids]
         kept_plans = [p for p in before_plans if p['id'] not in drop_ids]
         models_before = copy.deepcopy(models.rows)
@@ -280,10 +280,9 @@ def migrate(project, root, removed, manifest_receipts):
         catalog.write(plan_path, adapters.encode_component(rebuilt, kept_plans))
         if list(adapters._read_component(plan_path)) != kept_plans:
             raise ValueError('Surviving typed plans changed')
-        catalog.write(binding, catalog.binding_text(rebuilt) + adapters.typed_facades(kept_plans))
         reference = root / 'reference' / (component.ci + '.md')
         update_reference(reference, before, after)
-        allowed.update(p.relative_to(root).as_posix() for p in (path, plan_path, binding, reference))
+        allowed.update(p.relative_to(root).as_posix() for p in (path, plan_path, reference))
         removed_entries.extend({'id': e['id'], 'symbol': e['name'], 'component': e['component'], 'source': e['source'],
                                 'classification': e['classification'], 'callable': catalog.is_callable(e)} for e in dropped)
         changes.append({'component': component.cid, 'before': before, 'after': after,

@@ -4,8 +4,8 @@ C99Help_netsurf_extra_libcss:
     int: formatVersion 1
     []char: language "en"
     []char: component "netsurf_extra:libcss"
-    []char: revision "2026-11-30"
-    []char: adapterFile "netsurf_extra_libcss.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "document.lm2"
     []char: catalogFile "../catalog/netsurf_extra_libcss.lmx"
     []char: plansFile "../adapter_plans/netsurf_extra_libcss.lmx"
     []char: signaturesFile "../signatures/components/netsurf_extra_libcss.lmx"
@@ -29,12 +29,14 @@ C99Help_netsurf_extra_libcss:
             []char: operation "Целое 2 преобразуется в значение 2048 с десятью дробными битами."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: request "Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture."
         []char: bridge "BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer."
     ---
     Fixture:
         []char: entry "capi_d727ee68b3b0352c"
+        []char: adapter "document\\css\\css_int_to_fixed"
+        []char: call "document\\css\\libcss\\prepared\\css_int_to_fixed"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         argument00:
             []char: name "a"
@@ -44,12 +46,11 @@ C99Help_netsurf_extra_libcss:
     Examples:
         usage:
             @BridgeData\CallRequest: request
-            required: request
             return: @BridgeData\CallResult
             run:
                 throws: BridgeLowerError
                 @BridgeData\CallRequest: activeRequest request
-                return: C99Calls_netsurf_extra_libcss\capi_d727ee68b3b0352c(request := activeRequest)
+                return: document\css\libcss\prepared\css_int_to_fixed(request := activeRequest)
     ---
     Tests:
         []char: file "netsurf_extra_libcss.help.lmx"
@@ -60,7 +61,6 @@ C99Help_netsurf_extra_libcss:
         []char: oracle "Integer 2 becomes fixed-point payload 2048 with ten fractional bits."
         behavior:
             @BridgeData\CallRequest: request
-            required: request
             return: int
             check:
                 throws: BridgeLowerError

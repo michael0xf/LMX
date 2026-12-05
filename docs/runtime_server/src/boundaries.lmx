@@ -7,7 +7,6 @@
 LmxServerNativeCommand:
     @LmxServerService: service
     []char: document
-    required: service document
     return: []char
     exchange:
         throws: copy(@LmxServerPortThrows)
@@ -19,7 +18,6 @@ LmxServerMcpCommand:
     @LmxServerService: service
     @LmxServerMcpPort: protocol
     @: request
-    required: service protocol request
     return: @
     exchange:
         throws: copy(@LmxServerPortThrows)
@@ -35,7 +33,6 @@ LmxServerNativeFrame:
     @LmxServerService: service
     @LmxServerTransportPort: transport
     @: connection
-    required: service transport connection
     exchange:
         throws: copy(@LmxServerPortThrows)
         []char: document transport\readDocument(connection := connection)

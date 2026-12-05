@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L1790) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 ## Содержание
 
@@ -32,8 +32,8 @@
 | `timestampNS` | Выходная временная метка кадра в наносекундах. |
 | `frame` | Поверхность кадра, полученная через AcquireCameraFrame. |
 
-- [`image\capture\SDL_AcquireCameraFrame`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43347) — Получить доступный кадр камеры и его временную метку.
-- [`image\capture\SDL_ReleaseCameraFrame`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52933) — Освободить видеокадр, полученный с камеры.
+- [`image\capture\AcquireCameraFrame`](../../docs/core_catalog/bindings/image.lm2#L2083) — Получить доступный кадр камеры и его временную метку.
+- [`image\capture\ReleaseCameraFrame`](../../docs/core_catalog/bindings/image.lm2#L2097) — Освободить видеокадр, полученный с камеры.
 
 <a id="purpose-devices"></a>
 ## Камеры и режимы
@@ -49,18 +49,18 @@
 | `count` | Место для количества найденных устройств или режимов. |
 | `index` | Индекс драйвера в перечисляемом списке. |
 
-- [`image\capture\SDL_CloseCamera`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L44201) — Завершить обработку камеры и закрыть её устройство.
-- [`image\capture\SDL_GetCameraDriver`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46700) — Получить имя встроенного драйвера камеры.
-- [`image\capture\SDL_GetCameraFormat`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46712) — Получить параметры изображений, выдаваемых камерой.
-- [`image\capture\SDL_GetCameraID`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46725) — Получить идентификатор экземпляра открытой камеры.
-- [`image\capture\SDL_GetCameraName`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46737) — Получить читаемое имя камеры.
-- [`image\capture\SDL_GetCameraPermissionState`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46749) — Проверить, разрешил ли пользователь доступ к камере.
-- [`image\capture\SDL_GetCameraPosition`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46761) — Получить расположение камеры относительно устройства.
-- [`image\capture\SDL_GetCameraProperties`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46773) — Получить свойства открытой камеры.
-- [`image\capture\SDL_GetCameraSupportedFormats`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46785) — Получить список форматов и размеров, поддерживаемых камерой.
-- [`image\capture\SDL_GetCameras`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46798) — Получить список подключённых камер.
-- [`image\capture\SDL_GetCurrentCameraDriver`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46874) — Получить имя текущего драйвера камеры.
-- [`image\capture\SDL_GetNumCameraDrivers`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L41707) — Получить число встроенных драйверов камеры.
-- [`image\capture\SDL_OpenCamera`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52079) — Открыть устройство видеозахвата — камеру.
+- [`image\capture\CloseCamera`](../../docs/core_catalog/bindings/image.lm2#L2084) — Завершить обработку камеры и закрыть её устройство.
+- [`image\capture\GetCameraDriver`](../../docs/core_catalog/bindings/image.lm2#L2085) — Получить имя встроенного драйвера камеры.
+- [`image\capture\GetCameraFormat`](../../docs/core_catalog/bindings/image.lm2#L2086) — Получить параметры изображений, выдаваемых камерой.
+- [`image\capture\GetCameraID`](../../docs/core_catalog/bindings/image.lm2#L2087) — Получить идентификатор экземпляра открытой камеры.
+- [`image\capture\GetCameraName`](../../docs/core_catalog/bindings/image.lm2#L2088) — Получить читаемое имя камеры.
+- [`image\capture\GetCameraPermissionState`](../../docs/core_catalog/bindings/image.lm2#L2089) — Проверить, разрешил ли пользователь доступ к камере.
+- [`image\capture\GetCameraPosition`](../../docs/core_catalog/bindings/image.lm2#L2090) — Получить расположение камеры относительно устройства.
+- [`image\capture\GetCameraProperties`](../../docs/core_catalog/bindings/image.lm2#L2091) — Получить свойства открытой камеры.
+- [`image\capture\GetCameraSupportedFormats`](../../docs/core_catalog/bindings/image.lm2#L2092) — Получить список форматов и размеров, поддерживаемых камерой.
+- [`image\capture\GetCameras`](../../docs/core_catalog/bindings/image.lm2#L2093) — Получить список подключённых камер.
+- [`image\capture\GetCurrentCameraDriver`](../../docs/core_catalog/bindings/image.lm2#L2094) — Получить имя текущего драйвера камеры.
+- [`image\capture\GetNumCameraDrivers`](../../docs/core_catalog/bindings/image.lm2#L2095) — Получить число встроенных драйверов камеры.
+- [`image\capture\OpenCamera`](../../docs/core_catalog/bindings/image.lm2#L2096) — Открыть устройство видеозахвата — камеру.
 
 [Все группы операторов](../operators.ru.md)

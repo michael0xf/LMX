@@ -22,7 +22,6 @@ FxEquals:
     @: second
     @: projection 0
     @: same 0
-    required: first second
     return: int
     equals:
         throws: copy(@FxThrows\predicate)
@@ -94,7 +93,7 @@ Python uses the basic immutable tuple, prohibits an instance dictionary through 
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 319 | 16 |
+| LMX | 299 | 15 |
 | Python | 268 | 10 |
 | C# | 335 | 10 |
 

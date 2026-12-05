@@ -1,6 +1,6 @@
 {
   "schema": "lmx_adapter_acceptance_observations",
-  "date": "2026-11-22",
+  "date": "2026-12-05",
   "runtime_executed": false,
   "current_spec_authoritative": true,
   "reference_priority_task_may_have_old_names": true,
@@ -35,8 +35,8 @@
     },
     {
       "id": "A03",
-      "scenario": "required without an initializer, the actual is absent, the caller has a same-name value",
-      "expected": "Ordinary refusal at selection; autofill does not save required",
+      "scenario": "Required input has no actual in this call; a lexical/dynamic source or retained DATA value exists",
+      "expected": "Refusal before CODE; neither binding nor earlier supply replaces the explicit actual",
       "source": "../../../LMX_semantics.en.md#adapter-observations",
       "fixture": null,
       "fixture_coverage": "scenario_to_instantiate_in_kernel_harness",
@@ -49,8 +49,8 @@
     },
     {
       "id": "A04",
-      "scenario": "required with its own default; separately a reached CODE required after ordinary filling",
-      "expected": "Both cases follow their normative moments of checking; the default is not executed merely to enumerate candidates",
+      "scenario": "Required with an own default; separately reached CODE required after a default, binding, or assignment",
+      "expected": "Without this call's explicit actual both refuse at their DATA/CODE point; an admitted explicit actual, including 0, passes",
       "source": "../../../LMX_semantics.en.md#adapter-observations",
       "fixture": null,
       "fixture_coverage": "scenario_to_instantiate_in_kernel_harness",

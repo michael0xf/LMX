@@ -24,7 +24,7 @@ FutureMessage:
         replies\send(requestId; node\value)
     get:
         if: node\ready = 1
-            reply(requestId := requestId)
+            reply()
             return
         waiters\push(requestId)
     resolve:
@@ -36,7 +36,7 @@ FutureMessage:
             reply(waiters\pop())
 ```
 
-LMX uses separate executable Message instances, each with its own arena and sequential turns. The host explicitly launches the templates; addressed calls use the common post mechanism, and the remote profile uses the described HTTP transport. The complete integration contract is in MESSAGE_HTTP_PROFILE.md. This is an author-provided protocol/core example, not a runtime fixture checked by the parser. waiters is a supplied owner-local FIFO of IDs; replies.send(id,value):void delivers a response to a live client Message. This is an explicitly chosen future protocol, not a built-in LMX Future type; the callback does not reference a completed frame. A repeated resolve is ignored without changing the result in all three versions. The shared reply is included in full in both the listing and the count. reply(requestId := requestId) receives requestId explicitly, while reply(waiters\pop()) receives the next ID positionally; both read the current node\value.
+LMX uses separate executable Message instances, each with its own arena and sequential turns. The host explicitly launches the templates; addressed calls use the common post mechanism, and the remote profile uses the described HTTP transport. The complete integration contract is in MESSAGE_HTTP_PROFILE.md. This is an author-provided protocol/core example, not a runtime fixture checked by the parser. waiters is a supplied owner-local FIFO of IDs; replies.send(id,value):void delivers a response to a live client Message. This is an explicitly chosen future protocol, not a built-in LMX Future type; the callback does not reference a completed frame. A repeated resolve is ignored without changing the result in all three versions. The shared reply is included in full in both the listing and the count. reply() receives requestId explicitly, while reply(waiters\pop()) receives the next ID positionally; both read the current node\value.
 
 [Standalone listing](examples/lmx/064_future_promise.lm3)
 
@@ -78,7 +78,7 @@ Erlang functions for a single module; -module/-export and the launching test are
 
 ## LMX analysis
 
-LMX uses separate executable Message instances, each with its own arena and sequential turns. The host explicitly launches the templates; addressed calls use the common post mechanism, and the remote profile uses the described HTTP transport. The complete integration contract is in MESSAGE_HTTP_PROFILE.md. This is an author-provided protocol/core example, not a runtime fixture checked by the parser. waiters is a supplied owner-local FIFO of IDs; replies.send(id,value):void delivers a response to a live client Message. This is an explicitly chosen future protocol, not a built-in LMX Future type; the callback does not reference a completed frame. A repeated resolve is ignored without changing the result in all three versions. The shared reply is included in full in both the listing and the count. reply(requestId := requestId) receives requestId explicitly, while reply(waiters\pop()) receives the next ID positionally; both read the current node\value.
+LMX uses separate executable Message instances, each with its own arena and sequential turns. The host explicitly launches the templates; addressed calls use the common post mechanism, and the remote profile uses the described HTTP transport. The complete integration contract is in MESSAGE_HTTP_PROFILE.md. This is an author-provided protocol/core example, not a runtime fixture checked by the parser. waiters is a supplied owner-local FIFO of IDs; replies.send(id,value):void delivers a response to a live client Message. This is an explicitly chosen future protocol, not a built-in LMX Future type; the callback does not reference a completed frame. A repeated resolve is ignored without changing the result in all three versions. The shared reply is included in full in both the listing and the count. reply() receives requestId explicitly, while reply(waiters\pop()) receives the next ID positionally; both read the current node\value.
 
 ## Comparison
 
@@ -96,7 +96,7 @@ The application protocol runs in ordinary Message turns. post already provides a
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 288 | 21 |
+| LMX | 268 | 21 |
 | Go | 256 | 7 |
 | Erlang | 292 | 11 |
 
@@ -112,7 +112,7 @@ A once-completed result is available to current waiters and later readers.
 
 **Expected observation.** All three clients receive 7; resolve accepts only the first value.
 
-**LMX.** LMX uses separate executable Messages with their own arenas and serial turns. Templates are explicitly launched by the host; addressed calls use post and remote delivery uses the documented HTTP transport. MESSAGE_HTTP_PROFILE.md defines shared integration. This is an original protocol/core example, not a parser-validated runtime fixture. waiters is a supplied owner-local FIFO of IDs; replies.send(id,value):void delivers to a live client Message. This is an explicit future protocol, not a built-in LMX Future type; callbacks do not refer to ended frames. Repeated resolve is ignored without changing the result in all versions. The shared reply body is included and counted. reply(requestId := requestId) receives requestId explicitly, while reply(waiters\pop()) receives the next ID positionally; both read the current node\value.
+**LMX.** LMX uses separate executable Messages with their own arenas and serial turns. Templates are explicitly launched by the host; addressed calls use post and remote delivery uses the documented HTTP transport. MESSAGE_HTTP_PROFILE.md defines shared integration. This is an original protocol/core example, not a parser-validated runtime fixture. waiters is a supplied owner-local FIFO of IDs; replies.send(id,value):void delivers to a live client Message. This is an explicit future protocol, not a built-in LMX Future type; callbacks do not refer to ended frames. Repeated resolve is ignored without changing the result in all versions. The shared reply body is included and counted. reply() receives requestId explicitly, while reply(waiters\pop()) receives the next ID positionally; both read the current node\value.
 
 **Comparison.** LMX/Erlang retain waiters at the owner. Go close(done) publishes the value and releases readers under channel synchronization; it is not polling.
 
@@ -122,7 +122,7 @@ The shown application protocol runs on existing Message turns. post already supp
 
 ### Dependencies and execution boundaries
 
-- **LMX:** LMX uses separate executable Messages with their own arenas and serial turns. Templates are explicitly launched by the host; addressed calls use post and remote delivery uses the documented HTTP transport. MESSAGE_HTTP_PROFILE.md defines shared integration. This is an original protocol/core example, not a parser-validated runtime fixture. waiters is a supplied owner-local FIFO of IDs; replies.send(id,value):void delivers to a live client Message. This is an explicit future protocol, not a built-in LMX Future type; callbacks do not refer to ended frames. Repeated resolve is ignored without changing the result in all versions. The shared reply body is included and counted. reply(requestId := requestId) receives requestId explicitly, while reply(waiters\pop()) receives the next ID positionally; both read the current node\value.
+- **LMX:** LMX uses separate executable Messages with their own arenas and serial turns. Templates are explicitly launched by the host; addressed calls use post and remote delivery uses the documented HTTP transport. MESSAGE_HTTP_PROFILE.md defines shared integration. This is an original protocol/core example, not a parser-validated runtime fixture. waiters is a supplied owner-local FIFO of IDs; replies.send(id,value):void delivers to a live client Message. This is an explicit future protocol, not a built-in LMX Future type; callbacks do not refer to ended frames. Repeated resolve is ignored without changing the result in all versions. The shared reply body is included and counted. reply() receives requestId explicitly, while reply(waiters\pop()) receives the next ID positionally; both read the current node\value.
 - **Go:** Go fragment; imports are included where needed; package/harness is separate. waiters is a supplied owner-local FIFO of IDs; replies.send(id,value):void delivers to a live client Message. This is an explicit future protocol, not a built-in LMX Future type; callbacks do not refer to ended frames. Repeated resolve is ignored without changing the result in all versions.
 - **Erlang:** Erlang functions for one module; -module/-export and the test harness are separate. waiters is a supplied owner-local FIFO of IDs; replies.send(id,value):void delivers to a live client Message. This is an explicit future protocol, not a built-in LMX Future type; callbacks do not refer to ended frames. Repeated resolve is ignored without changing the result in all versions.
 

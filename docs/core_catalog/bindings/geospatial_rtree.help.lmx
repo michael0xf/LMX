@@ -4,8 +4,8 @@ C99Help_geospatial_rtree:
     int: formatVersion 1
     []char: language "en"
     []char: component "geospatial:rtree"
-    []char: revision "2026-11-30"
-    []char: adapterFile "geospatial_rtree.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "geo.lm2"
     []char: catalogFile "../catalog/geospatial_rtree.lmx"
     []char: plansFile "../adapter_plans/geospatial_rtree.lmx"
     []char: signaturesFile "../signatures/components/geospatial_rtree.lmx"
@@ -29,7 +29,7 @@ C99Help_geospatial_rtree:
             []char: operation "Подсчёт двух успешно вставленных непересекающихся прямоугольников."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: request "Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture."
         []char: bridge "BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer."
         []char: condition00 "Require the retained two-dimensional DIMS configuration (RTREE_DIMS=2 when overridden) for the stated coordinate fixture; adapt all coordinates if a different dimension is selected."
@@ -37,6 +37,8 @@ C99Help_geospatial_rtree:
     ---
     Fixture:
         []char: entry "capi_d9aef1298360f406"
+        []char: adapter "geo\\rtree_count"
+        []char: call "geo\\rtree\\prepared\\rtree_count"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         argument00:
             []char: name "tr"
@@ -45,12 +47,11 @@ C99Help_geospatial_rtree:
     Examples:
         usage:
             @BridgeData\CallRequest: request
-            required: request
             return: @BridgeData\CallResult
             run:
                 throws: BridgeLowerError
                 @BridgeData\CallRequest: activeRequest request
-                return: C99Calls_geospatial_rtree\capi_d9aef1298360f406(request := activeRequest)
+                return: geo\rtree\prepared\rtree_count(request := activeRequest)
     ---
     Tests:
         []char: file "geospatial_rtree.help.lmx"
@@ -61,7 +62,6 @@ C99Help_geospatial_rtree:
         []char: oracle "Count two successfully inserted disjoint rectangles."
         behavior:
             @BridgeData\CallRequest: request
-            required: request
             return: int
             check:
                 throws: BridgeLowerError

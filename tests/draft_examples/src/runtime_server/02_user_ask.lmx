@@ -7,7 +7,6 @@ Chat:
     @LmxServerModelPort: model 0
     @LmxServerEventSinkAPI: sink 0
     []char: question
-    required: question
     return: @LmxServerAgentJob
     ask:
         return: LmxServerAgent\ask(service := node\service; model := node\model; sink := node\sink; question := question; roundLimit := 4; timeoutMs := 30000)
@@ -20,7 +19,6 @@ LmxServerExampleSink:
         @LmxServerEvent: last 0
     Receiver:
         @LmxServerEvent: event
-        required: event
         accept:
             @: owner parent(node)
             owner\State\count += 1

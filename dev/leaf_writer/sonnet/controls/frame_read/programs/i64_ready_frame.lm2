@@ -1,10 +1,9 @@
-# i64_ready_frame: a declaration receives the value read by a path and passes required (i64).
+# i64_ready_frame: a declaration receives the value read by a path (i64).
 # FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
 @: S (
     i64: x -3
 )
 i64: v S\x
-required: v
 int: a 42
 send: exit(exit_code: a; stdout: ""; stderr: "")
 return

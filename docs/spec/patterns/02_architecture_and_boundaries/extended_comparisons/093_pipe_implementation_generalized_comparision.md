@@ -88,7 +88,7 @@ func Pipe[A,B,C any](first func(A) B, second func(B) C) func(A) C {
 
 | Язык | Непробельные символы |
 | --- | ---: |
-| LMX | 699 |
+| LMX | 695 |
 | Java | 308 |
 | Go | 178 |
 

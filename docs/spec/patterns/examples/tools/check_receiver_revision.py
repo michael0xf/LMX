@@ -81,7 +81,7 @@ def main():
     check('PRIORITY sys\\priority("<=")' in core,'between retains explicit comparison priority')
     check('FxKernel\\attemptAccepted' in core,'declaration/body integration remains explicit')
     check('AE01' in (ROOT/'LMX_Fn_Receivers/CORE_EXAMPLE_HELPERS.md').read_text(),'AE01 integration contract is documented')
-    report={'format':'examples-receiver-revision-v6','date':'2026-12-01','status':'PASS' if not errors else 'FAIL',
+    report={'format':'examples-receiver-revision-v6','date':json.loads((EX/'STATISTICS.json').read_text())['edition'],'status':'PASS' if not errors else 'FAIL',
             'scope':'Both complete sources and metrics, complete guide including permanent supplementary chapters, registry mirrors, original failure boundaries, actual foreign dependencies and acceptance metadata; no parser/runtime execution.',
             'runtime':{'lmx_executed':False,'haskell_executed':False},'source_count':len(rows),'style_listing_count':2*len(rows),
             'guide_anchors':len(anchors),'supplementary_fixtures':len(expected['additional_fixtures']),

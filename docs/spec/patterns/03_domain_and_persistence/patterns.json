@@ -115,14 +115,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "FxFindFirst:\n    @: items\n    @: accepts\n    required: items accepts\n    return: @\n    findFirst:\n        throws: copy(@FxThrows\\predicate)\n        @: heldItems items\n        FxSeqInfo\\get(heldItems)\n        int: count length(heldItems)\n        if: count = 0\n            return: FxNone\\none()\n        @: heldAccepts accepts\n        int: i 0\n        while: i < count\n            @: value FxSeqRead\\read(heldItems; i)\n            @: accepted FxApply\\apply(heldAccepts; FxOne\\make(value))\n            if: FxSeqPredicate\\truth(accepted) != 0\n                return: FxSome\\some(value := value)\n            i += 1\n        return: FxNone\\none()\n",
+          "code": "FxFindFirst:\n    @: items\n    @: accepts\n    return: @\n    findFirst:\n        throws: copy(@FxThrows\\predicate)\n        @: heldItems items\n        FxSeqInfo\\get(heldItems)\n        int: count length(heldItems)\n        if: count = 0\n            return: FxNone\\none()\n        @: heldAccepts accepts\n        int: i 0\n        while: i < count\n            @: value FxSeqRead\\read(heldItems; i)\n            @: accepted FxApply\\apply(heldAccepts; FxOne\\make(value))\n            if: FxSeqPredicate\\truth(accepted) != 0\n                return: FxSome\\some(value := value)\n            i += 1\n        return: FxNone\\none()\n",
           "notes_ru": "Точное текущее определение FxFindFirst извлечено из общего ядра. Клиенты используют его каноническое имя и явные доменные аргументы; второго алгоритма в локальном модуле нет. Общие зависимости перечислены и считаются один раз в [реестре](../COMMON_OPERATION_DEPENDENCIES.md). Изменённый исходник LMX не исполнялся.",
           "notes_en": "The exact current FxFindFirst definitions are extracted from the common core. Clients use canonical names and explicit domain arguments. The dependency ledger accounts for shared definitions once; no local duplicate algorithm is introduced. The revised LMX source has not been executed.",
           "metrics": {
-            "characters": 414,
-            "nonblank_lines": 21,
-            "utf8_bytes": 639,
-            "sha256": "ed75a96006412d9c2af510a7b1f4648b2c32ca1d6ad4dbd6942a54dd92a276c3"
+            "characters": 393,
+            "nonblank_lines": 20,
+            "utf8_bytes": 611,
+            "sha256": "f12261ed3a3b56df771733796c399180980ffe96f9c39e4f2d68a1c8bbe7761d"
           }
         },
         {
@@ -1172,14 +1172,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "FxAllOfTypeToken:\n    integer:\n        int: value\n\nFxAllOfState:\n    @: predicates 0\n\nFxAllOfEngine:\n    @: state\n    @: frame\n    return: @\n    run:\n        throws: FxCallFailure FxKernelFailure FxPredicate FxRecordArity FxTypeToken ReceiverIndex\n        @: activeState state\n        @: activeFrame frame\n        int: i 0\n        while: i < length(activeState\\predicates)\n            @: predicate \\activeState\\predicates[i]\n            @: flag FxApplyPlaces\\apply(predicate; activeFrame)\n            if: FxSeqPredicate\\truth(flag) = 0\n                return: (0 FxRecordOperands\\record)\n            i += 1\n        return: (1 FxRecordOperands\\record)\n\nFxAllOf:\n    @: predicates\n    @: contract 0\n    required: predicates\n    return: @\n    allOf:\n        throws: copy(@FxThrows\\adapter)\n        @: values FxSeqRecords\\make(source := predicates)\n        @: selected contract\n        @: integerType FxKernel\\normalizeType(FxAllOfTypeToken\\integer[0])\n        @: policy 0\n        if: selected = 0\n            if: length(values) = 0\n                throw: FxArity()\n            @: first \\values[0]\n            @: info FxKernel\\signature(first)\n            selected := FxSignatures\\make(info\\inputTypes; integerType)\n            policy := FxFullPolicy\\make(first)\n        else:\n            policy := FxOwnPolicy\\make(selected)\n        @: shape FxKernel\\signature(selected)\n        if: shape\\hasResult = 0\n            throw: FxTypeToken()\n        if: \\shape\\resultType != \\integerType\n            throw: FxTypeToken()\n        @: failures (copy(()))\n        int: i 0\n        while: i < length(values)\n            @: operation \\values[i]\n            @: info FxKernel\\signature(operation)\n            if: info\\hasResult = 0 || length(info\\inputTypes) != length(shape\\inputTypes)\n                throw: FxTypeToken()\n            if: \\info\\resultType != \\integerType\n                throw: FxTypeToken()\n            int: position 0\n            while: position < length(shape\\inputTypes)\n                if: \\info\\inputTypes[position] != \\shape\\inputTypes[position]\n                    throw: FxTypeToken()\n                position += 1\n            failures := FxFailures\\union(failures; info\\throws)\n            i += 1\n        @: state (@: predicates 0)\n        state\\predicates := values\n        return: FxWrap\\make(selected; @FxAllOfEngine\\run; state; failures; policy)\n",
+          "code": "FxAllOfTypeToken:\n    integer:\n        int: value\n\nFxAllOfState:\n    @: predicates 0\n\nFxAllOfEngine:\n    @: state\n    @: frame\n    return: @\n    run:\n        throws: FxCallFailure FxKernelFailure FxPredicate FxRecordArity FxTypeToken ReceiverIndex\n        @: activeState state\n        @: activeFrame frame\n        int: i 0\n        while: i < length(activeState\\predicates)\n            @: predicate \\activeState\\predicates[i]\n            @: flag FxApplyPlaces\\apply(predicate; activeFrame)\n            if: FxSeqPredicate\\truth(flag) = 0\n                return: (0 FxRecordOperands\\record)\n            i += 1\n        return: (1 FxRecordOperands\\record)\n\nFxAllOf:\n    @: predicates\n    @: contract 0\n    return: @\n    allOf:\n        throws: copy(@FxThrows\\adapter)\n        @: values FxSeqRecords\\make(source := predicates)\n        @: selected contract\n        @: integerType FxKernel\\normalizeType(FxAllOfTypeToken\\integer[0])\n        @: policy 0\n        if: selected = 0\n            if: length(values) = 0\n                throw: FxArity()\n            @: first \\values[0]\n            @: info FxKernel\\signature(first)\n            selected := FxSignatures\\make(info\\inputTypes; integerType)\n            policy := FxFullPolicy\\make(first)\n        else:\n            policy := FxOwnPolicy\\make(selected)\n        @: shape FxKernel\\signature(selected)\n        if: shape\\hasResult = 0\n            throw: FxTypeToken()\n        if: \\shape\\resultType != \\integerType\n            throw: FxTypeToken()\n        @: failures (copy(()))\n        int: i 0\n        while: i < length(values)\n            @: operation \\values[i]\n            @: info FxKernel\\signature(operation)\n            if: info\\hasResult = 0 || length(info\\inputTypes) != length(shape\\inputTypes)\n                throw: FxTypeToken()\n            if: \\info\\resultType != \\integerType\n                throw: FxTypeToken()\n            int: position 0\n            while: position < length(shape\\inputTypes)\n                if: \\info\\inputTypes[position] != \\shape\\inputTypes[position]\n                    throw: FxTypeToken()\n                position += 1\n            failures := FxFailures\\union(failures; info\\throws)\n            i += 1\n        @: state (@: predicates 0)\n        state\\predicates := values\n        return: FxWrap\\make(selected; @FxAllOfEngine\\run; state; failures; policy)\n",
           "notes_ru": "Точное текущее определение FxAllOfTypeToken, FxAllOfState, FxAllOfEngine, FxAllOf извлечено из общего ядра. Клиенты используют его каноническое имя и явные доменные аргументы; второго алгоритма в локальном модуле нет. Общие зависимости перечислены и считаются один раз в [реестре](../COMMON_OPERATION_DEPENDENCIES.md). Изменённый исходник LMX не исполнялся.",
           "notes_en": "The exact current FxAllOfTypeToken, FxAllOfState, FxAllOfEngine, FxAllOf definitions are extracted from the common core. Clients use canonical names and explicit domain arguments. The dependency ledger accounts for shared definitions once; no local duplicate algorithm is introduced. The revised LMX source has not been executed.",
           "metrics": {
-            "characters": 1580,
-            "nonblank_lines": 65,
-            "utf8_bytes": 2361,
-            "sha256": "df9ed2e49c4c878dfe208e9aecad621ff1ca4d1963a068fff751632ab9a705ad"
+            "characters": 1561,
+            "nonblank_lines": 64,
+            "utf8_bytes": 2336,
+            "sha256": "196999fd6e81f30d10d2dcd7aab0663e7f7ca0e3a88b5a924f7048c8c1e337bf"
           }
         },
         {
@@ -1357,14 +1357,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "FxEquals:\n    @: first\n    @: second\n    @: projection 0\n    @: same 0\n    required: first second\n    return: int\n    equals:\n        throws: copy(@FxThrows\\predicate)\n        @: heldFirst first\n        @: heldSecond second\n        @: heldProjection projection\n        @: heldSame same\n        @: a FxProjectValue\\get(heldFirst; heldProjection)\n        @: b FxProjectValue\\get(heldSecond; heldProjection)\n        return: FxValueSame\\test(a; b; heldSame)\n",
+          "code": "FxEquals:\n    @: first\n    @: second\n    @: projection 0\n    @: same 0\n    return: int\n    equals:\n        throws: copy(@FxThrows\\predicate)\n        @: heldFirst first\n        @: heldSecond second\n        @: heldProjection projection\n        @: heldSame same\n        @: a FxProjectValue\\get(heldFirst; heldProjection)\n        @: b FxProjectValue\\get(heldSecond; heldProjection)\n        return: FxValueSame\\test(a; b; heldSame)\n",
           "notes_ru": "Точное текущее определение FxEquals извлечено из общего ядра. Клиенты используют его каноническое имя и явные доменные аргументы; второго алгоритма в локальном модуле нет. Общие зависимости перечислены и считаются один раз в [реестре](../COMMON_OPERATION_DEPENDENCIES.md). Изменённый исходник LMX не исполнялся.",
           "notes_en": "The exact current FxEquals definitions are extracted from the common core. Clients use canonical names and explicit domain arguments. The dependency ledger accounts for shared definitions once; no local duplicate algorithm is introduced. The revised LMX source has not been executed.",
           "metrics": {
-            "characters": 319,
-            "nonblank_lines": 16,
-            "utf8_bytes": 454,
-            "sha256": "bdaad60c51f2c06ef44ad31598a3b11be0b19a6bbbdd889fca812816feb188b0"
+            "characters": 299,
+            "nonblank_lines": 15,
+            "utf8_bytes": 427,
+            "sha256": "1f7dd028c6f5a9f59eb4fbac416d2ef6b7cea5a97c021362fe9899e9029e5134"
           }
         },
         {

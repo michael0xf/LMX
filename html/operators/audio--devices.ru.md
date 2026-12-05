@@ -12,8 +12,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| miniaudio | [Справка](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/media_miniaudio.lm3) | Создание аудиоустройств и обработка PCM с явным владением. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| miniaudio | [Справка](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L48473) | Создание аудиоустройств и обработка PCM с явным владением. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L68605) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 <a id="purpose-devices"></a>
 ## Устройства и потоки
@@ -31,74 +31,74 @@
 | `callback`, `userdata` | Callback обработки потока и передаваемые ему пользовательские данные. |
 | `chmap`, `count`, `gain` | `chmap` задаёт соответствие каналов, `count` — число записей карты; `gain` — линейное усиление потока. |
 
-- [`audio\SDL_AudioDevicePaused`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43611) — Проверить, приостановлено ли аудиоустройство.
-- [`audio\SDL_AudioStreamDevicePaused`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43623) — Проверить, приостановлено ли устройство, связанное с аудиопотоком.
-- [`audio\SDL_BindAudioStream`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43678) — Связать один аудиопоток с аудиоустройством.
-- [`audio\SDL_BindAudioStreams`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43691) — Связать несколько аудиопотоков с аудиоустройством.
-- [`audio\SDL_ClearAudioStream`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L44087) — Удалить ожидающие обработки данные потока.
-- [`audio\SDL_CloseAudioDevice`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L44189) — Закрыть ранее открытое аудиоустройство.
-- [`audio\SDL_CreateAudioStream`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L44545) — Создать аудиопоток.
-- [`audio\SDL_DestroyAudioStream`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45234) — Освободить аудиопоток.
-- [`audio\SDL_FlushAudioStream`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45878) — Завершить подачу данных и немедленно преобразовать накопленные данные аудиопотока.
-- [`audio\SDL_GetAudioDeviceChannelMap`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46450) — Получить текущую карту каналов аудиоустройства.
-- [`audio\SDL_GetAudioDeviceFormat`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46463) — Получить текущий аудиоформат указанного устройства.
-- [`audio\SDL_GetAudioDeviceGain`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46477) — Получить усиление аудиоустройства.
-- [`audio\SDL_GetAudioDeviceName`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46489) — Получить читаемое имя указанного аудиоустройства.
-- [`audio\SDL_GetAudioStreamAvailable`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46549) — Получить число доступных байтов после преобразования и ресемплинга.
-- [`audio\SDL_GetAudioStreamData`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46561) — Получить преобразованные данные аудиопотока после ресемплинга.
-- [`audio\SDL_GetAudioStreamDevice`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46575) — Получить устройство, с которым сейчас связан аудиопоток.
-- [`audio\SDL_GetAudioStreamFormat`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46587) — Получить текущий формат аудиопотока.
-- [`audio\SDL_GetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46601) — Получить отношение частот аудиопотока.
-- [`audio\SDL_GetAudioStreamGain`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46613) — Получить усиление аудиопотока.
-- [`audio\SDL_GetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46625) — Получить текущую карту входных каналов аудиопотока.
-- [`audio\SDL_GetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46638) — Получить текущую карту выходных каналов аудиопотока.
-- [`audio\SDL_GetAudioStreamProperties`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46651) — Получить свойства аудиопотока.
-- [`audio\SDL_GetAudioStreamQueued`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46663) — Получить число байтов в очереди.
-- [`audio\SDL_LockAudioStream`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51631) — Заблокировать аудиопоток для последовательного доступа.
-- [`audio\SDL_OpenAudioDevice`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52051) — Открыть указанное аудиоустройство.
-- [`audio\SDL_OpenAudioDeviceStream`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52064) — Открыть аудиопоток с простой инициализацией для типичного случая.
-- [`audio\SDL_PauseAudioDevice`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52251) — Приостановить воспроизведение на указанном аудиоустройстве.
-- [`audio\SDL_PauseAudioStreamDevice`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52263) — Приостановить воспроизведение на устройстве, связанном с аудиопотоком.
-- [`audio\SDL_PutAudioStreamData`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52470) — Добавить данные в аудиопоток.
-- [`audio\SDL_PutAudioStreamDataNoCopy`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52484) — Добавить внешние данные в аудиопоток без копирования.
-- [`audio\SDL_PutAudioStreamPlanarData`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52500) — Добавить аудиоданные, разместив каждый канал в отдельном массиве.
-- [`audio\SDL_ResumeAudioDevice`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L53625) — Возобновить воспроизведение на указанном аудиоустройстве.
-- [`audio\SDL_ResumeAudioStreamDevice`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L53637) — Возобновить воспроизведение на устройстве, связанном с аудиопотоком.
-- [`audio\SDL_SetAudioDeviceGain`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L54048) — Изменить усиление аудиоустройства.
-- [`audio\SDL_SetAudioStreamFormat`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L54075) — Изменить входной и выходной форматы аудиопотока.
-- [`audio\SDL_SetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L54089) — Изменить отношение частот аудиопотока.
-- [`audio\SDL_SetAudioStreamGain`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L54102) — Изменить усиление аудиопотока.
-- [`audio\SDL_SetAudioStreamGetCallback`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L54115) — Задать callback при запросе данных из аудиопотока.
-- [`audio\SDL_SetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L54129) — Задать текущую карту входных каналов аудиопотока.
-- [`audio\SDL_SetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L54143) — Задать текущую карту выходных каналов аудиопотока.
-- [`audio\SDL_SetAudioStreamPutCallback`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L54157) — Задать callback при добавлении данных в аудиопоток.
-- [`audio\SDL_UnbindAudioStream`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L56383) — Отвязать аудиопоток от устройства.
-- [`audio\SDL_UnbindAudioStreams`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L56395) — Отвязать несколько аудиопотоков от их устройств.
-- [`audio\SDL_UnlockAudioStream`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L56420) — Снять блокировку последовательного доступа к аудиопотоку.
-- [`audio\ma_device_config_init`](../../docs/core_catalog/bindings/media_miniaudio.lm3#L11546)
-- [`audio\ma_device_get_context`](../../docs/core_catalog/bindings/media_miniaudio.lm3#L11558)
-- [`audio\ma_device_get_info`](../../docs/core_catalog/bindings/media_miniaudio.lm3#L11570)
-- [`audio\ma_device_get_log`](../../docs/core_catalog/bindings/media_miniaudio.lm3#L11584)
-- [`audio\ma_device_get_master_volume`](../../docs/core_catalog/bindings/media_miniaudio.lm3#L11596)
-- [`audio\ma_device_get_master_volume_db`](../../docs/core_catalog/bindings/media_miniaudio.lm3#L11609)
-- [`audio\ma_device_get_name`](../../docs/core_catalog/bindings/media_miniaudio.lm3#L11622)
-- [`audio\ma_device_get_state`](../../docs/core_catalog/bindings/media_miniaudio.lm3#L11638)
-- [`audio\ma_device_handle_backend_data_callback`](../../docs/core_catalog/bindings/media_miniaudio.lm3#L11650)
-- [`audio\ma_device_id_equal`](../../docs/core_catalog/bindings/media_miniaudio.lm3#L11665)
-- [`audio\ma_device_init`](../../docs/core_catalog/bindings/media_miniaudio.lm3#L11678)
-- [`audio\ma_device_init_ex`](../../docs/core_catalog/bindings/media_miniaudio.lm3#L11692)
-- [`audio\ma_device_is_started`](../../docs/core_catalog/bindings/media_miniaudio.lm3#L11708)
-- [`audio\ma_device_job_thread_config_init`](../../docs/core_catalog/bindings/media_miniaudio.lm3#L11720)
-- [`audio\ma_device_job_thread_init`](../../docs/core_catalog/bindings/media_miniaudio.lm3#L11731)
-- [`audio\ma_device_job_thread_next`](../../docs/core_catalog/bindings/media_miniaudio.lm3#L11745)
-- [`audio\ma_device_job_thread_post`](../../docs/core_catalog/bindings/media_miniaudio.lm3#L11758)
-- [`audio\ma_device_job_thread_uninit`](../../docs/core_catalog/bindings/media_miniaudio.lm3#L11771)
-- [`audio\ma_device_post_init`](../../docs/core_catalog/bindings/media_miniaudio.lm3#L11784)
-- [`audio\ma_device_set_master_volume`](../../docs/core_catalog/bindings/media_miniaudio.lm3#L11799)
-- [`audio\ma_device_set_master_volume_db`](../../docs/core_catalog/bindings/media_miniaudio.lm3#L11812)
-- [`audio\ma_device_start`](../../docs/core_catalog/bindings/media_miniaudio.lm3#L11825)
-- [`audio\ma_device_stop`](../../docs/core_catalog/bindings/media_miniaudio.lm3#L11837)
-- [`audio\ma_device_uninit`](../../docs/core_catalog/bindings/media_miniaudio.lm3#L11849)
+- [`audio\AudioDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L69715) — Проверить, приостановлено ли аудиоустройство.
+- [`audio\AudioStreamDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L69716) — Проверить, приостановлено ли устройство, связанное с аудиопотоком.
+- [`audio\BindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L69717) — Связать один аудиопоток с аудиоустройством.
+- [`audio\BindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L69718) — Связать несколько аудиопотоков с аудиоустройством.
+- [`audio\ClearAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L69719) — Удалить ожидающие обработки данные потока.
+- [`audio\CloseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L69720) — Закрыть ранее открытое аудиоустройство.
+- [`audio\CreateAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L69722) — Создать аудиопоток.
+- [`audio\DestroyAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L69723) — Освободить аудиопоток.
+- [`audio\FlushAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L69724) — Завершить подачу данных и немедленно преобразовать накопленные данные аудиопотока.
+- [`audio\GetAudioDeviceChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L69725) — Получить текущую карту каналов аудиоустройства.
+- [`audio\GetAudioDeviceFormat`](../../docs/core_catalog/bindings/audio.lm2#L69726) — Получить текущий аудиоформат указанного устройства.
+- [`audio\GetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L69727) — Получить усиление аудиоустройства.
+- [`audio\GetAudioDeviceName`](../../docs/core_catalog/bindings/audio.lm2#L69728) — Получить читаемое имя указанного аудиоустройства.
+- [`audio\GetAudioStreamAvailable`](../../docs/core_catalog/bindings/audio.lm2#L69733) — Получить число доступных байтов после преобразования и ресемплинга.
+- [`audio\GetAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L69734) — Получить преобразованные данные аудиопотока после ресемплинга.
+- [`audio\GetAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L69735) — Получить устройство, с которым сейчас связан аудиопоток.
+- [`audio\GetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L69736) — Получить текущий формат аудиопотока.
+- [`audio\GetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L69737) — Получить отношение частот аудиопотока.
+- [`audio\GetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L69738) — Получить усиление аудиопотока.
+- [`audio\GetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L69739) — Получить текущую карту входных каналов аудиопотока.
+- [`audio\GetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L69740) — Получить текущую карту выходных каналов аудиопотока.
+- [`audio\GetAudioStreamProperties`](../../docs/core_catalog/bindings/audio.lm2#L69741) — Получить свойства аудиопотока.
+- [`audio\GetAudioStreamQueued`](../../docs/core_catalog/bindings/audio.lm2#L69742) — Получить число байтов в очереди.
+- [`audio\LockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L69750) — Заблокировать аудиопоток для последовательного доступа.
+- [`audio\OpenAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L69752) — Открыть указанное аудиоустройство.
+- [`audio\OpenAudioDeviceStream`](../../docs/core_catalog/bindings/audio.lm2#L69753) — Открыть аудиопоток с простой инициализацией для типичного случая.
+- [`audio\PauseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L69754) — Приостановить воспроизведение на указанном аудиоустройстве.
+- [`audio\PauseAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L69755) — Приостановить воспроизведение на устройстве, связанном с аудиопотоком.
+- [`audio\PutAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L69756) — Добавить данные в аудиопоток.
+- [`audio\PutAudioStreamDataNoCopy`](../../docs/core_catalog/bindings/audio.lm2#L69757) — Добавить внешние данные в аудиопоток без копирования.
+- [`audio\PutAudioStreamPlanarData`](../../docs/core_catalog/bindings/audio.lm2#L69758) — Добавить аудиоданные, разместив каждый канал в отдельном массиве.
+- [`audio\ResumeAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L69759) — Возобновить воспроизведение на указанном аудиоустройстве.
+- [`audio\ResumeAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L69760) — Возобновить воспроизведение на устройстве, связанном с аудиопотоком.
+- [`audio\SetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L69761) — Изменить усиление аудиоустройства.
+- [`audio\SetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L69763) — Изменить входной и выходной форматы аудиопотока.
+- [`audio\SetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L69764) — Изменить отношение частот аудиопотока.
+- [`audio\SetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L69765) — Изменить усиление аудиопотока.
+- [`audio\SetAudioStreamGetCallback`](../../docs/core_catalog/bindings/audio.lm2#L69766) — Задать callback при запросе данных из аудиопотока.
+- [`audio\SetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L69767) — Задать текущую карту входных каналов аудиопотока.
+- [`audio\SetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L69768) — Задать текущую карту выходных каналов аудиопотока.
+- [`audio\SetAudioStreamPutCallback`](../../docs/core_catalog/bindings/audio.lm2#L69769) — Задать callback при добавлении данных в аудиопоток.
+- [`audio\UnbindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L69770) — Отвязать аудиопоток от устройства.
+- [`audio\UnbindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L69771) — Отвязать несколько аудиопотоков от их устройств.
+- [`audio\UnlockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L69772) — Снять блокировку последовательного доступа к аудиопотоку.
+- [`audio\ma_device_config_init`](../../docs/core_catalog/bindings/audio.lm2#L70208)
+- [`audio\ma_device_get_context`](../../docs/core_catalog/bindings/audio.lm2#L70209)
+- [`audio\ma_device_get_info`](../../docs/core_catalog/bindings/audio.lm2#L70210)
+- [`audio\ma_device_get_log`](../../docs/core_catalog/bindings/audio.lm2#L70211)
+- [`audio\ma_device_get_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L70212)
+- [`audio\ma_device_get_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L70213)
+- [`audio\ma_device_get_name`](../../docs/core_catalog/bindings/audio.lm2#L70214)
+- [`audio\ma_device_get_state`](../../docs/core_catalog/bindings/audio.lm2#L70215)
+- [`audio\ma_device_handle_backend_data_callback`](../../docs/core_catalog/bindings/audio.lm2#L70216)
+- [`audio\ma_device_id_equal`](../../docs/core_catalog/bindings/audio.lm2#L70217)
+- [`audio\ma_device_init`](../../docs/core_catalog/bindings/audio.lm2#L70218)
+- [`audio\ma_device_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L70219)
+- [`audio\ma_device_is_started`](../../docs/core_catalog/bindings/audio.lm2#L70220)
+- [`audio\ma_device_job_thread_config_init`](../../docs/core_catalog/bindings/audio.lm2#L70221)
+- [`audio\ma_device_job_thread_init`](../../docs/core_catalog/bindings/audio.lm2#L70222)
+- [`audio\ma_device_job_thread_next`](../../docs/core_catalog/bindings/audio.lm2#L70223)
+- [`audio\ma_device_job_thread_post`](../../docs/core_catalog/bindings/audio.lm2#L70224)
+- [`audio\ma_device_job_thread_uninit`](../../docs/core_catalog/bindings/audio.lm2#L70225)
+- [`audio\ma_device_post_init`](../../docs/core_catalog/bindings/audio.lm2#L70226)
+- [`audio\ma_device_set_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L70227)
+- [`audio\ma_device_set_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L70228)
+- [`audio\ma_device_start`](../../docs/core_catalog/bindings/audio.lm2#L70229)
+- [`audio\ma_device_stop`](../../docs/core_catalog/bindings/audio.lm2#L70230)
+- [`audio\ma_device_uninit`](../../docs/core_catalog/bindings/audio.lm2#L70231)
 
 
 <a id="family-audio-context"></a>
@@ -111,27 +111,27 @@
 | `pDeviceInfo`, `ppPlaybackDeviceInfos`, `pPlaybackDeviceCount`, `ppCaptureDeviceInfos`, `pCaptureDeviceCount` | Результаты перечисления: сведения об устройствах воспроизведения/записи и размеры соответствующих массивов. |
 | `callback`, `pUserData` | Callback перечисления устройств и пользовательские данные. |
 
-- [`audio\SDL_GetAudioDriver`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46501) — Получить имя встроенного аудиодрайвера.
-- [`audio\SDL_GetAudioPlaybackDevices`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46525) — Получить список подключённых устройств воспроизведения звука.
-- [`audio\SDL_GetAudioRecordingDevices`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46537) — Получить список подключённых устройств записи звука.
-- [`audio\SDL_GetCurrentAudioDriver`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46863) — Получить имя текущего аудиодрайвера.
-- [`audio\SDL_GetNumAudioDrivers`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L41701) — Получить число встроенных аудиодрайверов.
-- [`audio\SDL_IsAudioDevicePhysical`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51297) — Проверить, является ли аудиоустройство физическим.
-- [`audio\SDL_IsAudioDevicePlayback`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51309) — Проверить, предназначено ли аудиоустройство для воспроизведения.
-- [`audio\ma_context_config_init`](../../docs/core_catalog/bindings/media_miniaudio.lm3#L9916)
-- [`audio\ma_context_enumerate_devices`](../../docs/core_catalog/bindings/media_miniaudio.lm3#L9927)
-- [`audio\ma_context_get_device_info`](../../docs/core_catalog/bindings/media_miniaudio.lm3#L9941)
-- [`audio\ma_context_get_devices`](../../docs/core_catalog/bindings/media_miniaudio.lm3#L9956)
-- [`audio\ma_context_get_log`](../../docs/core_catalog/bindings/media_miniaudio.lm3#L9972)
-- [`audio\ma_context_init`](../../docs/core_catalog/bindings/media_miniaudio.lm3#L9984)
-- [`audio\ma_context_is_loopback_supported`](../../docs/core_catalog/bindings/media_miniaudio.lm3#L9999)
-- [`audio\ma_context_sizeof`](../../docs/core_catalog/bindings/media_miniaudio.lm3#L10011)
-- [`audio\ma_context_uninit`](../../docs/core_catalog/bindings/media_miniaudio.lm3#L10022)
-- [`audio\ma_get_backend_from_name`](../../docs/core_catalog/bindings/media_miniaudio.lm3#L12945)
-- [`audio\ma_get_backend_name`](../../docs/core_catalog/bindings/media_miniaudio.lm3#L12958)
-- [`audio\ma_get_enabled_backends`](../../docs/core_catalog/bindings/media_miniaudio.lm3#L12995)
-- [`audio\ma_is_backend_enabled`](../../docs/core_catalog/bindings/media_miniaudio.lm3#L13590)
-- [`audio\ma_is_loopback_supported`](../../docs/core_catalog/bindings/media_miniaudio.lm3#L13602)
+- [`audio\GetAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L69729) — Получить имя встроенного аудиодрайвера.
+- [`audio\GetAudioPlaybackDevices`](../../docs/core_catalog/bindings/audio.lm2#L69731) — Получить список подключённых устройств воспроизведения звука.
+- [`audio\GetAudioRecordingDevices`](../../docs/core_catalog/bindings/audio.lm2#L69732) — Получить список подключённых устройств записи звука.
+- [`audio\GetCurrentAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L69743) — Получить имя текущего аудиодрайвера.
+- [`audio\GetNumAudioDrivers`](../../docs/core_catalog/bindings/audio.lm2#L69744) — Получить число встроенных аудиодрайверов.
+- [`audio\IsAudioDevicePhysical`](../../docs/core_catalog/bindings/audio.lm2#L69746) — Проверить, является ли аудиоустройство физическим.
+- [`audio\IsAudioDevicePlayback`](../../docs/core_catalog/bindings/audio.lm2#L69747) — Проверить, предназначено ли аудиоустройство для воспроизведения.
+- [`audio\ma_context_config_init`](../../docs/core_catalog/bindings/audio.lm2#L70091)
+- [`audio\ma_context_enumerate_devices`](../../docs/core_catalog/bindings/audio.lm2#L70092)
+- [`audio\ma_context_get_device_info`](../../docs/core_catalog/bindings/audio.lm2#L70093)
+- [`audio\ma_context_get_devices`](../../docs/core_catalog/bindings/audio.lm2#L70094)
+- [`audio\ma_context_get_log`](../../docs/core_catalog/bindings/audio.lm2#L70095)
+- [`audio\ma_context_init`](../../docs/core_catalog/bindings/audio.lm2#L70096)
+- [`audio\ma_context_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L70097)
+- [`audio\ma_context_sizeof`](../../docs/core_catalog/bindings/audio.lm2#L70098)
+- [`audio\ma_context_uninit`](../../docs/core_catalog/bindings/audio.lm2#L70099)
+- [`audio\ma_get_backend_from_name`](../../docs/core_catalog/bindings/audio.lm2#L70313)
+- [`audio\ma_get_backend_name`](../../docs/core_catalog/bindings/audio.lm2#L70314)
+- [`audio\ma_get_enabled_backends`](../../docs/core_catalog/bindings/audio.lm2#L70317)
+- [`audio\ma_is_backend_enabled`](../../docs/core_catalog/bindings/audio.lm2#L70360)
+- [`audio\ma_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L70361)
 
 
 [Все группы операторов](../operators.ru.md) · [Звук](audio.ru.md)

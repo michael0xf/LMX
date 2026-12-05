@@ -23,7 +23,7 @@
   "listings": [
     {
       "language": "LMX",
-      "code": "FxEqualFields:\n    @: first\n    @: second\n    @: same 0\n    required: first second\n    return: int\n    equalFields:\n        throws: copy(FxThrows\\predicate)\n        FxSeqInfo\\get(first)\n        FxSeqInfo\\get(second)\n        if: length(first) != length(second)\n            return: 0\n        return: FxSequenceDifference\\find(\n            first := first;\n            second := second;\n            same := same;\n            count := length(first)\n        ) < 0\n",
+      "code": "FxEqualFields:\n    @: first\n    @: second\n    @: same 0\n    return: int\n    equalFields:\n        throws: copy(@FxThrows\\predicate)\n        FxSeqInfo\\get(first)\n        FxSeqInfo\\get(second)\n        if: length(first) != length(second)\n            return: 0\n        return: FxSequenceDifference\\find(\n            first := first;\n            second := second;\n            same := same;\n            count := length(first)\n        ) < 0\n",
       "notes_ru": "Общий цикл работает с любыми длинами и типами, используя переданный comparator. Immutable Money является обычным механизмом языка и показан в032.",
       "notes_en": "Generic loop handles arbitrary lengths and types through the supplied comparator. Immutable Money uses ordinary language machinery shown in032."
     },

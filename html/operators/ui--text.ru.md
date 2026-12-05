@@ -12,8 +12,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| microui | [Справка](../../docs/core_catalog/bindings/graphics_microui.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_microui.lm3) | Построение списков UI-команд с явным контекстом и состоянием прямоугольников. |
-| Nuklear | [Справка](../../docs/core_catalog/bindings/graphics_nuklear.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_nuklear.lm3) | Построение immediate-mode интерфейсов с явными контекстами, состоянием ввода и командами рисования. |
+| microui | [Справка](../../docs/core_catalog/bindings/graphics_microui.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L12) | Построение списков UI-команд с явным контекстом и состоянием прямоугольников. |
+| Nuklear | [Справка](../../docs/core_catalog/bindings/graphics_nuklear.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L1293) | Построение immediate-mode интерфейсов с явными контекстами, состоянием ввода и командами рисования. |
 
 <a id="purpose-text"></a>
 ## Текст, шрифты и редактирование
@@ -35,34 +35,34 @@
 | `arg2` (`ctext`), `len` | Paste заменяет выделение текстом ctext. В поставляемой реализации len используется и как число байтов при nk_utf_len, и как число кодовых точек при вставке; для ASCII эти величины совпадают. Для произвольного UTF-8 эту функцию нельзя считать имеющей согласованный договор длины. |
 | `arg2` (`text`), `total_len` | Textedit_text принимает UTF-8 текст длиной total_len байтов и пропускает его через установленный фильтр. |
 
-- [`ui\mu_input_text`](../../docs/core_catalog/bindings/graphics_microui.lm3#L1027)
-- [`ui\mu_textbox_ex`](../../docs/core_catalog/bindings/graphics_microui.lm3#L1380)
-- [`ui\mu_textbox_raw`](../../docs/core_catalog/bindings/graphics_microui.lm3#L1395)
-- [`ui\nk_edit_buffer`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L7320)
-- [`ui\nk_edit_focus`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L7335)
-- [`ui\nk_edit_string`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L7348)
-- [`ui\nk_edit_string_zero_terminated`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L7365)
-- [`ui\nk_edit_unfocus`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L7381)
-- [`ui\nk_filter_ascii`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L7503)
-- [`ui\nk_filter_binary`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L7516)
-- [`ui\nk_filter_decimal`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L7529)
-- [`ui\nk_filter_default`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L7542)
-- [`ui\nk_filter_float`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L7555)
-- [`ui\nk_filter_hex`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L7568)
-- [`ui\nk_filter_oct`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L7581)
-- [`ui\nk_strfilter`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L11216)
-- [`ui\nk_textedit_cut`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L11956)
-- [`ui\nk_textedit_delete`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L11968)
-- [`ui\nk_textedit_delete_selection`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L11982)
-- [`ui\nk_textedit_free`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L11994)
-- [`ui\nk_textedit_init`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L12006)
-- [`ui\nk_textedit_init_default`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L12020)
-- [`ui\nk_textedit_init_fixed`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L12032)
-- [`ui\nk_textedit_paste`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L12046)
-- [`ui\nk_textedit_redo`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L12060)
-- [`ui\nk_textedit_select_all`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L12072)
-- [`ui\nk_textedit_text`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L12084)
-- [`ui\nk_textedit_undo`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L12098)
+- [`ui\mu_input_text`](../../docs/core_catalog/bindings/ui.lm2#L19787)
+- [`ui\mu_textbox_ex`](../../docs/core_catalog/bindings/ui.lm2#L19813)
+- [`ui\mu_textbox_raw`](../../docs/core_catalog/bindings/ui.lm2#L19814)
+- [`ui\nk_edit_buffer`](../../docs/core_catalog/bindings/ui.lm2#L19967)
+- [`ui\nk_edit_focus`](../../docs/core_catalog/bindings/ui.lm2#L19968)
+- [`ui\nk_edit_string`](../../docs/core_catalog/bindings/ui.lm2#L19969)
+- [`ui\nk_edit_string_zero_terminated`](../../docs/core_catalog/bindings/ui.lm2#L19970)
+- [`ui\nk_edit_unfocus`](../../docs/core_catalog/bindings/ui.lm2#L19971)
+- [`ui\nk_filter_ascii`](../../docs/core_catalog/bindings/ui.lm2#L19979)
+- [`ui\nk_filter_binary`](../../docs/core_catalog/bindings/ui.lm2#L19980)
+- [`ui\nk_filter_decimal`](../../docs/core_catalog/bindings/ui.lm2#L19981)
+- [`ui\nk_filter_default`](../../docs/core_catalog/bindings/ui.lm2#L19982)
+- [`ui\nk_filter_float`](../../docs/core_catalog/bindings/ui.lm2#L19983)
+- [`ui\nk_filter_hex`](../../docs/core_catalog/bindings/ui.lm2#L19984)
+- [`ui\nk_filter_oct`](../../docs/core_catalog/bindings/ui.lm2#L19985)
+- [`ui\nk_strfilter`](../../docs/core_catalog/bindings/ui.lm2#L20245)
+- [`ui\nk_textedit_cut`](../../docs/core_catalog/bindings/ui.lm2#L20297)
+- [`ui\nk_textedit_delete`](../../docs/core_catalog/bindings/ui.lm2#L20298)
+- [`ui\nk_textedit_delete_selection`](../../docs/core_catalog/bindings/ui.lm2#L20299)
+- [`ui\nk_textedit_free`](../../docs/core_catalog/bindings/ui.lm2#L20300)
+- [`ui\nk_textedit_init`](../../docs/core_catalog/bindings/ui.lm2#L20301)
+- [`ui\nk_textedit_init_default`](../../docs/core_catalog/bindings/ui.lm2#L20302)
+- [`ui\nk_textedit_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L20303)
+- [`ui\nk_textedit_paste`](../../docs/core_catalog/bindings/ui.lm2#L20304)
+- [`ui\nk_textedit_redo`](../../docs/core_catalog/bindings/ui.lm2#L20305)
+- [`ui\nk_textedit_select_all`](../../docs/core_catalog/bindings/ui.lm2#L20306)
+- [`ui\nk_textedit_text`](../../docs/core_catalog/bindings/ui.lm2#L20307)
+- [`ui\nk_textedit_undo`](../../docs/core_catalog/bindings/ui.lm2#L20308)
 
 ### Подписи и вывод текста
 
@@ -79,30 +79,30 @@
 | `arg1`, `arg2`, `arg3`, `varargs` | Nk_labelf_colored_wrap: arg1 — контекст, arg2 — цвет, arg3 — формат, varargs — значения. |
 | `arg1`, `arg2`, `varargs` | Nk_labelf_wrap: arg1 — контекст, arg2 — формат, varargs — значения. |
 
-- [`ui\mu_label`](../../docs/core_catalog/bindings/graphics_microui.lm3#L1040)
-- [`ui\mu_text`](../../docs/core_catalog/bindings/graphics_microui.lm3#L1367)
-- [`ui\nk_label`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L8761)
-- [`ui\nk_label_colored`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L8775)
-- [`ui\nk_label_colored_wrap`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L8790)
-- [`ui\nk_label_wrap`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L8804)
-- [`ui\nk_labelf`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L8817)
-- [`ui\nk_labelf_colored`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L8832)
-- [`ui\nk_labelf_colored_wrap`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L8848)
-- [`ui\nk_labelf_wrap`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L8863)
-- [`ui\nk_labelfv`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L8877)
-- [`ui\nk_labelfv_colored`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L8892)
-- [`ui\nk_labelfv_colored_wrap`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L8908)
-- [`ui\nk_labelfv_wrap`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L8923)
-- [`ui\nk_link_label`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L9239)
-- [`ui\nk_link_label_colored`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L9253)
-- [`ui\nk_link_label_styled`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L9296)
-- [`ui\nk_link_text`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L9326)
-- [`ui\nk_link_text_colored`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L9341)
-- [`ui\nk_link_text_styled`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L9387)
-- [`ui\nk_text`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L11896)
-- [`ui\nk_text_colored`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L11911)
-- [`ui\nk_text_wrap`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L11927)
-- [`ui\nk_text_wrap_colored`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L11941)
+- [`ui\mu_label`](../../docs/core_catalog/bindings/ui.lm2#L19788)
+- [`ui\mu_text`](../../docs/core_catalog/bindings/ui.lm2#L19812)
+- [`ui\nk_label`](../../docs/core_catalog/bindings/ui.lm2#L20073)
+- [`ui\nk_label_colored`](../../docs/core_catalog/bindings/ui.lm2#L20074)
+- [`ui\nk_label_colored_wrap`](../../docs/core_catalog/bindings/ui.lm2#L20075)
+- [`ui\nk_label_wrap`](../../docs/core_catalog/bindings/ui.lm2#L20076)
+- [`ui\nk_labelf`](../../docs/core_catalog/bindings/ui.lm2#L20077)
+- [`ui\nk_labelf_colored`](../../docs/core_catalog/bindings/ui.lm2#L20078)
+- [`ui\nk_labelf_colored_wrap`](../../docs/core_catalog/bindings/ui.lm2#L20079)
+- [`ui\nk_labelf_wrap`](../../docs/core_catalog/bindings/ui.lm2#L20080)
+- [`ui\nk_labelfv`](../../docs/core_catalog/bindings/ui.lm2#L20081)
+- [`ui\nk_labelfv_colored`](../../docs/core_catalog/bindings/ui.lm2#L20082)
+- [`ui\nk_labelfv_colored_wrap`](../../docs/core_catalog/bindings/ui.lm2#L20083)
+- [`ui\nk_labelfv_wrap`](../../docs/core_catalog/bindings/ui.lm2#L20084)
+- [`ui\nk_link_label`](../../docs/core_catalog/bindings/ui.lm2#L20108)
+- [`ui\nk_link_label_colored`](../../docs/core_catalog/bindings/ui.lm2#L20109)
+- [`ui\nk_link_label_styled`](../../docs/core_catalog/bindings/ui.lm2#L20112)
+- [`ui\nk_link_text`](../../docs/core_catalog/bindings/ui.lm2#L20114)
+- [`ui\nk_link_text_colored`](../../docs/core_catalog/bindings/ui.lm2#L20115)
+- [`ui\nk_link_text_styled`](../../docs/core_catalog/bindings/ui.lm2#L20118)
+- [`ui\nk_text`](../../docs/core_catalog/bindings/ui.lm2#L20293)
+- [`ui\nk_text_colored`](../../docs/core_catalog/bindings/ui.lm2#L20294)
+- [`ui\nk_text_wrap`](../../docs/core_catalog/bindings/ui.lm2#L20295)
+- [`ui\nk_text_wrap_colored`](../../docs/core_catalog/bindings/ui.lm2#L20296)
 
 ### Кнопки и переключатели
 
@@ -115,33 +115,33 @@
 | `arg2` (`style`), `widget_alignment`, `text_alignment`, `align` | Описание стиля и отдельное выравнивание элемента и его подписи. |
 | `flags`, `value`, `active`, `active` (`is_active`), `is_active` | Check/option/select принимает текущее состояние значением и возвращает результат. Checkbox/radio/selectable получает указатель и обновляет состояние на месте. У *_flags flags — набор флагов, value — изменяемая маска. |
 
-- [`ui\nk_button_label`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L5507)
-- [`ui\nk_button_label_styled`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L5520)
-- [`ui\nk_button_text`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L5663)
-- [`ui\nk_button_text_styled`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L5677)
-- [`ui\nk_check_flags_label`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L5799)
-- [`ui\nk_check_flags_text`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L5814)
-- [`ui\nk_check_label`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L5830)
-- [`ui\nk_check_text`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L5844)
-- [`ui\nk_check_text_align`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L5859)
-- [`ui\nk_checkbox_flags_label`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L5876)
-- [`ui\nk_checkbox_flags_text`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L5891)
-- [`ui\nk_checkbox_label`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L5907)
-- [`ui\nk_checkbox_label_align`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L5921)
-- [`ui\nk_checkbox_text`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L5937)
-- [`ui\nk_checkbox_text_align`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L5952)
-- [`ui\nk_option_label`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L9788)
-- [`ui\nk_option_label_align`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L9802)
-- [`ui\nk_option_text`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L9818)
-- [`ui\nk_option_text_align`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L9833)
-- [`ui\nk_radio_label`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L10117)
-- [`ui\nk_radio_label_align`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L10131)
-- [`ui\nk_radio_text`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L10147)
-- [`ui\nk_radio_text_align`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L10162)
-- [`ui\nk_select_label`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L10520)
-- [`ui\nk_select_text`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L10568)
-- [`ui\nk_selectable_label`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L10617)
-- [`ui\nk_selectable_text`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L10665)
+- [`ui\nk_button_label`](../../docs/core_catalog/bindings/ui.lm2#L19846)
+- [`ui\nk_button_label_styled`](../../docs/core_catalog/bindings/ui.lm2#L19847)
+- [`ui\nk_button_text`](../../docs/core_catalog/bindings/ui.lm2#L19857)
+- [`ui\nk_button_text_styled`](../../docs/core_catalog/bindings/ui.lm2#L19858)
+- [`ui\nk_check_flags_label`](../../docs/core_catalog/bindings/ui.lm2#L19866)
+- [`ui\nk_check_flags_text`](../../docs/core_catalog/bindings/ui.lm2#L19867)
+- [`ui\nk_check_label`](../../docs/core_catalog/bindings/ui.lm2#L19868)
+- [`ui\nk_check_text`](../../docs/core_catalog/bindings/ui.lm2#L19869)
+- [`ui\nk_check_text_align`](../../docs/core_catalog/bindings/ui.lm2#L19870)
+- [`ui\nk_checkbox_flags_label`](../../docs/core_catalog/bindings/ui.lm2#L19871)
+- [`ui\nk_checkbox_flags_text`](../../docs/core_catalog/bindings/ui.lm2#L19872)
+- [`ui\nk_checkbox_label`](../../docs/core_catalog/bindings/ui.lm2#L19873)
+- [`ui\nk_checkbox_label_align`](../../docs/core_catalog/bindings/ui.lm2#L19874)
+- [`ui\nk_checkbox_text`](../../docs/core_catalog/bindings/ui.lm2#L19875)
+- [`ui\nk_checkbox_text_align`](../../docs/core_catalog/bindings/ui.lm2#L19876)
+- [`ui\nk_option_label`](../../docs/core_catalog/bindings/ui.lm2#L20145)
+- [`ui\nk_option_label_align`](../../docs/core_catalog/bindings/ui.lm2#L20146)
+- [`ui\nk_option_text`](../../docs/core_catalog/bindings/ui.lm2#L20147)
+- [`ui\nk_option_text_align`](../../docs/core_catalog/bindings/ui.lm2#L20148)
+- [`ui\nk_radio_label`](../../docs/core_catalog/bindings/ui.lm2#L20166)
+- [`ui\nk_radio_label_align`](../../docs/core_catalog/bindings/ui.lm2#L20167)
+- [`ui\nk_radio_text`](../../docs/core_catalog/bindings/ui.lm2#L20168)
+- [`ui\nk_radio_text_align`](../../docs/core_catalog/bindings/ui.lm2#L20169)
+- [`ui\nk_select_label`](../../docs/core_catalog/bindings/ui.lm2#L20196)
+- [`ui\nk_select_text`](../../docs/core_catalog/bindings/ui.lm2#L20199)
+- [`ui\nk_selectable_label`](../../docs/core_catalog/bindings/ui.lm2#L20202)
+- [`ui\nk_selectable_text`](../../docs/core_catalog/bindings/ui.lm2#L20205)
 
 ### Меню, popup и списки
 
@@ -155,21 +155,21 @@
 | `size`, `item_height`, `arg3` (`size`) | Высота строки и размер раскрываемого списка/меню. |
 | `alignment` (`align`), `arg2` (`flags`), `trigger_bounds`, `align`, `align` (`alignment`) | Align задаёт выравнивание текста. Contextual_begin получает flags и прямоугольник trigger_bounds, в котором открывается контекстное меню. |
 
-- [`ui\nk_combo_begin_label`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L6393)
-- [`ui\nk_combo_begin_text`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L6452)
-- [`ui\nk_combo_item_label`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L6540)
-- [`ui\nk_combo_item_text`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L6585)
-- [`ui\nk_combo_string`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L6618)
-- [`ui\nk_combobox_string`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L6688)
-- [`ui\nk_contextual_begin`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L6705)
-- [`ui\nk_contextual_close`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L6720)
-- [`ui\nk_contextual_end`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L6732)
-- [`ui\nk_contextual_item_label`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L6775)
-- [`ui\nk_contextual_item_text`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L6820)
-- [`ui\nk_menu_begin_label`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L9496)
-- [`ui\nk_menu_begin_text`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L9559)
-- [`ui\nk_menu_item_label`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L9630)
-- [`ui\nk_menu_item_text`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L9675)
+- [`ui\nk_combo_begin_label`](../../docs/core_catalog/bindings/ui.lm2#L19907)
+- [`ui\nk_combo_begin_text`](../../docs/core_catalog/bindings/ui.lm2#L19911)
+- [`ui\nk_combo_item_label`](../../docs/core_catalog/bindings/ui.lm2#L19917)
+- [`ui\nk_combo_item_text`](../../docs/core_catalog/bindings/ui.lm2#L19920)
+- [`ui\nk_combo_string`](../../docs/core_catalog/bindings/ui.lm2#L19922)
+- [`ui\nk_combobox_string`](../../docs/core_catalog/bindings/ui.lm2#L19926)
+- [`ui\nk_contextual_begin`](../../docs/core_catalog/bindings/ui.lm2#L19927)
+- [`ui\nk_contextual_close`](../../docs/core_catalog/bindings/ui.lm2#L19928)
+- [`ui\nk_contextual_end`](../../docs/core_catalog/bindings/ui.lm2#L19929)
+- [`ui\nk_contextual_item_label`](../../docs/core_catalog/bindings/ui.lm2#L19932)
+- [`ui\nk_contextual_item_text`](../../docs/core_catalog/bindings/ui.lm2#L19935)
+- [`ui\nk_menu_begin_label`](../../docs/core_catalog/bindings/ui.lm2#L20125)
+- [`ui\nk_menu_begin_text`](../../docs/core_catalog/bindings/ui.lm2#L20129)
+- [`ui\nk_menu_item_label`](../../docs/core_catalog/bindings/ui.lm2#L20134)
+- [`ui\nk_menu_item_text`](../../docs/core_catalog/bindings/ui.lm2#L20137)
 
 ### Шрифты и их метрики
 
@@ -186,30 +186,30 @@
 | `arg1` (`font`), `unicode`, `arg2` (`font`) | Find_glyph ищет кодовую точку unicode в font. Style_set/push_font получает описание шрифта интерфейса. |
 | `arg1` (`ctx`), `arg2` (`glyph`) | Контекст для выбора шрифта или ввода одного UTF-8 глифа glyph. |
 
-- [`ui\nk_font_atlas_add`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L7594)
-- [`ui\nk_font_atlas_add_compressed`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L7607)
-- [`ui\nk_font_atlas_add_compressed_base85`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L7623)
-- [`ui\nk_font_atlas_add_default`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L7638)
-- [`ui\nk_font_atlas_add_from_file`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L7652)
-- [`ui\nk_font_atlas_add_from_memory`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L7667)
-- [`ui\nk_font_atlas_bake`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L7683)
-- [`ui\nk_font_atlas_begin`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L7698)
-- [`ui\nk_font_atlas_cleanup`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L7710)
-- [`ui\nk_font_atlas_clear`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L7722)
-- [`ui\nk_font_atlas_end`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L7734)
-- [`ui\nk_font_atlas_init`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L7748)
-- [`ui\nk_font_atlas_init_custom`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L7761)
-- [`ui\nk_font_atlas_init_default`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L7775)
-- [`ui\nk_font_chinese_glyph_ranges`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L7787)
-- [`ui\nk_font_config`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L7798)
-- [`ui\nk_font_cyrillic_glyph_ranges`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L7810)
-- [`ui\nk_font_default_glyph_ranges`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L7821) — Диапазоны кодовых точек глифов для отдельных языков.
-- [`ui\nk_font_find_glyph`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L7832)
-- [`ui\nk_font_korean_glyph_ranges`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L7845)
-- [`ui\nk_input_glyph`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L8372) — Преобразовать закодированный символ Unicode в UTF-8 и добавить во внутренний текстовый буфер.
-- [`ui\nk_style_pop_font`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L11637)
-- [`ui\nk_style_push_font`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L11715)
-- [`ui\nk_style_set_font`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L11769)
+- [`ui\nk_font_atlas_add`](../../docs/core_catalog/bindings/ui.lm2#L19986)
+- [`ui\nk_font_atlas_add_compressed`](../../docs/core_catalog/bindings/ui.lm2#L19987)
+- [`ui\nk_font_atlas_add_compressed_base85`](../../docs/core_catalog/bindings/ui.lm2#L19988)
+- [`ui\nk_font_atlas_add_default`](../../docs/core_catalog/bindings/ui.lm2#L19989)
+- [`ui\nk_font_atlas_add_from_file`](../../docs/core_catalog/bindings/ui.lm2#L19990)
+- [`ui\nk_font_atlas_add_from_memory`](../../docs/core_catalog/bindings/ui.lm2#L19991)
+- [`ui\nk_font_atlas_bake`](../../docs/core_catalog/bindings/ui.lm2#L19992)
+- [`ui\nk_font_atlas_begin`](../../docs/core_catalog/bindings/ui.lm2#L19993)
+- [`ui\nk_font_atlas_cleanup`](../../docs/core_catalog/bindings/ui.lm2#L19994)
+- [`ui\nk_font_atlas_clear`](../../docs/core_catalog/bindings/ui.lm2#L19995)
+- [`ui\nk_font_atlas_end`](../../docs/core_catalog/bindings/ui.lm2#L19996)
+- [`ui\nk_font_atlas_init`](../../docs/core_catalog/bindings/ui.lm2#L19997)
+- [`ui\nk_font_atlas_init_custom`](../../docs/core_catalog/bindings/ui.lm2#L19998)
+- [`ui\nk_font_atlas_init_default`](../../docs/core_catalog/bindings/ui.lm2#L19999)
+- [`ui\nk_font_chinese_glyph_ranges`](../../docs/core_catalog/bindings/ui.lm2#L20000)
+- [`ui\nk_font_config`](../../docs/core_catalog/bindings/ui.lm2#L20001)
+- [`ui\nk_font_cyrillic_glyph_ranges`](../../docs/core_catalog/bindings/ui.lm2#L20002)
+- [`ui\nk_font_default_glyph_ranges`](../../docs/core_catalog/bindings/ui.lm2#L20003) — Диапазоны кодовых точек глифов для отдельных языков.
+- [`ui\nk_font_find_glyph`](../../docs/core_catalog/bindings/ui.lm2#L20004)
+- [`ui\nk_font_korean_glyph_ranges`](../../docs/core_catalog/bindings/ui.lm2#L20005)
+- [`ui\nk_input_glyph`](../../docs/core_catalog/bindings/ui.lm2#L20045) — Преобразовать закодированный символ Unicode в UTF-8 и добавить во внутренний текстовый буфер.
+- [`ui\nk_style_pop_font`](../../docs/core_catalog/bindings/ui.lm2#L20275)
+- [`ui\nk_style_push_font`](../../docs/core_catalog/bindings/ui.lm2#L20281)
+- [`ui\nk_style_set_font`](../../docs/core_catalog/bindings/ui.lm2#L20285)
 
 ### Текстовые буферы и преобразования
 
@@ -228,33 +228,33 @@
 
 Nk_str_len возвращает число кодовых точек, nk_str_len_char — число байтов.
 
-- [`ui\nk_str_append_str_char`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L10783)
-- [`ui\nk_str_append_text_char`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L10822)
-- [`ui\nk_str_at_char`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L10864)
-- [`ui\nk_str_at_char_const`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L10877)
-- [`ui\nk_str_at_const`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L10890)
-- [`ui\nk_str_clear`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L10920)
-- [`ui\nk_str_delete_chars`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L10932)
-- [`ui\nk_str_free`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L10960)
-- [`ui\nk_str_get`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L10972)
-- [`ui\nk_str_get_const`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L10984)
-- [`ui\nk_str_init`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L10996)
-- [`ui\nk_str_init_default`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L11010)
-- [`ui\nk_str_init_fixed`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L11022)
-- [`ui\nk_str_insert_at_char`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L11036)
-- [`ui\nk_str_insert_str_char`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L11066)
-- [`ui\nk_str_insert_text_char`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L11108)
-- [`ui\nk_str_len`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L11153)
-- [`ui\nk_str_len_char`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L11165)
-- [`ui\nk_str_remove_chars`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L11177)
-- [`ui\nk_stricmp`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L11229)
-- [`ui\nk_stricmpn`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L11242)
-- [`ui\nk_strlen`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L11256)
-- [`ui\nk_strmatch_fuzzy_string`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L11268)
-- [`ui\nk_strmatch_fuzzy_text`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L11282)
-- [`ui\nk_strtod`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L11439)
-- [`ui\nk_strtof`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L11452)
-- [`ui\nk_strtoi`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L11465)
+- [`ui\nk_str_append_str_char`](../../docs/core_catalog/bindings/ui.lm2#L20213)
+- [`ui\nk_str_append_text_char`](../../docs/core_catalog/bindings/ui.lm2#L20216)
+- [`ui\nk_str_at_char`](../../docs/core_catalog/bindings/ui.lm2#L20219)
+- [`ui\nk_str_at_char_const`](../../docs/core_catalog/bindings/ui.lm2#L20220)
+- [`ui\nk_str_at_const`](../../docs/core_catalog/bindings/ui.lm2#L20221)
+- [`ui\nk_str_clear`](../../docs/core_catalog/bindings/ui.lm2#L20223)
+- [`ui\nk_str_delete_chars`](../../docs/core_catalog/bindings/ui.lm2#L20224)
+- [`ui\nk_str_free`](../../docs/core_catalog/bindings/ui.lm2#L20226)
+- [`ui\nk_str_get`](../../docs/core_catalog/bindings/ui.lm2#L20227)
+- [`ui\nk_str_get_const`](../../docs/core_catalog/bindings/ui.lm2#L20228)
+- [`ui\nk_str_init`](../../docs/core_catalog/bindings/ui.lm2#L20229)
+- [`ui\nk_str_init_default`](../../docs/core_catalog/bindings/ui.lm2#L20230)
+- [`ui\nk_str_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L20231)
+- [`ui\nk_str_insert_at_char`](../../docs/core_catalog/bindings/ui.lm2#L20232)
+- [`ui\nk_str_insert_str_char`](../../docs/core_catalog/bindings/ui.lm2#L20234)
+- [`ui\nk_str_insert_text_char`](../../docs/core_catalog/bindings/ui.lm2#L20237)
+- [`ui\nk_str_len`](../../docs/core_catalog/bindings/ui.lm2#L20240)
+- [`ui\nk_str_len_char`](../../docs/core_catalog/bindings/ui.lm2#L20241)
+- [`ui\nk_str_remove_chars`](../../docs/core_catalog/bindings/ui.lm2#L20242)
+- [`ui\nk_stricmp`](../../docs/core_catalog/bindings/ui.lm2#L20246)
+- [`ui\nk_stricmpn`](../../docs/core_catalog/bindings/ui.lm2#L20247)
+- [`ui\nk_strlen`](../../docs/core_catalog/bindings/ui.lm2#L20248)
+- [`ui\nk_strmatch_fuzzy_string`](../../docs/core_catalog/bindings/ui.lm2#L20249)
+- [`ui\nk_strmatch_fuzzy_text`](../../docs/core_catalog/bindings/ui.lm2#L20250)
+- [`ui\nk_strtod`](../../docs/core_catalog/bindings/ui.lm2#L20259)
+- [`ui\nk_strtof`](../../docs/core_catalog/bindings/ui.lm2#L20260)
+- [`ui\nk_strtoi`](../../docs/core_catalog/bindings/ui.lm2#L20261)
 
 <a id="example-capi_de420af4d5515780"></a>
 #### Пример: `ui\nk_strlen`
@@ -265,12 +265,11 @@ Nk_str_len возвращает число кодовых точек, nk_str_len
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_graphics_nuklear\capi_de420af4d5515780(request := activeRequest)
+            return: ui\nuklear\prepared\nk_strlen(request := activeRequest)
 ```
 
 Подготовленный request содержит следующие нативные аргументы:
@@ -281,7 +280,7 @@ Examples:
 
 В проверке примера ожидается: `3`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/graphics_nuklear.help.lmx#L43) · [Тест на LMX](../../docs/core_catalog/bindings/graphics_nuklear.help.lmx#L60)
+[Пример на LMX](../../docs/core_catalog/bindings/graphics_nuklear.help.lmx#L45) · [Тест на LMX](../../docs/core_catalog/bindings/graphics_nuklear.help.lmx#L61)
 
 
 ### UTF-8 и символы
@@ -298,22 +297,22 @@ Examples:
 | `arg1` (`c`), `arg2` (`u`), `arg3` (`clen`), `arg1` (`u`), `arg2` (`c`) | Utf_decode читает до clen байтов c и записывает кодовую точку u; utf_encode получает u значением и записывает UTF-8 в c ёмкостью clen байтов. |
 | `arg1` (`str`), `byte_len` (`len`) | Utf_len читает byte_len байтов входного UTF-8 текста и возвращает число кодовых точек. |
 
-- [`ui\nk_str_append_str_runes`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L10796)
-- [`ui\nk_str_append_str_utf8`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L10809)
-- [`ui\nk_str_append_text_runes`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L10836)
-- [`ui\nk_str_append_text_utf8`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L10850)
-- [`ui\nk_str_at_rune`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L10905)
-- [`ui\nk_str_delete_runes`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L10946)
-- [`ui\nk_str_insert_at_rune`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L11051)
-- [`ui\nk_str_insert_str_runes`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L11080)
-- [`ui\nk_str_insert_str_utf8`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L11094)
-- [`ui\nk_str_insert_text_runes`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L11123)
-- [`ui\nk_str_insert_text_utf8`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L11138)
-- [`ui\nk_str_remove_runes`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L11190)
-- [`ui\nk_str_rune_at`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L11203)
-- [`ui\nk_utf_at`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L12397)
-- [`ui\nk_utf_decode`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L12413)
-- [`ui\nk_utf_encode`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L12427)
-- [`ui\nk_utf_len`](../../docs/core_catalog/bindings/graphics_nuklear.lm3#L12441)
+- [`ui\nk_str_append_str_runes`](../../docs/core_catalog/bindings/ui.lm2#L20214)
+- [`ui\nk_str_append_str_utf8`](../../docs/core_catalog/bindings/ui.lm2#L20215)
+- [`ui\nk_str_append_text_runes`](../../docs/core_catalog/bindings/ui.lm2#L20217)
+- [`ui\nk_str_append_text_utf8`](../../docs/core_catalog/bindings/ui.lm2#L20218)
+- [`ui\nk_str_at_rune`](../../docs/core_catalog/bindings/ui.lm2#L20222)
+- [`ui\nk_str_delete_runes`](../../docs/core_catalog/bindings/ui.lm2#L20225)
+- [`ui\nk_str_insert_at_rune`](../../docs/core_catalog/bindings/ui.lm2#L20233)
+- [`ui\nk_str_insert_str_runes`](../../docs/core_catalog/bindings/ui.lm2#L20235)
+- [`ui\nk_str_insert_str_utf8`](../../docs/core_catalog/bindings/ui.lm2#L20236)
+- [`ui\nk_str_insert_text_runes`](../../docs/core_catalog/bindings/ui.lm2#L20238)
+- [`ui\nk_str_insert_text_utf8`](../../docs/core_catalog/bindings/ui.lm2#L20239)
+- [`ui\nk_str_remove_runes`](../../docs/core_catalog/bindings/ui.lm2#L20243)
+- [`ui\nk_str_rune_at`](../../docs/core_catalog/bindings/ui.lm2#L20244)
+- [`ui\nk_utf_at`](../../docs/core_catalog/bindings/ui.lm2#L20328)
+- [`ui\nk_utf_decode`](../../docs/core_catalog/bindings/ui.lm2#L20329)
+- [`ui\nk_utf_encode`](../../docs/core_catalog/bindings/ui.lm2#L20330)
+- [`ui\nk_utf_len`](../../docs/core_catalog/bindings/ui.lm2#L20331)
 
 [Все группы операторов](../operators.ru.md) · [Пользовательский интерфейс](ui.ru.md)

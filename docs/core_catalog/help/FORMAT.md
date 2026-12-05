@@ -8,7 +8,9 @@ data.
 
 The root key is `C99Help_<slug>`, where `<slug>` is the exact component ID with
 characters outside `A–Z`, `a–z`, `0–9` and `_` replaced by `_`. The filename is
-`bindings/<slug>.help.lmx`, adjacent to `bindings/<slug>.lm3`.
+`bindings/<slug>.help.lmx`. Adapters share package trees in
+`bindings/<package>.lm2`; `adapterFile` selects the file containing this topic's
+operation. A component can provide operations in several package files.
 
 Ready root fields include `int: formatVersion 1` and string fields `language`,
 `component`, `revision`, `adapterFile`, `catalogFile`, `plansFile` and
@@ -76,7 +78,10 @@ and validation use the declared languages without language-specific branches.
 ### Fixture
 
 `Requirements` records native-profile restrictions and initialization/lifetime
-conditions. `Fixture.entry` identifies the exact `capi_...` entry.
+conditions. `Fixture.entry` retains the exact `capi_...` catalog ID as metadata.
+`Fixture.adapter` identifies the public callable alias, and `Fixture.call`
+records the route used by the example. Direct examples call that public alias;
+prepared examples call `package\library\prepared\method` with a `CallRequest`.
 `Fixture.argumentNN` records a native argument name and its meaning. An optional
 `valueNotation` string is explanatory fixture notation; it is not executed.
 Actual literal direct-call arguments occur in the LMX method bodies.

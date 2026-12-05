@@ -12,7 +12,7 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 1656 | 3170 | 91 |
+| LMX | 1621 | 3122 | 89 |
 | Perl | <span style="color:#176233"><u>1174</u></span> | 1745 | 55 |
 
 ## LMX
@@ -23,7 +23,6 @@
 FxSort:
     @: items
     @: compare
-    required: items compare
     return: @
     sort:
         throws: FxCallFailure FxKernelFailure FxTypeToken ReceiverIndex SequenceElement SequenceSize
@@ -83,7 +82,6 @@ FxSort:
 FxUnique:
     @: items
     @: same 0
-    required: items
     return: @
     unique:
         throws: copy(@FxThrows\predicate) SequenceElement SequenceSize

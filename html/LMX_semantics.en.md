@@ -265,7 +265,7 @@ For an executable Structure `C`, **CODE** means the selected body, and **DATA** 
 
 The working places used by an activation form a runtime **frame**. Several CODE activations can use retained DATA places under the [call model](#method-parts); neither the frame nor its current values replace the source Frame.
 
-The role also determines a modifier’s action. `const` fixes a binding, `immutable` protects a value, and `independent` cuts an outer lexical parent when constructing the value. `required` demands an initialized place; receiving `dynamic` permits an input from caller context. Their contracts are developed under [qualification](#qualification) and [runtime binding](#dynamic). The contextual name [`node`](#node-context) denotes the executing method’s lexical environment.
+The role also determines a modifier’s action. `const` fixes a binding, `immutable` protects a value, and `independent` cuts an outer lexical parent when constructing the value. `required` demands the corresponding input's explicit actual on every call; receiving `dynamic` permits an input from caller context. Their contracts are developed under [qualification](#qualification) and [runtime binding](#dynamic). The contextual name [`node`](#node-context) denotes the executing method’s lexical environment.
 
 ### 5.1. Form first, meaning second
 
@@ -362,7 +362,7 @@ The first declaration argument is consumed as NAME before lookup. An existing sa
 
 A declaration method can also check a primitive value: `int: 54554878477838734` either produces an admitted int value in an expression or fails through the ordinary failure mechanism. This differs from the NAME role of `int: x`.
 
-An omitted primitive initializer preserves typed absence. `nil: int` explicitly denotes that absence; `nil` can be used where its type is known. An omitted pointer initializer is likewise absent, while `@: p 0` is an initialized null pointer. A value may be compared with `nil` by its absence state; no numeric sentinel is introduced. `required` checks initialization under its receiving contract. An optional formal without an actual can receive permitted autofill or remain absent.
+An omitted primitive initializer preserves typed absence. `nil: int` explicitly denotes that absence; `nil` can be used where its type is known. An omitted pointer initializer is likewise absent, while `@: p 0` is an initialized null pointer. A value may be compared with `nil` by its absence state; no numeric sentinel is introduced. `required` separately checks explicit actual supply for the corresponding input in the current call. An optional formal without an actual can receive permitted autofill or remain absent.
 
 Executing an Array declaration always creates its descriptor, even when no initializer is supplied. The values of individual primitive elements may remain uninitialized. In `[]: pending` and `[]T: pending`, the extents are unspecified, so a dynamic Array is created. A declaration with fully fixed extents allocates element storage without a capacity field. Without an explicit element type, `[]` uses the bytewise storage contract introduced in [values](#values).
 
@@ -1067,7 +1067,7 @@ Checks known before effects happen first. An unknown explicit formal in `f(x := 
 
 Demanded actual expressions run once in written order. Each value is received before the next; failure stops later actuals and prevents body entry. Necessary receiving places exist before expressions that use them. The selected mapping is retained throughout execution.
 
-An argument that is supplied and admitted sets the input value, and that input's original initializer is skipped. Zero counts as a supplied value; explicit nil also differs from omission. An incompatible argument fails rather than being replaced with a default. A new place with no argument uses the selected implementation's own ready value or retained initializer. A computed initializer runs only on demand, not during graph construction or a general call-entry pass, and caller locals do not replace its value. With no initializer, the place may receive permitted dynamic autofill or remain uninitialized. Reusing active DATA preserves its established values under [the retained-DATA rule](#retained-data-frame). Input requiredness is checked during call selection; a required reached in CODE checks initialization at that point of execution.
+An argument that is supplied and admitted sets the input value, and that input's original initializer is skipped. Zero counts as a supplied value; explicit nil also differs from omission. An incompatible argument fails rather than being replaced with a default. A new place with no argument uses the selected implementation's own ready value or retained initializer. A computed initializer runs only on demand, not during graph construction or a general call-entry pass, and caller locals do not replace its value. An omitted source-graph initializer does not cancel an applicable active lexical place. A new own place with no such source may receive permitted dynamic filling; without an admitted source, it remains uninitialized. Reusing active DATA preserves its established values under [the retained-DATA rule](#retained-data-frame). Input requiredness is checked during call selection; a required reached in CODE checks initialization at that point of execution.
 
 <a id="declaration-arguments"></a>
 ### 7.7. Passing a declaration for later execution
@@ -1365,7 +1365,7 @@ An Array formal receives copied elements; a pointer formal retains a shared targ
 <a id="admission-case-7"></a>
 #### 9.2.7. Prepare call arguments
 
-Every used external name needs a source. `dynamic` permits lookup in the caller; `required` requires initialization. An omitted primitive argument with no value remains uninitialized, while an Array has a constructed descriptor. Types and used fields are checked through `satisfies` under the execution mode's rules.
+Every used external name needs a source. `dynamic` permits lookup in the caller; `required` demands explicit input supply on every call. An omitted primitive argument with no value remains uninitialized, while an Array has a constructed descriptor. Types and used fields are checked through `satisfies` under the execution mode's rules.
 
 <a id="admission-case-8"></a>
 #### 9.2.8. Pass a method as data
@@ -2387,7 +2387,7 @@ An adapter is a callable that arranges a call to another target F, for example b
 
 For unchanged positions the adapter keeps ordinary input behavior. `partial` applies it to residual positions after accepting its prefix. `flip` and permute move each declaration's policy with its type and position. Public labels belong to the adapter interface; implicit binding still uses the original candidate's names.
 
-The [ordinary precedence](#binding-autofill) remains: an explicit actual suppresses its initializer; omission preserves an own ready value or deferred default; only a visible receiving dynamic declaration permits autofill where no own initializer applies; otherwise the place remains uninitialized. Incompatible explicit values are rejected rather than replaced by defaults. Omitting an argument differs from explicitly supplying zero, nil, a null pointer, an empty Structure, or an uninitialized value. A required input without its applicable default is checked at selection and cannot be rescued by hidden autofill; a reached CODE required checks its current place.
+The [ordinary precedence](#binding-autofill) remains: an explicit actual suppresses its initializer; omission preserves an own ready value or deferred default; an empty graph record does not cancel binding to active lexical DATA. Only a visible receiving dynamic declaration permits additional filling from another caller namespace. Without an admitted source, the place remains uninitialized. Incompatible explicit values are rejected rather than replaced by defaults. Omitting an argument differs from explicitly supplying zero, nil, a null pointer, an empty Structure, or an uninitialized value. An input required checks explicit supply on every call, even with an own default or ready DATA. Reached CODE required checks the same current call's input-supply fact; initialization or binding does not replace it.
 
 Building an adapter, reflecting its signature, checking satisfies, or preparing an unused branch does not run deferred defaults. A wrapper does not read an unused optional input merely to fill a universal vector. Default origin includes lexical references, node, actual DATA, and other places of the same target activation. For F(x, y), where y's default uses x, `partial(F, prefix := (5))` preserves x=5 in that target activation even though the residual public interface no longer lists x. The factory's same-named locals are irrelevant.
 
@@ -3194,7 +3194,7 @@ The graph keeps the written modifier records. A field wrapped by `dynamic:` is r
 <a id="binding-autofill"></a>
 #### 17.3.2. Filling an own place
 
-A receiving own place uses the following priority:
+An applicable active lexical DATA place is retained first: an empty source-graph declaration does not cancel that binding. For a new own place with no such source, sources are used in this order:
 
 1. An explicit admitted actual.
 2. Its established DATA value, ready default, or retained initializer description.
@@ -3221,7 +3221,7 @@ Here `work` receives 5 in its own input place, then changes that place to 9. The
 
 The same mechanism can supply a value without an explicit actual. An active lexical DATA value needs no `dynamic` modifier. A value from another caller namespace needs receiving-side dynamic permission. For example, the graph may still contain an uninitialized `int: value`, while the active frame already holds 7 after `value := 7`. An allowed binding reads that frame value. It does not publish 7 into the graph or make a previously uninitialized graph record writable.
 
-Call selection and requiredness checks precede contextual filling. Explicit arguments directly show the called method's dependency on data.
+Input `required` demands a fresh explicit actual on every call before CODE, regardless of available defaults or bindings. Ordinary inputs need no repeated explicit supply where the same admitted lexical DATA place is already available.
 
 <a id="binding-caller-place"></a>
 #### 17.3.3. Referring to the caller's actual place
@@ -3325,11 +3325,11 @@ Worker:
     work:
         int: x 5
         if: x = 5
-            int: x
-            required: x
+            int: missing
+            int: seen missing
 ```
 
-The inner x is a new uninitialized place, so the reached check fails; the outer x remains 5. Entering an inline `if` does not create a new caller whose context can fill the inner place. With an explicit inner initializer, `int: x 9`, the check succeeds and the outer place is still unchanged.
+The name missing has no available lexical or permitted dynamic source in this example. Its new place retains the distinct `uninit:int` type; ordinary int admission rejects consumption when initializing seen. `int: missing 9` permits the use and leaves outer x at 5. This does not assert that an empty graph declaration cancels binding to an initialized active DATA place; the [frame-value example](../docs/spec/examples/dynamic_binding/008_frame_value_binding.lm3) shows such a read without an explicit actual.
 
 <a id="binding-decisions"></a>
 <a id="binding-observations"></a>
@@ -3373,34 +3373,43 @@ Both bodies have the same actual parent. Main changes the active DATA x to 9, le
 An explicit `node\x` write instead changes the source graph slot. A later independent execution, after the active DATA frame has ended, starts from its ordinary current sources. A root declaration alone creates no permanent process-global frame.
 
 <a id="required-receiver"></a>
-#### 17.3.10. Checking initialization with `required`
+#### 17.3.10. An explicit actual on every call: `required`
 
-`required` checks whether a place is initialized. An initialized zero passes this check; an uninitialized place does not.
+`required` requires **an explicitly supplied actual for the corresponding input on every call** (the author's clarification of 2026-12-05). A DATA value or computed initializer, a retained active-frame value, lexical binding, dynamic filling, and a preceding assignment do not substitute for that supply. It constrains the origin of an input in this call; it is not an initialization or truthiness check on the current value. Explicit zero satisfies the supply requirement; ordinary type and value admission still applies separately. [The author's technical excerpts](../LMX_blog/2026-12-05-required-explicit-actual.md).
 
-In a call's input description, requiredness participates in admission before CODE begins. The input needs an explicit actual, an applicable retained DATA value, or its own applicable default/initializer. Hidden dynamic autofill cannot rescue a missing required input at this selection stage.
+On an input DATA declaration, `required` is checked during the ordinary mapping of actuals to the selected target's inputs, before CODE runs. Explicit positional and named supply are equivalent. An absent actual rejects the call even when a ready default or an initialized shared DATA place exists. Every call checks its own supply afresh: an actual from a previous, nested, or suspended call does not count for the current call. DATA reuse preserves values by the ordinary rules, without turning a previous supply into the new call's actual. This check neither executes initializers nor searches for a source that could rescue an omitted required actual.
 
-In reached CODE, `required` checks the actual place at that point, after the ordinary declaration, permitted filling, or preceding assignments. It runs when reached and has no continuing effect on later writes.
+In reached CODE, `required: a` checks the same fact of explicit supply for the **current call's input**, resolved by ordinary visibility, when that line is reached. It does not check the actual of the service call to `required` itself. An assignment, reading a default, or permitted binding before this line does not substitute for supply. An omitted position fails even when its current value is initialized. An own CODE local receives no input actual of this call: its declaration, initializer, or assignment cannot satisfy `required`. Consequently `required` is not used as a local value-readiness check; there is no separate local-requiredness mode. Ordinary type admission detects invalid consumption of `uninit:T`.
+
+The forms `required: int: a`, `required: a`, and `required: a b` retain ordinary method composition and visibility. A DATA mark applies to the corresponding input; in CODE only a reached form is checked. Future local declarations and unreachable branches are not scanned ahead. A marked outer declaration does not impose hidden required actuals on every descendant that reads it as a free name. Forwarding through an ordinary adapter also follows actual supply at each call boundary; an adapter promising to preserve its source callable's contract does not replace an absent user actual with an invented value.
 
 ```lmx
 F:
-    required: int: a
+    required: int: a 5
     return: int
     f:
         return: a
 
 G:
-    int: a
+    int: a 5
     return: int
     g:
         required: a
         return: a
 ```
 
-`F\f(7)` and `G\g(7)` return 7. Without an available initializer or retained value, `F\f()` fails before CODE; `G\g()` fails at its first reached check. If G deliberately declares `dynamic: int: a`, its CODE check may see permitted caller filling. Giving either declaration a default 5 permits the corresponding empty call to return 5.
+| Separate call | Required outcome |
+| --- | --- |
+| `F\f(7)` or `F\f(a := 7)` | Returns 7: the actual is explicit |
+| `F\f(0)` | Returns 0: explicit supply is not a truthiness check |
+| `F\f()` | Refuses before CODE; default 5 does not replace the actual |
+| `G\g(7)` | Returns 7; reached `required` observes explicit supply |
+| `G\g()` | Refuses at `required`, although its own value is 5 |
+| A new `F\f()` while DATA remains active after `F\f(7)` | Refuses: this call supplied no actual |
+| `required` on an input obtained only lexically or dynamically | Refuses at the applicable DATA/CODE check point |
 
-The method can mark a declaration or check an already visible name: `required: int: a`, `required: a`, `required: a b c`, `required: int: a; int: b`, and `required(int: a; int: b)` apply the same check in written order. Several checks of one place remain separate reached operations. Written modifier records remain in the graph; execution does not create a local variable named `required`.
+Ordinary unmarked inputs remain optional. They can use explicit actuals, their own data, retained lexical places, and permitted dynamic binding. Source-graph `uninit:T` does not prove that the active frame place has no value. If no admitted value exists, consuming the distinct type `uninit:T` where T is required is rejected by ordinary type checking; blanket `required` marks are unnecessary. The common L2/L3 execution and diagnostic rules remain unchanged: this clarification adds neither a separate failure channel nor implicit checks to native L2.
 
-A declaration's requiredness acts where that declaration acts. It does not attach an extra check to every free-name read of the field, change sequential visibility, reveal a later variable, or preserve an inner name after its scope ends. Failure uses ordinary admission diagnostics or reached failure handling, according to the consuming position.
 
 <a id="call-frame-20261115"></a>
 <a id="path-reads-no-execution"></a>

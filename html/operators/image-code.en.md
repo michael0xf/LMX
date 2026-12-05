@@ -10,8 +10,8 @@ Group: `image\code`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| QR Code Generator | [Help](../../docs/core_catalog/bindings/extras_qrcodegen.help.lmx) | [Adapters](../../docs/core_catalog/bindings/extras_qrcodegen.lm3) | Generate QR symbols with caller-managed work buffers and select compact segment modes. |
-| quirc | [Help](../../docs/core_catalog/bindings/extras_quirc.help.lmx) | [Adapters](../../docs/core_catalog/bindings/extras_quirc.lm3) | Detect and decode QR symbols from grayscale image buffers owned by a quirc decoder. |
+| QR Code Generator | [Help](../../docs/core_catalog/bindings/extras_qrcodegen.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2099) | Generate QR symbols with caller-managed work buffers and select compact segment modes. |
+| quirc | [Help](../../docs/core_catalog/bindings/extras_quirc.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2416) | Detect and decode QR symbols from grayscale image buffers owned by a quirc decoder. |
 
 ## Contents
 
@@ -35,14 +35,14 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 | `qrcode`, `tempBuffer`, `dataAndTemp` | Result array and encoder work storage. For qrcodegen, size them for the largest allowed QR version. |
 | `ecl`, `boostEcl`, `minVersion`, `maxVersion`, `mask` | Error-correction level, permission to increase it, QR-version bounds and module mask. |
 
-- [`image\code\qrcodegen_encodeBinary`](../../docs/core_catalog/bindings/extras_qrcodegen.lm3#L139)
-- [`image\code\qrcodegen_encodeSegments`](../../docs/core_catalog/bindings/extras_qrcodegen.lm3#L158)
-- [`image\code\qrcodegen_encodeSegmentsAdvanced`](../../docs/core_catalog/bindings/extras_qrcodegen.lm3#L174)
-- [`image\code\qrcodegen_encodeText`](../../docs/core_catalog/bindings/extras_qrcodegen.lm3#L194)
-- [`image\code\qrcodegen_makeAlphanumeric`](../../docs/core_catalog/bindings/extras_qrcodegen.lm3#L263)
-- [`image\code\qrcodegen_makeBytes`](../../docs/core_catalog/bindings/extras_qrcodegen.lm3#L276)
-- [`image\code\qrcodegen_makeEci`](../../docs/core_catalog/bindings/extras_qrcodegen.lm3#L290)
-- [`image\code\qrcodegen_makeNumeric`](../../docs/core_catalog/bindings/extras_qrcodegen.lm3#L303)
+- [`image\code\qrcodegen_encodeBinary`](../../docs/core_catalog/bindings/image.lm2#L2646)
+- [`image\code\qrcodegen_encodeSegments`](../../docs/core_catalog/bindings/image.lm2#L2647)
+- [`image\code\qrcodegen_encodeSegmentsAdvanced`](../../docs/core_catalog/bindings/image.lm2#L2648)
+- [`image\code\qrcodegen_encodeText`](../../docs/core_catalog/bindings/image.lm2#L2649)
+- [`image\code\qrcodegen_makeAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L2654)
+- [`image\code\qrcodegen_makeBytes`](../../docs/core_catalog/bindings/image.lm2#L2655)
+- [`image\code\qrcodegen_makeEci`](../../docs/core_catalog/bindings/image.lm2#L2656)
+- [`image\code\qrcodegen_makeNumeric`](../../docs/core_catalog/bindings/image.lm2#L2657)
 
 <a id="purpose-modules"></a>
 ## Code modules and geometry
@@ -59,10 +59,10 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
 | `w`, `h` | Recognizer image dimensions. |
 | `mode`, `numChars` | Segment mode and character count used to calculate size. |
 
-- [`image\code\qrcodegen_calcSegmentBufferSize`](../../docs/core_catalog/bindings/extras_qrcodegen.lm3#L126)
-- [`image\code\qrcodegen_getModule`](../../docs/core_catalog/bindings/extras_qrcodegen.lm3#L213)
-- [`image\code\qrcodegen_getSize`](../../docs/core_catalog/bindings/extras_qrcodegen.lm3#L227)
-- [`image\code\quirc_resize`](../../docs/core_catalog/bindings/extras_quirc.lm3#L208)
+- [`image\code\qrcodegen_calcSegmentBufferSize`](../../docs/core_catalog/bindings/image.lm2#L2645)
+- [`image\code\qrcodegen_getModule`](../../docs/core_catalog/bindings/image.lm2#L2650)
+- [`image\code\qrcodegen_getSize`](../../docs/core_catalog/bindings/image.lm2#L2651)
+- [`image\code\quirc_resize`](../../docs/core_catalog/bindings/image.lm2#L2666)
 
 <a id="purpose-configuration"></a>
 ## Data and options
@@ -78,18 +78,18 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 | `text` | Text checked when selecting a QR mode. |
 | `err` | Error code to describe as text. |
 
-- [`image\code\qrcodegen_isAlphanumeric`](../../docs/core_catalog/bindings/extras_qrcodegen.lm3#L239)
-- [`image\code\qrcodegen_isNumeric`](../../docs/core_catalog/bindings/extras_qrcodegen.lm3#L251)
-- [`image\code\quirc_begin`](../../docs/core_catalog/bindings/extras_quirc.lm3#L108)
-- [`image\code\quirc_count`](../../docs/core_catalog/bindings/extras_quirc.lm3#L122)
-- [`image\code\quirc_decode`](../../docs/core_catalog/bindings/extras_quirc.lm3#L134)
-- [`image\code\quirc_destroy`](../../docs/core_catalog/bindings/extras_quirc.lm3#L147)
-- [`image\code\quirc_end`](../../docs/core_catalog/bindings/extras_quirc.lm3#L159)
-- [`image\code\quirc_extract`](../../docs/core_catalog/bindings/extras_quirc.lm3#L171)
-- [`image\code\quirc_flip`](../../docs/core_catalog/bindings/extras_quirc.lm3#L185)
-- [`image\code\quirc_new`](../../docs/core_catalog/bindings/extras_quirc.lm3#L197)
-- [`image\code\quirc_strerror`](../../docs/core_catalog/bindings/extras_quirc.lm3#L222)
-- [`image\code\quirc_version`](../../docs/core_catalog/bindings/extras_quirc.lm3#L234)
+- [`image\code\qrcodegen_isAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L2652)
+- [`image\code\qrcodegen_isNumeric`](../../docs/core_catalog/bindings/image.lm2#L2653)
+- [`image\code\quirc_begin`](../../docs/core_catalog/bindings/image.lm2#L2658)
+- [`image\code\quirc_count`](../../docs/core_catalog/bindings/image.lm2#L2659)
+- [`image\code\quirc_decode`](../../docs/core_catalog/bindings/image.lm2#L2660)
+- [`image\code\quirc_destroy`](../../docs/core_catalog/bindings/image.lm2#L2661)
+- [`image\code\quirc_end`](../../docs/core_catalog/bindings/image.lm2#L2662)
+- [`image\code\quirc_extract`](../../docs/core_catalog/bindings/image.lm2#L2663)
+- [`image\code\quirc_flip`](../../docs/core_catalog/bindings/image.lm2#L2664)
+- [`image\code\quirc_new`](../../docs/core_catalog/bindings/image.lm2#L2665)
+- [`image\code\quirc_strerror`](../../docs/core_catalog/bindings/image.lm2#L2667)
+- [`image\code\quirc_version`](../../docs/core_catalog/bindings/image.lm2#L2668)
 
 <a id="example-capi_4768e115539dce6b"></a>
 ### Example: `image\code\qrcodegen_isNumeric`
@@ -100,12 +100,11 @@ Confirm that the text 123456 can use QR numeric mode.
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_extras_qrcodegen\capi_4768e115539dce6b(request := activeRequest)
+            return: image\code\qrcodegen\prepared\qrcodegen_isNumeric(request := activeRequest)
 ```
 
 The prepared request contains these native arguments:
@@ -116,7 +115,7 @@ The prepared request contains these native arguments:
 
 The example check expects: `1`.
 
-[LMX example](../../docs/core_catalog/bindings/extras_qrcodegen.help.lmx#L43) · [LMX test](../../docs/core_catalog/bindings/extras_qrcodegen.help.lmx#L60)
+[LMX example](../../docs/core_catalog/bindings/extras_qrcodegen.help.lmx#L45) · [LMX test](../../docs/core_catalog/bindings/extras_qrcodegen.help.lmx#L61)
 
 <a id="example-capi_ec93b02db9ed6c17"></a>
 ### Example: `image\code\quirc_count`
@@ -127,12 +126,11 @@ Detect no QR grids in a uniform white 32 by 32 image.
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_extras_quirc\capi_ec93b02db9ed6c17(request := activeRequest)
+            return: image\code\quirc\prepared\quirc_count(request := activeRequest)
 ```
 
 The prepared request contains these native arguments:
@@ -147,6 +145,6 @@ Conditions of this example:
 
 The example check expects: `0`.
 
-[LMX example](../../docs/core_catalog/bindings/extras_quirc.help.lmx#L44) · [LMX test](../../docs/core_catalog/bindings/extras_quirc.help.lmx#L61)
+[LMX example](../../docs/core_catalog/bindings/extras_quirc.help.lmx#L46) · [LMX test](../../docs/core_catalog/bindings/extras_quirc.help.lmx#L62)
 
 [All operator groups](../operators.en.md)

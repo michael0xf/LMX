@@ -38,10 +38,31 @@ C++ представляет generic algorithms и явный comparator; Python
 Ниже приведён полный [канонический исходник ядра](../LMX_Fn_Receivers/src/lowerBound.lmx); fixture-alias из procedural сам по себе не является измеряемой реализацией.
 
 ```lmx
-# The complete procedural implementation is the single core definition
-# FxLowerBound in ../../../../LMX_Fn_Receivers/src/lowerBound.lmx.
-# The comparison includes that complete definition, not this alias alone.
-@: lowerBound FxLowerBound\lowerBound
+FxLowerBound:
+    @: items
+    @: needle
+    @: less
+    return: int
+    lowerBound:
+        throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqRead\read\throws) copy(@FxApply\apply\throws) copy(@FxSeqPredicate\truth\throws)
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: low 0
+        int: high length(sourceItems)
+        if: high = 0
+            return: 0
+        @: sought needle
+        @: compare less
+        while: low < high
+            int: middle low + (high - low) / 2
+            @: item FxSeqRead\read(sourceItems; middle)
+            @: flag FxApply\apply(compare; FxTwo\make(item; sought))
+            if: FxSeqPredicate\truth(flag) != 0
+                low := middle + 1
+            else:
+                high := middle
+        ---
+        return: low
 ```
 
 ## LMX — функциональный
@@ -149,7 +170,7 @@ std::size_t lowerBound(const std::vector<T>& items, const U& needle, Less less =
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 532 | 26 |
+| LMX — процедурный | 508 | 25 |
 | LMX — функциональный | 820 | 35 |
 | Python | <span style="color:#176233"><u>182</u></span> | 10 |
 | C++ | 328 | 13 |

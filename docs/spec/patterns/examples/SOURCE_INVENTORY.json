@@ -1,5 +1,5 @@
 {
-  "edition": "2026-12-02",
+  "edition": "2026-12-05",
   "files": [
     {
       "file": "SBCL_comparison/alternatives/lmx/S01_core.lm3",
@@ -456,44 +456,44 @@
       "file": "SBCL_comparison/source/implementations/lmx/SI01.lmx",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 2537,
-        "characters_with_whitespace": 3958,
-        "nonblank_lines": 127,
-        "utf8_bytes": 3958,
-        "sha256": "76fb8d9fd9ff2ffab4c3716d70b8421f4f0e55a973aa8eff150b467cc3efa837"
+        "characters": 2425,
+        "characters_with_whitespace": 3809,
+        "nonblank_lines": 122,
+        "utf8_bytes": 3809,
+        "sha256": "ee63ca3b29aa74512207fd1d8b2e14e67acfda16d8e5be3ed84b914a6ce2f87b"
       }
     },
     {
       "file": "SBCL_comparison/source/implementations/lmx/SI02.lmx",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 1499,
-        "characters_with_whitespace": 2344,
-        "nonblank_lines": 87,
-        "utf8_bytes": 2344,
-        "sha256": "5433fbbc0cd335c7e91a41ace9393f7832a28524fc2748883545ca002bed7dfc"
+        "characters": 1409,
+        "characters_with_whitespace": 2221,
+        "nonblank_lines": 82,
+        "utf8_bytes": 2221,
+        "sha256": "5f7a95f811f8782da46bb2590b1f4b3e3f399a05224a932a05952cef71801bcf"
       }
     },
     {
       "file": "SBCL_comparison/source/implementations/lmx/SI03.lmx",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 1656,
-        "characters_with_whitespace": 3170,
-        "nonblank_lines": 91,
-        "utf8_bytes": 3170,
-        "sha256": "0e1f86f0b34b6feef87186003a233d4a6537d69362a56b620b1113de9f166c46"
+        "characters": 1621,
+        "characters_with_whitespace": 3122,
+        "nonblank_lines": 89,
+        "utf8_bytes": 3122,
+        "sha256": "37185653502b4516aefaa6d23755ca9a9d605f3b2133de52d3a0c95d3c6e26de"
       }
     },
     {
       "file": "SBCL_comparison/source/implementations/lmx/SI04.lmx",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 1749,
-        "characters_with_whitespace": 2649,
-        "nonblank_lines": 62,
-        "utf8_bytes": 2649,
-        "sha256": "c66fde25f93cd77230526719965d708d086eceabccba4184319a287b6ad7fd76"
+        "characters": 1720,
+        "characters_with_whitespace": 2611,
+        "nonblank_lines": 61,
+        "utf8_bytes": 2611,
+        "sha256": "b6841a495a841b679ebbf7f33e415135b7e6c4098da8caa5a8bb93bea480b0f0"
       }
     },
     {
@@ -511,22 +511,22 @@
       "file": "SBCL_comparison/source/implementations/lmx/SI06.lmx",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 1152,
-        "characters_with_whitespace": 1641,
-        "nonblank_lines": 49,
-        "utf8_bytes": 1641,
-        "sha256": "5bb79f7b7d2c6f5a980180e7371a6a0ecd21493056a44531943e33db2121de8b"
+        "characters": 1134,
+        "characters_with_whitespace": 1617,
+        "nonblank_lines": 48,
+        "utf8_bytes": 1617,
+        "sha256": "50d59bc4c64e1cbb863f53d454329d874695e4570adeb73e9b804e6805a8ace8"
       }
     },
     {
       "file": "SBCL_comparison/source/implementations/lmx/shared_dependencies.lmx",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 15529,
-        "characters_with_whitespace": 23494,
-        "nonblank_lines": 813,
-        "utf8_bytes": 23547,
-        "sha256": "29157f26c2409f583189c7a3b3a9777291d6367fab1fd4dd4fd5378e4f565622"
+        "characters": 15206,
+        "characters_with_whitespace": 23046,
+        "nonblank_lines": 796,
+        "utf8_bytes": 23099,
+        "sha256": "b56ae601cbf8f78cea7b016163e615b742b224f23e00f01d7a87272392960dd0"
       }
     },
     {
@@ -2097,11 +2097,11 @@
       "file": "haskell_comparision/source/lmx/V03.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 317,
-        "characters_with_whitespace": 493,
+        "characters": 299,
+        "characters_with_whitespace": 473,
         "nonblank_lines": 22,
-        "utf8_bytes": 493,
-        "sha256": "1fc42673e5026eb905c7ee9842546943039d0209e2f118eade88c9db73477339"
+        "utf8_bytes": 473,
+        "sha256": "e8bd80ba43be8d3915e7b909667301159007dc009fcee5f90ae47cae69d120e4"
       },
       "compared_styles": [
         {
@@ -2287,11 +2287,11 @@
       "file": "haskell_comparision/source/lmx/procedural/V03.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 327,
-        "characters_with_whitespace": 525,
+        "characters": 309,
+        "characters_with_whitespace": 505,
         "nonblank_lines": 24,
-        "utf8_bytes": 525,
-        "sha256": "01bc10819056eb333207967392962fc1061a0878f3dd477390fb6910d6b2c1e5"
+        "utf8_bytes": 505,
+        "sha256": "a258c1fd3af2e73c6b8ef37bdbd5dd877bc96acfacbf6113e85bca86e796573c"
       },
       "compared_styles": [
         {
@@ -2316,11 +2316,11 @@
       "file": "julia_comparison/library_comparisons/JI01.lmx",
       "layer": "implementation",
       "metrics": {
-        "characters": 5356,
-        "characters_with_whitespace": 8395,
-        "nonblank_lines": 293,
-        "utf8_bytes": 8395,
-        "sha256": "314d3c1f2dccd7cd8bd958ac74efb5bf9a332cd9d1cea6ad59c36d6e6cf4c645"
+        "characters": 5074,
+        "characters_with_whitespace": 8014,
+        "nonblank_lines": 279,
+        "utf8_bytes": 8014,
+        "sha256": "6500ee271868f3ac9a0d5140831eb990a1c120ec16a1057098d0094d8a6a8504"
       }
     },
     {
@@ -2338,11 +2338,11 @@
       "file": "julia_comparison/library_comparisons/JI02.lmx",
       "layer": "implementation",
       "metrics": {
-        "characters": 3747,
-        "characters_with_whitespace": 6069,
-        "nonblank_lines": 188,
-        "utf8_bytes": 6069,
-        "sha256": "c36272665745245779f3e39d97acf084921dee95080e2c5c50095cbab8f5e48d"
+        "characters": 3645,
+        "characters_with_whitespace": 5927,
+        "nonblank_lines": 182,
+        "utf8_bytes": 5927,
+        "sha256": "67df32123986a67d9eb332184ea60f25583f1fb670e4292d0c7ac2151ed5f4e2"
       }
     },
     {
@@ -2360,11 +2360,11 @@
       "file": "julia_comparison/library_comparisons/JI03.lmx",
       "layer": "implementation",
       "metrics": {
-        "characters": 2512,
-        "characters_with_whitespace": 3684,
-        "nonblank_lines": 90,
-        "utf8_bytes": 3684,
-        "sha256": "f3347e94333eec26881d4edf1f000bfbd5dd0ac77bc934ebfad506f329f28ee9"
+        "characters": 2433,
+        "characters_with_whitespace": 3580,
+        "nonblank_lines": 87,
+        "utf8_bytes": 3580,
+        "sha256": "e87237d7ba3d66bedbb0b27091fad5e90b52b5da2c4b6bbcad65b64c76004209"
       }
     },
     {
@@ -2382,11 +2382,11 @@
       "file": "julia_comparison/library_comparisons/JI04.lmx",
       "layer": "implementation",
       "metrics": {
-        "characters": 2418,
-        "characters_with_whitespace": 4496,
-        "nonblank_lines": 134,
-        "utf8_bytes": 4496,
-        "sha256": "45a821970723c8428bd8fc296662c6a0a18233bb418fcec59a41af0d588f1235"
+        "characters": 2369,
+        "characters_with_whitespace": 4428,
+        "nonblank_lines": 131,
+        "utf8_bytes": 4428,
+        "sha256": "12aa35321a30daaf430828c48711126ce0dc309c3bb8f3a42b289b69724baa74"
       }
     },
     {
@@ -2404,11 +2404,11 @@
       "file": "julia_comparison/library_comparisons/shared_dependencies.lmx",
       "layer": "implementation",
       "metrics": {
-        "characters": 15660,
-        "characters_with_whitespace": 23449,
-        "nonblank_lines": 822,
-        "utf8_bytes": 23502,
-        "sha256": "2da01a9fcc04891cef31b14b7e432b5ccde41ed58e437352ec937dee693d121d"
+        "characters": 15256,
+        "characters_with_whitespace": 22897,
+        "nonblank_lines": 802,
+        "utf8_bytes": 22950,
+        "sha256": "f1dba02e4d31c5d99f219fd31fac76e6b1bf8325b45605e9f5bdc0d09bbf0934"
       }
     },
     {
@@ -3871,55 +3871,55 @@
       "file": "perl_comparison/library_comparisons/shared_dependencies.lmx",
       "layer": "implementation",
       "metrics": {
-        "characters": 33701,
-        "characters_with_whitespace": 50932,
-        "nonblank_lines": 1695,
-        "utf8_bytes": 50985,
-        "sha256": "31e48ea4a29ba109d18978c718bcf9cf0b7e4b0f6749f84a9d5e2b9b2bc528a6"
+        "characters": 32723,
+        "characters_with_whitespace": 49605,
+        "nonblank_lines": 1647,
+        "utf8_bytes": 49658,
+        "sha256": "e5744fb0cd8b4b13db66201981be24dfb80b81d11ac3ecc93da50d8d8194409d"
       }
     },
     {
       "file": "perl_comparison/library_comparisons/source/lmx/PI01.lmx",
       "layer": "implementation",
       "metrics": {
-        "characters": 3105,
-        "characters_with_whitespace": 4928,
-        "nonblank_lines": 167,
-        "utf8_bytes": 4928,
-        "sha256": "ebd86d302b4672fcd69c48ebea30ae827cbbce243f3026add7499dc2f4327e5c"
+        "characters": 2957,
+        "characters_with_whitespace": 4729,
+        "nonblank_lines": 160,
+        "utf8_bytes": 4729,
+        "sha256": "6bebacbe8d03d5991a5662c8859c2e7352d722af205a8c06754bbd314c416758"
       }
     },
     {
       "file": "perl_comparison/library_comparisons/source/lmx/PI02.lmx",
       "layer": "implementation",
       "metrics": {
-        "characters": 3554,
-        "characters_with_whitespace": 5275,
-        "nonblank_lines": 143,
-        "utf8_bytes": 5275,
-        "sha256": "34123781a2748b5ee57fd95f56b7bc0e1777c012aeb5ace307c96b0a1da1007b"
+        "characters": 3405,
+        "characters_with_whitespace": 5079,
+        "nonblank_lines": 137,
+        "utf8_bytes": 5079,
+        "sha256": "28c6ce5159393c040fa184e0c2441e664207a33d85bf8323c15e85141027b6fe"
       }
     },
     {
       "file": "perl_comparison/library_comparisons/source/lmx/PI03.lmx",
       "layer": "implementation",
       "metrics": {
-        "characters": 1656,
-        "characters_with_whitespace": 3170,
-        "nonblank_lines": 91,
-        "utf8_bytes": 3170,
-        "sha256": "0e1f86f0b34b6feef87186003a233d4a6537d69362a56b620b1113de9f166c46"
+        "characters": 1621,
+        "characters_with_whitespace": 3122,
+        "nonblank_lines": 89,
+        "utf8_bytes": 3122,
+        "sha256": "37185653502b4516aefaa6d23755ca9a9d605f3b2133de52d3a0c95d3c6e26de"
       }
     },
     {
       "file": "perl_comparison/library_comparisons/source/lmx/PI04.lmx",
       "layer": "implementation",
       "metrics": {
-        "characters": 762,
-        "characters_with_whitespace": 1325,
-        "nonblank_lines": 43,
-        "utf8_bytes": 1325,
-        "sha256": "cbeae8b6bbe7da488f62565efd7bd64c9b60c9e742905682c2891989369ac5c1"
+        "characters": 748,
+        "characters_with_whitespace": 1305,
+        "nonblank_lines": 42,
+        "utf8_bytes": 1305,
+        "sha256": "82bd39baeaf6d6e2ed607db6216e21511bbf4276a3eed15e95ce6788481f6f5e"
       }
     },
     {
@@ -3948,11 +3948,11 @@
       "file": "perl_comparison/library_comparisons/source/lmx/PI07.lmx",
       "layer": "implementation",
       "metrics": {
-        "characters": 8943,
-        "characters_with_whitespace": 12811,
-        "nonblank_lines": 392,
-        "utf8_bytes": 12811,
-        "sha256": "02281c9b4ec06cc5e7563cced93b52205b31415dcae0c80092da2cd384f75186"
+        "characters": 8546,
+        "characters_with_whitespace": 12275,
+        "nonblank_lines": 371,
+        "utf8_bytes": 12275,
+        "sha256": "c35e8b3519e0efe64afea2f0eacac3eb751dd68c40a228e7c9064db8efa030b2"
       }
     },
     {
@@ -4455,11 +4455,11 @@
       "file": "perl_comparison/source/lmx/P24.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 683,
-        "characters_with_whitespace": 1150,
+        "characters": 682,
+        "characters_with_whitespace": 1149,
         "nonblank_lines": 47,
-        "utf8_bytes": 1150,
-        "sha256": "e46818f071a87fe08a58e48180f0c8e2a54fe283461d16f9a8d9c958e59b2c77"
+        "utf8_bytes": 1149,
+        "sha256": "a1e03683e9414055ddf9029b1c9a38445e5c740993e7bf59525b5765ce9c02dc"
       },
       "compared_styles": [
         {
@@ -4880,11 +4880,11 @@
       "file": "perl_comparison/source/lmx/procedural/P24.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 804,
-        "characters_with_whitespace": 1324,
+        "characters": 803,
+        "characters_with_whitespace": 1323,
         "nonblank_lines": 54,
-        "utf8_bytes": 1324,
-        "sha256": "71884e5229e6806f9db7f425185f431ee6be8a7a07b36a15ddb7145c9be45533"
+        "utf8_bytes": 1323,
+        "sha256": "fc75977f5ff123c6c768f1cf23b6a65be97d0401620ac681ff442c6cc9e9d87a"
       },
       "compared_styles": [
         {

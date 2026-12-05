@@ -30,17 +30,17 @@ The main metric counts non-whitespace characters in each complete displayed prog
 
 | Pattern | LMX | Python | Java | C++ | C# | TypeScript | Go | Rust |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| State | 264 | 250 | 326 | 307 | 267 | 283 | 325 | 340 |
-| Chain of Responsibility | 305 | 297 | 549 | 361 | 461 | 437 | 441 | 434 |
-| Composite | 296 | 295 | 480 | 453 | 469 | 499 | 312 | 379 |
-| Proxy | 196 | 181 | 346 | 209 | 274 | 256 | 217 | 220 |
+| State | 273 | 250 | 326 | 307 | 267 | 283 | 325 | 340 |
+| Chain of Responsibility | 309 | 297 | 549 | 361 | 461 | 437 | 441 | 434 |
+| Composite | 301 | 295 | 480 | 453 | 469 | 499 | 312 | 379 |
+| Proxy | 198 | 181 | 346 | 209 | 274 | 256 | 217 | 220 |
 | Facade | 209 | 204 | 274 | 236 | 286 | 316 | 244 | 235 |
-| Builder | 355 | 499 | 574 | 436 | 581 | 514 | 543 | 565 |
-| Prototype | 180 | 209 | 280 | 165 | 273 | 219 | 199 | 225 |
-| Memento | 338 | 396 | 460 | 381 | 450 | 440 | 450 | 456 |
-| Bridge | 314 | 320 | 645 | 399 | 487 | 490 | 413 | 425 |
-| **Total** | **2457** | **2651** | **3934** | **2947** | **3548** | **3454** | **3144** | **3279** |
-| **Total / LMX** | 1.000× | 1.079× | 1.601× | 1.199× | 1.444× | 1.406× | 1.280× | 1.335× |
+| Builder | 360 | 499 | 574 | 436 | 581 | 514 | 543 | 565 |
+| Prototype | 181 | 209 | 280 | 165 | 273 | 219 | 199 | 225 |
+| Memento | 343 | 396 | 460 | 381 | 450 | 440 | 450 | 456 |
+| Bridge | 319 | 320 | 645 | 399 | 487 | 490 | 413 | 425 |
+| **Total** | **2493** | **2651** | **3934** | **2947** | **3548** | **3454** | **3144** | **3279** |
+| **Total / LMX** | 1.000× | 1.063× | 1.578× | 1.182× | 1.423× | 1.385× | 1.261× | 1.315× |
 
 ## 10. State
 
@@ -72,7 +72,7 @@ demo starts with MachineState.current = closed. The first call returns 0 and sel
 
 States are callable behaviors; a separate State class hierarchy is not required. Every demonstration creates a fresh MachineState and passes it explicitly to the selected behavior. Each method replaces state\current, which selects the next behavior.
 
-**LMX: 264** non-whitespace characters. [Eight-language comparison](10_state_comparison.md).
+**LMX: 273** non-whitespace characters. [Eight-language comparison](10_state_comparison.md).
 
 [Refactoring.Guru — State in Python, conceptual example](https://refactoring.guru/design-patterns/state/python/example)
 
@@ -112,7 +112,7 @@ With the default order, requests -2, 4, 3 yield 1, 2, 0. An explicit reverse ord
 
 A minimal chain of exactly two configurable handlers. The first accepting handler ends processing; if both decline, the result is 0. Arbitrary chain length, an empty chain and asynchronous handlers are outside this scenario.
 
-**LMX: 305** non-whitespace characters. [Eight-language comparison](11_chain_of_responsibility_comparison.md).
+**LMX: 309** non-whitespace characters. [Eight-language comparison](11_chain_of_responsibility_comparison.md).
 
 [Refactoring.Guru — Chain of Responsibility in Python, conceptual example](https://refactoring.guru/design-patterns/chain-of-responsibility/python/example)
 
@@ -149,7 +149,7 @@ Leaves a=2, b=3, c=5 are created; inner pairs b with c, and tree pairs a with in
 
 A finite acyclic binary tree: every internal node has exactly two children and depth is arbitrary. LMX merge copies the used graph and redirects references, rather than sharing mutable a/b/c objects. Other versions use references or borrows. The comparison covers construction and reading without later leaf changes; copying costs and tree-editing semantics are not equated.
 
-**LMX: 296** non-whitespace characters. [Eight-language comparison](12_composite_comparison.md).
+**LMX: 301** non-whitespace characters. [Eight-language comparison](12_composite_comparison.md).
 
 [Refactoring.Guru — Composite in Python, conceptual example](https://refactoring.guru/design-patterns/composite/python/example)
 
@@ -204,7 +204,7 @@ Through proxy, request(-3) returns 0 without calling real. request(7) delegates 
 
 This is a minimal protection proxy with a fixed service and a numeric admission rule. It preserves rejection and delegation; authentication, caching and a general proxy constructor are outside the scenario. The example defines the policy, not the language.
 
-**LMX: 196** non-whitespace characters. [Eight-language comparison](13_proxy_comparison.md).
+**LMX: 198** non-whitespace characters. [Eight-language comparison](13_proxy_comparison.md).
 
 [Refactoring.Guru — Proxy in Python, conceptual example](https://refactoring.guru/design-patterns/proxy/python/example)
 
@@ -274,7 +274,7 @@ After the first two steps, first has dimensions 3 and 4. Updating the workpiece 
 
 One product type, two steps, builder reuse and independent results. A separate Director and multiple product representations are outside the example. Dimensions are ordinary integers; geometric validation is not added in any language.
 
-**LMX: 355** non-whitespace characters. [Eight-language comparison](15_builder_comparison.md).
+**LMX: 360** non-whitespace characters. [Eight-language comparison](15_builder_comparison.md).
 
 [Refactoring.Guru — Builder](https://refactoring.guru/design-patterns/builder) · [Refactoring.Guru — Builder in Python](https://refactoring.guru/design-patterns/builder/python/example)
 
@@ -302,7 +302,7 @@ The DATA of original contains (7,4), while replica owns (7,9). The references no
 
 One concrete type with two scalar fields is cloned. The example does not compare deep copying of nested mutable objects, external resources or arbitrary subtype hierarchies. copy has a broader graph contract; this comparison exercises only the scenario shared by all programs.
 
-**LMX: 180** non-whitespace characters. [Eight-language comparison](16_prototype_comparison.md).
+**LMX: 181** non-whitespace characters. [Eight-language comparison](16_prototype_comparison.md).
 
 [Refactoring.Guru — Prototype](https://refactoring.guru/design-patterns/prototype) · [Refactoring.Guru — Prototype in Python](https://refactoring.guru/design-patterns/prototype/python/example)
 
@@ -365,7 +365,7 @@ The first save captures 5 and the second captures 9. set(13) changes only the cu
 
 This is a minimal Memento with a cooperative API contract: the caretaker neither reads nor changes snapshot internals. Protection against deliberate access, snapshot immutability, owner validation and history limits are not claimed for any version. State consists of one number; no external resources are copied.
 
-**LMX: 338** non-whitespace characters. [Eight-language comparison](17_memento_comparison.md).
+**LMX: 343** non-whitespace characters. [Eight-language comparison](17_memento_comparison.md).
 
 [Refactoring.Guru — Memento](https://refactoring.guru/design-patterns/memento) · [Refactoring.Guru — Memento in Python](https://refactoring.guru/design-patterns/memento/python/example)
 
@@ -404,7 +404,7 @@ At level = 4, basic/radio returns 8, basic/speaker 12, boost/speaker 15 and boos
 
 This is a functional Bridge: independently varying abstractions and implementations are functions, not mandatory class hierarchies. The demo exercises both axes, rather than only one operation with a replaceable strategy. Returned numbers model device output; no real drivers are implemented.
 
-**LMX: 314** non-whitespace characters. [Eight-language comparison](18_bridge_comparison.md).
+**LMX: 319** non-whitespace characters. [Eight-language comparison](18_bridge_comparison.md).
 
 [Refactoring.Guru — Bridge in Python, conceptual example](https://refactoring.guru/design-patterns/bridge/python/example)
 

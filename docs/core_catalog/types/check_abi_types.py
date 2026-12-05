@@ -89,7 +89,7 @@ def main():
     spec = importlib.util.spec_from_file_location("lmx_static_subset", CATALOG / "tools/check_lmx_sources.py")
     checker = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(checker)
-    static = [checker.check(p) for p in sorted(ROOT.rglob("*.lmx"))]
+    static = [checker.check(p) for p in sorted(p for p in ROOT.rglob("*") if p.suffix in {".lmx", ".lm2"})]
     errors = sum(len(r["errors"]) + len(r["unsupported"]) for r in static)
     for r in static:
         r["file"] = Path(r["file"]).relative_to(CATALOG).as_posix()
@@ -106,7 +106,7 @@ def main():
         "lmx_runtime": "NOT_RUN", "other_platform_builds": "NOT_RUN",
         "source_sha256": {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
                           for p in sorted(ROOT.rglob("*"))
-                          if p.is_file() and p.suffix in {".py", ".h", ".c", ".lmx"}},
+                          if p.is_file() and p.suffix in {".py", ".h", ".c", ".lmx", ".lm2"}},
     }
     (ROOT / "abi_verification.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps({"status": report["status"], "native_checks": [r["probe"]["checks"] for r in records],

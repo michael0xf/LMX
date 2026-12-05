@@ -10,8 +10,8 @@
       "scope": "stable nonmutating generic merge sort; three-way int comparator; fresh outer array preserving source profile and element identity; empty/singleton supported; callback failure does not modify input",
       "source_file": "src/corePerlExamples.lmx",
       "definition": "FxSort",
-      "characters": 1101,
-      "sha256": "5fd8e822852b96695d4ef795d36b63377a9f7821d0d4c84e2dfb85c55bde4fb6",
+      "characters": 1080,
+      "sha256": "52e0dd1a208fa263e9f466494c91a8f4ce3020bbdb802ca2f551bdd7b8b6d77d",
       "family": "default",
       "call": {
         "target": "FxSort\\sort",
@@ -36,9 +36,7 @@
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
-        "required": [
-          "items compare"
-        ],
+        "required": [],
         "result_declaration": "@",
         "declared_throws": [
           "FxCallFailure",
@@ -49,7 +47,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxSort:\n    @: items\n    @: compare\n    required: items compare\n    return: @"
+        "source_declaration": "FxSort:\n    @: items\n    @: compare\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -61,8 +59,8 @@
       "scope": "stable storage-preserving distinct values; optional shared equality; finite acyclic sequence recursion",
       "source_file": "src/corePerlExamples.lmx",
       "definition": "FxUnique",
-      "characters": 554,
-      "sha256": "a6bcafe9e0f9f5b18a599a9b48d34f1e36548bf43561d6bbefd095b331161715",
+      "characters": 541,
+      "sha256": "dbb95dfb0a7220defa69fb12c40d606a8de7d5177751a82be8b685ed82b7ce05",
       "family": "default",
       "call": {
         "target": "FxUnique\\unique",
@@ -87,9 +85,7 @@
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
-        "required": [
-          "items"
-        ],
+        "required": [],
         "result_declaration": "@",
         "declared_throws": [
           "FxCallFailure",
@@ -101,7 +97,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxUnique:\n    @: items\n    @: same 0\n    required: items\n    return: @"
+        "source_declaration": "FxUnique:\n    @: items\n    @: same 0\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     }

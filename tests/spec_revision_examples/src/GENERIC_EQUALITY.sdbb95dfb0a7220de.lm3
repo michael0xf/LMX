@@ -1,0 +1,31 @@
+FxUnique:
+    @: items
+    @: same 0
+    return: @
+    unique:
+        throws: copy(@FxThrows\predicate) SequenceElement SequenceSize
+        @: heldItems items
+        @: info FxSeqInfo\get(heldItems)
+        int: count length(heldItems)
+        @: result FxSeqAllocate\make(info\arrayType; count)
+        @: heldSame 0
+        if: count > 1
+            heldSame := same
+        int: used 0
+        int: i 0
+        while: i < count
+            @: item FxSeqRead\read(heldItems; i)
+            int: duplicate 0
+            int: j 0
+            while: j < used
+                @: previous FxSeqRead\read(result; j)
+                if: FxValueSame\test(previous; item; heldSame) != 0
+                    duplicate := 1
+                    break
+                j += 1
+            if: duplicate = 0
+                FxSeqStore\write(result; used; item)
+                used += 1
+            i += 1
+        sys\resize(result; used)
+        return: result

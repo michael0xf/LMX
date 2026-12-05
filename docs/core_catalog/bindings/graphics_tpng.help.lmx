@@ -4,8 +4,8 @@ C99Help_graphics_tpng:
     int: formatVersion 1
     []char: language "en"
     []char: component "graphics:tpng"
-    []char: revision "2026-11-30"
-    []char: adapterFile "graphics_tpng.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "image.lm2"
     []char: catalogFile "../catalog/graphics_tpng.lmx"
     []char: plansFile "../adapter_plans/graphics_tpng.lmx"
     []char: signaturesFile "../signatures/components/graphics_tpng.lmx"
@@ -29,7 +29,7 @@ C99Help_graphics_tpng:
             []char: operation "Отклонение восьмибайтовой нулевой сигнатуры со сбросом обеих выходных размерностей в ноль."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: request "Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture."
         []char: bridge "BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer."
         []char: observations "Observation arguments are ordinary typed LMX callables supplied by the admitted fixture. They read the real returned value or published output; the assertions themselves are implemented below in LMX."
@@ -37,6 +37,8 @@ C99Help_graphics_tpng:
     ---
     Fixture:
         []char: entry "capi_fccffc9fb2add23b"
+        []char: adapter "image\\tpng_get_rgba"
+        []char: call "image\\tpng\\prepared\\tpng_get_rgba"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         argument00:
             []char: name "rawData"
@@ -60,12 +62,11 @@ C99Help_graphics_tpng:
     Examples:
         usage:
             @BridgeData\CallRequest: request
-            required: request
             return: @BridgeData\CallResult
             run:
                 throws: BridgeLowerError
                 @BridgeData\CallRequest: activeRequest request
-                return: C99Calls_graphics_tpng\capi_fccffc9fb2add23b(request := activeRequest)
+                return: image\tpng\prepared\tpng_get_rgba(request := activeRequest)
     ---
     Tests:
         []char: file "graphics_tpng.help.lmx"
@@ -94,7 +95,6 @@ C99Help_graphics_tpng:
             @C99Help_graphics_tpng\Contracts\ObserveIsNull: observeIsNull
             @C99Help_graphics_tpng\Contracts\ObserveWidth: observeWidth
             @C99Help_graphics_tpng\Contracts\ObserveHeight: observeHeight
-            required: request observeIsNull observeWidth observeHeight
             return: int
             check:
                 throws: BridgeLowerError copy(@observeIsNull\throws) copy(@observeWidth\throws) copy(@observeHeight\throws)

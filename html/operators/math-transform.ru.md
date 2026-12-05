@@ -12,9 +12,9 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| KISS FFT | [Справка](../../docs/core_catalog/bindings/base_kissfft.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_kissfft.lm3) | Компактное FFT со смешанными основаниями. |
-| wavelib | [Справка](../../docs/core_catalog/bindings/base_wavelib.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_wavelib.lm3) | Дискретные, пакетные и непрерывные вейвлет-преобразования. |
-| PFFFT | [Справка](../../docs/core_catalog/bindings/numeric_extra_pffft.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3) | FFT одинарной и двойной точности с выровненными буферами и ограничениями размера для конкретного преобразования. |
+| KISS FFT | [Справка](../../docs/core_catalog/bindings/base_kissfft.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L53088) | Компактное FFT со смешанными основаниями. |
+| wavelib | [Справка](../../docs/core_catalog/bindings/base_wavelib.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L54210) | Дискретные, пакетные и непрерывные вейвлет-преобразования. |
+| PFFFT | [Справка](../../docs/core_catalog/bindings/numeric_extra_pffft.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L53377) | FFT одинарной и двойной точности с выровненными буферами и ограничениями размера для конкретного преобразования. |
 
 ## Содержание
 
@@ -36,69 +36,69 @@
 | `dft_a`, `dft_b`, `dft_ab`, `scaling` | Спектры двух сигналов, место для спектра их свёртки и коэффициент масштаба. |
 | `mem`, `lenmem` | Готовая память плана и её размер в байтах; запрос размера позволяет подготовить её заранее. |
 
-- [`math\transform\fft_init`](../../docs/core_catalog/bindings/base_wavelib.lm3#L791)
-- [`math\transform\fft_real_init`](../../docs/core_catalog/bindings/base_wavelib.lm3#L804)
-- [`math\transform\kfc_fft`](../../docs/core_catalog/bindings/base_kissfft.lm3#L148)
-- [`math\transform\kfc_ifft`](../../docs/core_catalog/bindings/base_kissfft.lm3#L162)
-- [`math\transform\kiss_fft`](../../docs/core_catalog/bindings/base_kissfft.lm3#L176)
-- [`math\transform\kiss_fft_alloc`](../../docs/core_catalog/bindings/base_kissfft.lm3#L190)
-- [`math\transform\kiss_fft_cleanup`](../../docs/core_catalog/bindings/base_kissfft.lm3#L133)
-- [`math\transform\kiss_fft_next_fast_size`](../../docs/core_catalog/bindings/base_kissfft.lm3#L138)
-- [`math\transform\kiss_fft_stride`](../../docs/core_catalog/bindings/base_kissfft.lm3#L205)
-- [`math\transform\kiss_fftnd`](../../docs/core_catalog/bindings/base_kissfft.lm3#L220)
-- [`math\transform\kiss_fftnd_alloc`](../../docs/core_catalog/bindings/base_kissfft.lm3#L234)
-- [`math\transform\kiss_fftndr`](../../docs/core_catalog/bindings/base_kissfft.lm3#L250)
-- [`math\transform\kiss_fftndr_alloc`](../../docs/core_catalog/bindings/base_kissfft.lm3#L264)
-- [`math\transform\kiss_fftndri`](../../docs/core_catalog/bindings/base_kissfft.lm3#L280)
-- [`math\transform\kiss_fftr`](../../docs/core_catalog/bindings/base_kissfft.lm3#L294)
-- [`math\transform\kiss_fftr_alloc`](../../docs/core_catalog/bindings/base_kissfft.lm3#L308)
-- [`math\transform\kiss_fftri`](../../docs/core_catalog/bindings/base_kissfft.lm3#L323)
-- [`math\transform\pffastconv_apply`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L422)
-- [`math\transform\pffastconv_destroy_setup`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L438)
-- [`math\transform\pffastconv_free`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L450)
-- [`math\transform\pffastconv_malloc`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L462)
-- [`math\transform\pffastconv_new_setup`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L474)
-- [`math\transform\pffastconv_simd_size`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L489)
-- [`math\transform\pffft_aligned_free`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L500)
-- [`math\transform\pffft_aligned_malloc`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L512)
-- [`math\transform\pffft_destroy_setup`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L524)
-- [`math\transform\pffft_is_power_of_two`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L536)
-- [`math\transform\pffft_is_valid_size`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L548)
-- [`math\transform\pffft_min_fft_size`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L561)
-- [`math\transform\pffft_nearest_transform_size`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L573)
-- [`math\transform\pffft_new_setup`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L587)
-- [`math\transform\pffft_next_power_of_two`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L600)
-- [`math\transform\pffft_simd_arch`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L612)
-- [`math\transform\pffft_simd_size`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L398)
-- [`math\transform\pffft_transform`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L623)
-- [`math\transform\pffft_transform_ordered`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L639)
-- [`math\transform\pffft_zconvert_zp`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L655)
-- [`math\transform\pffft_zconvolve`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L670)
-- [`math\transform\pffft_zconvolve_accumulate`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L685)
-- [`math\transform\pffft_zconvolve_no_accu`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L701)
-- [`math\transform\pffft_zconvolve_scale`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L717)
-- [`math\transform\pffft_zconvolve_zp`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L733)
-- [`math\transform\pffft_zreorder`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L748)
-- [`math\transform\pffftd_aligned_free`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L763)
-- [`math\transform\pffftd_aligned_malloc`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L775)
-- [`math\transform\pffftd_destroy_setup`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L787)
-- [`math\transform\pffftd_is_power_of_two`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L404)
-- [`math\transform\pffftd_is_valid_size`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L799)
-- [`math\transform\pffftd_min_fft_size`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L812)
-- [`math\transform\pffftd_nearest_transform_size`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L824)
-- [`math\transform\pffftd_new_setup`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L838)
-- [`math\transform\pffftd_next_power_of_two`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L412)
-- [`math\transform\pffftd_simd_arch`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L851)
-- [`math\transform\pffftd_simd_size`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L862)
-- [`math\transform\pffftd_transform`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L873)
-- [`math\transform\pffftd_transform_ordered`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L889)
-- [`math\transform\pffftd_zconvert_zp`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L905)
-- [`math\transform\pffftd_zconvolve`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L920)
-- [`math\transform\pffftd_zconvolve_accumulate`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L935)
-- [`math\transform\pffftd_zconvolve_no_accu`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L951)
-- [`math\transform\pffftd_zconvolve_scale`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L967)
-- [`math\transform\pffftd_zconvolve_zp`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L983)
-- [`math\transform\pffftd_zreorder`](../../docs/core_catalog/bindings/numeric_extra_pffft.lm3#L998)
+- [`math\transform\fft_init`](../../docs/core_catalog/bindings/math.lm2#L55584)
+- [`math\transform\fft_real_init`](../../docs/core_catalog/bindings/math.lm2#L55585)
+- [`math\transform\kfc_fft`](../../docs/core_catalog/bindings/math.lm2#L55605)
+- [`math\transform\kfc_ifft`](../../docs/core_catalog/bindings/math.lm2#L55606)
+- [`math\transform\kiss_fft`](../../docs/core_catalog/bindings/math.lm2#L55607)
+- [`math\transform\kiss_fft_alloc`](../../docs/core_catalog/bindings/math.lm2#L55608)
+- [`math\transform\kiss_fft_cleanup`](../../docs/core_catalog/bindings/math.lm2#L55609)
+- [`math\transform\kiss_fft_next_fast_size`](../../docs/core_catalog/bindings/math.lm2#L55610)
+- [`math\transform\kiss_fft_stride`](../../docs/core_catalog/bindings/math.lm2#L55611)
+- [`math\transform\kiss_fftnd`](../../docs/core_catalog/bindings/math.lm2#L55612)
+- [`math\transform\kiss_fftnd_alloc`](../../docs/core_catalog/bindings/math.lm2#L55613)
+- [`math\transform\kiss_fftndr`](../../docs/core_catalog/bindings/math.lm2#L55614)
+- [`math\transform\kiss_fftndr_alloc`](../../docs/core_catalog/bindings/math.lm2#L55615)
+- [`math\transform\kiss_fftndri`](../../docs/core_catalog/bindings/math.lm2#L55616)
+- [`math\transform\kiss_fftr`](../../docs/core_catalog/bindings/math.lm2#L55617)
+- [`math\transform\kiss_fftr_alloc`](../../docs/core_catalog/bindings/math.lm2#L55618)
+- [`math\transform\kiss_fftri`](../../docs/core_catalog/bindings/math.lm2#L55619)
+- [`math\transform\pffastconv_apply`](../../docs/core_catalog/bindings/math.lm2#L55624)
+- [`math\transform\pffastconv_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L55625)
+- [`math\transform\pffastconv_free`](../../docs/core_catalog/bindings/math.lm2#L55626)
+- [`math\transform\pffastconv_malloc`](../../docs/core_catalog/bindings/math.lm2#L55627)
+- [`math\transform\pffastconv_new_setup`](../../docs/core_catalog/bindings/math.lm2#L55628)
+- [`math\transform\pffastconv_simd_size`](../../docs/core_catalog/bindings/math.lm2#L55629)
+- [`math\transform\pffft_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L55630)
+- [`math\transform\pffft_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L55631)
+- [`math\transform\pffft_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L55632)
+- [`math\transform\pffft_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L55633)
+- [`math\transform\pffft_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L55634)
+- [`math\transform\pffft_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L55635)
+- [`math\transform\pffft_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L55636)
+- [`math\transform\pffft_new_setup`](../../docs/core_catalog/bindings/math.lm2#L55637)
+- [`math\transform\pffft_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L55638)
+- [`math\transform\pffft_simd_arch`](../../docs/core_catalog/bindings/math.lm2#L55639)
+- [`math\transform\pffft_simd_size`](../../docs/core_catalog/bindings/math.lm2#L55640)
+- [`math\transform\pffft_transform`](../../docs/core_catalog/bindings/math.lm2#L55641)
+- [`math\transform\pffft_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L55642)
+- [`math\transform\pffft_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L55643)
+- [`math\transform\pffft_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L55644)
+- [`math\transform\pffft_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L55645)
+- [`math\transform\pffft_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L55646)
+- [`math\transform\pffft_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L55647)
+- [`math\transform\pffft_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L55648)
+- [`math\transform\pffft_zreorder`](../../docs/core_catalog/bindings/math.lm2#L55649)
+- [`math\transform\pffftd_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L55650)
+- [`math\transform\pffftd_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L55651)
+- [`math\transform\pffftd_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L55652)
+- [`math\transform\pffftd_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L55653)
+- [`math\transform\pffftd_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L55654)
+- [`math\transform\pffftd_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L55655)
+- [`math\transform\pffftd_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L55656)
+- [`math\transform\pffftd_new_setup`](../../docs/core_catalog/bindings/math.lm2#L55657)
+- [`math\transform\pffftd_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L55658)
+- [`math\transform\pffftd_simd_arch`](../../docs/core_catalog/bindings/math.lm2#L55659)
+- [`math\transform\pffftd_simd_size`](../../docs/core_catalog/bindings/math.lm2#L55660)
+- [`math\transform\pffftd_transform`](../../docs/core_catalog/bindings/math.lm2#L55661)
+- [`math\transform\pffftd_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L55662)
+- [`math\transform\pffftd_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L55663)
+- [`math\transform\pffftd_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L55664)
+- [`math\transform\pffftd_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L55665)
+- [`math\transform\pffftd_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L55666)
+- [`math\transform\pffftd_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L55667)
+- [`math\transform\pffftd_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L55668)
+- [`math\transform\pffftd_zreorder`](../../docs/core_catalog/bindings/math.lm2#L55669)
 
 <a id="example-capi_4488a19c73e22051"></a>
 ### Пример: `math\transform\kiss_fft_next_fast_size`
@@ -111,7 +111,7 @@ Examples:
         int: n 17
         return: int
         run:
-            return: C99Direct_capi_4488a19c73e22051\invoke(n := n)
+            return: math\transform\kiss_fft_next_fast_size(n := n)
 ```
 
 В CODE этот пример можно вызвать с конкретными аргументами:
@@ -126,7 +126,7 @@ C99Help_base_kissfft\Examples\usage\run(30)
 
 В проверке примера ожидается: `18`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/base_kissfft.help.lmx#L39) · [Тест на LMX](../../docs/core_catalog/bindings/base_kissfft.help.lmx#L53)
+[Пример на LMX](../../docs/core_catalog/bindings/base_kissfft.help.lmx#L41) · [Тест на LMX](../../docs/core_catalog/bindings/base_kissfft.help.lmx#L55)
 
 
 <a id="example-capi_59749e9a3e6b7a49"></a>
@@ -138,12 +138,11 @@ C99Help_base_kissfft\Examples\usage\run(30)
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_numeric_extra_pffft\capi_59749e9a3e6b7a49(request := activeRequest)
+            return: math\transform\pffft\prepared\pffft_next_power_of_two(request := activeRequest)
 ```
 
 Подготовленный request содержит следующие нативные аргументы:
@@ -158,7 +157,7 @@ Examples:
 
 В проверке примера ожидается: `32`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/numeric_extra_pffft.help.lmx#L45) · [Тест на LMX](../../docs/core_catalog/bindings/numeric_extra_pffft.help.lmx#L62)
+[Пример на LMX](../../docs/core_catalog/bindings/numeric_extra_pffft.help.lmx#L47) · [Тест на LMX](../../docs/core_catalog/bindings/numeric_extra_pffft.help.lmx#L63)
 
 
 <a id="purpose-wavelets"></a>
@@ -172,27 +171,27 @@ Examples:
 | `ext`, `extension`, `dwtop` | Способ продолжения границ и вариант вычисления DWT. |
 | `dt`, `s0`, `dj` | Шаг исходного сигнала, начальный масштаб и шаг по масштабам CWT. |
 
-- [`math\transform\cwt`](../../docs/core_catalog/bindings/base_wavelib.lm3#L645)
-- [`math\transform\cwt_free`](../../docs/core_catalog/bindings/base_wavelib.lm3#L658)
-- [`math\transform\cwt_init`](../../docs/core_catalog/bindings/base_wavelib.lm3#L670)
-- [`math\transform\cwt_summary`](../../docs/core_catalog/bindings/base_wavelib.lm3#L686)
-- [`math\transform\dwt`](../../docs/core_catalog/bindings/base_wavelib.lm3#L765)
-- [`math\transform\dwt2`](../../docs/core_catalog/bindings/base_wavelib.lm3#L778)
-- [`math\transform\getCWTScaleLength`](../../docs/core_catalog/bindings/base_wavelib.lm3#L622)
-- [`math\transform\getDWTRecCoeff`](../../docs/core_catalog/bindings/base_wavelib.lm3#L846)
-- [`math\transform\icwt`](../../docs/core_catalog/bindings/base_wavelib.lm3#L953)
-- [`math\transform\idwt`](../../docs/core_catalog/bindings/base_wavelib.lm3#L979)
-- [`math\transform\idwt2`](../../docs/core_catalog/bindings/base_wavelib.lm3#L992)
-- [`math\transform\imodwt`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1006)
-- [`math\transform\imodwt2`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1019)
-- [`math\transform\modwt`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1073)
-- [`math\transform\modwt2`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1086)
-- [`math\transform\modwtshrink`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1099)
-- [`math\transform\setCWTPadding`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1118)
-- [`math\transform\setCWTScaleVector`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1131)
-- [`math\transform\setCWTScales`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1147)
-- [`math\transform\setDWT2Extension`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1190)
-- [`math\transform\setDWTExtension`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1203)
+- [`math\transform\cwt`](../../docs/core_catalog/bindings/math.lm2#L55573)
+- [`math\transform\cwt_free`](../../docs/core_catalog/bindings/math.lm2#L55574)
+- [`math\transform\cwt_init`](../../docs/core_catalog/bindings/math.lm2#L55575)
+- [`math\transform\cwt_summary`](../../docs/core_catalog/bindings/math.lm2#L55576)
+- [`math\transform\dwt`](../../docs/core_catalog/bindings/math.lm2#L55582)
+- [`math\transform\dwt2`](../../docs/core_catalog/bindings/math.lm2#L55583)
+- [`math\transform\getCWTScaleLength`](../../docs/core_catalog/bindings/math.lm2#L55586)
+- [`math\transform\getDWTRecCoeff`](../../docs/core_catalog/bindings/math.lm2#L55589)
+- [`math\transform\icwt`](../../docs/core_catalog/bindings/math.lm2#L55596)
+- [`math\transform\idwt`](../../docs/core_catalog/bindings/math.lm2#L55598)
+- [`math\transform\idwt2`](../../docs/core_catalog/bindings/math.lm2#L55599)
+- [`math\transform\imodwt`](../../docs/core_catalog/bindings/math.lm2#L55600)
+- [`math\transform\imodwt2`](../../docs/core_catalog/bindings/math.lm2#L55601)
+- [`math\transform\modwt`](../../docs/core_catalog/bindings/math.lm2#L55621)
+- [`math\transform\modwt2`](../../docs/core_catalog/bindings/math.lm2#L55622)
+- [`math\transform\modwtshrink`](../../docs/core_catalog/bindings/math.lm2#L55623)
+- [`math\transform\setCWTPadding`](../../docs/core_catalog/bindings/math.lm2#L55670)
+- [`math\transform\setCWTScaleVector`](../../docs/core_catalog/bindings/math.lm2#L55671)
+- [`math\transform\setCWTScales`](../../docs/core_catalog/bindings/math.lm2#L55672)
+- [`math\transform\setDWT2Extension`](../../docs/core_catalog/bindings/math.lm2#L55675)
+- [`math\transform\setDWTExtension`](../../docs/core_catalog/bindings/math.lm2#L55676)
 
 <a id="example-capi_083f8084ae837c48"></a>
 ### Пример: `math\transform\getCWTScaleLength`
@@ -205,7 +204,7 @@ Examples:
         int: N 8
         return: int
         run:
-            return: C99Direct_capi_083f8084ae837c48\invoke(N := N)
+            return: math\transform\getCWTScaleLength(N := N)
 ```
 
 В CODE этот пример можно вызвать с конкретными аргументами:
@@ -219,7 +218,7 @@ C99Help_base_wavelib\Examples\usage\run(8)
 
 В проверке примера ожидается: `4`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/base_wavelib.help.lmx#L39) · [Тест на LMX](../../docs/core_catalog/bindings/base_wavelib.help.lmx#L53)
+[Пример на LMX](../../docs/core_catalog/bindings/base_wavelib.help.lmx#L41) · [Тест на LMX](../../docs/core_catalog/bindings/base_wavelib.help.lmx#L55)
 
 
 <a id="purpose-plans"></a>
@@ -234,52 +233,52 @@ C99Help_base_wavelib\Examples\usage\run(8)
 | `inp`, `signal`, `X`, `Y`, `wavecoeffs`, `coeffs`, `rows` | Сигнал или матрица входных данных и коэффициенты; `rows` задаёт число строк двумерного случая. |
 | `denoised`, `thresh`, `level` | Выходной сигнал после удаления шума, способ порога и выбранный уровень. |
 
-- [`math\transform\conv_init`](../../docs/core_catalog/bindings/base_wavelib.lm3#L632)
-- [`math\transform\denoise`](../../docs/core_catalog/bindings/base_wavelib.lm3#L698)
-- [`math\transform\denoise_free`](../../docs/core_catalog/bindings/base_wavelib.lm3#L712)
-- [`math\transform\denoise_init`](../../docs/core_catalog/bindings/base_wavelib.lm3#L724)
-- [`math\transform\dispWT2Coeffs`](../../docs/core_catalog/bindings/base_wavelib.lm3#L738)
-- [`math\transform\dwpt`](../../docs/core_catalog/bindings/base_wavelib.lm3#L752)
-- [`math\transform\getDWPTCoeffs`](../../docs/core_catalog/bindings/base_wavelib.lm3#L817)
-- [`math\transform\getDWPTNodelength`](../../docs/core_catalog/bindings/base_wavelib.lm3#L833)
-- [`math\transform\getDWTmra`](../../docs/core_catalog/bindings/base_wavelib.lm3#L868)
-- [`math\transform\getMODWTmra`](../../docs/core_catalog/bindings/base_wavelib.lm3#L881)
-- [`math\transform\getSWTmra`](../../docs/core_catalog/bindings/base_wavelib.lm3#L894)
-- [`math\transform\getWT2Coeffs`](../../docs/core_catalog/bindings/base_wavelib.lm3#L907)
-- [`math\transform\getWTREECoeffs`](../../docs/core_catalog/bindings/base_wavelib.lm3#L924)
-- [`math\transform\getWTREENodelength`](../../docs/core_catalog/bindings/base_wavelib.lm3#L940)
-- [`math\transform\idwpt`](../../docs/core_catalog/bindings/base_wavelib.lm3#L966)
-- [`math\transform\iswt`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1033)
-- [`math\transform\iswt2`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1046)
-- [`math\transform\kfc_cleanup`](../../docs/core_catalog/bindings/base_kissfft.lm3#L128)
-- [`math\transform\mad`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1060)
-- [`math\transform\setDWPTEntropy`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1163)
-- [`math\transform\setDWPTExtension`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1177)
-- [`math\transform\setDenoiseMethod`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1216)
-- [`math\transform\setDenoiseParameters`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1229)
-- [`math\transform\setDenoiseWTExtension`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1243)
-- [`math\transform\setDenoiseWTMethod`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1256)
-- [`math\transform\setWTConv`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1269)
-- [`math\transform\setWTREEExtension`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1282)
-- [`math\transform\sureshrink`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1295)
-- [`math\transform\swt`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1315)
-- [`math\transform\swt2`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1328)
-- [`math\transform\visushrink`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1341)
-- [`math\transform\wave_free`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1361)
-- [`math\transform\wave_init`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1373)
-- [`math\transform\wave_summary`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1385)
-- [`math\transform\wpt_free`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1397)
-- [`math\transform\wpt_init`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1409)
-- [`math\transform\wpt_summary`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1423)
-- [`math\transform\wt2_free`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1435)
-- [`math\transform\wt2_init`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1447)
-- [`math\transform\wt2_summary`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1463)
-- [`math\transform\wt_free`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1475)
-- [`math\transform\wt_init`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1487)
-- [`math\transform\wt_summary`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1502)
-- [`math\transform\wtree`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1514)
-- [`math\transform\wtree_free`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1527)
-- [`math\transform\wtree_init`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1539)
-- [`math\transform\wtree_summary`](../../docs/core_catalog/bindings/base_wavelib.lm3#L1553)
+- [`math\transform\conv_init`](../../docs/core_catalog/bindings/math.lm2#L55572)
+- [`math\transform\denoise`](../../docs/core_catalog/bindings/math.lm2#L55577)
+- [`math\transform\denoise_free`](../../docs/core_catalog/bindings/math.lm2#L55578)
+- [`math\transform\denoise_init`](../../docs/core_catalog/bindings/math.lm2#L55579)
+- [`math\transform\dispWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L55580)
+- [`math\transform\dwpt`](../../docs/core_catalog/bindings/math.lm2#L55581)
+- [`math\transform\getDWPTCoeffs`](../../docs/core_catalog/bindings/math.lm2#L55587)
+- [`math\transform\getDWPTNodelength`](../../docs/core_catalog/bindings/math.lm2#L55588)
+- [`math\transform\getDWTmra`](../../docs/core_catalog/bindings/math.lm2#L55590)
+- [`math\transform\getMODWTmra`](../../docs/core_catalog/bindings/math.lm2#L55591)
+- [`math\transform\getSWTmra`](../../docs/core_catalog/bindings/math.lm2#L55592)
+- [`math\transform\getWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L55593)
+- [`math\transform\getWTREECoeffs`](../../docs/core_catalog/bindings/math.lm2#L55594)
+- [`math\transform\getWTREENodelength`](../../docs/core_catalog/bindings/math.lm2#L55595)
+- [`math\transform\idwpt`](../../docs/core_catalog/bindings/math.lm2#L55597)
+- [`math\transform\iswt`](../../docs/core_catalog/bindings/math.lm2#L55602)
+- [`math\transform\iswt2`](../../docs/core_catalog/bindings/math.lm2#L55603)
+- [`math\transform\kfc_cleanup`](../../docs/core_catalog/bindings/math.lm2#L55604)
+- [`math\transform\mad`](../../docs/core_catalog/bindings/math.lm2#L55620)
+- [`math\transform\setDWPTEntropy`](../../docs/core_catalog/bindings/math.lm2#L55673)
+- [`math\transform\setDWPTExtension`](../../docs/core_catalog/bindings/math.lm2#L55674)
+- [`math\transform\setDenoiseMethod`](../../docs/core_catalog/bindings/math.lm2#L55677)
+- [`math\transform\setDenoiseParameters`](../../docs/core_catalog/bindings/math.lm2#L55678)
+- [`math\transform\setDenoiseWTExtension`](../../docs/core_catalog/bindings/math.lm2#L55679)
+- [`math\transform\setDenoiseWTMethod`](../../docs/core_catalog/bindings/math.lm2#L55680)
+- [`math\transform\setWTConv`](../../docs/core_catalog/bindings/math.lm2#L55681)
+- [`math\transform\setWTREEExtension`](../../docs/core_catalog/bindings/math.lm2#L55682)
+- [`math\transform\sureshrink`](../../docs/core_catalog/bindings/math.lm2#L55683)
+- [`math\transform\swt`](../../docs/core_catalog/bindings/math.lm2#L55684)
+- [`math\transform\swt2`](../../docs/core_catalog/bindings/math.lm2#L55685)
+- [`math\transform\visushrink`](../../docs/core_catalog/bindings/math.lm2#L55686)
+- [`math\transform\wave_free`](../../docs/core_catalog/bindings/math.lm2#L55687)
+- [`math\transform\wave_init`](../../docs/core_catalog/bindings/math.lm2#L55688)
+- [`math\transform\wave_summary`](../../docs/core_catalog/bindings/math.lm2#L55689)
+- [`math\transform\wpt_free`](../../docs/core_catalog/bindings/math.lm2#L55690)
+- [`math\transform\wpt_init`](../../docs/core_catalog/bindings/math.lm2#L55691)
+- [`math\transform\wpt_summary`](../../docs/core_catalog/bindings/math.lm2#L55692)
+- [`math\transform\wt2_free`](../../docs/core_catalog/bindings/math.lm2#L55693)
+- [`math\transform\wt2_init`](../../docs/core_catalog/bindings/math.lm2#L55694)
+- [`math\transform\wt2_summary`](../../docs/core_catalog/bindings/math.lm2#L55695)
+- [`math\transform\wt_free`](../../docs/core_catalog/bindings/math.lm2#L55696)
+- [`math\transform\wt_init`](../../docs/core_catalog/bindings/math.lm2#L55697)
+- [`math\transform\wt_summary`](../../docs/core_catalog/bindings/math.lm2#L55698)
+- [`math\transform\wtree`](../../docs/core_catalog/bindings/math.lm2#L55699)
+- [`math\transform\wtree_free`](../../docs/core_catalog/bindings/math.lm2#L55700)
+- [`math\transform\wtree_init`](../../docs/core_catalog/bindings/math.lm2#L55701)
+- [`math\transform\wtree_summary`](../../docs/core_catalog/bindings/math.lm2#L55702)
 
 [Все группы операторов](../operators.ru.md)

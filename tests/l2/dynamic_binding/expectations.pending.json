@@ -1,15 +1,15 @@
 {
-  "revision": "2026-12-02",
+  "revision": "2026-12-05",
   "kind": "pending_semantic_expectations_not_runner_configuration",
   "production_parser": "NOT_RUN",
   "production_translator": "NOT_RUN",
   "production_runtime": "NOT_RUN",
-  "canonical_examples": 10,
-  "runtime_observations": 18,
-  "negative_runtime_observations": 2,
+  "canonical_examples": 12,
+  "runtime_observations": 22,
+  "negative_runtime_observations": 3,
   "parser_inputs": "tests/parser/current/dynamic_binding/pending.json",
   "source_of_rules": "docs/spec/LMX_dynamic_binding_revision_2026-11-29.md",
-  "execution_rule": "The ten mirrored sources are DATA fragments, not complete launch programs. An already running ordinary R0 or reached handler obtains the described data and dependencies through the normal mechanisms and makes the exact ordinary LMX calls listed here. Metadata entrypoint does not authorize skipping root startup, inventing Main/host entry, or introducing a loader/parser/binder model. Use the existing production pipeline. The four revised L2 fixtures select the current structural DATA/CODE sources and their explicit ordinary CODE calls after normal R0/setup. Removed source identities are retained only under retired_origin. Production observation remains NOT_RUN.",
+  "execution_rule": "The twelve mirrored sources are DATA fragments, not complete launch programs. An already running ordinary R0 or reached handler obtains the described data and dependencies through the normal mechanisms and makes the exact ordinary LMX calls listed here. Metadata entrypoint does not authorize skipping root startup, inventing Main/host entry, or introducing a loader/parser/binder model. Use the existing production pipeline. The four revised L2 fixtures select the current structural DATA/CODE sources and their explicit ordinary CODE calls after normal R0/setup. Removed source identities are retained only under retired_origin. Production observation remains NOT_RUN.",
   "runtime_modes_required": [
     "interpreter",
     "native",
@@ -267,17 +267,17 @@
       "entrypoint": "RunUnmarkedMissing\\run()",
       "inputs": [],
       "expected": {
-        "diagnostic": "ordinary reached required refuses uninit:int"
+        "diagnostic": "uninit:int is not admitted as int"
       },
       "negative": true,
-      "note": "Отрицательный случай: x остаётся uninit:int и reached CODE required отказывает. Caller x=21 не спасает обычный вход. Конкретное имя диагностики не выдумывается; это требование к поведению нового договора.",
+      "note": "Обычный пустой вход не получает одноимённый caller local. Возврат требует int, поэтому отдельный тип uninit:int отвергается обычным допуском; required не используется.",
       "canonical_source": "docs/spec/examples/dynamic_binding/006_unmarked_missing.lm3",
       "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
       "result_kind": "ordinary_refusal",
-      "source_sha256": "f71f4a50cbf70c754fdce2dcf0c728ad56d311c158ffc0ef5f51d35a7ffba5cd",
-      "observation_revision_id": "dynamic_binding__006_unmarked_missing.v5.f71f4a50cbf7"
+      "source_sha256": "ee93036409ef3b6cb7ca21fcf227d7db13539e6228d7c64b60560f617ca4334a",
+      "observation_revision_id": "dynamic_binding__006_unmarked_missing.20261205.ee93036409ef"
     },
     {
       "id": "dynamic_binding__007_source_write_permission_01",
@@ -465,8 +465,8 @@
           "implementation": "REQUIRE_IMPLEMENTATION"
         }
       ],
-      "source_sha256": "8da52458fbd09eba474ca6efdfa8f79e2573f09626d1977c216de16d970ec619",
-      "observation_revision_id": "array_expressions__008_matrix_bridge_models__1.v5.8da52458fbd0"
+      "source_sha256": "f059ab7e48e14dd0f5095ad84e9daa5aa852be6d76dba09ea29defdd6b72165d",
+      "observation_revision_id": "array_expressions__008_matrix_bridge_models__1.20261205.f059ab7e48e1"
     },
     {
       "id": "array_expressions__008_matrix_bridge_models__2",
@@ -505,8 +505,8 @@
       ],
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
-      "source_sha256": "8da52458fbd09eba474ca6efdfa8f79e2573f09626d1977c216de16d970ec619",
-      "observation_revision_id": "array_expressions__008_matrix_bridge_models__2.v5.8da52458fbd0"
+      "source_sha256": "f059ab7e48e14dd0f5095ad84e9daa5aa852be6d76dba09ea29defdd6b72165d",
+      "observation_revision_id": "array_expressions__008_matrix_bridge_models__2.20261205.f059ab7e48e1"
     },
     {
       "id": "array_expressions__008_matrix_bridge_models__3",
@@ -547,8 +547,84 @@
       ],
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
-      "source_sha256": "8da52458fbd09eba474ca6efdfa8f79e2573f09626d1977c216de16d970ec619",
-      "observation_revision_id": "array_expressions__008_matrix_bridge_models__3.v5.8da52458fbd0"
+      "source_sha256": "f059ab7e48e14dd0f5095ad84e9daa5aa852be6d76dba09ea29defdd6b72165d",
+      "observation_revision_id": "array_expressions__008_matrix_bridge_models__3.20261205.f059ab7e48e1"
+    },
+    {
+      "id": "dynamic_binding__008_frame_value_binding_01",
+      "source": "tests/parser/current/dynamic_binding/008_frame_value_binding.lmx",
+      "title": "Неявный и явный actual используют значение кадра",
+      "entrypoint": "FrameValueCaller\\run()",
+      "inputs": [],
+      "expected": {
+        "value": 77
+      },
+      "negative": false,
+      "note": "Обычное int:value без инициализатора получает 7 только в кадре. Reader с принимающим dynamic получает 7 без actual, затем явная передача даёт 7. Исходные записи обоих value остаются uninit; ordinary type admission достигается внутри CODE читателя.",
+      "canonical_source": "docs/spec/examples/dynamic_binding/008_frame_value_binding.lm3",
+      "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
+      "production_parser": "NOT_RUN",
+      "production_runtime": "NOT_RUN",
+      "result_kind": "value",
+      "source_sha256": "d03663a33d2d6ddee58ac8e8d7de2b62141bcb03c76974aa09dbda8002107334",
+      "observation_revision_id": "dynamic_binding__008_frame_value_binding_01.20261205.d03663a33d2d"
+    },
+    {
+      "id": "dynamic_binding__008_frame_value_binding_02",
+      "source": "tests/parser/current/dynamic_binding/008_frame_value_binding.lmx",
+      "title": "Лексический общий DATA не требует dynamic",
+      "entrypoint": "LexicalFrameValue\\run()",
+      "inputs": [],
+      "expected": {
+        "value": 7
+      },
+      "negative": false,
+      "note": "read и run используют активный DATA LexicalFrameValue. После value:=7 read() читает готовое кадровое значение без actual и без dynamic; исходный граф по-прежнему uninit.",
+      "canonical_source": "docs/spec/examples/dynamic_binding/008_frame_value_binding.lm3",
+      "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
+      "production_parser": "NOT_RUN",
+      "production_runtime": "NOT_RUN",
+      "result_kind": "value",
+      "source_sha256": "d03663a33d2d6ddee58ac8e8d7de2b62141bcb03c76974aa09dbda8002107334",
+      "observation_revision_id": "dynamic_binding__008_frame_value_binding_02.20261205.d03663a33d2d"
+    },
+    {
+      "id": "dynamic_binding__008_frame_value_binding_03",
+      "source": "tests/parser/current/dynamic_binding/008_frame_value_binding.lmx",
+      "title": "Проверка двух способов передачи на LMX",
+      "entrypoint": "BindingChecks\\check()",
+      "inputs": [],
+      "expected": {
+        "value": 1
+      },
+      "negative": false,
+      "note": "Тело check действительно вызывает оба примера и сравнивает 77 и 7, возвращая 0 при несовпадении и 1 после обеих проверок.",
+      "canonical_source": "docs/spec/examples/dynamic_binding/008_frame_value_binding.lm3",
+      "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
+      "production_parser": "NOT_RUN",
+      "production_runtime": "NOT_RUN",
+      "result_kind": "value",
+      "source_sha256": "d03663a33d2d6ddee58ac8e8d7de2b62141bcb03c76974aa09dbda8002107334",
+      "observation_revision_id": "dynamic_binding__008_frame_value_binding_03.20261205.d03663a33d2d"
+    },
+    {
+      "id": "dynamic_binding__009_uninit_graph_write_rejected",
+      "source": "tests/parser/current/dynamic_binding/009_uninit_graph_write_rejected.lmx",
+      "title": "Изменение кадра не создаёт payload исходного графа",
+      "entrypoint": "UninitializedGraphTarget\\refused()",
+      "inputs": [],
+      "expected": {
+        "diagnostic": "ordinary refusal: write to an uninitialized clean-graph field has no value payload"
+      },
+      "negative": true,
+      "note": "Кадровое value:=7 допустимо; следующий явный графовый store отклоняется транслятором/интерпретатором. Это не отказ P0, не crash и не timeout. Форма оставлена отрицательным примером, без инициализации исходного value нулём.",
+      "canonical_source": "docs/spec/examples/dynamic_binding/009_uninit_graph_write_rejected.lm3",
+      "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
+      "production_parser": "NOT_RUN",
+      "production_runtime": "NOT_RUN",
+      "result_kind": "ordinary_refusal",
+      "source_sha256": "facaf4acce4e42a9553da87f819baff1edc49c2d7631809d2d9b53a0a952175e",
+      "observation_revision_id": "dynamic_binding__009_uninit_graph_write_rejected.20261205.facaf4acce4e"
     }
   ],
   "revised_l2_fixtures": [

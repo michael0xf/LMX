@@ -16,7 +16,6 @@ Generic unique линейно ищет в уже принятой части и 
 FxSort:
     @: items
     @: compare
-    required: items compare
     return: @
     sort:
         throws: FxCallFailure FxKernelFailure FxTypeToken ReceiverIndex SequenceElement SequenceSize
@@ -76,7 +75,6 @@ FxSort:
 FxUnique:
     @: items
     @: same 0
-    required: items
     return: @
     unique:
         throws: copy(@FxThrows\predicate) SequenceElement SequenceSize
@@ -161,7 +159,7 @@ FxUnique:
 
 | Язык | Без пробельных | Непустые строки | Все Unicode-символы |
 | --- | ---: | ---: | ---: |
-| LMX | 1656 | 91 | 3170 |
+| LMX | 1621 | 89 | 3122 |
 | Common Lisp | 1218 | 43 | 1845 |
 
 Это размеры первичных тел, а не замер производительности. [Общие LMX определения](../source/implementations/lmx/shared_dependencies.lmx), [Common Lisp runtime](../source/implementations/common-lisp/runtime.lisp) и [реестр замыкания](../validation/implementation_dependencies.json) учитываются отдельно. Повторно прибавлять общие определения к каждой строке нельзя. Сигнатуры и admission LMX шире общего профиля SI05/SI06; их стоимость оставлена видимой.
@@ -172,8 +170,8 @@ FxUnique:
 
 ## Происхождение LMX
 
-- `FxSort` — [patterns/LMX_Fn_Receivers/src/corePerlExamples.lmx](../../../LMX_Fn_Receivers/src/corePerlExamples.lmx), SHA-256 `5fd8e822852b96695d4ef795d36b63377a9f7821d0d4c84e2dfb85c55bde4fb6`.
-- `FxUnique` — [patterns/LMX_Fn_Receivers/src/corePerlExamples.lmx](../../../LMX_Fn_Receivers/src/corePerlExamples.lmx), SHA-256 `3bb8915410dc6b8ad17ef60f57a898ab113edb6d5a67e15339082a9ef7835aee`.
+- `FxSort` — [patterns/LMX_Fn_Receivers/src/corePerlExamples.lmx](../../../LMX_Fn_Receivers/src/corePerlExamples.lmx), SHA-256 `52e0dd1a208fa263e9f466494c91a8f4ce3020bbdb802ca2f551bdd7b8b6d77d`.
+- `FxUnique` — [patterns/LMX_Fn_Receivers/src/corePerlExamples.lmx](../../../LMX_Fn_Receivers/src/corePerlExamples.lmx), SHA-256 `dbb95dfb0a7220defa69fb12c40d606a8de7d5177751a82be8b685ed82b7ce05`.
 
 ## Первичные источники Common Lisp
 

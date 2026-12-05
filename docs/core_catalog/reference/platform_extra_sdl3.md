@@ -1,6 +1,8 @@
 # platform_extra:sdl3
 
-[Первичный LMX-каталог](../catalog/platform_extra_sdl3.lmx) · [Тела LMX](../bindings/platform_extra_sdl3.lm3) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
+[Первичный LMX-каталог](../catalog/platform_extra_sdl3.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
+
+Адаптеры: [audio](../bindings/audio.lm2#L68605) · [code\test](../bindings/code.lm2#L2944) · [document\binary](../bindings/document.lm2#L20745) · [fs](../bindings/fs.lm2#L4010) · [hash](../bindings/hash.lm2#L687) · [image](../bindings/image.lm2#L90609) · [image\capture](../bindings/image.lm2#L1790) · [image\gpu](../bindings/image.lm2#L3117) · [io](../bindings/io.lm2#L4874) · [io\device](../bindings/io.lm2#L12) · [io\input](../bindings/io.lm2#L471) · [math](../bindings/math.lm2#L50477) · [os](../bindings/os.lm2#L8278) · [os\memory](../bindings/os.lm2#L6560) · [os\thread](../bindings/os.lm2#L14638) · [os\time](../bindings/os.lm2#L17001) · [random](../bindings/random.lm2#L4964) · [sensor](../bindings/sensor.lm2#L1023) · [seq](../bindings/seq.lm2#L6017) · [text](../bindings/text.lm2#L9185) · [text\unicode](../bindings/text.lm2#L12802) · [ui](../bindings/ui.lm2#L12913) · [ui\window](../bindings/ui.lm2#L17483).
 
 Версия: `3.4.20`.
 Записей: **9217**; кандидатов вызова: **4731**; scalar prototypes: **110**.
@@ -23,7 +25,7 @@ CMake: `LMX::sdl3`, `SDL3::SDL3-static`.
 
 ## Типизированные черновики 2026-11-29
 
-[Планы параметров и результата](../adapter_plans/platform_extra_sdl3.lmx) описывают все **9217** записи этого компонента. Для **4731** кандидатов есть конкретный `c.*` переход; сложные вызовы дополнены именованными типизированными DATA-контекстами. `C99Typed_<capi_id>\invoke` строит точный позиционный запрос и использует прежний `C99Calls_...` без дублирования native-тела. Метаданные callback/template не становятся вызываемыми API. [Договор и воспроизведение](../ADAPTER_DRAFTS_2026-11-29.ru.md). Статус исполнения LMX остаётся **NOT_RUN**.
+[Планы параметров и результата](../adapter_plans/platform_extra_sdl3.lmx) описывают все **9217** записи этого компонента. Для **4731** кандидатов есть конкретный `c.*` переход; сложные вызовы дополнены именованными типизированными DATA-контекстами. Группированный метод строит точный позиционный запрос и использует библиотечную группу `prepared` без дублирования native-тела. Метаданные callback/template не становятся вызываемыми API. [Договор и воспроизведение](../ADAPTER_DRAFTS_2026-11-29.ru.md). Статус исполнения LMX остаётся **NOT_RUN**.
 
 ## Условия профиля сборки 2026-11-30
 

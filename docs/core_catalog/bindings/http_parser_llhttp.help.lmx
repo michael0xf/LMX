@@ -4,8 +4,8 @@ C99Help_http_parser_llhttp:
     int: formatVersion 1
     []char: language "en"
     []char: component "http_parser:llhttp"
-    []char: revision "2026-11-30"
-    []char: adapterFile "http_parser_llhttp.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "net.lm2"
     []char: catalogFile "../catalog/http_parser_llhttp.lmx"
     []char: plansFile "../adapter_plans/http_parser_llhttp.lmx"
     []char: signaturesFile "../signatures/components/http_parser_llhttp.lmx"
@@ -29,13 +29,15 @@ C99Help_http_parser_llhttp:
             []char: operation "Чтение старшего номера версии HTTP, равного 1, после разбора полного запроса GET HTTP/1.1."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: request "Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture."
         []char: bridge "BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer."
         []char: condition00 "The fixture checks HPE_OK before inspecting version fields and keeps parser settings/callbacks live through parsing."
     ---
     Fixture:
         []char: entry "capi_1a66d89f3f5099e5"
+        []char: adapter "net\\http\\llhttp_get_http_major"
+        []char: call "net\\http\\llhttp\\prepared\\llhttp_get_http_major"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         argument00:
             []char: name "parser"
@@ -44,12 +46,11 @@ C99Help_http_parser_llhttp:
     Examples:
         usage:
             @BridgeData\CallRequest: request
-            required: request
             return: @BridgeData\CallResult
             run:
                 throws: BridgeLowerError
                 @BridgeData\CallRequest: activeRequest request
-                return: C99Calls_http_parser_llhttp\capi_1a66d89f3f5099e5(request := activeRequest)
+                return: net\http\llhttp\prepared\llhttp_get_http_major(request := activeRequest)
     ---
     Tests:
         []char: file "http_parser_llhttp.help.lmx"
@@ -60,7 +61,6 @@ C99Help_http_parser_llhttp:
         []char: oracle "Read HTTP major version 1 after parsing a complete HTTP/1.1 GET request."
         behavior:
             @BridgeData\CallRequest: request
-            required: request
             return: int
             check:
                 throws: BridgeLowerError

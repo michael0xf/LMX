@@ -690,11 +690,13 @@
 
 Название метода в списке ведёт к его определению в файле из колонки «Адаптеры». Файл открывается как исходный текст, сразу на нужной строке. Перед каждым списком описаны аргументы этой группы: что передать, куда записывается результат и в каких единицах задаются размеры.
 
-В таблицах сохранены имена нативных параметров. В определении `C99Typed_*` к ним добавлен префикс `arg_`: например, `key` соответствует `arg_key`, а `arg1` — `arg_arg1`. Прямые адаптеры `C99Direct_*` сохраняют имена без этого префикса. Если исходное объявление содержит только типы, значение `arg1`, `arg2` и следующих позиций поясняется для конкретного метода. Тип поля в адаптере задаёт представление аргумента в LMX.
+Адаптеры находятся в файлах `.lm2`, по одному дереву на верхний пакет. Внутри библиотеки методы с одинаковыми полными объявлениями аргументов и результата разделяют DATA. Например, тело `math\sdl\double\x\sqrt` доступно через типизированное имя `math\sdl\sqrt`; `math\sqrt` выбирает реализацию по умолчанию. Другую библиотеку можно указать явно: `math\cephes\sqrt`. Ссылки в списках ведут к этим реальным именам, а колонка «Адаптеры» — к группе библиотеки в нужном пакете.
 
-`C99Typed_*` также принимает `context` — подготовленное окружение вызова с выбранными преобразованиями и ресурсами. Если у самой нативной функции есть параметр `ctx` или `context`, он передаётся отдельным полем `arg_ctx` или `arg_context`. Результат typed-адаптера — `BridgeData\CallResult`: `ok` сообщает об успешном выполнении адаптера, `value` содержит возвращённое значение функции, `error` — сведения об отказе. Выходные параметры функции записываются в переданные места результата.
+В таблицах сохранены имена нативных параметров. В адаптере с преобразованием аргументов к ним добавлен префикс `arg_`: например, `key` соответствует `arg_key`, а `arg1` — `arg_arg1`. Прямые скалярные адаптеры сохраняют имена без этого префикса. Если исходное объявление содержит только типы, значение `arg1`, `arg2` и следующих позиций поясняется для конкретного метода. Тип поля в общем DATA задаёт представление аргумента в LMX.
 
-В примерах `C99Calls_*` получает подготовленный `CallRequest`, содержащий `context` и массив `arguments`. Прямые адаптеры `C99Direct_*` принимают объявленные аргументы и возвращают результат непосредственно. Буферы, ресурсы и callbacks сохраняются на время, указанное для соответствующего метода; выходному буферу заранее предоставляется требуемая память.
+Адаптер с преобразованием также принимает `context` — подготовленное окружение вызова с выбранными преобразованиями и ресурсами. Если у самой нативной функции есть параметр `ctx` или `context`, он передаётся отдельным полем `arg_ctx` или `arg_context`. Результат такого адаптера — `BridgeData\CallResult`: `ok` сообщает об успешном выполнении адаптера, `value` содержит возвращённое значение функции, `error` — сведения об отказе. Выходные параметры функции записываются в переданные места результата.
+
+В примерах путь `package\library\prepared\method` получает подготовленный `CallRequest`, содержащий `context` и массив `arguments`. Прямые скалярные адаптеры вызываются через опубликованное имя, принимают объявленные аргументы и возвращают результат непосредственно. Буферы, ресурсы и callbacks сохраняются на время, указанное для соответствующего метода; выходному буферу заранее предоставляется требуемая память.
 
 [Контракты адаптеров](../docs/core_catalog/CATALOG_FORMAT.ru.md) · [Примеры и устройство request](../docs/core_catalog/help/FORMAT.md) · [Каталог стандартных методов](../docs/core_catalog/core/inventory.lmx)
 
@@ -703,24 +705,24 @@
 
 ### Сигнатуры и вызовы
 
-- [Вызов `lmx_sobol_i4_bit_hi1` через именованную сигнатуру](../docs/core_catalog/signatures/examples/usage.lm3#L6)
-- [Вызов `genann_act_linear` с результатом `BridgeData\CallResult`](../docs/core_catalog/signatures/examples/usage.lm3#L13)
+- [Вызов `lmx_sobol_i4_bit_hi1` через именованную сигнатуру](../docs/core_catalog/signatures/examples/usage.lm2#L6)
+- [Вызов `genann_act_linear` с результатом `BridgeData\CallResult`](../docs/core_catalog/signatures/examples/usage.lm2#L13)
 
 ### Методы callback
 
-- [Привязка `LinearActivation\apply` к сигнатуре `genann_actfun`](../docs/core_catalog/signatures/examples/usage.lm3#L35)
-- [Создание адаптера callback для `genann_actfun`](../docs/core_catalog/signatures/examples/usage.lm3#L58)
-- [Создание адаптера с `CallbackFrame`](../docs/core_catalog/signatures/examples/usage.lm3#L85)
-- [Получение функций выделения и освобождения памяти через `json_get_alloc_funcs`](../docs/core_catalog/signatures/examples/callback_cells.lm3#L5)
+- [Привязка `LinearActivation\apply` к сигнатуре `genann_actfun`](../docs/core_catalog/signatures/examples/usage.lm2#L33)
+- [Создание адаптера callback для `genann_actfun`](../docs/core_catalog/signatures/examples/usage.lm2#L54)
+- [Создание адаптера с `CallbackFrame`](../docs/core_catalog/signatures/examples/usage.lm2#L79)
+- [Получение функций выделения и освобождения памяти через `json_get_alloc_funcs`](../docs/core_catalog/signatures/examples/callback_cells.lm2#L5)
 
 ### Математика
 
-- [Умножение матриц через `MatrixNativePrepared\liquidFloatMul`](../docs/core_catalog/signatures/examples/usage.lm3#L46)
-- [Обёртка `sqrt`: проверка аргумента и обработка `NumericDomain`](../docs/core_catalog/core/wrapper_examples.lm3#L7)
+- [Умножение матриц через `MatrixNativePrepared\liquidFloatMul`](../docs/core_catalog/signatures/examples/usage.lm2#L43)
+- [Обёртка `sqrt`: проверка аргумента и обработка `NumericDomain`](../docs/core_catalog/core/wrapper_examples.lm2#L7)
 
 ### Каталог графа
 
-- [Сохранение графа в каталоге SQLite](../docs/core_catalog/sqlite_catalog/examples/catalogue_adapters.lmx#L4)
-- [Сохранение графа из текста LMX в каталоге SQLite](../docs/core_catalog/sqlite_catalog/examples/catalogue_adapters.lmx#L17)
+- [Сохранение графа в каталоге SQLite](../docs/core_catalog/sqlite_catalog/examples/catalogue_adapters.lm2#L4)
+- [Сохранение графа из текста LMX в каталоге SQLite](../docs/core_catalog/sqlite_catalog/examples/catalogue_adapters.lm2#L16)
 
 [Каталог документов](catalog.ru.md)

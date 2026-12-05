@@ -7,7 +7,6 @@ P0MixFixtureChange:
     int: oldEnd
     int: newEnd
     int: kind 1
-    required: changes beforeRevision begin oldEnd newEnd
     return: @
     add:
         throws: copy(@P0MixThrows)

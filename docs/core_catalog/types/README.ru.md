@@ -20,7 +20,7 @@
 Отдельные Storage-модели не нужны. Так устроены Buffer/Tensor/SparseMatrix/ComplexBuffer, CallRequest,
 поля результата, Integer и callback-дескрипторы. Исходники —
 [common_models.lmx](common_models.lmx), [abi_types.lmx](abi_types.lmx) и
-[signature_adapters.lmx](../bridge/signature_adapters.lmx).
+[signature_adapters.lm2](../bridge/signature_adapters.lm2).
 
 Незаполненные scalar/pointer параметры сохраняют отсутствие значения: они
 заполняются в кадре явными аргументами или допустимым связыванием. Array DATA

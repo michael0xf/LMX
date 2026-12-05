@@ -9,7 +9,6 @@ RxReadyEmptyPattern:
         @RxPreparedSource: source
         int: position
         @: captures
-        required: source position captures
         return: @
         open:
             return: RxPrimitiveOpen\open(config := @RxReadyEmptyPatternConfig; source := source; position := position; captures := captures)
@@ -25,7 +24,6 @@ RxReadyNeverPattern:
         @RxPreparedSource: source
         int: position
         @: captures
-        required: source position captures
         return: @
         open:
             return: RxPrimitiveOpen\open(config := @RxReadyNeverPatternConfig; source := source; position := position; captures := captures)
@@ -41,7 +39,6 @@ RxReadyAnyElement:
         @RxPreparedSource: source
         int: position
         @: captures
-        required: source position captures
         return: @
         open:
             return: RxPrimitiveOpen\open(config := @RxReadyAnyElementConfig; source := source; position := position; captures := captures)
@@ -57,7 +54,6 @@ RxReadyLineChar:
         @RxPreparedSource: source
         int: position
         @: captures
-        required: source position captures
         return: @
         open:
             return: RxPrimitiveOpen\open(config := @RxReadyLineCharConfig; source := source; position := position; captures := captures)
@@ -73,7 +69,6 @@ RxReadyLineBreak:
         @RxPreparedSource: source
         int: position
         @: captures
-        required: source position captures
         return: @
         open:
             return: RxPrimitiveOpen\open(config := @RxReadyLineBreakConfig; source := source; position := position; captures := captures)
@@ -89,7 +84,6 @@ RxReadyStart:
         @RxPreparedSource: source
         int: position
         @: captures
-        required: source position captures
         return: @
         open:
             return: RxPrimitiveOpen\open(config := @RxReadyStartConfig; source := source; position := position; captures := captures)
@@ -105,7 +99,6 @@ RxReadyEnd:
         @RxPreparedSource: source
         int: position
         @: captures
-        required: source position captures
         return: @
         open:
             return: RxPrimitiveOpen\open(config := @RxReadyEndConfig; source := source; position := position; captures := captures)
@@ -121,7 +114,6 @@ RxReadyLineStart:
         @RxPreparedSource: source
         int: position
         @: captures
-        required: source position captures
         return: @
         open:
             return: RxPrimitiveOpen\open(config := @RxReadyLineStartConfig; source := source; position := position; captures := captures)
@@ -137,7 +129,6 @@ RxReadyLineEnd:
         @RxPreparedSource: source
         int: position
         @: captures
-        required: source position captures
         return: @
         open:
             return: RxPrimitiveOpen\open(config := @RxReadyLineEndConfig; source := source; position := position; captures := captures)
@@ -152,7 +143,6 @@ RxReadyAsciiDigit:
         @RxPreparedSource: source
         int: position
         @: captures
-        required: source position captures
         return: @
         open:
             return: RxPrimitiveOpen\open(config := @RxReadyAsciiDigitConfig; source := source; position := position; captures := captures)
@@ -167,7 +157,6 @@ RxReadyAsciiLetter:
         @RxPreparedSource: source
         int: position
         @: captures
-        required: source position captures
         return: @
         open:
             return: RxPrimitiveOpen\open(config := @RxReadyAsciiLetterConfig; source := source; position := position; captures := captures)
@@ -182,7 +171,6 @@ RxReadyAsciiWord:
         @RxPreparedSource: source
         int: position
         @: captures
-        required: source position captures
         return: @
         open:
             return: RxPrimitiveOpen\open(config := @RxReadyAsciiWordConfig; source := source; position := position; captures := captures)
@@ -197,7 +185,6 @@ RxReadyAsciiSpace:
         @RxPreparedSource: source
         int: position
         @: captures
-        required: source position captures
         return: @
         open:
             return: RxPrimitiveOpen\open(config := @RxReadyAsciiSpaceConfig; source := source; position := position; captures := captures)
@@ -212,7 +199,6 @@ RxReadyWordBoundary:
         @RxPreparedSource: source
         int: position
         @: captures
-        required: source position captures
         return: @
         open:
             return: RxPrimitiveOpen\open(config := @RxReadyWordBoundaryConfig; source := source; position := position; captures := captures)

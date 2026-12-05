@@ -1,0 +1,79 @@
+# Typed LMX callback adapters; identical complete DATA is shared.
+# Native registration requires the admitted provider; this is not a C trampoline.
+
+C99CallbackAdapters_base_sparse_grid_hw:
+    Callbacks:
+        lmx_sparse_nwspgr__arg_rule:
+            @C99Signatures_base_sparse_grid_hw\Callbacks\lmx_sparse_nwspgr__arg_rule: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_base_sparse_grid_hw\Callbacks\lmx_sparse_nwspgr__arg_rule; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_base_sparse_grid_hw\capi_8ef60fba332a9c76_arg0; sourceId := "capi_8ef60fba332a9c76"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        lmx_sparse_nwspgr__arg_rule_order:
+            @C99Signatures_base_sparse_grid_hw\Callbacks\lmx_sparse_nwspgr__arg_rule_order: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_base_sparse_grid_hw\Callbacks\lmx_sparse_nwspgr__arg_rule_order; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_base_sparse_grid_hw\capi_8ef60fba332a9c76_arg1; sourceId := "capi_8ef60fba332a9c76"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        lmx_sparse_nwspgr_size__arg_rule_order:
+            @C99Signatures_base_sparse_grid_hw\Callbacks\lmx_sparse_nwspgr_size__arg_rule_order: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_base_sparse_grid_hw\Callbacks\lmx_sparse_nwspgr_size__arg_rule_order; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_base_sparse_grid_hw\capi_40334215c1498655_arg0; sourceId := "capi_40334215c1498655"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        nwspgr__arg_rule:
+            @C99Signatures_base_sparse_grid_hw\Callbacks\nwspgr__arg_rule: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_base_sparse_grid_hw\Callbacks\nwspgr__arg_rule; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_base_sparse_grid_hw\capi_3377ba8f7d95debc_arg0; sourceId := "capi_3377ba8f7d95debc"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        nwspgr__arg_rule_order:
+            @C99Signatures_base_sparse_grid_hw\Callbacks\nwspgr__arg_rule_order: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_base_sparse_grid_hw\Callbacks\nwspgr__arg_rule_order; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_base_sparse_grid_hw\capi_3377ba8f7d95debc_arg1; sourceId := "capi_3377ba8f7d95debc"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        nwspgr_size__arg_rule_order:
+            @C99Signatures_base_sparse_grid_hw\Callbacks\nwspgr_size__arg_rule_order: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_base_sparse_grid_hw\Callbacks\nwspgr_size__arg_rule_order; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_base_sparse_grid_hw\capi_536cd9b6814e07cc_arg0; sourceId := "capi_536cd9b6814e07cc"; context := context; owner := owner; lifetime := lifetime)
+
+C99CallbackBuilderSignatures_base_sparse_grid_hw:
+    Callbacks:
+        lmx_sparse_nwspgr__arg_rule :: C99CallbackAdapters_base_sparse_grid_hw\Callbacks\lmx_sparse_nwspgr__arg_rule
+        lmx_sparse_nwspgr__arg_rule_order :: C99CallbackAdapters_base_sparse_grid_hw\Callbacks\lmx_sparse_nwspgr__arg_rule_order
+        lmx_sparse_nwspgr_size__arg_rule_order :: C99CallbackAdapters_base_sparse_grid_hw\Callbacks\lmx_sparse_nwspgr_size__arg_rule_order
+        nwspgr__arg_rule :: C99CallbackAdapters_base_sparse_grid_hw\Callbacks\nwspgr__arg_rule
+        nwspgr__arg_rule_order :: C99CallbackAdapters_base_sparse_grid_hw\Callbacks\nwspgr__arg_rule_order
+        nwspgr_size__arg_rule_order :: C99CallbackAdapters_base_sparse_grid_hw\Callbacks\nwspgr_size__arg_rule_order

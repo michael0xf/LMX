@@ -91,7 +91,6 @@ FxEqualFields:
     @: first
     @: second
     @: same 0
-    required: first second
     return: int
     equalFields:
         throws: copy(@FxThrows\predicate)
@@ -305,7 +304,6 @@ FxPrefixPolicy:
 FxProjectValue:
     @: value
     @: projection 0
-    required: value
     return: @
     get:
         throws: copy(@FxThrows\call)
@@ -316,7 +314,6 @@ FxProjectValue:
 FxRecordAdapter:
     @: typeToken
     @FxRecordConstructor: constructor 0
-    required: typeToken
     return: @
     make:
         throws: copy(@FxThrows\selection)
@@ -343,7 +340,6 @@ FxRecordAdapter:
         @: outputs FxKernel\signatureData((); resultType; ())
         Captured :: (
             copy(inputs)
-            required: p0
             copy(outputs)
         )
         return: FxBuild\make(Captured; \body; state; failures)
@@ -353,7 +349,6 @@ FxRecordConstructor :: (@: value; return: @)
 FxSeqAdmit:
     @: target
     @: value
-    required: target value
     return: @
     admit:
         throws: FxKernelFailure FxTypeToken SequenceElement
@@ -362,7 +357,6 @@ FxSeqAdmit:
 FxSeqAllocate:
     @: arrayType
     int: count
-    required: arrayType count
     return: @
     make:
         throws: FxKernelFailure FxTypeToken SequenceSize
@@ -379,7 +373,6 @@ FxSeqBounds:
     @: source
     int: begin
     int: end
-    required: source begin end
     return: int
     count:
         throws: FxKernelFailure FxTypeToken ReceiverIndex
@@ -390,7 +383,6 @@ FxSeqBounds:
 
 FxSeqInfo:
     @: source
-    required: source
     return: @
     get:
         throws: copy(@FxThrows\kernel)
@@ -398,7 +390,6 @@ FxSeqInfo:
 
 FxSeqInteger:
     @: value
-    required: value
     return: int
     read:
         throws: SequenceElement
@@ -410,7 +401,6 @@ FxSeqInteger:
 FxSeqLast:
     @: items
     int: count
-    required: items count
     return: @
     last:
         throws: copy(@FxStdCut\drop\throws)
@@ -421,7 +411,6 @@ FxSeqLast:
 
 FxSeqPredicate:
     @: value
-    required: value
     return: int
     truth:
         throws: FxPredicate
@@ -434,7 +423,6 @@ FxSeqPredicate:
 FxSeqPush:
     @: target
     @: value
-    required: target value
     return: @
     append:
         throws: copy(@FxThrows\mutation)
@@ -449,7 +437,6 @@ FxSeqPush:
 FxSeqRead:
     @: source
     int: index
-    required: source index
     return: @
     read:
         throws: FxKernelFailure FxTypeToken ReceiverIndex
@@ -459,7 +446,6 @@ FxSeqSize:
     int: base
     int: extra
     int: limit
-    required: base extra limit
     return: int
     sum:
         throws: SequenceSize
@@ -473,7 +459,6 @@ FxSeqStore:
     @: target
     int: index
     @: value
-    required: target index value
     write:
         throws: FxKernelFailure FxTypeToken ReceiverIndex SequenceElement
         @: ready FxSeqAdmit\admit(target; value)
@@ -486,7 +471,6 @@ FxSequenceDifference:
     int: firstStart 0
     int: count
     int: secondStart 0
-    required: first second count
     return: int
     find:
         throws: copy(@FxThrows\predicate)
@@ -603,7 +587,6 @@ FxStageFailures:
 FxStdCut:
     @: items
     int: count
-    required: items count
     return: @
     take:
         throws: copy(@FxThrows\sequence)
@@ -613,12 +596,11 @@ FxStdCut:
         return: FxSeqSlice\slice(items; FxStdCutIndex\get(items; count); length(items))
     splitAt:
         throws: copy(@FxThrows\sequence)
-        return: FxStdPair\make(take(items; count); drop(items; count))
+        return: FxStdPair\make(take(); drop())
 
 FxStdCutIndex:
     @: items
     int: count
-    required: items count
     return: int
     get:
         throws: copy(@FxThrows\kernel)
@@ -632,7 +614,6 @@ FxStdCutIndex:
 FxStdPair:
     @: first
     @: second
-    required: first second
     return: @
     make:
         @: pair (@: first 0; @: second 0)
@@ -824,7 +805,6 @@ FxValueSame:
     @: first
     @: second
     @: same 0
-    required: first second
     return: int
     test:
         throws: copy(@FxThrows\predicate)

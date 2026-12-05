@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| LMX Static Embeddings | [Справка](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/embeddings_static_embeddings.lm3) | Усреднение векторов из таблицы с необязательной L2-нормализацией. |
+| LMX Static Embeddings | [Справка](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/ml.lm2#L274) | Усреднение векторов из таблицы с необязательной L2-нормализацией. |
 
 <a id="purpose-utilities"></a>
 ## Средний вектор и результат операции
@@ -27,8 +27,8 @@
 | `output`, `output_count` | Буфер минимум из `dimensions` float-элементов; вместимость задаётся в элементах. |
 | `status` | Код результата для текстового описания. |
 
-- [`ml\embedding\lmx_embedding_status_string`](../../docs/core_catalog/bindings/embeddings_static_embeddings.lm3#L27)
-- [`ml\embedding\lmx_static_embeddings_encode_ids`](../../docs/core_catalog/bindings/embeddings_static_embeddings.lm3#L39)
+- [`ml\embedding\lmx_embedding_status_string`](../../docs/core_catalog/bindings/ml.lm2#L328)
+- [`ml\embedding\lmx_static_embeddings_encode_ids`](../../docs/core_catalog/bindings/ml.lm2#L329)
 
 <a id="example-capi_1366d11eaa6d7b12"></a>
 ### Пример: `ml\embedding\lmx_static_embeddings_encode_ids`
@@ -39,12 +39,11 @@
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_embeddings_static_embeddings\capi_1366d11eaa6d7b12(request := activeRequest)
+            return: ml\embedding\static_embeddings\prepared\lmx_static_embeddings_encode_ids(request := activeRequest)
 ```
 
 Подготовленный request содержит следующие нативные аргументы:
@@ -65,7 +64,7 @@ Examples:
 
 В проверке примера ожидается: `0`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lmx#L70) · [Тест на LMX](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lmx#L102)
+[Пример на LMX](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lmx#L72) · [Тест на LMX](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lmx#L103)
 
 
 [Все группы операторов](../operators.ru.md)

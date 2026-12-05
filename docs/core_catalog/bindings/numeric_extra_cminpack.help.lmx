@@ -4,8 +4,8 @@ C99Help_numeric_extra_cminpack:
     int: formatVersion 1
     []char: language "en"
     []char: component "numeric_extra:cminpack"
-    []char: revision "2026-11-30"
-    []char: adapterFile "numeric_extra_cminpack.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "math.lm2"
     []char: catalogFile "../catalog/numeric_extra_cminpack.lmx"
     []char: plansFile "../adapter_plans/numeric_extra_cminpack.lmx"
     []char: signaturesFile "../signatures/components/numeric_extra_cminpack.lmx"
@@ -29,7 +29,7 @@ C99Help_numeric_extra_cminpack:
             []char: operation "Вычисление евклидовой нормы вектора невязки [3,4] с двойной точностью."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: request "Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture."
         []char: bridge "BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer."
         []char: condition00 "Use the double-precision CMINPACK profile matching the catalog declaration."
@@ -37,6 +37,8 @@ C99Help_numeric_extra_cminpack:
     ---
     Fixture:
         []char: entry "capi_a3b86c2a6774e584"
+        []char: adapter "math\\fit\\enorm"
+        []char: call "math\\fit\\cminpack\\prepared\\enorm"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         argument00:
             []char: name "arg_n"
@@ -49,12 +51,11 @@ C99Help_numeric_extra_cminpack:
     Examples:
         usage:
             @BridgeData\CallRequest: request
-            required: request
             return: @BridgeData\CallResult
             run:
                 throws: BridgeLowerError
                 @BridgeData\CallRequest: activeRequest request
-                return: C99Calls_numeric_extra_cminpack\capi_a3b86c2a6774e584(request := activeRequest)
+                return: math\fit\cminpack\prepared\enorm(request := activeRequest)
     ---
     Tests:
         []char: file "numeric_extra_cminpack.help.lmx"
@@ -65,7 +66,6 @@ C99Help_numeric_extra_cminpack:
         []char: oracle "Measure the Euclidean norm of the double-precision residual vector [3,4]."
         behavior:
             @BridgeData\CallRequest: request
-            required: request
             return: int
             check:
                 throws: BridgeLowerError

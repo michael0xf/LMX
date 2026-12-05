@@ -2,7 +2,6 @@
 PythonValueMake:
     int: kind
     @: payload
-    required: kind payload
     return: @PythonValue
     box:
         throws: copy(PythonBridgeThrows)
@@ -21,7 +20,6 @@ PythonNone:
 
 PythonBool:
     int: value
-    required: value
     return: @PythonValue
     make:
         throws: copy(PythonBridgeThrows)
@@ -31,7 +29,6 @@ PythonBool:
 
 PythonInteger:
     i64: value
-    required: value
     return: @PythonValue
     make:
         throws: copy(PythonBridgeThrows)
@@ -39,7 +36,6 @@ PythonInteger:
 
 PythonFloat:
     double: value
-    required: value
     return: @PythonValue
     make:
         throws: copy(PythonBridgeThrows)
@@ -47,7 +43,6 @@ PythonFloat:
 
 PythonString:
     []char: value
-    required: value
     return: @PythonValue
     make:
         throws: copy(PythonBridgeThrows)
@@ -55,7 +50,6 @@ PythonString:
 
 PythonBytes:
     []u8: value
-    required: value
     return: @PythonValue
     make:
         throws: copy(PythonBridgeThrows)
@@ -64,7 +58,6 @@ PythonBytes:
 PythonSequence:
     int: tuple
     []@PythonValue: values
-    required: tuple values
     return: @PythonValue
     make:
         throws: copy(PythonBridgeThrows)
@@ -80,7 +73,6 @@ PythonSequence:
 
 PythonIntegerRead:
     @PythonValue: value
-    required: value
     return: i64
     read:
         throws: copy(PythonBridgeThrows)
@@ -91,7 +83,6 @@ PythonIntegerRead:
 PythonKeywordMake:
     []char: name
     @PythonHandle: value
-    required: name value
     return: @PythonKeyword
     make:
         private: @PythonKeyword: result (copy(PythonKeyword))

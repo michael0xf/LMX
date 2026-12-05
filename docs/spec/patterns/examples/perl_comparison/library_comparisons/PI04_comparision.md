@@ -12,7 +12,7 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 762 | 1325 | 43 |
+| LMX | 748 | 1305 | 42 |
 | Perl | <span style="color:#176233"><u>568</u></span> | 827 | 26 |
 
 ## LMX
@@ -28,7 +28,6 @@ FxGroupBy:
     @: items
     @: keyOf 0
     @: sameKey 0
-    required: items
     return: @
     groupBy:
         throws: copy(@FxThrows\predicate) SequenceElement SequenceSize

@@ -5,7 +5,6 @@ MapSizeSum:
     int: left
     int: right
     int: limit 2147483647
-    required: left right
     return: int
     sum:
         throws: copy(@MapThrows)
@@ -21,7 +20,6 @@ MapVectorCreate:
 
 MapVectorSize:
     @: vector
-    required: vector
     return: int
     size:
         throws: copy(@MapThrows)
@@ -30,7 +28,6 @@ MapVectorSize:
 MapVectorGet:
     @: vector
     int: index
-    required: vector index
     return: @
     get:
         throws: copy(@MapThrows)
@@ -42,7 +39,6 @@ MapVectorSet:
     @: vector
     int: index
     @: value
-    required: vector index value
     return: @
     set:
         throws: copy(@MapThrows)
@@ -54,7 +50,6 @@ MapVectorInsert:
     @: vector
     int: index
     @: value
-    required: vector index value
     return: int
     insert:
         throws: copy(@MapThrows)
@@ -73,7 +68,6 @@ MapVectorInsert:
 MapVectorPush:
     @: vector
     @: value
-    required: vector value
     return: int
     push:
         throws: copy(@MapThrows)
@@ -82,7 +76,6 @@ MapVectorPush:
 MapVectorRemove:
     @: vector
     int: index
-    required: vector index
     return: @
     remove:
         throws: copy(@MapThrows)
@@ -98,7 +91,6 @@ MapVectorRemove:
 MapVectorIndexOf:
     @: vector
     @: value
-    required: vector value
     return: int
     indexOf:
         throws: copy(@MapThrows)
@@ -112,7 +104,6 @@ MapVectorIndexOf:
 MapVectorContains:
     @: vector
     @: value
-    required: vector value
     return: int
     contains:
         throws: copy(@MapThrows)
@@ -122,7 +113,6 @@ MapVectorRange:
     @: vector
     int: begin
     int: end
-    required: vector begin end
     return: @
     range:
         throws: copy(@MapThrows)
@@ -138,7 +128,6 @@ MapVectorRange:
 
 MapVectorCopy:
     @: vector
-    required: vector
     return: @
     copy:
         throws: copy(@MapThrows)
@@ -146,7 +135,6 @@ MapVectorCopy:
 
 MapVectorClear:
     @: vector
-    required: vector
     return: @
     clear:
         throws: copy(@MapThrows)
@@ -157,7 +145,6 @@ MapVectorErase:
     @: vector
     int: begin
     int: end
-    required: vector begin end
     return: int
     erase:
         throws: copy(@MapThrows)
@@ -178,7 +165,6 @@ MapVectorCopyFrom:
     int: offset
     int: at
     int: count
-    required: vector source offset at count
     return: int
     copyFrom:
         throws: copy(@MapThrows)
@@ -207,7 +193,6 @@ MapVectorInsertArray:
     int: offset
     int: at
     int: count
-    required: vector source offset at count
     return: int
     insertArray:
         throws: copy(@MapThrows)
@@ -231,7 +216,6 @@ MapVectorMove:
     @: vector
     int: index
     int: destination
-    required: vector index destination
     return: int
     move:
         throws: copy(@MapThrows)
@@ -245,7 +229,6 @@ MapVectorSwap:
     @: vector
     int: left
     int: right
-    required: vector left right
     return: @
     swap:
         throws: copy(@MapThrows)
@@ -257,7 +240,6 @@ MapVectorSwap:
 
 MapVectorPop:
     @: vector
-    required: vector
     return: @
     pop:
         throws: copy(@MapThrows)
@@ -267,7 +249,6 @@ MapVectorPop:
 
 MapVectorFirst:
     @: vector
-    required: vector
     return: @
     first:
         throws: copy(@MapThrows)
@@ -277,7 +258,6 @@ MapVectorFirst:
 
 MapVectorLast:
     @: vector
-    required: vector
     return: @
     last:
         throws: copy(@MapThrows)
@@ -288,7 +268,6 @@ MapVectorLast:
 MapVectorRemoveValue:
     @: vector
     @: value
-    required: vector value
     return: int
     removeValue:
         throws: copy(@MapThrows)
@@ -300,7 +279,6 @@ MapVectorRemoveValue:
 MapVectorUnique:
     @: vector
     @: value
-    required: vector value
     return: int
     unique:
         throws: copy(@MapThrows)
@@ -312,7 +290,6 @@ MapVectorUnique:
 MapOrderedLowerBound:
     @: vector
     int: value
-    required: vector value
     return: int
     lowerBound:
         throws: copy(@MapThrows)
@@ -330,7 +307,6 @@ MapOrderedLowerBound:
 MapOrderedUpperBound:
     @: vector
     int: value
-    required: vector value
     return: int
     upperBound:
         throws: copy(@MapThrows)
@@ -348,7 +324,6 @@ MapOrderedUpperBound:
 MapOrderedIndexOf:
     @: vector
     int: value
-    required: vector value
     return: int
     indexOf:
         throws: copy(@MapThrows)
@@ -363,7 +338,6 @@ MapOrderedInsert:
     @: vector
     int: value
     int: unique 0
-    required: vector value
     return: int
     insert:
         throws: copy(@MapThrows)
@@ -379,7 +353,6 @@ MapOrderedEraseRange:
     @: vector
     int: first
     int: last
-    required: vector first last
     return: int
     eraseRange:
         throws: copy(@MapThrows)
@@ -394,7 +367,6 @@ MapOrderedReplace:
     int: index
     int: value
     int: unique 0
-    required: vector index value
     return: int
     replace:
         throws: copy(@MapThrows)
@@ -416,7 +388,6 @@ MapTableCreate:
 MapTableIndex:
     @: table
     @: key
-    required: table key
     return: int
     index:
         throws: copy(@MapThrows)
@@ -427,7 +398,6 @@ MapTableIndex:
 MapTableGet:
     @: table
     @: key
-    required: table key
     return: @
     get:
         throws: copy(@MapThrows)
@@ -441,7 +411,6 @@ MapTablePut:
     @: key
     @: value
     @: second MapNil
-    required: table key value
     return: @
     put:
         throws: copy(@MapThrows)
@@ -459,7 +428,6 @@ MapTablePut:
 MapTableRemove:
     @: table
     @: key
-    required: table key
     return: @
     remove:
         throws: copy(@MapThrows)
@@ -472,7 +440,6 @@ MapTableRemove:
 
 MapTableClear:
     @: table
-    required: table
     return: @
     clear:
         throws: copy(@MapThrows)
@@ -484,7 +451,6 @@ MapTableClear:
 MapTableIndexInt:
     @: table
     int: key
-    required: table key
     return: int
     indexInt:
         throws: copy(@MapThrows)
@@ -498,7 +464,6 @@ MapTableIndexInt:
 MapTableGetInt:
     @: table
     int: key
-    required: table key
     return: @
     getInt:
         throws: copy(@MapThrows)
@@ -512,7 +477,6 @@ MapTablePutInt:
     int: key
     @: value
     @: second MapNil
-    required: table key value
     return: @
     putInt:
         throws: copy(@MapThrows)
@@ -530,7 +494,6 @@ MapTablePutInt:
 MapTableRemoveInt:
     @: table
     int: key
-    required: table key
     return: @
     removeInt:
         throws: copy(@MapThrows)
@@ -546,7 +509,6 @@ MapIteratorCreate:
     int: begin 0
     int: end -1
     int: direction 1
-    required: vector
     return: @
     create:
         throws: copy(@MapThrows)
@@ -566,7 +528,6 @@ MapIteratorCreate:
 
 MapIteratorHasNext:
     @: iterator
-    required: iterator
     return: int
     hasNext:
         throws: copy(@MapThrows)
@@ -576,7 +537,6 @@ MapIteratorHasNext:
 
 MapIteratorNext:
     @: iterator
-    required: iterator
     return: @
     next:
         throws: copy(@MapThrows)
@@ -591,7 +551,6 @@ MapIteratorNext:
 
 MapIteratorReset:
     @: iterator
-    required: iterator
     return: @
     reset:
         throws: copy(@MapThrows)
@@ -602,7 +561,6 @@ MapIteratorReset:
 
 MapIteratorPrevious:
     @: iterator
-    required: iterator
     return: @
     previous:
         throws: copy(@MapThrows)
@@ -623,7 +581,6 @@ MapSize:
 
 MapVectorCompact:
     @: vector
-    required: vector
     return: int
     compact:
         throws: copy(@MapThrows)
@@ -999,7 +956,6 @@ MapNumberHash:
 MapTableRemoveAt:
     @: table
     int: at
-    required: table at
     return: @
     removeAt:
         throws: copy(@MapThrows)
@@ -1015,7 +971,6 @@ MapTableErase:
     @: table
     int: begin
     int: end
-    required: table begin end
     return: int
     erase:
         throws: copy(@MapThrows)
@@ -1029,7 +984,6 @@ MapTableErase:
 MapTablePop:
     @: table
     int: keyResult 0
-    required: table
     return: @
     pop:
         throws: copy(@MapThrows)
@@ -1045,7 +999,6 @@ MapTablePop:
 MapTableTruncate:
     @: table
     int: size
-    required: table size
     return: int
     truncate:
         throws: copy(@MapThrows)
@@ -1062,7 +1015,6 @@ MapIteratorSnapshot:
     int: begin 0
     int: end -1
     int: direction 1
-    required: vector
     return: @
     snapshot:
         throws: copy(@MapThrows)
@@ -1073,7 +1025,6 @@ MapIteratorSnapshot:
 
 MapIteratorDispose:
     @: iterator
-    required: iterator
     return: @
     dispose:
         throws: copy(@MapThrows)
@@ -1085,7 +1036,6 @@ MapIteratorDispose:
 
 MapIteratorToFirst:
     @: iterator
-    required: iterator
     return: @
     toFirst:
         throws: copy(@MapThrows)
@@ -1095,7 +1045,6 @@ MapIteratorToFirst:
 
 MapIteratorToLast:
     @: iterator
-    required: iterator
     return: @
     toLast:
         throws: copy(@MapThrows)
@@ -1106,7 +1055,6 @@ MapIteratorToLast:
 MapLongIndexOf:
     @: vector
     i64: value
-    required: vector value
     return: int
     indexOf:
         throws: copy(@MapThrows)
@@ -1120,7 +1068,6 @@ MapLongIndexOf:
 MapLongRemove:
     @: vector
     i64: value
-    required: vector value
     return: int
     remove:
         throws: copy(@MapThrows)
@@ -1137,7 +1084,6 @@ MapLong:
 # shared references. One entry can belong to one vector at a time.
 MapLiveEntry:
     @: value
-    required: value
     return: @
     entry:
         throws: copy(@MapThrows)
@@ -1149,7 +1095,6 @@ MapLiveEnumerate:
     @: vector
     int: begin 0
     int: end -1
-    required: vector
     return: int
     enumerate:
         throws: copy(@MapThrows)
@@ -1170,7 +1115,6 @@ MapLiveNilling:
     @: vector
     int: begin
     int: end
-    required: vector begin end
     return: int
     nilling:
         throws: copy(@MapThrows)
@@ -1189,7 +1133,6 @@ MapLiveInsert:
     @: vector
     int: at
     @: entry
-    required: vector at entry
     return: int
     insert:
         throws: copy(@MapThrows)
@@ -1202,7 +1145,6 @@ MapLiveInsert:
 MapLiveRemove:
     @: vector
     int: at
-    required: vector at
     return: @
     remove:
         throws: copy(@MapThrows)
@@ -1215,7 +1157,6 @@ MapLiveRemove:
 MapLiveDetach:
     @: entry
     @: expected MapNil
-    required: entry
     return: @
     detach:
         throws: copy(@MapThrows)
@@ -1229,7 +1170,6 @@ MapLiveSet:
     @: vector
     int: at
     @: entry
-    required: vector at entry
     return: @
     set:
         throws: copy(@MapThrows)
@@ -1247,7 +1187,6 @@ MapLiveErase:
     @: vector
     int: begin
     int: end
-    required: vector begin end
     return: int
     erase:
         throws: copy(@MapThrows)
@@ -1258,7 +1197,6 @@ MapLiveErase:
 
 MapLiveClear:
     @: vector
-    required: vector
     return: @
     clear:
         throws: copy(@MapThrows)
@@ -1269,7 +1207,6 @@ MapLiveMove:
     @: vector
     int: from
     int: to
-    required: vector from to
     return: int
     move:
         throws: copy(@MapThrows)
@@ -1286,7 +1223,6 @@ MapLiveSwap:
     @: vector
     int: left
     int: right
-    required: vector left right
     return: int
     swap:
         throws: copy(@MapThrows)
@@ -1301,7 +1237,6 @@ MapLiveCopyFrom:
     int: offset
     int: at
     int: count
-    required: vector source offset at count
     return: int
     copyFrom:
         throws: copy(@MapThrows)
@@ -1353,7 +1288,6 @@ MapVectorIndexBy:
     @: vector
     @: value
     @: equal
-    required: vector value equal
     return: int
     indexBy:
         throws: copy(@MapThrows)

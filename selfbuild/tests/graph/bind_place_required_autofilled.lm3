@@ -1,5 +1,5 @@
-# `required: a` in code checks the place after autofill (the book #required-receiver, G\g()): the input a has
-# no value of its own, autofill gives it the caller's 7, the check passes.
+# Required checks the explicit actual of this invocation; caller value 7 does not supply it.
+# Expected: required refusal before returning a, even if ordinary binding can obtain a value.
 (
     Observed:
         int: seen 0

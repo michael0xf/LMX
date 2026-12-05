@@ -4,7 +4,6 @@ PythonObjectCall:
     @PythonSession: session
     @PythonNativeObjectAPI: operation
     @: request
-    required: port session operation request
     return: @PythonHandle
     invoke:
         throws: copy(PythonBridgeThrows)
@@ -24,7 +23,6 @@ PythonCallPack:
     @PythonHandle: callable
     []@PythonHandle: args
     []@PythonKeyword: kwargs
-    required: port session callable args kwargs
     return: @PythonCallRequest
     prepare:
         throws: copy(PythonBridgeThrows)
@@ -64,7 +62,6 @@ PythonRequest:
     @: object
     []char: name
     @: value
-    required: object name value
     return: @
     attribute:
         private: @PythonAttributeRequest: result (copy(PythonAttributeRequest))
@@ -77,7 +74,6 @@ PythonItemRequest:
     @: object
     @: key
     @: value
-    required: object key value
     return: @
     item:
         private: @PythonItemCallRequest: result (copy(PythonItemCallRequest))

@@ -10,7 +10,7 @@ Group: `image\svg`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| LibSVGTiny | [Help](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lmx) | [Adapters](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.lm3) | Parse a supported SVG subset into a diagram of paths, text and colors with explicit diagram ownership. |
+| LibSVGTiny | [Help](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L96747) | Parse a supported SVG subset into a diagram of paths, text and colors with explicit diagram ownership. |
 
 <a id="purpose-operations"></a>
 ## Parsing SVG into vector shapes
@@ -26,9 +26,9 @@ The SVG parser produces vector shapes and paths. Allocate a diagram, parse the t
 | `buffer`, `size` | SVG source bytes and length. |
 | `url` | Document base URL. |
 
-- [`image\svg\svgtiny_create`](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.lm3#L36)
-- [`image\svg\svgtiny_free`](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.lm3#L47)
-- [`image\svg\svgtiny_parse`](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.lm3#L59)
+- [`image\svg\svgtiny_create`](../../docs/core_catalog/bindings/image.lm2#L96822)
+- [`image\svg\svgtiny_free`](../../docs/core_catalog/bindings/image.lm2#L96823)
+- [`image\svg\svgtiny_parse`](../../docs/core_catalog/bindings/image.lm2#L96824)
 
 <a id="example-capi_58bd4a7e8160fa7a"></a>
 ### Example: `image\svg\svgtiny_parse`
@@ -39,12 +39,11 @@ Parse one rectangle in a 16 by 8 SVG and obtain one shape.
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_netsurf_extra_libsvgtiny\capi_58bd4a7e8160fa7a(request := activeRequest)
+            return: image\svg\libsvgtiny\prepared\svgtiny_parse(request := activeRequest)
 ```
 
 The prepared request contains these native arguments:
@@ -64,6 +63,6 @@ Conditions of this example:
 
 The example check expects: `0`.
 
-[LMX example](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lmx#L70) · [LMX test](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lmx#L107)
+[LMX example](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lmx#L72) · [LMX test](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lmx#L108)
 
 [All operator groups](../operators.en.md)

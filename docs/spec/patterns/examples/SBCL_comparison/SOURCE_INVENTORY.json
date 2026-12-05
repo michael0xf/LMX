@@ -1,5 +1,5 @@
 {
-  "edition": "2026-12-02",
+  "edition": "2026-12-05",
   "files": [
     {
       "id": "S01",
@@ -864,11 +864,11 @@
       "scope": "implementation",
       "language": "lmx",
       "path": "source/implementations/lmx/SI01.lmx",
-      "characters_nonwhitespace": 2537,
-      "characters_all": 3958,
-      "nonblank_lines": 127,
-      "utf8_bytes": 3958,
-      "sha256": "76fb8d9fd9ff2ffab4c3716d70b8421f4f0e55a973aa8eff150b467cc3efa837"
+      "characters_nonwhitespace": 2425,
+      "characters_all": 3809,
+      "nonblank_lines": 122,
+      "utf8_bytes": 3809,
+      "sha256": "ee63ca3b29aa74512207fd1d8b2e14e67acfda16d8e5be3ed84b914a6ce2f87b"
     },
     {
       "id": "SI01",
@@ -886,11 +886,11 @@
       "scope": "implementation",
       "language": "lmx",
       "path": "source/implementations/lmx/SI02.lmx",
-      "characters_nonwhitespace": 1499,
-      "characters_all": 2344,
-      "nonblank_lines": 87,
-      "utf8_bytes": 2344,
-      "sha256": "5433fbbc0cd335c7e91a41ace9393f7832a28524fc2748883545ca002bed7dfc"
+      "characters_nonwhitespace": 1409,
+      "characters_all": 2221,
+      "nonblank_lines": 82,
+      "utf8_bytes": 2221,
+      "sha256": "5f7a95f811f8782da46bb2590b1f4b3e3f399a05224a932a05952cef71801bcf"
     },
     {
       "id": "SI02",
@@ -908,11 +908,11 @@
       "scope": "implementation",
       "language": "lmx",
       "path": "source/implementations/lmx/SI03.lmx",
-      "characters_nonwhitespace": 1656,
-      "characters_all": 3170,
-      "nonblank_lines": 91,
-      "utf8_bytes": 3170,
-      "sha256": "0e1f86f0b34b6feef87186003a233d4a6537d69362a56b620b1113de9f166c46"
+      "characters_nonwhitespace": 1621,
+      "characters_all": 3122,
+      "nonblank_lines": 89,
+      "utf8_bytes": 3122,
+      "sha256": "37185653502b4516aefaa6d23755ca9a9d605f3b2133de52d3a0c95d3c6e26de"
     },
     {
       "id": "SI03",
@@ -930,11 +930,11 @@
       "scope": "implementation",
       "language": "lmx",
       "path": "source/implementations/lmx/SI04.lmx",
-      "characters_nonwhitespace": 1749,
-      "characters_all": 2649,
-      "nonblank_lines": 62,
-      "utf8_bytes": 2649,
-      "sha256": "c66fde25f93cd77230526719965d708d086eceabccba4184319a287b6ad7fd76"
+      "characters_nonwhitespace": 1720,
+      "characters_all": 2611,
+      "nonblank_lines": 61,
+      "utf8_bytes": 2611,
+      "sha256": "b6841a495a841b679ebbf7f33e415135b7e6c4098da8caa5a8bb93bea480b0f0"
     },
     {
       "id": "SI04",
@@ -974,11 +974,11 @@
       "scope": "implementation",
       "language": "lmx",
       "path": "source/implementations/lmx/SI06.lmx",
-      "characters_nonwhitespace": 1152,
-      "characters_all": 1641,
-      "nonblank_lines": 49,
-      "utf8_bytes": 1641,
-      "sha256": "5bb79f7b7d2c6f5a980180e7371a6a0ecd21493056a44531943e33db2121de8b"
+      "characters_nonwhitespace": 1134,
+      "characters_all": 1617,
+      "nonblank_lines": 48,
+      "utf8_bytes": 1617,
+      "sha256": "50d59bc4c64e1cbb863f53d454329d874695e4570adeb73e9b804e6805a8ace8"
     },
     {
       "id": "SI06",

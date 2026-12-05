@@ -4,8 +4,8 @@ C99Help_control_extra_nanomodbus:
     int: formatVersion 1
     []char: language "en"
     []char: component "control_extra:nanomodbus"
-    []char: revision "2026-11-30"
-    []char: adapterFile "control_extra_nanomodbus.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "net.lm2"
     []char: catalogFile "../catalog/control_extra_nanomodbus.lmx"
     []char: plansFile "../adapter_plans/control_extra_nanomodbus.lmx"
     []char: signaturesFile "../signatures/components/control_extra_nanomodbus.lmx"
@@ -29,12 +29,14 @@ C99Help_control_extra_nanomodbus:
             []char: operation "Вычисление CRC байтов 123456789 в порядке байтов, принятом библиотекой для передачи."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: request "Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture."
         []char: bridge "BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer."
     ---
     Fixture:
         []char: entry "capi_bce7824b23c58671"
+        []char: adapter "net\\modbus\\nmbs_crc_calc"
+        []char: call "net\\modbus\\nanomodbus\\prepared\\nmbs_crc_calc"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         argument00:
             []char: name "data"
@@ -52,12 +54,11 @@ C99Help_control_extra_nanomodbus:
     Examples:
         usage:
             @BridgeData\CallRequest: request
-            required: request
             return: @BridgeData\CallResult
             run:
                 throws: BridgeLowerError
                 @BridgeData\CallRequest: activeRequest request
-                return: C99Calls_control_extra_nanomodbus\capi_bce7824b23c58671(request := activeRequest)
+                return: net\modbus\nanomodbus\prepared\nmbs_crc_calc(request := activeRequest)
     ---
     Tests:
         []char: file "control_extra_nanomodbus.help.lmx"
@@ -68,7 +69,6 @@ C99Help_control_extra_nanomodbus:
         []char: oracle "Compute the library wire-order CRC of the ASCII bytes 123456789."
         behavior:
             @BridgeData\CallRequest: request
-            required: request
             return: int
             check:
                 throws: BridgeLowerError

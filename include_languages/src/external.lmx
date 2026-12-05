@@ -4,7 +4,6 @@
 # It never interprets request payload as CODE or executes text from fromLmx.
 PythonExternalAdmit:
     @PythonExternalHello: hello
-    required: hello
     check:
         throws: copy(PythonBridgeThrows)
         if: hello\protocol != 1 || length(hello\sessionId) = 0
@@ -16,7 +15,6 @@ PythonExternalDispatch:
     @PythonGateContext: context
     @PythonSession: session
     @PythonExternalRequest: request
-    required: context session request
     return: @
     invoke:
         throws: copy(PythonBridgeThrows)
@@ -48,7 +46,6 @@ PythonExternalCapture:
     @PythonGateContext: context
     @PythonSession: session
     @PythonExternalRequest: request
-    required: context session request
     return: @PythonReply
     invoke:
         private: @PythonReply: result (copy(PythonReply))
@@ -65,7 +62,6 @@ PythonExternalTurn:
     @PythonSession: session
     @PythonExternalState: state
     @PythonExternalRequest: request
-    required: context session state request
     return: @PythonReply
     accept:
         throws: copy(PythonBridgeThrows)

@@ -1,4 +1,5 @@
-# book #selection-examples: only f(required int b = 9): f() is admitted by the own default (the book #required-receiver).
+# Required needs an explicit actual on every call; default b=9 does not admit f().
+# Expected: missing-actual refusal before f returns or Observed is assigned.
 (
     Observed:
         int: seen 0

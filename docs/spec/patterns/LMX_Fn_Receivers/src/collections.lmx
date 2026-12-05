@@ -9,7 +9,6 @@
 FxMap:
     @: items
     @: transform
-    required: items transform
     return: @
     map:
         throws: copy(@FxThrows\traversal)
@@ -30,7 +29,6 @@ FxMap:
 FxFilter:
     @: items
     @: accepts
-    required: items accepts
     return: @
     filter:
         throws: copy(@FxThrows\traversal)
@@ -59,7 +57,6 @@ FxFold:
     @: items
     @: seed
     @: step
-    required: items seed step
     return: @
     fold:
         throws: FxCallFailure FxKernelFailure FxTypeToken ReceiverIndex
@@ -84,7 +81,6 @@ FxPair:
 FxZip:
     @: first
     @: second
-    required: first second
     return: @
     zip:
         throws: copy(@FxThrows\sequence)
@@ -107,7 +103,6 @@ FxZipWith:
     @: first
     @: second
     @: combine
-    required: first second combine
     return: @
     zipWith:
         throws: copy(@FxThrows\traversal)
@@ -134,7 +129,6 @@ FxScan:
     @: items
     @: seed
     @: step
-    required: items seed step
     return: @
     scan:
         throws: copy(@FxThrows\traversal)
@@ -161,7 +155,6 @@ FxScan:
 FxTraverse:
     @: items
     @: next
-    required: items next
     return: @
     traverse:
         throws: copy(@FxThrows\traversal)
@@ -187,7 +180,6 @@ FxTraverse:
 # is one sequence value; dense and reference rows can be freely mixed.
 FxTranspose:
     @: rows
-    required: rows
     return: @
     transpose:
         throws: FxKernelFailure FxShape FxTypeToken ReceiverIndex SequenceSize
@@ -229,7 +221,6 @@ FxGroupBy:
     @: items
     @: keyOf 0
     @: sameKey 0
-    required: items
     return: @
     groupBy:
         throws: copy(@FxThrows\predicate) SequenceElement SequenceSize

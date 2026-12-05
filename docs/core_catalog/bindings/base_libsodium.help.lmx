@@ -4,8 +4,8 @@ C99Help_base_libsodium:
     int: formatVersion 1
     []char: language "en"
     []char: component "base:libsodium"
-    []char: revision "2026-11-30"
-    []char: adapterFile "base_libsodium.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "crypto.lm2"
     []char: catalogFile "../catalog/base_libsodium.lmx"
     []char: plansFile "../adapter_plans/base_libsodium.lmx"
     []char: signaturesFile "../signatures/components/base_libsodium.lmx"
@@ -33,10 +33,12 @@ C99Help_base_libsodium:
             []char: upstreamNote01 "Инициализацию можно повторять; результат «уже инициализировано» не является ошибкой."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
     ---
     Fixture:
         []char: entry "capi_4ef88f9e4de8749e"
+        []char: adapter "crypto\\crypto_aead_aegis128l_abytes"
+        []char: call "crypto\\crypto_aead_aegis128l_abytes"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         []char: arguments "No external argument fixture is needed for the shown literal calls."
     ---
@@ -44,7 +46,7 @@ C99Help_base_libsodium:
         usage:
             return: size_t
             run:
-                return: C99Direct_capi_4ef88f9e4de8749e\invoke()
+                return: crypto\crypto_aead_aegis128l_abytes()
     ---
     Tests:
         []char: file "base_libsodium.help.lmx"

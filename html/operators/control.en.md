@@ -12,7 +12,7 @@ A PID controller retains state between measurements. Set its gains, sample perio
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| PID | [Help](../../docs/core_catalog/bindings/control_extra_pid.help.lmx) | [Adapters](../../docs/core_catalog/bindings/control_extra_pid.lm3) | Discrete PID control with derivative filtering, integration limits and output clamps. |
+| PID | [Help](../../docs/core_catalog/bindings/control_extra_pid.help.lmx) | [Adapters](../../docs/core_catalog/bindings/control.lm2#L6) | Discrete PID control with derivative filtering, integration limits and output clamps. |
 
 <a id="purpose-operations"></a>
 ## Feedback control
@@ -24,8 +24,8 @@ A PID controller retains state between measurements. Set its gains, sample perio
 | `pid` | PID state. Before updating, set `Kp`, `Ki`, `Kd`, sample period `T` in seconds and output/integrator limits. |
 | `setpoint`, `measurement` | Target and measured values; error is `setpoint − measurement`, and the result is the new control output. |
 
-- [`control\PIDController_Init`](../../docs/core_catalog/bindings/control_extra_pid.lm3#L27)
-- [`control\PIDController_Update`](../../docs/core_catalog/bindings/control_extra_pid.lm3#L39)
+- [`control\PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L57)
+- [`control\PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L58)
 
 <a id="example-capi_939f3e869425716a"></a>
 ### Example: `control\PIDController_Update`
@@ -36,12 +36,11 @@ Update a proportional-only controller with gain 2, setpoint 3 and measurement 1.
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_control_extra_pid\capi_939f3e869425716a(request := activeRequest)
+            return: control\pid\prepared\PIDController_Update(request := activeRequest)
 ```
 
 The prepared request contains these native arguments:
@@ -58,7 +57,7 @@ Conditions of this example:
 
 The example check expects: `4.0`.
 
-[LMX example](../../docs/core_catalog/bindings/control_extra_pid.help.lmx#L52) · [LMX test](../../docs/core_catalog/bindings/control_extra_pid.help.lmx#L69)
+[LMX example](../../docs/core_catalog/bindings/control_extra_pid.help.lmx#L54) · [LMX test](../../docs/core_catalog/bindings/control_extra_pid.help.lmx#L70)
 
 
 [All operator groups](../operators.en.md)

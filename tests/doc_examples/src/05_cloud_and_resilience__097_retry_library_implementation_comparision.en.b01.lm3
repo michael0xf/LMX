@@ -1,0 +1,37 @@
+FxRetryValue:
+    @: operation
+    @: retryOn
+    int: limit
+    @: delay 0
+    @: arguments ()
+    return: @
+    retry:
+        throws: copy(@FxThrows\call) FxArity FxPredicate FxRecordArity ReceiverIndex
+        int: heldLimit limit
+        if: heldLimit < 1
+            throw: FxArity()
+        @: heldOperation operation
+        @: heldArguments arguments
+        @: heldRetryOn 0
+        @: heldDelay 0
+        if: heldLimit > 1
+            heldRetryOn := retryOn
+            heldDelay := delay
+        int: attempt 1
+        while: 1
+            @: result FxApply\apply(heldOperation; heldArguments)
+            if: attempt = heldLimit
+                return: result
+            @: retryArgs FxTwo\make(result; (attempt FxRecordOperands\record))
+            if: FxSeqPredicate\truth(FxApply\apply(heldRetryOn; retryArgs)) = 0
+                return: result
+            if: heldDelay != 0
+                FxApply\apply(heldDelay; FxOne\make((attempt FxRecordOperands\record)))
+            attempt += 1
+
+Http503:
+    int: status
+    int: attempt
+    return: int
+    retryOn:
+        return: status = 503

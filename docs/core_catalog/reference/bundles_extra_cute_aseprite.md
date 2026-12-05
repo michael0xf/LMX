@@ -1,6 +1,8 @@
 # bundles_extra:cute_aseprite
 
-[Первичный LMX-каталог](../catalog/bundles_extra_cute_aseprite.lmx) · [Тела LMX](../bindings/bundles_extra_cute_aseprite.lm3) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
+[Первичный LMX-каталог](../catalog/bundles_extra_cute_aseprite.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
+
+Адаптеры: [image\sprite](../bindings/image.lm2#L92584).
 
 Версия: `1.04`.
 Записей: **40**; кандидатов вызова: **3**; scalar prototypes: **0**.
@@ -20,4 +22,4 @@ CMake: `LMX::cute_aseprite`.
 
 ## Типизированные черновики 2026-11-29
 
-[Планы параметров и результата](../adapter_plans/bundles_extra_cute_aseprite.lmx) описывают все **40** записи этого компонента. Для **3** кандидатов есть конкретный `c.*` переход; сложные вызовы дополнены именованными типизированными DATA-контекстами. `C99Typed_<capi_id>\invoke` строит точный позиционный запрос и использует прежний `C99Calls_...` без дублирования native-тела. Метаданные callback/template не становятся вызываемыми API. [Договор и воспроизведение](../ADAPTER_DRAFTS_2026-11-29.ru.md). Статус исполнения LMX остаётся **NOT_RUN**.
+[Планы параметров и результата](../adapter_plans/bundles_extra_cute_aseprite.lmx) описывают все **40** записи этого компонента. Для **3** кандидатов есть конкретный `c.*` переход; сложные вызовы дополнены именованными типизированными DATA-контекстами. Группированный метод строит точный позиционный запрос и использует библиотечную группу `prepared` без дублирования native-тела. Метаданные callback/template не становятся вызываемыми API. [Договор и воспроизведение](../ADAPTER_DRAFTS_2026-11-29.ru.md). Статус исполнения LMX остаётся **NOT_RUN**.

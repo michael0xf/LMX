@@ -20,7 +20,6 @@
 FxFindFirst:
     @: items
     @: accepts
-    required: items accepts
     return: @
     findFirst:
         throws: copy(@FxThrows\predicate)
@@ -96,7 +95,7 @@ namespace ExampleLib {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 414 | 21 |
+| LMX | 393 | 20 |
 | Python | 68 | 5 |
 | C# | 266 | 13 |
 

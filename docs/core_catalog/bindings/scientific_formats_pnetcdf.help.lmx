@@ -4,8 +4,8 @@ C99Help_scientific_formats_pnetcdf:
     int: formatVersion 1
     []char: language "en"
     []char: component "scientific_formats:pnetcdf"
-    []char: revision "2026-11-30"
-    []char: adapterFile "scientific_formats_pnetcdf.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "document.lm2"
     []char: catalogFile "../catalog/scientific_formats_pnetcdf.lmx"
     []char: plansFile "../adapter_plans/scientific_formats_pnetcdf.lmx"
     []char: signaturesFile "../signatures/components/scientific_formats_pnetcdf.lmx"
@@ -29,7 +29,7 @@ C99Help_scientific_formats_pnetcdf:
             []char: operation "Запрос отсутствующей переменной в корректном пустом наборе PnetCDF с проверкой NC_ENOTVAR."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: request "Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture."
         []char: bridge "BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer."
         []char: condition00 "Initialize the admitted MPI runtime and create/open an isolated fixture with MPI_COMM_SELF or a coordinated single-rank test."
@@ -38,6 +38,8 @@ C99Help_scientific_formats_pnetcdf:
     ---
     Fixture:
         []char: entry "capi_8896a1fa5c62cfff"
+        []char: adapter "document\\netcdf\\ncmpi_inq_varid"
+        []char: call "document\\netcdf\\pnetcdf\\prepared\\ncmpi_inq_varid"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         argument00:
             []char: name "arg_ncid"
@@ -52,12 +54,11 @@ C99Help_scientific_formats_pnetcdf:
     Examples:
         usage:
             @BridgeData\CallRequest: request
-            required: request
             return: @BridgeData\CallResult
             run:
                 throws: BridgeLowerError
                 @BridgeData\CallRequest: activeRequest request
-                return: C99Calls_scientific_formats_pnetcdf\capi_8896a1fa5c62cfff(request := activeRequest)
+                return: document\netcdf\pnetcdf\prepared\ncmpi_inq_varid(request := activeRequest)
     ---
     Tests:
         []char: file "scientific_formats_pnetcdf.help.lmx"
@@ -68,7 +69,6 @@ C99Help_scientific_formats_pnetcdf:
         []char: oracle "Query a missing variable in a valid empty PnetCDF dataset and check NC_ENOTVAR."
         behavior:
             @BridgeData\CallRequest: request
-            required: request
             return: int
             check:
                 throws: BridgeLowerError

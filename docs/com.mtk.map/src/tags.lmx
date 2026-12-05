@@ -14,7 +14,6 @@ MapTagCreate:
     int: origin 3
     @: beginCursor MapNil
     @: endCursor MapNil
-    required: document key begin end
     return: @
     create:
         throws: copy(@MapThrows)
@@ -62,7 +61,6 @@ MapTagCreate:
 MapTagAttribute:
     @: tag
     @: key
-    required: tag key
     return: @
     get:
         throws: copy(@MapThrows)
@@ -84,7 +82,6 @@ MapTagSetAttribute:
     @: value
     int: local 1
     int: origin 3
-    required: tag key value
     return: @
     set:
         throws: copy(@MapThrows)
@@ -103,7 +100,6 @@ MapTagResize:
     int: begin
     int: end
     int: origin 3
-    required: tag begin end
     return: @
     resize:
         throws: copy(@MapThrows)
@@ -152,7 +148,6 @@ MapTagRename:
     @: tag
     @: key
     int: origin 3
-    required: tag key
     return: @
     rename:
         throws: copy(@MapThrows)
@@ -175,7 +170,6 @@ MapTagRename:
 MapTagClearAttributes:
     @: tag
     int: origin 3
-    required: tag
     return: @
     clear:
         throws: copy(@MapThrows)
@@ -188,7 +182,6 @@ MapTagClearAttributes:
 MapTagRemove:
     @: tag
     int: origin 3
-    required: tag
     return: @
     remove:
         throws: copy(@MapThrows)
@@ -235,7 +228,6 @@ MapQueryRange:
     int: end
     int: relation 0
     @: exclude MapNil
-    required: document begin end
     return: @
     select:
         throws: copy(@MapThrows)
@@ -277,7 +269,6 @@ MapTagAt:
     int: position
     @: exclude MapNil
     @: key MapNil
-    required: document position
     return: @
     at:
         throws: copy(@MapThrows)
@@ -301,7 +292,6 @@ MapTagAt:
 
 MapTagBody:
     @: tag
-    required: tag
     return: @
     values:
         throws: copy(@MapThrows)
@@ -317,7 +307,6 @@ MapTagClearBody:
     @: tag
     int: removeNested 1
     int: origin 1
-    required: tag
     return: @
     clear:
         throws: copy(@MapThrows)
@@ -360,7 +349,6 @@ MapTagClearBody:
 
 MapTagWholeDelete:
     @: tag
-    required: tag
     return: @
     remove:
         throws: copy(@MapThrows)
@@ -377,7 +365,6 @@ MapTagMove:
     @: tag
     int: position
     int: origin 3
-    required: tag position
     return: @
     move:
         throws: copy(@MapThrows)
@@ -397,7 +384,6 @@ MapTagClone:
     @: tag
     @: destination
     int: position
-    required: tag destination position
     return: @
     clone:
         throws: copy(@MapThrows)
@@ -444,7 +430,6 @@ MapLookup:
     @: key
     int: mode 36
     int: create 0
-    required: item key
     return: @
     find:
         throws: copy(@MapThrows)
@@ -513,7 +498,6 @@ MapLinkResolve:
     int: create 0
     int: nearest 0
     @: seen MapNil
-    required: item link
     return: @
     resolve:
         throws: copy(@MapThrows)
@@ -537,7 +521,6 @@ MapLinkResolve:
 
 MapTagNormalize:
     @: document
-    required: document
     return: int
     normalize:
         throws: copy(@MapThrows)

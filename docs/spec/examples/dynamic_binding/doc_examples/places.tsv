@@ -12,8 +12,8 @@ dynamic_binding__005_lexical_and_default	docs/spec/examples/dynamic_binding/READ
 dynamic_binding__006_unmarked_missing	docs/spec/examples/dynamic_binding/006_unmarked_missing.lm3	file	-	1
 dynamic_binding__006_unmarked_missing	docs/spec/examples/dynamic_binding/README.md	block	6	189
 dynamic_binding__007_source_write_permission	docs/spec/examples/dynamic_binding/007_source_write_permission.lm3	file	-	1
-dynamic_binding__007_source_write_permission	docs/spec/examples/dynamic_binding/README.md	block	7	210
+dynamic_binding__007_source_write_permission	docs/spec/examples/dynamic_binding/README.md	block	7	209
 dynamic_binding__008_frame_value_binding	docs/spec/examples/dynamic_binding/008_frame_value_binding.lm3	file	-	1
-dynamic_binding__008_frame_value_binding	docs/spec/examples/dynamic_binding/README.md	block	8	242
+dynamic_binding__008_frame_value_binding	docs/spec/examples/dynamic_binding/README.md	block	8	241
 dynamic_binding__009_uninit_graph_write_rejected	docs/spec/examples/dynamic_binding/009_uninit_graph_write_rejected.lm3	file	-	1
-dynamic_binding__009_uninit_graph_write_rejected	docs/spec/examples/dynamic_binding/README.md	block	9	283
+dynamic_binding__009_uninit_graph_write_rejected	docs/spec/examples/dynamic_binding/README.md	block	9	280

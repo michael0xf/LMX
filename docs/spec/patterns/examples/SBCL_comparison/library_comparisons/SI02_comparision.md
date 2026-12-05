@@ -16,7 +16,6 @@ any/all прекращают обход сразу после определяю
 FxSeqAny:
     @: items
     @: accepts
-    required: items accepts
     return: int
     any:
         throws: copy(@FxThrows\predicate)
@@ -38,7 +37,6 @@ FxSeqAny:
 FxSeqAll:
     @: items
     @: accepts
-    required: items accepts
     return: int
     all:
         throws: copy(@FxThrows\predicate)
@@ -60,7 +58,6 @@ FxSeqAll:
 FxSeqIndex:
     @: items
     @: accepts
-    required: items accepts
     return: @
     index:
         throws: FxCallFailure FxKernelFailure FxPredicate FxRecordArity FxTypeToken ReceiverIndex
@@ -83,7 +80,6 @@ FxRecordOperands:
     @: left
     int: depth
     const: int: PRIORITY sys\priority("+")
-    required: left
     return: @
     record:
         return: left
@@ -94,7 +90,6 @@ FxMaybe:
 
 FxSome:
     @: value
-    required: value
     return: @FxMaybe
     some:
         @: result (int: present 0; @: value 0)
@@ -145,7 +140,7 @@ FxNone:
 
 | Язык | Без пробельных | Непустые строки | Все Unicode-символы |
 | --- | ---: | ---: | ---: |
-| LMX | 1499 | 87 | 2344 |
+| LMX | 1409 | 82 | 2221 |
 | Common Lisp | 674 | 24 | 843 |
 
 Это размеры первичных тел, а не замер производительности. [Общие LMX определения](../source/implementations/lmx/shared_dependencies.lmx), [Common Lisp runtime](../source/implementations/common-lisp/runtime.lisp) и [реестр замыкания](../validation/implementation_dependencies.json) учитываются отдельно. Повторно прибавлять общие определения к каждой строке нельзя. Сигнатуры и admission LMX шире общего профиля SI05/SI06; их стоимость оставлена видимой.
@@ -156,12 +151,12 @@ FxNone:
 
 ## Происхождение LMX
 
-- `FxSeqAny` — [patterns/LMX_Fn_Receivers/src/sequences.lmx](../../../LMX_Fn_Receivers/src/sequences.lmx), SHA-256 `9ebaece53b0479feeaa30160d7e98dd50409fc17882af90c6fa708691e490052`.
-- `FxSeqAll` — [patterns/LMX_Fn_Receivers/src/sequences.lmx](../../../LMX_Fn_Receivers/src/sequences.lmx), SHA-256 `3d963df3a0169936ae71b599a08fe8d0006b0f431d784a43268aa492c322470e`.
-- `FxSeqIndex` — [patterns/LMX_Fn_Receivers/src/sequences.lmx](../../../LMX_Fn_Receivers/src/sequences.lmx), SHA-256 `4604292b7cd8ede49d8b0d257169bb85f5d7af565aa64c0856173b92cf82181e`.
-- `FxRecordOperands` — [patterns/LMX_Fn_Receivers/src/generic_functions.lmx](../../../LMX_Fn_Receivers/src/generic_functions.lmx), SHA-256 `f248cd53fe26e119b8382d761b65f6e96f29392097573eadeb07185418218634`.
+- `FxSeqAny` — [patterns/LMX_Fn_Receivers/src/sequences.lmx](../../../LMX_Fn_Receivers/src/sequences.lmx), SHA-256 `09ec83a6669c1815f8b87e9da90b34a2a2367181f03c7c640efe8f00c9684ea0`.
+- `FxSeqAll` — [patterns/LMX_Fn_Receivers/src/sequences.lmx](../../../LMX_Fn_Receivers/src/sequences.lmx), SHA-256 `ada8e50d13232ef5eecbb5b3880f51effb37ce7785750c135ad12af766b581e0`.
+- `FxSeqIndex` — [patterns/LMX_Fn_Receivers/src/sequences.lmx](../../../LMX_Fn_Receivers/src/sequences.lmx), SHA-256 `721a65c04cb31ba8b37c22c43d3512cd4db20b52645ff5b3b45325814abf3d43`.
+- `FxRecordOperands` — [patterns/LMX_Fn_Receivers/src/generic_functions.lmx](../../../LMX_Fn_Receivers/src/generic_functions.lmx), SHA-256 `30bc6c2b22ac7edff2c7fc128b695c2142e68d490349c41d1f4d8397bd0ec44e`.
 - `FxMaybe` — [patterns/LMX_Fn_Receivers/src/containers.lmx](../../../LMX_Fn_Receivers/src/containers.lmx), SHA-256 `664720047844572e08d51e3c2c789c38ae145175e1ebefa63cc034bdecf2f2b5`.
-- `FxSome` — [patterns/LMX_Fn_Receivers/src/containers.lmx](../../../LMX_Fn_Receivers/src/containers.lmx), SHA-256 `6be6e6f63b74ae874995f101ade083030c297c5e2f6e7f934b80931e7edc3180`.
+- `FxSome` — [patterns/LMX_Fn_Receivers/src/containers.lmx](../../../LMX_Fn_Receivers/src/containers.lmx), SHA-256 `a57dd72df42f856fa0b3d9def7b793526d05cca3b6f133ed757d05faef14f0aa`.
 - `FxNone` — [patterns/LMX_Fn_Receivers/src/containers.lmx](../../../LMX_Fn_Receivers/src/containers.lmx), SHA-256 `b06df3727f1251ec12a504f1a69930f47aa675668743100cc74399656e1381b5`.
 
 ## Первичные источники Common Lisp

@@ -1,0 +1,403 @@
+# Typed LMX callback adapters; identical complete DATA is shared.
+# Native registration requires the admitted provider; this is not a C trampoline.
+
+C99CallbackAdapters_databases_hiredis:
+    Callbacks:
+        async_read:
+            @C99Signatures_databases_hiredis\Callbacks\async_read: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_hiredis\Callbacks\async_read; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_hiredis\capi_408ecbe281281806; sourceId := "capi_408ecbe281281806"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        async_write:
+            @C99Signatures_databases_hiredis\Callbacks\async_write: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_hiredis\Callbacks\async_write; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_hiredis\capi_84d8e57200f295df; sourceId := "capi_84d8e57200f295df"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        callocFn:
+            @C99Signatures_databases_hiredis\Callbacks\callocFn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_hiredis\Callbacks\callocFn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_hiredis\capi_936cc0b63076e086; sourceId := "capi_936cc0b63076e086"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        close_e4dfa8dd16d8a37d:
+            @C99Signatures_databases_hiredis\Callbacks\close_e4dfa8dd16d8a37d: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_hiredis\Callbacks\close_e4dfa8dd16d8a37d; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_hiredis\capi_e4dfa8dd16d8a37d; sourceId := "capi_e4dfa8dd16d8a37d"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        createArray:
+            @C99Signatures_databases_hiredis\Callbacks\createArray: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_hiredis\Callbacks\createArray; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_hiredis\capi_9cab15284bc07f53; sourceId := "capi_9cab15284bc07f53"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        createBool:
+            @C99Signatures_databases_hiredis\Callbacks\createBool: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_hiredis\Callbacks\createBool; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_hiredis\capi_c0364e29ab76949c; sourceId := "capi_c0364e29ab76949c"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        createDouble:
+            @C99Signatures_databases_hiredis\Callbacks\createDouble: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_hiredis\Callbacks\createDouble; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_hiredis\capi_75dbb38414e35fa9; sourceId := "capi_75dbb38414e35fa9"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        createInteger:
+            @C99Signatures_databases_hiredis\Callbacks\createInteger: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_hiredis\Callbacks\createInteger; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_hiredis\capi_b9bb031015ccf80d; sourceId := "capi_b9bb031015ccf80d"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        createNil:
+            @C99Signatures_databases_hiredis\Callbacks\createNil: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_hiredis\Callbacks\createNil; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_hiredis\capi_4fdaa494411aa8ad; sourceId := "capi_4fdaa494411aa8ad"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        createString:
+            @C99Signatures_databases_hiredis\Callbacks\createString: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_hiredis\Callbacks\createString; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_hiredis\capi_8aba84e80a1a9cce; sourceId := "capi_8aba84e80a1a9cce"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        dataCleanup:
+            @C99Signatures_databases_hiredis\Callbacks\dataCleanup: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_hiredis\Callbacks\dataCleanup; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_hiredis\capi_4bb2bf6eadab3b08; sourceId := "capi_4bb2bf6eadab3b08"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        freeFn:
+            @C99Signatures_databases_hiredis\Callbacks\freeFn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_hiredis\Callbacks\freeFn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_hiredis\capi_8911718f73ed5808; sourceId := "capi_8911718f73ed5808"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        freeObject:
+            @C99Signatures_databases_hiredis\Callbacks\freeObject: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_hiredis\Callbacks\freeObject; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_hiredis\capi_89b888f36f1311ad; sourceId := "capi_89b888f36f1311ad"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        free_privctx:
+            @C99Signatures_databases_hiredis\Callbacks\free_privctx: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_hiredis\Callbacks\free_privctx; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_hiredis\capi_a8c9b632687e3633; sourceId := "capi_a8c9b632687e3633"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        free_privdata:
+            @C99Signatures_databases_hiredis\Callbacks\free_privdata: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_hiredis\Callbacks\free_privdata; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_hiredis\capi_45411e8bb480b133; sourceId := "capi_45411e8bb480b133"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        hashFunction:
+            @C99Signatures_databases_hiredis\Callbacks\hashFunction: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_hiredis\Callbacks\hashFunction; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_hiredis\capi_672a05ba13b32486; sourceId := "capi_672a05ba13b32486"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        keyCompare:
+            @C99Signatures_databases_hiredis\Callbacks\keyCompare: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_hiredis\Callbacks\keyCompare; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_hiredis\capi_f4d5520289dcaa63; sourceId := "capi_f4d5520289dcaa63"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        keyDestructor:
+            @C99Signatures_databases_hiredis\Callbacks\keyDestructor: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_hiredis\Callbacks\keyDestructor; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_hiredis\capi_8dee7f5bd99c9580; sourceId := "capi_8dee7f5bd99c9580"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        keyDup:
+            @C99Signatures_databases_hiredis\Callbacks\keyDup: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_hiredis\Callbacks\keyDup; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_hiredis\capi_f7c15a849dd92c5a; sourceId := "capi_f7c15a849dd92c5a"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        mallocFn:
+            @C99Signatures_databases_hiredis\Callbacks\mallocFn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_hiredis\Callbacks\mallocFn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_hiredis\capi_7454895e57443b05; sourceId := "capi_7454895e57443b05"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        read:
+            @C99Signatures_databases_hiredis\Callbacks\read: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_hiredis\Callbacks\read; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_hiredis\capi_946e68c8284c9631; sourceId := "capi_946e68c8284c9631"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        reallocFn:
+            @C99Signatures_databases_hiredis\Callbacks\reallocFn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_hiredis\Callbacks\reallocFn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_hiredis\capi_dc1672310678cf2b; sourceId := "capi_dc1672310678cf2b"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        redisAsyncPushFn:
+            @C99Signatures_databases_hiredis\Callbacks\redisAsyncPushFn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_hiredis\Callbacks\redisAsyncPushFn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_hiredis\capi_711c9f99e7efa992; sourceId := "capi_711c9f99e7efa992"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        redisCallbackFn:
+            @C99Signatures_databases_hiredis\Callbacks\redisCallbackFn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_hiredis\Callbacks\redisCallbackFn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_hiredis\capi_d1a6842055efb4ab; sourceId := "capi_d1a6842055efb4ab"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        redisConnectCallback:
+            @C99Signatures_databases_hiredis\Callbacks\redisConnectCallback: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_hiredis\Callbacks\redisConnectCallback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_hiredis\capi_072ef33dd07d3bae; sourceId := "capi_072ef33dd07d3bae"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        redisConnectCallbackNC:
+            @C99Signatures_databases_hiredis\Callbacks\redisConnectCallbackNC: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_hiredis\Callbacks\redisConnectCallbackNC; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_hiredis\capi_826c0af85b078ce7; sourceId := "capi_826c0af85b078ce7"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        redisDisconnectCallback:
+            @C99Signatures_databases_hiredis\Callbacks\redisDisconnectCallback: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_hiredis\Callbacks\redisDisconnectCallback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_hiredis\capi_1a79c62be81609c5; sourceId := "capi_1a79c62be81609c5"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        redisPushFn:
+            @C99Signatures_databases_hiredis\Callbacks\redisPushFn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_hiredis\Callbacks\redisPushFn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_hiredis\capi_048277077775ad6b; sourceId := "capi_048277077775ad6b"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        redisTimerCallback:
+            @C99Signatures_databases_hiredis\Callbacks\redisTimerCallback: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_hiredis\Callbacks\redisTimerCallback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_hiredis\capi_3687efc310a4bd2b; sourceId := "capi_3687efc310a4bd2b"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        strdupFn:
+            @C99Signatures_databases_hiredis\Callbacks\strdupFn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_hiredis\Callbacks\strdupFn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_hiredis\capi_b75bfab5830a50ce; sourceId := "capi_b75bfab5830a50ce"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        valDestructor:
+            @C99Signatures_databases_hiredis\Callbacks\valDestructor: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_hiredis\Callbacks\valDestructor; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_hiredis\capi_8ae0643ea265be8c; sourceId := "capi_8ae0643ea265be8c"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        valDup:
+            @C99Signatures_databases_hiredis\Callbacks\valDup: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_hiredis\Callbacks\valDup; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_hiredis\capi_2d63c3a28f345764; sourceId := "capi_2d63c3a28f345764"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        write:
+            @C99Signatures_databases_hiredis\Callbacks\write: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_databases_hiredis\Callbacks\write; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_databases_hiredis\capi_cc05c158fb866e34; sourceId := "capi_cc05c158fb866e34"; context := context; owner := owner; lifetime := lifetime)
+
+C99CallbackBuilderSignatures_databases_hiredis:
+    Callbacks:
+        async_read :: C99CallbackAdapters_databases_hiredis\Callbacks\async_read
+        async_write :: C99CallbackAdapters_databases_hiredis\Callbacks\async_write
+        callocFn :: C99CallbackAdapters_databases_hiredis\Callbacks\callocFn
+        close_e4dfa8dd16d8a37d :: C99CallbackAdapters_databases_hiredis\Callbacks\close_e4dfa8dd16d8a37d
+        createArray :: C99CallbackAdapters_databases_hiredis\Callbacks\createArray
+        createBool :: C99CallbackAdapters_databases_hiredis\Callbacks\createBool
+        createDouble :: C99CallbackAdapters_databases_hiredis\Callbacks\createDouble
+        createInteger :: C99CallbackAdapters_databases_hiredis\Callbacks\createInteger
+        createNil :: C99CallbackAdapters_databases_hiredis\Callbacks\createNil
+        createString :: C99CallbackAdapters_databases_hiredis\Callbacks\createString
+        dataCleanup :: C99CallbackAdapters_databases_hiredis\Callbacks\dataCleanup
+        freeFn :: C99CallbackAdapters_databases_hiredis\Callbacks\freeFn
+        freeObject :: C99CallbackAdapters_databases_hiredis\Callbacks\freeObject
+        free_privctx :: C99CallbackAdapters_databases_hiredis\Callbacks\free_privctx
+        free_privdata :: C99CallbackAdapters_databases_hiredis\Callbacks\free_privdata
+        hashFunction :: C99CallbackAdapters_databases_hiredis\Callbacks\hashFunction
+        keyCompare :: C99CallbackAdapters_databases_hiredis\Callbacks\keyCompare
+        keyDestructor :: C99CallbackAdapters_databases_hiredis\Callbacks\keyDestructor
+        keyDup :: C99CallbackAdapters_databases_hiredis\Callbacks\keyDup
+        mallocFn :: C99CallbackAdapters_databases_hiredis\Callbacks\mallocFn
+        read :: C99CallbackAdapters_databases_hiredis\Callbacks\read
+        reallocFn :: C99CallbackAdapters_databases_hiredis\Callbacks\reallocFn
+        redisAsyncPushFn :: C99CallbackAdapters_databases_hiredis\Callbacks\redisAsyncPushFn
+        redisCallbackFn :: C99CallbackAdapters_databases_hiredis\Callbacks\redisCallbackFn
+        redisConnectCallback :: C99CallbackAdapters_databases_hiredis\Callbacks\redisConnectCallback
+        redisConnectCallbackNC :: C99CallbackAdapters_databases_hiredis\Callbacks\redisConnectCallbackNC
+        redisDisconnectCallback :: C99CallbackAdapters_databases_hiredis\Callbacks\redisDisconnectCallback
+        redisPushFn :: C99CallbackAdapters_databases_hiredis\Callbacks\redisPushFn
+        redisTimerCallback :: C99CallbackAdapters_databases_hiredis\Callbacks\redisTimerCallback
+        strdupFn :: C99CallbackAdapters_databases_hiredis\Callbacks\strdupFn
+        valDestructor :: C99CallbackAdapters_databases_hiredis\Callbacks\valDestructor
+        valDup :: C99CallbackAdapters_databases_hiredis\Callbacks\valDup
+        write :: C99CallbackAdapters_databases_hiredis\Callbacks\write

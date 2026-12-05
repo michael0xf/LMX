@@ -4,8 +4,8 @@ C99Help_media_dr_wav:
     int: formatVersion 1
     []char: language "en"
     []char: component "media:dr_wav"
-    []char: revision "2026-11-30"
-    []char: adapterFile "media_dr_wav.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "audio.lm2"
     []char: catalogFile "../catalog/media_dr_wav.lmx"
     []char: plansFile "../adapter_plans/media_dr_wav.lmx"
     []char: signaturesFile "../signatures/components/media_dr_wav.lmx"
@@ -29,12 +29,14 @@ C99Help_media_dr_wav:
             []char: operation "Преобразование байтов [52,18] в знаковый отсчёт 4660 (0x1234)."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: request "Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture."
         []char: bridge "BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer."
     ---
     Fixture:
         []char: entry "capi_019ad58396e9b129"
+        []char: adapter "audio\\drwav_bytes_to_s16"
+        []char: call "audio\\dr_wav\\prepared\\drwav_bytes_to_s16"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         argument00:
             []char: name "data"
@@ -43,12 +45,11 @@ C99Help_media_dr_wav:
     Examples:
         usage:
             @BridgeData\CallRequest: request
-            required: request
             return: @BridgeData\CallResult
             run:
                 throws: BridgeLowerError
                 @BridgeData\CallRequest: activeRequest request
-                return: C99Calls_media_dr_wav\capi_019ad58396e9b129(request := activeRequest)
+                return: audio\dr_wav\prepared\drwav_bytes_to_s16(request := activeRequest)
     ---
     Tests:
         []char: file "media_dr_wav.help.lmx"
@@ -59,7 +60,6 @@ C99Help_media_dr_wav:
         []char: oracle "Convert bytes [52,18] to signed sample 4660 (0x1234)."
         behavior:
             @BridgeData\CallRequest: request
-            required: request
             return: int
             check:
                 throws: BridgeLowerError

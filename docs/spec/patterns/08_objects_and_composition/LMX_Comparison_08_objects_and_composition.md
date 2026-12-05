@@ -6,18 +6,18 @@
 
 ### Сравнения
 
-| ID | Паттерн | LMX | Java | Python | Граница |
-| ---: | --- | ---: | ---: | ---: | --- |
-| 072 | [Dependency Injection](072_dependency_injection_comparision.md) | 165 / 13 | 246 / 9 | 154 / 7 | Ядро сценария |
-| 073 | [Service Locator](073_service_locator_comparision.md) | 224 / 19 | 238 / 8 | 151 / 7 | Ядро сценария |
-| 074 | [Null Object](074_null_object_comparision.md) | 139 / 13 | 205 / 9 | 98 / 7 | Ядро сценария |
-| 075 | [Object Pool](075_object_pool_comparision.md) | 268 / 22 | 350 / 14 | 280 / 16 | Ядро сценария |
-| 076 | [Simple Factory](076_simple_factory_comparision.md) | 211 / 17 | 155 / 5 | 141 / 7 | Ядро сценария |
-| 077 | [Multiton](077_multiton_comparision.md) | 246 / 21 | 283 / 13 | 291 / 13 | Ядро сценария |
-| 078 | [Marker Interface](078_marker_interface_comparision.md) | 178 / 13 | 238 / 7 | 177 / 10 | Ядро сценария |
-| 079 | [Fluent Interface](079_fluent_interface_comparision.md) | 280 / 19 | 251 / 9 | 220 / 11 | Ядро сценария |
-| 080 | [Type Object](080_type_object_comparision.md) | 229 / 16 | 283 / 11 | 265 / 14 | Ядро сценария |
-| 081 | [Extension Object](081_extension_object_comparision.md) | 257 / 21 | 285 / 12 | 308 / 16 | Ядро сценария |
+| ID | Сценарий | LMX | Java | Python | Слой |
+| --- | --- | --- | --- | --- | --- |
+| 072 | Dependency Injection | 165 | 246 | <span style="color:#176233"><u>154</u></span> | Сценарий |
+| 073 | Service Locator | 224 | 238 | <span style="color:#176233"><u>151</u></span> | Сценарий |
+| 074 | Null Object | 139 | 205 | <span style="color:#176233"><u>98</u></span> | Сценарий |
+| 075 | Object Pool | <span style="color:#176233"><u>268</u></span> | 350 | 280 | Сценарий |
+| 076 | Simple Factory | 211 | 155 | <span style="color:#176233"><u>141</u></span> | Сценарий |
+| 077 | Multiton | <span style="color:#176233"><u>246</u></span> | 283 | 291 | Сценарий |
+| 078 | Marker Interface | 178 | 238 | <span style="color:#176233"><u>177</u></span> | Сценарий |
+| 079 | Fluent Interface | 280 | 251 | <span style="color:#176233"><u>220</u></span> | Сценарий |
+| 080 | Type Object | <span style="color:#176233"><u>229</u></span> | 283 | 265 | Сценарий |
+| 081 | Extension Object | <span style="color:#176233"><u>257</u></span> | 285 | 308 | Сценарий |
 
 Java показывает номинальные интерфейсы, классы и явные объектные контракты; Python — динамическую композицию и функции. Такое сравнение не вынуждает все языки копировать Java-иерархии и выявляет реальные различия nominal/structural.
 

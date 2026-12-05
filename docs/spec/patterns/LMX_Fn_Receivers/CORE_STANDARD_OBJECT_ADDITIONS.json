@@ -12,8 +12,8 @@
       "scope": "Map one present payload to a new Maybe; absent input skips transform; Some(null) stays present.",
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxMapOption",
-      "characters": 221,
-      "sha256": "1729b26c1918672e980da4d63c02228e9f6615d08b82d1b1145260093c99f3ce",
+      "characters": 199,
+      "sha256": "d446ee408bc38c8df80893100be817091a1295eb54075e669fbe2227b40d5993",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -39,9 +39,7 @@
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
-        "required": [
-          "input transform"
-        ],
+        "required": [],
         "result_declaration": "@",
         "declared_throws": [
           "FxCallFailure",
@@ -49,7 +47,7 @@
           "FxTypeToken"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxMapOption:\n    @FxMaybe: input\n    @: transform\n    required: input transform\n    return: @"
+        "source_declaration": "FxMapOption:\n    @FxMaybe: input\n    @: transform\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -61,8 +59,8 @@
       "scope": "Retain the same present container when an int predicate accepts its payload; absent or rejected input yields absence.",
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxFilterOption",
-      "characters": 296,
-      "sha256": "6f5c845039a1b22363384afcf394fd949384a90ab6c733a2ee4052e263531204",
+      "characters": 276,
+      "sha256": "8fe94bd13146dcd1aa17b79f99b173e28f36d6d152bbb5badf2c3f265d45cf51",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -88,9 +86,7 @@
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
-        "required": [
-          "input accepts"
-        ],
+        "required": [],
         "result_declaration": "@",
         "declared_throws": [
           "FxCallFailure",
@@ -100,7 +96,7 @@
           "ReceiverIndex"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxFilterOption:\n    @FxMaybe: input\n    @: accepts\n    required: input accepts\n    return: @"
+        "source_declaration": "FxFilterOption:\n    @FxMaybe: input\n    @: accepts\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -112,8 +108,8 @@
       "scope": "Return the existing payload record or an already evaluated fallback record; result is not a Maybe.",
       "status": "BODY",
       "definition": "FxOrElse",
-      "characters": 122,
-      "sha256": "d5e7c820c9b62cb7c03bcd6116abb2e6e25c86016becede2adde544aea26996a",
+      "characters": 100,
+      "sha256": "f71f20838992bc70553e5c07b83a569eea15d4ebf87406ae3f60f05bae003f09",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -139,13 +135,11 @@
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
-        "required": [
-          "input fallback"
-        ],
+        "required": [],
         "result_declaration": "@",
         "declared_throws": [],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxOrElse:\n    @FxMaybe: input\n    @: fallback\n    required: input fallback\n    return: @"
+        "source_declaration": "FxOrElse:\n    @FxMaybe: input\n    @: fallback\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -157,8 +151,8 @@
       "scope": "Return the payload record; invoke a nullary fallback only when absent.",
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxOrElseGet",
-      "characters": 172,
-      "sha256": "d1fcf77442875eef8e3c78faa0e3aad1564b62305fa356c83c702d4d94053202",
+      "characters": 151,
+      "sha256": "7bc611fa1d81ed8fa3df0bbef400396a0907b24a3c295d915f27158340d99beb",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -184,9 +178,7 @@
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
-        "required": [
-          "input fallback"
-        ],
+        "required": [],
         "result_declaration": "@",
         "declared_throws": [
           "FxCallFailure",
@@ -194,7 +186,7 @@
           "FxTypeToken"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxOrElseGet:\n    @FxMaybe: input\n    @: fallback\n    required: input fallback\n    return: @"
+        "source_declaration": "FxOrElseGet:\n    @FxMaybe: input\n    @: fallback\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -206,8 +198,8 @@
       "scope": "Return the original present Maybe, or call the nullary fallback once and return its Maybe unchanged.",
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxOrElseOption",
-      "characters": 207,
-      "sha256": "24b27563a9ace33c673c0a34658db6fbbece9bf571d3516cb950e6ead89a852e",
+      "characters": 186,
+      "sha256": "aed69712b828949bf6bccb03109f6e87f3eb7895e748c9c7648ffd0496877951",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -233,9 +225,7 @@
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
-        "required": [
-          "input fallback"
-        ],
+        "required": [],
         "result_declaration": "@",
         "declared_throws": [
           "FxCallFailure",
@@ -243,7 +233,7 @@
           "FxTypeToken"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxOrElseOption:\n    @FxMaybe: input\n    @: fallback\n    required: input fallback\n    return: @"
+        "source_declaration": "FxOrElseOption:\n    @FxMaybe: input\n    @: fallback\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -255,8 +245,8 @@
       "scope": "Invoke exactly one branch, a nullary absent branch or unary payload branch; return its typed result record.",
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxFoldOption",
-      "characters": 224,
-      "sha256": "a6d2b13744a4f8de5b3814ddcecc597c448ff3844fc4d9f62e135dd7c7124644",
+      "characters": 191,
+      "sha256": "9279d46aa104cf2edf24d6f4fa57d087f1d25eb88c9e690cb8dabf48056ad478",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -283,9 +273,7 @@
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
-        "required": [
-          "input whenEmpty whenPresent"
-        ],
+        "required": [],
         "result_declaration": "@",
         "declared_throws": [
           "FxCallFailure",
@@ -293,7 +281,7 @@
           "FxTypeToken"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxFoldOption:\n    @FxMaybe: input\n    @: whenEmpty\n    @: whenPresent\n    required: input whenEmpty whenPresent\n    return: @"
+        "source_declaration": "FxFoldOption:\n    @FxMaybe: input\n    @: whenEmpty\n    @: whenPresent\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -305,8 +293,8 @@
       "scope": "Flatten one Maybe-of-Maybe level, retaining the nested container identity; absent outer input skips payload access.",
       "status": "BODY",
       "definition": "FxFlattenOption",
-      "characters": 135,
-      "sha256": "60cb140bc3eeb57566af6d8b8697d406889531bc62cd5d2c416a262286859a98",
+      "characters": 121,
+      "sha256": "2e6c7a087acd56d78c3e8e277f09e20a8e448fd38a2086a98cbc7e8ebb3dd1ea",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -331,13 +319,11 @@
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
-        "required": [
-          "input"
-        ],
+        "required": [],
         "result_declaration": "@",
         "declared_throws": [],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxFlattenOption:\n    @FxMaybe: input\n    required: input\n    return: @"
+        "source_declaration": "FxFlattenOption:\n    @FxMaybe: input\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -349,8 +335,8 @@
       "scope": "Map only success payload into a fresh ok result; retain the existing error container without invoking transform.",
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxMapResult",
-      "characters": 213,
-      "sha256": "52310a389600d5f71046a7fd4b16713fbe7614af6f2c24e56fc2844853e9b44e",
+      "characters": 191,
+      "sha256": "cc334a2f6f6170572637ab6e2ddc97f2f5fa67ce83c92889794efa40831b9e61",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -376,9 +362,7 @@
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
-        "required": [
-          "input transform"
-        ],
+        "required": [],
         "result_declaration": "@",
         "declared_throws": [
           "FxCallFailure",
@@ -386,7 +370,7 @@
           "FxTypeToken"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxMapResult:\n    @FxResult: input\n    @: transform\n    required: input transform\n    return: @"
+        "source_declaration": "FxMapResult:\n    @FxResult: input\n    @: transform\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -398,8 +382,8 @@
       "scope": "Map only error payload into a fresh err result; retain the existing success container without invoking transform.",
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxMapErr",
-      "characters": 214,
-      "sha256": "ac5e4df95fd8135059c65ba7f77dc0002adb8755a9ccba6a81c9e567d4012516",
+      "characters": 192,
+      "sha256": "bca5137e929ae0a9c62e2fd2442c07c687b196f925e394a5c4f655458afd44ec",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -425,9 +409,7 @@
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
-        "required": [
-          "input transform"
-        ],
+        "required": [],
         "result_declaration": "@",
         "declared_throws": [
           "FxCallFailure",
@@ -435,7 +417,7 @@
           "FxTypeToken"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxMapErr:\n    @FxResult: input\n    @: transform\n    required: input transform\n    return: @"
+        "source_declaration": "FxMapErr:\n    @FxResult: input\n    @: transform\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -447,8 +429,8 @@
       "scope": "Invoke one error-to-Result continuation only on err; return its Result without nesting; success identity retained.",
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxOrElseResult",
-      "characters": 226,
-      "sha256": "966808c5189a069596698a49e3464c3cdaf5e27d81313f48512431379a3e38f9",
+      "characters": 205,
+      "sha256": "8a91684b536f81c0088d9bc61d5bc14c93b39c3c81e659b03e73978a019ca8b7",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -474,9 +456,7 @@
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
-        "required": [
-          "input fallback"
-        ],
+        "required": [],
         "result_declaration": "@",
         "declared_throws": [
           "FxCallFailure",
@@ -484,7 +464,7 @@
           "FxTypeToken"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxOrElseResult:\n    @FxResult: input\n    @: fallback\n    required: input fallback\n    return: @"
+        "source_declaration": "FxOrElseResult:\n    @FxResult: input\n    @: fallback\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -496,8 +476,8 @@
       "scope": "Invoke exactly one unary branch with the corresponding typed payload; return its result record.",
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxFoldResult",
-      "characters": 284,
-      "sha256": "a6c2f138feda063d74e464c529016f4b4d50cc29c5e37079996430415e9113bc",
+      "characters": 255,
+      "sha256": "3eb56aa19aa0d2a88b54f101f3e95c3b8c621fd54e69b7d3f07d22a8362d7ed6",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -524,9 +504,7 @@
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
-        "required": [
-          "input onError onSuccess"
-        ],
+        "required": [],
         "result_declaration": "@",
         "declared_throws": [
           "FxCallFailure",
@@ -534,7 +512,7 @@
           "FxTypeToken"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxFoldResult:\n    @FxResult: input\n    @: onError\n    @: onSuccess\n    required: input onError onSuccess\n    return: @"
+        "source_declaration": "FxFoldResult:\n    @FxResult: input\n    @: onError\n    @: onSuccess\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -546,8 +524,8 @@
       "scope": "Invoke through existing FxTry; return ok(result record) or err(typed reference record to full original FxOutcome); kernel/admission failures propagate.",
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxAttemptResult",
-      "characters": 268,
-      "sha256": "a136393e722ecc23966a631a1b9bd28c1b4cca17138ac3d10b0f738a59aebb6f",
+      "characters": 251,
+      "sha256": "f2a67542f19cb8b1f2cb00f9b020458335b67c020446e1cc89194ec4c40c4516",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -573,9 +551,7 @@
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
-        "required": [
-          "operation"
-        ],
+        "required": [],
         "result_declaration": "@",
         "declared_throws": [
           "FxKernelFailure",
@@ -583,7 +559,7 @@
           "FxTypeToken"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxAttemptResult:\n    @: operation\n    @: args ()\n    required: operation\n    return: @"
+        "source_declaration": "FxAttemptResult:\n    @: operation\n    @: args ()\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -595,8 +571,8 @@
       "scope": "Call one effect with the actual typed payload and return the exact original value record; no deep copying or swallowing failure.",
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxTap",
-      "characters": 154,
-      "sha256": "1f92d1936a1af9e5c2c9cee5f2ed03c89bfa9a10a231dc07a204bc01186c2c5e",
+      "characters": 135,
+      "sha256": "5505d2d4b5ec0c4dbbc390eb2d09d51ce2433f0c6a35c0a9ac6261873e5d576b",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -622,9 +598,7 @@
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
-        "required": [
-          "value action"
-        ],
+        "required": [],
         "result_declaration": "@",
         "declared_throws": [
           "FxCallFailure",
@@ -632,7 +606,7 @@
           "FxTypeToken"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxTap:\n    @: value\n    @: action\n    required: value action\n    return: @"
+        "source_declaration": "FxTap:\n    @: value\n    @: action\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -644,8 +618,8 @@
       "scope": "Maybe of the selected physical field record; required zero-based occurrence counts equal ready names only; no payload evaluation.",
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxFindField",
-      "characters": 381,
-      "sha256": "49f1df9e980ad3175d8ff4627358dcd97cf78d4643eba993725653af4beb3008",
+      "characters": 384,
+      "sha256": "93178b678c53fb1ab49ec758500293f9666651226442f8ccd91fe1774f13d2e6",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -668,7 +642,7 @@
         "declared_inputs": [],
         "computed_type_inputs": [],
         "declaration_copies": [
-          "copy(FxFieldArguments)"
+          "copy(@FxFieldArguments)"
         ],
         "required": [],
         "result_declaration": "@",
@@ -680,7 +654,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxFindField:\n    copy(FxFieldArguments)\n    return: @"
+        "source_declaration": "FxFindField:\n    copy(@FxFieldArguments)\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -692,8 +666,8 @@
       "scope": "Whether that physical named occurrence exists; named uninitialized payloads count as present; no payload evaluation.",
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxHasField",
-      "characters": 169,
-      "sha256": "761d3756633e8544bf1ae6fabc466f0f73a8ae5673842a8923e2945c6b30d5ef",
+      "characters": 171,
+      "sha256": "c542caed4c060766a0bad13ee5870762eba35b6b11cf3b5117c38cb5d9e30bb7",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -716,7 +690,7 @@
         "declared_inputs": [],
         "computed_type_inputs": [],
         "declaration_copies": [
-          "copy(FxFieldArguments)"
+          "copy(@FxFieldArguments)"
         ],
         "required": [],
         "result_declaration": "int",
@@ -728,7 +702,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxHasField:\n    copy(FxFieldArguments)\n    return: int"
+        "source_declaration": "FxHasField:\n    copy(@FxFieldArguments)\n    return: int"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -740,8 +714,8 @@
       "scope": "Return the existing selected field record; missing or negative occurrence raises FxIndex; no payload evaluation.",
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxGetField",
-      "characters": 198,
-      "sha256": "2c7539c72d5eda44519839a40060e0ea7cd011aff1ec67d4b441b2de045a27bb",
+      "characters": 200,
+      "sha256": "76798283fa48aab4be04ab54a802bb7cd8682183626dab57edb06fe23cc57956",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -764,7 +738,7 @@
         "declared_inputs": [],
         "computed_type_inputs": [],
         "declaration_copies": [
-          "copy(FxFieldArguments)"
+          "copy(@FxFieldArguments)"
         ],
         "required": [],
         "result_declaration": "@",
@@ -776,7 +750,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxGetField:\n    copy(FxFieldArguments)\n    return: @"
+        "source_declaration": "FxGetField:\n    copy(@FxFieldArguments)\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     }
@@ -787,15 +761,15 @@
     {
       "definition": "FxFieldArguments",
       "purpose": "One ordinary copied input contract shared by findField/hasField/getField",
-      "characters": 81,
-      "sha256": "5f28c235b4f6a4cf09b5f07b22b8c37653417f0704369191c425434b920bba88",
+      "characters": 51,
+      "sha256": "bd05ee2094ac68ada775ab3be11d08a16b62d55c0dcd241ba46f7362cb491865",
       "source_file": "src/coreStandardObjects.lmx"
     }
   ],
-  "definitions_nonwhitespace_characters": 3565,
-  "complete_source_nonwhitespace_characters": 4946,
+  "definitions_nonwhitespace_characters": 3259,
+  "complete_source_nonwhitespace_characters": 4640,
   "record_contract": "Ordinary true-result admission follows FxBind/FxBindResult. No unconditional dereference of container results and no mandatory extra @ box.",
-  "source_sha256": "d2d32c2df66699db1d174eaf311e65e8603b14c962953c5e68e934cc55d0fb0a",
+  "source_sha256": "07d9a2bce5ff5464df11a8b291edb8ab1266aa59960513ea2a98c84b2f53737e",
   "canonical_inventory": "catalog.json",
   "canonical_migration": "CANONICAL_MIGRATION.json",
   "runtime_executed": false

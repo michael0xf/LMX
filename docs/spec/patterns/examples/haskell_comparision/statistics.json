@@ -1,6 +1,6 @@
 {
   "format": "lmx-full-dual-style-statistics-v1",
-  "edition": "2026-12-02",
+  "edition": "2026-12-05",
   "metric": "Full nonwhitespace Unicode source, all declarations, local helpers, comments and Throws included; LF normalized.",
   "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
   "ratio": "foreign / full LMX style; only complete pairs, with identical membership for both ratios; no cross-suite language ranking",
@@ -22,28 +22,28 @@
       "lmx_only": 0,
       "lmx_variants": {
         "procedural": {
-          "all_characters": 5609,
-          "paired_characters": 2587,
-          "paired_ratio": 1.0800154619250097
+          "all_characters": 5591,
+          "paired_characters": 2569,
+          "paired_ratio": 1.08758271701051
         },
         "functional": {
-          "all_characters": 5113,
-          "paired_characters": 2134,
-          "paired_ratio": 1.309278350515464
+          "all_characters": 5095,
+          "paired_characters": 2116,
+          "paired_ratio": 1.3204158790170133
         }
       },
       "paired_foreign_characters": 2794,
       "implementation_comparisons": 7,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
-      "all_lmx_procedural_characters": 5609,
-      "paired_lmx_procedural_characters": 2587,
-      "paired_procedural_ratio": 1.0800154619250097,
-      "all_lmx_functional_characters": 5113,
-      "paired_lmx_functional_characters": 2134,
-      "paired_functional_ratio": 1.309278350515464,
-      "all_lmx_characters": 5113,
-      "paired_lmx_characters": 2134,
-      "paired_ratio": 1.309278350515464
+      "all_lmx_procedural_characters": 5591,
+      "paired_lmx_procedural_characters": 2569,
+      "paired_procedural_ratio": 1.08758271701051,
+      "all_lmx_functional_characters": 5095,
+      "paired_lmx_functional_characters": 2116,
+      "paired_functional_ratio": 1.3204158790170133,
+      "all_lmx_characters": 5095,
+      "paired_lmx_characters": 2116,
+      "paired_ratio": 1.3204158790170133
     }
   ],
   "examples": [
@@ -1176,18 +1176,18 @@
       "comparison_status": "complete_pair",
       "lmx_variants": {
         "procedural": {
-          "characters": 327,
-          "characters_with_whitespace": 525,
+          "characters": 309,
+          "characters_with_whitespace": 505,
           "nonblank_lines": 24,
-          "utf8_bytes": 525,
-          "sha256": "01bc10819056eb333207967392962fc1061a0878f3dd477390fb6910d6b2c1e5"
+          "utf8_bytes": 505,
+          "sha256": "a258c1fd3af2e73c6b8ef37bdbd5dd877bc96acfacbf6113e85bca86e796573c"
         },
         "functional": {
-          "characters": 317,
-          "characters_with_whitespace": 493,
+          "characters": 299,
+          "characters_with_whitespace": 473,
           "nonblank_lines": 22,
-          "utf8_bytes": 493,
-          "sha256": "1fc42673e5026eb905c7ee9842546943039d0209e2f118eade88c9db73477339"
+          "utf8_bytes": 473,
+          "sha256": "e8bd80ba43be8d3915e7b909667301159007dc009fcee5f90ae47cae69d120e4"
         }
       },
       "lmx_sources": {
@@ -1195,20 +1195,20 @@
         "functional": "haskell_comparision/source/lmx/V03.lm3"
       },
       "ratios": {
-        "procedural": 1.4036697247706422,
-        "functional": 1.4479495268138802
+        "procedural": 1.4854368932038835,
+        "functional": 1.5351170568561874
       },
       "style_relation": "distinct",
       "style_note": "Процедурный вариант ветвится по результату; функциональный соединяет проверки выражением. Сам candidate вызывается ровно один раз, счётчик чтений сохраняется.",
       "lmx": {
-        "characters": 317,
-        "characters_with_whitespace": 493,
+        "characters": 299,
+        "characters_with_whitespace": 473,
         "nonblank_lines": 22,
-        "utf8_bytes": 493,
-        "sha256": "1fc42673e5026eb905c7ee9842546943039d0209e2f118eade88c9db73477339"
+        "utf8_bytes": 473,
+        "sha256": "e8bd80ba43be8d3915e7b909667301159007dc009fcee5f90ae47cae69d120e4"
       },
       "lmx_source": "haskell_comparision/source/lmx/V03.lm3",
-      "ratio": 1.4479495268138802,
+      "ratio": 1.5351170568561874,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
       "foreign": {
         "characters": 459,
@@ -1218,7 +1218,7 @@
         "sha256": "e8e480a131cf14d9503735aa24fb790ec4f2af21054ee0253ccd8ce410714f4a"
       },
       "foreign_source": "haskell_comparision/source/haskell/V03.hs",
-      "contract": "В отличие от прежнего закрытого SampleVariant, checker получает функцию Candidate. Общая sample используется вариантами biased и readsTwice, повторный read действительно выполняется. Обе версии передают gain и read явно: checker задаёт их candidate, а biased/readsTwice передают их общему sample. Наблюдаемый договор checker и три отрицательных/положительных случая совпадают.",
+      "contract": "В отличие от прежнего закрытого SampleVariant, checker получает функцию Candidate. Общая sample используется вариантами biased и readsTwice, повторный read действительно выполняется. Checker явно задаёт gain и read при вызове candidate. В LMX biased/readsTwice вызывают sample без повторной передачи: им доступны те же значения активного DATA Measurement. В Haskell helper получает эти аргументы явно. Наблюдаемый договор checker и три отрицательных/положительных случая совпадают.",
       "source_symbols": [
         "V03 (complete module)"
       ],
@@ -1512,11 +1512,11 @@
         "partial"
       ],
       "lmx": {
-        "characters": 15750,
-        "characters_with_whitespace": 23717,
-        "nonblank_lines": 813,
-        "utf8_bytes": 23770,
-        "sha256": "a4472b8f7dea3d8ad39ab54467bbd82820f736883c33a29bcfbf16b0b77193f1"
+        "characters": 15473,
+        "characters_with_whitespace": 23330,
+        "nonblank_lines": 798,
+        "utf8_bytes": 23383,
+        "sha256": "9ab86060c737382a782133f955268751f2972338ee8203929a78096ac0f5ddb7"
       },
       "lmx_entry": {
         "characters": 500,
@@ -1558,11 +1558,11 @@
         "compose"
       ],
       "lmx": {
-        "characters": 13823,
-        "characters_with_whitespace": 21005,
-        "nonblank_lines": 732,
-        "utf8_bytes": 21058,
-        "sha256": "0cd58032e10c90b76abb54ff47123dacd6a11df458979e8e366839f16a3770b6"
+        "characters": 13575,
+        "characters_with_whitespace": 20667,
+        "nonblank_lines": 719,
+        "utf8_bytes": 20720,
+        "sha256": "94ca15b09699df137c99ebe6e1ed970d586e5e8336e88f5b147554aac3fa9dfa"
       },
       "lmx_entry": {
         "characters": 454,
@@ -1605,11 +1605,11 @@
         "once"
       ],
       "lmx": {
-        "characters": 14104,
-        "characters_with_whitespace": 21433,
-        "nonblank_lines": 745,
-        "utf8_bytes": 21486,
-        "sha256": "88bbe51a23d309b3904ef516440aeb8af9540a65510fccd9831066f791af6fac"
+        "characters": 13856,
+        "characters_with_whitespace": 21095,
+        "nonblank_lines": 732,
+        "utf8_bytes": 21148,
+        "sha256": "b080de94007ff24b451dbecb4675996894e31ce083eef177c43b89ec0c6c560e"
       },
       "lmx_entry": {
         "characters": 1022,

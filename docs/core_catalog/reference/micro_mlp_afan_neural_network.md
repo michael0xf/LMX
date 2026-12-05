@@ -1,6 +1,8 @@
 # micro_mlp:afan_neural_network
 
-[Первичный LMX-каталог](../catalog/micro_mlp_afan_neural_network.lmx) · [Тела LMX](../bindings/micro_mlp_afan_neural_network.lm3) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
+[Первичный LMX-каталог](../catalog/micro_mlp_afan_neural_network.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
+
+Адаптеры: [ml](../bindings/ml.lm2#L10).
 
 Версия: `pinned snapshot 2024-07-05`.
 Записей: **12**; кандидатов вызова: **12**; scalar prototypes: **1**.
@@ -18,4 +20,4 @@ CMake: `LMX::afan_neural_network`.
 
 ## Типизированные черновики 2026-11-29
 
-[Планы параметров и результата](../adapter_plans/micro_mlp_afan_neural_network.lmx) описывают все **12** записи этого компонента. Для **12** кандидатов есть конкретный `c.*` переход; сложные вызовы дополнены именованными типизированными DATA-контекстами. `C99Typed_<capi_id>\invoke` строит точный позиционный запрос и использует прежний `C99Calls_...` без дублирования native-тела. Метаданные callback/template не становятся вызываемыми API. [Договор и воспроизведение](../ADAPTER_DRAFTS_2026-11-29.ru.md). Статус исполнения LMX остаётся **NOT_RUN**.
+[Планы параметров и результата](../adapter_plans/micro_mlp_afan_neural_network.lmx) описывают все **12** записи этого компонента. Для **12** кандидатов есть конкретный `c.*` переход; сложные вызовы дополнены именованными типизированными DATA-контекстами. Группированный метод строит точный позиционный запрос и использует библиотечную группу `prepared` без дублирования native-тела. Метаданные callback/template не становятся вызываемыми API. [Договор и воспроизведение](../ADAPTER_DRAFTS_2026-11-29.ru.md). Статус исполнения LMX остаётся **NOT_RUN**.

@@ -3,7 +3,6 @@
 PythonPrivateExample:
     @PythonGateContext: context
     @PythonInstallPlan: plan
-    required: context plan
     return: i64
     run:
         throws: copy(PythonBridgeThrows)

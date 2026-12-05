@@ -102,7 +102,7 @@ Unpivoted LU, graphics inverse и scalar/NN/ODE API не названы
 catalog entry:
 [backend_profiles.lmx](../../core_catalog/matrix/backend_profiles.lmx).
 Общий LMX-вызов находится в
-[calls.lmx](../../core_catalog/matrix/calls.lmx);
+[calls.lm2](../../core_catalog/matrix/calls.lm2);
 [ports.lmx](../../core_catalog/matrix/ports.lmx) объявляет необходимые типизированные
 `prepare`/`finish`, которые остаются незаполненными до настоящей интеграции.
 Имена методов не превращаются в строковый dispatcher, общий C lowering

@@ -20,7 +20,6 @@ FxBounce:
 
 FxDone:
     @: value
-    required: value
     return: @FxBounce
     done:
         @: result (int: done 0; @: value 0; @: next 0)
@@ -104,7 +103,7 @@ A standalone, complete implementation of the API declared below for comparison w
 
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX — shared implementation | 574 | 34 |
+| LMX — shared implementation | 560 | 33 |
 | Haskell | <span style="color:#176233"><u>198</u></span> | 9 |
 | Scala | 303 | 13 |
 

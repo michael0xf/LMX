@@ -1,0 +1,16 @@
+FxStdCycle:
+    @: items
+    int: count
+    int: rejectNegative 0
+    required: items count
+    return: @
+    cycle:
+        throws: copy(@FxThrows\sequence)
+        if: rejectNegative != 0 && count < 0
+            throw: SequenceSize()
+        @: info FxSeqInfo\get(items)
+        if: count <= 0 || length(items) = 0
+            return: FxSeqEmpty\make(items)
+        if: count > info\maxLength / length(items)
+            throw: SequenceSize()
+        return: FxSeqConcat\concat(FxStdReplicate\replicate(items; count))

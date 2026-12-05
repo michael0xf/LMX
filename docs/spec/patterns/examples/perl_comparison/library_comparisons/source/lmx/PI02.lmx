@@ -1,7 +1,6 @@
 FxSeqIndices:
     @: source
     @: indices
-    required: source indices
     return: @
     check:
         throws: copy(@FxThrows\sequence)
@@ -23,7 +22,6 @@ FxSeqIndices:
 FxSeqSelection:
     @: source
     []int: positions
-    required: source positions
     return: @
     copySelected:
         throws: copy(@FxThrows\sequence)
@@ -40,7 +38,6 @@ FxSeqSelection:
 FxSeqSelect:
     @: source
     @: indices
-    required: source indices
     return: @
     select:
         throws: copy(@FxThrows\sequence)
@@ -51,7 +48,6 @@ FxSeqSlice:
     @: source
     int: begin
     int: end
-    required: source begin end
     return: @
     slice:
         throws: copy(@FxThrows\sequence)
@@ -70,7 +66,6 @@ FxSeqReplaceRange:
     int: begin
     int: end
     @: values
-    required: target begin end values
     return: @
     replaceRange:
         throws: copy(@FxThrows\mutation)
@@ -133,7 +128,6 @@ FxSeqSplice:
     int: begin
     int: end
     @: values
-    required: target begin end values
     return: @
     splice:
         throws: copy(@FxThrows\mutation)

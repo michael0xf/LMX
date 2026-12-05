@@ -25,7 +25,6 @@ MapTransferStart:
     []char: path ""
     int: sourceTagId 0
     @: listener MapNil
-    required: owner source cursor
     return: int
     start:
         throws: copy(@MapThrows)
@@ -56,7 +55,6 @@ MapTransferStart:
 MapTransferAccept:
     @: owner
     @: envelope
-    required: owner envelope
     return: @
     accept:
         throws: copy(@MapThrows)
@@ -100,7 +98,6 @@ MapTransferAccept:
 MapTransferCancel:
     @: owner
     int: requestId
-    required: owner requestId
     return: int
     cancel:
         throws: copy(@MapThrows)
@@ -115,7 +112,6 @@ MapTransferExport:
     @: owner
     int: tagId
     int: requestId
-    required: owner tagId requestId
     return: @
     export:
         throws: copy(@MapThrows)

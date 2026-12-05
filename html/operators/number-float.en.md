@@ -12,8 +12,8 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| FP16 | [Help](../../docs/core_catalog/bindings/numeric_extra_fp16.help.lmx) | [Adapters](../../docs/core_catalog/bindings/numeric_extra_fp16.lm3) | IEEE and ARM alternative half-precision conversions. |
-| Berkeley SoftFloat | [Help](../../docs/core_catalog/bindings/numeric_extra_softfloat.help.lmx) | [Adapters](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3) | Software IEEE floating-point operations over explicit bit-pattern structs rather than host floating-point aliases. |
+| FP16 | [Help](../../docs/core_catalog/bindings/numeric_extra_fp16.help.lmx) | [Adapters](../../docs/core_catalog/bindings/number.lm2#L17616) | IEEE and ARM alternative half-precision conversions. |
+| Berkeley SoftFloat | [Help](../../docs/core_catalog/bindings/numeric_extra_softfloat.help.lmx) | [Adapters](../../docs/core_catalog/bindings/number.lm2#L17797) | Software IEEE floating-point operations over explicit bit-pattern structs rather than host floating-point aliases. |
 
 ## Contents
 
@@ -36,32 +36,32 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 | `arg2`, `arg3` | For `to_i*`, `to_ui*` and `roundToInt`, `arg2` is rounding mode and `arg3` is `exact` (report inexact results). `_r_minMag` fixes the mode and takes `exact` as `arg2`. |
 | `arg2`, `arg4` | For `to_extF80M`/`to_f128M`, `arg2` is output storage; `M_roundToInt` writes through `arg4`. |
 
-- [`number\float\extF80M_roundToInt`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2153)
-- [`number\float\extF80M_to_f128M`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2195)
-- [`number\float\extF80M_to_f16`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2208)
-- [`number\float\extF80M_to_f32`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2220)
-- [`number\float\extF80M_to_f64`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2232)
-- [`number\float\extF80M_to_i32`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2244)
-- [`number\float\extF80M_to_i32_r_minMag`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2258)
-- [`number\float\extF80M_to_i64`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2271)
-- [`number\float\extF80M_to_i64_r_minMag`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2285)
-- [`number\float\extF80M_to_ui32`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2298)
-- [`number\float\extF80M_to_ui32_r_minMag`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2312)
-- [`number\float\extF80M_to_ui64`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2325)
-- [`number\float\extF80M_to_ui64_r_minMag`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2339)
-- [`number\float\extF80_roundToInt`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2494)
-- [`number\float\extF80_to_f128`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2533)
-- [`number\float\extF80_to_f16`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2545)
-- [`number\float\extF80_to_f32`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2557)
-- [`number\float\extF80_to_f64`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2569)
-- [`number\float\extF80_to_i32`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2581)
-- [`number\float\extF80_to_i32_r_minMag`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2595)
-- [`number\float\extF80_to_i64`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2608)
-- [`number\float\extF80_to_i64_r_minMag`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2622)
-- [`number\float\extF80_to_ui32`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2635)
-- [`number\float\extF80_to_ui32_r_minMag`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2649)
-- [`number\float\extF80_to_ui64`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2662)
-- [`number\float\extF80_to_ui64_r_minMag`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2676)
+- [`number\float\extF80M_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L21315)
+- [`number\float\extF80M_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L21318)
+- [`number\float\extF80M_to_f16`](../../docs/core_catalog/bindings/number.lm2#L21319)
+- [`number\float\extF80M_to_f32`](../../docs/core_catalog/bindings/number.lm2#L21320)
+- [`number\float\extF80M_to_f64`](../../docs/core_catalog/bindings/number.lm2#L21321)
+- [`number\float\extF80M_to_i32`](../../docs/core_catalog/bindings/number.lm2#L21322)
+- [`number\float\extF80M_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L21323)
+- [`number\float\extF80M_to_i64`](../../docs/core_catalog/bindings/number.lm2#L21324)
+- [`number\float\extF80M_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L21325)
+- [`number\float\extF80M_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L21326)
+- [`number\float\extF80M_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L21327)
+- [`number\float\extF80M_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L21328)
+- [`number\float\extF80M_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L21329)
+- [`number\float\extF80_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L21341)
+- [`number\float\extF80_to_f128`](../../docs/core_catalog/bindings/number.lm2#L21344)
+- [`number\float\extF80_to_f16`](../../docs/core_catalog/bindings/number.lm2#L21345)
+- [`number\float\extF80_to_f32`](../../docs/core_catalog/bindings/number.lm2#L21346)
+- [`number\float\extF80_to_f64`](../../docs/core_catalog/bindings/number.lm2#L21347)
+- [`number\float\extF80_to_i32`](../../docs/core_catalog/bindings/number.lm2#L21348)
+- [`number\float\extF80_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L21349)
+- [`number\float\extF80_to_i64`](../../docs/core_catalog/bindings/number.lm2#L21350)
+- [`number\float\extF80_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L21351)
+- [`number\float\extF80_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L21352)
+- [`number\float\extF80_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L21353)
+- [`number\float\extF80_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L21354)
+- [`number\float\extF80_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L21355)
 
 
 <a id="family-f128"></a>
@@ -73,32 +73,32 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 | `arg2`, `arg3` | For `to_i*`, `to_ui*` and `roundToInt`, `arg2` is rounding mode and `arg3` is `exact` (report inexact results). `_r_minMag` fixes the mode and takes `exact` as `arg2`. |
 | `arg2`, `arg4` | For `to_extF80M`/`to_f128M`, `arg2` is output storage; `M_roundToInt` writes through `arg4`. |
 
-- [`number\float\f128M_roundToInt`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2850)
-- [`number\float\f128M_to_extF80M`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2892)
-- [`number\float\f128M_to_f16`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2905)
-- [`number\float\f128M_to_f32`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2917)
-- [`number\float\f128M_to_f64`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2929)
-- [`number\float\f128M_to_i32`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2941)
-- [`number\float\f128M_to_i32_r_minMag`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2955)
-- [`number\float\f128M_to_i64`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2968)
-- [`number\float\f128M_to_i64_r_minMag`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2982)
-- [`number\float\f128M_to_ui32`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2995)
-- [`number\float\f128M_to_ui32_r_minMag`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3009)
-- [`number\float\f128M_to_ui64`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3022)
-- [`number\float\f128M_to_ui64_r_minMag`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3036)
-- [`number\float\f128_roundToInt`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3205)
-- [`number\float\f128_to_extF80`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3244)
-- [`number\float\f128_to_f16`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3256)
-- [`number\float\f128_to_f32`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3268)
-- [`number\float\f128_to_f64`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3280)
-- [`number\float\f128_to_i32`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3292)
-- [`number\float\f128_to_i32_r_minMag`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3306)
-- [`number\float\f128_to_i64`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3319)
-- [`number\float\f128_to_i64_r_minMag`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3333)
-- [`number\float\f128_to_ui32`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3346)
-- [`number\float\f128_to_ui32_r_minMag`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3360)
-- [`number\float\f128_to_ui64`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3373)
-- [`number\float\f128_to_ui64_r_minMag`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3387)
+- [`number\float\f128M_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L21368)
+- [`number\float\f128M_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L21371)
+- [`number\float\f128M_to_f16`](../../docs/core_catalog/bindings/number.lm2#L21372)
+- [`number\float\f128M_to_f32`](../../docs/core_catalog/bindings/number.lm2#L21373)
+- [`number\float\f128M_to_f64`](../../docs/core_catalog/bindings/number.lm2#L21374)
+- [`number\float\f128M_to_i32`](../../docs/core_catalog/bindings/number.lm2#L21375)
+- [`number\float\f128M_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L21376)
+- [`number\float\f128M_to_i64`](../../docs/core_catalog/bindings/number.lm2#L21377)
+- [`number\float\f128M_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L21378)
+- [`number\float\f128M_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L21379)
+- [`number\float\f128M_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L21380)
+- [`number\float\f128M_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L21381)
+- [`number\float\f128M_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L21382)
+- [`number\float\f128_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L21395)
+- [`number\float\f128_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L21398)
+- [`number\float\f128_to_f16`](../../docs/core_catalog/bindings/number.lm2#L21399)
+- [`number\float\f128_to_f32`](../../docs/core_catalog/bindings/number.lm2#L21400)
+- [`number\float\f128_to_f64`](../../docs/core_catalog/bindings/number.lm2#L21401)
+- [`number\float\f128_to_i32`](../../docs/core_catalog/bindings/number.lm2#L21402)
+- [`number\float\f128_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L21403)
+- [`number\float\f128_to_i64`](../../docs/core_catalog/bindings/number.lm2#L21404)
+- [`number\float\f128_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L21405)
+- [`number\float\f128_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L21406)
+- [`number\float\f128_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L21407)
+- [`number\float\f128_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L21408)
+- [`number\float\f128_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L21409)
 
 
 <a id="family-f16"></a>
@@ -111,31 +111,31 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
 | `arg2` | For `to_extF80M`/`to_f128M`, `arg2` is output storage; `M_roundToInt` writes through `arg4`. |
 | `h`, `f`, `encoded`, `value` | fp16 input is a 16-bit encoding or float32 value. The `ieee` and `alt` families use their respective 16-bit formats. |
 
-- [`number\float\f16_roundToInt`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3556)
-- [`number\float\f16_to_extF80`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3595)
-- [`number\float\f16_to_extF80M`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3607)
-- [`number\float\f16_to_f128`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3620)
-- [`number\float\f16_to_f128M`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3632)
-- [`number\float\f16_to_f32`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3645)
-- [`number\float\f16_to_f64`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3657)
-- [`number\float\f16_to_i32`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3669)
-- [`number\float\f16_to_i32_r_minMag`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3683)
-- [`number\float\f16_to_i64`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3696)
-- [`number\float\f16_to_i64_r_minMag`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3710)
-- [`number\float\f16_to_ui32`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3723)
-- [`number\float\f16_to_ui32_r_minMag`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3737)
-- [`number\float\f16_to_ui64`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3750)
-- [`number\float\f16_to_ui64_r_minMag`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3764)
-- [`number\float\fp16_alt_from_fp32_value`](../../docs/core_catalog/bindings/numeric_extra_fp16.lm3#L99)
-- [`number\float\fp16_alt_to_fp32_bits`](../../docs/core_catalog/bindings/numeric_extra_fp16.lm3#L111)
-- [`number\float\fp16_alt_to_fp32_value`](../../docs/core_catalog/bindings/numeric_extra_fp16.lm3#L123)
-- [`number\float\fp16_ieee_from_fp32_value`](../../docs/core_catalog/bindings/numeric_extra_fp16.lm3#L135)
-- [`number\float\fp16_ieee_to_fp32_bits`](../../docs/core_catalog/bindings/numeric_extra_fp16.lm3#L147)
-- [`number\float\fp16_ieee_to_fp32_value`](../../docs/core_catalog/bindings/numeric_extra_fp16.lm3#L159)
-- [`number\float\lmx_fp16_alt_from_float`](../../docs/core_catalog/bindings/numeric_extra_fp16.lm3#L171)
-- [`number\float\lmx_fp16_alt_to_float`](../../docs/core_catalog/bindings/numeric_extra_fp16.lm3#L183)
-- [`number\float\lmx_fp16_ieee_from_float`](../../docs/core_catalog/bindings/numeric_extra_fp16.lm3#L195)
-- [`number\float\lmx_fp16_ieee_to_float`](../../docs/core_catalog/bindings/numeric_extra_fp16.lm3#L207)
+- [`number\float\f16_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L21422)
+- [`number\float\f16_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L21425)
+- [`number\float\f16_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L21426)
+- [`number\float\f16_to_f128`](../../docs/core_catalog/bindings/number.lm2#L21427)
+- [`number\float\f16_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L21428)
+- [`number\float\f16_to_f32`](../../docs/core_catalog/bindings/number.lm2#L21429)
+- [`number\float\f16_to_f64`](../../docs/core_catalog/bindings/number.lm2#L21430)
+- [`number\float\f16_to_i32`](../../docs/core_catalog/bindings/number.lm2#L21431)
+- [`number\float\f16_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L21432)
+- [`number\float\f16_to_i64`](../../docs/core_catalog/bindings/number.lm2#L21433)
+- [`number\float\f16_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L21434)
+- [`number\float\f16_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L21435)
+- [`number\float\f16_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L21436)
+- [`number\float\f16_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L21437)
+- [`number\float\f16_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L21438)
+- [`number\float\fp16_alt_from_fp32_value`](../../docs/core_catalog/bindings/number.lm2#L21497)
+- [`number\float\fp16_alt_to_fp32_bits`](../../docs/core_catalog/bindings/number.lm2#L21498)
+- [`number\float\fp16_alt_to_fp32_value`](../../docs/core_catalog/bindings/number.lm2#L21499)
+- [`number\float\fp16_ieee_from_fp32_value`](../../docs/core_catalog/bindings/number.lm2#L21500)
+- [`number\float\fp16_ieee_to_fp32_bits`](../../docs/core_catalog/bindings/number.lm2#L21501)
+- [`number\float\fp16_ieee_to_fp32_value`](../../docs/core_catalog/bindings/number.lm2#L21502)
+- [`number\float\lmx_fp16_alt_from_float`](../../docs/core_catalog/bindings/number.lm2#L21517)
+- [`number\float\lmx_fp16_alt_to_float`](../../docs/core_catalog/bindings/number.lm2#L21518)
+- [`number\float\lmx_fp16_ieee_from_float`](../../docs/core_catalog/bindings/number.lm2#L21519)
+- [`number\float\lmx_fp16_ieee_to_float`](../../docs/core_catalog/bindings/number.lm2#L21520)
 
 <a id="example-capi_e39a35e284e54833"></a>
 #### Example: `number\float\lmx_fp16_ieee_to_float`
@@ -146,12 +146,11 @@ Decode IEEE binary16 bit pattern 0x3e00 to the exactly representable float 1.5.
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_numeric_extra_fp16\capi_e39a35e284e54833(request := activeRequest)
+            return: number\float\fp16\prepared\lmx_fp16_ieee_to_float(request := activeRequest)
 ```
 
 The prepared request contains these native arguments:
@@ -162,7 +161,7 @@ The prepared request contains these native arguments:
 
 The example check expects: `1.5`.
 
-[LMX example](../../docs/core_catalog/bindings/numeric_extra_fp16.help.lmx#L44) · [LMX test](../../docs/core_catalog/bindings/numeric_extra_fp16.help.lmx#L61)
+[LMX example](../../docs/core_catalog/bindings/numeric_extra_fp16.help.lmx#L46) · [LMX test](../../docs/core_catalog/bindings/numeric_extra_fp16.help.lmx#L62)
 
 
 <a id="family-f32"></a>
@@ -174,21 +173,21 @@ The example check expects: `1.5`.
 | `arg2`, `arg3` | For `to_i*`, `to_ui*` and `roundToInt`, `arg2` is rounding mode and `arg3` is `exact` (report inexact results). `_r_minMag` fixes the mode and takes `exact` as `arg2`. |
 | `arg2` | For `to_extF80M`/`to_f128M`, `arg2` is output storage; `M_roundToInt` writes through `arg4`. |
 
-- [`number\float\f32_roundToInt`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3933)
-- [`number\float\f32_to_extF80`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3972)
-- [`number\float\f32_to_extF80M`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3984)
-- [`number\float\f32_to_f128`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3997)
-- [`number\float\f32_to_f128M`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4009)
-- [`number\float\f32_to_f16`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4022)
-- [`number\float\f32_to_f64`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4034)
-- [`number\float\f32_to_i32`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4046)
-- [`number\float\f32_to_i32_r_minMag`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4060)
-- [`number\float\f32_to_i64`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4073)
-- [`number\float\f32_to_i64_r_minMag`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4087)
-- [`number\float\f32_to_ui32`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4100)
-- [`number\float\f32_to_ui32_r_minMag`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4114)
-- [`number\float\f32_to_ui64`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4127)
-- [`number\float\f32_to_ui64_r_minMag`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4141)
+- [`number\float\f32_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L21451)
+- [`number\float\f32_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L21454)
+- [`number\float\f32_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L21455)
+- [`number\float\f32_to_f128`](../../docs/core_catalog/bindings/number.lm2#L21456)
+- [`number\float\f32_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L21457)
+- [`number\float\f32_to_f16`](../../docs/core_catalog/bindings/number.lm2#L21458)
+- [`number\float\f32_to_f64`](../../docs/core_catalog/bindings/number.lm2#L21459)
+- [`number\float\f32_to_i32`](../../docs/core_catalog/bindings/number.lm2#L21460)
+- [`number\float\f32_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L21461)
+- [`number\float\f32_to_i64`](../../docs/core_catalog/bindings/number.lm2#L21462)
+- [`number\float\f32_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L21463)
+- [`number\float\f32_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L21464)
+- [`number\float\f32_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L21465)
+- [`number\float\f32_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L21466)
+- [`number\float\f32_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L21467)
 
 
 <a id="family-f64"></a>
@@ -200,21 +199,21 @@ The example check expects: `1.5`.
 | `arg2`, `arg3` | For `to_i*`, `to_ui*` and `roundToInt`, `arg2` is rounding mode and `arg3` is `exact` (report inexact results). `_r_minMag` fixes the mode and takes `exact` as `arg2`. |
 | `arg2` | For `to_extF80M`/`to_f128M`, `arg2` is output storage; `M_roundToInt` writes through `arg4`. |
 
-- [`number\float\f64_roundToInt`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4310)
-- [`number\float\f64_to_extF80`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4349)
-- [`number\float\f64_to_extF80M`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4361)
-- [`number\float\f64_to_f128`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4374)
-- [`number\float\f64_to_f128M`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4386)
-- [`number\float\f64_to_f16`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4399)
-- [`number\float\f64_to_f32`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4411)
-- [`number\float\f64_to_i32`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4423)
-- [`number\float\f64_to_i32_r_minMag`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4437)
-- [`number\float\f64_to_i64`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4450)
-- [`number\float\f64_to_i64_r_minMag`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4464)
-- [`number\float\f64_to_ui32`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4477)
-- [`number\float\f64_to_ui32_r_minMag`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4491)
-- [`number\float\f64_to_ui64`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4504)
-- [`number\float\f64_to_ui64_r_minMag`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4518)
+- [`number\float\f64_roundToInt`](../../docs/core_catalog/bindings/number.lm2#L21480)
+- [`number\float\f64_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L21483)
+- [`number\float\f64_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L21484)
+- [`number\float\f64_to_f128`](../../docs/core_catalog/bindings/number.lm2#L21485)
+- [`number\float\f64_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L21486)
+- [`number\float\f64_to_f16`](../../docs/core_catalog/bindings/number.lm2#L21487)
+- [`number\float\f64_to_f32`](../../docs/core_catalog/bindings/number.lm2#L21488)
+- [`number\float\f64_to_i32`](../../docs/core_catalog/bindings/number.lm2#L21489)
+- [`number\float\f64_to_i32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L21490)
+- [`number\float\f64_to_i64`](../../docs/core_catalog/bindings/number.lm2#L21491)
+- [`number\float\f64_to_i64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L21492)
+- [`number\float\f64_to_ui32`](../../docs/core_catalog/bindings/number.lm2#L21493)
+- [`number\float\f64_to_ui32_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L21494)
+- [`number\float\f64_to_ui64`](../../docs/core_catalog/bindings/number.lm2#L21495)
+- [`number\float\f64_to_ui64_r_minMag`](../../docs/core_catalog/bindings/number.lm2#L21496)
 
 
 <a id="family-integers"></a>
@@ -225,34 +224,34 @@ The example check expects: `1.5`.
 | `arg1` | Input integer of the indicated signedness and width. |
 | `arg2` | In `to_extF80M`/`to_f128M`, output representation storage; other forms return the number by value. |
 
-- [`number\float\i32_to_extF80`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4531)
-- [`number\float\i32_to_extF80M`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4543)
-- [`number\float\i32_to_f128`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4556)
-- [`number\float\i32_to_f128M`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4568)
-- [`number\float\i32_to_f16`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4581)
-- [`number\float\i32_to_f32`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4593)
-- [`number\float\i32_to_f64`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4605)
-- [`number\float\i64_to_extF80`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4617)
-- [`number\float\i64_to_extF80M`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4629)
-- [`number\float\i64_to_f128`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4642)
-- [`number\float\i64_to_f128M`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4654)
-- [`number\float\i64_to_f16`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4667)
-- [`number\float\i64_to_f32`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4679)
-- [`number\float\i64_to_f64`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4691)
-- [`number\float\ui32_to_extF80`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4715)
-- [`number\float\ui32_to_extF80M`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4727)
-- [`number\float\ui32_to_f128`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4740)
-- [`number\float\ui32_to_f128M`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4752)
-- [`number\float\ui32_to_f16`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4765)
-- [`number\float\ui32_to_f32`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4777)
-- [`number\float\ui32_to_f64`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4789)
-- [`number\float\ui64_to_extF80`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4801)
-- [`number\float\ui64_to_extF80M`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4813)
-- [`number\float\ui64_to_f128`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4826)
-- [`number\float\ui64_to_f128M`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4838)
-- [`number\float\ui64_to_f16`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4851)
-- [`number\float\ui64_to_f32`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4863)
-- [`number\float\ui64_to_f64`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4875)
+- [`number\float\i32_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L21503)
+- [`number\float\i32_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L21504)
+- [`number\float\i32_to_f128`](../../docs/core_catalog/bindings/number.lm2#L21505)
+- [`number\float\i32_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L21506)
+- [`number\float\i32_to_f16`](../../docs/core_catalog/bindings/number.lm2#L21507)
+- [`number\float\i32_to_f32`](../../docs/core_catalog/bindings/number.lm2#L21508)
+- [`number\float\i32_to_f64`](../../docs/core_catalog/bindings/number.lm2#L21509)
+- [`number\float\i64_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L21510)
+- [`number\float\i64_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L21511)
+- [`number\float\i64_to_f128`](../../docs/core_catalog/bindings/number.lm2#L21512)
+- [`number\float\i64_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L21513)
+- [`number\float\i64_to_f16`](../../docs/core_catalog/bindings/number.lm2#L21514)
+- [`number\float\i64_to_f32`](../../docs/core_catalog/bindings/number.lm2#L21515)
+- [`number\float\i64_to_f64`](../../docs/core_catalog/bindings/number.lm2#L21516)
+- [`number\float\ui32_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L21522)
+- [`number\float\ui32_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L21523)
+- [`number\float\ui32_to_f128`](../../docs/core_catalog/bindings/number.lm2#L21524)
+- [`number\float\ui32_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L21525)
+- [`number\float\ui32_to_f16`](../../docs/core_catalog/bindings/number.lm2#L21526)
+- [`number\float\ui32_to_f32`](../../docs/core_catalog/bindings/number.lm2#L21527)
+- [`number\float\ui32_to_f64`](../../docs/core_catalog/bindings/number.lm2#L21528)
+- [`number\float\ui64_to_extF80`](../../docs/core_catalog/bindings/number.lm2#L21529)
+- [`number\float\ui64_to_extF80M`](../../docs/core_catalog/bindings/number.lm2#L21530)
+- [`number\float\ui64_to_f128`](../../docs/core_catalog/bindings/number.lm2#L21531)
+- [`number\float\ui64_to_f128M`](../../docs/core_catalog/bindings/number.lm2#L21532)
+- [`number\float\ui64_to_f16`](../../docs/core_catalog/bindings/number.lm2#L21533)
+- [`number\float\ui64_to_f32`](../../docs/core_catalog/bindings/number.lm2#L21534)
+- [`number\float\ui64_to_f64`](../../docs/core_catalog/bindings/number.lm2#L21535)
 
 
 <a id="purpose-comparison"></a>
@@ -264,20 +263,20 @@ The example check expects: `1.5`.
 
 **Arguments:** `arg1`, `arg2` — Numbers being compared; `isSignalingNaN` takes only `arg1`. `M` forms receive operands by address.
 
-- [`number\float\extF80M_eq`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2035)
-- [`number\float\extF80M_eq_signaling`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2048)
-- [`number\float\extF80M_isSignalingNaN`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2061)
-- [`number\float\extF80M_le`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2073)
-- [`number\float\extF80M_le_quiet`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2086)
-- [`number\float\extF80M_lt`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2099)
-- [`number\float\extF80M_lt_quiet`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2112)
-- [`number\float\extF80_eq`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2378)
-- [`number\float\extF80_eq_signaling`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2391)
-- [`number\float\extF80_isSignalingNaN`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2404)
-- [`number\float\extF80_le`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2416)
-- [`number\float\extF80_le_quiet`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2429)
-- [`number\float\extF80_lt`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2442)
-- [`number\float\extF80_lt_quiet`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2455)
+- [`number\float\extF80M_eq`](../../docs/core_catalog/bindings/number.lm2#L21306)
+- [`number\float\extF80M_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L21307)
+- [`number\float\extF80M_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L21308)
+- [`number\float\extF80M_le`](../../docs/core_catalog/bindings/number.lm2#L21309)
+- [`number\float\extF80M_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L21310)
+- [`number\float\extF80M_lt`](../../docs/core_catalog/bindings/number.lm2#L21311)
+- [`number\float\extF80M_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L21312)
+- [`number\float\extF80_eq`](../../docs/core_catalog/bindings/number.lm2#L21332)
+- [`number\float\extF80_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L21333)
+- [`number\float\extF80_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L21334)
+- [`number\float\extF80_le`](../../docs/core_catalog/bindings/number.lm2#L21335)
+- [`number\float\extF80_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L21336)
+- [`number\float\extF80_lt`](../../docs/core_catalog/bindings/number.lm2#L21337)
+- [`number\float\extF80_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L21338)
 
 
 <a id="family-f128-2"></a>
@@ -285,20 +284,20 @@ The example check expects: `1.5`.
 
 **Arguments:** `arg1`, `arg2` — Numbers being compared; `isSignalingNaN` takes only `arg1`. `M` forms receive operands by address.
 
-- [`number\float\f128M_eq`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2717)
-- [`number\float\f128M_eq_signaling`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2730)
-- [`number\float\f128M_isSignalingNaN`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2743)
-- [`number\float\f128M_le`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2755)
-- [`number\float\f128M_le_quiet`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2768)
-- [`number\float\f128M_lt`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2781)
-- [`number\float\f128M_lt_quiet`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2794)
-- [`number\float\f128_eq`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3075)
-- [`number\float\f128_eq_signaling`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3088)
-- [`number\float\f128_isSignalingNaN`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3101)
-- [`number\float\f128_le`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3113)
-- [`number\float\f128_le_quiet`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3126)
-- [`number\float\f128_lt`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3139)
-- [`number\float\f128_lt_quiet`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3152)
+- [`number\float\f128M_eq`](../../docs/core_catalog/bindings/number.lm2#L21358)
+- [`number\float\f128M_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L21359)
+- [`number\float\f128M_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L21360)
+- [`number\float\f128M_le`](../../docs/core_catalog/bindings/number.lm2#L21361)
+- [`number\float\f128M_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L21362)
+- [`number\float\f128M_lt`](../../docs/core_catalog/bindings/number.lm2#L21363)
+- [`number\float\f128M_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L21364)
+- [`number\float\f128_eq`](../../docs/core_catalog/bindings/number.lm2#L21385)
+- [`number\float\f128_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L21386)
+- [`number\float\f128_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L21387)
+- [`number\float\f128_le`](../../docs/core_catalog/bindings/number.lm2#L21388)
+- [`number\float\f128_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L21389)
+- [`number\float\f128_lt`](../../docs/core_catalog/bindings/number.lm2#L21390)
+- [`number\float\f128_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L21391)
 
 
 <a id="family-f16-2"></a>
@@ -306,13 +305,13 @@ The example check expects: `1.5`.
 
 **Arguments:** `arg1`, `arg2` — Numbers being compared; `isSignalingNaN` takes only `arg1`. `M` forms receive operands by address.
 
-- [`number\float\f16_eq`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3426)
-- [`number\float\f16_eq_signaling`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3439)
-- [`number\float\f16_isSignalingNaN`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3452)
-- [`number\float\f16_le`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3464)
-- [`number\float\f16_le_quiet`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3477)
-- [`number\float\f16_lt`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3490)
-- [`number\float\f16_lt_quiet`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3503)
+- [`number\float\f16_eq`](../../docs/core_catalog/bindings/number.lm2#L21412)
+- [`number\float\f16_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L21413)
+- [`number\float\f16_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L21414)
+- [`number\float\f16_le`](../../docs/core_catalog/bindings/number.lm2#L21415)
+- [`number\float\f16_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L21416)
+- [`number\float\f16_lt`](../../docs/core_catalog/bindings/number.lm2#L21417)
+- [`number\float\f16_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L21418)
 
 
 <a id="family-f32-2"></a>
@@ -320,13 +319,13 @@ The example check expects: `1.5`.
 
 **Arguments:** `arg1`, `arg2` — Numbers being compared; `isSignalingNaN` takes only `arg1`. `M` forms receive operands by address.
 
-- [`number\float\f32_eq`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3803)
-- [`number\float\f32_eq_signaling`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3816)
-- [`number\float\f32_isSignalingNaN`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3829)
-- [`number\float\f32_le`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3841)
-- [`number\float\f32_le_quiet`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3854)
-- [`number\float\f32_lt`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3867)
-- [`number\float\f32_lt_quiet`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3880)
+- [`number\float\f32_eq`](../../docs/core_catalog/bindings/number.lm2#L21441)
+- [`number\float\f32_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L21442)
+- [`number\float\f32_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L21443)
+- [`number\float\f32_le`](../../docs/core_catalog/bindings/number.lm2#L21444)
+- [`number\float\f32_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L21445)
+- [`number\float\f32_lt`](../../docs/core_catalog/bindings/number.lm2#L21446)
+- [`number\float\f32_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L21447)
 
 <a id="example-capi_fd52152f1afd7d6e"></a>
 #### Example: `number\float\f32_eq`
@@ -337,12 +336,11 @@ Compare binary32 +0 and -0; IEEE equality treats the two zeros as equal.
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_numeric_extra_softfloat\capi_fd52152f1afd7d6e(request := activeRequest)
+            return: number\float\softfloat\prepared\f32_eq(request := activeRequest)
 ```
 
 The prepared request contains these native arguments:
@@ -358,7 +356,7 @@ Conditions of this example:
 
 The example check expects: `1`.
 
-[LMX example](../../docs/core_catalog/bindings/numeric_extra_softfloat.help.lmx#L47) · [LMX test](../../docs/core_catalog/bindings/numeric_extra_softfloat.help.lmx#L64)
+[LMX example](../../docs/core_catalog/bindings/numeric_extra_softfloat.help.lmx#L49) · [LMX test](../../docs/core_catalog/bindings/numeric_extra_softfloat.help.lmx#L65)
 
 
 <a id="family-f64-2"></a>
@@ -366,13 +364,13 @@ The example check expects: `1`.
 
 **Arguments:** `arg1`, `arg2` — Numbers being compared; `isSignalingNaN` takes only `arg1`. `M` forms receive operands by address.
 
-- [`number\float\f64_eq`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4180)
-- [`number\float\f64_eq_signaling`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4193)
-- [`number\float\f64_isSignalingNaN`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4206)
-- [`number\float\f64_le`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4218)
-- [`number\float\f64_le_quiet`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4231)
-- [`number\float\f64_lt`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4244)
-- [`number\float\f64_lt_quiet`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4257)
+- [`number\float\f64_eq`](../../docs/core_catalog/bindings/number.lm2#L21470)
+- [`number\float\f64_eq_signaling`](../../docs/core_catalog/bindings/number.lm2#L21471)
+- [`number\float\f64_isSignalingNaN`](../../docs/core_catalog/bindings/number.lm2#L21472)
+- [`number\float\f64_le`](../../docs/core_catalog/bindings/number.lm2#L21473)
+- [`number\float\f64_le_quiet`](../../docs/core_catalog/bindings/number.lm2#L21474)
+- [`number\float\f64_lt`](../../docs/core_catalog/bindings/number.lm2#L21475)
+- [`number\float\f64_lt_quiet`](../../docs/core_catalog/bindings/number.lm2#L21476)
 
 
 <a id="purpose-arithmetic"></a>
@@ -389,16 +387,16 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 | `arg1`, `arg2` | First and second operands. `M` forms receive representation addresses. |
 | `arg3` | In ordinary `mulAdd`, `arg3` is the third addend. In `M_add/sub/mul/div/rem`, `arg3` is output; in `M_mulAdd`, the third value is `arg3` and output is `arg4`. |
 
-- [`number\float\extF80M_add`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2007)
-- [`number\float\extF80M_div`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2021)
-- [`number\float\extF80M_mul`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2125)
-- [`number\float\extF80M_rem`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2139)
-- [`number\float\extF80M_sub`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2181)
-- [`number\float\extF80_add`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2352)
-- [`number\float\extF80_div`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2365)
-- [`number\float\extF80_mul`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2468)
-- [`number\float\extF80_rem`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2481)
-- [`number\float\extF80_sub`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2520)
+- [`number\float\extF80M_add`](../../docs/core_catalog/bindings/number.lm2#L21304)
+- [`number\float\extF80M_div`](../../docs/core_catalog/bindings/number.lm2#L21305)
+- [`number\float\extF80M_mul`](../../docs/core_catalog/bindings/number.lm2#L21313)
+- [`number\float\extF80M_rem`](../../docs/core_catalog/bindings/number.lm2#L21314)
+- [`number\float\extF80M_sub`](../../docs/core_catalog/bindings/number.lm2#L21317)
+- [`number\float\extF80_add`](../../docs/core_catalog/bindings/number.lm2#L21330)
+- [`number\float\extF80_div`](../../docs/core_catalog/bindings/number.lm2#L21331)
+- [`number\float\extF80_mul`](../../docs/core_catalog/bindings/number.lm2#L21339)
+- [`number\float\extF80_rem`](../../docs/core_catalog/bindings/number.lm2#L21340)
+- [`number\float\extF80_sub`](../../docs/core_catalog/bindings/number.lm2#L21343)
 
 
 <a id="family-f128-3"></a>
@@ -409,18 +407,18 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 | `arg1`, `arg2` | First and second operands. `M` forms receive representation addresses. |
 | `arg3`, `arg4` | In ordinary `mulAdd`, `arg3` is the third addend. In `M_add/sub/mul/div/rem`, `arg3` is output; in `M_mulAdd`, the third value is `arg3` and output is `arg4`. |
 
-- [`number\float\f128M_add`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2689)
-- [`number\float\f128M_div`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2703)
-- [`number\float\f128M_mul`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2807)
-- [`number\float\f128M_mulAdd`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2821)
-- [`number\float\f128M_rem`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2836)
-- [`number\float\f128M_sub`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2878)
-- [`number\float\f128_add`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3049)
-- [`number\float\f128_div`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3062)
-- [`number\float\f128_mul`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3165)
-- [`number\float\f128_mulAdd`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3178)
-- [`number\float\f128_rem`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3192)
-- [`number\float\f128_sub`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3231)
+- [`number\float\f128M_add`](../../docs/core_catalog/bindings/number.lm2#L21356)
+- [`number\float\f128M_div`](../../docs/core_catalog/bindings/number.lm2#L21357)
+- [`number\float\f128M_mul`](../../docs/core_catalog/bindings/number.lm2#L21365)
+- [`number\float\f128M_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L21366)
+- [`number\float\f128M_rem`](../../docs/core_catalog/bindings/number.lm2#L21367)
+- [`number\float\f128M_sub`](../../docs/core_catalog/bindings/number.lm2#L21370)
+- [`number\float\f128_add`](../../docs/core_catalog/bindings/number.lm2#L21383)
+- [`number\float\f128_div`](../../docs/core_catalog/bindings/number.lm2#L21384)
+- [`number\float\f128_mul`](../../docs/core_catalog/bindings/number.lm2#L21392)
+- [`number\float\f128_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L21393)
+- [`number\float\f128_rem`](../../docs/core_catalog/bindings/number.lm2#L21394)
+- [`number\float\f128_sub`](../../docs/core_catalog/bindings/number.lm2#L21397)
 
 
 <a id="family-f16-3"></a>
@@ -431,12 +429,12 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 | `arg1`, `arg2` | First and second operands. `M` forms receive representation addresses. |
 | `arg3` | In ordinary `mulAdd`, `arg3` is the third addend. In `M_add/sub/mul/div/rem`, `arg3` is output; in `M_mulAdd`, the third value is `arg3` and output is `arg4`. |
 
-- [`number\float\f16_add`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3400)
-- [`number\float\f16_div`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3413)
-- [`number\float\f16_mul`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3516)
-- [`number\float\f16_mulAdd`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3529)
-- [`number\float\f16_rem`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3543)
-- [`number\float\f16_sub`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3582)
+- [`number\float\f16_add`](../../docs/core_catalog/bindings/number.lm2#L21410)
+- [`number\float\f16_div`](../../docs/core_catalog/bindings/number.lm2#L21411)
+- [`number\float\f16_mul`](../../docs/core_catalog/bindings/number.lm2#L21419)
+- [`number\float\f16_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L21420)
+- [`number\float\f16_rem`](../../docs/core_catalog/bindings/number.lm2#L21421)
+- [`number\float\f16_sub`](../../docs/core_catalog/bindings/number.lm2#L21424)
 
 
 <a id="family-f32-3"></a>
@@ -447,12 +445,12 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 | `arg1`, `arg2` | First and second operands. `M` forms receive representation addresses. |
 | `arg3` | In ordinary `mulAdd`, `arg3` is the third addend. In `M_add/sub/mul/div/rem`, `arg3` is output; in `M_mulAdd`, the third value is `arg3` and output is `arg4`. |
 
-- [`number\float\f32_add`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3777)
-- [`number\float\f32_div`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3790)
-- [`number\float\f32_mul`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3893)
-- [`number\float\f32_mulAdd`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3906)
-- [`number\float\f32_rem`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3920)
-- [`number\float\f32_sub`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3959)
+- [`number\float\f32_add`](../../docs/core_catalog/bindings/number.lm2#L21439)
+- [`number\float\f32_div`](../../docs/core_catalog/bindings/number.lm2#L21440)
+- [`number\float\f32_mul`](../../docs/core_catalog/bindings/number.lm2#L21448)
+- [`number\float\f32_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L21449)
+- [`number\float\f32_rem`](../../docs/core_catalog/bindings/number.lm2#L21450)
+- [`number\float\f32_sub`](../../docs/core_catalog/bindings/number.lm2#L21453)
 
 
 <a id="family-f64-3"></a>
@@ -463,12 +461,12 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 | `arg1`, `arg2` | First and second operands. `M` forms receive representation addresses. |
 | `arg3` | In ordinary `mulAdd`, `arg3` is the third addend. In `M_add/sub/mul/div/rem`, `arg3` is output; in `M_mulAdd`, the third value is `arg3` and output is `arg4`. |
 
-- [`number\float\f64_add`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4154)
-- [`number\float\f64_div`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4167)
-- [`number\float\f64_mul`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4270)
-- [`number\float\f64_mulAdd`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4283)
-- [`number\float\f64_rem`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4297)
-- [`number\float\f64_sub`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4336)
+- [`number\float\f64_add`](../../docs/core_catalog/bindings/number.lm2#L21468)
+- [`number\float\f64_div`](../../docs/core_catalog/bindings/number.lm2#L21469)
+- [`number\float\f64_mul`](../../docs/core_catalog/bindings/number.lm2#L21477)
+- [`number\float\f64_mulAdd`](../../docs/core_catalog/bindings/number.lm2#L21478)
+- [`number\float\f64_rem`](../../docs/core_catalog/bindings/number.lm2#L21479)
+- [`number\float\f64_sub`](../../docs/core_catalog/bindings/number.lm2#L21482)
 
 
 <a id="purpose-transcendental"></a>
@@ -479,19 +477,19 @@ SoftFloat rounding mode and exception flags belong to its software arithmetic. A
 | `arg1` | Number whose square root is computed. |
 | `arg2` | Output representation in `extF80M_sqrt` and `f128M_sqrt`; other forms return the value directly. |
 
-- [`number\float\extF80M_sqrt`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2168)
-- [`number\float\extF80_sqrt`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2508)
-- [`number\float\f128M_sqrt`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L2865)
-- [`number\float\f128_sqrt`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3219)
-- [`number\float\f16_sqrt`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3570)
-- [`number\float\f32_sqrt`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L3947)
-- [`number\float\f64_sqrt`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4324)
+- [`number\float\extF80M_sqrt`](../../docs/core_catalog/bindings/number.lm2#L21316)
+- [`number\float\extF80_sqrt`](../../docs/core_catalog/bindings/number.lm2#L21342)
+- [`number\float\f128M_sqrt`](../../docs/core_catalog/bindings/number.lm2#L21369)
+- [`number\float\f128_sqrt`](../../docs/core_catalog/bindings/number.lm2#L21396)
+- [`number\float\f16_sqrt`](../../docs/core_catalog/bindings/number.lm2#L21423)
+- [`number\float\f32_sqrt`](../../docs/core_catalog/bindings/number.lm2#L21452)
+- [`number\float\f64_sqrt`](../../docs/core_catalog/bindings/number.lm2#L21481)
 
 <a id="purpose-context"></a>
 ## Contexts, memory and diagnostics
 
 **Arguments:** `arg1` — IEEE 754 flag bitmask added to the current SoftFloat exception state.
 
-- [`number\float\softfloat_raiseFlags`](../../docs/core_catalog/bindings/numeric_extra_softfloat.lm3#L4703)
+- [`number\float\softfloat_raiseFlags`](../../docs/core_catalog/bindings/number.lm2#L21521)
 
 [All operator groups](../operators.en.md)

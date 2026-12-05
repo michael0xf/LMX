@@ -70,7 +70,6 @@ BridgeAbiError:
 # It does not assert that the value fits the selected C type.
 BridgeAbiIntegerText:
     []char: text
-    required: text
     return: int
     valid:
         size_t: count length(text)
@@ -95,7 +94,6 @@ BridgeAbiIntegerText:
 
 BridgeAbiIntegerMake:
     []char: text
-    required: text
     return: @BridgeAbi\Integer
     make:
         throws: BridgeAbiError

@@ -1879,41 +1879,41 @@
         "V03 (complete module)"
       ],
       "source_ranges": [],
-      "contract_notes": "В отличие от прежнего закрытого SampleVariant, checker получает функцию Candidate. Общая sample используется вариантами biased и readsTwice, повторный read действительно выполняется. Обе версии передают gain и read явно: checker задаёт их candidate, а biased/readsTwice передают их общему sample. Наблюдаемый договор checker и три отрицательных/положительных случая совпадают.",
+      "contract_notes": "В отличие от прежнего закрытого SampleVariant, checker получает функцию Candidate. Общая sample используется вариантами biased и readsTwice, повторный read действительно выполняется. Checker явно задаёт gain и read при вызове candidate. В LMX biased/readsTwice вызывают sample без повторной передачи: им доступны те же значения активного DATA Measurement. В Haskell helper получает эти аргументы явно. Наблюдаемый договор checker и три отрицательных/положительных случая совпадают.",
       "lmx_source": "haskell_comparision/source/lmx/V03.lm3",
-      "lmx_source_sha256": "1fc42673e5026eb905c7ee9842546943039d0209e2f118eade88c9db73477339",
+      "lmx_source_sha256": "e8bd80ba43be8d3915e7b909667301159007dc009fcee5f90ae47cae69d120e4",
       "pair_ratio_eligible": true,
       "execution_status": "NOT_RUN",
       "lmx_variants": {
         "procedural": {
-          "code": "Measurement:\n    int: gain\n    @: read\n    return: int\n    sample:\n        return: read() * gain\n    biased:\n        return: sample(gain; read) + 1\n    readsTwice:\n        int: discarded read()\n        return: sample(gain; read)\n\nSamplingCheck:\n    @: candidate\n    int: calls 0\n    return: int\n    fixedRead:\n        node\\calls += 1\n        return: 7\n    check:\n        node\\calls := 0\n        int: result candidate(gain := 4; read := fixedRead)\n        if: result != 28\n            return: 0\n        return: node\\calls = 1\n",
+          "code": "Measurement:\n    int: gain\n    @: read\n    return: int\n    sample:\n        return: read() * gain\n    biased:\n        return: sample() + 1\n    readsTwice:\n        int: discarded read()\n        return: sample()\n\nSamplingCheck:\n    @: candidate\n    int: calls 0\n    return: int\n    fixedRead:\n        node\\calls += 1\n        return: 7\n    check:\n        node\\calls := 0\n        int: result candidate(gain := 4; read := fixedRead)\n        if: result != 28\n            return: 0\n        return: node\\calls = 1\n",
           "source_file": "haskell_comparision/source/lmx/procedural/V03.lm3",
           "contract_id": "root/V03",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 327,
-            "characters_with_whitespace": 525,
+            "characters": 309,
+            "characters_with_whitespace": 505,
             "nonblank_lines": 24,
-            "utf8_bytes": 525,
-            "sha256": "01bc10819056eb333207967392962fc1061a0878f3dd477390fb6910d6b2c1e5"
+            "utf8_bytes": 505,
+            "sha256": "a258c1fd3af2e73c6b8ef37bdbd5dd877bc96acfacbf6113e85bca86e796573c"
           },
-          "source_sha256": "01bc10819056eb333207967392962fc1061a0878f3dd477390fb6910d6b2c1e5",
+          "source_sha256": "a258c1fd3af2e73c6b8ef37bdbd5dd877bc96acfacbf6113e85bca86e796573c",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         },
         "functional": {
-          "code": "Measurement:\n    int: gain\n    @: read\n    return: int\n    sample:\n        return: read() * gain\n    biased:\n        return: sample(gain; read) + 1\n    readsTwice:\n        int: discarded read()\n        return: sample(gain; read)\n\nSamplingCheck:\n    @: candidate\n    int: calls 0\n    return: int\n    fixedRead:\n        node\\calls += 1\n        return: 7\n    check:\n        node\\calls := 0\n        int: result candidate(gain := 4; read := fixedRead)\n        return: result = 28 && node\\calls = 1\n",
+          "code": "Measurement:\n    int: gain\n    @: read\n    return: int\n    sample:\n        return: read() * gain\n    biased:\n        return: sample() + 1\n    readsTwice:\n        int: discarded read()\n        return: sample()\n\nSamplingCheck:\n    @: candidate\n    int: calls 0\n    return: int\n    fixedRead:\n        node\\calls += 1\n        return: 7\n    check:\n        node\\calls := 0\n        int: result candidate(gain := 4; read := fixedRead)\n        return: result = 28 && node\\calls = 1\n",
           "source_file": "haskell_comparision/source/lmx/V03.lm3",
           "contract_id": "root/V03",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 317,
-            "characters_with_whitespace": 493,
+            "characters": 299,
+            "characters_with_whitespace": 473,
             "nonblank_lines": 22,
-            "utf8_bytes": 493,
-            "sha256": "1fc42673e5026eb905c7ee9842546943039d0209e2f118eade88c9db73477339"
+            "utf8_bytes": 473,
+            "sha256": "e8bd80ba43be8d3915e7b909667301159007dc009fcee5f90ae47cae69d120e4"
           },
-          "source_sha256": "1fc42673e5026eb905c7ee9842546943039d0209e2f118eade88c9db73477339",
+          "source_sha256": "e8bd80ba43be8d3915e7b909667301159007dc009fcee5f90ae47cae69d120e4",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true
         }

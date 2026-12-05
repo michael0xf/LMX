@@ -6,7 +6,6 @@ FxGroupBy:
     @: items
     @: keyOf 0
     @: sameKey 0
-    required: items
     return: @
     groupBy:
         throws: copy(@FxThrows\predicate) SequenceElement SequenceSize

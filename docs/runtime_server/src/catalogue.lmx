@@ -43,7 +43,6 @@ LmxCatalogueProblemMake:
     []char: reason
     int: limit
     @: detail
-    required: reason limit detail
     return: @LmxCatalogueProblem
     make:
         @: problem (merge(@LmxCatalogueProblem; ()))
@@ -146,7 +145,6 @@ LmxCatalogueDrain:
     @: scope
     @LmxCatalogueCursor: cursor
     int: maxFacts
-    required: port scope cursor maxFacts
     return: @LmxServerStage
     collect:
         throws: copy(@LmxServerPortThrows)
@@ -179,7 +177,6 @@ LmxCataloguePrepare:
     @: scope
     @: observation
     int: maxFacts
-    required: port scope observation maxFacts
     return: @LmxServerStage
     prepare:
         throws: copy(@LmxServerPortThrows)
@@ -194,7 +191,6 @@ LmxCatalogueQueuePublication:
     @LmxCataloguePort: port
     @: scope
     @LmxServerStage: stage
-    required: port scope stage
     return: @LmxServerReceipt
     queue:
         throws: copy(@LmxServerPortThrows)
@@ -210,7 +206,6 @@ LmxCatalogueSearch:
     []char: query
     int: limit
     @: cursor 0
-    required: port scope query limit
     return: @LmxServerReceipt
     search:
         throws: copy(@LmxServerPortThrows)
@@ -220,7 +215,6 @@ LmxCatalogueDescribe:
     @LmxCataloguePort: port
     @: scope
     @LmxCatalogueItemRef: item
-    required: port scope item
     return: @LmxServerReceipt
     describe:
         throws: copy(@LmxServerPortThrows)
@@ -232,7 +226,6 @@ LmxCatalogueCallers:
     @LmxCatalogueItemRef: item
     int: limit
     @: cursor 0
-    required: port scope item limit
     return: @LmxServerReceipt
     callers:
         throws: copy(@LmxServerPortThrows)
@@ -244,7 +237,6 @@ LmxCatalogueDependencies:
     @LmxCatalogueItemRef: item
     int: limit
     @: cursor 0
-    required: port scope item limit
     return: @LmxServerReceipt
     dependencies:
         throws: copy(@LmxServerPortThrows)
@@ -253,7 +245,6 @@ LmxCatalogueDependencies:
 LmxCatalogueStatus:
     @LmxCataloguePort: port
     @: scope
-    required: port scope
     return: @LmxServerReceipt
     status:
         throws: copy(@LmxServerPortThrows)

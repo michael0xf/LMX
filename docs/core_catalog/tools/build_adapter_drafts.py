@@ -11,7 +11,8 @@ from __future__ import annotations
 
 import argparse
 from bisect import bisect_right
-from collections import Counter
+from collections import Counter, defaultdict
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -197,6 +198,99 @@ def adapter_route(entry):
             "c_gate": "c." + ((entry.get("abi_symbol") or entry["name"]) if direct else catalog.shim_name(entry)) if callable_ else ""}
 
 
+# These are names in an ordinary DATA graph. They do not introduce type
+# dispatch, a new receiver, or a second signature system.
+LIBRARY_NAMES = {"sdl3": "sdl"}
+LIBRARY_PREFIXES = {
+    "sdl": ("SDL_",), "cephes": ("lmx_cephes_",),
+    "libsodium": ("sodium_",), "cglm": ("glm_",),
+    "libtommath": ("mp_",), "mpdecimal": ("mpd_",),
+    "libssh2": ("libssh2_",), "sqlite3": ("sqlite3_",),
+    "jansson": ("json_",), "cjson": ("cJSON_",),
+    "zstd": ("ZSTD_",), "lz4": ("LZ4_",), "apr": ("apr_",),
+    "apr_util": ("apr_",), "gb": ("gb_",), "libbf": ("bf_",),
+    "liquid_dsp": (), "libevent": ("event_",),
+}
+
+
+def library_name(component):
+    name = catalog.ident(component.split(":", 1)[-1])
+    return LIBRARY_NAMES.get(name, name)
+
+
+def operation_name(entry):
+    library = library_name(entry["component"])
+    symbol = entry["name"]
+    # Only known, unambiguous prefixes are shortened. Some libraries (lwIP,
+    # liquid, cglm) expose prefixed and unprefixed/distinct ABI variants together.
+    prefixes = LIBRARY_PREFIXES.get(library, ())
+    for prefix in prefixes:
+        if symbol.startswith(prefix) and len(symbol) > len(prefix):
+            symbol = symbol[len(prefix):]
+            break
+    name = catalog.ident(symbol)
+    if not name or name[0].isdigit():
+        name = "op_" + name
+    if name in {"return", "required", "parent", "node", "data", "code", "prepared"}:
+        name += "_call"
+    return name
+
+
+def word(value):
+    name = catalog.ident(value.replace("[]", "array_").replace("@", "ref_"))
+    return name or "none"
+
+
+def short_group(value):
+    if len(value) <= 88:
+        return value
+    return value[:68].rstrip("_") + "_" + hashlib.sha256(value.encode()).hexdigest()[:12]
+
+
+def facade_data(entry, plan):
+    if plan["adapter_mode"] == "direct_scalar":
+        fields = [(catalog.SCALAR[catalog.base_type(p["c_type"])], name)
+                  for p, name in zip(entry.get("parameters", []), catalog.param_names(entry))]
+        ret = catalog.base_type(entry.get("return_type"))
+        return fields, None if ret == "void" else catalog.SCALAR[ret]
+    fields = [("@", "context")]
+    fields += [(p["lmx_type"] if p["lmx_type"] != "void" else "@BridgeAbi\\NativeValue", p["lmx_name"])
+               for p in plan["parameters"]]
+    return fields, "@BridgeData\\CallResult"
+
+
+def grouped_route(entry, placement, plan):
+    """A deterministic address from the complete, ordered DATA declaration.
+
+    Public labels remain the original formal names. Cosmetic group names never
+    participate in matching. In particular double/x and float/xy are DATA paths.
+    """
+    if not plan["callable"]:
+        return {"binding_path": "", "prepared_binding_path": ""}
+    fields, result = facade_data(entry, plan)
+    typed = plan["adapter_mode"] != "direct_scalar"
+    ordinary = fields[1:] if typed else fields
+    types = [typ for typ, _ in ordinary]
+    category = word(types[0]) if types and len(set(types)) == 1 else "mixed_" + "_".join(map(word, types)) if types else "none"
+    if typed:
+        category = "context_" + category
+    names = [name for _, name in ordinary]
+    group = "".join(names) if names and all(len(name) == 1 for name in names) else "_".join(names) or "empty"
+    if not typed and (not types or result != types[0]):
+        group += "_to_" + word(result or "void")
+    prefix = placement["package"] + "\\" + library_name(entry["component"])
+    data = prefix + "\\" + short_group(category) + "\\" + short_group(group)
+    name = operation_name(entry)
+    body = data + "\\" + name
+    return {"binding_path": body,
+            "prepared_binding_path": prefix + "\\prepared\\" + name if typed else body}
+
+
+def binding_index(root):
+    """Read the compact, generated projection used by links and source checks."""
+    return json.loads(gzip.decompress((root / "bindings/index.json.gz").read_bytes()))
+
+
 def declaration_profile(entry, placement):
     callable_ = catalog.is_callable(entry)
     direct = callable_ and catalog.direct_scalar(entry)
@@ -220,7 +314,7 @@ def declaration_profile(entry, placement):
             "native_gate_status": "REFUSE_UNTIL_FULL_PROTOTYPE_OR_DEFINITION" if parameter_kind == "UNSPECIFIED_C99_REQUIRES_DEFINITION" else "REQUIRES_DECLARATION_PROFILE_AND_OPERATION_REVIEW" if callable_ else "NO_CALL_GATE"}
 
 
-def plan_contract_errors(plan, source, placement):
+def plan_contract_errors(plan, source, placement, allow_legacy_routes=False):
     """Check the executable route/admission as well as declaration spelling.
 
     A stale plan must not redirect a facade to a different prepared entry or
@@ -232,7 +326,13 @@ def plan_contract_errors(plan, source, placement):
                             ("source", "source"), ("component", "component")):
         if plan.get(key) != source.get(source_key, ""):
             errors.append("plan/census mismatch in " + key)
-    for key, expected in adapter_route(source).items():
+    route = adapter_route(source)
+    canonical_plan = {**plan, "callable": route["callable"], "adapter_mode": route["adapter_mode"]}
+    route.update(grouped_route(source, placement, canonical_plan))
+    legacy = adapter_route(source)
+    for key, expected in route.items():
+        if allow_legacy_routes and key in {"binding_path", "prepared_binding_path"} and plan.get(key) == legacy[key]:
+            continue
         if plan.get(key) != expected:
             errors.append("plan/census route mismatch in " + key)
     expected_profile = declaration_profile(source, placement)
@@ -326,7 +426,7 @@ def make_plan(entry, placement, aliases, callback_shapes=None):
     if any(p["abi"]["kind"] == "variadic" for p in parameters):
         requirements.append("bind a finite typed varargs specialization with C default promotions")
     profile = declaration_profile(entry, placement)
-    return {"format": FORMAT, "id": entry["id"], "component": entry["component"],
+    plan = {"format": FORMAT, "id": entry["id"], "component": entry["component"],
         "symbol": entry["name"], "signature": entry.get("signature", ""), "source": entry["source"],
         **route, "status": profile["status"], "parameters": parameters,
         "return": {"c_type": entry.get("return_type"), "lmx_type": ret_abi["lmx_type"], "abi": ret_abi,
@@ -334,6 +434,8 @@ def make_plan(entry, placement, aliases, callback_shapes=None):
         "profile": profile, "blockers": requirements,
         "classification": profile["classification"], "availability": profile["availability"],
         "conditions": profile["conditions"], "variant_count": profile["variant_count"]}
+    plan.update(grouped_route(entry, placement, plan))
+    return plan
 
 
 class Pool:
@@ -487,7 +589,7 @@ def typed_facades(plans):
         # physical Structure slots must never receive scalar payloads or
         # untagged addresses of native CODE locals.
         collector = "(copy(())" + "".join("; " + name for name in names) + ")"
-        lines += ["    required: " + " ".join(["context"] + names), "    return: @BridgeData\\CallResult", "    invoke:",
+        lines += ["    return: @BridgeData\\CallResult", "    invoke:",
                   "        throws: BridgeLowerError",
                   "        @: " + vector + " " + collector]
         lines += ["        @: request BridgeDraftRequest\\make(context := context; arguments := " + vector + "; expectedArity := " + str(len(names)) + ")",
@@ -502,7 +604,6 @@ BridgeDraftRequest:
     @: context
     []@: arguments
     size_t: expectedArity
-    required: context arguments expectedArity
     return: @BridgeData\CallRequest
     make:
         throws: BridgeLowerError
@@ -517,6 +618,222 @@ BridgeDraftRequest:
 '''
 
 
+def source_locations(text):
+    """Index the generator's restricted declaration forms after normalization."""
+    stack, locations = [], {}
+    for number, line in enumerate(text.splitlines(), 1):
+        if not line.strip() or line.lstrip().startswith(("#", "---")):
+            continue
+        indent = len(line) - len(line.lstrip(" "))
+        while stack and stack[-1][0] >= indent:
+            stack.pop()
+        body = line.strip()
+        match = re.fullmatch(r"([A-Za-z_]\w*):", body)
+        if match:
+            path = "\\".join([name for _, name in stack] + [match[1]])
+            if path in locations:
+                raise ValueError("Duplicate graph path: " + path)
+            locations[path] = number
+            stack.append((indent, match[1]))
+        else:
+            match = re.match(r"(?:@[^:]+:\s+|)([A-Za-z_]\w*)(?:\s+::|\s+[A-Za-z_]\w*\\)", body)
+            if match:
+                path = "\\".join([name for _, name in stack] + [match[1]])
+                if path in locations:
+                    raise ValueError("Duplicate named reference: " + path)
+                locations[path] = number
+    return locations
+
+
+def grouped_sources(root, components, plans_by_component):
+    """Build one complete graph per top-level package, including real aliases."""
+    def node():
+        return {"children": {}, "data": None, "code": None, "after": [], "comments": []}
+
+    tree = node()
+    def at(path):
+        current = tree
+        for name in path.split("\\"):
+            current = current["children"].setdefault(name, node())
+        return current
+
+    index, shapes, aliases, defaults, headers = {}, {}, defaultdict(dict), defaultdict(list), defaultdict(set)
+    old_routes = {}
+    for component in components:
+        for plan in plans_by_component[component.ci]:
+            if not plan["callable"]:
+                continue
+            entry, placement = component.decode_entry(plan["id"], component.entries[plan["id"]])
+            route = grouped_route(entry, placement, plan)
+            fields, result = facade_data(entry, plan)
+            body_path = route["binding_path"]
+            data_path, method = body_path.rsplit("\\", 1)
+            package, library = placement["package"], library_name(component.cid)
+            library_path = package + "\\" + library
+            group_node = at(data_path)
+            shape = (tuple(fields), result)
+            if data_path in shapes and shapes[data_path] != shape:
+                raise ValueError("Different DATA collide at " + data_path)
+            shapes[data_path] = shape
+            group_node["data"] = [typ + ": " + name for typ, name in fields] + (["return: " + result] if result else [])
+            body = at(body_path)
+            if body["code"] is not None:
+                raise ValueError("Native bodies collide at " + body_path)
+            body["comments"] = ["# " + plan["id"] + " | " + entry["name"]]
+            typed = plan["adapter_mode"] == "typed_prepared_gate"
+            if not typed:
+                body["code"] = [("return: " if result else "") + plan["c_gate"] + "(" + ", ".join(name for _, name in fields) + ")"]
+                if entry.get("canonical_header"):
+                    headers[package.split("\\")[0]].add(entry["canonical_header"])
+            else:
+                names = [name for _, name in fields[1:]]
+                occupied = set(names) | {"context", "request"}
+                vector = "argumentsVector"
+                while vector in occupied:
+                    vector += "_"
+                collector = "(copy(())" + "".join("; " + name for name in names) + ")"
+                body["code"] = ["throws: BridgeLowerError", "@: " + vector + " " + collector,
+                    "@: request BridgeDraftRequest\\make(context := context; arguments := " + vector + "; expectedArity := " + str(len(names)) + ")",
+                    "return: " + route["prepared_binding_path"] + "(request := request)"]
+                prepared_data = at(library_path + "\\prepared")
+                prepared_data["data"] = ["@BridgeData\\CallRequest: request", "return: @BridgeData\\CallResult"]
+                prepared = at(route["prepared_binding_path"])
+                if prepared["code"] is not None:
+                    raise ValueError("Prepared entries collide at " + route["prepared_binding_path"])
+                catalog_root = "C99Catalog_" + component.ci
+                prepared["comments"] = ["# " + plan["id"] + " | native gate"]
+                prepared["code"] = ["throws: BridgeLowerError",
+                    "@: f BridgeLower\\open(request, @" + catalog_root + ", @" + catalog_root + "\\Entries\\" + plan["id"] + ")",
+                    "finally:", "    BridgeLower\\release(f)", "---",
+                    "int: s " + plan["c_gate"] + "(f)", "return: BridgeLower\\finish(f, s)"]
+            # A signature reads this exact DATA. The reference keeps the CODE's
+            # original parent when copied into a caller with copy: math.
+            tail = data_path[len(library_path) + 1:]
+            signature_name = ("SDL" if library == "sdl" else library) + "_" + tail.replace("\\", "_")
+            signature_name = short_group(signature_name)
+            signature_path = library_path + "\\" + signature_name
+            alias_path = library_path + "\\" + method
+            if method in aliases[library_path]:
+                raise ValueError("Library aliases collide at " + alias_path)
+            aliases[library_path][method] = (signature_path, body_path)
+            record = {"id": plan["id"], "component": component.cid, "symbol": entry["name"],
+                "package": package, "library": library, "library_path": library_path,
+                "adapter_file": "bindings/" + package.split("\\")[0] + ".lm2",
+                "data_path": data_path, "body_path": body_path, "alias_path": alias_path,
+                "signature_path": signature_path, "prepared_binding_path": route["prepared_binding_path"],
+                "data": [{"type": typ, "name": name} for typ, name in fields], "return": result,
+                "public_path": alias_path, "default_path": "", "mode": plan["adapter_mode"]}
+            index[plan["id"]] = record
+            defaults[(package, method)].append(record)
+            legacy = adapter_route(entry)
+            old_routes[legacy["binding_path"]] = body_path
+            old_routes[legacy["prepared_binding_path"]] = route["prepared_binding_path"]
+
+    for library_path, methods in sorted(aliases.items()):
+        target = at(library_path)
+        signatures = {}
+        for signature_path, body_path in methods.values():
+            data_path = body_path.rsplit("\\", 1)[0]
+            if signature_path in signatures and signatures[signature_path] != data_path:
+                raise ValueError("Signature name collision: " + signature_path)
+            signatures[signature_path] = data_path
+        for signature_path, data_path in sorted(signatures.items()):
+            target["after"].append(signature_path.rsplit("\\", 1)[1] + " :: " + data_path)
+        for name, (signature_path, body_path) in sorted(methods.items()):
+            if name in target["children"]:
+                raise ValueError("Alias shadows a library DATA group: " + library_path + "\\" + name)
+            target["after"].append("@" + signature_path.rsplit("\\", 1)[1] + ": " + name + " " + body_path)
+
+    # Pin choices explicitly. Once created, this small ordinary DATA document is
+    # the editable policy, not an incidental order of imports or C headers.
+    policy_path = root / "default_bindings.lmx"
+    choices = {}
+    if policy_path.exists():
+        for line in policy_path.read_text().splitlines():
+            match = re.fullmatch(r'    @: choice\d+ (.*)', line)
+            if match:
+                path, target = catalog.NativeReader(match[1]).read()
+                choices[path] = target
+    policy_rows = []
+    for (package, name), candidates in sorted(defaults.items()):
+        public = package + "\\" + name
+        # Package and library nodes retain their simple graph paths.
+        if name in at(package)["children"]:
+            public += "_call"
+        selected = choices.get(public)
+        if selected is not None and not selected.startswith("capi_"):
+            selected = next((r["id"] for r in candidates if r["alias_path"] == selected), selected)
+        if selected is not None and not any(r["id"] == selected for r in candidates):
+            raise ValueError("Default no longer belongs to " + public + ": " + selected)
+        selected = selected or min(candidates, key=lambda r: (
+            0 if package == "math" and r["library"] == "sdl" else 1,
+            0 if r["mode"] == "direct_scalar" else 1, r["library"], r["symbol"], r["id"]))["id"]
+        row = index[selected]
+        row["default_path"] = public
+        row["public_path"] = public
+        at(package)["after"].append("@" + row["signature_path"] + ": " + public.rsplit("\\", 1)[1] + " " + row["body_path"])
+        if len(candidates) > 1:
+            policy_rows.append((public, row["alias_path"]))
+
+    outputs = {}
+    def render(name, current, depth, lines):
+        indent = "    " * depth
+        lines.extend(indent + comment for comment in current["comments"])
+        lines.append(indent + name + ":")
+        lines.extend(indent + "    " + value for value in (current["data"] or []))
+        if current["code"] is not None:
+            lines.extend(indent + "    " + value for value in current["code"])
+        for child, value in sorted(current["children"].items()):
+            render(child, value, depth + 1, lines)
+        lines.extend(indent + "    " + value for value in current["after"])
+
+    for top, value in sorted(tree["children"].items()):
+        lines = ["# Generated from the pinned C catalogue and typed plans by build_adapter_drafts.py.",
+                 "# This .lm2 file supplies the L2 profile; grouping names are ordinary DATA.",
+                 "# Native ABI admission and runtime acceptance retain their per-entry contracts."]
+        lines += ["include: " + catalog.q('"' + h + '"') for h in sorted(headers[top])]
+        lines.append("")
+        render(top, value, 0, lines)
+        text = catalog.explicit_cuts("\n".join(lines) + "\n")
+        filename = "bindings/" + top + ".lm2"
+        outputs[filename] = text
+        locations = source_locations(text)
+        for row in index.values():
+            if row["adapter_file"] != filename:
+                continue
+            for field, key in (("body_line", "body_path"), ("data_line", "data_path"),
+                               ("alias_line", "alias_path"), ("public_line", "public_path"),
+                               ("library_line", "library_path"), ("prepared_line", "prepared_binding_path")):
+                row[field] = locations[row[key]]
+    policy = ["# Explicit choices only where several libraries offer the same public name.",
+              "# Point the public name to another existing library alias to change its implementation.", "C99DefaultBindings:"]
+    policy += ["    @: choice" + str(i) + " " + catalog.native(row) for i, row in enumerate(policy_rows)]
+    outputs["default_bindings.lmx"] = "\n".join(policy) + "\n"
+    projection = {"format": "lmx.grouped-bindings.v1", "entries": index, "old_routes": old_routes,
+                  "counts": {"entries": len(index), "data_groups": len(shapes), "package_files": len(tree["children"]),
+                             "default_choices": len(policy_rows)}}
+    return outputs, projection
+
+
+def write_grouped_sources(root, components, plans_by_component):
+    outputs, projection = grouped_sources(root, components, plans_by_component)
+    for name, content in outputs.items():
+        path = root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+    for component in components:
+        old = root / "bindings" / (component.ci + ".lm3")
+        if old.exists():
+            old.unlink()
+    for old in (root / "bindings").glob("*.lm2"):
+        if (old.relative_to(root).as_posix() not in outputs
+                and old.read_text().startswith("# Generated from the pinned C catalogue and typed plans by build_adapter_drafts.py.")):
+            old.unlink()
+    (root / "bindings/index.json.gz").write_bytes(gzip.compress(
+        json.dumps(projection, ensure_ascii=False, separators=(",", ":")).encode(), mtime=0))
+    return projection
+
+
 def generate(root, project):
     components, _ = catalog.read_catalog(root)
     missing_headers = sorted({name for c in components for name in c.info.get("headers", ())
@@ -528,6 +845,7 @@ def generate(root, project):
             "or use --bindings-only to preserve existing typed plans. First missing: "
             + missing_headers[0])
     counts = Counter()
+    plans_by_component = {}
     abi_counts, statuses, parameter_contracts, scalar_alias_count = Counter(), Counter(), Counter(), 0
     component_reports, all_ids, callable_ids, gate_names, binding_paths = [], set(), set(), set(), set()
     for component in components:
@@ -565,8 +883,7 @@ def generate(root, project):
             raise ValueError("Typed plan roundtrip length differs")
         # This is one concrete c.* body per callable, plus a typed facade that
         # reuses it. Existing prepared matrix adapters retain their target path.
-        text = catalog.binding_text(component) + typed_facades(plans)
-        catalog.write(root / "bindings" / (component.ci + ".lm3"), text)
+        plans_by_component[component.ci] = plans
         callable_count = sum(p["callable"] for p in plans)
         counts.update(entries=len(plans), callable=callable_count, parameters=sum(len(p["parameters"]) for p in plans),
                       typed_facades=sum(p["adapter_mode"] == "typed_prepared_gate" for p in plans),
@@ -577,15 +894,10 @@ def generate(root, project):
         body = reference.read_text()
         marker = "\n## Типизированные черновики 2026-11-29\n"
         body = body.split(marker)[0]
-        body += marker + "\n[Планы параметров и результата](../adapter_plans/" + component.ci + ".lmx) описывают все **" + str(len(plans)) + "** записи этого компонента. Для **" + str(callable_count) + "** кандидатов есть конкретный `c.*` переход; сложные вызовы дополнены именованными типизированными DATA-контекстами. `C99Typed_<capi_id>\\invoke` строит точный позиционный запрос и использует прежний `C99Calls_...` без дублирования native-тела. Метаданные callback/template не становятся вызываемыми API. [Договор и воспроизведение](../ADAPTER_DRAFTS_2026-11-29.ru.md). Статус исполнения LMX остаётся **NOT_RUN**.\n"
+        body += marker + "\n[Планы параметров и результата](../adapter_plans/" + component.ci + ".lmx) описывают все **" + str(len(plans)) + "** записи этого компонента. Для **" + str(callable_count) + "** кандидатов есть конкретный `c.*` переход; сложные вызовы дополнены именованными типизированными DATA-контекстами. Группированный метод строит точный позиционный запрос и использует библиотечную группу `prepared` без дублирования native-тела. Метаданные callback/template не становятся вызываемыми API. [Договор и воспроизведение](../ADAPTER_DRAFTS_2026-11-29.ru.md). Статус исполнения LMX остаётся **NOT_RUN**.\n"
         reference.write_text(body)
-    catalog.write(root / "bridge/typed_request.lmx", REQUEST_LMX)
-    publication = root / "publication.lmx"
-    text = publication.read_text()
-    extra = '    []char: typedMethod "C99Typed_<entry-id>\\\\invoke; direct entries retain directMethod"\n    []char: typedPlans "adapter_plans/*.lmx; c.* body remains in prepared shimMethod"\n'
-    if "[]char: typedMethod" not in text:
-        text = text.replace('    []char: status ', extra + '    []char: status ', 1)
-    publication.write_text(text)
+    write_grouped_sources(root, components, plans_by_component)
+    catalog.write(root / "bridge/typed_request.lm2", REQUEST_LMX)
     report = {"format": FORMAT, "status": "ROUNDTRIP_AND_COVERAGE_PASS", "components": len(components),
               "counts": dict(counts), "status_counts": dict(statuses), "parameter_abi_kinds": dict(abi_counts),
               "parameter_contract_counts": dict(parameter_contracts),
@@ -611,93 +923,66 @@ def generate(root, project):
         "parameter_declarations": counts["parameters"], "source_scalar_aliases": scalar_alias_count,
         "runtime": "NOT_RUN", "native_status": "per-entry selected-profile review required"}
     summary["generated_bytes"]["adapter_plans"] = sum(p.stat().st_size for p in (root / "adapter_plans").glob("*.lmx"))
-    summary["generated_bytes"]["bindings"] = sum(p.stat().st_size for p in (root / "bindings").glob("*.lm3"))
+    summary["generated_bytes"]["bindings"] = sum(p.stat().st_size for p in (root / "bindings").glob("*.lm2"))
     summary_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
     return report
 
 
 def generate_bindings_only(root):
-    """Re-emit CODE from unchanged canonical facts and typed LMX plans.
+    """Regroup CODE while preserving all pinned ABI/type facts.
 
-    Documentation snapshots can omit third_party. Reconstructing plans there
-    would erase source-local typedef evidence; this mode never reclassifies a
-    type or writes a plan. Every plan must match the current C census first.
+    Only binding addresses in the typed plans change. Source headers are not
+    rescanned and no missing declaration/ABI information is invented.
     """
     components, _ = catalog.read_catalog(root)
-    expected_paths = {root / "adapter_plans" / (c.ci + ".lmx") for c in components}
-    actual_paths = set((root / "adapter_plans").glob("*.lmx"))
-    if actual_paths != expected_paths:
+    expected = {c.ci for c in components}
+    if {p.stem for p in (root / "adapter_plans").glob("*.lmx")} != expected:
         raise ValueError("Typed plan component set differs from the C census")
-    counts, reports, outputs, seen = Counter(), [], [], set()
-    input_hashes = dict(IMPORTED_INPUT_HASHES)
-    normalizer = Path(catalog.__file__).resolve().parents[2] / "tools/normalize_lmx_closers.py"
-    input_hashes[normalizer] = hashlib.sha256(normalizer.read_bytes()).hexdigest()
-    schema = root / "catalog/schema.lmx"
-    input_hashes[schema] = hashlib.sha256(schema.read_bytes()).hexdigest()
+    plans_by_component, counts, input_hashes = {}, Counter(), {}
     for component in components:
-        plan_path = root / "adapter_plans" / (component.ci + ".lmx")
-        census_path = root / "catalog" / (component.ci + ".lmx")
-        for path in (plan_path, census_path):
-            input_hashes[path] = hashlib.sha256(path.read_bytes()).hexdigest()
-        plans = list(_read_component(plan_path))
+        path = root / "adapter_plans" / (component.ci + ".lmx")
+        plans = list(_read_component(path))
         if [p["id"] for p in plans] != list(component.entries):
             raise ValueError("Typed plan identities or order differ: " + component.cid)
+        input_hashes[path.relative_to(root).as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
         for plan in plans:
-            eid = plan["id"]
-            if eid in seen:
-                raise ValueError("Duplicate typed plan identity: " + eid)
-            seen.add(eid)
-            source, placement = component.decode_entry(eid, component.entries[eid])
-            errors = plan_contract_errors(plan, source, placement)
+            entry, placement = component.decode_entry(plan["id"], component.entries[plan["id"]])
+            errors = plan_contract_errors(plan, entry, placement, allow_legacy_routes=True)
             if errors:
-                raise ValueError(eid + ": " + "; ".join(errors))
-        target = root / "bindings" / (component.ci + ".lm3")
-        text = catalog.binding_text(component) + typed_facades(plans)
-        outputs.append((target, text))
+                raise ValueError(plan["id"] + ": " + "; ".join(errors))
+            plan.update(grouped_route(entry, placement, plan))
+        plans_by_component[component.ci] = plans
         counts.update(entries=len(plans), callable=sum(p["callable"] for p in plans),
                       parameters=sum(len(p["parameters"]) for p in plans),
                       typed_facades=sum(p["adapter_mode"] == "typed_prepared_gate" for p in plans),
                       direct_scalar=sum(p["adapter_mode"] == "direct_scalar" for p in plans))
-        reports.append({"component": component.cid, "entries": len(plans),
-                        "plan_file": plan_path.relative_to(root).as_posix(),
-                        "catalog_file": census_path.relative_to(root).as_posix(),
-                        "binding_file": target.relative_to(root).as_posix(),
-                        "plan_sha256": input_hashes[plan_path],
-                        "catalog_sha256": input_hashes[census_path]})
-    # Finish all input checks before replacing any output. The receipt records
-    # the exact retained facts, not an unperformed scan of missing headers.
-    changed_inputs = [str(p) for p, digest in input_hashes.items()
-                      if hashlib.sha256(p.read_bytes()).hexdigest() != digest]
-    if changed_inputs:
-        raise RuntimeError("Generation input changed: " + repr(changed_inputs))
-    for (target, text), row in zip(outputs, reports):
-        catalog.write(target, text)
-        # write() runs the shared closer normalizer; fingerprint the actual
-        # output, not the unnormalized in-memory template.
-        row["binding_sha256"] = hashlib.sha256(target.read_bytes()).hexdigest()
-    request = root / "bridge/typed_request.lmx"
-    catalog.write(request, REQUEST_LMX)
-    changed_inputs = [str(p) for p, digest in input_hashes.items()
-                      if hashlib.sha256(p.read_bytes()).hexdigest() != digest]
-    if changed_inputs:
-        raise RuntimeError("Generation input changed before receipt: " + repr(changed_inputs))
-    report_name = "validation/binding_sources_graph_v6_20261130.json"
-    report = {"format": FORMAT, "status": "BINDINGS_REEMITTED_FROM_PRESERVED_PLANS",
+    # Resolve every collision before changing any output.
+    grouped_sources(root, components, plans_by_component)
+    for component in components:
+        plans = plans_by_component[component.ci]
+        target = root / "adapter_plans" / (component.ci + ".lmx")
+        catalog.write(target, encode_component(component, plans))
+        if list(_read_component(target)) != plans:
+            raise ValueError("Typed plan roundtrip differs: " + component.cid)
+    projection = write_grouped_sources(root, components, plans_by_component)
+    catalog.write(root / "bridge/typed_request.lm2", REQUEST_LMX)
+    old_request = root / "bridge/typed_request.lmx"
+    if old_request.exists():
+        old_request.unlink()
+    report = {"format": "lmx.grouped-bindings.v1", "status": "GROUPED_SOURCES_GENERATED",
               "mode": "bindings-only", "components": len(components), "counts": dict(counts),
-              "component_reports": reports,
-              "generator_inputs": {p.relative_to(root).as_posix(): digest
-                                   for p, digest in IMPORTED_INPUT_HASHES.items()},
-              "closer_normalizer": {"file": "../tools/normalize_lmx_closers.py", "sha256": input_hashes[normalizer]},
-              "schema_sha256": input_hashes[schema],
-              "typed_request_sha256": hashlib.sha256(request.read_bytes()).hexdigest(),
-              "typed_plans": "PRESERVED_BYTE_FOR_BYTE", "source_header_scan": "NOT_RUN",
-              "runtime": "NOT_RUN", "native_abi_coverage": "NOT_PROVED_BY_METADATA"}
+              "grouping": projection["counts"], "source_header_scan": "NOT_RUN",
+              "typed_plans": "ABI_FACTS_PRESERVED_BINDING_ADDRESSES_UPDATED",
+              "runtime": "NOT_RUN", "native_abi_coverage": "NOT_PROVED_BY_METADATA",
+              "generator_inputs": {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                                   for p in IMPORTED_INPUT_HASHES}}
+    report_name = "validation/grouped_bindings_20261205.json"
     catalog.write(root / report_name, json.dumps(report, ensure_ascii=False, indent=2) + "\n")
     summary_path = root / "catalog_summary.json"
     summary = json.loads(summary_path.read_text())
-    summary["generated_bytes"]["bindings"] = sum(p.stat().st_size for p in (root / "bindings").glob("*.lm3"))
-    summary["binding_source_revision"] = {"mode": "bindings-only", "report": report_name,
-        "typed_plans": "PRESERVED_BYTE_FOR_BYTE", "runtime": "NOT_RUN"}
+    summary["generated_bytes"]["bindings"] = sum(p.stat().st_size for p in (root / "bindings").glob("*.lm2"))
+    summary["binding_source_revision"] = {"mode": "grouped-lm2", "report": report_name,
+        "typed_plans": report["typed_plans"], "runtime": "NOT_RUN"}
     catalog.write(summary_path, json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
     return report
 

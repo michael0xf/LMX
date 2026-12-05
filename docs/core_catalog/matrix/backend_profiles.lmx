@@ -4,7 +4,7 @@
 # C IDs/signatures and all concrete c.* bodies remain in the existing catalogue.
 MatrixBackendProfiles:
     liquidFloatMul:
-        @MatrixNativeCallAPI: call @C99Calls_acoustic_liquid_dsp\capi_87521c170ed40a54
+        @MatrixNativeCallAPI: call @audio\dsp\liquid_dsp\prepared\matrixf_mul
         @: catalog @C99Catalog_acoustic_liquid_dsp
         @: entry @C99Catalog_acoustic_liquid_dsp\Entries\capi_87521c170ed40a54
         []char: operation "M004 dense matrix product"
@@ -14,7 +14,7 @@ MatrixBackendProfiles:
         []char: runtime "NOT_RUN"
 #
     liquidDoubleMul:
-        @MatrixNativeCallAPI: call @C99Calls_acoustic_liquid_dsp\capi_f7da86d9a23845db
+        @MatrixNativeCallAPI: call @audio\dsp\liquid_dsp\prepared\matrix_mul
         @: catalog @C99Catalog_acoustic_liquid_dsp
         @: entry @C99Catalog_acoustic_liquid_dsp\Entries\capi_f7da86d9a23845db
         []char: operation "M004 dense matrix product"
@@ -24,7 +24,7 @@ MatrixBackendProfiles:
         []char: runtime "NOT_RUN"
 #
     liquidComplexFloatMul:
-        @MatrixNativeCallAPI: call @C99Calls_acoustic_liquid_dsp\capi_edcdcde08c9ff7da
+        @MatrixNativeCallAPI: call @audio\dsp\liquid_dsp\prepared\matrixcf_mul
         @: catalog @C99Catalog_acoustic_liquid_dsp
         @: entry @C99Catalog_acoustic_liquid_dsp\Entries\capi_edcdcde08c9ff7da
         []char: operation "M004 bilinear complex matrix product; no implicit conjugation"
@@ -34,7 +34,7 @@ MatrixBackendProfiles:
         []char: runtime "NOT_RUN"
 #
     liquidComplexDoubleMul:
-        @MatrixNativeCallAPI: call @C99Calls_acoustic_liquid_dsp\capi_67d2368662684c08
+        @MatrixNativeCallAPI: call @audio\dsp\liquid_dsp\prepared\matrixc_mul
         @: catalog @C99Catalog_acoustic_liquid_dsp
         @: entry @C99Catalog_acoustic_liquid_dsp\Entries\capi_67d2368662684c08
         []char: operation "M004 bilinear complex matrix product; no implicit conjugation"
@@ -44,7 +44,7 @@ MatrixBackendProfiles:
         []char: runtime "NOT_RUN"
 #
     liquidComplexFloatTranspose:
-        @MatrixNativeCallAPI: call @C99Calls_acoustic_liquid_dsp\capi_d8dd7fe3c46e2d91
+        @MatrixNativeCallAPI: call @audio\dsp\liquid_dsp\prepared\matrixcf_hermitian
         @: catalog @C99Catalog_acoustic_liquid_dsp
         @: entry @C99Catalog_acoustic_liquid_dsp\Entries\capi_d8dd7fe3c46e2d91
         []char: operation "M011 transpose WITHOUT conjugation; pinned upstream naming differs"
@@ -54,7 +54,7 @@ MatrixBackendProfiles:
         []char: runtime "NOT_RUN"
 #
     liquidComplexFloatAdjoint:
-        @MatrixNativeCallAPI: call @C99Calls_acoustic_liquid_dsp\capi_e7fb3578f2bf1f43
+        @MatrixNativeCallAPI: call @audio\dsp\liquid_dsp\prepared\matrixcf_trans
         @: catalog @C99Catalog_acoustic_liquid_dsp
         @: entry @C99Catalog_acoustic_liquid_dsp\Entries\capi_e7fb3578f2bf1f43
         []char: operation "M012 conjugate transpose; pinned upstream naming differs"
@@ -64,7 +64,7 @@ MatrixBackendProfiles:
         []char: runtime "NOT_RUN"
 #
     linmathMul4:
-        @MatrixNativeCallAPI: call @C99Calls_base_linmath\capi_7597625fb04e8871
+        @MatrixNativeCallAPI: call @math\linear\linmath\prepared\mat4x4_mul
         @: catalog @C99Catalog_base_linmath
         @: entry @C99Catalog_base_linmath\Entries\capi_7597625fb04e8871
         []char: operation "M004 fixed matrix product"
@@ -74,7 +74,7 @@ MatrixBackendProfiles:
         []char: runtime "NOT_RUN"
 #
     linmathTranspose4:
-        @MatrixNativeCallAPI: call @C99Calls_base_linmath\capi_8468552a2a3fa44b
+        @MatrixNativeCallAPI: call @math\linear\linmath\prepared\mat4x4_transpose
         @: catalog @C99Catalog_base_linmath
         @: entry @C99Catalog_base_linmath\Entries\capi_8468552a2a3fa44b
         []char: operation "M011 fixed transpose"
@@ -84,7 +84,7 @@ MatrixBackendProfiles:
         []char: runtime "NOT_RUN"
 #
     cglmMul4:
-        @MatrixNativeCallAPI: call @C99Calls_extras_cglm\capi_a4cc7e27221a3f88
+        @MatrixNativeCallAPI: call @math\linear\cglm\prepared\mat4_mul
         @: catalog @C99Catalog_extras_cglm
         @: entry @C99Catalog_extras_cglm\Entries\capi_a4cc7e27221a3f88
         []char: operation "M004 fixed matrix product"
@@ -94,7 +94,7 @@ MatrixBackendProfiles:
         []char: runtime "NOT_RUN"
 #
     fixedMul:
-        @MatrixNativeCallAPI: call @C99Calls_numeric_extra_libfixmatrix\capi_6cf9b89544559a6a
+        @MatrixNativeCallAPI: call @math\linear\libfixmatrix\prepared\mf16_mul
         @: catalog @C99Catalog_numeric_extra_libfixmatrix
         @: entry @C99Catalog_numeric_extra_libfixmatrix\Entries\capi_6cf9b89544559a6a
         []char: operation "M004 bounded fixed-point matrix product"
@@ -104,7 +104,7 @@ MatrixBackendProfiles:
         []char: runtime "NOT_RUN"
 #
     fixedQr:
-        @MatrixNativeCallAPI: call @C99Calls_numeric_extra_libfixmatrix\capi_430c6b6cd34a0b11
+        @MatrixNativeCallAPI: call @math\linear\libfixmatrix\prepared\mf16_qr_decomposition
         @: catalog @C99Catalog_numeric_extra_libfixmatrix
         @: entry @C99Catalog_numeric_extra_libfixmatrix\Entries\capi_430c6b6cd34a0b11
         []char: operation "M034 bounded full-column-rank economy QR"
@@ -114,7 +114,7 @@ MatrixBackendProfiles:
         []char: runtime "NOT_RUN"
 #
     fixedSolveQr:
-        @MatrixNativeCallAPI: call @C99Calls_numeric_extra_libfixmatrix\capi_3ad3cbe1f15c479f
+        @MatrixNativeCallAPI: call @math\linear\libfixmatrix\prepared\mf16_solve
         @: catalog @C99Catalog_numeric_extra_libfixmatrix
         @: entry @C99Catalog_numeric_extra_libfixmatrix\Entries\capi_3ad3cbe1f15c479f
         []char: operation "Solve using existing Q,R,B; not raw A,B"
@@ -124,7 +124,7 @@ MatrixBackendProfiles:
         []char: runtime "NOT_RUN"
 #
     fixedCholesky:
-        @MatrixNativeCallAPI: call @C99Calls_numeric_extra_libfixmatrix\capi_eeddb47ff9c38534
+        @MatrixNativeCallAPI: call @math\linear\libfixmatrix\prepared\mf16_cholesky
         @: catalog @C99Catalog_numeric_extra_libfixmatrix
         @: entry @C99Catalog_numeric_extra_libfixmatrix\Entries\capi_eeddb47ff9c38534
         []char: operation "cholesky bounded fixed-point candidate"
@@ -134,7 +134,7 @@ MatrixBackendProfiles:
         []char: runtime "NOT_RUN"
 #
     mintMatmul2:
-        @MatrixNativeCallAPI: call @C99Calls_tensors_mint\capi_0a4443a4477ca02f
+        @MatrixNativeCallAPI: call @tensor\mint\prepared\mt_matmul
         @: catalog @C99Catalog_tensors_mint
         @: entry @C99Catalog_tensors_mint\Entries\capi_0a4443a4477ca02f
         []char: operation "M004 rank2 dense product only"
@@ -144,7 +144,7 @@ MatrixBackendProfiles:
         []char: runtime "NOT_RUN"
 #
     utensilMatmul2:
-        @MatrixNativeCallAPI: call @C99Calls_tensors_utensil\capi_e277d14a04d4b4e4
+        @MatrixNativeCallAPI: call @tensor\utensil\prepared\ut_matmul
         @: catalog @C99Catalog_tensors_utensil
         @: entry @C99Catalog_tensors_utensil\Entries\capi_e277d14a04d4b4e4
         []char: operation "M004 rank2 dense product"
@@ -154,7 +154,7 @@ MatrixBackendProfiles:
         []char: runtime "NOT_RUN"
 #
     utensilMatmul3:
-        @MatrixNativeCallAPI: call @C99Calls_tensors_utensil\capi_e277d14a04d4b4e4
+        @MatrixNativeCallAPI: call @tensor\utensil\prepared\ut_matmul
         @: catalog @C99Catalog_tensors_utensil
         @: entry @C99Catalog_tensors_utensil\Entries\capi_e277d14a04d4b4e4
         []char: operation "M004 equal-batch rank3 product; no broadcasting"
@@ -164,7 +164,7 @@ MatrixBackendProfiles:
         []char: runtime "NOT_RUN"
 #
     cminpackQr:
-        @MatrixNativeCallAPI: call @C99Calls_numeric_extra_cminpack\capi_a50d792843e5bdbb
+        @MatrixNativeCallAPI: call @math\fit\cminpack\prepared\qrfac
         @: catalog @C99Catalog_numeric_extra_cminpack
         @: entry @C99Catalog_numeric_extra_cminpack\Entries\capi_a50d792843e5bdbb
         []char: operation "M034 compact Householder QR with optional column pivoting"
@@ -174,7 +174,7 @@ MatrixBackendProfiles:
         []char: runtime "NOT_RUN"
 #
     cminpackQform:
-        @MatrixNativeCallAPI: call @C99Calls_numeric_extra_cminpack\capi_c2c36b97ffc4f9f5
+        @MatrixNativeCallAPI: call @math\fit\cminpack\prepared\qform
         @: catalog @C99Catalog_numeric_extra_cminpack
         @: entry @C99Catalog_numeric_extra_cminpack\Entries\capi_c2c36b97ffc4f9f5
         []char: operation "Form Q from MINPACK Householder representation"
@@ -184,7 +184,7 @@ MatrixBackendProfiles:
         []char: runtime "NOT_RUN"
 #
     cminpackQrSolve:
-        @MatrixNativeCallAPI: call @C99Calls_numeric_extra_cminpack\capi_1c4b0c1a60bf29d9
+        @MatrixNativeCallAPI: call @math\fit\cminpack\prepared\qrsolv
         @: catalog @C99Catalog_numeric_extra_cminpack
         @: entry @C99Catalog_numeric_extra_cminpack\Entries\capi_1c4b0c1a60bf29d9
         []char: operation "Least squares with diagonal regularizer using R,P,Qtb"
@@ -194,7 +194,7 @@ MatrixBackendProfiles:
         []char: runtime "NOT_RUN"
 #
     cminpackEuclideanNorm:
-        @MatrixNativeCallAPI: call @C99Calls_numeric_extra_cminpack\capi_a3b86c2a6774e584
+        @MatrixNativeCallAPI: call @math\fit\cminpack\prepared\enorm
         @: catalog @C99Catalog_numeric_extra_cminpack
         @: entry @C99Catalog_numeric_extra_cminpack\Entries\capi_a3b86c2a6774e584
         []char: operation "M016 vector Euclidean norm; not matrix spectral norm"
@@ -204,7 +204,7 @@ MatrixBackendProfiles:
         []char: runtime "NOT_RUN"
 #
     liquidSparseFloatMul:
-        @MatrixNativeCallAPI: call @C99Calls_acoustic_liquid_dsp\capi_5beb434ac33243f9
+        @MatrixNativeCallAPI: call @audio\dsp\liquid_dsp\prepared\smatrixf_mul
         @: catalog @C99Catalog_acoustic_liquid_dsp
         @: entry @C99Catalog_acoustic_liquid_dsp\Entries\capi_5beb434ac33243f9
         []char: operation "M004 sparse float matrix product candidate"
@@ -214,7 +214,7 @@ MatrixBackendProfiles:
         []char: runtime "NOT_RUN"
 #
     liquidSparseFloatMatvec:
-        @MatrixNativeCallAPI: call @C99Calls_acoustic_liquid_dsp\capi_4e5f89fc45fc3e7f
+        @MatrixNativeCallAPI: call @audio\dsp\liquid_dsp\prepared\smatrixf_vmul
         @: catalog @C99Catalog_acoustic_liquid_dsp
         @: entry @C99Catalog_acoustic_liquid_dsp\Entries\capi_4e5f89fc45fc3e7f
         []char: operation "M004 sparse float matrix-vector product candidate"
@@ -224,7 +224,7 @@ MatrixBackendProfiles:
         []char: runtime "NOT_RUN"
 #
     klibSymmetricEigen:
-        @MatrixNativeCallAPI: call @C99Calls_base_klib\capi_dfbe229775c63c57
+        @MatrixNativeCallAPI: call @seq\klib\prepared\ke_eigen_sd
         @: catalog @C99Catalog_base_klib
         @: entry @C99Catalog_base_klib\Entries\capi_dfbe229775c63c57
         []char: operation "eig real symmetric candidate; not general complex eig"
@@ -234,7 +234,7 @@ MatrixBackendProfiles:
         []char: runtime "NOT_RUN"
 #
     liquidComplexFloatGramColumns:
-        @MatrixNativeCallAPI: call @C99Calls_acoustic_liquid_dsp\capi_72fb0d8a790e98cd
+        @MatrixNativeCallAPI: call @audio\dsp\liquid_dsp\prepared\matrixcf_transpose_mul
         @: catalog @C99Catalog_acoustic_liquid_dsp
         @: entry @C99Catalog_acoustic_liquid_dsp\Entries\capi_72fb0d8a790e98cd
         []char: operation "M004/M012/M031 explicit A^H A; complex float; not bilinear A^T A"
@@ -244,7 +244,7 @@ MatrixBackendProfiles:
         []char: runtime "NOT_RUN"
 #
     klibSymmetricTridiagonal:
-        @MatrixNativeCallAPI: call @C99Calls_base_klib\capi_151dd692a6911762
+        @MatrixNativeCallAPI: call @seq\klib\prepared\ke_core_strq
         @: catalog @C99Catalog_base_klib
         @: entry @C99Catalog_base_klib\Entries\capi_151dd692a6911762
         []char: operation "M051 real symmetric A=Q T Q^T; ordinary managed factor result"
@@ -254,7 +254,7 @@ MatrixBackendProfiles:
         []char: runtime "NOT_RUN"
 #
     klibTridiagonalEigen:
-        @MatrixNativeCallAPI: call @C99Calls_base_klib\capi_bb652c4c124466ac
+        @MatrixNativeCallAPI: call @seq\klib\prepared\ke_core_sstq
         @: catalog @C99Catalog_base_klib
         @: entry @C99Catalog_base_klib\Entries\capi_bb652c4c124466ac
         []char: operation "M041/M043 symmetric eigenvalues from prepared tridiagonal factors; cal_ev explicitly 0 or 1"

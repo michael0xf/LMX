@@ -44,7 +44,6 @@ DepthProbe:
     int: depth
     @: right
     const: int: PRIORITY sys\priority("+")
-    required: depth
     return: int
     read:
         return: depth

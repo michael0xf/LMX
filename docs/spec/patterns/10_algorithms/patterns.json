@@ -86,18 +86,18 @@
         "procedural": {
           "contract_id": "algorithm-100",
           "source": "examples/lmx/procedural/100_lower_bound.lm3",
-          "code": "FxLowerBound:\n    @: items\n    @: needle\n    @: less\n    required: items needle less\n    return: int\n    lowerBound:\n        throws: copy(@FxSeqInfo\\get\\throws) copy(@FxSeqRead\\read\\throws) copy(@FxApply\\apply\\throws) copy(@FxSeqPredicate\\truth\\throws)\n        @: sourceItems items\n        FxSeqInfo\\get(sourceItems)\n        int: low 0\n        int: high length(sourceItems)\n        if: high = 0\n            return: 0\n        @: sought needle\n        @: compare less\n        while: low < high\n            int: middle low + (high - low) / 2\n            @: item FxSeqRead\\read(sourceItems; middle)\n            @: flag FxApply\\apply(compare; FxTwo\\make(item; sought))\n            if: FxSeqPredicate\\truth(flag) != 0\n                low := middle + 1\n            else:\n                high := middle\n        ---\n        return: low\n",
+          "code": "FxLowerBound:\n    @: items\n    @: needle\n    @: less\n    return: int\n    lowerBound:\n        throws: copy(@FxSeqInfo\\get\\throws) copy(@FxSeqRead\\read\\throws) copy(@FxApply\\apply\\throws) copy(@FxSeqPredicate\\truth\\throws)\n        @: sourceItems items\n        FxSeqInfo\\get(sourceItems)\n        int: low 0\n        int: high length(sourceItems)\n        if: high = 0\n            return: 0\n        @: sought needle\n        @: compare less\n        while: low < high\n            int: middle low + (high - low) / 2\n            @: item FxSeqRead\\read(sourceItems; middle)\n            @: flag FxApply\\apply(compare; FxTwo\\make(item; sought))\n            if: FxSeqPredicate\\truth(flag) != 0\n                low := middle + 1\n            else:\n                high := middle\n        ---\n        return: low\n",
           "common_sources": [],
           "closure_sources": [
             "../LMX_Fn_Receivers/src/lowerBound.lmx"
           ],
           "entry": "FxLowerBound\\lowerBound(items; needleRecord; less)",
           "metrics": {
-            "characters": 532,
-            "characters_with_whitespace": 827,
-            "nonblank_lines": 26,
-            "utf8_bytes": 827,
-            "sha256": "db3569bc8ddd74fed2ce286c265dbf9ac56d08d26642389339e93583644b4dad"
+            "characters": 508,
+            "characters_with_whitespace": 795,
+            "nonblank_lines": 25,
+            "utf8_bytes": 795,
+            "sha256": "ea3073392078492aa0d258b704cead93968a1a44a5eb60690a52d1c6ad374a1b"
           },
           "metrics_status": "CURRENT_FULL_SOURCE",
           "p0_status": "NOT_RUN",

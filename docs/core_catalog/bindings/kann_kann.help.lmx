@@ -4,8 +4,8 @@ C99Help_kann_kann:
     int: formatVersion 1
     []char: language "en"
     []char: component "kann:kann"
-    []char: revision "2026-11-30"
-    []char: adapterFile "kann_kann.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "ml.lm2"
     []char: catalogFile "../catalog/kann_kann.lmx"
     []char: plansFile "../adapter_plans/kann_kann.lmx"
     []char: signaturesFile "../signatures/components/kann_kann.lmx"
@@ -33,12 +33,14 @@ C99Help_kann_kann:
             []char: upstreamNote01 "Для теста обучения фиксируйте начальное состояние генератора и проверяйте результат с допуском или снижение функции потерь. Точный вектор обученных весов не является переносимым ожидаемым результатом."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: request "Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture."
         []char: bridge "BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer."
     ---
     Fixture:
         []char: entry "capi_7ad113e4ebee4519"
+        []char: adapter "ml\\kad_len"
+        []char: call "ml\\kann\\prepared\\kad_len"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         argument00:
             []char: name "p"
@@ -47,12 +49,11 @@ C99Help_kann_kann:
     Examples:
         usage:
             @BridgeData\CallRequest: request
-            required: request
             return: @BridgeData\CallResult
             run:
                 throws: BridgeLowerError
                 @BridgeData\CallRequest: activeRequest request
-                return: C99Calls_kann_kann\capi_7ad113e4ebee4519(request := activeRequest)
+                return: ml\kann\prepared\kad_len(request := activeRequest)
     ---
     Tests:
         []char: file "kann_kann.help.lmx"
@@ -63,7 +64,6 @@ C99Help_kann_kann:
         []char: oracle "Count 6 elements in a node with shape [2,3]."
         behavior:
             @BridgeData\CallRequest: request
-            required: request
             return: int
             check:
                 throws: BridgeLowerError

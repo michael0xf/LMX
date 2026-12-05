@@ -1,0 +1,57 @@
+# Typed LMX callback adapters; identical complete DATA is shared.
+# Native registration requires the admitted provider; this is not a C trampoline.
+
+C99CallbackAdapters_systems_lz4:
+    Callbacks:
+        LZ4F_AllocFunction:
+            @C99Signatures_systems_lz4\Callbacks\LZ4F_AllocFunction: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_systems_lz4\Callbacks\LZ4F_AllocFunction; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_systems_lz4\capi_710b253570095f8a; sourceId := "capi_710b253570095f8a"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        LZ4F_CallocFunction:
+            @C99Signatures_systems_lz4\Callbacks\LZ4F_CallocFunction: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_systems_lz4\Callbacks\LZ4F_CallocFunction; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_systems_lz4\capi_34d9e43244aca5fc; sourceId := "capi_34d9e43244aca5fc"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        LZ4F_FreeFunction:
+            @C99Signatures_systems_lz4\Callbacks\LZ4F_FreeFunction: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_systems_lz4\Callbacks\LZ4F_FreeFunction; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_systems_lz4\capi_108ac3c4798bf2c5; sourceId := "capi_108ac3c4798bf2c5"; context := context; owner := owner; lifetime := lifetime)
+    ---
+    Frames:
+        LZ4F_DEPRECATE_e0575eca5090cb80:
+            @C99Signatures_systems_lz4\CallbackFrames\LZ4F_DEPRECATE_e0575eca5090cb80: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_systems_lz4\capi_e0575eca5090cb80; sourceId := "capi_e0575eca5090cb80"; context := context; owner := owner; lifetime := lifetime)
+
+C99CallbackBuilderSignatures_systems_lz4:
+    Callbacks:
+        LZ4F_AllocFunction :: C99CallbackAdapters_systems_lz4\Callbacks\LZ4F_AllocFunction
+        LZ4F_CallocFunction :: C99CallbackAdapters_systems_lz4\Callbacks\LZ4F_CallocFunction
+        LZ4F_FreeFunction :: C99CallbackAdapters_systems_lz4\Callbacks\LZ4F_FreeFunction
+    Frames:
+        LZ4F_DEPRECATE_e0575eca5090cb80 :: C99CallbackAdapters_systems_lz4\Frames\LZ4F_DEPRECATE_e0575eca5090cb80

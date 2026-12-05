@@ -4,8 +4,8 @@ C99Help_xlsxio_minizip:
     int: formatVersion 1
     []char: language "en"
     []char: component "xlsxio:minizip"
-    []char: revision "2026-11-30"
-    []char: adapterFile "xlsxio_minizip.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "archive.lm2"
     []char: catalogFile "../catalog/xlsxio_minizip.lmx"
     []char: plansFile "../adapter_plans/xlsxio_minizip.lmx"
     []char: signaturesFile "../signatures/components/xlsxio_minizip.lmx"
@@ -29,13 +29,15 @@ C99Help_xlsxio_minizip:
             []char: operation "Сравнение Report.xml и report.XML с явно заданным игнорированием регистра."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: request "Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture."
         []char: bridge "BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer."
         []char: condition00 "Both names are borrowed read-only. The helper does not open a ZIP archive."
     ---
     Fixture:
         []char: entry "capi_7663e78276659375"
+        []char: adapter "archive\\unzStringFileNameCompare"
+        []char: call "archive\\minizip\\prepared\\unzStringFileNameCompare"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         argument00:
             []char: name "arg_fileName1"
@@ -51,12 +53,11 @@ C99Help_xlsxio_minizip:
     Examples:
         usage:
             @BridgeData\CallRequest: request
-            required: request
             return: @BridgeData\CallResult
             run:
                 throws: BridgeLowerError
                 @BridgeData\CallRequest: activeRequest request
-                return: C99Calls_xlsxio_minizip\capi_7663e78276659375(request := activeRequest)
+                return: archive\minizip\prepared\unzStringFileNameCompare(request := activeRequest)
     ---
     Tests:
         []char: file "xlsxio_minizip.help.lmx"
@@ -67,7 +68,6 @@ C99Help_xlsxio_minizip:
         []char: oracle "Compare Report.xml and report.XML using explicit case-insensitive matching."
         behavior:
             @BridgeData\CallRequest: request
-            required: request
             return: int
             check:
                 throws: BridgeLowerError

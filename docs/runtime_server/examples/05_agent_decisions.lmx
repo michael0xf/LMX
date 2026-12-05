@@ -9,7 +9,6 @@ LmxServerExampleAgentDocuments:
 # The return is a real reference to the supplied data, without a JSON round trip.
 LmxServerExampleFinish:
     @: observation
-    required: observation
     return: @LmxServerDecision
     finish:
         return: LmxServerDecide\make(finished := 1; observation := observation)

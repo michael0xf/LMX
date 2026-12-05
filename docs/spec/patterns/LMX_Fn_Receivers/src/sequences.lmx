@@ -5,7 +5,6 @@ FxSeqRange:
     int: start
     int: stop
     int: step 1
-    required: start stop
     return: @
     range:
         throws: FxKernelFailure FxTypeToken SequenceSize SequenceStep
@@ -47,7 +46,6 @@ FxSeqSlice:
     @: source
     int: begin
     int: end
-    required: source begin end
     return: @
     slice:
         throws: copy(@FxThrows\sequence)
@@ -63,7 +61,6 @@ FxSeqSlice:
 
 FxSeqReverse:
     @: source
-    required: source
     return: @
     reverse:
         throws: copy(@FxThrows\sequence)
@@ -79,7 +76,6 @@ FxSeqReverse:
 
 FxSeqConcat:
     @: parts
-    required: parts
     return: @
     concat:
         throws: copy(@FxThrows\sequence)
@@ -128,7 +124,6 @@ FxSeqConcat:
 FxSeqCompress:
     @: source
     @: mask
-    required: source mask
     return: @
     compress:
         throws: FxKernelFailure FxShape FxTypeToken ReceiverIndex SequenceElement SequenceSize
@@ -162,7 +157,6 @@ FxSeqCompress:
 FxSeqAny:
     @: items
     @: accepts
-    required: items accepts
     return: int
     any:
         throws: copy(@FxThrows\predicate)
@@ -184,7 +178,6 @@ FxSeqAny:
 FxSeqAll:
     @: items
     @: accepts
-    required: items accepts
     return: int
     all:
         throws: copy(@FxThrows\predicate)
@@ -206,7 +199,6 @@ FxSeqAll:
 FxSeqIndex:
     @: items
     @: accepts
-    required: items accepts
     return: @
     index:
         throws: FxCallFailure FxKernelFailure FxPredicate FxRecordArity FxTypeToken ReceiverIndex
@@ -228,7 +220,6 @@ FxSeqIndex:
 FxSeqCount:
     @: items
     @: accepts
-    required: items accepts
     return: int
     count:
         throws: copy(@FxThrows\predicate)

@@ -25,7 +25,6 @@ FxAllOfEngine:
 FxAllOf:
     @: predicates
     @: contract 0
-    required: predicates
     return: @
     allOf:
         throws: copy(@FxThrows\adapter)

@@ -4,8 +4,8 @@ C99Help_science_extra_erfa:
     int: formatVersion 1
     []char: language "en"
     []char: component "science_extra:erfa"
-    []char: revision "2026-11-30"
-    []char: adapterFile "science_extra_erfa.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "astro.lm2"
     []char: catalogFile "../catalog/science_extra_erfa.lmx"
     []char: plansFile "../adapter_plans/science_extra_erfa.lmx"
     []char: signaturesFile "../signatures/components/science_extra_erfa.lmx"
@@ -29,10 +29,12 @@ C99Help_science_extra_erfa:
             []char: operation "Приведение -0.1 радиана к диапазону [0, 2*pi)."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
     ---
     Fixture:
         []char: entry "capi_d75e5c4f7bf302fb"
+        []char: adapter "astro\\eraAnp"
+        []char: call "astro\\eraAnp"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         []char: arguments "No external argument fixture is needed for the shown literal calls."
     ---
@@ -41,7 +43,7 @@ C99Help_science_extra_erfa:
             double: a -0.1
             return: double
             run:
-                return: C99Direct_capi_d75e5c4f7bf302fb\invoke(a := a)
+                return: astro\eraAnp(a := a)
     ---
     Tests:
         []char: file "science_extra_erfa.help.lmx"

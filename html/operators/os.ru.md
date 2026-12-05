@@ -12,10 +12,10 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) | Память, строки, контейнеры, файлы и системные службы. |
-| Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L2366) | Память, строки, контейнеры, файлы и системные службы. |
+| Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L19) | Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L1862) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L8278) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 ## Связанные группы
 
@@ -51,18 +51,18 @@
 | `callback`, `userdata`, `wait_complete` | Функция для главного потока и её данные; `wait_complete` задаёт ожидание завершения вызова. |
 | `name`, `style`, `hInst` | Имя класса окна Windows, флаги его стиля и дескриптор экземпляра приложения для RegisterApp. |
 
-- [`os\SDL_AppEvent`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43534) — Задать реализуемую приложением точку обработки событий для `SDL_MAIN_USE_CALLBACKS`.
-- [`os\SDL_AppInit`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43547) — Задать реализуемую приложением начальную точку входа для `SDL_MAIN_USE_CALLBACKS`.
-- [`os\SDL_AppIterate`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43561) — Задать реализуемую приложением точку выполнения итерации для `SDL_MAIN_USE_CALLBACKS`.
-- [`os\SDL_AppQuit`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43573) — Задать реализуемую приложением точку завершения для `SDL_MAIN_USE_CALLBACKS`.
-- [`os\SDL_EnterAppMainCallbacks`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45738) — Предоставить SDL точку входа для `SDL_MAIN_USE_CALLBACKS`.
-- [`os\SDL_IsMainThread`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51379)
-- [`os\SDL_RegisterApp`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52907) — Зарегистрировать класс окон Win32 для SDL.
-- [`os\SDL_RunApp`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L53734) — Запустить приложение SDL через `mainFunction`, при необходимости выполнив до вызова инициализацию для платформы, а после возврата — очистку.
-- [`os\SDL_RunOnMainThread`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L53763) — Вызвать функцию в главном потоке при обработке событий.
-- [`os\SDL_SetMainReady`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L41846) — Подготовить инициализацию через `SDL_Init()`, когда точкой входа служит не `SDL_main()`.
-- [`os\SDL_UnregisterApp`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L41864) — Отменить регистрацию класса окон Win32, выполненную через `SDL_RegisterApp`.
-- [`os\SDL_main`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57820) — Задать реализуемую приложением функцию входа в программу.
+- [`os\AppEvent`](../../docs/core_catalog/bindings/os.lm2#L17387) — Задать реализуемую приложением точку обработки событий для `SDL_MAIN_USE_CALLBACKS`.
+- [`os\AppInit`](../../docs/core_catalog/bindings/os.lm2#L17388) — Задать реализуемую приложением начальную точку входа для `SDL_MAIN_USE_CALLBACKS`.
+- [`os\AppIterate`](../../docs/core_catalog/bindings/os.lm2#L17389) — Задать реализуемую приложением точку выполнения итерации для `SDL_MAIN_USE_CALLBACKS`.
+- [`os\AppQuit`](../../docs/core_catalog/bindings/os.lm2#L17390) — Задать реализуемую приложением точку завершения для `SDL_MAIN_USE_CALLBACKS`.
+- [`os\EnterAppMainCallbacks`](../../docs/core_catalog/bindings/os.lm2#L17394) — Предоставить SDL точку входа для `SDL_MAIN_USE_CALLBACKS`.
+- [`os\IsMainThread`](../../docs/core_catalog/bindings/os.lm2#L17444)
+- [`os\RegisterApp`](../../docs/core_catalog/bindings/os.lm2#L17469) — Зарегистрировать класс окон Win32 для SDL.
+- [`os\RunApp`](../../docs/core_catalog/bindings/os.lm2#L17475) — Запустить приложение SDL через `mainFunction`, при необходимости выполнив до вызова инициализацию для платформы, а после возврата — очистку.
+- [`os\RunOnMainThread`](../../docs/core_catalog/bindings/os.lm2#L17476) — Вызвать функцию в главном потоке при обработке событий.
+- [`os\SetMainReady`](../../docs/core_catalog/bindings/os.lm2#L17492) — Подготовить инициализацию через `SDL_Init()`, когда точкой входа служит не `SDL_main()`.
+- [`os\UnregisterApp`](../../docs/core_catalog/bindings/os.lm2#L17499) — Отменить регистрацию класса окон Win32, выполненную через `SDL_RegisterApp`.
+- [`os\main`](../../docs/core_catalog/bindings/os.lm2#L17570) — Задать реализуемую приложением функцию входа в программу.
 
 ### Окружение и свойства приложения
 
@@ -74,22 +74,22 @@
 | `name`, `envvar`, `value`, `overwrite` | Имя выбирает переменную; setter записывает `value`, `overwrite` разрешает замену. APR env_get записывает найденное значение через выходной `value`. |
 | `pool` | APR `pool` владеет возвращённой копией строкового значения. |
 
-- [`os\SDL_CreateEnvironment`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L44612) — Создать набор переменных окружения.
-- [`os\SDL_DestroyEnvironment`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45270) — Уничтожить набор переменных окружения.
-- [`os\SDL_GetEnvironment`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L47186) — Получить окружение процесса.
-- [`os\SDL_GetEnvironmentVariable`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L47197) — Получить значение переменной окружения.
-- [`os\SDL_GetEnvironmentVariables`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L47210) — Получить все переменные окружения.
-- [`os\SDL_SetEnvironmentVariable`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L54250) — Задать значение переменной окружения.
-- [`os\SDL_UnsetEnvironmentVariable`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L56517) — Удалить переменную окружения.
-- [`os\SDL_getenv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57395) — Получить значение переменной окружения.
-- [`os\SDL_getenv_unsafe`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57407) — Получить значение переменной окружения.
-- [`os\SDL_setenv_unsafe`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L58059) — Задать значение переменной окружения.
-- [`os\SDL_unsetenv_unsafe`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L58557) — Удалить переменную окружения.
-- [`os\apr_env_delete`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L6140) — Удалить переменную окружения.
-- [`os\apr_env_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L6153) — Получить значение переменной окружения.
-- [`os\apr_env_set`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L6167) — Задать значение переменной окружения.
-- [`os\gb_set_env`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L5377)
-- [`os\gb_unset_env`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L6217)
+- [`os\CreateEnvironment`](../../docs/core_catalog/bindings/os.lm2#L17392) — Создать набор переменных окружения.
+- [`os\DestroyEnvironment`](../../docs/core_catalog/bindings/os.lm2#L17393) — Уничтожить набор переменных окружения.
+- [`os\GetEnvironment`](../../docs/core_catalog/bindings/os.lm2#L17408) — Получить окружение процесса.
+- [`os\GetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L17409) — Получить значение переменной окружения.
+- [`os\GetEnvironmentVariables`](../../docs/core_catalog/bindings/os.lm2#L17410) — Получить все переменные окружения.
+- [`os\SetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L17481) — Задать значение переменной окружения.
+- [`os\UnsetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L17500) — Удалить переменную окружения.
+- [`os\getenv`](../../docs/core_catalog/bindings/os.lm2#L17541) — Получить значение переменной окружения.
+- [`os\getenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L17542) — Получить значение переменной окружения.
+- [`os\setenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L17636) — Задать значение переменной окружения.
+- [`os\unsetenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L17687) — Удалить переменную окружения.
+- [`os\env_delete`](../../docs/core_catalog/bindings/os.lm2#L17536) — Удалить переменную окружения.
+- [`os\env_get`](../../docs/core_catalog/bindings/os.lm2#L17537) — Получить значение переменной окружения.
+- [`os\env_set`](../../docs/core_catalog/bindings/os.lm2#L17538) — Задать значение переменной окружения.
+- [`os\set_env`](../../docs/core_catalog/bindings/os.lm2#L17635)
+- [`os\unset_env`](../../docs/core_catalog/bindings/os.lm2#L17686)
 
 ### Платформа и возможности процессора
 
@@ -97,8 +97,8 @@
 
 Аргументов нет: `SDL_GDKSuspendComplete` сообщает системе о завершении подготовки к suspend; `SDL_GetAndroidJNIEnv` возвращает JNI environment текущего потока.
 
-- [`os\SDL_GDKSuspendComplete`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L41639) — Уведомить через callback приложения, что приостановку можно продолжить.
-- [`os\SDL_GetAndroidJNIEnv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46343) — Получить окружение Java Native Interface текущего потока Android.
+- [`os\GDKSuspendComplete`](../../docs/core_catalog/bindings/os.lm2#L17395) — Уведомить через callback приложения, что приостановку можно продолжить.
+- [`os\GetAndroidJNIEnv`](../../docs/core_catalog/bindings/os.lm2#L17401) — Получить окружение Java Native Interface текущего потока Android.
 
 ### Создание и завершение процессов
 
@@ -109,11 +109,11 @@
 | `ospmutex`, `pmutex`, `mech`, `cont`, `register_cleanup` | APR преобразует системный межпроцессный mutex и APR mutex; `mech` задаёт механизм, `cont` — pool, `register_cleanup` — регистрацию очистки. |
 | `dll`, `proc_name` | GB `dll` handle и имя экспортируемой функции; результат — адрес найденной функции. |
 
-- [`os\apr_os_proc_mutex_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8102) — Преобразовать mutex процессов из типа APR в тип ОС.
-- [`os\apr_os_proc_mutex_get_ex`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8115) — Преобразовать mutex процессов из типа APR в тип ОС и получить используемый APR механизм.
-- [`os\apr_os_proc_mutex_put`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8129) — Преобразовать mutex процессов из типа ОС в тип APR.
-- [`os\apr_os_proc_mutex_put_ex`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8143) — Преобразовать mutex процессов из типа ОС в тип APR с указанным механизмом.
-- [`os\gb_dll_proc_address`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3594)
+- [`os\os_proc_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L17590) — Преобразовать mutex процессов из типа APR в тип ОС.
+- [`os\os_proc_mutex_get_ex`](../../docs/core_catalog/bindings/os.lm2#L17591) — Преобразовать mutex процессов из типа APR в тип ОС и получить используемый APR механизм.
+- [`os\os_proc_mutex_put`](../../docs/core_catalog/bindings/os.lm2#L17592) — Преобразовать mutex процессов из типа ОС в тип APR.
+- [`os\os_proc_mutex_put_ex`](../../docs/core_catalog/bindings/os.lm2#L17593) — Преобразовать mutex процессов из типа ОС в тип APR с указанным механизмом.
+- [`os\dll_proc_address`](../../docs/core_catalog/bindings/os.lm2#L17525)
 
 ### Побайтовые и низкоуровневые операции
 
@@ -121,7 +121,7 @@
 
 `code` — код завершения процесса, передаваемый `gb_exit`.
 
-- [`os\gb_exit`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3655)
+- [`os\exit`](../../docs/core_catalog/bindings/os.lm2#L17539)
 
 <a id="purpose-libraries"></a>
 ## Динамические модули
@@ -134,15 +134,15 @@
 | `dso`, `res_handle`, `ressym`, `symname`, `aprdso`, `thedso` | Выходы получают module/symbol; get/put преобразует APR `dso` `handle` в native `handle` и обратно. |
 | `buf`, `bufsize` | `dso_error` записывает текст ошибки в буфер указанной ёмкость в байтах. |
 
-- [`os\SDL_LoadFunction`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51525) — Найти адрес функции по имени в разделяемом объекте.
-- [`os\SDL_LoadObject`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51538) — Динамически загрузить разделяемый объект.
-- [`os\SDL_UnloadObject`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L56408) — Выгрузить разделяемый объект из памяти.
-- [`os\apr_dso_error`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5990) — Получить дополнительные сведения об ошибке функции DSO.
-- [`os\apr_dso_load`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L6004) — Загрузить динамическую библиотеку DSO.
-- [`os\apr_dso_sym`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L6018) — Загрузить символ по дескриптору DSO.
-- [`os\apr_dso_unload`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L6032) — Закрыть динамически загруженную библиотеку DSO.
-- [`os\apr_os_dso_handle_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7939) — Преобразовать дескриптор DSO из типа APR в тип ОС.
-- [`os\apr_os_dso_handle_put`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7952) — Преобразовать дескриптор DSO из типа ОС в тип APR.
+- [`os\LoadFunction`](../../docs/core_catalog/bindings/os.lm2#L17447) — Найти адрес функции по имени в разделяемом объекте.
+- [`os\LoadObject`](../../docs/core_catalog/bindings/os.lm2#L17448) — Динамически загрузить разделяемый объект.
+- [`os\UnloadObject`](../../docs/core_catalog/bindings/os.lm2#L17498) — Выгрузить разделяемый объект из памяти.
+- [`os\dso_error`](../../docs/core_catalog/bindings/os.lm2#L17527) — Получить дополнительные сведения об ошибке функции DSO.
+- [`os\dso_load`](../../docs/core_catalog/bindings/os.lm2#L17528) — Загрузить динамическую библиотеку DSO.
+- [`os\dso_sym`](../../docs/core_catalog/bindings/os.lm2#L17529) — Загрузить символ по дескриптору DSO.
+- [`os\dso_unload`](../../docs/core_catalog/bindings/os.lm2#L17530) — Закрыть динамически загруженную библиотеку DSO.
+- [`os\os_dso_handle_get`](../../docs/core_catalog/bindings/os.lm2#L17578) — Преобразовать дескриптор DSO из типа APR в тип ОС.
+- [`os\os_dso_handle_put`](../../docs/core_catalog/bindings/os.lm2#L17579) — Преобразовать дескриптор DSO из типа ОС в тип APR.
 
 <a id="purpose-platform"></a>
 ## Сведения о платформе
@@ -163,59 +163,59 @@
 | `str`, `index`, `left_motor`, `right_motor`, `x`, `y` | Clipboard/`title` получает строку; controller vibration выбирает `index` и силы моторов, позиционирование — координаты. |
 | `fullscreen_desktop`, `show`, `varargs` | `fullscreen_desktop` выбирает полноэкранный режим рабочего стола; `show` управляет видимостью курсора. `varargs` передаёт значения для строки формата заголовка окна. |
 
-- [`os\SDL_GetAndroidActivity`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46288) — Получить Java-экземпляр класса Activity приложения Android.
-- [`os\SDL_GetAndroidCachePath`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46299) — Получить путь к кешу данных приложения Android.
-- [`os\SDL_GetAndroidExternalStoragePath`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46310) — Получить путь к внешнему хранилищу приложения Android.
-- [`os\SDL_GetAndroidExternalStorageState`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46321) — Получить текущее состояние внешнего хранилища приложения Android.
-- [`os\SDL_GetAndroidInternalStoragePath`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46332) — Получить путь к внутреннему хранилищу приложения Android.
-- [`os\SDL_GetAndroidSDKVersion`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L41654) — Получить уровень API Android текущего устройства.
-- [`os\SDL_GetCPUCacheLineSize`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L41660) — Определить размер строки кеша L1 процессора.
-- [`os\SDL_GetDXGIOutputInfo`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46979) — Получить индексы адаптера и выхода DXGI для указанного дисплея.
-- [`os\SDL_GetDirect3D9AdapterIndex`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L47064) — Получить индекс адаптера D3D9 для указанного дисплея.
-- [`os\SDL_GetGDKDefaultUser`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L47287) — Получить ссылку на дескриптор пользователя GDK по умолчанию.
-- [`os\SDL_GetGDKTaskQueue`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L47299) — Получить ссылку на дескриптор глобальной очереди асинхронных задач GDK, при необходимости инициализировав её.
-- [`os\SDL_GetPowerInfo`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L49007) — Получить текущие сведения об электропитании.
-- [`os\SDL_GetRevision`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L49594) — Получить редакцию кода библиотеки SDL, с которой скомпонована программа.
-- [`os\SDL_GetSIMDAlignment`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L41737) — Получить выравнивание, необходимое системе для выделения памяти SIMD.
-- [`os\SDL_GetSystemPageSize`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L41743) — Получить размер страницы памяти.
-- [`os\SDL_GetSystemRAM`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L41749) — Получить объём оперативной памяти системы.
-- [`os\SDL_GetVersion`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L41755) — Получить версию SDL, с которой скомпонована программа.
-- [`os\SDL_HasARMSIMD`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50813) — Проверить поддержку ARM SIMD (ARMv6) процессором.
-- [`os\SDL_HasAVX`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50824) — Проверить поддержку AVX процессором.
-- [`os\SDL_HasAVX2`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50835) — Проверить поддержку AVX2 процессором.
-- [`os\SDL_HasAVX512F`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50846) — Проверить поддержку базового набора AVX-512F процессором.
-- [`os\SDL_HasAltiVec`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50857) — Проверить поддержку AltiVec процессором.
-- [`os\SDL_HasLASX`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50961) — Проверить поддержку LASX (LOONGARCH SIMD) процессором.
-- [`os\SDL_HasLSX`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50972) — Проверить поддержку LSX (LOONGARCH SIMD) процессором.
-- [`os\SDL_HasMMX`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50983) — Проверить поддержку MMX процессором.
-- [`os\SDL_HasNEON`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51005) — Проверить поддержку NEON (ARM SIMD) процессором.
-- [`os\SDL_HasSSE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51066) — Проверить поддержку SSE процессором.
-- [`os\SDL_HasSSE2`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51077) — Проверить поддержку SSE2 процессором.
-- [`os\SDL_HasSSE3`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51088) — Проверить поддержку SSE3 процессором.
-- [`os\SDL_HasSSE41`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51099) — Проверить поддержку SSE4.1 процессором.
-- [`os\SDL_HasSSE42`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51110) — Проверить поддержку SSE4.2 процессором.
-- [`os\SDL_RequestAndroidPermission`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L53587) — Асинхронно запросить разрешения во время выполнения.
-- [`os\SDL_SendAndroidBackButton`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L41841) — Выполнить системное действие кнопки «Назад» Android.
-- [`os\SDL_SendAndroidMessage`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L53912) — Отправить пользовательскую команду в `SDLActivity`.
-- [`os\SDL_ShowAndroidToast`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55814) — Показать всплывающее уведомление Android.
-- [`os\gb_platform_destroy`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4614)
-- [`os\gb_platform_display`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4626)
-- [`os\gb_platform_get_clipboard_text`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4638)
-- [`os\gb_platform_has_clipboard_text`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4651)
-- [`os\gb_platform_hide_window`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4663)
-- [`os\gb_platform_init_with_opengl`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4675)
-- [`os\gb_platform_init_with_software`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4695)
-- [`os\gb_platform_make_opengl_context_current`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4711)
-- [`os\gb_platform_set_clipboard_text`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4723)
-- [`os\gb_platform_set_controller_vibration`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4736)
-- [`os\gb_platform_set_mouse_position`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4751)
-- [`os\gb_platform_set_window_position`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4765)
-- [`os\gb_platform_set_window_title`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4779)
-- [`os\gb_platform_show_cursor`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4793)
-- [`os\gb_platform_show_window`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4806)
-- [`os\gb_platform_toggle_borderless`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4818)
-- [`os\gb_platform_toggle_fullscreen`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4830)
-- [`os\gb_platform_update`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4843)
+- [`os\GetAndroidActivity`](../../docs/core_catalog/bindings/os.lm2#L17396) — Получить Java-экземпляр класса Activity приложения Android.
+- [`os\GetAndroidCachePath`](../../docs/core_catalog/bindings/os.lm2#L17397) — Получить путь к кешу данных приложения Android.
+- [`os\GetAndroidExternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L17398) — Получить путь к внешнему хранилищу приложения Android.
+- [`os\GetAndroidExternalStorageState`](../../docs/core_catalog/bindings/os.lm2#L17399) — Получить текущее состояние внешнего хранилища приложения Android.
+- [`os\GetAndroidInternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L17400) — Получить путь к внутреннему хранилищу приложения Android.
+- [`os\GetAndroidSDKVersion`](../../docs/core_catalog/bindings/os.lm2#L17402) — Получить уровень API Android текущего устройства.
+- [`os\GetCPUCacheLineSize`](../../docs/core_catalog/bindings/os.lm2#L17404) — Определить размер строки кеша L1 процессора.
+- [`os\GetDXGIOutputInfo`](../../docs/core_catalog/bindings/os.lm2#L17405) — Получить индексы адаптера и выхода DXGI для указанного дисплея.
+- [`os\GetDirect3D9AdapterIndex`](../../docs/core_catalog/bindings/os.lm2#L17407) — Получить индекс адаптера D3D9 для указанного дисплея.
+- [`os\GetGDKDefaultUser`](../../docs/core_catalog/bindings/os.lm2#L17412) — Получить ссылку на дескриптор пользователя GDK по умолчанию.
+- [`os\GetGDKTaskQueue`](../../docs/core_catalog/bindings/os.lm2#L17413) — Получить ссылку на дескриптор глобальной очереди асинхронных задач GDK, при необходимости инициализировав её.
+- [`os\GetPowerInfo`](../../docs/core_catalog/bindings/os.lm2#L17419) — Получить текущие сведения об электропитании.
+- [`os\GetRevision`](../../docs/core_catalog/bindings/os.lm2#L17420) — Получить редакцию кода библиотеки SDL, с которой скомпонована программа.
+- [`os\GetSIMDAlignment`](../../docs/core_catalog/bindings/os.lm2#L17421) — Получить выравнивание, необходимое системе для выделения памяти SIMD.
+- [`os\GetSystemPageSize`](../../docs/core_catalog/bindings/os.lm2#L17423) — Получить размер страницы памяти.
+- [`os\GetSystemRAM`](../../docs/core_catalog/bindings/os.lm2#L17424) — Получить объём оперативной памяти системы.
+- [`os\GetVersion`](../../docs/core_catalog/bindings/os.lm2#L17425) — Получить версию SDL, с которой скомпонована программа.
+- [`os\HasARMSIMD`](../../docs/core_catalog/bindings/os.lm2#L17426) — Проверить поддержку ARM SIMD (ARMv6) процессором.
+- [`os\HasAVX`](../../docs/core_catalog/bindings/os.lm2#L17427) — Проверить поддержку AVX процессором.
+- [`os\HasAVX2`](../../docs/core_catalog/bindings/os.lm2#L17428) — Проверить поддержку AVX2 процессором.
+- [`os\HasAVX512F`](../../docs/core_catalog/bindings/os.lm2#L17429) — Проверить поддержку базового набора AVX-512F процессором.
+- [`os\HasAltiVec`](../../docs/core_catalog/bindings/os.lm2#L17430) — Проверить поддержку AltiVec процессором.
+- [`os\HasLASX`](../../docs/core_catalog/bindings/os.lm2#L17431) — Проверить поддержку LASX (LOONGARCH SIMD) процессором.
+- [`os\HasLSX`](../../docs/core_catalog/bindings/os.lm2#L17432) — Проверить поддержку LSX (LOONGARCH SIMD) процессором.
+- [`os\HasMMX`](../../docs/core_catalog/bindings/os.lm2#L17433) — Проверить поддержку MMX процессором.
+- [`os\HasNEON`](../../docs/core_catalog/bindings/os.lm2#L17434) — Проверить поддержку NEON (ARM SIMD) процессором.
+- [`os\HasSSE`](../../docs/core_catalog/bindings/os.lm2#L17435) — Проверить поддержку SSE процессором.
+- [`os\HasSSE2`](../../docs/core_catalog/bindings/os.lm2#L17436) — Проверить поддержку SSE2 процессором.
+- [`os\HasSSE3`](../../docs/core_catalog/bindings/os.lm2#L17437) — Проверить поддержку SSE3 процессором.
+- [`os\HasSSE41`](../../docs/core_catalog/bindings/os.lm2#L17438) — Проверить поддержку SSE4.1 процессором.
+- [`os\HasSSE42`](../../docs/core_catalog/bindings/os.lm2#L17439) — Проверить поддержку SSE4.2 процессором.
+- [`os\RequestAndroidPermission`](../../docs/core_catalog/bindings/os.lm2#L17471) — Асинхронно запросить разрешения во время выполнения.
+- [`os\SendAndroidBackButton`](../../docs/core_catalog/bindings/os.lm2#L17477) — Выполнить системное действие кнопки «Назад» Android.
+- [`os\SendAndroidMessage`](../../docs/core_catalog/bindings/os.lm2#L17478) — Отправить пользовательскую команду в `SDLActivity`.
+- [`os\ShowAndroidToast`](../../docs/core_catalog/bindings/os.lm2#L17497) — Показать всплывающее уведомление Android.
+- [`os\platform_destroy`](../../docs/core_catalog/bindings/os.lm2#L17606)
+- [`os\platform_display`](../../docs/core_catalog/bindings/os.lm2#L17607)
+- [`os\platform_get_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L17608)
+- [`os\platform_has_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L17609)
+- [`os\platform_hide_window`](../../docs/core_catalog/bindings/os.lm2#L17610)
+- [`os\platform_init_with_opengl`](../../docs/core_catalog/bindings/os.lm2#L17611)
+- [`os\platform_init_with_software`](../../docs/core_catalog/bindings/os.lm2#L17612)
+- [`os\platform_make_opengl_context_current`](../../docs/core_catalog/bindings/os.lm2#L17613)
+- [`os\platform_set_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L17614)
+- [`os\platform_set_controller_vibration`](../../docs/core_catalog/bindings/os.lm2#L17615)
+- [`os\platform_set_mouse_position`](../../docs/core_catalog/bindings/os.lm2#L17616)
+- [`os\platform_set_window_position`](../../docs/core_catalog/bindings/os.lm2#L17617)
+- [`os\platform_set_window_title`](../../docs/core_catalog/bindings/os.lm2#L17618)
+- [`os\platform_show_cursor`](../../docs/core_catalog/bindings/os.lm2#L17619)
+- [`os\platform_show_window`](../../docs/core_catalog/bindings/os.lm2#L17620)
+- [`os\platform_toggle_borderless`](../../docs/core_catalog/bindings/os.lm2#L17621)
+- [`os\platform_toggle_fullscreen`](../../docs/core_catalog/bindings/os.lm2#L17622)
+- [`os\platform_update`](../../docs/core_catalog/bindings/os.lm2#L17623)
 
 ### Побайтовые и низкоуровневые операции
 
@@ -227,20 +227,20 @@
 | `callback`, `userdata`, `window`, `interval`, `callbackParam`, `enabled` | Платформенные hooks получают `callback` и пользовательскими данными; iOS animation `callback` связан с `window` и интервалом кадров. `enabled` управляет iOS event pump. |
 | `pvsn`, `x` | APR version записывает версию в `pvsn`; `gb_is_power_of_two` проверяет целое `x`. |
 
-- [`os\SDL_GetSandbox`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L49605) — Получить сведения о среде песочницы приложения, если она есть.
-- [`os\SDL_IsChromebook`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51321) — Проверить, работает ли приложение на Chromebook.
-- [`os\SDL_IsDeXMode`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51332) — Проверить, работает ли приложение на док-станции Samsung DeX.
-- [`os\SDL_IsTV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51401) — Проверить, является ли текущее устройство телевизором.
-- [`os\SDL_IsTablet`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51412) — Проверить, является ли текущее устройство планшетом.
-- [`os\SDL_SetLinuxThreadPriority`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L54715) — Задать значение UNIX `nice` для потока.
-- [`os\SDL_SetLinuxThreadPriorityAndPolicy`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L54728) — Задать приоритет планирования потока, отличный от уровня `nice`, и политику планирования.
-- [`os\SDL_SetWindowsMessageHook`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55737) — Задать callback для каждого сообщения Windows, вызываемый перед `TranslateMessage()`.
-- [`os\SDL_SetX11EventHook`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55750) — Задать callback для каждого события X11.
-- [`os\SDL_SetiOSAnimationCallback`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55763)
-- [`os\SDL_SetiOSEventPump`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55778) — Включить или выключить обработку очереди событий SDL в Apple iOS.
-- [`os\apr_version`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L12477)
-- [`os\apu_version`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L7198)
-- [`os\gb_is_power_of_two`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4282)
+- [`os\GetSandbox`](../../docs/core_catalog/bindings/os.lm2#L17422) — Получить сведения о среде песочницы приложения, если она есть.
+- [`os\IsChromebook`](../../docs/core_catalog/bindings/os.lm2#L17442) — Проверить, работает ли приложение на Chromebook.
+- [`os\IsDeXMode`](../../docs/core_catalog/bindings/os.lm2#L17443) — Проверить, работает ли приложение на док-станции Samsung DeX.
+- [`os\IsTV`](../../docs/core_catalog/bindings/os.lm2#L17445) — Проверить, является ли текущее устройство телевизором.
+- [`os\IsTablet`](../../docs/core_catalog/bindings/os.lm2#L17446) — Проверить, является ли текущее устройство планшетом.
+- [`os\SetLinuxThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L17486) — Задать значение UNIX `nice` для потока.
+- [`os\SetLinuxThreadPriorityAndPolicy`](../../docs/core_catalog/bindings/os.lm2#L17487) — Задать приоритет планирования потока, отличный от уровня `nice`, и политику планирования.
+- [`os\SetWindowsMessageHook`](../../docs/core_catalog/bindings/os.lm2#L17493) — Задать callback для каждого сообщения Windows, вызываемый перед `TranslateMessage()`.
+- [`os\SetX11EventHook`](../../docs/core_catalog/bindings/os.lm2#L17494) — Задать callback для каждого события X11.
+- [`os\SetiOSAnimationCallback`](../../docs/core_catalog/bindings/os.lm2#L17495)
+- [`os\SetiOSEventPump`](../../docs/core_catalog/bindings/os.lm2#L17496) — Включить или выключить обработку очереди событий SDL в Apple iOS.
+- [`os\version`](../../docs/core_catalog/bindings/os.lm2#L17689)
+- [`os\apu_version`](../../docs/core_catalog/bindings/os.lm2#L17508)
+- [`os\is_power_of_two`](../../docs/core_catalog/bindings/os.lm2#L17553)
 
 ### Подготовка и сброс состояния
 
@@ -248,8 +248,8 @@
 
 `flags` — битовая маска SDL_INIT_*; выбранные подсистемы инициализируются или завершаются.
 
-- [`os\SDL_InitSubSystem`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51257) — Инициализировать библиотеку SDL.
-- [`os\SDL_QuitSubSystem`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52528) — Завершить работу указанных подсистем SDL.
+- [`os\InitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L17441) — Инициализировать библиотеку SDL.
+- [`os\QuitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L17468) — Завершить работу указанных подсистем SDL.
 
 ### Цикл жизни приложения
 
@@ -257,13 +257,13 @@
 
 Аргументов нет: каждая функция сообщает SDL о названном в её имени событии жизненного цикла приложения.
 
-- [`os\SDL_OnApplicationDidChangeStatusBarOrientation`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L41776) — Сообщить об `onApplicationDidChangeStatusBarOrientation` из приложения iOS с внешней обработкой событий.
-- [`os\SDL_OnApplicationDidEnterBackground`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L41781) — Сообщить об `onApplicationDidEnterBackground` из приложения iOS с внешней обработкой событий.
-- [`os\SDL_OnApplicationDidEnterForeground`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L41786) — Сообщить об `onApplicationDidBecomeActive` из приложения iOS с внешней обработкой событий.
-- [`os\SDL_OnApplicationDidReceiveMemoryWarning`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L41791) — Сообщить об `onApplicationDidReceiveMemoryWarning` из приложения iOS с внешней обработкой событий.
-- [`os\SDL_OnApplicationWillEnterBackground`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L41796) — Сообщить об `onApplicationWillResignActive` из приложения iOS с внешней обработкой событий.
-- [`os\SDL_OnApplicationWillEnterForeground`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L41801) — Сообщить об `onApplicationWillEnterForeground` из приложения iOS с внешней обработкой событий.
-- [`os\SDL_OnApplicationWillTerminate`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L41806) — Сообщить об `onApplicationWillTerminate` из приложения iOS с внешней обработкой событий.
+- [`os\OnApplicationDidChangeStatusBarOrientation`](../../docs/core_catalog/bindings/os.lm2#L17459) — Сообщить об `onApplicationDidChangeStatusBarOrientation` из приложения iOS с внешней обработкой событий.
+- [`os\OnApplicationDidEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L17460) — Сообщить об `onApplicationDidEnterBackground` из приложения iOS с внешней обработкой событий.
+- [`os\OnApplicationDidEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L17461) — Сообщить об `onApplicationDidBecomeActive` из приложения iOS с внешней обработкой событий.
+- [`os\OnApplicationDidReceiveMemoryWarning`](../../docs/core_catalog/bindings/os.lm2#L17462) — Сообщить об `onApplicationDidReceiveMemoryWarning` из приложения iOS с внешней обработкой событий.
+- [`os\OnApplicationWillEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L17463) — Сообщить об `onApplicationWillResignActive` из приложения iOS с внешней обработкой событий.
+- [`os\OnApplicationWillEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L17464) — Сообщить об `onApplicationWillEnterForeground` из приложения iOS с внешней обработкой событий.
+- [`os\OnApplicationWillTerminate`](../../docs/core_catalog/bindings/os.lm2#L17465) — Сообщить об `onApplicationWillTerminate` из приложения iOS с внешней обработкой событий.
 
 ### Символы, строки и преобразования
 
@@ -271,8 +271,8 @@
 
 Аргументов нет: результат — строка версии APR или APR-util.
 
-- [`os\apr_version_string`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L12489)
-- [`os\apu_version_string`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L7210)
+- [`os\version_string`](../../docs/core_catalog/bindings/os.lm2#L17690)
+- [`os\apu_version_string`](../../docs/core_catalog/bindings/os.lm2#L17509)
 
 <a id="purpose-timing"></a>
 ## Время, задержки и планирование
@@ -285,15 +285,15 @@
 | `ostime`, `aprtime`, `cont` | APR native-time get/put преобразует системное время и время APR; `cont` владеет созданным представлением. |
 | `ms` | `gb_sleep_ms` задаёт задержку в миллисекундах; yield и utc_time_now вызываются без аргументов. |
 
-- [`os\SDL_SetHintWithPriority`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L54573) — Задать `hint` с указанным приоритетом.
-- [`os\apr_os_exp_time_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7966) — Получить календарные компоненты времени в формате платформы.
-- [`os\apr_os_exp_time_put`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7979) — Преобразовать календарные компоненты времени в формат APR.
-- [`os\apr_os_imp_time_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8034) — Получить числовое значение времени в формате платформы.
-- [`os\apr_os_imp_time_put`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8047) — Преобразовать числовое значение времени в формат APR.
-- [`os\gb_sleep_ms`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L5415)
-- [`os\gb_utc_time_now`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L6229)
-- [`os\gb_yield`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L6457)
-- [`os\gb_yield_thread`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L6468)
+- [`os\SetHintWithPriority`](../../docs/core_catalog/bindings/os.lm2#L17485) — Задать `hint` с указанным приоритетом.
+- [`os\os_exp_time_get`](../../docs/core_catalog/bindings/os.lm2#L17580) — Получить календарные компоненты времени в формате платформы.
+- [`os\os_exp_time_put`](../../docs/core_catalog/bindings/os.lm2#L17581) — Преобразовать календарные компоненты времени в формат APR.
+- [`os\os_imp_time_get`](../../docs/core_catalog/bindings/os.lm2#L17585) — Получить числовое значение времени в формате платформы.
+- [`os\os_imp_time_put`](../../docs/core_catalog/bindings/os.lm2#L17586) — Преобразовать числовое значение времени в формат APR.
+- [`os\sleep_ms`](../../docs/core_catalog/bindings/os.lm2#L17670)
+- [`os\utc_time_now`](../../docs/core_catalog/bindings/os.lm2#L17688)
+- [`os\yield`](../../docs/core_catalog/bindings/os.lm2#L17699)
+- [`os\yield_thread`](../../docs/core_catalog/bindings/os.lm2#L17700)
 
 <a id="purpose-hooks"></a>
 ## Сигналы, события и callback
@@ -306,22 +306,22 @@
 | `fmt`, `varargs`, `ap`, `statcode`, `buf`, `bufsize` | SetError форматирует текст ошибки; `apr_strerror` преобразует `statcode` в строку с заданной ёмкость в байтах. |
 | `szName`, `szHookName`, `pfn`, `nOrder`, `aszPre`, `aszSucc`, `aHooks` | APR hooks регистрируются по имени с функцией, порядком и зависимостями before/after; `aHooks` задаёт сортируемый набор. |
 
-- [`os\SDL_AddHintCallback`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43464) — Добавить функцию наблюдения за указанным `hint`.
-- [`os\SDL_GetHint`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L48086) — Получить значение `hint`.
-- [`os\SDL_GetHintBoolean`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L48098) — Получить булево значение параметра `hint`.
-- [`os\SDL_RemoveHintCallback`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L53087) — Удалить функцию наблюдения за указанным `hint`.
-- [`os\SDL_ResetHint`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L53601) — Сбросить `hint` к значению по умолчанию.
-- [`os\SDL_ResetHints`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L41826) — Сбросить все `hint` к значениям по умолчанию.
-- [`os\SDL_SetError`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L54265) — Задать сообщение об ошибке SDL для текущего потока.
-- [`os\SDL_SetErrorV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L54278) — Задать сообщение об ошибке SDL для текущего потока.
-- [`os\SDL_SetHint`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L54560) — Задать `hint` с обычным приоритетом.
-- [`os\apr_hook_debug_show`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4783) — Вывести все сведения о текущем обработчике.
-- [`os\apr_hook_deregister_all`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4797) — Удалить все зарегистрированные функции.
-- [`os\apr_hook_sort_all`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4808) — Упорядочить все функции, зарегистрированные для указанного обработчика.
-- [`os\apr_hook_sort_register`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4819) — Зарегистрировать обработчик для последующего упорядочивания.
-- [`os\apr_optional_hook_add`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L5497)
-- [`os\apr_optional_hook_get`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L5513)
-- [`os\apr_strerror`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11336)
+- [`os\AddHintCallback`](../../docs/core_catalog/bindings/os.lm2#L17386) — Добавить функцию наблюдения за указанным `hint`.
+- [`os\GetHint`](../../docs/core_catalog/bindings/os.lm2#L17414) — Получить значение `hint`.
+- [`os\GetHintBoolean`](../../docs/core_catalog/bindings/os.lm2#L17415) — Получить булево значение параметра `hint`.
+- [`os\RemoveHintCallback`](../../docs/core_catalog/bindings/os.lm2#L17470) — Удалить функцию наблюдения за указанным `hint`.
+- [`os\ResetHint`](../../docs/core_catalog/bindings/os.lm2#L17472) — Сбросить `hint` к значению по умолчанию.
+- [`os\ResetHints`](../../docs/core_catalog/bindings/os.lm2#L17473) — Сбросить все `hint` к значениям по умолчанию.
+- [`os\SetError`](../../docs/core_catalog/bindings/os.lm2#L17482) — Задать сообщение об ошибке SDL для текущего потока.
+- [`os\SetErrorV`](../../docs/core_catalog/bindings/os.lm2#L17483) — Задать сообщение об ошибке SDL для текущего потока.
+- [`os\SetHint`](../../docs/core_catalog/bindings/os.lm2#L17484) — Задать `hint` с обычным приоритетом.
+- [`os\hook_debug_show`](../../docs/core_catalog/bindings/os.lm2#L17547) — Вывести все сведения о текущем обработчике.
+- [`os\hook_deregister_all`](../../docs/core_catalog/bindings/os.lm2#L17548) — Удалить все зарегистрированные функции.
+- [`os\hook_sort_all`](../../docs/core_catalog/bindings/os.lm2#L17549) — Упорядочить все функции, зарегистрированные для указанного обработчика.
+- [`os\hook_sort_register`](../../docs/core_catalog/bindings/os.lm2#L17550) — Зарегистрировать обработчик для последующего упорядочивания.
+- [`os\optional_hook_add`](../../docs/core_catalog/bindings/os.lm2#L17573)
+- [`os\optional_hook_get`](../../docs/core_catalog/bindings/os.lm2#L17574)
+- [`os\strerror`](../../docs/core_catalog/bindings/os.lm2#L17672)
 
 <a id="purpose-initialization"></a>
 ## Инициализация и завершение
@@ -334,9 +334,9 @@
 
 `appname`, `appversion`, `appidentifier` задают основные metadata приложения. Для отдельного свойства `name` выбирает ключ, `value` задаёт значение; операция чтения возвращает сохранённую строку.
 
-- [`os\SDL_GetAppMetadataProperty`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46354) — Получить метаданные приложения.
-- [`os\SDL_SetAppMetadata`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L53969) — Задать основные метаданные приложения.
-- [`os\SDL_SetAppMetadataProperty`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L53983) — Задать метаданные приложения набором свойств.
+- [`os\GetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L17403) — Получить метаданные приложения.
+- [`os\SetAppMetadata`](../../docs/core_catalog/bindings/os.lm2#L17479) — Задать основные метаданные приложения.
+- [`os\SetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L17480) — Задать метаданные приложения набором свойств.
 
 ### Подготовка и сброс состояния
 
@@ -347,16 +347,16 @@
 | `flags`, `argc`, `argv`, `env` | SDL `flags` выбирает подсистемы; APR app init получает `argv`/environment и обновляет параметры согласно платформенному startup. |
 | `a`, `core`, `thread` | GB affinity `a` хранит топологию CPU; `core`/`thread` выбирает доступный аппаратный поток для привязки. |
 
-- [`os\SDL_Init`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51233) — Инициализировать библиотеку SDL.
-- [`os\SDL_Quit`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L41816) — Завершить работу всех инициализированных подсистем.
-- [`os\SDL_WasInit`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L56930) — Получить маску указанных подсистем, которые сейчас инициализированы.
-- [`os\apr_app_initialize`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5157) — Подготовить нормализованные `argc`, `argv` и при необходимости `env` с учётом особенностей платформы: служб Win32, кодовых страниц и сигналов.
-- [`os\apr_initialize`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7658) — Инициализировать внутренние структуры данных APR.
-- [`os\apr_terminate`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11719) — Освободить внутренние структуры APR, которые не освобождаются автоматически. После работы с APR нужно вызвать `apr_terminate` по одному разу на каждый вызов `apr_initialize()` или `apr_app_initialize()`.
-- [`os\apr_terminate2`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11730) — Освободить внутренние структуры APR, которые не освобождаются автоматически, как в `apr_terminate()`; после работы с APR нужно вызвать `apr_terminate()` или `apr_terminate2`.
-- [`os\gb_affinity_init`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2680)
-- [`os\gb_affinity_set`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2692)
-- [`os\gb_affinity_thread_count_for_core`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2706)
+- [`os\Init`](../../docs/core_catalog/bindings/os.lm2#L17440) — Инициализировать библиотеку SDL.
+- [`os\Quit`](../../docs/core_catalog/bindings/os.lm2#L17467) — Завершить работу всех инициализированных подсистем.
+- [`os\WasInit`](../../docs/core_catalog/bindings/os.lm2#L17501) — Получить маску указанных подсистем, которые сейчас инициализированы.
+- [`os\app_initialize`](../../docs/core_catalog/bindings/os.lm2#L17507) — Подготовить нормализованные `argc`, `argv` и при необходимости `env` с учётом особенностей платформы: служб Win32, кодовых страниц и сигналов.
+- [`os\initialize`](../../docs/core_catalog/bindings/os.lm2#L17552) — Инициализировать внутренние структуры данных APR.
+- [`os\terminate`](../../docs/core_catalog/bindings/os.lm2#L17676) — Освободить внутренние структуры APR, которые не освобождаются автоматически. После работы с APR нужно вызвать `apr_terminate` по одному разу на каждый вызов `apr_initialize()` или `apr_app_initialize()`.
+- [`os\terminate2`](../../docs/core_catalog/bindings/os.lm2#L17677) — Освободить внутренние структуры APR, которые не освобождаются автоматически, как в `apr_terminate()`; после работы с APR нужно вызвать `apr_terminate()` или `apr_terminate2`.
+- [`os\affinity_init`](../../docs/core_catalog/bindings/os.lm2#L17503)
+- [`os\affinity_set`](../../docs/core_catalog/bindings/os.lm2#L17504)
+- [`os\affinity_thread_count_for_core`](../../docs/core_catalog/bindings/os.lm2#L17505)
 
 ### Каталоги LDAP
 
@@ -370,13 +370,13 @@
 | `cert_auth_file`, `cert_file_type` | Файл доверенного CA и тип/формат сертификата для настройки TLS. |
 | `result_err` | Выходное описание результата или ошибки, выделяемое из `pool`. |
 
-- [`os\apr_ldap_get_option`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4832) — Получить параметр LDAP в APR.
-- [`os\apr_ldap_info`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4848) — Получить сведения о LDAP в APR.
-- [`os\apr_ldap_init`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4861) — Инициализировать LDAP в APR.
-- [`os\apr_ldap_rebind_init`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4929) — Инициализировать блокировку повторной привязки LDAP в APR.
-- [`os\apr_ldap_set_option`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4953) — Задать параметр LDAP в APR.
-- [`os\apr_ldap_ssl_deinit`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4969) — Завершить работу SSL для LDAP в APR.
-- [`os\apr_ldap_ssl_init`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4980)
+- [`os\ldap_get_option`](../../docs/core_catalog/bindings/os.lm2#L17555) — Получить параметр LDAP в APR.
+- [`os\ldap_info`](../../docs/core_catalog/bindings/os.lm2#L17556) — Получить сведения о LDAP в APR.
+- [`os\ldap_init`](../../docs/core_catalog/bindings/os.lm2#L17557) — Инициализировать LDAP в APR.
+- [`os\ldap_rebind_init`](../../docs/core_catalog/bindings/os.lm2#L17562) — Инициализировать блокировку повторной привязки LDAP в APR.
+- [`os\ldap_set_option`](../../docs/core_catalog/bindings/os.lm2#L17564) — Задать параметр LDAP в APR.
+- [`os\ldap_ssl_deinit`](../../docs/core_catalog/bindings/os.lm2#L17565) — Завершить работу SSL для LDAP в APR.
+- [`os\ldap_ssl_init`](../../docs/core_catalog/bindings/os.lm2#L17566)
 
 ### Упорядоченное хранение и поиск
 
@@ -387,10 +387,10 @@ Skip list хранит элементы в заданном порядке ср�
 | `sl`, `p`, `to` | `sl` — skiplist; init создаёт её в pool `p`, preheight задаётся целым `to`. |
 | `XXX1`, `XXX2`, `myfree` | `XXX1`/`XXX2` — comparator-функции APR для порядка элементов и поиска; `myfree` вызывается для освобождаемого элемента. |
 
-- [`os\apr_skiplist_destroy`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10474) — Удалить каждый элемент списка с пропусками.
-- [`os\apr_skiplist_init`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10565) — Создать новый список с пропусками.
-- [`os\apr_skiplist_set_compare`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10795) — Задать функции сравнения для поиска в списке с пропусками.
-- [`os\apr_skiplist_set_preheight`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10809) — Задать максимальную высоту списка с пропусками.
+- [`os\skiplist_destroy`](../../docs/core_catalog/bindings/os.lm2#L17643) — Удалить каждый элемент списка с пропусками.
+- [`os\skiplist_init`](../../docs/core_catalog/bindings/os.lm2#L17650) — Создать новый список с пропусками.
+- [`os\skiplist_set_compare`](../../docs/core_catalog/bindings/os.lm2#L17667) — Задать функции сравнения для поиска в списке с пропусками.
+- [`os\skiplist_set_preheight`](../../docs/core_catalog/bindings/os.lm2#L17668) — Задать максимальную высоту списка с пропусками.
 
 ### Символы, строки и преобразования
 
@@ -398,7 +398,7 @@ Skip list хранит элементы в заданном порядке ср�
 
 `a` — gbAffinity, ресурсы которого освобождает `gb_affinity_destroy`.
 
-- [`os\gb_affinity_destroy`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2668)
+- [`os\affinity_destroy`](../../docs/core_catalog/bindings/os.lm2#L17502)
 
 ### Побайтовые и низкоуровневые операции
 
@@ -406,7 +406,7 @@ Skip list хранит элементы в заданном порядке ср�
 
 `mask` — 64-битное целое; результат — количество единичных битов.
 
-- [`os\gb_count_set_bits`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3516)
+- [`os\count_set_bits`](../../docs/core_catalog/bindings/os.lm2#L17521)
 
 ### Выделение и изменение размера
 
@@ -414,7 +414,7 @@ Skip list хранит элементы в заданном порядке ср�
 
 `s` — gbScratchMemory; `start` и `size` задают внешнюю область памяти и её длину в байтах для scratch allocator.
 
-- [`os\gb_scratch_memory_init`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L5289)
+- [`os\scratch_memory_init`](../../docs/core_catalog/bindings/os.lm2#L17633)
 
 ### Платформа и возможности процессора
 
@@ -422,8 +422,8 @@ Skip list хранит элементы в заданном порядке ср�
 
 `modes` — выходной массив gbVideoMode, `max_mode_count` — его ёмкость в элементах. `get_fullscreen_modes` возвращает число записанных режимов; get_desktop вызывается без аргументов и возвращает текущий режим.
 
-- [`os\gb_video_mode_get_desktop`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L6345)
-- [`os\gb_video_mode_get_fullscreen_modes`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L6356)
+- [`os\video_mode_get_desktop`](../../docs/core_catalog/bindings/os.lm2#L17692)
+- [`os\video_mode_get_fullscreen_modes`](../../docs/core_catalog/bindings/os.lm2#L17693)
 
 <a id="purpose-support"></a>
 ## Системные вспомогательные операции
@@ -439,28 +439,28 @@ Skip list хранит элементы в заданном порядке ср�
 | `category`, `priority`, `fmt`, `varargs`, `ap` | Log получает категорию, уровень и строку формата с аргументами; SetLogPriority задаёт фильтр сообщений категории. |
 | `prefix`, `callback`, `userdata` | `prefix` задаёт строку уровня; `callback`/`userdata` устанавливает либо получает функцию вывода журнала. |
 
-- [`os\SDL_Log`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51744) — Записать сообщение с категорией `SDL_LOG_CATEGORY_APPLICATION` и приоритетом `SDL_LOG_PRIORITY_INFO`.
-- [`os\SDL_LogCritical`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51757) — Записать сообщение с приоритетом `SDL_LOG_PRIORITY_CRITICAL`.
-- [`os\SDL_LogDebug`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51771) — Записать сообщение с приоритетом `SDL_LOG_PRIORITY_DEBUG`.
-- [`os\SDL_LogInfo`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51799) — Записать сообщение с приоритетом `SDL_LOG_PRIORITY_INFO`.
-- [`os\SDL_LogMessage`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51813) — Записать сообщение с указанными категорией и приоритетом.
-- [`os\SDL_LogMessageV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51828) — Записать сообщение с указанными категорией и приоритетом.
-- [`os\SDL_LogTrace`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51843) — Записать сообщение с приоритетом `SDL_LOG_PRIORITY_TRACE`.
-- [`os\SDL_LogVerbose`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51857) — Записать сообщение с приоритетом `SDL_LOG_PRIORITY_VERBOSE`.
-- [`os\SDL_LogWarn`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51871) — Записать сообщение с приоритетом `SDL_LOG_PRIORITY_WARN`.
-- [`os\SDL_GetNumLogicalCPUCores`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L41719) — Получить число доступных логических ядер процессора.
-- [`os\SDL_GetLogPriority`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L48630) — Получить приоритет указанной категории журнала.
-- [`os\SDL_SetLogPriority`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L54767) — Задать приоритет указанной категории журнала.
-- [`os\SDL_SetLogPriorityPrefix`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L54780) — Задать префикс сообщений журнала указанного приоритета.
-- [`os\SDL_ClearError`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L44122) — Очистить предыдущее сообщение об ошибке этого потока.
-- [`os\SDL_GetError`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L47222) — Получить сообщение о последней ошибке текущего потока.
-- [`os\SDL_LogError`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51785) — Записать сообщение с приоритетом `SDL_LOG_PRIORITY_ERROR`.
-- [`os\SDL_OutOfMemory`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52240) — Установить ошибку выделения памяти.
-- [`os\SDL_GetDefaultLogOutputFunction`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L47028) — Получить функцию вывода журнала по умолчанию.
-- [`os\SDL_GetLogOutputFunction`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L48617) — Получить текущую функцию вывода журнала.
-- [`os\SDL_ResetLogPriorities`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L41836) — Сбросить все приоритеты к значениям по умолчанию.
-- [`os\SDL_SetLogOutputFunction`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L54742) — Заменить функцию вывода журнала по умолчанию своей функцией.
-- [`os\SDL_SetLogPriorities`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L54755) — Задать приоритет всех категорий журнала.
+- [`os\Log`](../../docs/core_catalog/bindings/os.lm2#L17449) — Записать сообщение с категорией `SDL_LOG_CATEGORY_APPLICATION` и приоритетом `SDL_LOG_PRIORITY_INFO`.
+- [`os\LogCritical`](../../docs/core_catalog/bindings/os.lm2#L17450) — Записать сообщение с приоритетом `SDL_LOG_PRIORITY_CRITICAL`.
+- [`os\LogDebug`](../../docs/core_catalog/bindings/os.lm2#L17451) — Записать сообщение с приоритетом `SDL_LOG_PRIORITY_DEBUG`.
+- [`os\LogInfo`](../../docs/core_catalog/bindings/os.lm2#L17453) — Записать сообщение с приоритетом `SDL_LOG_PRIORITY_INFO`.
+- [`os\LogMessage`](../../docs/core_catalog/bindings/os.lm2#L17454) — Записать сообщение с указанными категорией и приоритетом.
+- [`os\LogMessageV`](../../docs/core_catalog/bindings/os.lm2#L17455) — Записать сообщение с указанными категорией и приоритетом.
+- [`os\LogTrace`](../../docs/core_catalog/bindings/os.lm2#L17456) — Записать сообщение с приоритетом `SDL_LOG_PRIORITY_TRACE`.
+- [`os\LogVerbose`](../../docs/core_catalog/bindings/os.lm2#L17457) — Записать сообщение с приоритетом `SDL_LOG_PRIORITY_VERBOSE`.
+- [`os\LogWarn`](../../docs/core_catalog/bindings/os.lm2#L17458) — Записать сообщение с приоритетом `SDL_LOG_PRIORITY_WARN`.
+- [`os\GetNumLogicalCPUCores`](../../docs/core_catalog/bindings/os.lm2#L17418) — Получить число доступных логических ядер процессора.
+- [`os\GetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L17417) — Получить приоритет указанной категории журнала.
+- [`os\SetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L17490) — Задать приоритет указанной категории журнала.
+- [`os\SetLogPriorityPrefix`](../../docs/core_catalog/bindings/os.lm2#L17491) — Задать префикс сообщений журнала указанного приоритета.
+- [`os\ClearError`](../../docs/core_catalog/bindings/os.lm2#L17391) — Очистить предыдущее сообщение об ошибке этого потока.
+- [`os\GetError`](../../docs/core_catalog/bindings/os.lm2#L17411) — Получить сообщение о последней ошибке текущего потока.
+- [`os\LogError`](../../docs/core_catalog/bindings/os.lm2#L17452) — Записать сообщение с приоритетом `SDL_LOG_PRIORITY_ERROR`.
+- [`os\OutOfMemory`](../../docs/core_catalog/bindings/os.lm2#L17466) — Установить ошибку выделения памяти.
+- [`os\GetDefaultLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L17406) — Получить функцию вывода журнала по умолчанию.
+- [`os\GetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L17416) — Получить текущую функцию вывода журнала.
+- [`os\ResetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L17474) — Сбросить все приоритеты к значениям по умолчанию.
+- [`os\SetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L17488) — Заменить функцию вывода журнала по умолчанию своей функцией.
+- [`os\SetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L17489) — Задать приоритет всех категорий журнала.
 
 ### Побайтовые и низкоуровневые операции
 
@@ -475,34 +475,34 @@ Skip list хранит элементы в заданном порядке ср�
 | `i`, `is_down`, `prefix`, `condition`, `file`, `line`, `msg`, `varargs` | Endian swap получает целое `i`; key_state_update — новый признак нажатия. Assert handler получает условие, место и сообщение. |
 | `vm` | Описание области виртуальной памяти gb для очистки или сокращения. `lead_size` и `size` задают отступ сохраняемой области и её размер в байтах. |
 
-- [`os\apr_dynamic_fn_register`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4758)
-- [`os\apr_dynamic_fn_retrieve`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4771)
-- [`os\apr_generate_random_bytes`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7168)
-- [`os\gb_align_forward`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2719)
-- [`os\gb_assert_handler`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2963)
-- [`os\gb_binary_search`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3364)
-- [`os\gb_default_resize_align`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3554)
-- [`os\gb_dll_load`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3582)
-- [`os\gb_dll_unload`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3607)
-- [`os\gb_endian_swap16`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3619)
-- [`os\gb_endian_swap32`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3631)
-- [`os\gb_endian_swap64`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3643)
-- [`os\gb_key_state_update`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4294)
-- [`os\gb_lfence`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4307)
-- [`os\gb_mfence`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4416)
-- [`os\gb_pointer_add`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4855)
-- [`os\gb_pointer_add_const`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4868)
-- [`os\gb_pointer_diff`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4881)
-- [`os\gb_pointer_sub`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4894)
-- [`os\gb_pointer_sub_const`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4907)
-- [`os\gb_rdtsc`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L5203)
-- [`os\gb_reverse`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L5245)
-- [`os\gb_sfence`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L5390)
-- [`os\gb_shuffle`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L5401)
-- [`os\gb_vm_purge`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L6431)
-- [`os\gb_vm_trim`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L6443)
-- [`os\gb_zero_size`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L6479)
-- [`os\memchr`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L12544)
+- [`os\dynamic_fn_register`](../../docs/core_catalog/bindings/os.lm2#L17531)
+- [`os\dynamic_fn_retrieve`](../../docs/core_catalog/bindings/os.lm2#L17532)
+- [`os\generate_random_bytes`](../../docs/core_catalog/bindings/os.lm2#L17540)
+- [`os\align_forward`](../../docs/core_catalog/bindings/os.lm2#L17506)
+- [`os\assert_handler`](../../docs/core_catalog/bindings/os.lm2#L17510)
+- [`os\binary_search`](../../docs/core_catalog/bindings/os.lm2#L17511)
+- [`os\default_resize_align`](../../docs/core_catalog/bindings/os.lm2#L17522)
+- [`os\dll_load`](../../docs/core_catalog/bindings/os.lm2#L17524)
+- [`os\dll_unload`](../../docs/core_catalog/bindings/os.lm2#L17526)
+- [`os\endian_swap16`](../../docs/core_catalog/bindings/os.lm2#L17533)
+- [`os\endian_swap32`](../../docs/core_catalog/bindings/os.lm2#L17534)
+- [`os\endian_swap64`](../../docs/core_catalog/bindings/os.lm2#L17535)
+- [`os\key_state_update`](../../docs/core_catalog/bindings/os.lm2#L17554)
+- [`os\lfence`](../../docs/core_catalog/bindings/os.lm2#L17569)
+- [`os\mfence`](../../docs/core_catalog/bindings/os.lm2#L17572)
+- [`os\pointer_add`](../../docs/core_catalog/bindings/os.lm2#L17624)
+- [`os\pointer_add_const`](../../docs/core_catalog/bindings/os.lm2#L17625)
+- [`os\pointer_diff`](../../docs/core_catalog/bindings/os.lm2#L17626)
+- [`os\pointer_sub`](../../docs/core_catalog/bindings/os.lm2#L17627)
+- [`os\pointer_sub_const`](../../docs/core_catalog/bindings/os.lm2#L17628)
+- [`os\rdtsc`](../../docs/core_catalog/bindings/os.lm2#L17629)
+- [`os\reverse`](../../docs/core_catalog/bindings/os.lm2#L17630)
+- [`os\sfence`](../../docs/core_catalog/bindings/os.lm2#L17637)
+- [`os\shuffle`](../../docs/core_catalog/bindings/os.lm2#L17638)
+- [`os\vm_purge`](../../docs/core_catalog/bindings/os.lm2#L17697)
+- [`os\vm_trim`](../../docs/core_catalog/bindings/os.lm2#L17698)
+- [`os\zero_size`](../../docs/core_catalog/bindings/os.lm2#L17701)
+- [`os\memchr`](../../docs/core_catalog/bindings/os.lm2#L17571)
 
 ### Пользователи и группы
 
@@ -514,14 +514,14 @@ Skip list хранит элементы в заданном порядке ср�
 | `dirname`, `p` | `dirname` получает домашний каталог указанного пользователя; выходные строки выделяются из APR pool `p`. |
 | `left`, `right` | Два идентификатора одного вида для сравнения. |
 
-- [`os\apr_gid_compare`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7267)
-- [`os\apr_gid_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7280) — Получить `groupid` по имени группы.
-- [`os\apr_gid_name_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7294) — Получить имя группы по `groupid`.
-- [`os\apr_uid_compare`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L12358)
-- [`os\apr_uid_current`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L12371) — Получить `userid` и `groupid` вызывающего процесса.
-- [`os\apr_uid_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L12385) — Получить `userid` и `groupid` по имени пользователя.
-- [`os\apr_uid_homepath_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L12400) — Получить домашний каталог указанного пользователя.
-- [`os\apr_uid_name_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L12414) — Получить имя пользователя по `userid`.
+- [`os\gid_compare`](../../docs/core_catalog/bindings/os.lm2#L17543)
+- [`os\gid_get`](../../docs/core_catalog/bindings/os.lm2#L17544) — Получить `groupid` по имени группы.
+- [`os\gid_name_get`](../../docs/core_catalog/bindings/os.lm2#L17545) — Получить имя группы по `groupid`.
+- [`os\uid_compare`](../../docs/core_catalog/bindings/os.lm2#L17681)
+- [`os\uid_current`](../../docs/core_catalog/bindings/os.lm2#L17682) — Получить `userid` и `groupid` вызывающего процесса.
+- [`os\uid_get`](../../docs/core_catalog/bindings/os.lm2#L17683) — Получить `userid` и `groupid` по имени пользователя.
+- [`os\uid_homepath_get`](../../docs/core_catalog/bindings/os.lm2#L17684) — Получить домашний каталог указанного пользователя.
+- [`os\uid_name_get`](../../docs/core_catalog/bindings/os.lm2#L17685) — Получить имя пользователя по `userid`.
 
 ### Каталоги LDAP
 
@@ -533,13 +533,13 @@ Skip list хранит элементы в заданном порядке ср�
 | `ld`, `bindDN`, `bindPW` | Соединение LDAP и имя/пароль для повторного подключения при переходе по referral. |
 | `pool`, `result_err` | APR `pool` для создаваемых данных и выходное описание результата/ошибки. |
 
-- [`os\apr_ldap_is_ldap_url`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4878) — Проверить, является ли URL адресом LDAP: `ldap://`.
-- [`os\apr_ldap_is_ldapi_url`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4890) — Проверить, является ли URL адресом LDAP через сокет: `ldapi://`.
-- [`os\apr_ldap_is_ldaps_url`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4902) — Проверить, является ли URL адресом LDAP через SSL: `ldaps://`.
-- [`os\apr_ldap_rebind_add`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4914) — Добавить запись повторной привязки LDAP через `rebind_add` в APR.
-- [`os\apr_ldap_rebind_remove`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4941) — Удалить запись повторной привязки LDAP через `rebind_remove` в APR.
-- [`os\apr_ldap_url_parse`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4995) — Разобрать URL LDAP.
-- [`os\apr_ldap_url_parse_ext`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L5010) — Разобрать URL LDAP.
+- [`os\ldap_is_ldap_url`](../../docs/core_catalog/bindings/os.lm2#L17558) — Проверить, является ли URL адресом LDAP: `ldap://`.
+- [`os\ldap_is_ldapi_url`](../../docs/core_catalog/bindings/os.lm2#L17559) — Проверить, является ли URL адресом LDAP через сокет: `ldapi://`.
+- [`os\ldap_is_ldaps_url`](../../docs/core_catalog/bindings/os.lm2#L17560) — Проверить, является ли URL адресом LDAP через SSL: `ldaps://`.
+- [`os\ldap_rebind_add`](../../docs/core_catalog/bindings/os.lm2#L17561) — Добавить запись повторной привязки LDAP через `rebind_add` в APR.
+- [`os\ldap_rebind_remove`](../../docs/core_catalog/bindings/os.lm2#L17563) — Удалить запись повторной привязки LDAP через `rebind_remove` в APR.
+- [`os\ldap_url_parse`](../../docs/core_catalog/bindings/os.lm2#L17567) — Разобрать URL LDAP.
+- [`os\ldap_url_parse_ext`](../../docs/core_catalog/bindings/os.lm2#L17568) — Разобрать URL LDAP.
 
 ### Платформенные дескрипторы
 
@@ -552,27 +552,27 @@ Skip list хранит элементы в заданном порядке ср�
 | `pool`, `cont`, `flags`, `register_cleanup` | `pool` владеет обёрткой; `flags` задаёт `file` режим, `register_cleanup` — очистку при завершении `pool`. |
 | `tid1`, `tid2`, `uuid_data` | `thread_equal` сравнивает два системных ID потока; `uuid_data` принимает 16-байтовый UUID. |
 
-- [`os\apr_os_default_encoding`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7900) — Получить имя системной кодировки по умолчанию.
-- [`os\apr_os_dir_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7912) — Преобразовать каталог из типа APR в тип ОС.
-- [`os\apr_os_dir_put`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7925) — Преобразовать каталог из типа ОС в тип APR.
-- [`os\apr_os_file_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7993) — Преобразовать файл из типа APR в тип ОС.
-- [`os\apr_os_file_put`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8006)
-- [`os\apr_os_global_mutex_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8021)
-- [`os\apr_os_locale_encoding`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8061) — Получить имя кодировки текущей локали.
-- [`os\apr_os_pipe_put`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8073) — Преобразовать файл из типа ОС в тип APR.
-- [`os\apr_os_pipe_put_ex`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8087) — Преобразовать файл из типа ОС в тип APR.
-- [`os\apr_os_shm_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8159) — Преобразовать общую память из типа APR в тип ОС.
-- [`os\apr_os_shm_put`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8172) — Преобразовать общую память из типа ОС в тип APR.
-- [`os\apr_os_sock_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8186) — Преобразовать сокет из типа APR в тип ОС.
-- [`os\apr_os_sock_make`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8199) — Создать сокет из существующего дескриптора, локального и удалённого адресов.
-- [`os\apr_os_sock_put`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8213) — Преобразовать сокет из типа ОС в тип APR.
-- [`os\apr_os_thread_current`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8227) — Получить идентификатор потока.
-- [`os\apr_os_thread_equal`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8238) — Сравнить два идентификатора потоков.
-- [`os\apr_os_thread_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8251) — Преобразовать поток из типа APR в тип ОС.
-- [`os\apr_os_thread_put`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8264) — Преобразовать поток из типа ОС в тип APR.
-- [`os\apr_os_threadkey_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8278)
-- [`os\apr_os_threadkey_put`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8291)
-- [`os\apr_os_uuid_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8305)
+- [`os\os_default_encoding`](../../docs/core_catalog/bindings/os.lm2#L17575) — Получить имя системной кодировки по умолчанию.
+- [`os\os_dir_get`](../../docs/core_catalog/bindings/os.lm2#L17576) — Преобразовать каталог из типа APR в тип ОС.
+- [`os\os_dir_put`](../../docs/core_catalog/bindings/os.lm2#L17577) — Преобразовать каталог из типа ОС в тип APR.
+- [`os\os_file_get`](../../docs/core_catalog/bindings/os.lm2#L17582) — Преобразовать файл из типа APR в тип ОС.
+- [`os\os_file_put`](../../docs/core_catalog/bindings/os.lm2#L17583)
+- [`os\os_global_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L17584)
+- [`os\os_locale_encoding`](../../docs/core_catalog/bindings/os.lm2#L17587) — Получить имя кодировки текущей локали.
+- [`os\os_pipe_put`](../../docs/core_catalog/bindings/os.lm2#L17588) — Преобразовать файл из типа ОС в тип APR.
+- [`os\os_pipe_put_ex`](../../docs/core_catalog/bindings/os.lm2#L17589) — Преобразовать файл из типа ОС в тип APR.
+- [`os\os_shm_get`](../../docs/core_catalog/bindings/os.lm2#L17594) — Преобразовать общую память из типа APR в тип ОС.
+- [`os\os_shm_put`](../../docs/core_catalog/bindings/os.lm2#L17595) — Преобразовать общую память из типа ОС в тип APR.
+- [`os\os_sock_get`](../../docs/core_catalog/bindings/os.lm2#L17596) — Преобразовать сокет из типа APR в тип ОС.
+- [`os\os_sock_make`](../../docs/core_catalog/bindings/os.lm2#L17597) — Создать сокет из существующего дескриптора, локального и удалённого адресов.
+- [`os\os_sock_put`](../../docs/core_catalog/bindings/os.lm2#L17598) — Преобразовать сокет из типа ОС в тип APR.
+- [`os\os_thread_current`](../../docs/core_catalog/bindings/os.lm2#L17599) — Получить идентификатор потока.
+- [`os\os_thread_equal`](../../docs/core_catalog/bindings/os.lm2#L17600) — Сравнить два идентификатора потоков.
+- [`os\os_thread_get`](../../docs/core_catalog/bindings/os.lm2#L17601) — Преобразовать поток из типа APR в тип ОС.
+- [`os\os_thread_put`](../../docs/core_catalog/bindings/os.lm2#L17602) — Преобразовать поток из типа ОС в тип APR.
+- [`os\os_threadkey_get`](../../docs/core_catalog/bindings/os.lm2#L17603)
+- [`os\os_threadkey_put`](../../docs/core_catalog/bindings/os.lm2#L17604)
+- [`os\os_uuid_get`](../../docs/core_catalog/bindings/os.lm2#L17605)
 
 ### Упорядоченное хранение и поиск
 
@@ -587,33 +587,33 @@ Skip list хранит элементы в заданном порядке ср�
 | `mem`, `size` | Блок памяти и размер в байтах для выделения/освобождения через skip list. |
 | `sl1`, `sl2` | Два списка для merge: элементы переходят в `sl1`, `sl2` становится пустым. |
 
-- [`os\apr_skiplist_add`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10420) — Добавить элемент в список с пропусками с текущей функцией сравнения, разрешая дубликаты.
-- [`os\apr_skiplist_add_compare`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10433) — Добавить элемент в список с пропусками с указанной функцией сравнения, разрешая дубликаты.
-- [`os\apr_skiplist_add_index`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10447) — Задать функции сравнения для индексации и перестроить индекс.
-- [`os\apr_skiplist_alloc`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10461) — Выделить память тем же способом, что и список с пропусками.
-- [`os\apr_skiplist_element`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10487)
-- [`os\apr_skiplist_find`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10499)
-- [`os\apr_skiplist_find_compare`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10513)
-- [`os\apr_skiplist_free`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10528) — Освободить память тем же способом, что и список с пропусками.
-- [`os\apr_skiplist_getlist`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10541)
-- [`os\apr_skiplist_height`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10553)
-- [`os\apr_skiplist_insert`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10578) — Вставить элемент в список с пропусками с текущей функцией сравнения, если такого элемента ещё нет.
-- [`os\apr_skiplist_insert_compare`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10591) — Вставить элемент в список с пропусками с указанной функцией сравнения, если такого элемента ещё нет.
-- [`os\apr_skiplist_last`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10605)
-- [`os\apr_skiplist_last_compare`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10619)
-- [`os\apr_skiplist_merge`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10634) — Объединить два списка с пропусками.
-- [`os\apr_skiplist_next`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10647)
-- [`os\apr_skiplist_peek`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10660)
-- [`os\apr_skiplist_pop`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10672)
-- [`os\apr_skiplist_preheight`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10685)
-- [`os\apr_skiplist_previous`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10697)
-- [`os\apr_skiplist_remove`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10710)
-- [`os\apr_skiplist_remove_all`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10724) — Удалить все элементы списка с пропусками.
-- [`os\apr_skiplist_remove_compare`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10737)
-- [`os\apr_skiplist_remove_node`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10752) — Удалить узел из списка с пропусками.
-- [`os\apr_skiplist_replace`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10766) — Добавить элемент в список с пропусками с текущей функцией сравнения, удаляя существующие дубликаты.
-- [`os\apr_skiplist_replace_compare`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10780) — Добавить элемент в список с пропусками с указанной функцией сравнения, удаляя существующие дубликаты.
-- [`os\apr_skiplist_size`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10822)
+- [`os\skiplist_add`](../../docs/core_catalog/bindings/os.lm2#L17639) — Добавить элемент в список с пропусками с текущей функцией сравнения, разрешая дубликаты.
+- [`os\skiplist_add_compare`](../../docs/core_catalog/bindings/os.lm2#L17640) — Добавить элемент в список с пропусками с указанной функцией сравнения, разрешая дубликаты.
+- [`os\skiplist_add_index`](../../docs/core_catalog/bindings/os.lm2#L17641) — Задать функции сравнения для индексации и перестроить индекс.
+- [`os\skiplist_alloc`](../../docs/core_catalog/bindings/os.lm2#L17642) — Выделить память тем же способом, что и список с пропусками.
+- [`os\skiplist_element`](../../docs/core_catalog/bindings/os.lm2#L17644)
+- [`os\skiplist_find`](../../docs/core_catalog/bindings/os.lm2#L17645)
+- [`os\skiplist_find_compare`](../../docs/core_catalog/bindings/os.lm2#L17646)
+- [`os\skiplist_free`](../../docs/core_catalog/bindings/os.lm2#L17647) — Освободить память тем же способом, что и список с пропусками.
+- [`os\skiplist_getlist`](../../docs/core_catalog/bindings/os.lm2#L17648)
+- [`os\skiplist_height`](../../docs/core_catalog/bindings/os.lm2#L17649)
+- [`os\skiplist_insert`](../../docs/core_catalog/bindings/os.lm2#L17651) — Вставить элемент в список с пропусками с текущей функцией сравнения, если такого элемента ещё нет.
+- [`os\skiplist_insert_compare`](../../docs/core_catalog/bindings/os.lm2#L17652) — Вставить элемент в список с пропусками с указанной функцией сравнения, если такого элемента ещё нет.
+- [`os\skiplist_last`](../../docs/core_catalog/bindings/os.lm2#L17653)
+- [`os\skiplist_last_compare`](../../docs/core_catalog/bindings/os.lm2#L17654)
+- [`os\skiplist_merge`](../../docs/core_catalog/bindings/os.lm2#L17655) — Объединить два списка с пропусками.
+- [`os\skiplist_next`](../../docs/core_catalog/bindings/os.lm2#L17656)
+- [`os\skiplist_peek`](../../docs/core_catalog/bindings/os.lm2#L17657)
+- [`os\skiplist_pop`](../../docs/core_catalog/bindings/os.lm2#L17658)
+- [`os\skiplist_preheight`](../../docs/core_catalog/bindings/os.lm2#L17659)
+- [`os\skiplist_previous`](../../docs/core_catalog/bindings/os.lm2#L17660)
+- [`os\skiplist_remove`](../../docs/core_catalog/bindings/os.lm2#L17661)
+- [`os\skiplist_remove_all`](../../docs/core_catalog/bindings/os.lm2#L17662) — Удалить все элементы списка с пропусками.
+- [`os\skiplist_remove_compare`](../../docs/core_catalog/bindings/os.lm2#L17663)
+- [`os\skiplist_remove_node`](../../docs/core_catalog/bindings/os.lm2#L17664) — Удалить узел из списка с пропусками.
+- [`os\skiplist_replace`](../../docs/core_catalog/bindings/os.lm2#L17665) — Добавить элемент в список с пропусками с текущей функцией сравнения, удаляя существующие дубликаты.
+- [`os\skiplist_replace_compare`](../../docs/core_catalog/bindings/os.lm2#L17666) — Добавить элемент в список с пропусками с указанной функцией сравнения, удаляя существующие дубликаты.
+- [`os\skiplist_size`](../../docs/core_catalog/bindings/os.lm2#L17669)
 
 ### Символы, строки и преобразования
 
@@ -625,26 +625,26 @@ Skip list хранит элементы в заданном порядке ср�
 | `buffer`, `len` | UCS-2 → UTF-8 пишет `buffer` с заданной ёмкость в байтах `len`. |
 | `a`, `b`, `n` | Case-insensitive compare получает две строки; `n` ограничивает сравнение первыми `n` байтами. |
 
-- [`os\gb_char_first_occurence`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3406)
-- [`os\gb_char_is_alpha`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3419)
-- [`os\gb_char_is_alphanumeric`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3431)
-- [`os\gb_char_is_digit`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3443)
-- [`os\gb_char_is_hex_digit`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3455)
-- [`os\gb_char_is_space`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3467)
-- [`os\gb_char_last_occurence`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3479)
-- [`os\gb_char_to_lower`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3492)
-- [`os\gb_char_to_upper`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3504)
-- [`os\gb_digit_to_int`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3570)
-- [`os\gb_hex_digit_to_int`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4216)
-- [`os\gb_i64_to_str`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4228)
-- [`os\gb_u64_to_str`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L6177)
-- [`os\gb_ucs2_to_utf8`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L6191)
-- [`os\gb_ucs2_to_utf8_buf`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L6205)
-- [`os\strcasecmp`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L12558)
-- [`os\strncasecmp`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L12571)
+- [`os\char_first_occurence`](../../docs/core_catalog/bindings/os.lm2#L17512)
+- [`os\char_is_alpha`](../../docs/core_catalog/bindings/os.lm2#L17513)
+- [`os\char_is_alphanumeric`](../../docs/core_catalog/bindings/os.lm2#L17514)
+- [`os\char_is_digit`](../../docs/core_catalog/bindings/os.lm2#L17515)
+- [`os\char_is_hex_digit`](../../docs/core_catalog/bindings/os.lm2#L17516)
+- [`os\char_is_space`](../../docs/core_catalog/bindings/os.lm2#L17517)
+- [`os\char_last_occurence`](../../docs/core_catalog/bindings/os.lm2#L17518)
+- [`os\char_to_lower`](../../docs/core_catalog/bindings/os.lm2#L17519)
+- [`os\char_to_upper`](../../docs/core_catalog/bindings/os.lm2#L17520)
+- [`os\digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L17523)
+- [`os\hex_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L17546)
+- [`os\i64_to_str`](../../docs/core_catalog/bindings/os.lm2#L17551)
+- [`os\u64_to_str`](../../docs/core_catalog/bindings/os.lm2#L17678)
+- [`os\ucs2_to_utf8`](../../docs/core_catalog/bindings/os.lm2#L17679)
+- [`os\ucs2_to_utf8_buf`](../../docs/core_catalog/bindings/os.lm2#L17680)
+- [`os\strcasecmp`](../../docs/core_catalog/bindings/os.lm2#L17671)
+- [`os\strncasecmp`](../../docs/core_catalog/bindings/os.lm2#L17673)
 
 <a id="example-capi_c74dca6e262e96e0"></a>
-#### Пример: `os\gb_char_to_lower`
+#### Пример: `os\char_to_lower`
 
 Преобразование ASCII-буквы A в код строчной буквы.
 
@@ -652,12 +652,11 @@ Skip list хранит элементы в заданном порядке ср�
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_bundles_extra_gb\capi_c74dca6e262e96e0(request := activeRequest)
+            return: os\gb\prepared\char_to_lower(request := activeRequest)
 ```
 
 Подготовленный request содержит следующие нативные аргументы:
@@ -672,7 +671,7 @@ Examples:
 
 В проверке примера ожидается: `97`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx#L45) · [Тест на LMX](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx#L62)
+[Пример на LMX](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx#L47) · [Тест на LMX](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx#L63)
 
 
 ### Выделение и изменение размера
@@ -685,13 +684,13 @@ Examples:
 | `allocator_data`, `type`, `size`, `alignment`, `old_memory`, `old_size`, `flags` | Allocator callback получает тип операции, размер и выравнивание в байтах и прежний участок для resize. |
 | `addr`, `vm`, `ptr` | `vm` alloc/free получает желаемый адрес/описание отображения; scratch is_in_use проверяет принадлежность `ptr` активной scratch allocation. |
 
-- [`os\gb_scratch_allocator`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L5259)
-- [`os\gb_scratch_allocator_proc`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L5271)
-- [`os\gb_scratch_memory_is_in_use`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L5303)
-- [`os\gb_temp_arena_memory_begin`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L6041)
-- [`os\gb_temp_arena_memory_end`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L6053)
-- [`os\gb_vm_alloc`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L6406)
-- [`os\gb_vm_free`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L6419)
+- [`os\scratch_allocator`](../../docs/core_catalog/bindings/os.lm2#L17631)
+- [`os\scratch_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L17632)
+- [`os\scratch_memory_is_in_use`](../../docs/core_catalog/bindings/os.lm2#L17634)
+- [`os\temp_arena_memory_begin`](../../docs/core_catalog/bindings/os.lm2#L17674)
+- [`os\temp_arena_memory_end`](../../docs/core_catalog/bindings/os.lm2#L17675)
+- [`os\vm_alloc`](../../docs/core_catalog/bindings/os.lm2#L17695)
+- [`os\vm_free`](../../docs/core_catalog/bindings/os.lm2#L17696)
 
 ### Платформа и возможности процессора
 
@@ -702,7 +701,7 @@ Examples:
 | `width`, `height`, `bits_per_pixel` | Размеры в пикселях и число битов на пиксель формируют значение gbVideoMode. |
 | `mode` | Готовое gbVideoMode передаётся проверке доступности выбранного режима. |
 
-- [`os\gb_video_mode`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L6331)
-- [`os\gb_video_mode_is_valid`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L6369)
+- [`os\video_mode`](../../docs/core_catalog/bindings/os.lm2#L17691)
+- [`os\video_mode_is_valid`](../../docs/core_catalog/bindings/os.lm2#L17694)
 
 [Все группы операторов](../operators.ru.md)

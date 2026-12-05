@@ -12,9 +12,9 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| linmath.h | [Справка](../../docs/core_catalog/bindings/base_linmath.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_linmath.lm3) | Компактные операции с векторами, матрицами и кватернионами типа float. |
-| cglm | [Справка](../../docs/core_catalog/bindings/extras_cglm.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/extras_cglm.lm3) | Векторы, матрицы, кватернионы и преобразования для графики. |
-| libfixmatrix | [Справка](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.lm3) | Небольшие матрицы, векторы и кватернионы на значениях libfixmath Q16.16. |
+| linmath.h | [Справка](../../docs/core_catalog/bindings/base_linmath.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L46539) | Компактные операции с векторами, матрицами и кватернионами типа float. |
+| cglm | [Справка](../../docs/core_catalog/bindings/extras_cglm.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L9029) | Векторы, матрицы, кватернионы и преобразования для графики. |
+| libfixmatrix | [Справка](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L45488) | Небольшие матрицы, векторы и кватернионы на значениях libfixmath Q16.16. |
 
 <a id="purpose-quaternions"></a>
 ## Кватернионы
@@ -32,70 +32,70 @@
 | `m`, `M` | Матрица поворота; `m` — вход cglm-преобразования, в linmath `M` бывает назначением `mat4x4_from_quat` или источником `quat_from_mat4x4`. |
 | `dest`, `R` | Место для результата; у `glms_*` соответствующая структура возвращается значением. |
 
-- [`math\linear\glm_euler_xyz_quat`](../../docs/core_catalog/bindings/extras_cglm.lm3#L22006) — Создать кватернион из углов вращения в порядке `x, y, z` — крен, тангаж, рыскание.
-- [`math\linear\glm_euler_xyz_quat_lh`](../../docs/core_catalog/bindings/extras_cglm.lm3#L22019) — Создать кватернион из углов вращения в порядке `x, y, z` в левой системе координат — крен, тангаж, рыскание.
-- [`math\linear\glm_euler_xyz_quat_rh`](../../docs/core_catalog/bindings/extras_cglm.lm3#L22032) — Создать кватернион из углов вращения в порядке `x, y, z` в правой системе координат — крен, тангаж, рыскание.
-- [`math\linear\glm_euler_xzy_quat`](../../docs/core_catalog/bindings/extras_cglm.lm3#L22058) — Создать кватернион из углов вращения в порядке `x, z, y` — крен, рыскание, тангаж.
-- [`math\linear\glm_euler_xzy_quat_lh`](../../docs/core_catalog/bindings/extras_cglm.lm3#L22071) — Создать кватернион из углов вращения в порядке `x, z, y` в левой системе координат — крен, рыскание, тангаж.
-- [`math\linear\glm_euler_xzy_quat_rh`](../../docs/core_catalog/bindings/extras_cglm.lm3#L22084) — Создать кватернион из углов вращения в порядке `x, z, y` в правой системе координат — крен, рыскание, тангаж.
-- [`math\linear\glm_euler_yxz_quat`](../../docs/core_catalog/bindings/extras_cglm.lm3#L22110) — Создать кватернион из углов вращения в порядке `y, x, z` — тангаж, крен, рыскание.
-- [`math\linear\glm_euler_yxz_quat_lh`](../../docs/core_catalog/bindings/extras_cglm.lm3#L22123) — Создать кватернион из углов вращения в порядке `y, x, z` в левой системе координат — тангаж, крен, рыскание.
-- [`math\linear\glm_euler_yxz_quat_rh`](../../docs/core_catalog/bindings/extras_cglm.lm3#L22136) — Создать кватернион из углов вращения в порядке `y, x, z` в правой системе координат — тангаж, крен, рыскание.
-- [`math\linear\glm_euler_yzx_quat`](../../docs/core_catalog/bindings/extras_cglm.lm3#L22162) — Создать кватернион из углов вращения в порядке `y, z, x` — тангаж, рыскание, крен.
-- [`math\linear\glm_euler_yzx_quat_lh`](../../docs/core_catalog/bindings/extras_cglm.lm3#L22175) — Создать кватернион из углов вращения в порядке `y, z, x` в левой системе координат — тангаж, рыскание, крен.
-- [`math\linear\glm_euler_yzx_quat_rh`](../../docs/core_catalog/bindings/extras_cglm.lm3#L22188) — Создать кватернион из углов вращения в порядке `y, z, x` в правой системе координат — тангаж, рыскание, крен.
-- [`math\linear\glm_euler_zxy_quat`](../../docs/core_catalog/bindings/extras_cglm.lm3#L22214) — Создать кватернион из углов вращения в порядке `z, x, y` — рыскание, крен, тангаж.
-- [`math\linear\glm_euler_zxy_quat_lh`](../../docs/core_catalog/bindings/extras_cglm.lm3#L22227) — Создать кватернион из углов вращения в порядке `z, x, y` в левой системе координат — рыскание, крен, тангаж.
-- [`math\linear\glm_euler_zxy_quat_rh`](../../docs/core_catalog/bindings/extras_cglm.lm3#L22240) — Создать кватернион из углов вращения в порядке `z, x, y` в правой системе координат — рыскание, крен, тангаж.
-- [`math\linear\glm_euler_zyx_quat`](../../docs/core_catalog/bindings/extras_cglm.lm3#L22266) — Создать кватернион из углов вращения в порядке `z, y, x` — рыскание, тангаж, крен.
-- [`math\linear\glm_euler_zyx_quat_lh`](../../docs/core_catalog/bindings/extras_cglm.lm3#L22279) — Создать кватернион из углов вращения в порядке `z, y, x` в левой системе координат — рыскание, тангаж, крен.
-- [`math\linear\glm_euler_zyx_quat_rh`](../../docs/core_catalog/bindings/extras_cglm.lm3#L22292) — Создать кватернион из углов вращения в порядке `z, y, x` в правой системе координат — рыскание, тангаж, крен.
-- [`math\linear\glm_mat3_quat`](../../docs/core_catalog/bindings/extras_cglm.lm3#L25005) — Преобразовать `mat3` в кватернион.
-- [`math\linear\glm_mat4_quat`](../../docs/core_catalog/bindings/extras_cglm.lm3#L25533) — Преобразовать часть вращения `mat4` в кватернион.
-- [`math\linear\glm_quat_mat3`](../../docs/core_catalog/bindings/extras_cglm.lm3#L27971) — Преобразовать кватернион в `mat3`.
-- [`math\linear\glm_quat_mat3t`](../../docs/core_catalog/bindings/extras_cglm.lm3#L27984) — Преобразовать кватернион в транспонированную `mat3`.
-- [`math\linear\glm_quat_mat4`](../../docs/core_catalog/bindings/extras_cglm.lm3#L27997) — Преобразовать кватернион в `mat4`.
-- [`math\linear\glm_quat_mat4t`](../../docs/core_catalog/bindings/extras_cglm.lm3#L28010) — Преобразовать кватернион в транспонированную `mat4`.
-- [`math\linear\glmc_euler_xyz_quat`](../../docs/core_catalog/bindings/extras_cglm.lm3#L32819)
-- [`math\linear\glmc_euler_xzy_quat`](../../docs/core_catalog/bindings/extras_cglm.lm3#L32845)
-- [`math\linear\glmc_euler_yxz_quat`](../../docs/core_catalog/bindings/extras_cglm.lm3#L32871)
-- [`math\linear\glmc_euler_yzx_quat`](../../docs/core_catalog/bindings/extras_cglm.lm3#L32897)
-- [`math\linear\glmc_euler_zxy_quat`](../../docs/core_catalog/bindings/extras_cglm.lm3#L32923)
-- [`math\linear\glmc_euler_zyx_quat`](../../docs/core_catalog/bindings/extras_cglm.lm3#L32949)
-- [`math\linear\glmc_mat3_quat`](../../docs/core_catalog/bindings/extras_cglm.lm3#L35404)
-- [`math\linear\glmc_mat4_quat`](../../docs/core_catalog/bindings/extras_cglm.lm3#L35933)
-- [`math\linear\glmc_quat_mat3`](../../docs/core_catalog/bindings/extras_cglm.lm3#L38116)
-- [`math\linear\glmc_quat_mat3t`](../../docs/core_catalog/bindings/extras_cglm.lm3#L38129)
-- [`math\linear\glmc_quat_mat4`](../../docs/core_catalog/bindings/extras_cglm.lm3#L38142)
-- [`math\linear\glmc_quat_mat4t`](../../docs/core_catalog/bindings/extras_cglm.lm3#L38155)
-- [`math\linear\glms_euler_xyz_quat`](../../docs/core_catalog/bindings/extras_cglm.lm3#L42475) — Создать кватернион из углов вращения в порядке `x, y, z` — крен, тангаж, рыскание.
-- [`math\linear\glms_euler_xyz_quat_lh`](../../docs/core_catalog/bindings/extras_cglm.lm3#L42487) — Создать кватернион из углов вращения в порядке `x, y, z` в левой системе координат — крен, тангаж, рыскание.
-- [`math\linear\glms_euler_xyz_quat_rh`](../../docs/core_catalog/bindings/extras_cglm.lm3#L42499) — Создать кватернион из углов вращения в порядке `x, y, z` в правой системе координат — крен, тангаж, рыскание.
-- [`math\linear\glms_euler_xzy_quat`](../../docs/core_catalog/bindings/extras_cglm.lm3#L42523) — Создать кватернион из углов вращения в порядке `x, z, y` — крен, рыскание, тангаж.
-- [`math\linear\glms_euler_xzy_quat_lh`](../../docs/core_catalog/bindings/extras_cglm.lm3#L42535) — Создать кватернион из углов вращения в порядке `x, z, y` в левой системе координат — крен, рыскание, тангаж.
-- [`math\linear\glms_euler_xzy_quat_rh`](../../docs/core_catalog/bindings/extras_cglm.lm3#L42547) — Создать кватернион из углов вращения в порядке `x, z, y` в правой системе координат — крен, рыскание, тангаж.
-- [`math\linear\glms_euler_yxz_quat`](../../docs/core_catalog/bindings/extras_cglm.lm3#L42571) — Создать кватернион из углов вращения в порядке `y, x, z` — тангаж, крен, рыскание.
-- [`math\linear\glms_euler_yxz_quat_lh`](../../docs/core_catalog/bindings/extras_cglm.lm3#L42583) — Создать кватернион из углов вращения в порядке `y, x, z` в левой системе координат — тангаж, крен, рыскание.
-- [`math\linear\glms_euler_yxz_quat_rh`](../../docs/core_catalog/bindings/extras_cglm.lm3#L42595) — Создать кватернион из углов вращения в порядке `y, x, z` в правой системе координат — тангаж, крен, рыскание.
-- [`math\linear\glms_euler_yzx_quat`](../../docs/core_catalog/bindings/extras_cglm.lm3#L42619) — Создать кватернион из углов вращения в порядке `y, z, x` — тангаж, рыскание, крен.
-- [`math\linear\glms_euler_yzx_quat_lh`](../../docs/core_catalog/bindings/extras_cglm.lm3#L42631) — Создать кватернион из углов вращения в порядке `y, z, x` в левой системе координат — тангаж, рыскание, крен.
-- [`math\linear\glms_euler_yzx_quat_rh`](../../docs/core_catalog/bindings/extras_cglm.lm3#L42643) — Создать кватернион из углов вращения в порядке `y, z, x` в правой системе координат — тангаж, рыскание, крен.
-- [`math\linear\glms_euler_zxy_quat`](../../docs/core_catalog/bindings/extras_cglm.lm3#L42667) — Создать кватернион из углов вращения в порядке `z, x, y` — рыскание, крен, тангаж.
-- [`math\linear\glms_euler_zxy_quat_lh`](../../docs/core_catalog/bindings/extras_cglm.lm3#L42679) — Создать кватернион из углов вращения в порядке `z, x, y` в левой системе координат — рыскание, крен, тангаж.
-- [`math\linear\glms_euler_zxy_quat_rh`](../../docs/core_catalog/bindings/extras_cglm.lm3#L42691) — Создать кватернион из углов вращения в порядке `z, x, y` в правой системе координат — рыскание, крен, тангаж.
-- [`math\linear\glms_euler_zyx_quat`](../../docs/core_catalog/bindings/extras_cglm.lm3#L42715) — Создать кватернион из углов вращения в порядке `z, y, x` — рыскание, тангаж, крен.
-- [`math\linear\glms_euler_zyx_quat_lh`](../../docs/core_catalog/bindings/extras_cglm.lm3#L42727) — Создать кватернион из углов вращения в порядке `z, y, x` в левой системе координат — рыскание, тангаж, крен.
-- [`math\linear\glms_euler_zyx_quat_rh`](../../docs/core_catalog/bindings/extras_cglm.lm3#L42739) — Создать кватернион из углов вращения в порядке `z, y, x` в правой системе координат — рыскание, тангаж, крен.
-- [`math\linear\glms_mat3_quat`](../../docs/core_catalog/bindings/extras_cglm.lm3#L45234)
-- [`math\linear\glms_mat4_quat`](../../docs/core_catalog/bindings/extras_cglm.lm3#L45723)
-- [`math\linear\glms_quat_mat3`](../../docs/core_catalog/bindings/extras_cglm.lm3#L47833)
-- [`math\linear\glms_quat_mat3t`](../../docs/core_catalog/bindings/extras_cglm.lm3#L47845)
-- [`math\linear\glms_quat_mat4`](../../docs/core_catalog/bindings/extras_cglm.lm3#L47857)
-- [`math\linear\glms_quat_mat4t`](../../docs/core_catalog/bindings/extras_cglm.lm3#L47869)
-- [`math\linear\mat4x4_from_quat`](../../docs/core_catalog/bindings/base_linmath.lm3#L642)
-- [`math\linear\mat4x4o_mul_quat`](../../docs/core_catalog/bindings/base_linmath.lm3#L962)
-- [`math\linear\qf16_to_matrix`](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.lm3#L970)
-- [`math\linear\quat_from_mat4x4`](../../docs/core_catalog/bindings/base_linmath.lm3#L989)
+- [`math\linear\euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L47851) — Создать кватернион из углов вращения в порядке `x, y, z` — крен, тангаж, рыскание.
+- [`math\linear\euler_xyz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L47852) — Создать кватернион из углов вращения в порядке `x, y, z` в левой системе координат — крен, тангаж, рыскание.
+- [`math\linear\euler_xyz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L47853) — Создать кватернион из углов вращения в порядке `x, y, z` в правой системе координат — крен, тангаж, рыскание.
+- [`math\linear\euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L47855) — Создать кватернион из углов вращения в порядке `x, z, y` — крен, рыскание, тангаж.
+- [`math\linear\euler_xzy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L47856) — Создать кватернион из углов вращения в порядке `x, z, y` в левой системе координат — крен, рыскание, тангаж.
+- [`math\linear\euler_xzy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L47857) — Создать кватернион из углов вращения в порядке `x, z, y` в правой системе координат — крен, рыскание, тангаж.
+- [`math\linear\euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L47859) — Создать кватернион из углов вращения в порядке `y, x, z` — тангаж, крен, рыскание.
+- [`math\linear\euler_yxz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L47860) — Создать кватернион из углов вращения в порядке `y, x, z` в левой системе координат — тангаж, крен, рыскание.
+- [`math\linear\euler_yxz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L47861) — Создать кватернион из углов вращения в порядке `y, x, z` в правой системе координат — тангаж, крен, рыскание.
+- [`math\linear\euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L47863) — Создать кватернион из углов вращения в порядке `y, z, x` — тангаж, рыскание, крен.
+- [`math\linear\euler_yzx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L47864) — Создать кватернион из углов вращения в порядке `y, z, x` в левой системе координат — тангаж, рыскание, крен.
+- [`math\linear\euler_yzx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L47865) — Создать кватернион из углов вращения в порядке `y, z, x` в правой системе координат — тангаж, рыскание, крен.
+- [`math\linear\euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L47867) — Создать кватернион из углов вращения в порядке `z, x, y` — рыскание, крен, тангаж.
+- [`math\linear\euler_zxy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L47868) — Создать кватернион из углов вращения в порядке `z, x, y` в левой системе координат — рыскание, крен, тангаж.
+- [`math\linear\euler_zxy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L47869) — Создать кватернион из углов вращения в порядке `z, x, y` в правой системе координат — рыскание, крен, тангаж.
+- [`math\linear\euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L47871) — Создать кватернион из углов вращения в порядке `z, y, x` — рыскание, тангаж, крен.
+- [`math\linear\euler_zyx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L47872) — Создать кватернион из углов вращения в порядке `z, y, x` в левой системе координат — рыскание, тангаж, крен.
+- [`math\linear\euler_zyx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L47873) — Создать кватернион из углов вращения в порядке `z, y, x` в правой системе координат — рыскание, тангаж, крен.
+- [`math\linear\mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L49565) — Преобразовать `mat3` в кватернион.
+- [`math\linear\mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L49605) — Преобразовать часть вращения `mat4` в кватернион.
+- [`math\linear\quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L49846) — Преобразовать кватернион в `mat3`.
+- [`math\linear\quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L49847) — Преобразовать кватернион в транспонированную `mat3`.
+- [`math\linear\quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L49848) — Преобразовать кватернион в `mat4`.
+- [`math\linear\quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L49849) — Преобразовать кватернион в транспонированную `mat4`.
+- [`math\linear\glmc_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L47957)
+- [`math\linear\glmc_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L47959)
+- [`math\linear\glmc_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L47961)
+- [`math\linear\glmc_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L47963)
+- [`math\linear\glmc_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L47965)
+- [`math\linear\glmc_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L47967)
+- [`math\linear\glmc_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L48147)
+- [`math\linear\glmc_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L48187)
+- [`math\linear\glmc_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L48346)
+- [`math\linear\glmc_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L48347)
+- [`math\linear\glmc_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L48348)
+- [`math\linear\glmc_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L48349)
+- [`math\linear\glms_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L48669) — Создать кватернион из углов вращения в порядке `x, y, z` — крен, тангаж, рыскание.
+- [`math\linear\glms_euler_xyz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L48670) — Создать кватернион из углов вращения в порядке `x, y, z` в левой системе координат — крен, тангаж, рыскание.
+- [`math\linear\glms_euler_xyz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L48671) — Создать кватернион из углов вращения в порядке `x, y, z` в правой системе координат — крен, тангаж, рыскание.
+- [`math\linear\glms_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L48673) — Создать кватернион из углов вращения в порядке `x, z, y` — крен, рыскание, тангаж.
+- [`math\linear\glms_euler_xzy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L48674) — Создать кватернион из углов вращения в порядке `x, z, y` в левой системе координат — крен, рыскание, тангаж.
+- [`math\linear\glms_euler_xzy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L48675) — Создать кватернион из углов вращения в порядке `x, z, y` в правой системе координат — крен, рыскание, тангаж.
+- [`math\linear\glms_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L48677) — Создать кватернион из углов вращения в порядке `y, x, z` — тангаж, крен, рыскание.
+- [`math\linear\glms_euler_yxz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L48678) — Создать кватернион из углов вращения в порядке `y, x, z` в левой системе координат — тангаж, крен, рыскание.
+- [`math\linear\glms_euler_yxz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L48679) — Создать кватернион из углов вращения в порядке `y, x, z` в правой системе координат — тангаж, крен, рыскание.
+- [`math\linear\glms_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L48681) — Создать кватернион из углов вращения в порядке `y, z, x` — тангаж, рыскание, крен.
+- [`math\linear\glms_euler_yzx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L48682) — Создать кватернион из углов вращения в порядке `y, z, x` в левой системе координат — тангаж, рыскание, крен.
+- [`math\linear\glms_euler_yzx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L48683) — Создать кватернион из углов вращения в порядке `y, z, x` в правой системе координат — тангаж, рыскание, крен.
+- [`math\linear\glms_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L48685) — Создать кватернион из углов вращения в порядке `z, x, y` — рыскание, крен, тангаж.
+- [`math\linear\glms_euler_zxy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L48686) — Создать кватернион из углов вращения в порядке `z, x, y` в левой системе координат — рыскание, крен, тангаж.
+- [`math\linear\glms_euler_zxy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L48687) — Создать кватернион из углов вращения в порядке `z, x, y` в правой системе координат — рыскание, крен, тангаж.
+- [`math\linear\glms_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L48689) — Создать кватернион из углов вращения в порядке `z, y, x` — рыскание, тангаж, крен.
+- [`math\linear\glms_euler_zyx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L48690) — Создать кватернион из углов вращения в порядке `z, y, x` в левой системе координат — рыскание, тангаж, крен.
+- [`math\linear\glms_euler_zyx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L48691) — Создать кватернион из углов вращения в порядке `z, y, x` в правой системе координат — рыскание, тангаж, крен.
+- [`math\linear\glms_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L48880)
+- [`math\linear\glms_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L48919)
+- [`math\linear\glms_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L49079)
+- [`math\linear\glms_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L49080)
+- [`math\linear\glms_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L49081)
+- [`math\linear\glms_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L49082)
+- [`math\linear\mat4x4_from_quat`](../../docs/core_catalog/bindings/math.lm2#L49636)
+- [`math\linear\mat4x4o_mul_quat`](../../docs/core_catalog/bindings/math.lm2#L49658)
+- [`math\linear\qf16_to_matrix`](../../docs/core_catalog/bindings/math.lm2#L49821)
+- [`math\linear\quat_from_mat4x4`](../../docs/core_catalog/bindings/math.lm2#L49833)
 
 
 <a id="family-arithmetic"></a>
@@ -108,67 +108,67 @@
 | `angle`, `axis`, `x`, `y`, `z` | Ось задаётся вектором либо тремя компонентами; угол поворота — в радианах. |
 | `s`, `power`, `weight` | Множитель, показатель степени либо вес усреднения; в `qf16_*` эти значения также имеют формат Q16.16. |
 
-- [`math\linear\glm_quat`](../../docs/core_catalog/bindings/extras_cglm.lm3#L27685) — Создать кватернион по отдельным компонентам оси.
-- [`math\linear\glm_quat_add`](../../docs/core_catalog/bindings/extras_cglm.lm3#L27701) — Сложить кватернионы по компонентам и сохранить в `dest`.
-- [`math\linear\glm_quat_conjugate`](../../docs/core_catalog/bindings/extras_cglm.lm3#L27740)
-- [`math\linear\glm_quat_dot`](../../docs/core_catalog/bindings/extras_cglm.lm3#L27766) — Скалярное произведение двух кватернионов.
-- [`math\linear\glm_quat_imag`](../../docs/core_catalog/bindings/extras_cglm.lm3#L27847) — Получить мнимую часть кватерниона.
-- [`math\linear\glm_quat_imaglen`](../../docs/core_catalog/bindings/extras_cglm.lm3#L27860) — Получить длину мнимой части кватерниона.
-- [`math\linear\glm_quat_imagn`](../../docs/core_catalog/bindings/extras_cglm.lm3#L27872) — Получить нормализованную мнимую часть кватерниона.
-- [`math\linear\glm_quat_inv`](../../docs/core_catalog/bindings/extras_cglm.lm3#L27901) — Обратить ненулевой кватернион.
-- [`math\linear\glm_quat_mul`](../../docs/core_catalog/bindings/extras_cglm.lm3#L28023) — Перемножить два кватерниона по правилу Гамильтона и записать результат в `dest`.
-- [`math\linear\glm_quat_norm`](../../docs/core_catalog/bindings/extras_cglm.lm3#L28052) — Получить норму кватерниона.
-- [`math\linear\glm_quat_normalize`](../../docs/core_catalog/bindings/extras_cglm.lm3#L28064)
-- [`math\linear\glm_quat_normalize_to`](../../docs/core_catalog/bindings/extras_cglm.lm3#L28076) — Нормализовать кватернион и записать результат в `dest`.
-- [`math\linear\glm_quat_real`](../../docs/core_catalog/bindings/extras_cglm.lm3#L28089) — Получить вещественную часть кватерниона.
-- [`math\linear\glm_quat_sub`](../../docs/core_catalog/bindings/extras_cglm.lm3#L28187) — Покомпонентно вычесть два кватерниона и записать результат в `dest`.
-- [`math\linear\glm_quatv`](../../docs/core_catalog/bindings/extras_cglm.lm3#L28201) — Создать кватернион по вектору оси.
-- [`math\linear\glm_versor_print`](../../docs/core_catalog/bindings/extras_cglm.lm3#L32320)
-- [`math\linear\glmc_quat`](../../docs/core_catalog/bindings/extras_cglm.lm3#L37830)
-- [`math\linear\glmc_quat_add`](../../docs/core_catalog/bindings/extras_cglm.lm3#L37846)
-- [`math\linear\glmc_quat_conjugate`](../../docs/core_catalog/bindings/extras_cglm.lm3#L37885)
-- [`math\linear\glmc_quat_dot`](../../docs/core_catalog/bindings/extras_cglm.lm3#L37911)
-- [`math\linear\glmc_quat_imag`](../../docs/core_catalog/bindings/extras_cglm.lm3#L37992)
-- [`math\linear\glmc_quat_imaglen`](../../docs/core_catalog/bindings/extras_cglm.lm3#L38005)
-- [`math\linear\glmc_quat_imagn`](../../docs/core_catalog/bindings/extras_cglm.lm3#L38017)
-- [`math\linear\glmc_quat_inv`](../../docs/core_catalog/bindings/extras_cglm.lm3#L38046)
-- [`math\linear\glmc_quat_mul`](../../docs/core_catalog/bindings/extras_cglm.lm3#L38168)
-- [`math\linear\glmc_quat_norm`](../../docs/core_catalog/bindings/extras_cglm.lm3#L38197)
-- [`math\linear\glmc_quat_normalize`](../../docs/core_catalog/bindings/extras_cglm.lm3#L38209)
-- [`math\linear\glmc_quat_normalize_to`](../../docs/core_catalog/bindings/extras_cglm.lm3#L38221)
-- [`math\linear\glmc_quat_real`](../../docs/core_catalog/bindings/extras_cglm.lm3#L38234)
-- [`math\linear\glmc_quat_sub`](../../docs/core_catalog/bindings/extras_cglm.lm3#L38332)
-- [`math\linear\glmc_quatv`](../../docs/core_catalog/bindings/extras_cglm.lm3#L38346)
-- [`math\linear\glmc_versor_print`](../../docs/core_catalog/bindings/extras_cglm.lm3#L42138)
-- [`math\linear\glms_quat`](../../docs/core_catalog/bindings/extras_cglm.lm3#L47576) — Создать кватернион по отдельным компонентам оси.
-- [`math\linear\glms_quat_`](../../docs/core_catalog/bindings/extras_cglm.lm3#L47591)
-- [`math\linear\glms_quat_add`](../../docs/core_catalog/bindings/extras_cglm.lm3#L47603)
-- [`math\linear\glms_quat_conjugate`](../../docs/core_catalog/bindings/extras_cglm.lm3#L47640)
-- [`math\linear\glms_quat_dot`](../../docs/core_catalog/bindings/extras_cglm.lm3#L47652)
-- [`math\linear\glms_quat_imaglen`](../../docs/core_catalog/bindings/extras_cglm.lm3#L47729)
-- [`math\linear\glms_quat_imagn`](../../docs/core_catalog/bindings/extras_cglm.lm3#L47741)
-- [`math\linear\glms_quat_inv`](../../docs/core_catalog/bindings/extras_cglm.lm3#L47768)
-- [`math\linear\glms_quat_mul`](../../docs/core_catalog/bindings/extras_cglm.lm3#L47881)
-- [`math\linear\glms_quat_norm`](../../docs/core_catalog/bindings/extras_cglm.lm3#L47908)
-- [`math\linear\glms_quat_normalize`](../../docs/core_catalog/bindings/extras_cglm.lm3#L47920)
-- [`math\linear\glms_quat_sub`](../../docs/core_catalog/bindings/extras_cglm.lm3#L48013)
-- [`math\linear\glms_quatv`](../../docs/core_catalog/bindings/extras_cglm.lm3#L48026) — Создать кватернион по вектору оси.
-- [`math\linear\glms_versor_print`](../../docs/core_catalog/bindings/extras_cglm.lm3#L51709)
-- [`math\linear\qf16_add`](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.lm3#L792)
-- [`math\linear\qf16_avg`](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.lm3#L806)
-- [`math\linear\qf16_conj`](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.lm3#L821)
-- [`math\linear\qf16_div_s`](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.lm3#L834)
-- [`math\linear\qf16_dot`](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.lm3#L848)
-- [`math\linear\qf16_from_v3d`](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.lm3#L875)
-- [`math\linear\qf16_mul`](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.lm3#L889)
-- [`math\linear\qf16_mul_s`](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.lm3#L903)
-- [`math\linear\qf16_norm`](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.lm3#L917)
-- [`math\linear\qf16_normalize`](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.lm3#L929)
-- [`math\linear\qf16_pow`](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.lm3#L942)
-- [`math\linear\qf16_to_v3d`](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.lm3#L983)
-- [`math\linear\quat_conj`](../../docs/core_catalog/bindings/base_linmath.lm3#L976)
-- [`math\linear\quat_mul`](../../docs/core_catalog/bindings/base_linmath.lm3#L1014)
-- [`math\linear\quat_mul_vec3`](../../docs/core_catalog/bindings/base_linmath.lm3#L1028)
+- [`math\linear\quat`](../../docs/core_catalog/bindings/math.lm2#L49823) — Создать кватернион по отдельным компонентам оси.
+- [`math\linear\quat_add`](../../docs/core_catalog/bindings/math.lm2#L49824) — Сложить кватернионы по компонентам и сохранить в `dest`.
+- [`math\linear\quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L49828)
+- [`math\linear\quat_dot`](../../docs/core_catalog/bindings/math.lm2#L49830) — Скалярное произведение двух кватернионов.
+- [`math\linear\quat_imag`](../../docs/core_catalog/bindings/math.lm2#L49837) — Получить мнимую часть кватерниона.
+- [`math\linear\quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L49838) — Получить длину мнимой части кватерниона.
+- [`math\linear\quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L49839) — Получить нормализованную мнимую часть кватерниона.
+- [`math\linear\quat_inv`](../../docs/core_catalog/bindings/math.lm2#L49841) — Обратить ненулевой кватернион.
+- [`math\linear\quat_mul`](../../docs/core_catalog/bindings/math.lm2#L49850) — Перемножить два кватерниона по правилу Гамильтона и записать результат в `dest`.
+- [`math\linear\quat_norm`](../../docs/core_catalog/bindings/math.lm2#L49853) — Получить норму кватерниона.
+- [`math\linear\quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L49854)
+- [`math\linear\quat_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L49855) — Нормализовать кватернион и записать результат в `dest`.
+- [`math\linear\quat_real`](../../docs/core_catalog/bindings/math.lm2#L49856) — Получить вещественную часть кватерниона.
+- [`math\linear\quat_sub`](../../docs/core_catalog/bindings/math.lm2#L49863) — Покомпонентно вычесть два кватерниона и записать результат в `dest`.
+- [`math\linear\quatv`](../../docs/core_catalog/bindings/math.lm2#L49864) — Создать кватернион по вектору оси.
+- [`math\linear\versor_print`](../../docs/core_catalog/bindings/math.lm2#L50197)
+- [`math\linear\glmc_quat`](../../docs/core_catalog/bindings/math.lm2#L48325)
+- [`math\linear\glmc_quat_add`](../../docs/core_catalog/bindings/math.lm2#L48326)
+- [`math\linear\glmc_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L48329)
+- [`math\linear\glmc_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L48331)
+- [`math\linear\glmc_quat_imag`](../../docs/core_catalog/bindings/math.lm2#L48337)
+- [`math\linear\glmc_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L48338)
+- [`math\linear\glmc_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L48339)
+- [`math\linear\glmc_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L48341)
+- [`math\linear\glmc_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L48350)
+- [`math\linear\glmc_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L48352)
+- [`math\linear\glmc_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L48353)
+- [`math\linear\glmc_quat_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L48354)
+- [`math\linear\glmc_quat_real`](../../docs/core_catalog/bindings/math.lm2#L48355)
+- [`math\linear\glmc_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L48362)
+- [`math\linear\glmc_quatv`](../../docs/core_catalog/bindings/math.lm2#L48363)
+- [`math\linear\glmc_versor_print`](../../docs/core_catalog/bindings/math.lm2#L48643)
+- [`math\linear\glms_quat`](../../docs/core_catalog/bindings/math.lm2#L49059) — Создать кватернион по отдельным компонентам оси.
+- [`math\linear\glms_quat_`](../../docs/core_catalog/bindings/math.lm2#L49060)
+- [`math\linear\glms_quat_add`](../../docs/core_catalog/bindings/math.lm2#L49061)
+- [`math\linear\glms_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L49064)
+- [`math\linear\glms_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L49065)
+- [`math\linear\glms_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L49071)
+- [`math\linear\glms_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L49072)
+- [`math\linear\glms_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L49074)
+- [`math\linear\glms_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L49083)
+- [`math\linear\glms_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L49085)
+- [`math\linear\glms_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L49086)
+- [`math\linear\glms_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L49093)
+- [`math\linear\glms_quatv`](../../docs/core_catalog/bindings/math.lm2#L49094) — Создать кватернион по вектору оси.
+- [`math\linear\glms_versor_print`](../../docs/core_catalog/bindings/math.lm2#L49377)
+- [`math\linear\qf16_add`](../../docs/core_catalog/bindings/math.lm2#L49808)
+- [`math\linear\qf16_avg`](../../docs/core_catalog/bindings/math.lm2#L49809)
+- [`math\linear\qf16_conj`](../../docs/core_catalog/bindings/math.lm2#L49810)
+- [`math\linear\qf16_div_s`](../../docs/core_catalog/bindings/math.lm2#L49811)
+- [`math\linear\qf16_dot`](../../docs/core_catalog/bindings/math.lm2#L49812)
+- [`math\linear\qf16_from_v3d`](../../docs/core_catalog/bindings/math.lm2#L49814)
+- [`math\linear\qf16_mul`](../../docs/core_catalog/bindings/math.lm2#L49815)
+- [`math\linear\qf16_mul_s`](../../docs/core_catalog/bindings/math.lm2#L49816)
+- [`math\linear\qf16_norm`](../../docs/core_catalog/bindings/math.lm2#L49817)
+- [`math\linear\qf16_normalize`](../../docs/core_catalog/bindings/math.lm2#L49818)
+- [`math\linear\qf16_pow`](../../docs/core_catalog/bindings/math.lm2#L49819)
+- [`math\linear\qf16_to_v3d`](../../docs/core_catalog/bindings/math.lm2#L49822)
+- [`math\linear\quat_conj`](../../docs/core_catalog/bindings/math.lm2#L49827)
+- [`math\linear\linmath\quat_mul`](../../docs/core_catalog/bindings/math.lm2#L47737)
+- [`math\linear\quat_mul_vec3`](../../docs/core_catalog/bindings/math.lm2#L49851)
 
 
 <a id="family-rotation"></a>
@@ -182,39 +182,39 @@
 | `angle` | Угол поворота в радианах. |
 | `dest`, `r` | Результирующий вектор, кватернион или матрица соответствующего типа. |
 
-- [`math\linear\glm_quat_angle`](../../docs/core_catalog/bindings/extras_cglm.lm3#L27715) — Получить угол кватерниона.
-- [`math\linear\glm_quat_axis`](../../docs/core_catalog/bindings/extras_cglm.lm3#L27727)
-- [`math\linear\glm_quat_for`](../../docs/core_catalog/bindings/extras_cglm.lm3#L27779) — Создать кватернион ориентации по направлению взгляда.
-- [`math\linear\glm_quat_forp`](../../docs/core_catalog/bindings/extras_cglm.lm3#L27793) — Создать кватернион ориентации взгляда по исходной и целевой позициям.
-- [`math\linear\glm_quat_from_vecs`](../../docs/core_catalog/bindings/extras_cglm.lm3#L27808) — Вычислить кватернион поворота вектора `A` в `B`.
-- [`math\linear\glm_quat_look`](../../docs/core_catalog/bindings/extras_cglm.lm3#L27944) — Создать матрицу вида, используя кватернион для ориентации камеры.
-- [`math\linear\glm_quat_rotate`](../../docs/core_catalog/bindings/extras_cglm.lm3#L28101) — Повернуть существующую матрицу преобразования кватернионом.
-- [`math\linear\glm_quat_rotate_at`](../../docs/core_catalog/bindings/extras_cglm.lm3#L28115) — Повернуть существующую матрицу преобразования кватернионом вокруг опорной точки.
-- [`math\linear\glm_quat_rotate_atm`](../../docs/core_catalog/bindings/extras_cglm.lm3#L28129) — Повернуть новую матрицу преобразования кватернионом вокруг опорной точки.
-- [`math\linear\glm_quat_rotatev`](../../docs/core_catalog/bindings/extras_cglm.lm3#L28143) — Повернуть вектор кватернионом.
-- [`math\linear\glmc_quat_angle`](../../docs/core_catalog/bindings/extras_cglm.lm3#L37860)
-- [`math\linear\glmc_quat_axis`](../../docs/core_catalog/bindings/extras_cglm.lm3#L37872)
-- [`math\linear\glmc_quat_for`](../../docs/core_catalog/bindings/extras_cglm.lm3#L37924)
-- [`math\linear\glmc_quat_forp`](../../docs/core_catalog/bindings/extras_cglm.lm3#L37938)
-- [`math\linear\glmc_quat_from_vecs`](../../docs/core_catalog/bindings/extras_cglm.lm3#L37953)
-- [`math\linear\glmc_quat_look`](../../docs/core_catalog/bindings/extras_cglm.lm3#L38089)
-- [`math\linear\glmc_quat_rotate`](../../docs/core_catalog/bindings/extras_cglm.lm3#L38246)
-- [`math\linear\glmc_quat_rotate_at`](../../docs/core_catalog/bindings/extras_cglm.lm3#L38260)
-- [`math\linear\glmc_quat_rotate_atm`](../../docs/core_catalog/bindings/extras_cglm.lm3#L38274)
-- [`math\linear\glmc_quat_rotatev`](../../docs/core_catalog/bindings/extras_cglm.lm3#L38288)
-- [`math\linear\glms_quat_angle`](../../docs/core_catalog/bindings/extras_cglm.lm3#L47616)
-- [`math\linear\glms_quat_axis`](../../docs/core_catalog/bindings/extras_cglm.lm3#L47628)
-- [`math\linear\glms_quat_for`](../../docs/core_catalog/bindings/extras_cglm.lm3#L47665)
-- [`math\linear\glms_quat_forp`](../../docs/core_catalog/bindings/extras_cglm.lm3#L47678)
-- [`math\linear\glms_quat_from_vecs`](../../docs/core_catalog/bindings/extras_cglm.lm3#L47692)
-- [`math\linear\glms_quat_look`](../../docs/core_catalog/bindings/extras_cglm.lm3#L47808)
-- [`math\linear\glms_quat_rotate`](../../docs/core_catalog/bindings/extras_cglm.lm3#L47932)
-- [`math\linear\glms_quat_rotate_at`](../../docs/core_catalog/bindings/extras_cglm.lm3#L47945)
-- [`math\linear\glms_quat_rotate_atm`](../../docs/core_catalog/bindings/extras_cglm.lm3#L47959)
-- [`math\linear\glms_quat_rotatev`](../../docs/core_catalog/bindings/extras_cglm.lm3#L47972)
-- [`math\linear\qf16_from_axis_angle`](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.lm3#L861)
-- [`math\linear\qf16_rotate`](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.lm3#L956)
-- [`math\linear\quat_rotate`](../../docs/core_catalog/bindings/base_linmath.lm3#L1042)
+- [`math\linear\quat_angle`](../../docs/core_catalog/bindings/math.lm2#L49825) — Получить угол кватерниона.
+- [`math\linear\quat_axis`](../../docs/core_catalog/bindings/math.lm2#L49826)
+- [`math\linear\quat_for`](../../docs/core_catalog/bindings/math.lm2#L49831) — Создать кватернион ориентации по направлению взгляда.
+- [`math\linear\quat_forp`](../../docs/core_catalog/bindings/math.lm2#L49832) — Создать кватернион ориентации взгляда по исходной и целевой позициям.
+- [`math\linear\quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L49834) — Вычислить кватернион поворота вектора `A` в `B`.
+- [`math\linear\quat_look`](../../docs/core_catalog/bindings/math.lm2#L49844) — Создать матрицу вида, используя кватернион для ориентации камеры.
+- [`math\linear\quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L49857) — Повернуть существующую матрицу преобразования кватернионом.
+- [`math\linear\quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L49858) — Повернуть существующую матрицу преобразования кватернионом вокруг опорной точки.
+- [`math\linear\quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L49859) — Повернуть новую матрицу преобразования кватернионом вокруг опорной точки.
+- [`math\linear\quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L49860) — Повернуть вектор кватернионом.
+- [`math\linear\glmc_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L48327)
+- [`math\linear\glmc_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L48328)
+- [`math\linear\glmc_quat_for`](../../docs/core_catalog/bindings/math.lm2#L48332)
+- [`math\linear\glmc_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L48333)
+- [`math\linear\glmc_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L48334)
+- [`math\linear\glmc_quat_look`](../../docs/core_catalog/bindings/math.lm2#L48344)
+- [`math\linear\glmc_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L48356)
+- [`math\linear\glmc_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L48357)
+- [`math\linear\glmc_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L48358)
+- [`math\linear\glmc_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L48359)
+- [`math\linear\glms_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L49062)
+- [`math\linear\glms_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L49063)
+- [`math\linear\glms_quat_for`](../../docs/core_catalog/bindings/math.lm2#L49066)
+- [`math\linear\glms_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L49067)
+- [`math\linear\glms_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L49068)
+- [`math\linear\glms_quat_look`](../../docs/core_catalog/bindings/math.lm2#L49077)
+- [`math\linear\glms_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L49087)
+- [`math\linear\glms_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L49088)
+- [`math\linear\glms_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L49089)
+- [`math\linear\glms_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L49090)
+- [`math\linear\qf16_from_axis_angle`](../../docs/core_catalog/bindings/math.lm2#L49813)
+- [`math\linear\qf16_rotate`](../../docs/core_catalog/bindings/math.lm2#L49820)
+- [`math\linear\linmath\quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L47739)
 
 
 <a id="family-construction"></a>
@@ -226,21 +226,21 @@
 | `q`, `src`, `dest` | Исходный кватернион и назначение при копировании; `identity` записывает единичный кватернион. |
 | `count` | Число кватернионов в массиве для `identity_array`. |
 
-- [`math\linear\glm_quat_copy`](../../docs/core_catalog/bindings/extras_cglm.lm3#L27753) — Скопировать один кватернион в другой.
-- [`math\linear\glm_quat_identity`](../../docs/core_catalog/bindings/extras_cglm.lm3#L27822) — Сделать указанный кватернион единичным.
-- [`math\linear\glm_quat_identity_array`](../../docs/core_catalog/bindings/extras_cglm.lm3#L27834) — Заполнить массив кватернионов единичными кватернионами.
-- [`math\linear\glm_quat_init`](../../docs/core_catalog/bindings/extras_cglm.lm3#L27885) — Инициализировать кватернион исходными значениями.
-- [`math\linear\glm_quat_make`](../../docs/core_catalog/bindings/extras_cglm.lm3#L27958) — Создать кватернион из данных по указателю.
-- [`math\linear\glmc_quat_copy`](../../docs/core_catalog/bindings/extras_cglm.lm3#L37898)
-- [`math\linear\glmc_quat_identity`](../../docs/core_catalog/bindings/extras_cglm.lm3#L37967)
-- [`math\linear\glmc_quat_identity_array`](../../docs/core_catalog/bindings/extras_cglm.lm3#L37979)
-- [`math\linear\glmc_quat_init`](../../docs/core_catalog/bindings/extras_cglm.lm3#L38030)
-- [`math\linear\glmc_quat_make`](../../docs/core_catalog/bindings/extras_cglm.lm3#L38103)
-- [`math\linear\glms_quat_identity`](../../docs/core_catalog/bindings/extras_cglm.lm3#L47705)
-- [`math\linear\glms_quat_identity_array`](../../docs/core_catalog/bindings/extras_cglm.lm3#L47716)
-- [`math\linear\glms_quat_init`](../../docs/core_catalog/bindings/extras_cglm.lm3#L47753)
-- [`math\linear\glms_quat_make`](../../docs/core_catalog/bindings/extras_cglm.lm3#L47821)
-- [`math\linear\quat_identity`](../../docs/core_catalog/bindings/base_linmath.lm3#L1002)
+- [`math\linear\quat_copy`](../../docs/core_catalog/bindings/math.lm2#L49829) — Скопировать один кватернион в другой.
+- [`math\linear\quat_identity`](../../docs/core_catalog/bindings/math.lm2#L49835) — Сделать указанный кватернион единичным.
+- [`math\linear\quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L49836) — Заполнить массив кватернионов единичными кватернионами.
+- [`math\linear\quat_init`](../../docs/core_catalog/bindings/math.lm2#L49840) — Инициализировать кватернион исходными значениями.
+- [`math\linear\quat_make`](../../docs/core_catalog/bindings/math.lm2#L49845) — Создать кватернион из данных по указателю.
+- [`math\linear\glmc_quat_copy`](../../docs/core_catalog/bindings/math.lm2#L48330)
+- [`math\linear\glmc_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L48335)
+- [`math\linear\glmc_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L48336)
+- [`math\linear\glmc_quat_init`](../../docs/core_catalog/bindings/math.lm2#L48340)
+- [`math\linear\glmc_quat_make`](../../docs/core_catalog/bindings/math.lm2#L48345)
+- [`math\linear\glms_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L49069)
+- [`math\linear\glms_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L49070)
+- [`math\linear\glms_quat_init`](../../docs/core_catalog/bindings/math.lm2#L49073)
+- [`math\linear\glms_quat_make`](../../docs/core_catalog/bindings/math.lm2#L49078)
+- [`math\linear\linmath\quat_identity`](../../docs/core_catalog/bindings/math.lm2#L47736)
 
 
 <a id="family-interpolate"></a>
@@ -252,21 +252,21 @@
 | `t` | Параметр интерполяции: 0 соответствует первому, 1 — второму кватерниону. |
 | `dest` | Результат интерполяции; `glms_*` возвращает его значением. |
 
-- [`math\linear\glm_quat_lerp`](../../docs/core_catalog/bindings/extras_cglm.lm3#L27914) — Выполнить линейную интерполяцию LERP между двумя кватернионами.
-- [`math\linear\glm_quat_lerpc`](../../docs/core_catalog/bindings/extras_cglm.lm3#L27929) — Выполнить линейную интерполяцию LERP между двумя кватернионами.
-- [`math\linear\glm_quat_nlerp`](../../docs/core_catalog/bindings/extras_cglm.lm3#L28037) — Интерполировать два кватерниона по кратчайшему пути вращения нормализованной линейной интерполяцией NLERP.
-- [`math\linear\glm_quat_slerp`](../../docs/core_catalog/bindings/extras_cglm.lm3#L28157) — Выполнить сферическую линейную интерполяцию SLERP между двумя кватернионами.
-- [`math\linear\glm_quat_slerp_longest`](../../docs/core_catalog/bindings/extras_cglm.lm3#L28172) — Выполнить сферическую линейную интерполяцию SLERP между двумя кватернионами по длинному пути.
-- [`math\linear\glmc_quat_lerp`](../../docs/core_catalog/bindings/extras_cglm.lm3#L38059)
-- [`math\linear\glmc_quat_lerpc`](../../docs/core_catalog/bindings/extras_cglm.lm3#L38074)
-- [`math\linear\glmc_quat_nlerp`](../../docs/core_catalog/bindings/extras_cglm.lm3#L38182)
-- [`math\linear\glmc_quat_slerp`](../../docs/core_catalog/bindings/extras_cglm.lm3#L38302)
-- [`math\linear\glmc_quat_slerp_longest`](../../docs/core_catalog/bindings/extras_cglm.lm3#L38317)
-- [`math\linear\glms_quat_lerp`](../../docs/core_catalog/bindings/extras_cglm.lm3#L47780)
-- [`math\linear\glms_quat_lerpc`](../../docs/core_catalog/bindings/extras_cglm.lm3#L47794)
-- [`math\linear\glms_quat_nlerp`](../../docs/core_catalog/bindings/extras_cglm.lm3#L47894)
-- [`math\linear\glms_quat_slerp`](../../docs/core_catalog/bindings/extras_cglm.lm3#L47985)
-- [`math\linear\glms_quat_slerp_longest`](../../docs/core_catalog/bindings/extras_cglm.lm3#L47999)
+- [`math\linear\quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L49842) — Выполнить линейную интерполяцию LERP между двумя кватернионами.
+- [`math\linear\quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L49843) — Выполнить линейную интерполяцию LERP между двумя кватернионами.
+- [`math\linear\quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L49852) — Интерполировать два кватерниона по кратчайшему пути вращения нормализованной линейной интерполяцией NLERP.
+- [`math\linear\quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L49861) — Выполнить сферическую линейную интерполяцию SLERP между двумя кватернионами.
+- [`math\linear\quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L49862) — Выполнить сферическую линейную интерполяцию SLERP между двумя кватернионами по длинному пути.
+- [`math\linear\glmc_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L48342)
+- [`math\linear\glmc_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L48343)
+- [`math\linear\glmc_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L48351)
+- [`math\linear\glmc_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L48360)
+- [`math\linear\glmc_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L48361)
+- [`math\linear\glms_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L49075)
+- [`math\linear\glms_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L49076)
+- [`math\linear\glms_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L49084)
+- [`math\linear\glms_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L49091)
+- [`math\linear\glms_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L49092)
 
 
 [Все группы операторов](../operators.ru.md) · [Линейная алгебра](math-linear.ru.md)

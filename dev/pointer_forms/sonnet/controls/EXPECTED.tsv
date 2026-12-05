@@ -149,7 +149,7 @@ S3_element_refused_no_write	[3]i8: d := [3]int: s with 300	refusal	refusal	([3]i
 S3_retained_actual	inspect(b) then inspect(c)	copy	exit 0	int: seen 42	ARRAY_STORAGE #array-assignment; LMX_semantics #pointer-assignment; REVISION_2026-12-02 section 1; plan 29.12 step 3 (an assignment resizes nothing); LMX_semantics #retained-data-frame
 A1_dynamic_empty	[]int: a	instance	exit 0	int: seen 42	ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2
 A1_capacity_zero	[]int: a, sys\capacity(a)	instance	exit 0	int: seen 42	ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2
-A1_required	[]int: a, required: a	instance	exit 0	int: seen 42	ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2
+A1_required	[]int: a, required: a	explicit actual	refusal		ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2; semantics #required-receiver
 A1_typeof	[]int: a, typeof(a)	instance	exit 0	int: seen 42	ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2
 A2_fixed_write_read	[3]int: a, a[1] := 5	instance	exit 0	int: seen 42	ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2
 A2_fixed_length	[3]int: a, length(a)	instance	exit 0	int: seen 42	ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2

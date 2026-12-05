@@ -73,7 +73,8 @@ Design `design/revision-20261202/STEP2-ARRAY-INSTANCE.md`; sites `dev/pointer_fo
 | --- | --- |
 | `T03`, `T04`, `C03`, `C05`-`C11`, `C13`, `D08`, `Q01`, `Z01` `_instance` (replace the `_absent` rows of an Array head) | `length(name)` is the product of the given lengths: 0 for a dynamic Array, `[2][5]int` 10, `[2]Model` 2, `[5]@` 5, `[0]int` 0 |
 | `C04`, `C12`, `C14`, `Q02` `_absent` | unchanged: the absence of a POINTER (`@[]int`, `@[]@int`, `@[]Model`, `@[]Lib\T`) |
-| `A1_dynamic_empty`, `A1_capacity_zero`, `A1_required`, `A1_typeof` | `[]int: a`: length 0, `sys\capacity(a)` 0, `required: a` satisfied, `typeof(a) = typeof([]int: b [1 2])` |
+| `A1_dynamic_empty`, `A1_capacity_zero`, `A1_typeof` | `[]int: a`: length 0, `sys\capacity(a)` 0, `typeof(a) = typeof([]int: b [1 2])` |
+| `A1_required` | The Array instance exists, but `required: a` refuses because no explicit actual supplied this CODE local. |
 | `A2_fixed_write_read`, `A2_fixed_length`, `A3_zero_fixed` | `[3]int: a`: length 3, `a[1] := 5` read back as 5 (no unwritten element is read); `[0]int: a` a fixed empty Array |
 | `A4_dynamic_reserve`, `A6_axes_without_lengths` | `[][3]int: a`: length 0, reserve a multiple of 3; `[](2)int: a`: dynamic, length 0 |
 | `A5_computed_fixed` | `int: n 4`, `[n]int: a`: fixed, length 4 |

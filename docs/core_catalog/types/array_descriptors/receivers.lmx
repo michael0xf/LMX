@@ -4,7 +4,6 @@
 ArrayActualType:
     @ArrayDescriptorPort: port
     @: source
-    required: port source
     return: @
     get:
         throws: BridgeLowerError
@@ -13,7 +12,6 @@ ArrayActualType:
 ArrayRank:
     @ArrayDescriptorPort: port
     @: source
-    required: port source
     return: size_t
     get:
         throws: BridgeLowerError
@@ -24,7 +22,6 @@ ArrayAxis:
     @ArrayDescriptorPort: port
     @: source
     size_t: axis
-    required: port source axis
     return: @ArrayAxisConstraint
     get:
         throws: BridgeLowerError
@@ -35,7 +32,6 @@ ArrayExtent:
     @ArrayDescriptorPort: port
     @: source
     size_t: axis
-    required: port source axis
     return: size_t
     get:
         throws: BridgeLowerError
@@ -45,7 +41,6 @@ ArrayDenseStride:
     @ArrayDescriptorPort: port
     @: source
     size_t: axis
-    required: port source axis
     return: size_t
     get:
         throws: BridgeLowerError

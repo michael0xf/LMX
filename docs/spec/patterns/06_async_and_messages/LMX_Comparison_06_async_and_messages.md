@@ -1,28 +1,28 @@
 # Асинхронность, исполнители и Message
 
-Редакция 1 декабря 2026 года. Полные размеры листингов.
+Редакция 5 декабря 2026 года. Полные размеры листингов.
 
 ## Асинхронность, исполнители и Message
 
 ### Сравнения
 
-| ID | Паттерн | LMX | Go | Erlang | Граница |
-| ---: | --- | ---: | ---: | ---: | --- |
-| 058 | [Thread Pool](058_thread_pool_comparision.md) | 233 / 20 | 290 / 11 | 322 / 14 | Протокол и порты |
-| 059 | [Producer-Consumer](059_producer_consumer_comparision.md) | 225 / 17 | 154 / 7 | 276 / 11 | Протокол и порты |
-| 060 | [Actor Model](060_actor_model_comparision.md) | 100 / 9 | 141 / 8 | 144 / 7 | Протокол и порты |
-| 061 | [Active Object](061_active_object_comparision.md) | 143 / 14 | 247 / 11 | 194 / 9 | Протокол и порты |
-| 062 | [Reactor](062_reactor_comparision.md) | 100 / 10 | 157 / 8 | 168 / 8 | Протокол и порты |
-| 063 | [Proactor](063_proactor_comparision.md) | 140 / 11 | 214 / 8 | 106 / 3 | Протокол и порты |
-| 064 | [Future / Promise](064_future_promise_comparision.md) | 288 / 21 | 256 / 7 | 292 / 11 | Протокол и порты |
-| 071 | [Half-Sync / Half-Async](071_half_sync_half_async_comparision.md) | 174 / 15 | 205 / 10 | 259 / 10 | Протокол и порты |
-| 088 | [Structured Concurrency](088_structured_concurrency_comparision.md) | 316 / 22 | 517 / 20 | 602 / 18 | Протокол и порты |
-| 089 | [Supervision Tree](089_supervision_tree_comparision.md) | 205 / 14 | 181 / 10 | 269 / 6 | Протокол и порты |
-| 090 | [MapReduce](090_map_reduce_comparision.md) | 216 / 22 | 290 / 16 | 267 / 7 | Протокол и порты |
-| 109 | [Request-Response / Ask](109_request_response_ask_comparision.md) | 907 / 52 | 799 / 38 | 1024 / 33 | Протокол и порты |
-| 110 | [Become / Selective Stash](110_become_selective_stash_comparision.md) | 1072 / 64 | 936 / 43 | 1120 / 36 | Протокол и порты |
-| 111 | [Phased Message Lifecycle](111_phased_message_lifecycle_comparision.md) | 1482 / 80 | 1233 / 55 | 1858 / 52 | Протокол и порты |
-| 112 | [External Blocking Adapter](112_external_blocking_adapter_comparision.md) | 837 / 49 | 1031 / 37 | 1109 / 33 | Протокол и порты |
+| ID | Сценарий | LMX | Go | Erlang | Слой |
+| --- | --- | --- | --- | --- | --- |
+| 058 | Thread Pool | <span style="color:#176233"><u>233</u></span> | 290 | 322 | Сценарий |
+| 059 | Producer-Consumer | 225 | <span style="color:#176233"><u>154</u></span> | 276 | Сценарий |
+| 060 | Actor Model | <span style="color:#176233"><u>100</u></span> | 141 | 144 | Сценарий |
+| 061 | Active Object | <span style="color:#176233"><u>143</u></span> | 247 | 194 | Сценарий |
+| 062 | Reactor | <span style="color:#176233"><u>100</u></span> | 157 | 168 | Сценарий |
+| 063 | Proactor | 140 | 214 | <span style="color:#176233"><u>106</u></span> | Сценарий |
+| 064 | Future / Promise | 268 | <span style="color:#176233"><u>256</u></span> | 292 | Сценарий |
+| 071 | Half-Sync / Half-Async | <span style="color:#176233"><u>174</u></span> | 205 | 259 | Сценарий |
+| 088 | Structured Concurrency | <span style="color:#176233"><u>316</u></span> | 517 | 602 | Сценарий |
+| 089 | Supervision Tree | 205 | <span style="color:#176233"><u>181</u></span> | 269 | Сценарий |
+| 090 | MapReduce | <span style="color:#176233"><u>216</u></span> | 290 | 267 | Сценарий |
+| 109 | Request-Response / Ask | 907 | <span style="color:#176233"><u>799</u></span> | 1024 | Сценарий |
+| 110 | Become / Selective Stash | 1072 | <span style="color:#176233"><u>936</u></span> | 1120 | Сценарий |
+| 111 | Phased Message Lifecycle | 1482 | <span style="color:#176233"><u>1233</u></span> | 1858 | Сценарий |
+| 112 | External Blocking Adapter | <span style="color:#176233"><u>837</u></span> | 1031 | 1109 | Сценарий |
 
 Go показывает каналы и goroutine, Erlang — изолированные процессы, mail и OTP supervision. Это характерные контроли для Message-модели LMX. Сравнения явно различают логического исполнителя, OS thread, readiness и завершение I/O.
 

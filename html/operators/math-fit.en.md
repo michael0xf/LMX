@@ -12,8 +12,8 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| CMPFIT | [Help](../../docs/core_catalog/bindings/base_cmpfit.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_cmpfit.lm3) | Levenberg-Marquardt fitting of residual functions with parameter bounds and fit diagnostics. |
-| CMinpack | [Help](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lmx) | [Adapters](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3) | MINPACK nonlinear least-squares and root-finding routines, including a scaled norm that avoids unnecessary floating-point overflow and underflow. |
+| CMPFIT | [Help](../../docs/core_catalog/bindings/base_cmpfit.help.lmx) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L2860) | Levenberg-Marquardt fitting of residual functions with parameter bounds and fit diagnostics. |
+| CMinpack | [Help](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lmx) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L2058) | MINPACK nonlinear least-squares and root-finding routines, including a scaled norm that avoids unnecessary floating-point overflow and underflow. |
 
 ## Contents
 
@@ -33,17 +33,17 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 | `wa`, `wa1`, `wa2`, `wa3`, `wa4`, `lwa`, `ipvt`, `qtf` | Work arrays, their available length and factorization results; capacity depends on the solver and n/m. |
 | `nfev`, `njev`, `nprint` | Output function/Jacobian counters and diagnostic-callback interval. |
 
-- [`math\fit\lmstr1`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L650)
-- [`math\fit\lmstr`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L615)
-- [`math\fit\hybrj1`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L457)
-- [`math\fit\hybrj`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L424)
-- [`math\fit\hybrd1`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L405)
-- [`math\fit\hybrd`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L370)
-- [`math\fit\lmder`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L478)
-- [`math\fit\lmder1`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L513)
-- [`math\fit\lmdif`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L536)
-- [`math\fit\lmdif1`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L571)
-- [`math\fit\mpfit`](../../docs/core_catalog/bindings/base_cmpfit.lm3#L18)
+- [`math\fit\lmstr1`](../../docs/core_catalog/bindings/math.lm2#L2912)
+- [`math\fit\lmstr`](../../docs/core_catalog/bindings/math.lm2#L2911)
+- [`math\fit\hybrj1`](../../docs/core_catalog/bindings/math.lm2#L2905)
+- [`math\fit\hybrj`](../../docs/core_catalog/bindings/math.lm2#L2904)
+- [`math\fit\hybrd1`](../../docs/core_catalog/bindings/math.lm2#L2903)
+- [`math\fit\hybrd`](../../docs/core_catalog/bindings/math.lm2#L2902)
+- [`math\fit\lmder`](../../docs/core_catalog/bindings/math.lm2#L2906)
+- [`math\fit\lmder1`](../../docs/core_catalog/bindings/math.lm2#L2907)
+- [`math\fit\lmdif`](../../docs/core_catalog/bindings/math.lm2#L2908)
+- [`math\fit\lmdif1`](../../docs/core_catalog/bindings/math.lm2#L2909)
+- [`math\fit\mpfit`](../../docs/core_catalog/bindings/math.lm2#L2913)
 
 <a id="example-capi_093ab4309a828439"></a>
 ### Example: `math\fit\mpfit`
@@ -54,12 +54,11 @@ Check the explicit missing-callback error before a fit can start.
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_base_cmpfit\capi_093ab4309a828439(request := activeRequest)
+            return: math\fit\cmpfit\prepared\mpfit(request := activeRequest)
 ```
 
 The prepared request contains these native arguments:
@@ -81,7 +80,7 @@ Conditions of this example:
 
 The example check expects: `-17`.
 
-[LMX example](../../docs/core_catalog/bindings/base_cmpfit.help.lmx#L73) · [LMX test](../../docs/core_catalog/bindings/base_cmpfit.help.lmx#L90)
+[LMX example](../../docs/core_catalog/bindings/base_cmpfit.help.lmx#L75) · [LMX test](../../docs/core_catalog/bindings/base_cmpfit.help.lmx#L91)
 
 
 <a id="purpose-configuration"></a>
@@ -97,21 +96,21 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 | `wa`, `wa1`, `wa2`, `sdiag`, `qtb`, `ipvt` | Work buffers, diagonal/transformed right-hand vector and column permutation. |
 | `tol`, `epsfcn`, `p` | Tolerance, estimated relative function error and callback user data. |
 
-- [`math\fit\chkder`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L236)
-- [`math\fit\covar`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L257)
-- [`math\fit\covar1`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L274)
-- [`math\fit\dogleg`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L293)
-- [`math\fit\dpmpar`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L226)
-- [`math\fit\enorm`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L313)
-- [`math\fit\fdjac1`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L326)
-- [`math\fit\fdjac2`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L349)
-- [`math\fit\lmpar`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L592)
-- [`math\fit\qform`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L673)
-- [`math\fit\qrfac`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L689)
-- [`math\fit\qrsolv`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L710)
-- [`math\fit\r1mpyq`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L730)
-- [`math\fit\r1updt`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L747)
-- [`math\fit\rwupdt`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L766)
+- [`math\fit\chkder`](../../docs/core_catalog/bindings/math.lm2#L2894)
+- [`math\fit\covar`](../../docs/core_catalog/bindings/math.lm2#L2895)
+- [`math\fit\covar1`](../../docs/core_catalog/bindings/math.lm2#L2896)
+- [`math\fit\dogleg`](../../docs/core_catalog/bindings/math.lm2#L2897)
+- [`math\fit\dpmpar`](../../docs/core_catalog/bindings/math.lm2#L2898)
+- [`math\fit\enorm`](../../docs/core_catalog/bindings/math.lm2#L2899)
+- [`math\fit\fdjac1`](../../docs/core_catalog/bindings/math.lm2#L2900)
+- [`math\fit\fdjac2`](../../docs/core_catalog/bindings/math.lm2#L2901)
+- [`math\fit\lmpar`](../../docs/core_catalog/bindings/math.lm2#L2910)
+- [`math\fit\qform`](../../docs/core_catalog/bindings/math.lm2#L2914)
+- [`math\fit\qrfac`](../../docs/core_catalog/bindings/math.lm2#L2915)
+- [`math\fit\qrsolv`](../../docs/core_catalog/bindings/math.lm2#L2916)
+- [`math\fit\r1mpyq`](../../docs/core_catalog/bindings/math.lm2#L2917)
+- [`math\fit\r1updt`](../../docs/core_catalog/bindings/math.lm2#L2918)
+- [`math\fit\rwupdt`](../../docs/core_catalog/bindings/math.lm2#L2919)
 
 <a id="example-capi_a3b86c2a6774e584"></a>
 ### Example: `math\fit\enorm`
@@ -122,12 +121,11 @@ Measure the Euclidean norm of the double-precision residual vector [3,4].
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_numeric_extra_cminpack\capi_a3b86c2a6774e584(request := activeRequest)
+            return: math\fit\cminpack\prepared\enorm(request := activeRequest)
 ```
 
 The prepared request contains these native arguments:
@@ -144,7 +142,7 @@ Conditions of this example:
 
 The example check expects: `5.0`.
 
-[LMX example](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lmx#L49) · [LMX test](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lmx#L66)
+[LMX example](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lmx#L51) · [LMX test](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lmx#L67)
 
 
 [All operator groups](../operators.en.md)

@@ -1,5 +1,11 @@
 # LMX implementation integration and historical notes
 
+<a id="required-explicit-actual"></a>
+### Explicit supply for a required input
+
+The author's clarification of 2026-12-05 makes `required` demand the corresponding input's explicit actual **on every call**. A default or other declaration data, an initialized retained DATA place, lexical or dynamic sourcing, and assignment do not replace supply in the current call. DATA checks this before CODE; reached CODE `required: x` checks the same current call's input-supply fact. An own CODE local receives no input actual: its initializer cannot satisfy `required`. This is not a value-readiness check. Ordinary unmarked inputs keep their optional/default/binding contract; ordinary type admission detects invalid consumption of `uninit:T`. An uninitialized source-graph field and an initialized lexical place in an active frame are distinct. [Full rule and observations](LMX_semantics.en.md#required-receiver).
+
+
 **Current DATA-frame contract, 2026-11-30.** Method Structures are described in DATA; executing CODE does not declare lexically nested functions or capture non-dynamic CODE locals. Each call has separate CODE state and reuses applicable active DATA places at arbitrary depth, including recursion, while repeating existing argument binding and admission. Signatures and optional inputs are unchanged. A graph parent pointer does not merge independent contexts, and a CODE reference does not keep an ended frame alive. The [current norm](LMX_semantics.en.md#retained-data-frame) supersedes historical descriptions of nested method capture below. Legacy `fn` source, old compiler terminology and recorded receipts remain historical evidence, not current syntax or new execution results.
 
 **Shared implementation requirement, 2026-11-27.** The target has one main LMX parser containing the square subparser, which calls that same main parser for every expression and `{...}` region and resumes at its returned position. After parsing, every Expression consumer calls one shared implementation of semantic grouping. Duplicate parsers, independent binding algorithms and their tables are removed; independent scale adapters do not satisfy this requirement. Backend emission and actual preparation consume the common grouping result. [Architecture contract](EXPRESSION_ALGORITHM.md#single-parser-and-grouper).
@@ -397,17 +403,7 @@ role used by its fixture and test the shared algorithm. The author answered P01 
 §5.3 records that binding decision and retains the old anchor for existing references.
 
 <a id="inline-declaration-control"></a>
-### 5.1. New uninitialized local in an inline nested scope
-
-The [control example](LMX_semantics.en.md#inline-declaration-control) gives this exact situation: the current activation has outer x = 5; an inline
-nested block introduces a new `int: x` without RHS/default; there is no new callable invocation,
-and this activation's caller has no x. The inner declaration creates its own place and shadows
-the outer one. Own-input autofill obtains a permitted same-named caller value; an inline lexical
-scope does not create a new caller. There is therefore no applicable supplying source in this
-fixture, and the inner place is `uninit:int`. A reached required check refuses that absence;
-the outer place remains 5 when its scope is restored. Neither zero nor a copied 5 is synthesized.
-This is the derivation requested by §7.4 from the ordinary algorithm, not an unavailable executor
-answer, an eager default pass, or a new universal copy of outer locals.
+In the [control example](LMX_semantics.en.md#inline-declaration-control), the new local `missing` has no actual, initializer, or available lexical/dynamic source. `int: seen missing` rejects the distinct `uninit:int` type; initializer 9 permits consumption while outer x stays 5. This is a negative control for absent sources. An empty source-graph record does not itself cancel binding to an initialized active lexical DATA place; the [frame-value example](examples/dynamic_binding/008_frame_value_binding.lm3) provides the positive omitted-actual control.
 
 <a id="root-role-control"></a>
 ### 5.2. Source records at a unit root
@@ -453,7 +449,7 @@ the selected field. `struct\novalue := 5` is impossible: the uninit leaf has no 
 the interpreter reject the write (the author's clarification of 2026-11-30); it would break the printing of the
 graph by `sys\toLmx`. With `int: i -1` the write `struct\i := 0` is possible.
 
-Absence, nil/required checks and the distinction from numeric zero remain. Stable descriptor
+Absence, nil checks and the distinction from numeric zero remain. `required` separately checks explicit actual supply in the current call, not initialization. Stable descriptor
 addresses, Array-element descriptor/index references, and execution-place binding keep their
 own contracts; none requires a graph uninit leaf to contain a T value cell. The primary
 [L2 rule](L2_spec_en.md#uninit-record-control) and

@@ -1,0 +1,21 @@
+Actions:
+    dynamic: int: value
+    Methods:
+        change:
+            value += 3
+        transit:
+            change()
+        connected:
+            int: observed value
+            change()
+
+Checks:
+    return: int
+    through_fallback:
+        int: value 5
+        Actions\Methods\transit()
+        return: value
+    through_place:
+        dynamic: int: value 5
+        Actions\Methods\connected()
+        return: value

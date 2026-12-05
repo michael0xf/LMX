@@ -1,0 +1,91 @@
+# Typed LMX callback adapters; identical complete DATA is shared.
+# Native registration requires the admitted provider; this is not a C trampoline.
+
+C99CallbackAdapters_storage_extra_littlefs:
+    Callbacks:
+        erase:
+            @C99Signatures_storage_extra_littlefs\Callbacks\erase: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_storage_extra_littlefs\Callbacks\erase; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_storage_extra_littlefs\capi_4c3b602d2cd6f141; sourceId := "capi_4c3b602d2cd6f141"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        lfs_fs_traverse__arg_cb:
+            @C99Signatures_storage_extra_littlefs\Callbacks\lfs_fs_traverse__arg_cb: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_storage_extra_littlefs\Callbacks\lfs_fs_traverse__arg_cb; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_storage_extra_littlefs\capi_d281d61542ee7c6e_arg1; sourceId := "capi_d281d61542ee7c6e"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        lock:
+            @C99Signatures_storage_extra_littlefs\Callbacks\lock: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_storage_extra_littlefs\Callbacks\lock; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_storage_extra_littlefs\capi_83cf66e2f57f8207; sourceId := "capi_83cf66e2f57f8207"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        prog:
+            @C99Signatures_storage_extra_littlefs\Callbacks\prog: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_storage_extra_littlefs\Callbacks\prog; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_storage_extra_littlefs\capi_d09643abf620b9dd; sourceId := "capi_d09643abf620b9dd"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        read:
+            @C99Signatures_storage_extra_littlefs\Callbacks\read: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_storage_extra_littlefs\Callbacks\read; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_storage_extra_littlefs\capi_7924088d52475d8c; sourceId := "capi_7924088d52475d8c"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        sync:
+            @C99Signatures_storage_extra_littlefs\Callbacks\sync: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_storage_extra_littlefs\Callbacks\sync; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_storage_extra_littlefs\capi_3e8e10f2e5bd7a51; sourceId := "capi_3e8e10f2e5bd7a51"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        unlock:
+            @C99Signatures_storage_extra_littlefs\Callbacks\unlock: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_storage_extra_littlefs\Callbacks\unlock; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_storage_extra_littlefs\capi_a64884185caf3dde; sourceId := "capi_a64884185caf3dde"; context := context; owner := owner; lifetime := lifetime)
+
+C99CallbackBuilderSignatures_storage_extra_littlefs:
+    Callbacks:
+        erase :: C99CallbackAdapters_storage_extra_littlefs\Callbacks\erase
+        lfs_fs_traverse__arg_cb :: C99CallbackAdapters_storage_extra_littlefs\Callbacks\lfs_fs_traverse__arg_cb
+        lock :: C99CallbackAdapters_storage_extra_littlefs\Callbacks\lock
+        prog :: C99CallbackAdapters_storage_extra_littlefs\Callbacks\prog
+        read :: C99CallbackAdapters_storage_extra_littlefs\Callbacks\read
+        sync :: C99CallbackAdapters_storage_extra_littlefs\Callbacks\sync
+        unlock :: C99CallbackAdapters_storage_extra_littlefs\Callbacks\unlock

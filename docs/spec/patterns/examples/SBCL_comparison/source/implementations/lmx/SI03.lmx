@@ -1,7 +1,6 @@
 FxSort:
     @: items
     @: compare
-    required: items compare
     return: @
     sort:
         throws: FxCallFailure FxKernelFailure FxTypeToken ReceiverIndex SequenceElement SequenceSize
@@ -61,7 +60,6 @@ FxSort:
 FxUnique:
     @: items
     @: same 0
-    required: items
     return: @
     unique:
         throws: copy(@FxThrows\predicate) SequenceElement SequenceSize

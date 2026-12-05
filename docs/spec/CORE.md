@@ -270,7 +270,7 @@ The receiving declaration opts into dynamic lookup. An ordinary caller field nee
 
 For `dynamic: x`, `type` in the received `{type value}` gives the actual type. Translation rejects a use if its required `satisfies` is known to return `0`. The interpreter checks the reached operation against the actual type. Native L3 checks any outstanding type requirement before that operation. Native L2 uses the type information it needs without a mandatory check at every use. [Computed type and admission](LMX_semantics.en.md#dynamic-binding).
 
-An own place uses explicit actual, then its own value/default, then permitted dynamic filling, then ordinary uninitialized-state checks. Filling an own typed or computed-type place does not make it an alias. A visible dynamic declaration in a more distant lexical ancestor can describe an external name, outside the current DATA/CODE: there the immediate caller place may be selected transparently, or retained fallback supplies its own working value. Moving that declaration into current DATA or CODE gives an own formal/local under the same rules. Dynamic lookup never extends a place's lifetime.
+An applicable active lexical DATA place is retained even when its source record has no initializer. For a new own place without that source, filling uses explicit actual, then its own data/default, then permitted dynamic filling, then ordinary uninitialized-state checks if every admitted source is absent. Filling an own typed or computed-type place does not make it an alias. A visible dynamic declaration in a more distant lexical ancestor can describe an external name, outside the current DATA/CODE: there the immediate caller place may be selected transparently, or retained fallback supplies its own working value. Moving that declaration into current DATA or CODE gives an own formal/local under the same rules. Dynamic lookup never extends a place's lifetime.
 
 Explicit arguments, lexical access, node and graph paths retain their contracts. The original `dynamic` receiver stays in the clean graph; a physical path through its record is `S\dynamic\x`. There is no separate source export flag or second graph of permission flags. Source `dynamic` permits direct dynamic writes only; it does not filter ordinary dynamic reads or own-place filling. New inner declarations determine their own receiving policy; permission does not spread by spelling or by copying a value. Native and interpreted execution must preserve these same choices.
 
@@ -285,12 +285,7 @@ An early use before a later own declaration can resolve through the ordinary
 outer context. A pre-scan of future declarations must not suppress that use.
 After the inner scope ends, the previous outer binding is visible again.
 
-For the [control example of declaration levels](LMX_semantics.en.md#inline-declaration-control), a new no-RHS inner local is `uninit:int`:
-an inline scope creates a distinct declared place but no new callable caller.
-The current activation's outer x = 5 is therefore not a new autofill source,
-and the stated actual caller has no x. A reached required check refuses this
-absence; merely declaring the place does not synthesize 0 or copy 5. The outer
-place remains unchanged. See [the derivation](REVIEW_NOTES.md#open-questions).
+The [negative declaration control](LMX_semantics.en.md#inline-declaration-control) declares `missing` without an actual, initializer, or available lexical/caller source. Ordinary int admission rejects `uninit:int` when that value is consumed. The positive frame-value control keeps a source-graph declaration uninitialized while its active lexical DATA place supplies a value without an actual. An empty graph record does not cancel that binding.
 
 ## 4. Declaration, assignment, call, and admission
 

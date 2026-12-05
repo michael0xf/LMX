@@ -1,0 +1,38 @@
+# Ordinary descriptor construction, not materialisation of a C function pointer.
+# BridgeLower admits the exact selected typedef, native owner and operation.
+BridgeCallbackCellMake:
+    @BridgeAbi\Type: nativeType
+    @BridgeData\ScalarCell: cell
+    []char: direction
+    required: nativeType cell direction
+    return: @BridgeAbi\Pointer
+    make:
+        throws: BridgeAbiError
+        if: direction != "in" && direction != "out" && direction != "inout"
+            throw: BridgeAbiError(4; "Expected in, out or inout callback cell")
+        if: direction != "in" && cell\writable != 1
+            throw: BridgeAbiError(4; "Callback output cell is not writable")
+        @: result (merge(@BridgeAbi\Pointer; ()))
+        result\nativeType := nativeType
+        result\target := cell
+        sys\resize(result\direction; length(direction))
+        result\direction := direction
+        return: result
+
+# elements.array retains the caller's actual storage; it is not deep-copied.
+# NativeArray admission checks the function-pointer element ABI, dimensions,
+# parameter adjustment, direction, alias policy and individual owners.
+BridgeCallbackArrayMake:
+    @BridgeAbi\Type: nativeType
+    @BridgeData\Tensor: elements
+    required: nativeType elements
+    return: @BridgeAbi\NativeArray
+    make:
+        @: result (merge(@BridgeAbi\NativeArray; ()))
+        result\nativeType := nativeType
+        result\elements := elements
+        return: result
+
+BridgeCallbackStorageSignatures:
+    Cell :: BridgeCallbackCellMake
+    Array :: BridgeCallbackArrayMake

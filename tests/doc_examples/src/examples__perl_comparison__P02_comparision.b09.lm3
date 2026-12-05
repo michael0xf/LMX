@@ -1,0 +1,8 @@
+Example:
+    []int: items
+    return: @
+    run:
+        throws: copy(@compress\throws) copy(@FxSum\sum\throws)
+        @: accepted compress(items, (items >= 0) * (items % 2 = 0))
+        @: total FxSum\sum(accepted)
+        return: (accepted, \total)

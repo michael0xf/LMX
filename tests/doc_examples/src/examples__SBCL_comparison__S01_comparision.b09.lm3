@@ -1,0 +1,10 @@
+Example:
+    []int: items
+    int: gain
+    int: offset
+    return: @
+    run:
+        throws: copy(@FxSum\sum\throws)
+        []int: calibrated items * gain + offset
+        @: total FxSum\sum(calibrated)
+        return: (calibrated, \total)

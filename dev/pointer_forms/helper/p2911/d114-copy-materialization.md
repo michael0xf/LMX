@@ -81,3 +81,30 @@ the call in the dump; the answer codes reproduce on s5-25 and s5-26 unchanged) a
 plain DATA record with a literal stays as today; (c) the copied method reads the ORIGINAL
 DATA (a write through the original, then the read through the copy supplies the required
 actual) and the copy's call without the actual refuses 5.
+
+## The merge head at the opening (the open item of D-114)
+
+patches/d114c-kernel.patch -- two edits in lmx_graph_slot_materialize against 8ff7576da.
+The chain: Merged\read(...) -> the head atom -> lmx_graph_step_in (:5521) ->
+lmx_graph_slot_materialize (:3945) -> declaration_parts -> the ready-value rule in
+coder's form (`&& composition_field != 1`): the merge head = 2, computed -> return 0,
+nothing opened -> the unopened record -> step_slot finds no read -> 3. The patch: the
+rule now excepts both composition heads (`= 0`), and the else branch wires the merge
+head to the received-data route's own executor lmx_graph_eval_merge (:2071), whose
+callee is read to its last line: composition_value (:16360) streams the sources,
+refuses fewer than two with 5 (the arity rule), and merge_values writes the merged
+group record into out -- the same contract as copy_group. The record opens with the
+merged group as its value; Merged\read resolves through the mapped copied method
+with its mapped copied DATA (L1 copy-merge: a write through the original is NOT seen
+through the merged copy -- the opposite of copy). git apply --check and l2_check ok
+(the s5-23 frontend), verified.
+
+The probe pair: (a) the site probe -- Merged\read() today 3; after the patch the
+method answers per the MERGED data taken at the opening: a write through the original
+before the opening is seen (the copy is made at the opening), a write after it is not;
+(b) the controls -- the copy pair's answers unchanged (copy shares the slots: the
+write through the original IS seen through the copy), and merge_arguments' merge-source
+rows: today red ans3, after the patch the by-rule answer named in the table before the
+run -- the merge composes at the opening, so the row's merge-source statement stops
+refusing and the row's later answer stands or refuses by its own rule; the code is
+read off the candidate run and marked, not guessed.

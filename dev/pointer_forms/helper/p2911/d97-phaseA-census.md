@@ -33,3 +33,30 @@ not applied; the callee read to its last line), the patch comes after that read.
 next working session starts there: the chain's last line names the branch that takes
 the new form's fields, then the diff, the pair (d97-pair/ per the contract), the
 l2_checks and the scratch frontend.
+
+## The machine-cast chain read to its last line (the same session, continued)
+
+The P0 route of the ordinary translation: the cast frame -> lm_compiler_primary_role (resolve,
+head-based, role 1) -> lm_compiler_check_primary_value (emit :8970-ish; the refusal text
+lives at emit :8975) -> lm_compiler_primary_cast_value (resolve :4637-4649) -- THE DEFECT
+SITE. It takes the type as ONE value span (cast_resolve(span_node(values, 0), ...)) and
+requires values\count = 1: the prefix forms (@T = the atoms @ and T, [N]T, @@T) give
+several spans -> return 1 -> the refusal. The reader itself, lm_compiler_cast_resolve
+(selfbuild copy l2_frontend_types.lm2:1461; the s5 effective source = the resolve module),
+is NODE-based: contract_type/contract_leaf give the leaf, depth and qualified of one
+written form; a cursor walk over the spans is the missing piece.
+
+The diff shape for the next session: (1) a span cursor helper naming how many spans the
+type form takes (1 word/door; 2 @T, []T; 3 @@T, [N]T; the group of one unwraps), shared
+by primary_cast_value, the graph_expr rewrite and the walk helpers
+(graph.lm2 :597/:625/:704/:792 -- their cast field-1 assumption breaks for the prefix
+forms, as the review said); (2) the graph_expr branch :984-1007 replaced by the cursor
+reading on the graph records; (3) the machine-cast chain keeps its role dispatch
+(head-based) and gains the span walk in primary_cast_value. The pair rows and today's
+verbatim answers (l2_check_fe on s5-23): row1 cast: int 1 = ok; row3 cast: @T x =
+unsupported cast contract; row4 cast: [2]int a = unsupported cast contract; row5
+cast: (@int) p = a reference where a number is asked; row6 cast: (@) x = a reference
+where a number is asked; row2 cast: c.Lmx p and row7 cast: int (a + b) = a machine
+function reads a name of its unit (the library context -- the probes need the machine
+context fix, next session). The probe units: dev/pointer_forms/coder/p2911/d97-pair/
+row1..row7.lm2.

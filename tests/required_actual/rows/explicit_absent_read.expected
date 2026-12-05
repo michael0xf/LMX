@@ -1,0 +1,134 @@
+L2:
+    Observed:
+        int: entered 0
+    end: Observed
+    RequiredData:
+        int: value 9
+        required: value
+        return: int
+        read:
+            :=: (Observed \ entered) ((Observed \ entered) + 1)
+            return: value
+        end: read
+    end: RequiredData
+    RequiredInline:
+        required:
+            int: value 9
+        end: required
+        return: int
+        read:
+            :=: (Observed \ entered) ((Observed \ entered) + 1)
+            return: value
+        end: read
+    end: RequiredInline
+    RequiredCode:
+        int: value 9
+        return: int
+        read:
+            required: value
+            :=: (Observed \ entered) ((Observed \ entered) + 1)
+            return: value
+        end: read
+        retained:
+            int: first RequiredCode\read((:= value 17))
+            return: RequiredCode\read()
+        end: retained
+    end: RequiredCode
+    CopiedMethods: (copy RequiredCode)
+    RequiredRecursive:
+        int: value
+        return: int
+        missing:
+            required: value
+            :=: (Observed \ entered) ((Observed \ entered) + 1)
+            if: (value > 0) ((return RequiredRecursive\missing()))
+            return: value
+        end: missing
+        supplied:
+            required: value
+            :=: (Observed \ entered) ((Observed \ entered) + 1)
+            if: (value > 0) ((return RequiredRecursive\supplied((:= value (value - 1)))))
+            return: value
+        end: supplied
+    end: RequiredRecursive
+    RequiredPointer:
+        @: pointer
+        return: @
+        read:
+            required: pointer
+            return: pointer
+        end: read
+    end: RequiredPointer
+    OrdinaryLexical:
+        int: value
+        return: int
+        read:
+            return: value
+        end: read
+        retained:
+            int: first OrdinaryLexical\read((:= value 17))
+            return: OrdinaryLexical\read()
+        end: retained
+    end: OrdinaryLexical
+    RequiredCases:
+        return: int
+        explicit_positional:
+            return: RequiredData\read(7)
+        end: explicit_positional
+        explicit_named:
+            return: RequiredData\read((:= value 8))
+        end: explicit_named
+        explicit_expression:
+            int: source 20
+            return: RequiredCode\read((:= value (source + 22)))
+        end: explicit_expression
+        explicit_copy:
+            return: CopiedMethods\read((:= value 43))
+        end: explicit_copy
+        inline_override:
+            return: RequiredInline\read((:= value 44))
+        end: inline_override
+        data_default_missing:
+            return: RequiredData\read()
+        end: data_default_missing
+        inline_default_missing:
+            return: RequiredInline\read()
+        end: inline_default_missing
+        code_default_missing:
+            return: RequiredCode\read()
+        end: code_default_missing
+        caller_visible_missing:
+            int: value 21
+            return: RequiredCode\read()
+        end: caller_visible_missing
+        retained_missing:
+            return: RequiredCode\retained()
+        end: retained_missing
+        recursive_missing:
+            return: RequiredRecursive\missing((:= value 1))
+        end: recursive_missing
+        recursive_supplied:
+            return: RequiredRecursive\supplied((:= value 3))
+        end: recursive_supplied
+        ordinary_lexical_retained:
+            return: OrdinaryLexical\retained()
+        end: ordinary_lexical_retained
+        explicit_absent_read:
+            int: missing
+            return: RequiredCode\read((:= value missing))
+        end: explicit_absent_read
+        explicit_wrong_type:
+            return: RequiredData\read((:= value ((int member 1))))
+        end: explicit_wrong_type
+    end: RequiredCases
+    RequiredPointerCases:
+        return: @
+        explicit_null:
+            return: RequiredPointer\read((:= pointer 0))
+        end: explicit_null
+    end: RequiredPointerCases
+    Seen:
+        int: value -1
+    end: Seen
+    Wrap: (five (:= (Seen \ value) RequiredCases\explicit_absent_read()))
+end: L2

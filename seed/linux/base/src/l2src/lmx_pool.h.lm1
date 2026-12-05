@@ -4,7 +4,7 @@ predef: "l2src/lmx_arena.h.lm1"
 include: "<stdlib.h>" "<limits.h>"
 
 include: "<stdint.h>"
-type: L2SB9F51C5AE9F85F17_unsigned_20long_20long unsigned long long
+type: L2S56A4181E803A1F3F_unsigned_20long_20long unsigned long long
 prototype:
     fn: lmx_chunk_cells (@: LmxChunk l2_p0_0_chunk; size_t: l2_p0_1_stride) size_t
     fn: lmx_chunk_room (@: LmxChunk l2_p1_0_chunk; size_t: l2_p1_1_stride) size_t

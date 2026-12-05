@@ -29,6 +29,8 @@ int lmx_call0(LmxArena * arena, Lmx * callable, int * value);
 int lmx_call_prim(LmxArena * arena, Lmx * code, Lmx * data, void ** refs, size_t nargs, void * dest, void ** out);
 int lmx_call_prim_values(LmxArena * arena, Lmx * code, Lmx * data, void ** refs, size_t nargs, void * dest, void ** out, LmxWalkValue * lmx_input_values, LmxWalkValue * lmx_result_context);
 int lmx_call_prim_values_origins(LmxArena * arena, Lmx * code, Lmx * data, void ** refs, size_t nargs, void * dest, void ** out, LmxWalkValue * lmx_input_values, LmxWalkValue * lmx_result_context, void ** origins, int * private_flags, size_t origin_count);
+int lmx_call_prim_values_origins_variant(LmxArena * arena, Lmx * code, Lmx * data, void ** refs, size_t nargs, void * dest, void ** out, LmxWalkValue * lmx_input_values, LmxWalkValue * lmx_result_context, void ** origins, int * private_flags, size_t origin_count, Lmx * variant);
+int lmx_call_unary_admission(LmxArena * arena, Lmx * code);
 int lmx_activation_push(LmxArena * arena, LmxActivation * record, int kind, Lmx * code, void ** refs, void * values, size_t width, void * frame);
 void lmx_activation_pop(LmxArena * arena, LmxActivation * record);
 LmxActivation * lmx_activation_stand(LmxActivation * record);

@@ -8,8 +8,8 @@ predef: "l2src/l2_frontend_views.h.lm1"
 include: "<stddef.h>" "<stdio.h>" "<stdlib.h>" "<string.h>" "<limits.h>"
 
 include: "<stdint.h>"
-type: L2S9360A05F7C0CD10F_unsigned_20char unsigned char
-type: L2S9360A05F7C0CD10F_unsigned_20long_20long unsigned long long
+type: L2S2606504B62E9FEE7_unsigned_20char unsigned char
+type: L2S2606504B62E9FEE7_unsigned_20long_20long unsigned long long
 prototype:
     fn: lm_compiler_node_file (const: @(char l2_p0_0_path); const: @(LmP0Node l2_p0_1_source_node)) const: @(char)
     fn: lm_compiler_vis_ok (const: @(LmP0Node l2_p2_0_at)) int

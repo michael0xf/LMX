@@ -123,6 +123,8 @@ int lmx_implements_receive_cell(LmxArena * arena, void * cell, void * value);
 int lmx_implements_call_places_open(LmxArena * arena, Lmx * code, Lmx * data, LmxCallPlaces * scope, int * answer);
 void lmx_implements_call_places_close(LmxArena * arena, LmxCallPlaces * scope);
 int lmx_implements_unary_admission(LmxArena * arena, Lmx * code);
+int lmx_implements_call_places_open_spec(LmxArena * arena, Lmx * code, Lmx * data, size_t * spec, LmxCallPlaces * scope, int * answer);
+int lmx_implements_unary_admission_spec(LmxArena * arena, Lmx * code, size_t * spec);
 int lmx_implements_places(LmxArena * arena, Lmx * data, char * tokens, size_t * table, size_t * out);
 LmxImplEntry * lmx_implements_find(LmxArena * arena, Lmx * value, Lmx * req);
 int lmx_implements_identity(LmxArena * arena, Lmx * value, void * layout);

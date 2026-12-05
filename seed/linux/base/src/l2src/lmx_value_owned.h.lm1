@@ -7,7 +7,7 @@ predef: "l2src/lmx_arena_refs.h.lm1"
 include: "<stdlib.h>" "<stdio.h>"
 
 include: "<stdint.h>"
-type: L2S5881E77BD46E2323_unsigned_20long_20long unsigned long long
+type: L2S42A130A7A00028FB_unsigned_20long_20long unsigned long long
 prototype:
     sub: lmx_value_context_copy (@: LmxWalkValue l2_p0_0_out; @: LmxWalkValue l2_p0_1_source)
     fn: lmx_value_loaded_context (@: LmxWalkValue l2_p1_0_context; @: void l2_p1_1_raw) @: LmxWalkValue

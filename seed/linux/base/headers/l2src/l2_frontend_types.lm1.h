@@ -15,8 +15,8 @@
 #include <string.h>
 #include <limits.h>
 #include <stdint.h>
-typedef unsigned char L2SE6F43E95F9A9A2B9_unsigned_20char;
-typedef unsigned long long L2SE6F43E95F9A9A2B9_unsigned_20long_20long;
+typedef unsigned char L2SF10039A1FCE63C91_unsigned_20char;
+typedef unsigned long long L2SF10039A1FCE63C91_unsigned_20long_20long;
 
 int lm_compiler_error(const char * l2_p0_0_path, const LmP0Node * l2_p0_1_source_node, const char * l2_p0_2_msg);
 size_t lm_compiler_slot_off(int l2_p2_0_mi, int l2_p2_1_si);

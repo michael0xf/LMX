@@ -7,7 +7,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
-typedef unsigned long long L2S988048112AA3347A_unsigned_20long_20long;
+typedef unsigned long long L2S1B7D4535BC9C88A2_unsigned_20long_20long;
 
 int lm_own_should_fail(void);
 void * lm_own_new_zero(size_t l2_p1_0_size);

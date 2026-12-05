@@ -9,7 +9,7 @@
 #include <stdio.h>
 #include <limits.h>
 #include <stdint.h>
-typedef unsigned long long L2SF712F0F60358462F_unsigned_20long_20long;
+typedef unsigned long long L2SB253213A221FB657_unsigned_20long_20long;
 
 int lm_compiler_consumer_call_note(L2PathFact * l2_p1_0_fact, const LmP0Node * l2_p1_1_source_node, int l2_p1_2_method, int l2_p1_3_signature, int l2_p1_4_formal, int l2_p1_5_frozen, int * l2_p1_6_changed);
 int lm_compiler_consumer_calls_release(L2ConsumerCallUse * l2_p2_0_first);

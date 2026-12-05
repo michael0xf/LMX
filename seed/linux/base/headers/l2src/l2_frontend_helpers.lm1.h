@@ -11,8 +11,8 @@
 #include <string.h>
 #include <limits.h>
 #include <stdint.h>
-typedef unsigned long long L2S7CFFAFBD943454A5_unsigned_20long_20long;
-typedef long long L2S7CFFAFBD943454A5_long_20long;
+typedef unsigned long long L2S0FA55FA97B11827D_unsigned_20long_20long;
+typedef long long L2S0FA55FA97B11827D_long_20long;
 
 int lm_compiler_text_eq(const LmP0Text * l2_p0_0_text, const char * l2_p0_1_s);
 int lm_compiler_ignored(const LmP0Node * l2_p1_0_source_node);
@@ -31,7 +31,7 @@ int lm_compiler_count_active(const LmP0Structure * l2_p13_0_body);
 LmP0Structure * lm_compiler_description_body(LmP0Structure * l2_p14_0_body);
 int lm_compiler_digits(const LmP0Text * l2_p15_0_text);
 int lm_compiler_num(const LmP0Text * l2_p16_0_text);
-int lm_compiler_num_value_span(const LmP0Text * l2_p17_0_text, size_t l2_p17_1_start, size_t l2_p17_2_stop, L2S7CFFAFBD943454A5_unsigned_20long_20long * l2_p17_3_out);
+int lm_compiler_num_value_span(const LmP0Text * l2_p17_0_text, size_t l2_p17_1_start, size_t l2_p17_2_stop, L2S0FA55FA97B11827D_unsigned_20long_20long * l2_p17_3_out);
 int lm_compiler_num_value(const LmP0Text * l2_p18_0_text, size_t * l2_p18_1_out);
 int lm_compiler_octal_digits(const LmP0Text * l2_p19_0_text);
 int lm_compiler_signed_num(const LmP0Text * l2_p20_0_text);
@@ -76,8 +76,8 @@ int lm_compiler_unit_word(const LmP0Text * l2_p59_0_t);
 int lm_compiler_exact_ident(const LmP0Text * l2_p60_0_t, LmP0Text * l2_p60_1_out);
 int lm_compiler_bind_spelling(const LmP0Text * l2_p61_0_t);
 const LmP0Node * lm_compiler_bind_at(const LmP0Node * l2_p62_0_at, const LmP0Text * l2_p62_1_t);
-int lm_compiler_type_constant_body(const LmP0Structure * l2_p68_0_body, L2S7CFFAFBD943454A5_long_20long * l2_p68_1_out);
-int lm_compiler_type_constant(const LmP0Node * l2_p69_0_region, L2S7CFFAFBD943454A5_long_20long * l2_p69_1_out);
+int lm_compiler_type_constant_body(const LmP0Structure * l2_p68_0_body, L2S0FA55FA97B11827D_long_20long * l2_p68_1_out);
+int lm_compiler_type_constant(const LmP0Node * l2_p69_0_region, L2S0FA55FA97B11827D_long_20long * l2_p69_1_out);
 int lm_compiler_type_sizes(const LmP0Node * l2_p70_0_region, size_t * l2_p70_1_sizes, size_t * l2_p70_2_count);
 char * lm_compiler_counted_reason(const LmP0Node * l2_p73_0_source_node);
 int lm_compiler_address_depth(const LmP0Text * l2_p74_0_head);
@@ -255,7 +255,7 @@ const char * lm_compiler_tramp_store(int l2_p245_0_cls);
 void lm_compiler_rw_name(int l2_p246_0_t, char * l2_p246_1_dest);
 int lm_compiler_rw_num_ty(int l2_p247_0_ty);
 int lm_compiler_rw_numeric_declaration(const L2Declaration * l2_p248_0_declaration);
-int lm_compiler_rw_num_lit(const LmP0Text * l2_p249_0_t, int * l2_p249_1_neg, L2S7CFFAFBD943454A5_unsigned_20long_20long * l2_p249_2_mag, int * l2_p249_3_usuf);
+int lm_compiler_rw_num_lit(const LmP0Text * l2_p249_0_t, int * l2_p249_1_neg, L2S0FA55FA97B11827D_unsigned_20long_20long * l2_p249_2_mag, int * l2_p249_3_usuf);
 int lm_compiler_rw_char_lit(const LmP0Text * l2_p250_0_t, int * l2_p250_1_value);
 int lm_compiler_rw_split(L2ValueSpan * l2_p251_0_tok, int l2_p251_1_lo, int l2_p251_2_hi);
 int lm_compiler_rw_unify(int l2_p252_0_a, int l2_p252_1_b);

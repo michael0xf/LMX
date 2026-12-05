@@ -22,8 +22,8 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <stdint.h>
-typedef unsigned long long L2S5A300EC9C7F029DA_unsigned_20long_20long;
-typedef unsigned char L2S5A300EC9C7F029DA_unsigned_20char;
+typedef unsigned long long L2S15703F0DE6B79A02_unsigned_20long_20long;
+typedef unsigned char L2S15703F0DE6B79A02_unsigned_20char;
 
 int lm_compiler_check_ret_tr(int l2_p42_0_mi, const char * l2_p42_1_path, const LmP0Structure * l2_p42_2_body, const LmP0Node * l2_p42_3_at);
 int lm_compiler_make_entry(const char * l2_p43_0_path);
@@ -131,7 +131,7 @@ int lm_compiler_rw_host_put(int l2_p168_0_into, int l2_p168_1_oi, LmP0Field * l2
 int lm_compiler_rw_host_carry(int l2_p169_0_into, int l2_p169_1_oi, int * l2_p169_2_out);
 int lm_compiler_rw_carry(int l2_p170_0_into, int l2_p170_1_oi, int * l2_p170_2_out);
 int lm_compiler_rw_carry_work(int l2_p171_0_into, int l2_p171_1_oi, int * l2_p171_2_out);
-int lm_compiler_rw_tlit(const LmP0Node * l2_p172_0_source_node, int l2_p172_1_parent, int l2_p172_2_ty, int l2_p172_3_neg, L2S5A300EC9C7F029DA_unsigned_20long_20long l2_p172_4_mag, int l2_p172_5_usuf, int * l2_p172_6_out);
+int lm_compiler_rw_tlit(const LmP0Node * l2_p172_0_source_node, int l2_p172_1_parent, int l2_p172_2_ty, int l2_p172_3_neg, L2S15703F0DE6B79A02_unsigned_20long_20long l2_p172_4_mag, int l2_p172_5_usuf, int * l2_p172_6_out);
 int lm_compiler_check_primary_value(L2ValueSpan * l2_p173_0_value, int l2_p173_1_mi, const char * l2_p173_2_path);
 int lm_compiler_check_machine_actuals(L2ValueSpan * l2_p174_0_value, int l2_p174_1_mi, const char * l2_p174_2_path);
 int lm_compiler_rw_primary_value(L2ValueSpan * l2_p175_0_value, int l2_p175_1_parent, int * l2_p175_2_out);

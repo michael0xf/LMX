@@ -5,7 +5,7 @@ predef: "l2src/l2_frontend_helpers.h.lm1"
 include: "<stddef.h>" "<stdint.h>" "<stdio.h>" "<stdlib.h>" "<string.h>" "<limits.h>"
 
 include: "<stdint.h>"
-type: L2S1ED1730D4D24A455_unsigned_20long_20long unsigned long long
+type: L2S28DD6E1950613E2D_unsigned_20long_20long unsigned long long
 prototype:
     fn: lm_compiler_xmalloc (size_t: l2_p0_0_n) @: void
     fn: lm_compiler_xfree (@: void l2_p1_0_p) int

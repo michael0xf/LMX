@@ -3,7 +3,7 @@ include: "<stddef.h>"
 predef: "l2src/lmx_arena.h.lm1"
 
 include: "<stdint.h>"
-type: L2S16E4E0296196E4E6_unsigned_20long_20long unsigned long long
+type: L2SCE2D8B8D86AB110E_unsigned_20long_20long unsigned long long
 prototype:
     fn: lmx_l3_type (@: LmxArena l2_p0_0_arena; @: void l2_p0_1_address) int
     fn: lmx_check_index (@: Lmx l2_p1_0_lmx; int: l2_p1_1_index) int

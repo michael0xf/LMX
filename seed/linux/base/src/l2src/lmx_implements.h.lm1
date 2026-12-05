@@ -325,6 +325,8 @@ prototype:
     fn: lmx_implements_call_places_open (@: LmxArena arena; @: Lmx code; @: Lmx data; @: LmxCallPlaces scope; @: int answer) int
     sub: lmx_implements_call_places_close (@: LmxArena arena; @: LmxCallPlaces scope)
     fn: lmx_implements_unary_admission (@: LmxArena arena; @: Lmx code) int
+    fn: lmx_implements_call_places_open_spec (@: LmxArena arena; @: Lmx code; @: Lmx data; @: size_t spec; @: LmxCallPlaces scope; @: int answer) int
+    fn: lmx_implements_unary_admission_spec (@: LmxArena arena; @: Lmx code; @: size_t spec) int
     fn: lmx_implements_places (@: LmxArena arena; @: Lmx data; @: char tokens; @: size_t table; @: size_t out) int
     fn: lmx_implements_find (@: LmxArena arena; @: Lmx value; @: Lmx req) @: LmxImplEntry
     # 1 when a completed reception proved value identical, by position, with the declaration whose own

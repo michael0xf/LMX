@@ -11,7 +11,7 @@ predef: "l2src/lmx_graph_copy_owned.h.lm1"
 include: "<limits.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
 
 include: "<stdint.h>"
-type: L2SF37BF89A06635517_unsigned_20long_20long unsigned long long
+type: L2SB6ACF63ED4BA593F_unsigned_20long_20long unsigned long long
 prototype:
     fn: lm_graph_build_root (@: LmxGraph l2_p77_0_g; @: LmP0Document l2_p77_1_doc; int: l2_p77_2_level2; @@: Lmx l2_p77_3_out) int
     fn: lm_graph_build_file (@: LmxGraph l2_p78_0_g; const: @(char l2_p78_1_path); @@: Lmx l2_p78_2_out) int

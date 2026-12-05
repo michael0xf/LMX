@@ -473,6 +473,8 @@ prototype:
     fn: lm_p0_trailer_body (const: @(LmP0Trailer trailer)) const: @: LmP0Structure
     fn: lm_p0_node_kind_class_name (LmP0NodeKind: kind) const: @: char
     fn: lm_p0_dump_alloc (const: @(LmP0Document document)) @: char
+    fn: lm_p0_dump_alloc_struct (const: @(LmP0Document document)) @: LmP0Dump
+    sub: lm_p0_dump_free_struct (@: LmP0Dump dump)
     fn: lm_p0_free (@: void ptr) void
 end: prototype
 struct: LmP0DumpScratch

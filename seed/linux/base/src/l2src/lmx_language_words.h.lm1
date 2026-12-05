@@ -3,7 +3,7 @@ include: "<stddef.h>"
 include: "<string.h>"
 
 include: "<stdint.h>"
-type: L2S4D7131F46B54F41D_unsigned_20long_20long unsigned long long
+type: L2S2A4D65D8D116D045_unsigned_20long_20long unsigned long long
 prototype:
     fn: lmx_language_declaring_words () const: @(char)
     fn: lmx_language_receiver_words () const: @(char)

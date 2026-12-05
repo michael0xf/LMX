@@ -14,7 +14,11 @@ set -u
 LABEL=$1; PART=$2; NAME=$3
 FLOOR_MB=2500
 R=${4:-C:/Nyasha_Planet/LMX}
-PY=$(command -v python3 || command -v python) || { echo "PART-REFUSED: no python"; exit 5; }
+PY=
+for _c in python3 python; do
+  if command -v "$_c" >/dev/null 2>&1 && "$_c" -I -B -c pass >/dev/null 2>&1; then PY=$(command -v "$_c"); break; fi
+done
+[ -n "$PY" ] || { echo "PART-REFUSED: no python"; exit 5; }
 free_mem() {
   if [ -r /proc/meminfo ]; then awk '/MemAvailable:/ {printf "%d", $2/1024}' /proc/meminfo; else
     powershell -NoProfile -Command "[math]::Round((Get-CimInstance Win32_OperatingSystem).FreeVirtualMemory/1024)" | tr -d '\r'

@@ -16,7 +16,11 @@ case "$(uname -s 2>/dev/null)" in
     LW_GUARD="powershell -NoProfile -ExecutionPolicy Bypass -File $R/dev/acceptance/guarded_build.ps1" ;;
   *)
     LW_HOST=linux
-    PYBIN=$(command -v python3 || command -v python)
+    PYBIN=
+    for _c in python3 python; do
+      if command -v "$_c" >/dev/null 2>&1 && "$_c" -I -B -c pass >/dev/null 2>&1; then PYBIN=$(command -v "$_c"); break; fi
+    done
+    [ -n "$PYBIN" ] || { echo "no working python" >&2; exit 6; }
     LW_GUARD="bash $R/dev/acceptance/guarded_build.sh" ;;
 esac
 unset _lw_here

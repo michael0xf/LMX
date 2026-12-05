@@ -373,7 +373,7 @@ CODE после выхода. При пропуске промежуточног
    `linux-s5-21`** ([свидетельство](steps/witnesses/wsl-acceptance-20261204/README.md), часть 8). Ждут записи: набор
    парсера, граф-тесты стадии, контроли, `tests/required_actual` и широкий набор. Канонический двойник строки эмиттера
    (`selfbuild/src/l2src/l2_graph_tool.lm2`) поправлен той же правкой со своей строкой якоря (`f425c5399`).
-   **Дополнение** (coder, 18:40; [К37](LMX_blog/q/coder-self-answers-20261205.md)). Батарея helper на `linux-s5-21`
+   **Дополнение** (coder, 17:55; [К37](LMX_blog/q/coder-self-answers-20261205.md)). Батарея helper на `linux-s5-21`
    (`dev/pointer_forms/helper/p2911/battery-s521/`) и чтение coder на `linux-s5-23`. Набор парсера: 556 случаев, девять известных
    отказов Linux ([D-111](steps/defects.md#suite-output-content-cr-d111-20261205)) — согласовано. Разбор P0 против `linux-s5-17`:
    1479 ответов, различий 0. Широкий набор `linux-s5-23` против `linux-s5-17`: 665 строк, 655 одинаковы, изменились 10 — все

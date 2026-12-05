@@ -84,7 +84,7 @@ fn: lm_compiler_decode_triple_body (const: (c.LmP0Text@: t); char@@: outp; size_
             while: i + run < n && t\data[nfen + i + run] = qch
                 run := run + 1U
             emitn := run
-            if: run >= 4U
+            if: run > nfen
                 emitn := run - 1U
             k := 0U
             while: k < emitn

@@ -59,14 +59,25 @@ fn: lm_p0_is_quoted_token_boundary (char: value) int
     return: lm_p0_is_field_space(value) || lm_p0_is_field_separator(value) || value = 40 || value = 41 || value = 35
 end: lm_p0_is_quoted_token_boundary
 
+# The length of the opening series of a raw string at index: the whole run of one quote character (34 or 39),
+# three or longer -- any length; the run is not split, it is read whole, and the length boundary is checked
+# where the diagnostic is set (the refusal of a series past the fence bound), not here. 0 when no raw string
+# opens here (a shorter series) or too few bytes for the minimum.
 fn: lm_p0_starts_python_string (const: (char@: text); size_t: byte_count; size_t: index) int
     char: quote 0
+    size_t: run
     if: index + 2U >= byte_count
         return: 0
     quote := text[index]
     if: quote != 34 && quote != 39
         return: 0
-    return: text[index + 1U] = quote && text[index + 2U] = quote
+    run := 0U
+    while: ((index + run) < byte_count) && (text[(index + run)] = quote)
+        run := run + 1U
+    ---
+    if: run < 3U
+        return: 0
+    return: (cast: (int) run)
 end: lm_p0_starts_python_string
 
 fn: lm_p0_is_decimal_digit (char: value) int

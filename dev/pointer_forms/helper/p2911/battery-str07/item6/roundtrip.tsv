@@ -1,0 +1,24 @@
+case	class	rc1	rc2	src_eq_print1	print1_eq_print2	nodes_eq	rc_nodes	sha	err1	err2
+quotes_81_double_refused.lmx	REFUSED	1							P0 parse error 18 at 1:6: missing separator after quoted token	
+quotes_81_single_refused.lmx	REFUSED	1							P0 parse error 18 at 1:6: missing separator after quoted token	
+quotes_adjacent_separate.lmx	REPARSE_REFUSED	0	1	0	0	0	0/1	a6121d71da10		P0 parse error 18 at 2:14: missing separator before quoted token
+quotes_backslash.lmx	REPARSE_REFUSED	0	1	0	0	0	0/1	a442abc93186		P0 parse error 18 at 2:14: missing separator before quoted token
+quotes_block_n3.lmx	REPARSE_REFUSED	0	1	0	0	0	0/1	0612d98c9a88		P0 parse error 18 at 2:14: missing separator before quoted token
+quotes_block_n4.lmx	REPARSE_REFUSED	0	1	0	0	0	0/1	b396cd9d67b0		P0 parse error 18 at 2:14: missing separator before quoted token
+quotes_block_n80.lmx	REPARSE_REFUSED	0	1	0	0	0	0/1	2f1ee0cd5a56		P0 parse error 18 at 2:14: missing separator before quoted token
+quotes_dash_81_refused.lmx	REFUSED	1							P0 parse error 25 at 2:1: dash delimiter fence length exceeds 80 characters	
+quotes_dash_lengths.lmx	REPARSE_REFUSED	0	1	0	0	0	0/1	adfb3ee0306d		P0 parse error 18 at 2:14: missing separator before quoted token
+quotes_field_and_nested.lmx	REPARSE_REFUSED	0	1	0	0	0	0/1	bc4800479c07		P0 parse error 18 at 2:14: missing separator before quoted token
+quotes_inner_n3.lmx	REPARSE_REFUSED	0	1	0	0	0	0/1	fe4378d8ee74		P0 parse error 18 at 2:14: missing separator before quoted token
+quotes_inner_n4.lmx	REPARSE_REFUSED	0	1	0	0	0	0/1	9dbd7d553c0d		P0 parse error 18 at 2:14: missing separator before quoted token
+quotes_inner_n80.lmx	REPARSE_REFUSED	0	1	0	0	0	0/1	f2476ba304d7		P0 parse error 18 at 2:14: missing separator before quoted token
+quotes_n3.lmx	REPARSE_REFUSED	0	1	0	0	0	0/1	71f394f5efc5		P0 parse error 18 at 2:14: missing separator before quoted token
+quotes_n4.lmx	REPARSE_REFUSED	0	1	0	0	0	0/1	32ab30b36819		P0 parse error 18 at 2:14: missing separator before quoted token
+quotes_n80.lmx	REPARSE_REFUSED	0	1	0	0	0	0/1	c4cadae19c06		P0 parse error 18 at 2:14: missing separator before quoted token
+quotes_raw_n3.lmx	REPARSE_REFUSED	0	1	0	0	0	0/1	2f9cfbdc067a		P0 parse error 18 at 2:14: missing separator before quoted token
+quotes_raw_n4.lmx	REPARSE_REFUSED	0	1	0	0	0	0/1	2f9cfbdc067a		P0 parse error 18 at 2:14: missing separator before quoted token
+quotes_raw_n80.lmx	REPARSE_REFUSED	0	1	0	0	0	0/1	2f9cfbdc067a		P0 parse error 18 at 2:14: missing separator before quoted token
+quotes_table_examples.lmx	REPARSE_REFUSED	0	1	0	0	0	0/1	1644a8fba7d6		P0 parse error 18 at 2:14: missing separator before quoted token
+quotes_unclosed_double_refused.lmx	REFUSED	1							P0 parse error 4 at 1:4: unterminated python-like string literal	
+quotes_unclosed_n80_refused.lmx	REFUSED	1							P0 parse error 4 at 1:4: unterminated python-like string literal	
+quotes_unclosed_single_refused.lmx	REFUSED	1							P0 parse error 4 at 1:4: unterminated python-like string literal	

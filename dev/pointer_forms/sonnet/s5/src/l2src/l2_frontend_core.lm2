@@ -3328,8 +3328,9 @@ fn: lm_compiler_table_call (const: (c.LmP0Node@: port_call); const: (char@: path
         tbx_arg_cell[0][tbx_n_cell[0]] := f\value
         tbx_name_cell[0][tbx_n_cell[0]] := 0
         if: w = 1 && f\value\kind = c.LM_P0_NODE_ATOM && f\value\as != 0
-            # The cell's text in memory of its own size: its bytes and the terminator; a triple-quoted cell is
-            # written as an L1 string, at most four bytes for each of its bytes (an escape) and its quotes.
+            # The cell's text in memory of its own size: its bytes and the terminator; a series-quoted cell
+            # (its opening series of N signs stays part of the atom) is written as an L1 string, at most four
+            # bytes for each of the atom's bytes (an escape) and its quotes.
             room := f\value\as\atom\length + 1U
             if: c.lm_compiler_triple_q((cast: (const: c.LmP0Text@) (f\value\as\atom))) != 0
                 if: c.lm_compiler_mul_ok((cast: (size_t) (f\value\as\atom\length)), 4U) = 0

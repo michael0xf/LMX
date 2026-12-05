@@ -1,0 +1,16 @@
+== item9_a
+GRAPH-CHECK interp /home/mtk/bat/item9/item9_a.lm3 FAIL (/home/mtk/bat/item9/item9_a-gc/interp.log)
+GRAPH-CHECK native /home/mtk/bat/item9/item9_a.lm3 FAIL (/home/mtk/bat/item9/item9_a-gc/native)
+GRAPH-CHECK forced /home/mtk/bat/item9/item9_a.lm3 FAIL (/home/mtk/bat/item9/item9_a-gc/forced)
+== item9_b
+GRAPH-CHECK interp /home/mtk/bat/item9/item9_b.lm3 FAIL (/home/mtk/bat/item9/item9_b-gc/interp.log)
+GRAPH-CHECK native /home/mtk/bat/item9/item9_b.lm3 FAIL (/home/mtk/bat/item9/item9_b-gc/native)
+GRAPH-CHECK forced /home/mtk/bat/item9/item9_b.lm3 FAIL (/home/mtk/bat/item9/item9_b-gc/forced)
+== item9_c
+GRAPH-CHECK interp /home/mtk/bat/item9/item9_c.lm3 FAIL (/home/mtk/bat/item9/item9_c-gc/interp.log)
+GRAPH-CHECK native /home/mtk/bat/item9/item9_c.lm3 FAIL (/home/mtk/bat/item9/item9_c-gc/native)
+GRAPH-CHECK forced /home/mtk/bat/item9/item9_c.lm3 FAIL (/home/mtk/bat/item9/item9_c-gc/forced)
+== item9_d
+GRAPH-CHECK interp /home/mtk/bat/item9/item9_d.lm3 FAIL (/home/mtk/bat/item9/item9_d-gc/interp.log)
+GRAPH-CHECK native /home/mtk/bat/item9/item9_d.lm3 FAIL (/home/mtk/bat/item9/item9_d-gc/native)
+GRAPH-CHECK forced /home/mtk/bat/item9/item9_d.lm3 FAIL (/home/mtk/bat/item9/item9_d-gc/forced)

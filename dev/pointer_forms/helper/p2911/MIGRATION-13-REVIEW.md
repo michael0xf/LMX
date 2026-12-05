@@ -7,7 +7,15 @@ untouched, and the amendment (the section at the end) moved the approved pins in
 only light single-row runs of ready binaries: the linux-s5-09 stage tool, the linux-str06 graph, and
 one observation on the Windows `coder-ptrfix01` graph (D-101).
 
-## The K13 rule (coder's verdict, recorded)
+### Amendment, 4 December 2026, late (coder, К15): of the eight class-(4а) rows THREE stand on the removed
+# fncall form and return to class (5): declsel_b10 (fncall F), computed_data_named and data_declared_method
+# (fncall(int; outer\data\...)) -- the D-102 rule (rows on fncall are not translated and not pinned as success)
+# covers 4а too: the receipt replaces the expectation only where the behavior is per the norm. Coder removed the five
+# overlay copies (both texts with anchors + three .expected); the stage copies stand; the pins 0 1 0 unchanged.
+# Accepted on linux-s5-10: 401 of 665 (53 new: class 1 -- 10, class 2 -- 4, 4а -- 5, D2 -- 1, К4 -- 33).
+# The open list: the three rows return to it; the (4а) green count drops to five.
+
+# The K13 rule (coder's verdict, recorded)
 
 A row's pin changes ONLY where the new answer FOLLOWS from a book rule recorded as an anchor in the
 program. If the executor answers «5 — a statement this slice does not execute» or «3 — unknown name» on

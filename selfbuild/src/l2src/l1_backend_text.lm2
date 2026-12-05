@@ -573,12 +573,10 @@ fn: l1_head_looks_assignable_target (const: (c.LmP0Text@: head)) int
 end: l1_head_looks_assignable_target
 
 # Original: l1src/l1trans.lm1:1085
-fn: l1_emit_c99_string (c.FILE@: out; const: (char@: data); size_t: n) int
+fn: l1_emit_c99_bytes (c.FILE@: out; const: (char@: data); size_t: n) int
     size_t: i 0U
     unsigned: b
     c.LmL1StringScratch: scratch
-    if: l1_write_cstr(out, "\"") != 0
-        return: (cast: (int) (1))
     while: i < n
         b := (cast: (unsigned) (cast: (uchar) data[i]))
         if: b = 34U
@@ -625,24 +623,92 @@ fn: l1_emit_c99_string (c.FILE@: out; const: (char@: data); size_t: n) int
         if: l1_write_span(out, data + i, 1U) != 0
             return: (cast: (int) (1))
         i := i + 1U
+    return: (cast: (int) (0))
+end: l1_emit_c99_bytes
+
+fn: l1_emit_c99_string (c.FILE@: out; const: (char@: data); size_t: n) int
+    if: l1_write_cstr(out, "\"") != 0
+        return: (cast: (int) (1))
+    if: l1_emit_c99_bytes(out, data, n) != 0
+        return: (cast: (int) (1))
     return: (cast: (int) (l1_write_cstr(out, "\"")))
 end: l1_emit_c99_string
 
-# Original: l1src/l1trans.lm1:1139
-fn: l1_python_triple_quote (const: (c.LmP0Text@: text)) int
-    if: text = 0 || text\data = 0 || text\length < 6U
+# The length of the eq fence that opens a block string at off: the run of 61 bytes that starts the line. 0 when
+# the line at off is no eq fence. The twin of l1_source_is_eq_fence that returns the count instead of a verdict.
+fn: l1_source_eq_fence_length (const: (char@: src); size_t: n; size_t: off) int
+    size_t: i
+    int: eq 0
+    if: src = 0 || off >= n
         return: (cast: (int) (0))
-    if: text\data[0] != text\data[1] || text\data[1] != text\data[2]
+    if: off != 0U && src[off - 1U] != 10 && src[off - 1U] != 13
+        return: (cast: (int) (0))
+    if: src[off] != 61
+        return: (cast: (int) (0))
+    i := off
+    while: i < n && src[i] = 61
+        eq := eq + 1
+        i := i + 1U
+    if: eq < 3 || eq > (cast: (int) (c.LM_P0_MAX_FENCE_LENGTH))
+        return: (cast: (int) (0))
+    return: eq
+end: l1_source_eq_fence_length
+
+# The value of a block string as a C string literal: the literal slice of the content with one rule per line (the
+# decision 5 of the strings project, design/strings-delimiters): a word made of the fence sign alone that is longer
+# than the opening fence loses one sign; a shorter word stays as it is; a word of exactly the opening length closes
+# the block and never reaches the content. The line qualifies when its leading run of the fence sign runs to the end
+# of the line or to spaces and tabs only (the same line lm_p0_match_*_fence_line tests at the source). The bytes go
+# through the C string escaping, one pair of quotes around the whole value. One function for both fence signs; the
+# raw comment carries no value decode today (the atom travels as written; the witness is lmx_graph_run.lm2
+# lmx_graph_leaf_store_atom and the ready-value comment), so the call sites pass the eq sign.
+fn: l1_emit_block_string_body (c.FILE@: out; const: (char@: data); size_t: n; char: fence_char; size_t: fence_n) int
+    # The block-text body decodes by the SAME series rule as the quoted body (the grammar, Block text and
+    # encodings: a word of M fence signs longer than the opening fence loses one sign -- M - 1 stays): every
+    # maximal run of the fence sign, anywhere in the body, not only at a line start. One series reader per
+    # layer (the design decision): l1_emit_triple_body is that reader for the L1 layer -- the value goes out
+    # as one C string literal through its common path.
+    return: (cast: (int) (c.l1_emit_triple_body(out, data, n, (cast: (int) fence_char), fence_n)))
+end: l1_emit_block_string_body
+
+# Original: l1src/l1trans.lm1:1139
+# The reader of a raw quote string. N is the whole opening series of the fence sign; the first inner series of
+# exactly N signs closes and the atom ends with it; an inner series longer than N never closes, a series of N or
+# shorter stays in the body. Returns N, or 0 when the text is no raw string.
+fn: l1_python_triple_quote (const: (c.LmP0Text@: text)) int
+    size_t: i
+    size_t: run
+    size_t: n
+    if: text = 0 || text\data = 0 || text\length < 6U
         return: (cast: (int) (0))
     if: text\data[0] != 34 && text\data[0] != 39
         return: (cast: (int) (0))
-    if: text\data[text\length - 3U] != text\data[0] || text\data[text\length - 2U] != text\data[0] || text\data[text\length - 1U] != text\data[0]
+    i := 0U
+    while: i < text\length && text\data[i] = text\data[0]
+        i := i + 1U
+    n := i
+    if: n < 3U || n > c.LM_P0_MAX_FENCE_LENGTH
         return: (cast: (int) (0))
-    return: (cast: (int) ((cast: (int) text\data[0])))
+    i := n
+    while: i < text\length
+        if: text\data[i] = text\data[0]
+            run := 0U
+            while: i + run < text\length && text\data[i + run] = text\data[0]
+                run := run + 1U
+            if: run = n
+                if: i + run != text\length
+                    return: (cast: (int) (0))
+                return: (cast: (int) n)
+            i := i + run
+            continue
+        i := i + 1U
+    return: (cast: (int) (0))
 end: l1_python_triple_quote
 
 # Original: l1src/l1trans.lm1:1150
-fn: l1_emit_triple_body (c.FILE@: out; const: (char@: data); size_t: n; int: q) int
+# The body of a raw quote string under the N rule: an inner series of the fence sign longer than N loses one
+# sign and never closes; a series of N or shorter stays whole. fence_n is the atom's opening series.
+fn: l1_emit_triple_body (c.FILE@: out; const: (char@: data); size_t: n; int: q; size_t: fence_n) int
     char@: buf 0
     size_t: i 0U
     size_t: o 0U
@@ -665,7 +731,7 @@ fn: l1_emit_triple_body (c.FILE@: out; const: (char@: data); size_t: n; int: q) 
             while: i + run < n && (cast: (unsigned) (cast: (uchar) data[i + run])) = qc
                 run := run + 1U
             emitn := run
-            if: run >= 4U
+            if: run > fence_n
                 emitn := run - 1U
             k := 0U
             while: k < emitn
@@ -697,7 +763,7 @@ fn: l1_source_is_eq_fence (const: (char@: src); size_t: n; size_t: off) int
     while: i < n && src[i] = 61
         eq := eq + 1U
         i := i + 1U
-    if: eq < 3U
+    if: eq < 3U || eq > c.LM_P0_MAX_FENCE_LENGTH
         return: (cast: (int) (0))
     while: i < n && (src[i] = 32 || src[i] = 9)
         i := i + 1U

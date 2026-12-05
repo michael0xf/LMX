@@ -503,9 +503,23 @@ return
 
 # `p0 FILE [lower-types] [flags|nodes|boundaries|bounds]`: the tree of a file, read by P0 (and, with lower-types, lowered
 # by the pass of the typed notation). Without flags and nodes the print is the parser's own, byte for byte.
+# The P0 dump printed whole, by length: byte 0 inside an atom is data (D-103) -- the C-string print
+# cut the dump at the first 0. The struct comes whole from p0_parser (lm_p0_dump_alloc_struct) and
+# the print goes through fwrite by the dump length.
+sub: lm_graph_p0_print_dump (c.LmP0Document@: doc)
+    c.LmP0Dump@: dump 0
+    if: doc = 0
+        return
+    dump := c.lm_p0_dump_alloc_struct(doc)
+    if: dump = 0
+        return
+    if: dump\failed = 0
+        c.fwrite((cast: (@) dump\data), 1U, (cast: (size_t) dump\length), c.stdout)
+    c.lm_p0_dump_free_struct(dump)
+end: lm_graph_p0_print_dump
+
 fn: lm_graph_p0_file (const: (char@: path); int: lowered; int: mode) int
     c.LmP0Document@: doc 0
-    char@: dump 0
     c.LmP0Diagnostic@: diag 0
     c.LmP0BoundaryProbe@: probe 0
     int: status 0
@@ -540,11 +554,7 @@ fn: lm_graph_p0_file (const: (char@: path); int: lowered; int: mode) int
         lm_graph_nodes_node(c.stdout, (cast: (c.LmP0Node@) c.lm_p0_document_root(doc)), 0U, mode)
         c.lm_p0_document_destroy(doc)
         return: 0
-    dump := c.lm_p0_dump_alloc(doc)
-    if: dump != 0
-        c.fputs(dump, c.stdout)
-        c.lm_p0_free((cast: (@) dump))
-    ---
+    lm_graph_p0_print_dump(doc)
     c.lm_p0_document_destroy(doc)
 return: 0
 
@@ -1397,16 +1407,11 @@ sub: lm_graph_p0_parts_wait_line (c.LmP0Document@: doc)
     size_t: wait_offset 0U
     size_t: wait_line 0U
     int: wait_phase 0
-    char@: dump 0
     if: c.lm_p0_stream_wait_place(doc, @ wait_offset, @ wait_line, @ wait_phase) = 0
         c.fputs("WAIT no state\n", c.stdout)
         return
     c.printf("WAIT offset %zu line %zu phase %d nodes %d\n", (cast: (size_t) wait_offset), (cast: (size_t) wait_line), (cast: (int) wait_phase), lm_graph_p0_count_node((cast: (c.LmP0Node@) c.lm_p0_document_root(doc))))
-    dump := c.lm_p0_dump_alloc(doc)
-    if: dump != 0
-        c.fputs(dump, c.stdout)
-        c.lm_p0_free((cast: (@) dump))
-    ---
+    lm_graph_p0_print_dump(doc)
     c.fputs("WAIT-END\n", c.stdout)
 end: lm_graph_p0_parts_wait_line
 
@@ -1545,7 +1550,6 @@ fn: lm_graph_p0_parts_read (const: (char@: text); size_t: size; const: (size_t@:
 
 fn: lm_graph_p0_parts_file (const: (char@: path); int: each; const: (char@: how); const: (char@: list); int: lowered; int: mode; int: deep; int: waits) int
     char@: text 0
-    char@: dump 0
     size_t: size 0U
     size_t@: cuts 0
     size_t: count 0U
@@ -1651,11 +1655,7 @@ fn: lm_graph_p0_parts_file (const: (char@: path); int: each; const: (char@: how)
         if: mode = 3
             lm_graph_p0_boundaries(c.stdout, doc)
         if: mode = 0
-            dump := c.lm_p0_dump_alloc(doc)
-            if: dump != 0
-                c.fputs(dump, c.stdout)
-                c.lm_p0_free((cast: (@) dump))
-            ---
+            lm_graph_p0_print_dump(doc)
         ---
     ---
     c.printf("PARTS parts %d need-more %d readings %zu equal %zu moves %d\n", parts, need_more, readings, equal, moves)

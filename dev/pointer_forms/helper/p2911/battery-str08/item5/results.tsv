@@ -1,0 +1,17 @@
+program	entry	operation	expected	phase	seen	printed	comment_graph	has_L1	verdict	source_sha256
+string_quotes_length_bytes		check	ok	ok				0	PASS	b0ed052af5822e3710ac6ba7832737256b99efb826e34967c751bdc4c222752b
+string_quotes_length_bytes	Case\run	run	seen 0	run-5				0	DIFF	b0ed052af5822e3710ac6ba7832737256b99efb826e34967c751bdc4c222752b
+string_quotes_length_bytes	Case\run	native	ok + L1	ok				1	PASS	b0ed052af5822e3710ac6ba7832737256b99efb826e34967c751bdc4c222752b
+string_quotes_length_bytes	Case\run	forced	ok + L1	ok				1	PASS	b0ed052af5822e3710ac6ba7832737256b99efb826e34967c751bdc4c222752b
+string_quotes_puts		check	ok	ok				0	PASS	6c590181bb8f2b496029d3f666f7b1638a4547c3d80d5fb896c58a40f5c40eda
+string_quotes_puts	Case\run	run	seen 0	run-5				0	DIFF	6c590181bb8f2b496029d3f666f7b1638a4547c3d80d5fb896c58a40f5c40eda
+string_quotes_puts	Case\run	native	ok + L1	ok				1	PASS	6c590181bb8f2b496029d3f666f7b1638a4547c3d80d5fb896c58a40f5c40eda
+string_quotes_puts	Case\run	forced	ok + L1	ok				1	PASS	6c590181bb8f2b496029d3f666f7b1638a4547c3d80d5fb896c58a40f5c40eda
+string_read_print_read		check	ok	ok				0	PASS	b85311f93e09bf1c086c47dd8ee9f7b2ff7794c881f35f3dea2b1ced712705e5
+string_read_print_read	Case\run	run	seen 0	run-5				0	DIFF	b85311f93e09bf1c086c47dd8ee9f7b2ff7794c881f35f3dea2b1ced712705e5
+string_read_print_read	Case\run	native	ok + L1	ok				1	PASS	b85311f93e09bf1c086c47dd8ee9f7b2ff7794c881f35f3dea2b1ced712705e5
+string_read_print_read	Case\run	forced	ok + L1	ok				1	PASS	b85311f93e09bf1c086c47dd8ee9f7b2ff7794c881f35f3dea2b1ced712705e5
+string_raw_comment		check	ok	ok				0	PASS	b9170694c5abe6eb0747df9f8a42284d7268b7453f228b23b416b85b5e3ffb3d
+string_raw_comment	Case\run	run	seen 0	run-5			twin-not-ok	0	DIFF	b9170694c5abe6eb0747df9f8a42284d7268b7453f228b23b416b85b5e3ffb3d
+string_raw_comment	Case\run	native	ok + L1	ok			same-graph	1	PASS	b9170694c5abe6eb0747df9f8a42284d7268b7453f228b23b416b85b5e3ffb3d
+string_raw_comment	Case\run	forced	ok + L1	ok			same-graph	1	PASS	b9170694c5abe6eb0747df9f8a42284d7268b7453f228b23b416b85b5e3ffb3d

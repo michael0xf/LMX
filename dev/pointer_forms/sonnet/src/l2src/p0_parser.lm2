@@ -704,25 +704,40 @@ fn: lm_p0_stream_event_is_tail_cutter (const: (c.LmP0StreamEvent@: event)) int
     return: event\kind = c.LM_P0_STREAM_EVENT_ITEM && lm_p0_trailer_role_is_tail_cutter(lm_p0_trailer_role((cast: (const: char@) event\text), (cast: (size_t) event\text_length))) != 0
 end: lm_p0_stream_event_is_tail_cutter
 
+# The length of the series of one character at pos, up to the end of the bytes. The one reader of a series: every
+# series of the raw form's sign is measured with it (lm_p0_find_python_string_end, the layout scan of a Python token).
+fn: lm_p0_quote_run (const: (char@: text); size_t: pos; size_t: byte_count) size_t
+    size_t: run
+    run := 0U
+    while: ((pos + run) < byte_count) && (text[(pos + run)] = text[pos])
+        run := run + 1U
+    ---
+    return: run
+end: lm_p0_quote_run
+
 # Original: parser.lm1:656 lm_p0_find_python_string_end
 fn: lm_p0_find_python_string_end (const: (char@: text); size_t: byte_count; size_t: start; size_t@: out_end) int
     char: quote
     size_t: i
+    size_t: open_length
     size_t: run_length
-    if: c.lm_p0_starts_python_string(text, byte_count, start) = 0
+    open_length := c.lm_p0_starts_python_string(text, byte_count, start)
+    if: open_length = 0
         out_end[0] := start
         return: 0
     quote := text[start]
-    i := start + 3U
+    i := start + open_length
     while: i < byte_count
         if: text[i] = quote
-            run_length := 1U
-            while: i + run_length < byte_count && text[i + run_length] = quote
-                run_length := run_length + 1U
-            ---
-            if: run_length = 3U
-                out_end[0] := i + 3U
+            run_length := lm_p0_quote_run(text, i, byte_count)
+            if: run_length = open_length
+                out_end[0] := i + open_length
                 return: 1
+            if: run_length > open_length
+                # A series inside the string longer than the opening loses one character (open_length - 1 stay)
+                # and never closes: the scan continues after the emitted series, on the last character of the run.
+                i := i + (run_length - 1U)
+                continue
             i := i + run_length
             continue
         i := i + 1U
@@ -1275,7 +1290,9 @@ sub: lm_p0_layout_c_quoted_ends (c.LmP0LayoutScan@: scan)
 end: lm_p0_layout_c_quoted_ends
 
 # The scan of the layout line, one step per byte from the position of its record. 1: the end of the line is known
-# and stands in scan_index (the index of its line break, or byte_count where the source ends). 3, `need more`: the
+# and stands in scan_index (the index of its line break, or byte_count where the source ends). 2: the diagnostic is
+# set -- an opening quote series past the fence bound refused at its 81st byte; the callers stop with the
+# diagnostic. 3, `need more`: the
 # source is not complete and a byte the next decision needs has not arrived; the record holds the position and
 # what the scan is inside, and nothing is examined again. With a complete source no scan answers 3.
 # The rules are those the scan had before the record existed, in the order they had: a Python string, a character
@@ -1287,8 +1304,9 @@ end: lm_p0_layout_c_quoted_ends
 # line ends, and the line ends at a line break where no bracket is open or where the next line is not deeper than
 # the line of the innermost open bracket.
 # With a source that is not complete a decision is taken only when the bytes it reads have arrived: the class of a
-# quote (three bytes), of an `L` before a quote, of a backslash and of a backtick (the next byte), of a run of
-# closing quotes (three bytes or the byte after it), and the indent of a line -- of the next line and of the line
+# quote (its series reaches three or ends before the arrived bytes), of an `L` before a quote, of a backslash and of
+# a backtick (the next byte), of a run of closing quotes (a series past the opening length, or the byte after it),
+# and the indent of a line -- of the next line and of the line
 # the scan starts on (its first byte that is no space and no level dot). A line break that ends the line needs no
 # byte after it: the line is applied at once.
 fn: lm_p0_layout_scan_run (c.LmP0Document@: document; const: (char@: source); size_t: byte_count; c.LmP0LayoutScan@: scan) int
@@ -1296,6 +1314,7 @@ fn: lm_p0_layout_scan_run (c.LmP0Document@: document; const: (char@: source); si
     int: incomplete
     int: going
     int: closed
+    size_t: open_length
     size_t: run_length
     size_t: line_break_width
     size_t: current_end
@@ -1366,17 +1385,23 @@ fn: lm_p0_layout_scan_run (c.LmP0Document@: document; const: (char@: source); si
             ---
             if: (scan\token = c.LM_P0_LAYOUT_TOKEN_PYTHON)
                 if: (source[i] = scan\token_quote)
-                    run_length := 1U
-                    while: (((i + run_length) < byte_count) && (source[(i + run_length)] = scan\token_quote))
-                        run_length := run_length + 1U
-                    ---
-                    if: ((incomplete != 0) && ((run_length < 4U) && ((i + run_length) >= byte_count)))
+                    run_length := lm_p0_quote_run(source, i, byte_count)
+                    if: ((incomplete != 0) && ((run_length <= scan\fence_count) && ((i + run_length) >= byte_count)))
+                        # A series that can still lengthen and has not passed the opening length (the field of
+                        # the fence count carries it across the portions) decides nothing yet: it can still
+                        # become the closing series.
                         return: 3
-                    if: (run_length = 3U)
+                    if: (run_length = scan\fence_count)
                         scan\token := c.LM_P0_LAYOUT_TOKEN_NONE
-                        i := i + 3U
+                        i := i + scan\fence_count
                     else:
-                        i := i + run_length
+                        if: (run_length > scan\fence_count)
+                            # Longer than the opening: one character is emitted less and the scan continues
+                            # after it -- such a series never closes the token.
+                            i := i + (run_length - 1U)
+                        else:
+                            i := i + run_length
+                        ---
                     ---
                     scan\scan_index := i
                     continue
@@ -1486,9 +1511,39 @@ fn: lm_p0_layout_scan_run (c.LmP0Document@: document; const: (char@: source); si
                 ---
                 continue
             ---
-            # No token: a decision that needs a byte that has not arrived is not taken.
-            if: (((incomplete != 0) && (((source[i] = '"') || (source[i] = '\'')))) && ((i + 2U) >= byte_count))
-                return: 3
+            # No token: a decision that needs a byte that has not arrived is not taken. The class of a quote
+            # waits until its possible series reaches the minimum of the opening length (three) or the series
+            # ends before the arrived bytes: a shorter series opens no raw string.
+            if: ((incomplete != 0) && (((source[i] = '"') || (source[i] = '\''))))
+                run_length := lm_p0_quote_run(source, i, byte_count)
+                if: ((run_length < 3U) && ((i + run_length) >= byte_count))
+                    return: 3
+                ---
+                # An opening series past the fence bound refuses at once: the 81st byte decides, the series
+                # cannot shorten again, and the scan does not wait for its end. The diagnostic names the
+                # quote's own line and column; a caller without a document finds the line end and the parse
+                # of the whole text refuses later.
+                if: ((run_length > c.LM_P0_MAX_FENCE_LENGTH) && (document != 0))
+                    size_t: refusal_line
+                    size_t: refusal_column
+                    size_t: line_start_walk
+                    size_t: break_walk
+                    line_start_walk := i
+                    while: ((line_start_walk > 0U) && (c.lm_p0_is_line_break(source[(line_start_walk - 1U)]) = 0))
+                        line_start_walk := (line_start_walk - 1U)
+                    refusal_column := ((i - line_start_walk) + 1U)
+                    refusal_line := 1U
+                    break_walk := 0U
+                    while: (break_walk < line_start_walk)
+                        if: c.lm_p0_is_line_break(source[break_walk])
+                            refusal_line := (refusal_line + 1U)
+                            break_walk := (break_walk + c.lm_p0_line_break_width_at(source, byte_count, break_walk))
+                        else:
+                            break_walk := (break_walk + 1U)
+                        ---
+                    lm_p0_set_diagnostic(document, 23, refusal_line, refusal_column, "raw quote fence length exceeds 80 characters")
+                    return: 2
+                ---
             if: (((incomplete != 0) && (source[i] = 'L')) && ((i + 1U) >= byte_count))
                 return: 3
             if: (scan\region = c.LM_P0_LAYOUT_REGION_MARK)
@@ -1499,11 +1554,15 @@ fn: lm_p0_layout_scan_run (c.LmP0Document@: document; const: (char@: source); si
                     scan\token_start := i
                     scan\fence_count := 0U
                     continue
-                if: c.lm_p0_starts_python_string(source, byte_count, i)
+                open_length := c.lm_p0_starts_python_string(source, byte_count, i)
+                if: (open_length != 0)
                     scan\token := c.LM_P0_LAYOUT_TOKEN_PYTHON
                     scan\token_quote := source[i]
                     scan\token_start := i
-                    i := i + 3U
+                    # The length of the opening series is the exact length of the closing one; it crosses the
+                    # portions in the field of the fence count, as the count of a fence itself does.
+                    scan\fence_count := open_length
+                    i := i + open_length
                     scan\scan_index := i
                     continue
                 if: c.lm_p0_starts_c_prefixed_quote(source, byte_count, i)
@@ -1549,11 +1608,15 @@ fn: lm_p0_layout_scan_run (c.LmP0Document@: document; const: (char@: source); si
                 scan\scan_index := i
                 continue
             ---
-            if: c.lm_p0_starts_python_string(source, byte_count, i)
+            open_length := c.lm_p0_starts_python_string(source, byte_count, i)
+            if: (open_length != 0)
                 scan\token := c.LM_P0_LAYOUT_TOKEN_PYTHON
                 scan\token_quote := source[i]
                 scan\token_start := i
-                i := i + 3U
+                # The length of the opening series is the exact length of the closing one; it crosses the
+                # portions in the field of the fence count, as the count of a fence itself does.
+                scan\fence_count := open_length
+                i := i + open_length
                 scan\scan_index := i
                 continue
             if: c.lm_p0_starts_c_prefixed_quote(source, byte_count, i)
@@ -2663,13 +2726,17 @@ end: lm_p0_scan_string_marks
 # backquotes are not -- they are no strings. A quoted token in the position of a name is a head, not an atom, and does
 # not come here. The atom's span already names the place of text[start].
 fn: lm_p0_scan_quoted_atom_marks (c.LmP0Document@: document; c.LmP0Node@: atom_node; const: (char@: text); size_t: byte_count; size_t: start; size_t: end_index) int
+    size_t: open_length
     size_t: quote_index
     if: (text[start] = '`')
         return: 1
-    if: c.lm_p0_starts_python_string(text, byte_count, start)
-        if: (end_index < (start + 6U))
+    open_length := c.lm_p0_starts_python_string(text, byte_count, start)
+    if: (open_length != 0)
+        # The marks are read in the body: the opening series and the closing one frame it, so the shortest
+        # atom carries the opening and the closing series.
+        if: (end_index < (start + (2U * open_length)))
             return: 1
-        return: lm_p0_scan_string_marks(document, atom_node, text, (start + 3U), (end_index - 3U), start, (cast: (size_t) atom_node\span\line), (cast: (size_t) atom_node\span\column))
+        return: lm_p0_scan_string_marks(document, atom_node, text, (start + open_length), (end_index - open_length), start, (cast: (size_t) atom_node\span\line), (cast: (size_t) atom_node\span\column))
     quote_index := start
     while: (((quote_index < end_index) && (text[quote_index] != '"')) && (text[quote_index] != '\''))
         quote_index := quote_index + 1U
@@ -3370,6 +3437,14 @@ end: lm_p0_skip_field_space
 # Original: parser.lm1:1864 lm_p0_scan_python_string
 fn: lm_p0_scan_python_string (c.LmP0Document@: document; const: (char@: text); size_t: byte_count; size_t@: index; size_t: line; size_t: base_column) int
     size_t: end_index
+    size_t: opening_run
+    opening_run := lm_p0_quote_run(text, index[0], byte_count)
+    if: (opening_run > c.LM_P0_MAX_FENCE_LENGTH)
+        size_t: diagnostic_line
+        size_t: diagnostic_column
+        lm_p0_position_in_slice(text, byte_count, index[0], line, base_column, @ diagnostic_line, @ diagnostic_column)
+        lm_p0_set_diagnostic(document, 23, diagnostic_line, diagnostic_column, "raw quote fence length exceeds 80 characters")
+        return: 0
     if: (lm_p0_find_python_string_end(text, byte_count, index[0], @ end_index) = 0)
         size_t: diagnostic_line
         size_t: diagnostic_column
@@ -6097,6 +6172,8 @@ fn: lm_p0_disabled_scan_next (c.LmP0Document@: document; c.LmP0DisabledScan@: m;
         if: (answer = c.LM_P0_STREAM_NEED_MORE)
             m\subphase := c.LM_P0_DISABLED_SUB_LAYOUT
             return: 3
+        if: (answer = 2)
+            return: 0
         m\subphase := c.LM_P0_DISABLED_SUB_BOUNDARY
         line_end := layout\scan_index
         raw_length := (line_end - line_start)
@@ -6724,6 +6801,7 @@ fn: lm_p0_parse_stream_step (c.LmP0Document@: document; c.LmP0StreamState@: stat
     c.LmP0LayoutScan@: layout 0
     c.LmP0FenceScan@: fence 0
     int: fence_answer 0
+    int: layout_answer
     line_start := offset
     if: (state\phase = c.LM_P0_STREAM_PHASE_DISABLED)
         return: lm_p0_stream_disabled_finish(document, state, offset, line, indent_stack, stack, pending, pending_mix, event, has_last_physical_level, group_base_set, last_physical_level)
@@ -6752,7 +6830,10 @@ fn: lm_p0_parse_stream_step (c.LmP0Document@: document; c.LmP0StreamState@: stat
     layout := (cast: (c.LmP0LayoutScan@) state\layout)
     if: (state\phase = c.LM_P0_STREAM_PHASE_TOP)
         lm_p0_layout_scan_start(source, byte_count, layout, offset, group_tail, (cast: (size_t) document\group_indent), (cast: (size_t) document\group_dots))
-    if: (lm_p0_layout_scan_run(document, source, byte_count, layout) = c.LM_P0_STREAM_NEED_MORE)
+    layout_answer := lm_p0_layout_scan_run(document, source, byte_count, layout)
+    if: (layout_answer = 2)
+        return: 2
+    if: (layout_answer = c.LM_P0_STREAM_NEED_MORE)
         # A scan that examined nothing of the line leaves the step at its top: the next step starts the line again,
         # as a fence block may open it.
         state\phase := c.LM_P0_STREAM_PHASE_LAYOUT
@@ -8729,3 +8810,26 @@ fn: lm_p0_dump_alloc (const: (c.LmP0Document@: document)) char@
     lm_p0_dump_delete(dump)
     return: data
 end: lm_p0_dump_alloc
+
+# The dump STRUCT (not the taken text): the whole dump by length -- byte 0 inside an atom is data (D-103),
+# the C-string print cut the dump at the first 0. The caller prints data by length and frees with
+# lm_p0_dump_free_struct.
+fn: lm_p0_dump_alloc_struct (const: (c.LmP0Document@: document)) c.LmP0Dump@
+    c.LmP0Dump@: dump
+    dump := lm_p0_dump_new()
+    if: (dump = 0)
+        return: 0
+    if: ((document = 0) || (document\root = 0))
+        lm_p0_dump_append_cstr(dump, "")
+        return: dump
+    lm_p0_dump_node(dump, (cast: (const: c.LmP0Node@) document\root), 0U)
+    if: dump\failed
+        lm_p0_dump_delete(dump)
+        return: 0
+    return: dump
+end: lm_p0_dump_alloc_struct
+
+# The free of the struct dump of lm_p0_dump_alloc_struct.
+sub: lm_p0_dump_free_struct (c.LmP0Dump@: dump)
+    lm_p0_dump_delete(dump)
+end: lm_p0_dump_free_struct

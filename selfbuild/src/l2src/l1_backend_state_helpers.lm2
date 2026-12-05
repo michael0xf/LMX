@@ -553,16 +553,21 @@ end: l1_atom_is_raw_string
 fn: l1_emit_atom_node (c.FILE@: out; const: (c.LmP0Node@: source_node); const: (char@: path)) int
     const: (c.LmP0Text@: text)
     int: q
+    size_t: fence_n
     if: source_node = 0 || source_node\kind != c.LM_P0_NODE_ATOM
         return: (cast: (int) (1))
     text := source_node\as\atom
     if: l1_node_is_block_string(source_node)
+        const: (char@@: fence_src (cast: (const: char@@) (@ c.l1_src)))
+        size_t@: fence_srcn (cast: (size_t@) (@ c.l1_srcn))
+        fence_n := (cast: (size_t) (c.l1_source_eq_fence_length(fence_src[0], fence_srcn[0], source_node\span\offset)))
         if: text = 0
-            return: (cast: (int) (c.l1_emit_c99_string(out, "", 0U)))
-        return: (cast: (int) (c.l1_emit_c99_string(out, text\data, text\length)))
-    q := c.l1_python_triple_quote(text)
-    if: q != 0
-        return: (cast: (int) (c.l1_emit_triple_body(out, text\data + 3U, text\length - 6U, q)))
+            return: (cast: (int) (c.l1_emit_block_string_body(out, "", 0U, (cast: (char) 61), fence_n)))
+        return: (cast: (int) (c.l1_emit_block_string_body(out, text\data, text\length, (cast: (char) 61), fence_n)))
+    fence_n := (cast: (size_t) (c.l1_python_triple_quote(text)))
+    if: fence_n != 0U
+        q := (cast: (int) text\data[0])
+        return: (cast: (int) (c.l1_emit_triple_body(out, text\data + fence_n, text\length - (fence_n * 2U), q, fence_n)))
     return: (cast: (int) (c.l1_emit_atom_c(out, text, path, source_node)))
 end: l1_emit_atom_node
 

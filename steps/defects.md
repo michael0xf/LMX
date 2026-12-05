@@ -18,8 +18,63 @@
 ветка kind = 2) печатает слово строкой C — `c.fputs(text, f)` — до кода 0. Это единственное место печати
 значения-слова; три остальных `fputs(text)` в модуле печатают буферы скалярного текста (:3658, :5451) и имя (:5478).
 
-Исправление: печать по длине слова — `c.fwrite(text, 1U, lmx_graph_word_text_length(g, value), f)`. Вносится в рабочее
-дерево после коммита второй части задачи строк (`4cbd9db42`), принимается кандидатом `linux-str11`. D-108 открыт.
+Исправление: печать по длине слова — `c.fwrite(text, 1U, lmx_graph_word_text_length(g, value), f)`. Коммит `c0ab5d5a6`.
+
+Принято на `linux-str11` (helper, `dev/pointer_forms/helper/p2911/battery-str11/item1/`): на интерпретаторе чистого графа
+печать несёт всё слово — `c.puts: """a<0>b"""`, hex `63 2e 70 75 74 73 3a 20 22 22 22 61 00 62 22 22 22`: байт 0 между `a`
+и `b`, закрывающие ограды за ним, печать продолжается; проба `str2_zero_byte_length` так же. D-108 закрыт.
+
+<a id="seed-wrapper-python3-windows-d109-20261205"></a>
+## Обёртка отпечатка выбирает нерабочий python3 на Windows: D-109, 5 декабря 2026
+
+Наблюдение (coder, 06:33; подготовка сборки Windows `win-s5-15`): `bash tools/build_from_seed.sh --env` в Git Bash падает —
+«Python path configuration … program name = 'C:\OSGeo4W\bin\python3.exe'», `ModuleNotFoundError: No module named
+'encodings'`. Запуск `start_pf_s5.sh` с `LW_SEED_ONLY=1` зовёт эту обёртку и без неё отвечает «SEED BUILD FAILED»; рецепт чистого
+клона ([AGENTS.md](../AGENTS.md), [seed/README.md](../seed/README.md)) на Windows невыполним.
+
+Причина. `tools/build_from_seed.sh` :45: `PYBIN=$(command -v python3 || command -v python)` — python3 ищется первым. Правка
+`ce1c4c3ef` (обёртка звала `python`, которого нет на Linux) поставила python3 первым для всех хостов; на этой машине
+`python3` — это нерабочий OSGeo4W, рабочий интерпретатор — `python` (3.14.7). Ошибка правки coder: выбор не проверялся на
+Windows.
+
+Исправление — выбирать интерпретатор, который запускается, на обоих хостах (первый из `python3`, `python`, что проходит
+пробу запуска `-I -B -c pass`); одна форма в четырёх местах: `tools/build_from_seed.sh`, `tools/seed_refresh.sh`,
+`dev/leaf_writer/opus/l1/host.sh` (ветка Linux), `lw_graph_part.sh`. Коммит `967480b64`.
+
+Принято (06:44): `tools/build_from_seed.sh` в Git Bash выбирает `python` (3.14.7) и собирает отпечаток win-цели; запуск
+`start_pf_s5.sh` с `LW_SEED_ONLY=1` проходит шаг отпечатка. D-109 закрыт.
+
+Замечание к рецептам (не дефект кода): форма `--quick ANY_REF` из [AGENTS.md](../AGENTS.md) и
+[порядка сборок](../to_fable2_fast_build.md#s5-seed) на машине с `build2/` не проходит — сценарий требует существующего
+frontend ссылки («missing reference frontend») до шага отпечатка. Запуск без ссылки с `LW_SEED_ONLY=1` требует собираемой
+базовой стадии отпечатка — [D-110](#windows-chain-at-old-generation-d110-20261205).
+
+<a id="windows-chain-at-old-generation-d110-20261205"></a>
+## Цепочка Windows стоит на поколении 2 декабря и не перескакивает на HEAD: D-110, 5 декабря 2026
+
+Наблюдение (coder, 06:33–06:52; три запуска сборки `win-s5-15` на HEAD `967480b64`).
+
+1. `LW_SEED_ONLY=1 … start_pf_s5.sh win-s5-15` (без ссылки): seed-сборка win-цели компилируется целиком (l1trans, libc,
+   драйверы, frontend, инструмент — все шаги exit 0) и останавливается на базовой стадии: «SEED-BASE-FAILED: 7 base files
+   are neither in the seed/base seed's base nor unchanged in selfbuild/ (git moved on): src/l2src/l1_backend_emit.lm2,
+   l1_backend_state_helpers.lm2, l1_backend_text.lm2, l2_frontend_alloc.lm2, p0_text.lm2, tools/docs_check_opening.lm2,
+   tests/dyn/native_descriptor_storage.lm2 — run tools/seed_refresh.sh from a machine that holds the stage». Отпечаток
+   win-цели старше `selfbuild/`: его базовая стадия не собирается.
+2. `FE0_OVERRIDE=<frontend отпечатка> LW_SKIP_PARTS=1 … start_pf_s5.sh win-s5-15` (база, T1, RT0 —
+   `build2/opus-s3/stage-s3-01`, как во всех Windows-сборках до 4 декабря): verify stage чист; build-self остановлен —
+   frontend отпечатка (поколение 2 декабря) отказывает на источнике инструмента HEAD:
+   «tools/lmxtool_methods.lm2:1233:9: a reference where a number is asked» (атом `pe`; строка —
+   `img[pe + 8U] := (cast: (char) (img[pe + 8U] + 1))`). Последняя удавшаяся Windows-сборка — `coder-ptrfix01`
+   (4 декабря, 13:37); с тех пор линия прошла place_spec v3, строки (две части), пометку 4, D-104, D-105, К27.
+
+Правило. [Порядок сборок](../to_fable2_fast_build.md#build-only-when-blocked): Windows — короткие сборки, когда нужен
+следующий бинарник или накопилось много шагов. Старый frontend и новый runtime связываются ([правило ABI порождённого
+кода](../LMX_blog/q/coder-self-answers-20261204.md)); но исходники HEAD должен переводить frontend поколения линии.
+
+Состояние. Для сборки HEAD на Windows нужен frontend поколения линии (win-цель); его на машине нет. D-96 закрывается на
+хостинговом маршруте Windows и ждёт этого ([К24](../LMX_blog/q/coder-self-answers-20261205.md)). Маршрут — после описи
+helper: либо цепочка промежуточных принятых коммитов, либо кросс-перевод источников frontend с `L2_OS_TARGET=win`
+frontend линии на Linux и компиляция на Windows. D-110 открыт.
 
 <a id="multiline-value-l1-literal-d106-20261205"></a>
 ## Многострочное значение не проходит L1-маршрут: сырой перевод строки в строковом литерале L1: D-106, 5 декабря 2026
@@ -237,6 +292,14 @@ Windows не строился; маршрут графа `c.puts` не испо�
 `return: 0`) — свойство двери корня, не ответ задачи строк. Байты значения печатает только хостинговый маршрут.
 Закрытие — [К24](../LMX_blog/q/coder-self-answers-20261205.md): печать `hello` на обычной сборке Windows той же версии.
 D-96 открыт.
+
+**Состояние на 5 декабря 2026, после `linux-str11` (`c0ab5d5a6`; [К28](../LMX_blog/q/coder-self-answers-20261205.md)).**
+Программа фикстуры в HEAD не могла исполниться: `return: 0` в корне — возврат со значением в вызываемом, который ничего не
+возвращает (тот же отказ, что у `entry_ret_tr_puts.lm2`), скрытый отказом разбора. Фикстура переписана в форму своего
+семейства (выход через `sendMessage`, пустой `return`; две строки-описания). На `linux-str11` она впервые эмитит на обоих
+машинных маршрутах (ряд `lmx_graph_word(l2_g, "\"\"\"\"hello\"\"\"\"", 13U)`), образы останавливаются на двери корня. Строка
+харнесса (`tools/l2_harness.ps1`) переведена по правилу до прогона: `eternal-runs`, `Says = @('hello')`. Закрытие — её
+зелёный прогон на сборке Windows `win-s5-15`. D-96 открыт.
 
 ### GRAPH-MERGE-PHYSICAL-ALIASES — 2026-11-15, Codex, FIXED в срезе401
 

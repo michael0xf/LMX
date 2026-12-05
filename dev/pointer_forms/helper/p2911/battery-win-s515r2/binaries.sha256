@@ -1,0 +1,16 @@
+# battery-win-s515r2 — binary hashes (full), 5 Dec 2026
+# Windows stage: C:\Nyasha_Planet\LMX\build2\opus-lw\stage-win-s5-15-r2\
+017d246eef3111e25e44c81ec1c79b03f153ab53a980fce582d31fe9316f5700  opus-win-s5-15-r2-tool01/lmxtool-tool.exe
+d31494fdd94de59ac75c4dcfb80e88a11b28919ddc74847ddddfbfdd9fdf39c4  opus-win-s5-15-r2-feh01/l2trans.exe
+f0a0f90523d0aae11eaecd9b86cf484ab6d1c80fbebb8e9629e4109897afa443  opus-win-s5-15-r2-feh01/l1trans.exe
+a198b95ed688bcae7ac87eafa52a0d346cd4862eafcf6187d14d61e580c66059  opus-win-s5-15-r2-graph02/graph_trans-prod.exe
+# linux side of item 2 (WSL): /opt/apps/LMX/build2/opus-lw/stage-linux-s5-17/
+ef79a15c896af33185f228d5b5c5f79f0212e360ca96297708ebb57bffa648f6  opus-linux-s5-17-graph02/graph_trans-prod.exe
+# the pinned default translator (item 3 run 2); equal to L1_PIN.txt (upper case there)
+601d350e853ca16a35ec4b7ed7c2b5b82248a63e96b72a545329b1d8c6aa2196  bin/l1trans.exe
+# compilers / runners
+# gcc: C:\Qt\Tools\mingw1310_64\bin\gcc.exe — MinGW-Builds gcc 13.1.0 (x86_64-posix-seh-rev1)
+# python: C:\Python314\python.exe — 3.14.7
+# stage staged-source copies quoted in item3:
+#   feh01/l2trans.lm1 76b0fa7eda21fee446d714749e2feeb467b3af6861723f7c7d0593a02d9d73d9
+#   worktree dev/l2src_sandbox/l2trans.lm1 931928f18ce122ce83170b3e87db38feaa3badd202214cd277f7384d34bf7dc1

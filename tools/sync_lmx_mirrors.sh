@@ -104,6 +104,31 @@ for mirror in "$bitbucket" "$gitlab"; do
     printf 'LMX → %s\n' "$mirror"
     # Директории копируются без рекурсивного обхода rsync: каждый путь уже в списке.
     rsync -dltpc -0 --files-from="$list" -- "$source_dir/" "$mirror/"
+    # files-from without --delete leaves removed source files on the mirror; prune them
+    # (except host-only publish paths the copy blacklist never manages).
+    python3 - "$source_dir" "$mirror" <<'PY'
+import os, sys
+from pathlib import Path
+src, mirror = map(Path, sys.argv[1:])
+skip_roots = {".git", ".github", ".gitlab"}
+skip_files = {".gitlab-ci.yml", "bitbucket-pipelines.yml", ".nojekyll", "CNAME"}
+removed = 0
+for dirpath, dirnames, filenames in os.walk(mirror, topdown=True):
+    rel_dir = Path(dirpath).relative_to(mirror)
+    parts = rel_dir.parts
+    if parts and parts[0] in skip_roots:
+        dirnames.clear()
+        continue
+    dirnames[:] = [d for d in dirnames if d not in skip_roots]
+    for name in filenames:
+        if name in skip_files and rel_dir == Path("."):
+            continue
+        rel = rel_dir / name if rel_dir != Path(".") else Path(name)
+        if not (src / rel).exists():
+            (mirror / rel).unlink(missing_ok=True)
+            removed += 1
+print(f"pruned {removed} stale mirror files not in source")
+PY
     if [ "$mirror" = "$gitlab" ]; then
         localize_mirror "$mirror" gitlab
     else
@@ -174,19 +199,30 @@ if missing:
     errors.append("Pages lmx/ missing site paths: " + ", ".join(missing))
 
 needles = ("https://github.com/", "https://michael0xf.github.io/")
-for label, root in (("bb/lmx", bitbucket), ("gitlab/lmx", gitlab)):
+src_html = Path("/Users/mtk0xf/nyahska_planet/git/LMX/html")
+for label, root in (("bb/lmx", bitbucket), ("gitlab/lmx", gitlab), ("pages", pages)):
     html = root / "html"
     hits = []
+    extras = []
     if html.is_dir():
         for path in html.rglob("*"):
             if not path.is_file():
+                continue
+            rel = path.relative_to(root)
+            if not (src_html / rel.relative_to("html")).is_file():
+                extras.append(rel.as_posix())
+            if label == "pages":
                 continue
             try:
                 text = path.read_text(encoding="utf-8")
             except (UnicodeDecodeError, OSError):
                 continue
             if any(n in text for n in needles):
-                hits.append(path.relative_to(root).as_posix())
+                hits.append(rel.as_posix())
+    if extras:
+        sample = ", ".join(extras[:8])
+        more = f" (+{len(extras) - 8} more)" if len(extras) > 8 else ""
+        errors.append(f"{label} html/ has files deleted from LMX source: {sample}{more}")
     if hits:
         sample = ", ".join(hits[:8])
         more = f" (+{len(hits) - 8} more)" if len(hits) > 8 else ""

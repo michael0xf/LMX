@@ -12,7 +12,7 @@
 #include <stdlib.h>
 #include <limits.h>
 #include <stdint.h>
-typedef unsigned long long L2S4359785D097E014A_unsigned_20long_20long;
+typedef unsigned long long L2SEE85FFFA1BC15216_unsigned_20long_20long;
 
 int l1_is_type_name(const LmP0Text * l2_p0_0_text);
 int l1_head_is_unknown_type(const LmP0Text * l2_p1_0_head);

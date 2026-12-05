@@ -30518,7 +30518,7 @@ int l1_c_atom_nested_receiver(const LmP0Text * l2_p28_0_text, size_t l2_p28_1_st
     l2_t4 = 0;
     }
     if (l2_t4) {
-    l2_q31_ch = ((((((unsigned)((((L2S3EE42D0139037B41_unsigned_20char)l2_p28_0_text -> data[(l2_q24_i)]))))))));
+    l2_q31_ch = ((((((unsigned)((((L2SB25D6630F4F09F75_unsigned_20char)l2_p28_0_text -> data[(l2_q24_i)]))))))));
     if (l2_q29_esc != 0) {
     l2_q29_esc = ((0));
     l2_q24_i = ((l2_q24_i + 1U));
@@ -30759,7 +30759,7 @@ int l1_emit_c99_bytes(FILE * l2_p31_0_out, const char * l2_p31_1_data, size_t l2
     const char * l2_t2 = l2_p31_1_data;
     const char * l2_t3 = (& (l2_t2[(l2_q34_i)]));
     const char * l2_t5 = l2_t3;
-    l2_q35_b = ((((((unsigned)((((L2S3EE42D0139037B41_unsigned_20char)(* l2_t5)))))))));
+    l2_q35_b = ((((((unsigned)((((L2SB25D6630F4F09F75_unsigned_20char)(* l2_t5)))))))));
     if (l2_q35_b == 34U) {
     FILE * l2_t6 = (((FILE *)(l2_p31_0_out)));
     const char * l2_t7 = (((const char *)("\\\"")));
@@ -31270,7 +31270,7 @@ int l1_emit_triple_body(FILE * l2_p37_0_out, const char * l2_p37_1_data, size_t 
     const char * l2_t6 = l2_p37_1_data;
     const char * l2_t7 = (& (l2_t6[(l2_q46_i)]));
     const char * l2_t9 = l2_t7;
-    if (((((unsigned)((((L2S3EE42D0139037B41_unsigned_20char)(* l2_t9))))))) == l2_q51_qc) {
+    if (((((unsigned)((((L2SB25D6630F4F09F75_unsigned_20char)(* l2_t9))))))) == l2_q51_qc) {
     l2_q48_run = ((0U));
     int l2_t10;
     l2_t10 = 1;
@@ -31282,7 +31282,7 @@ int l1_emit_triple_body(FILE * l2_p37_0_out, const char * l2_p37_1_data, size_t 
     const char * l2_t13 = l2_p37_1_data;
     const char * l2_t14 = (& (l2_t13[(l2_q46_i + l2_q48_run)]));
     const char * l2_t16 = l2_t14;
-    l2_t12 = (((((unsigned)((((L2S3EE42D0139037B41_unsigned_20char)(* l2_t16))))))) == l2_q51_qc) != 0;
+    l2_t12 = (((((unsigned)((((L2SB25D6630F4F09F75_unsigned_20char)(* l2_t16))))))) == l2_q51_qc) != 0;
     }
     l2_t11 = (l2_t12) != 0;
     if (l2_t11 == 0) {
@@ -31381,7 +31381,7 @@ int l1_assign_index_close(const LmP0Text * l2_p38_0_text, size_t l2_p38_1_open, 
     l2_t4 = 0;
     }
     if (l2_t4) {
-    l2_q57_ch = ((((((unsigned)((((L2S3EE42D0139037B41_unsigned_20char)l2_p38_0_text -> data[(l2_q53_i)]))))))));
+    l2_q57_ch = ((((((unsigned)((((L2SB25D6630F4F09F75_unsigned_20char)l2_p38_0_text -> data[(l2_q53_i)]))))))));
     if (l2_q55_quote != 0) {
     if (l2_q56_escape != 0) {
     l2_q56_escape = ((0));

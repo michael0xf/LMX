@@ -10,8 +10,8 @@
 #include <string.h>
 #include <stdlib.h>
 #include <stdint.h>
-typedef unsigned char L2S3EE42D0139037B41_unsigned_20char;
-typedef unsigned long long L2S3EE42D0139037B41_unsigned_20long_20long;
+typedef unsigned char L2SB25D6630F4F09F75_unsigned_20char;
+typedef unsigned long long L2SB25D6630F4F09F75_unsigned_20long_20long;
 
 int l1_text_eq(const LmP0Text * l2_p0_0_text, const char * l2_p0_1_s);
 int l1_head_is(const LmP0Text * l2_p1_0_text, const char * l2_p1_1_s);

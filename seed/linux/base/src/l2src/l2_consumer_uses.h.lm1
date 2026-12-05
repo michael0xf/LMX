@@ -5,7 +5,7 @@ predef: "l2src/l2_consumer_uses_abi.h.lm1"
 include: "<string.h>" "<stdio.h>" "<limits.h>"
 
 include: "<stdint.h>"
-type: L2SDBCB165F8B68E0D4_unsigned_20long_20long unsigned long long
+type: L2SD2A01B5CEEF8C9A0_unsigned_20long_20long unsigned long long
 prototype:
     fn: lm_compiler_consumer_call_note (@: L2PathFact l2_p1_0_fact; const: @(LmP0Node l2_p1_1_source_node); int: l2_p1_2_method; int: l2_p1_3_signature; int: l2_p1_4_formal; int: l2_p1_5_frozen; @: int l2_p1_6_changed) int
     fn: lm_compiler_consumer_calls_release (@: L2ConsumerCallUse l2_p2_0_first) int

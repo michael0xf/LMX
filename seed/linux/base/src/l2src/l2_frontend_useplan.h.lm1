@@ -14,7 +14,7 @@ predef: "l2src/l2_copy_uses.h.lm1"
 include: "<stddef.h>" "<string.h>" "<stdlib.h>"
 
 include: "<stdint.h>"
-type: L2SB307795F6004D80B_unsigned_20long_20long unsigned long long
+type: L2SB73AD67E1851483F_unsigned_20long_20long unsigned long long
 prototype:
     fn: lm_compiler_edge_off (int: l2_p0_0_a; int: l2_p0_1_b) size_t
     fn: lm_compiler_reference_descriptor (@: LmP0Field l2_p1_0_first; int: l2_p1_1_n; int: l2_p1_2_mi; @: L2Address l2_p1_3_out) int

@@ -3,7 +3,7 @@ include: "<stddef.h>"
 include: "<stdlib.h>" "<string.h>" "<limits.h>" "<stdint.h>"
 
 include: "<stdint.h>"
-type: L2S35C1D14C5AA7A315_unsigned_20long_20long unsigned long long
+type: L2S763ED079828FD7E1_unsigned_20long_20long unsigned long long
 prototype:
     fn: lm_compiler_use_note (int: l2_p1_0_home; int: l2_p1_1_base; @: int l2_p1_2_tags; @: int l2_p1_3_vals; int: l2_p1_4_len; @: char l2_p1_5_text; size_t: l2_p1_6_tlen; int: l2_p1_7_role; @: int l2_p1_8_count; @: int l2_p1_9_capacity; @@: int l2_p1_10_homes; @@: int l2_p1_11_bases; @@: int l2_p1_12_offsets; @@: int l2_p1_13_lengths; @@: int l2_p1_14_roles; @@@: char l2_p1_15_texts; @@: size_t l2_p1_16_text_lengths; @: int l2_p1_17_slot_count; @: int l2_p1_18_slot_capacity; @@: int l2_p1_19_slots; @@: int l2_p1_20_slot_tags; @: int l2_p1_21_revision; int: l2_p1_22_sealed) int
     fn: lm_compiler_record_note (int: l2_p2_0_selector; @: int l2_p2_1_path; int: l2_p2_2_len; int: l2_p2_3_role; @: int l2_p2_4_count; @: int l2_p2_5_capacity; @@: int l2_p2_6_selectors; @@: int l2_p2_7_offsets; @@: int l2_p2_8_lengths; @@: int l2_p2_9_roles; @: int l2_p2_10_slot_count; @: int l2_p2_11_slot_capacity; @@: int l2_p2_12_slots) int

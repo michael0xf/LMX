@@ -3976,8 +3976,10 @@ fn: lmx_graph_slot_materialize (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot) int
     if: c.lmx_graph_declaration_parts(g, raw, @ leaf, @ model, @ candidate, @ presence, @ known) = 0 || model = 0
         return: 4
     # Only a record whose written value is READY is opened: a literal or a reference atom -- what the builder could have stored as a leaf, so the opening publishes nothing new. A record whose value is a call or an
-    # expression stays a record (a path executes nothing and publishes nothing: #path-reads-no-execution; the bare-name read of a call is the frame row's, lmx_graph_work_open_declaration). 0, nothing opened.
-    if: presence != 0 && candidate != 0 && lmx_graph_computed_value(g, candidate) != 0
+    # expression stays a record (a path executes nothing and publishes nothing: #path-reads-no-execution; the bare-name read of a call is the frame row's, lmx_graph_work_open_declaration). D-114: the copy
+    # receiver's call is the exception -- it composes ONCE at the opening, it is not a deferred computation (L1 copy-merge: copy transfers the source slots' addresses and clones nothing; a copied method keeps
+    # its original parent/DATA). The merge head is not wired at this opening yet and stays a record as before. 0, nothing opened.
+    if: presence != 0 && candidate != 0 && lmx_graph_computed_value(g, candidate) != 0 && lmx_graph_composition_field(g, candidate) != 1
         return: 0
     if: presence = 0 || candidate = 0
         status := c.lmx_graph_leaf_write(g, model, 0, @ fresh)
@@ -3985,7 +3987,12 @@ fn: lmx_graph_slot_materialize (c.LmxGraph@: g; c.Lmx@: owner; size_t: slot) int
             return: 4
         ---
     else:
-        status := lmx_graph_holder_value(g, owner, slot, candidate, @ value)
+        if: lmx_graph_composition_field(g, candidate) = 1
+            status := lmx_graph_copy_group(g, owner, (cast: (c.Lmx@) candidate), 1, @ value)
+        ---
+        if: status = 0 && value = 0
+            status := lmx_graph_holder_value(g, owner, slot, candidate, @ value)
+        ---
         if: status != 0
             return: status
         status := lmx_graph_leaf_from_value(g, model, value, @ fresh)

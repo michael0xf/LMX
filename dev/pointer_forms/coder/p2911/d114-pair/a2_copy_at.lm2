@@ -1,0 +1,26 @@
+Observed:
+    int: entered 0
+Seen:
+    int: value -1
+
+Orig:
+    int: value 1
+    read:
+        return: value
+
+Req:
+    int: value 9
+    required: value
+    read:
+        Observed\entered := Observed\entered + 1
+        return: value
+
+Other:
+    int: extra 5
+
+Copied:
+    copy(@Orig)
+
+Wrap:
+    five:
+        Seen\value := Copied\read()

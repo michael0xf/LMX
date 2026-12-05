@@ -1339,14 +1339,26 @@ end: lmx_walk_value_receive_graph
 # Promotion changes the result type, not the operand's stored type.
 # Slice 260 (P1-NUMERIC-KIND): a present contextual literal 0 -- the NONE-typed number a statically typed program writes as the
 # null literal beside a reference (`p = 0`) and lmx_walk_value_contextual leaves for the operation to type.
+# A typed integral 0 (int / size_t / unsigned / ulong) is the same null address when compared with a pointer.
 fn: lmx_walk_value_null_literal (c.LmxWalkValue@: value) int
+    int: ty 0
     if: value = 0 || value\present = 0 || value\kind != c.LMX_WALK_VALUE_NUMBER
         return: 0
-    if: c.lmx_type_base(value\type) != c.LMX_TYPE_NONE
-        return: 0
-    if: c.ULONG_MAX > c.SIZE_MAX
+    ty := c.lmx_type_base(value\type)
+    if: ty = c.LMX_TYPE_NONE
+        if: c.ULONG_MAX > c.SIZE_MAX
+            return: (cast: (int) (value\longnum = 0U))
+        return: (cast: (int) (value\wide = 0U))
+    ---
+    if: ty = c.LMX_TYPE_INT
+        return: (cast: (int) (value\number = 0))
+    if: ty = c.LMX_TYPE_SIZE_T
+        return: (cast: (int) (value\wide = 0U))
+    if: ty = c.LMX_TYPE_UNSIGNED
+        return: (cast: (int) (value\natural = 0U))
+    if: ty = c.LMX_TYPE_ULONG
         return: (cast: (int) (value\longnum = 0U))
-    return: (cast: (int) (value\wide = 0U))
+    return: 0
 end: lmx_walk_value_null_literal
 
 fn: lmx_walk_value_unary (int: op; c.LmxWalkValue@: value; c.LmxWalkValue@: out) int
@@ -1957,6 +1969,13 @@ fn: lmx_walk_value_bin (int: op; c.LmxWalkValue@: value; c.LmxWalkValue@: other;
             result := (cast: (int) (other\ref = 0))
             return: lmx_walk_value_load(0, (cast: (@) (@ result)), c.LMX_TYPE_INT, out)
         return: c.LMX_WALK_THROWN + c.LMX_WALK_NAME_CONVERT
+    ---
+    # Exact C scalars (double, float, ...): same ABI and equal byte image.
+    if: op = c.LMX_WALK_OP_EQ && value\kind = c.LMX_WALK_VALUE_FOREIGN && other\kind = c.LMX_WALK_VALUE_FOREIGN
+        if: value\scalar_abi = 0 || other\scalar_abi = 0 || value\scalar_abi != other\scalar_abi || value\ref = 0 || other\ref = 0 || value\scalar_abi\size = 0U
+            return: c.LMX_WALK_THROWN + c.LMX_WALK_NAME_CONVERT
+        result := (cast: (int) (c.memcmp(value\ref, other\ref, value\scalar_abi\size) = 0))
+        return: lmx_walk_value_load(0, (cast: (@) (@ result)), c.LMX_TYPE_INT, out)
     ---
     if: value\kind = c.LMX_WALK_VALUE_REFERENCE || value\kind = c.LMX_WALK_VALUE_FOREIGN || other\kind = c.LMX_WALK_VALUE_REFERENCE || other\kind = c.LMX_WALK_VALUE_FOREIGN
         return: c.LMX_WALK_THROWN + c.LMX_WALK_NAME_CONVERT

@@ -200,10 +200,17 @@ def refresh(label, stage, base_stage, rt0_stage):
                 rel_to_root(stage), label)
             # The seed holds the line's own generation.
             plan["c/driver.c"] = (c2, rel_to_root(rt02), label)
-        else:
+        elif rt01c.is_file():
             compare_class = "equal literally"
             compare_rows = ["class\t%s" % compare_class,
                             "driver.c\t%s" % sha(c2)]
+            add("c/driver.compare.tsv", ("\n".join(compare_rows) + "\n").encode("utf-8"),
+                rel_to_root(rt02), label)
+        else:
+            # No rt01 text to compare: the record must not claim an equality that was not checked.
+            compare_class = "rt02 only (no rt01 driver.c to compare)"
+            compare_rows = ["class\t%s" % compare_class,
+                            "rt02-driver.c\t%s" % sha(c2)]
             add("c/driver.compare.tsv", ("\n".join(compare_rows) + "\n").encode("utf-8"),
                 rel_to_root(rt02), label)
         print("  driver.c compare: %s" % compare_class)

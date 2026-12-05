@@ -229,7 +229,7 @@ fn: dev_json (c.DevHeap@: heap; char@: raw; size_t: count) c.DevJson@
     size_t: pos 0U
     if: raw = 0 || dj_utf8(raw, count) != 0
         return: 0
-    if: count >= 3U && c.memcmp(raw, "\xef\xbb\xbf", 3U) = 0
+    if: count >= 3U && raw[0] = (cast: (char) 239) && raw[1] = (cast: (char) 187) && raw[2] = (cast: (char) 191)
         pos := 3U
     c.DevJson@: item dev_parse(heap, raw, count, @ pos, 0)
     if: dj_ws(raw, count, pos) != count

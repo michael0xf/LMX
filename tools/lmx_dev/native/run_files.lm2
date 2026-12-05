@@ -22,9 +22,10 @@ fn: dev_inside (c.DevHeap@: heap; char@: path; char@: directory) int
     size_t: count c.strlen(parent)
     if: txt_starts(full, parent) = 0
         return: 0
-    if: count != 0U && (parent[count - 1U] = '/' || parent[count - 1U] = '\x5c')
+    # 92 is ASCII backslash; some FE generations refuse hex char escapes.
+    if: count != 0U && (parent[count - 1U] = '/' || parent[count - 1U] = (cast: (char) 92))
         return: 1
-    return: (cast: (int) (full[count] = '\0' || full[count] = '/' || full[count] = '\x5c'))
+    return: (cast: (int) (full[count] = '\0' || full[count] = '/' || full[count] = (cast: (char) 92)))
 end: dev_inside
 
 fn: dev_file_digest (c.DevHeap@: heap; char@: path) char@

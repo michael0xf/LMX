@@ -285,7 +285,8 @@ sub: dev_sections (c.DevHeap@: heap; c.DevIndex@: idx; char@: file; char@: role;
     int: pending 0
     c.DevJson@: slugs dev_new(heap, 2)
     roles[0] := role
-    if: count >= 3U && c.memcmp(raw, "\xef\xbb\xbf", 3U) = 0
+    # UTF-8 BOM as decimals; some FE generations refuse hex string escapes.
+    if: count >= 3U && raw[0] = (cast: (char) 239) && raw[1] = (cast: (char) 187) && raw[2] = (cast: (char) 191)
         pos := 3U
     while: pos < count
         size_t: start pos
@@ -303,7 +304,8 @@ sub: dev_sections (c.DevHeap@: heap; c.DevIndex@: idx; char@: file; char@: role;
                 break
             at := at + width
         ---
-        if: start + at < content_end && (raw[start + at] = '\x60' || raw[start + at] = '~')
+        # 96 is ASCII backtick; some FE generations refuse hex char escapes.
+        if: start + at < content_end && (raw[start + at] = (cast: (char) 96) || raw[start + at] = '~')
             int: mark (cast: (int) raw[start + at])
             size_t: run 0U
             while: start + at + run < content_end && raw[start + at + run] = mark

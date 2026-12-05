@@ -10,12 +10,12 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L92943) | Загрузка и обработка изображений, шрифты, геометрия и вспомогательные контейнеры. |
-| cute_png | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2669) | Работа с PNG и распаковка DEFLATE. |
-| LodePNG | [Справка](../../docs/core_catalog/bindings/graphics_lodepng.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L87221) | Сжатие и распаковка PNG с явным выбором входного и выходного цветового режима. |
-| NanoJPEG | [Справка](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L88885) | Декодирование baseline JPEG в буферы библиотеки. |
-| Olive.c | [Справка](../../docs/core_catalog/bindings/graphics_olive.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L89024) | Рисование в пиксельной памяти вызывающего с явными шириной, высотой и шагом строки. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L90609) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L83596) | Загрузка и обработка изображений, шрифты, геометрия и вспомогательные контейнеры. |
+| cute_png | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2430) | Работа с PNG и распаковка DEFLATE. |
+| LodePNG | [Справка](../../docs/core_catalog/bindings/graphics_lodepng.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L78414) | Сжатие и распаковка PNG с явным выбором входного и выходного цветового режима. |
+| NanoJPEG | [Справка](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L79912) | Декодирование baseline JPEG в буферы библиотеки. |
+| Olive.c | [Справка](../../docs/core_catalog/bindings/graphics_olive.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L80035) | Рисование в пиксельной памяти вызывающего с явными шириной, высотой и шагом строки. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L81482) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 ## Связанные группы
 
@@ -74,10 +74,10 @@ Pixels:
 | `format` | Представление пикселя: состав и порядок каналов, тип компонента и разрядность. Выбирайте его для фактически передаваемых данных. |
 | `pixels` | Память пикселей для создания поверхности поверх существующего буфера; сохраняйте её до конца использования поверхности. |
 
-- [`image\CreateSurface`](../../docs/core_catalog/bindings/image.lm2#L100641) — Создать поверхность с указанным форматом пикселей.
-- [`image\CreateSurfaceFrom`](../../docs/core_catalog/bindings/image.lm2#L100642) — Создать поверхность с указанным форматом пикселей на основе существующих данных.
-- [`image\DestroySurface`](../../docs/core_catalog/bindings/image.lm2#L100645)
-- [`image\DuplicateSurface`](../../docs/core_catalog/bindings/image.lm2#L100646) — Создать копию поверхности.
+- [`image\CreateSurface`](../../docs/core_catalog/bindings/image.lm2#L81501) — Создать поверхность с указанным форматом пикселей.
+- [`image\CreateSurfaceFrom`](../../docs/core_catalog/bindings/image.lm2#L81575) — Создать поверхность с указанным форматом пикселей на основе существующих данных.
+- [`image\DestroySurface`](../../docs/core_catalog/bindings/image.lm2#L82285)
+- [`image\DuplicateSurface`](../../docs/core_catalog/bindings/image.lm2#L82290) — Создать копию поверхности.
 
 <a id="family-surfaces-copy"></a>
 ### Копирование и заполнение пикселей
@@ -93,18 +93,18 @@ Pixels:
 | `angle`, `flip`, `scale`, `scaleMode` | Поворот, отражение, масштаб и способ фильтрации при изменении размера. |
 | `top_height`, `bottom_height`, `left_width`, `right_width` | Размеры краёв для девятичастного масштабирования; центральная область масштабируется отдельно. |
 
-- [`image\BlitSurface`](../../docs/core_catalog/bindings/image.lm2#L100628) — Быстро скопировать исходную поверхность в целевую с отсечением.
-- [`image\BlitSurface9Grid`](../../docs/core_catalog/bindings/image.lm2#L100629) — Скопировать поверхность с масштабированием по сетке 3×3; формат назначения может отличаться.
-- [`image\BlitSurfaceTiled`](../../docs/core_catalog/bindings/image.lm2#L100631) — Скопировать поверхность с повторением плиткой; формат назначения может отличаться.
-- [`image\BlitSurfaceUnchecked`](../../docs/core_catalog/bindings/image.lm2#L100633)
-- [`image\ClearSurface`](../../docs/core_catalog/bindings/image.lm2#L100635) — Очистить поверхность указанным цветом с компонентами с плавающей точкой.
-- [`image\FlipSurface`](../../docs/core_catalog/bindings/image.lm2#L100649) — Отразить поверхность по вертикали или горизонтали.
-- [`image\RotateSurface`](../../docs/core_catalog/bindings/image.lm2#L100699)
-- [`image\cp_flip_image_horizontal`](../../docs/core_catalog/bindings/image.lm2#L100876)
-- [`image\lodepng_info_copy`](../../docs/core_catalog/bindings/image.lm2#L100968)
-- [`image\lodepng_state_copy`](../../docs/core_catalog/bindings/image.lm2#L100982)
-- [`image\olivec_fill`](../../docs/core_catalog/bindings/image.lm2#L101020)
-- [`image\olivec_sprite_copy`](../../docs/core_catalog/bindings/image.lm2#L101029)
+- [`image\BlitSurface`](../../docs/core_catalog/bindings/image.lm2#L82260) — Быстро скопировать исходную поверхность в целевую с отсечением.
+- [`image\BlitSurface9Grid`](../../docs/core_catalog/bindings/image.lm2#L81997) — Скопировать поверхность с масштабированием по сетке 3×3; формат назначения может отличаться.
+- [`image\BlitSurfaceTiled`](../../docs/core_catalog/bindings/image.lm2#L82265) — Скопировать поверхность с повторением плиткой; формат назначения может отличаться.
+- [`image\BlitSurfaceUnchecked`](../../docs/core_catalog/bindings/image.lm2#L82270)
+- [`image\ClearSurface`](../../docs/core_catalog/bindings/image.lm2#L81722) — Очистить поверхность указанным цветом с компонентами с плавающей точкой.
+- [`image\FlipSurface`](../../docs/core_catalog/bindings/image.lm2#L81856) — Отразить поверхность по вертикали или горизонтали.
+- [`image\RotateSurface`](../../docs/core_catalog/bindings/image.lm2#L81707)
+- [`image\cp_flip_image_horizontal`](../../docs/core_catalog/bindings/image.lm2#L2555)
+- [`image\lodepng_info_copy`](../../docs/core_catalog/bindings/image.lm2#L78895)
+- [`image\lodepng_state_copy`](../../docs/core_catalog/bindings/image.lm2#L78900)
+- [`image\olivec_fill`](../../docs/core_catalog/bindings/image.lm2#L80333)
+- [`image\olivec_sprite_copy`](../../docs/core_catalog/bindings/image.lm2#L80221)
 
 <a id="family-surfaces-access"></a>
 ### Доступ к памяти поверхности
@@ -115,8 +115,8 @@ Pixels:
 | --- | --- |
 | `surface` | Поверхность, память которой блокируется для прямого доступа к пикселям. После работы с пикселями передайте ту же поверхность в UnlockSurface. |
 
-- [`image\LockSurface`](../../docs/core_catalog/bindings/image.lm2#L100681) — Подготовить поверхность к прямому доступу к пикселям.
-- [`image\UnlockSurface`](../../docs/core_catalog/bindings/image.lm2#L100725) — Освободить поверхность после прямого доступа к пикселям.
+- [`image\LockSurface`](../../docs/core_catalog/bindings/image.lm2#L82310) — Подготовить поверхность к прямому доступу к пикселям.
+- [`image\UnlockSurface`](../../docs/core_catalog/bindings/image.lm2#L82335) — Освободить поверхность после прямого доступа к пикселям.
 
 <a id="family-surfaces-settings"></a>
 ### Параметры поверхности
@@ -129,16 +129,16 @@ Pixels:
 | `blendMode`, `enabled` | Режим смешивания и включение выбранного свойства поверхности. |
 | `count` | Место для количества возвращённых альтернативных изображений. |
 
-- [`image\AddSurfaceAlternateImage`](../../docs/core_catalog/bindings/image.lm2#L100627) — Добавить альтернативную версию поверхности.
-- [`image\GetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L100665) — Получить режим смешивания при переносе пикселей.
-- [`image\GetSurfaceImages`](../../docs/core_catalog/bindings/image.lm2#L100670) — Получить массив всех версий поверхности.
-- [`image\GetSurfaceProperties`](../../docs/core_catalog/bindings/image.lm2#L100672) — Получить свойства поверхности.
-- [`image\RemoveSurfaceAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L100698) — Удалить все альтернативные версии поверхности.
-- [`image\SetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L100707) — Задать режим смешивания при копировании поверхностей.
-- [`image\SetSurfaceRLE`](../../docs/core_catalog/bindings/image.lm2#L100713) — Задать использование ускорения RLE для поверхности.
-- [`image\SurfaceHasAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L100722)
-- [`image\SurfaceHasRLE`](../../docs/core_catalog/bindings/image.lm2#L100724)
-- [`image\njGetImageSize`](../../docs/core_catalog/bindings/image.lm2#L100997)
+- [`image\AddSurfaceAlternateImage`](../../docs/core_catalog/bindings/image.lm2#L82395) — Добавить альтернативную версию поверхности.
+- [`image\GetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L82357) — Получить режим смешивания при переносе пикселей.
+- [`image\GetSurfaceImages`](../../docs/core_catalog/bindings/image.lm2#L82368) — Получить массив всех версий поверхности.
+- [`image\GetSurfaceProperties`](../../docs/core_catalog/bindings/image.lm2#L82305) — Получить свойства поверхности.
+- [`image\RemoveSurfaceAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L82315) — Удалить все альтернативные версии поверхности.
+- [`image\SetSurfaceBlendMode`](../../docs/core_catalog/bindings/image.lm2#L81834) — Задать режим смешивания при копировании поверхностей.
+- [`image\SetSurfaceRLE`](../../docs/core_catalog/bindings/image.lm2#L81671) — Задать использование ускорения RLE для поверхности.
+- [`image\SurfaceHasAlternateImages`](../../docs/core_catalog/bindings/image.lm2#L82320)
+- [`image\SurfaceHasRLE`](../../docs/core_catalog/bindings/image.lm2#L82330)
+- [`image\njGetImageSize`](../../docs/core_catalog/bindings/image.lm2#L79944)
 
 <a id="family-surfaces-canvas"></a>
 ### Холст, подобласти и спрайты
@@ -154,9 +154,9 @@ Pixels:
 | `stride` | Расстояние между строками Olivec в пикселях. |
 | `sprite` | Исходный холст спрайта для смешивания. |
 
-- [`image\olivec_canvas`](../../docs/core_catalog/bindings/image.lm2#L101017)
-- [`image\olivec_sprite_blend`](../../docs/core_catalog/bindings/image.lm2#L101028)
-- [`image\olivec_subcanvas`](../../docs/core_catalog/bindings/image.lm2#L101031)
+- [`image\olivec_canvas`](../../docs/core_catalog/bindings/image.lm2#L80347)
+- [`image\olivec_sprite_blend`](../../docs/core_catalog/bindings/image.lm2#L80216)
+- [`image\olivec_subcanvas`](../../docs/core_catalog/bindings/image.lm2#L80096)
 
 <a id="family-surfaces-stretch"></a>
 ### Растяжение поверхности
@@ -169,7 +169,7 @@ Pixels:
 | `srcrect`, `dstrect` | Координаты и прямоугольники обрабатываемой области. Исходная и целевая области задаются в координатах своих изображений. |
 | `scaleMode` | Фильтр изменения размера: метод применяет его при переносе исходного прямоугольника в целевой. |
 
-- [`image\StretchSurface`](../../docs/core_catalog/bindings/image.lm2#L100721) — Скопировать пиксели между поверхностями с растяжением.
+- [`image\StretchSurface`](../../docs/core_catalog/bindings/image.lm2#L82049) — Скопировать пиксели между поверхностями с растяжением.
 
 <a id="purpose-geometry"></a>
 ## Прямоугольники, области и примитивы
@@ -193,31 +193,31 @@ Pixels:
 | `color` | Цвет или его компоненты. Отдельные каналы и упакованный цвет передаются в представлении, указанном в сигнатуре метода. |
 | `X1`, `Y1`, `X2`, `Y2` | Координаты концов отрезка; операция пересечения с прямоугольником обновляет их. |
 
-- [`image\FillSurfaceRect`](../../docs/core_catalog/bindings/image.lm2#L100647) — Быстро залить прямоугольник заданным цветом.
-- [`image\FillSurfaceRects`](../../docs/core_catalog/bindings/image.lm2#L100648) — Быстро залить набор прямоугольников заданным цветом.
-- [`image\GetRectAndLineIntersection`](../../docs/core_catalog/bindings/image.lm2#L100656) — Вычислить пересечение прямоугольника и отрезка.
-- [`image\GetRectAndLineIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L100657) — Вычислить пересечение прямоугольника и отрезка с координатами float.
-- [`image\GetRectEnclosingPoints`](../../docs/core_catalog/bindings/image.lm2#L100658) — Вычислить минимальный прямоугольник, охватывающий набор точек.
-- [`image\GetRectEnclosingPointsFloat`](../../docs/core_catalog/bindings/image.lm2#L100659) — Вычислить минимальный прямоугольник, охватывающий набор точек с координатами float.
-- [`image\GetRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L100660) — Вычислить пересечение двух прямоугольников.
-- [`image\GetRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L100661) — Вычислить пересечение двух прямоугольников с координатами float.
-- [`image\GetRectUnion`](../../docs/core_catalog/bindings/image.lm2#L100662) — Вычислить объединение двух прямоугольников.
-- [`image\GetRectUnionFloat`](../../docs/core_catalog/bindings/image.lm2#L100663) — Вычислить объединение двух прямоугольников с координатами float.
-- [`image\GetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L100666) — Получить прямоугольник отсечения поверхности.
-- [`image\HasRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L100673) — Проверить пересечение двух прямоугольников.
-- [`image\HasRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L100674) — Проверить пересечение двух прямоугольников с координатами float.
-- [`image\PointInRect`](../../docs/core_catalog/bindings/image.lm2#L100686) — Проверить принадлежность точки прямоугольнику.
-- [`image\PointInRectFloat`](../../docs/core_catalog/bindings/image.lm2#L100687) — Проверить принадлежность точки прямоугольнику с координатами float.
-- [`image\RectEmpty`](../../docs/core_catalog/bindings/image.lm2#L100692) — Проверить, пуст ли прямоугольник.
-- [`image\RectEmptyFloat`](../../docs/core_catalog/bindings/image.lm2#L100693) — Проверить, пуст ли прямоугольник с координатами float.
-- [`image\RectToFRect`](../../docs/core_catalog/bindings/image.lm2#L100694) — Преобразовать SDL_Rect в SDL_FRect.
-- [`image\RectsEqual`](../../docs/core_catalog/bindings/image.lm2#L100695) — Проверить равенство двух прямоугольников.
-- [`image\RectsEqualEpsilon`](../../docs/core_catalog/bindings/image.lm2#L100696) — Проверить равенство прямоугольников с координатами float с указанным допуском.
-- [`image\RectsEqualFloat`](../../docs/core_catalog/bindings/image.lm2#L100697) — Проверить равенство прямоугольников с координатами float с допуском по умолчанию.
-- [`image\SetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L100708) — Задать прямоугольник отсечения поверхности.
-- [`image\olivec_normalize_rect`](../../docs/core_catalog/bindings/image.lm2#L101024)
-- [`image\olivec_rect`](../../docs/core_catalog/bindings/image.lm2#L101027)
-- [`image\stbrp_pack_rects`](../../docs/core_catalog/bindings/image.lm2#L101236)
+- [`image\FillSurfaceRect`](../../docs/core_catalog/bindings/image.lm2#L82024) — Быстро залить прямоугольник заданным цветом.
+- [`image\FillSurfaceRects`](../../docs/core_catalog/bindings/image.lm2#L82011) — Быстро залить набор прямоугольников заданным цветом.
+- [`image\GetRectAndLineIntersection`](../../docs/core_catalog/bindings/image.lm2#L82231) — Вычислить пересечение прямоугольника и отрезка.
+- [`image\GetRectAndLineIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L82236) — Вычислить пересечение прямоугольника и отрезка с координатами float.
+- [`image\GetRectEnclosingPoints`](../../docs/core_catalog/bindings/image.lm2#L81806) — Вычислить минимальный прямоугольник, охватывающий набор точек.
+- [`image\GetRectEnclosingPointsFloat`](../../docs/core_catalog/bindings/image.lm2#L81811) — Вычислить минимальный прямоугольник, охватывающий набор точек с координатами float.
+- [`image\GetRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L82125) — Вычислить пересечение двух прямоугольников.
+- [`image\GetRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L82130) — Вычислить пересечение двух прямоугольников с координатами float.
+- [`image\GetRectUnion`](../../docs/core_catalog/bindings/image.lm2#L82135) — Вычислить объединение двух прямоугольников.
+- [`image\GetRectUnionFloat`](../../docs/core_catalog/bindings/image.lm2#L82140) — Вычислить объединение двух прямоугольников с координатами float.
+- [`image\GetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L82441) — Получить прямоугольник отсечения поверхности.
+- [`image\HasRectIntersection`](../../docs/core_catalog/bindings/image.lm2#L82108) — Проверить пересечение двух прямоугольников.
+- [`image\HasRectIntersectionFloat`](../../docs/core_catalog/bindings/image.lm2#L82113) — Проверить пересечение двух прямоугольников с координатами float.
+- [`image\PointInRect`](../../docs/core_catalog/bindings/image.lm2#L82187) — Проверить принадлежность точки прямоугольнику.
+- [`image\PointInRectFloat`](../../docs/core_catalog/bindings/image.lm2#L82192) — Проверить принадлежность точки прямоугольнику с координатами float.
+- [`image\RectEmpty`](../../docs/core_catalog/bindings/image.lm2#L82212) — Проверить, пуст ли прямоугольник.
+- [`image\RectEmptyFloat`](../../docs/core_catalog/bindings/image.lm2#L82217) — Проверить, пуст ли прямоугольник с координатами float.
+- [`image\RectToFRect`](../../docs/core_catalog/bindings/image.lm2#L82247) — Преобразовать SDL_Rect в SDL_FRect.
+- [`image\RectsEqual`](../../docs/core_catalog/bindings/image.lm2#L82151) — Проверить равенство двух прямоугольников.
+- [`image\RectsEqualEpsilon`](../../docs/core_catalog/bindings/image.lm2#L81947) — Проверить равенство прямоугольников с координатами float с указанным допуском.
+- [`image\RectsEqualFloat`](../../docs/core_catalog/bindings/image.lm2#L82156) — Проверить равенство прямоугольников с координатами float с допуском по умолчанию.
+- [`image\SetSurfaceClipRect`](../../docs/core_catalog/bindings/image.lm2#L82446) — Задать прямоугольник отсечения поверхности.
+- [`image\olivec_normalize_rect`](../../docs/core_catalog/bindings/image.lm2#L80068)
+- [`image\olivec_rect`](../../docs/core_catalog/bindings/image.lm2#L80289)
+- [`image\stbrp_pack_rects`](../../docs/core_catalog/bindings/image.lm2#L84779)
 
 <a id="family-geometry-drawing"></a>
 ### Рисование фигур
@@ -235,17 +235,17 @@ Pixels:
 | `sprite`, `texture` | Исходные пиксели спрайта или текстуры. |
 | `tx1`, `ty1`, `tx2`, `ty2`, `tx3`, `ty3`, `z1`, `z2`, `z3` | Текстурные координаты и глубины вершин для текстурированного треугольника. |
 
-- [`image\olivec_circle`](../../docs/core_catalog/bindings/image.lm2#L101018)
-- [`image\olivec_ellipse`](../../docs/core_catalog/bindings/image.lm2#L101019)
-- [`image\olivec_line`](../../docs/core_catalog/bindings/image.lm2#L101023)
-- [`image\olivec_normalize_triangle`](../../docs/core_catalog/bindings/image.lm2#L101025)
-- [`image\olivec_pixel_bilinear`](../../docs/core_catalog/bindings/image.lm2#L101026)
-- [`image\olivec_sprite_copy_bilinear`](../../docs/core_catalog/bindings/image.lm2#L101030)
-- [`image\olivec_triangle`](../../docs/core_catalog/bindings/image.lm2#L101033)
-- [`image\olivec_triangle3c`](../../docs/core_catalog/bindings/image.lm2#L101034)
-- [`image\olivec_triangle3uv`](../../docs/core_catalog/bindings/image.lm2#L101035)
-- [`image\olivec_triangle3uv_bilinear`](../../docs/core_catalog/bindings/image.lm2#L101036)
-- [`image\olivec_triangle3z`](../../docs/core_catalog/bindings/image.lm2#L101037)
+- [`image\olivec_circle`](../../docs/core_catalog/bindings/image.lm2#L80304)
+- [`image\olivec_ellipse`](../../docs/core_catalog/bindings/image.lm2#L80259)
+- [`image\olivec_line`](../../docs/core_catalog/bindings/image.lm2#L80274)
+- [`image\olivec_normalize_triangle`](../../docs/core_catalog/bindings/image.lm2#L80381)
+- [`image\olivec_pixel_bilinear`](../../docs/core_catalog/bindings/image.lm2#L80110)
+- [`image\olivec_sprite_copy_bilinear`](../../docs/core_catalog/bindings/image.lm2#L80226)
+- [`image\olivec_triangle`](../../docs/core_catalog/bindings/image.lm2#L80180)
+- [`image\olivec_triangle3c`](../../docs/core_catalog/bindings/image.lm2#L80200)
+- [`image\olivec_triangle3uv`](../../docs/core_catalog/bindings/image.lm2#L80137)
+- [`image\olivec_triangle3uv_bilinear`](../../docs/core_catalog/bindings/image.lm2#L80142)
+- [`image\olivec_triangle3z`](../../docs/core_catalog/bindings/image.lm2#L80162)
 
 <a id="family-geometry-points"></a>
 ### Проверка координат
@@ -257,8 +257,8 @@ Pixels:
 | `oc`, `x`, `y` | Холст и проверяемая точка для olivec_in_bounds. |
 | `mm`, `bounds` | Построитель воксельного mesh и выходной массив границ `bounds[2][3]`. |
 
-- [`image\olivec_in_bounds`](../../docs/core_catalog/bindings/image.lm2#L101022)
-- [`image\stbvox_get_bounds`](../../docs/core_catalog/bindings/image.lm2#L101262)
+- [`image\olivec_in_bounds`](../../docs/core_catalog/bindings/image.lm2#L80081)
+- [`image\stbvox_get_bounds`](../../docs/core_catalog/bindings/image.lm2#L84675)
 
 <a id="example-capi_72a92ba9e6bc5650"></a>
 #### Пример: `image\olivec_in_bounds`
@@ -299,9 +299,9 @@ Examples:
 | `width`, `height` | Ширина и высота в пикселях. Для преобразования отдельно задаются размеры входного и выходного изображения. |
 | `allow_out_of_mem`, `heuristic` | Разрешение нехватки рабочих узлов и выбранная эвристика размещения. |
 
-- [`image\stbrp_init_target`](../../docs/core_catalog/bindings/image.lm2#L101235)
-- [`image\stbrp_setup_allow_out_of_mem`](../../docs/core_catalog/bindings/image.lm2#L101237)
-- [`image\stbrp_setup_heuristic`](../../docs/core_catalog/bindings/image.lm2#L101238)
+- [`image\stbrp_init_target`](../../docs/core_catalog/bindings/image.lm2#L84438)
+- [`image\stbrp_setup_allow_out_of_mem`](../../docs/core_catalog/bindings/image.lm2#L83914)
+- [`image\stbrp_setup_heuristic`](../../docs/core_catalog/bindings/image.lm2#L83925)
 
 <a id="family-geometry-barycentric"></a>
 ### Барицентрические координаты
@@ -313,7 +313,7 @@ Examples:
 | `x1`, `y1`, `x2`, `y2`, `x3`, `y3`, `xp`, `yp` | Три вершины треугольника и проверяемая точка. |
 | `u1`, `u2`, `det` | Выходные числители барицентрических координат и определитель. Нормированные координаты получаются делением на det. |
 
-- [`image\olivec_barycentric`](../../docs/core_catalog/bindings/image.lm2#L101015)
+- [`image\olivec_barycentric`](../../docs/core_catalog/bindings/image.lm2#L80051)
 
 <a id="purpose-resize"></a>
 ## Размер, масштаб и фильтрация
@@ -336,23 +336,23 @@ Examples:
 | `subx`, `suby`, `subw`, `subh`, `s0`, `t0`, `s1`, `t1` | Исходная подобласть, целевая область или масштаб преобразования. |
 | `input_cb`, `output_cb`, `user_data`, `try_splits`, `non_pma_alpha_speed_over_quality` | Обработчики ввода/вывода и их данные, разбиение работы и настройки обработки alpha. Индекс части относится к подготовленному разбиению. |
 
-- [`image\stbir_build_samplers`](../../docs/core_catalog/bindings/image.lm2#L101208)
-- [`image\stbir_build_samplers_with_splits`](../../docs/core_catalog/bindings/image.lm2#L101209)
-- [`image\stbir_free_samplers`](../../docs/core_catalog/bindings/image.lm2#L101210)
-- [`image\stbir_resize_init`](../../docs/core_catalog/bindings/image.lm2#L101217)
-- [`image\stbir_set_buffer_ptrs`](../../docs/core_catalog/bindings/image.lm2#L101221)
-- [`image\stbir_set_datatypes`](../../docs/core_catalog/bindings/image.lm2#L101222)
-- [`image\stbir_set_edgemodes`](../../docs/core_catalog/bindings/image.lm2#L101223)
-- [`image\stbir_set_filter_callbacks`](../../docs/core_catalog/bindings/image.lm2#L101224)
-- [`image\stbir_set_filter_callbacks_new`](../../docs/core_catalog/bindings/image.lm2#L101225)
-- [`image\stbir_set_filters`](../../docs/core_catalog/bindings/image.lm2#L101226)
-- [`image\stbir_set_input_subrect`](../../docs/core_catalog/bindings/image.lm2#L101227)
-- [`image\stbir_set_non_pm_alpha_speed_over_quality`](../../docs/core_catalog/bindings/image.lm2#L101228)
-- [`image\stbir_set_output_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L101229)
-- [`image\stbir_set_pixel_callbacks`](../../docs/core_catalog/bindings/image.lm2#L101230)
-- [`image\stbir_set_pixel_layouts`](../../docs/core_catalog/bindings/image.lm2#L101231)
-- [`image\stbir_set_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L101232)
-- [`image\stbir_set_user_data`](../../docs/core_catalog/bindings/image.lm2#L101233)
+- [`image\stbir_build_samplers`](../../docs/core_catalog/bindings/image.lm2#L85392)
+- [`image\stbir_build_samplers_with_splits`](../../docs/core_catalog/bindings/image.lm2#L83985)
+- [`image\stbir_free_samplers`](../../docs/core_catalog/bindings/image.lm2#L85397)
+- [`image\stbir_resize_init`](../../docs/core_catalog/bindings/image.lm2#L84869)
+- [`image\stbir_set_buffer_ptrs`](../../docs/core_catalog/bindings/image.lm2#L84900)
+- [`image\stbir_set_datatypes`](../../docs/core_catalog/bindings/image.lm2#L84750)
+- [`image\stbir_set_edgemodes`](../../docs/core_catalog/bindings/image.lm2#L84714)
+- [`image\stbir_set_filter_callbacks`](../../docs/core_catalog/bindings/image.lm2#L84621)
+- [`image\stbir_set_filter_callbacks_new`](../../docs/core_catalog/bindings/image.lm2#L84638)
+- [`image\stbir_set_filters`](../../docs/core_catalog/bindings/image.lm2#L84726)
+- [`image\stbir_set_input_subrect`](../../docs/core_catalog/bindings/image.lm2#L84701)
+- [`image\stbir_set_non_pm_alpha_speed_over_quality`](../../docs/core_catalog/bindings/image.lm2#L83974)
+- [`image\stbir_set_output_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L84160)
+- [`image\stbir_set_pixel_callbacks`](../../docs/core_catalog/bindings/image.lm2#L84651)
+- [`image\stbir_set_pixel_layouts`](../../docs/core_catalog/bindings/image.lm2#L84738)
+- [`image\stbir_set_pixel_subrect`](../../docs/core_catalog/bindings/image.lm2#L84165)
+- [`image\stbir_set_user_data`](../../docs/core_catalog/bindings/image.lm2#L85413)
 
 <a id="family-resize-resize"></a>
 ### Выполнение масштабирования
@@ -370,20 +370,20 @@ Examples:
 | `src`, `srcrect`, `dst`, `dstrect`, `surface`, `scale` | Исходная подобласть, целевая область или масштаб преобразования. |
 | `split_count`, `split_num`, `split_start`, `out_info` | Обработчики ввода/вывода и их данные, разбиение работы и настройки обработки alpha. Индекс части относится к подготовленному разбиению. |
 
-- [`image\BlitSurfaceScaled`](../../docs/core_catalog/bindings/image.lm2#L100630) — Скопировать поверхность с масштабированием; формат назначения может отличаться.
-- [`image\BlitSurfaceTiledWithScale`](../../docs/core_catalog/bindings/image.lm2#L100632) — Скопировать поверхность с масштабированием и повторением плиткой; формат назначения может отличаться.
-- [`image\BlitSurfaceUncheckedScaled`](../../docs/core_catalog/bindings/image.lm2#L100634)
-- [`image\ScaleSurface`](../../docs/core_catalog/bindings/image.lm2#L100704) — Создать копию поверхности с масштабированием до указанного размера.
-- [`image\stbi_hdr_to_ldr_scale`](../../docs/core_catalog/bindings/image.lm2#L101147)
-- [`image\stbi_ldr_to_hdr_scale`](../../docs/core_catalog/bindings/image.lm2#L101166)
-- [`image\stbir_resize`](../../docs/core_catalog/bindings/image.lm2#L101211)
-- [`image\stbir_resize_build_profile_info`](../../docs/core_catalog/bindings/image.lm2#L101212)
-- [`image\stbir_resize_extended`](../../docs/core_catalog/bindings/image.lm2#L101213)
-- [`image\stbir_resize_extended_profile_info`](../../docs/core_catalog/bindings/image.lm2#L101214)
-- [`image\stbir_resize_extended_split`](../../docs/core_catalog/bindings/image.lm2#L101215)
-- [`image\stbir_resize_float_linear`](../../docs/core_catalog/bindings/image.lm2#L101216)
-- [`image\stbir_resize_split_profile_info`](../../docs/core_catalog/bindings/image.lm2#L101218)
-- [`image\stbir_resize_uint8_linear`](../../docs/core_catalog/bindings/image.lm2#L101219)
-- [`image\stbir_resize_uint8_srgb`](../../docs/core_catalog/bindings/image.lm2#L101220)
+- [`image\BlitSurfaceScaled`](../../docs/core_catalog/bindings/image.lm2#L82039) — Скопировать поверхность с масштабированием; формат назначения может отличаться.
+- [`image\BlitSurfaceTiledWithScale`](../../docs/core_catalog/bindings/image.lm2#L81963) — Скопировать поверхность с масштабированием и повторением плиткой; формат назначения может отличаться.
+- [`image\BlitSurfaceUncheckedScaled`](../../docs/core_catalog/bindings/image.lm2#L82044)
+- [`image\ScaleSurface`](../../docs/core_catalog/bindings/image.lm2#L81770) — Создать копию поверхности с масштабированием до указанного размера.
+- [`image\stbi_hdr_to_ldr_scale`](../../docs/core_catalog/bindings/image.lm2#L83617)
+- [`image\stbi_ldr_to_hdr_scale`](../../docs/core_catalog/bindings/image.lm2#L83622)
+- [`image\stbir_resize`](../../docs/core_catalog/bindings/image.lm2#L84395)
+- [`image\stbir_resize_build_profile_info`](../../docs/core_catalog/bindings/image.lm2#L85357)
+- [`image\stbir_resize_extended`](../../docs/core_catalog/bindings/image.lm2#L85402)
+- [`image\stbir_resize_extended_profile_info`](../../docs/core_catalog/bindings/image.lm2#L85362)
+- [`image\stbir_resize_extended_split`](../../docs/core_catalog/bindings/image.lm2#L84047)
+- [`image\stbir_resize_float_linear`](../../docs/core_catalog/bindings/image.lm2#L84363)
+- [`image\stbir_resize_split_profile_info`](../../docs/core_catalog/bindings/image.lm2#L84819)
+- [`image\stbir_resize_uint8_linear`](../../docs/core_catalog/bindings/image.lm2#L84368)
+- [`image\stbir_resize_uint8_srgb`](../../docs/core_catalog/bindings/image.lm2#L84373)
 
 [Все группы операторов](../operators.ru.md)

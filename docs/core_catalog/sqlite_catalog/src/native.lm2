@@ -1,7 +1,5 @@
-# DRAFT LMX adapter bodies for the concrete, C99-tested native gate.
 # The retained service instance is ordinary DATA. Its lower field is resolved
 # through actual lexical parents; no hidden closure/reparenting is introduced.
-# The six c.* calls are in L2 and correspond exactly to sqlite_catalog.h.
 include: "\"sqlite_catalog.h\""
 
 SqlCatalogNative:

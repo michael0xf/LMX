@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/storage_extra_littlefs.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [fs](../bindings/fs.lm2#L3051).
+Адаптеры: [fs](../bindings/fs.lm2#L2758).
 
 Версия: `2.11 (LFS_VERSION 0x0002000b; disk 2.1)`.
 Записей: **66**; кандидатов вызова: **49**; scalar prototypes: **0**.

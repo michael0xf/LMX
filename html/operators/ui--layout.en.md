@@ -12,8 +12,8 @@ Layout divides available space into rows, columns and nested containers. Set siz
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| microui | [Help](../../docs/core_catalog/bindings/graphics_microui.help.lmx) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L12) | Build immediate-mode UI command lists with explicit context and rectangle state. |
-| Nuklear | [Help](../../docs/core_catalog/bindings/graphics_nuklear.help.lmx) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L1293) | Build immediate-mode interfaces with explicit contexts, input state and drawing commands; text helpers are also available. |
+| microui | [Help](../../docs/core_catalog/bindings/graphics_microui.help.lmx) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L9) | Build immediate-mode UI command lists with explicit context and rectangle state. |
+| Nuklear | [Help](../../docs/core_catalog/bindings/graphics_nuklear.help.lmx) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L1164) | Build immediate-mode interfaces with explicit contexts, input state and drawing commands; text helpers are also available. |
 
 <a id="purpose-layout"></a>
 ## Layout and sizing
@@ -33,50 +33,50 @@ Layout rules distribute available space among subsequent widgets.
 | `vec`, `pos`, `size` | The input vector for local/screen-coordinate conversion, or a named window’s new position/size. |
 | `arg1` (`b`), `arg2` (`r`) | Nk_push_scissor appends clipping rectangle r to command buffer b. |
 
-- [`ui\mu_begin_panel_ex`](../../docs/core_catalog/bindings/ui.lm2#L19755)
-- [`ui\mu_end_panel`](../../docs/core_catalog/bindings/ui.lm2#L19771)
-- [`ui\mu_layout_begin_column`](../../docs/core_catalog/bindings/ui.lm2#L19789)
-- [`ui\mu_layout_end_column`](../../docs/core_catalog/bindings/ui.lm2#L19790)
-- [`ui\mu_layout_height`](../../docs/core_catalog/bindings/ui.lm2#L19791)
-- [`ui\mu_layout_next`](../../docs/core_catalog/bindings/ui.lm2#L19792)
-- [`ui\mu_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L19793)
-- [`ui\mu_layout_set_next`](../../docs/core_catalog/bindings/ui.lm2#L19794)
-- [`ui\mu_layout_width`](../../docs/core_catalog/bindings/ui.lm2#L19795)
-- [`ui\nk_layout_ratio_from_pixel`](../../docs/core_catalog/bindings/ui.lm2#L20085) — Utility functions to calculate window ratio from pixel size
-- [`ui\nk_layout_reset_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L20086) — Reset the currently used minimum row height back to `font_height + text_padding + padding`
-- [`ui\nk_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L20087) — Specifies row columns in array as either window ratio or size
-- [`ui\nk_layout_row_begin`](../../docs/core_catalog/bindings/ui.lm2#L20088) — Starts a new dynamic or fixed row with given height and columns.
-- [`ui\nk_layout_row_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L20089) — Sets current row layout to share horizontal space between @cols number of widgets evenly.
-- [`ui\nk_layout_row_end`](../../docs/core_catalog/bindings/ui.lm2#L20090) — Finished previously started row
-- [`ui\nk_layout_row_push`](../../docs/core_catalog/bindings/ui.lm2#L20091)
-- [`ui\nk_layout_row_static`](../../docs/core_catalog/bindings/ui.lm2#L20092) — Sets current row layout to fill @cols number of widgets in row with same @item_width horizontal size.
-- [`ui\nk_layout_row_template_begin`](../../docs/core_catalog/bindings/ui.lm2#L20093)
-- [`ui\nk_layout_row_template_end`](../../docs/core_catalog/bindings/ui.lm2#L20094)
-- [`ui\nk_layout_row_template_push_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L20095)
-- [`ui\nk_layout_row_template_push_static`](../../docs/core_catalog/bindings/ui.lm2#L20096)
-- [`ui\nk_layout_row_template_push_variable`](../../docs/core_catalog/bindings/ui.lm2#L20097)
-- [`ui\nk_layout_set_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L20098) — Sets the currently used minimum row height.
-- [`ui\nk_layout_space_begin`](../../docs/core_catalog/bindings/ui.lm2#L20099)
-- [`ui\nk_layout_space_bounds`](../../docs/core_catalog/bindings/ui.lm2#L20100)
-- [`ui\nk_layout_space_end`](../../docs/core_catalog/bindings/ui.lm2#L20101)
-- [`ui\nk_layout_space_push`](../../docs/core_catalog/bindings/ui.lm2#L20102)
-- [`ui\nk_layout_space_to_local`](../../docs/core_catalog/bindings/ui.lm2#L20105)
-- [`ui\nk_layout_space_to_screen`](../../docs/core_catalog/bindings/ui.lm2#L20106)
-- [`ui\nk_layout_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L20107) — Returns the width of the next row allocate by one of the layouting functions
-- [`ui\nk_push_scissor`](../../docs/core_catalog/bindings/ui.lm2#L20165)
-- [`ui\nk_spacer`](../../docs/core_catalog/bindings/ui.lm2#L20211)
-- [`ui\nk_spacing`](../../docs/core_catalog/bindings/ui.lm2#L20212)
-- [`ui\nk_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L20344)
-- [`ui\nk_widget_position`](../../docs/core_catalog/bindings/ui.lm2#L20351)
-- [`ui\nk_widget_size`](../../docs/core_catalog/bindings/ui.lm2#L20352)
-- [`ui\nk_window_get_bounds`](../../docs/core_catalog/bindings/ui.lm2#L20358)
-- [`ui\nk_window_get_content_region_size`](../../docs/core_catalog/bindings/ui.lm2#L20363)
-- [`ui\nk_window_get_panel`](../../docs/core_catalog/bindings/ui.lm2#L20365)
-- [`ui\nk_window_get_position`](../../docs/core_catalog/bindings/ui.lm2#L20366)
-- [`ui\nk_window_get_size`](../../docs/core_catalog/bindings/ui.lm2#L20368)
-- [`ui\nk_window_set_bounds`](../../docs/core_catalog/bindings/ui.lm2#L20377)
-- [`ui\nk_window_set_position`](../../docs/core_catalog/bindings/ui.lm2#L20379)
-- [`ui\nk_window_set_size`](../../docs/core_catalog/bindings/ui.lm2#L20381)
+- [`ui\mu_begin_panel_ex`](../../docs/core_catalog/bindings/ui.lm2#L297)
+- [`ui\mu_end_panel`](../../docs/core_catalog/bindings/ui.lm2#L482)
+- [`ui\mu_layout_begin_column`](../../docs/core_catalog/bindings/ui.lm2#L517)
+- [`ui\mu_layout_end_column`](../../docs/core_catalog/bindings/ui.lm2#L522)
+- [`ui\mu_layout_height`](../../docs/core_catalog/bindings/ui.lm2#L54)
+- [`ui\mu_layout_next`](../../docs/core_catalog/bindings/ui.lm2#L527)
+- [`ui\mu_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L158)
+- [`ui\mu_layout_set_next`](../../docs/core_catalog/bindings/ui.lm2#L204)
+- [`ui\mu_layout_width`](../../docs/core_catalog/bindings/ui.lm2#L81)
+- [`ui\nk_layout_ratio_from_pixel`](../../docs/core_catalog/bindings/ui.lm2#L1538) — Utility functions to calculate window ratio from pixel size
+- [`ui\nk_layout_reset_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L5951) — Reset the currently used minimum row height back to `font_height + text_padding + padding`
+- [`ui\nk_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L2190) — Specifies row columns in array as either window ratio or size
+- [`ui\nk_layout_row_begin`](../../docs/core_catalog/bindings/ui.lm2#L2175) — Starts a new dynamic or fixed row with given height and columns.
+- [`ui\nk_layout_row_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L1686) — Sets current row layout to share horizontal space between @cols number of widgets evenly.
+- [`ui\nk_layout_row_end`](../../docs/core_catalog/bindings/ui.lm2#L5956) — Finished previously started row
+- [`ui\nk_layout_row_push`](../../docs/core_catalog/bindings/ui.lm2#L1511)
+- [`ui\nk_layout_row_static`](../../docs/core_catalog/bindings/ui.lm2#L1700) — Sets current row layout to fill @cols number of widgets in row with same @item_width horizontal size.
+- [`ui\nk_layout_row_template_begin`](../../docs/core_catalog/bindings/ui.lm2#L1500)
+- [`ui\nk_layout_row_template_end`](../../docs/core_catalog/bindings/ui.lm2#L5961)
+- [`ui\nk_layout_row_template_push_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L5966)
+- [`ui\nk_layout_row_template_push_static`](../../docs/core_catalog/bindings/ui.lm2#L1522)
+- [`ui\nk_layout_row_template_push_variable`](../../docs/core_catalog/bindings/ui.lm2#L1489)
+- [`ui\nk_layout_set_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L1478) — Sets the currently used minimum row height.
+- [`ui\nk_layout_space_begin`](../../docs/core_catalog/bindings/ui.lm2#L2162)
+- [`ui\nk_layout_space_bounds`](../../docs/core_catalog/bindings/ui.lm2#L6438)
+- [`ui\nk_layout_space_end`](../../docs/core_catalog/bindings/ui.lm2#L5971)
+- [`ui\nk_layout_space_push`](../../docs/core_catalog/bindings/ui.lm2#L2743)
+- [`ui\nk_layout_space_to_local`](../../docs/core_catalog/bindings/ui.lm2#L2803)
+- [`ui\nk_layout_space_to_screen`](../../docs/core_catalog/bindings/ui.lm2#L2808)
+- [`ui\nk_layout_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L6443) — Returns the width of the next row allocate by one of the layouting functions
+- [`ui\nk_push_scissor`](../../docs/core_catalog/bindings/ui.lm2#L2732)
+- [`ui\nk_spacer`](../../docs/core_catalog/bindings/ui.lm2#L6448)
+- [`ui\nk_spacing`](../../docs/core_catalog/bindings/ui.lm2#L1782)
+- [`ui\nk_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L6146)
+- [`ui\nk_widget_position`](../../docs/core_catalog/bindings/ui.lm2#L6161)
+- [`ui\nk_widget_size`](../../docs/core_catalog/bindings/ui.lm2#L6166)
+- [`ui\nk_window_get_bounds`](../../docs/core_catalog/bindings/ui.lm2#L6463)
+- [`ui\nk_window_get_content_region_size`](../../docs/core_catalog/bindings/ui.lm2#L6488)
+- [`ui\nk_window_get_panel`](../../docs/core_catalog/bindings/ui.lm2#L6498)
+- [`ui\nk_window_get_position`](../../docs/core_catalog/bindings/ui.lm2#L6503)
+- [`ui\nk_window_get_size`](../../docs/core_catalog/bindings/ui.lm2#L6508)
+- [`ui\nk_window_set_bounds`](../../docs/core_catalog/bindings/ui.lm2#L4733)
+- [`ui\nk_window_set_position`](../../docs/core_catalog/bindings/ui.lm2#L4745)
+- [`ui\nk_window_set_size`](../../docs/core_catalog/bindings/ui.lm2#L4757)
 
 ### Clipping and scrolling
 
@@ -90,19 +90,19 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 | `id`, `title`, `arg4` (`flags`), `flags` | Id/title identifies a group; flags sets its properties on begin. |
 | `x_offset`, `y_offset`, `off` (`scroll`), `offset_x`, `offset_y` | Get_* writes the current scroll through output pointers; set_* takes new values. Group_scrolled_begin/offset_begin reads and updates the supplied scroll state. |
 
-- [`ui\mu_check_clip`](../../docs/core_catalog/bindings/ui.lm2#L19761)
-- [`ui\mu_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L19786)
-- [`ui\mu_set_clip`](../../docs/core_catalog/bindings/ui.lm2#L19809)
-- [`ui\nk_group_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L20011)
-- [`ui\nk_group_scrolled_begin`](../../docs/core_catalog/bindings/ui.lm2#L20012)
-- [`ui\nk_group_scrolled_end`](../../docs/core_catalog/bindings/ui.lm2#L20013)
-- [`ui\nk_group_scrolled_offset_begin`](../../docs/core_catalog/bindings/ui.lm2#L20014)
-- [`ui\nk_group_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L20015)
-- [`ui\nk_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L20068) — Copies the last mouse scroll value to nuklear.
-- [`ui\nk_popup_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L20154)
-- [`ui\nk_popup_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L20155)
-- [`ui\nk_window_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L20367)
-- [`ui\nk_window_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L20380)
+- [`ui\mu_check_clip`](../../docs/core_catalog/bindings/ui.lm2#L170)
+- [`ui\mu_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L111)
+- [`ui\mu_set_clip`](../../docs/core_catalog/bindings/ui.lm2#L191)
+- [`ui\nk_group_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6363)
+- [`ui\nk_group_scrolled_begin`](../../docs/core_catalog/bindings/ui.lm2#L5120)
+- [`ui\nk_group_scrolled_end`](../../docs/core_catalog/bindings/ui.lm2#L5921)
+- [`ui\nk_group_scrolled_offset_begin`](../../docs/core_catalog/bindings/ui.lm2#L5231)
+- [`ui\nk_group_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L5271)
+- [`ui\nk_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L2776) — Copies the last mouse scroll value to nuklear.
+- [`ui\nk_popup_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6375)
+- [`ui\nk_popup_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L3806)
+- [`ui\nk_window_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6581)
+- [`ui\nk_window_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L3818)
 
 <a id="example-capi_05763b940ffc14fe"></a>
 #### Example: `ui\mu_check_clip`

@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/graphics_qoi.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image](../bindings/image.lm2#L89630).
+Адаптеры: [image](../bindings/image.lm2#L80595).
 
 Версия: `ffb2d2cb74a1`.
 Записей: **10**; кандидатов вызова: **4**; scalar prototypes: **0**.

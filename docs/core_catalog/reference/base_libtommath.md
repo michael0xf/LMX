@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/base_libtommath.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [number\bigint](../bindings/number.lm2#L2226).
+Адаптеры: [number\bigint](../bindings/number.lm2#L1987).
 
 Версия: `1.3.0`.
 Записей: **197**; кандидатов вызова: **166**; scalar prototypes: **1**.

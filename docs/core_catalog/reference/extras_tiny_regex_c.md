@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/extras_tiny_regex_c.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [text](../bindings/text.lm2#L10749).
+Адаптеры: [text](../bindings/text.lm2#L9659).
 
 Версия: `pinned upstream HEAD`.
 Записей: **3**; кандидатов вызова: **3**; scalar prototypes: **0**.

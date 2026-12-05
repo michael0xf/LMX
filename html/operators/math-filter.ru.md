@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libfixkalman | [Справка](../../docs/core_catalog/bindings/control_extra_fixkalman.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L1496) | Фильтр Калмана с фиксированной точкой, матрицами вызывающего и явными размерностями состояния. |
+| libfixkalman | [Справка](../../docs/core_catalog/bindings/control_extra_fixkalman.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L1302) | Фильтр Калмана с фиксированной точкой, матрицами вызывающего и явными размерностями состояния. |
 
 ## Содержание
 
@@ -28,9 +28,9 @@
 | `kf`, `kfm` | Состояние фильтра и описание измерений, которые требуется инициализировать. |
 | `num_states`, `num_inputs`, `num_observations` | Размеры вектора состояния, управления и измерений; они определяют размеры матриц Q16.16. |
 
-- [`math\filter\kalman_filter_initialize`](../../docs/core_catalog/bindings/math.lm2#L2031) — Инициализировать фильтр Kalman.
-- [`math\filter\kalman_filter_initialize_uc`](../../docs/core_catalog/bindings/math.lm2#L2032) — Инициализировать фильтр Kalman.
-- [`math\filter\kalman_observation_initialize`](../../docs/core_catalog/bindings/math.lm2#L2046) — Задать вектор измерений.
+- [`math\filter\kalman_filter_initialize`](../../docs/core_catalog/bindings/math.lm2#L1322) — Инициализировать фильтр Kalman.
+- [`math\filter\kalman_filter_initialize_uc`](../../docs/core_catalog/bindings/math.lm2#L1309) — Инициализировать фильтр Kalman.
+- [`math\filter\kalman_observation_initialize`](../../docs/core_catalog/bindings/math.lm2#L1334) — Задать вектор измерений.
 
 <a id="purpose-processing"></a>
 ## Обработка сигнала
@@ -43,21 +43,21 @@
 | `kfm` | Модель измерений: вектор `z`, матрица наблюдения `H` и ковариация шума `R`. |
 | `deltaT`, `lambda` | Интервал шага для временной модели и коэффициент настройки уверенности; значения передаются в Q16.16. |
 
-- [`math\filter\kalman_predict_x_uc`](../../docs/core_catalog/bindings/math.lm2#L2056) — Выполнить шаг прогнозирования только для вектора состояния.
-- [`math\filter\kalman_predict_x`](../../docs/core_catalog/bindings/math.lm2#L2055) — Выполнить шаг прогнозирования только для вектора состояния.
-- [`math\filter\kalman_predict_uc`](../../docs/core_catalog/bindings/math.lm2#L2054) — Выполнить шаг прогнозирования по времени.
-- [`math\filter\kalman_predict_tuned_uc`](../../docs/core_catalog/bindings/math.lm2#L2053) — Выполнить шаг прогнозирования по времени.
-- [`math\filter\kalman_predict_tuned`](../../docs/core_catalog/bindings/math.lm2#L2052) — Выполнить шаг прогнозирования по времени.
-- [`math\filter\kalman_predict_P_uc`](../../docs/core_catalog/bindings/math.lm2#L2051) — Выполнить шаг прогнозирования только для ковариационной матрицы состояния.
-- [`math\filter\kalman_predict_P_tuned_uc`](../../docs/core_catalog/bindings/math.lm2#L2050) — Выполнить шаг прогнозирования только для ковариационной матрицы состояния.
-- [`math\filter\kalman_predict_P_tuned`](../../docs/core_catalog/bindings/math.lm2#L2049) — Выполнить шаг прогнозирования только для ковариационной матрицы состояния.
-- [`math\filter\kalman_predict_P`](../../docs/core_catalog/bindings/math.lm2#L2048) — Выполнить шаг прогнозирования только для ковариационной матрицы состояния.
-- [`math\filter\kalman_predict`](../../docs/core_catalog/bindings/math.lm2#L2047) — Выполнить шаг прогнозирования по времени.
-- [`math\filter\kalman_cpredict_x_uc`](../../docs/core_catalog/bindings/math.lm2#L2030) — Выполнить шаг прогнозирования только для вектора состояния с интегрированием.
-- [`math\filter\kalman_cpredict_uc`](../../docs/core_catalog/bindings/math.lm2#L2029) — Выполнить шаг прогнозирования фильтра непрерывного времени с интегрированием.
-- [`math\filter\kalman_cpredict_P_uc`](../../docs/core_catalog/bindings/math.lm2#L2028) — Выполнить шаг прогнозирования непрерывного времени только для ковариационной матрицы состояния с интегрированием.
-- [`math\filter\kalman_correct_uc`](../../docs/core_catalog/bindings/math.lm2#L2027) — Выполнить шаг коррекции по измерениям.
-- [`math\filter\kalman_correct`](../../docs/core_catalog/bindings/math.lm2#L2026) — Выполнить шаг коррекции по измерениям.
+- [`math\filter\kalman_predict_x_uc`](../../docs/core_catalog/bindings/math.lm2#L1468) — Выполнить шаг прогнозирования только для вектора состояния.
+- [`math\filter\kalman_predict_x`](../../docs/core_catalog/bindings/math.lm2#L1463) — Выполнить шаг прогнозирования только для вектора состояния.
+- [`math\filter\kalman_predict_uc`](../../docs/core_catalog/bindings/math.lm2#L1458) — Выполнить шаг прогнозирования по времени.
+- [`math\filter\kalman_predict_tuned_uc`](../../docs/core_catalog/bindings/math.lm2#L1382) — Выполнить шаг прогнозирования по времени.
+- [`math\filter\kalman_predict_tuned`](../../docs/core_catalog/bindings/math.lm2#L1377) — Выполнить шаг прогнозирования по времени.
+- [`math\filter\kalman_predict_P_uc`](../../docs/core_catalog/bindings/math.lm2#L1453) — Выполнить шаг прогнозирования только для ковариационной матрицы состояния.
+- [`math\filter\kalman_predict_P_tuned_uc`](../../docs/core_catalog/bindings/math.lm2#L1372) — Выполнить шаг прогнозирования только для ковариационной матрицы состояния.
+- [`math\filter\kalman_predict_P_tuned`](../../docs/core_catalog/bindings/math.lm2#L1367) — Выполнить шаг прогнозирования только для ковариационной матрицы состояния.
+- [`math\filter\kalman_predict_P`](../../docs/core_catalog/bindings/math.lm2#L1448) — Выполнить шаг прогнозирования только для ковариационной матрицы состояния.
+- [`math\filter\kalman_predict`](../../docs/core_catalog/bindings/math.lm2#L1443) — Выполнить шаг прогнозирования по времени.
+- [`math\filter\kalman_cpredict_x_uc`](../../docs/core_catalog/bindings/math.lm2#L1356) — Выполнить шаг прогнозирования только для вектора состояния с интегрированием.
+- [`math\filter\kalman_cpredict_uc`](../../docs/core_catalog/bindings/math.lm2#L1351) — Выполнить шаг прогнозирования фильтра непрерывного времени с интегрированием.
+- [`math\filter\kalman_cpredict_P_uc`](../../docs/core_catalog/bindings/math.lm2#L1346) — Выполнить шаг прогнозирования непрерывного времени только для ковариационной матрицы состояния с интегрированием.
+- [`math\filter\kalman_correct_uc`](../../docs/core_catalog/bindings/math.lm2#L1484) — Выполнить шаг коррекции по измерениям.
+- [`math\filter\kalman_correct`](../../docs/core_catalog/bindings/math.lm2#L1479) — Выполнить шаг коррекции по измерениям.
 
 <a id="purpose-state"></a>
 ## Состояние и параметры
@@ -66,19 +66,19 @@
 
 **Аргументы:** `kf`, `kfm` — Фильтр или модель измерений, из которых получают матрицы. Возвращаемые адреса относятся к их внутренним данным: изменения этих матриц меняют модель.
 
-- [`math\filter\kalman_get_system_process_noise_uc`](../../docs/core_catalog/bindings/math.lm2#L2045) — Получить указатель на вектор шума процесса системы.
-- [`math\filter\kalman_get_observation_process_noise`](../../docs/core_catalog/bindings/math.lm2#L2036) — Получить указатель на матрицу шума процесса `R`.
-- [`math\filter\kalman_get_input_covariance`](../../docs/core_catalog/bindings/math.lm2#L2033) — Получить указатель на ковариационную матрицу входа `P`.
-- [`math\filter\kalman_get_input_transition`](../../docs/core_catalog/bindings/math.lm2#L2034) — Получить указатель на матрицу перехода входа `B`.
-- [`math\filter\kalman_get_input_vector`](../../docs/core_catalog/bindings/math.lm2#L2035) — Получить указатель на входной вектор `u`.
-- [`math\filter\kalman_get_observation_transformation`](../../docs/core_catalog/bindings/math.lm2#L2037) — Получить указатель на матрицу преобразования измерений `H`.
-- [`math\filter\kalman_get_observation_vector`](../../docs/core_catalog/bindings/math.lm2#L2038) — Получить указатель на вектор измерений `z`.
-- [`math\filter\kalman_get_state_transition`](../../docs/core_catalog/bindings/math.lm2#L2039) — Получить указатель на матрицу перехода состояния `A`.
-- [`math\filter\kalman_get_state_transition_uc`](../../docs/core_catalog/bindings/math.lm2#L2040) — Получить указатель на матрицу перехода состояния `A`.
-- [`math\filter\kalman_get_state_vector`](../../docs/core_catalog/bindings/math.lm2#L2041) — Получить указатель на вектор состояния `x`.
-- [`math\filter\kalman_get_state_vector_uc`](../../docs/core_catalog/bindings/math.lm2#L2042) — Получить указатель на вектор состояния `x`.
-- [`math\filter\kalman_get_system_covariance`](../../docs/core_catalog/bindings/math.lm2#L2043) — Получить указатель на ковариационную матрицу системы `P`.
-- [`math\filter\kalman_get_system_covariance_uc`](../../docs/core_catalog/bindings/math.lm2#L2044) — Получить указатель на ковариационную матрицу системы `P`.
+- [`math\filter\kalman_get_system_process_noise_uc`](../../docs/core_catalog/bindings/math.lm2#L1438) — Получить указатель на вектор шума процесса системы.
+- [`math\filter\kalman_get_observation_process_noise`](../../docs/core_catalog/bindings/math.lm2#L1494) — Получить указатель на матрицу шума процесса `R`.
+- [`math\filter\kalman_get_input_covariance`](../../docs/core_catalog/bindings/math.lm2#L1393) — Получить указатель на ковариационную матрицу входа `P`.
+- [`math\filter\kalman_get_input_transition`](../../docs/core_catalog/bindings/math.lm2#L1398) — Получить указатель на матрицу перехода входа `B`.
+- [`math\filter\kalman_get_input_vector`](../../docs/core_catalog/bindings/math.lm2#L1403) — Получить указатель на входной вектор `u`.
+- [`math\filter\kalman_get_observation_transformation`](../../docs/core_catalog/bindings/math.lm2#L1499) — Получить указатель на матрицу преобразования измерений `H`.
+- [`math\filter\kalman_get_observation_vector`](../../docs/core_catalog/bindings/math.lm2#L1504) — Получить указатель на вектор измерений `z`.
+- [`math\filter\kalman_get_state_transition`](../../docs/core_catalog/bindings/math.lm2#L1408) — Получить указатель на матрицу перехода состояния `A`.
+- [`math\filter\kalman_get_state_transition_uc`](../../docs/core_catalog/bindings/math.lm2#L1413) — Получить указатель на матрицу перехода состояния `A`.
+- [`math\filter\kalman_get_state_vector`](../../docs/core_catalog/bindings/math.lm2#L1418) — Получить указатель на вектор состояния `x`.
+- [`math\filter\kalman_get_state_vector_uc`](../../docs/core_catalog/bindings/math.lm2#L1423) — Получить указатель на вектор состояния `x`.
+- [`math\filter\kalman_get_system_covariance`](../../docs/core_catalog/bindings/math.lm2#L1428) — Получить указатель на ковариационную матрицу системы `P`.
+- [`math\filter\kalman_get_system_covariance_uc`](../../docs/core_catalog/bindings/math.lm2#L1433) — Получить указатель на ковариационную матрицу системы `P`.
 
 <a id="example-capi_a9346de9013bf90a"></a>
 ### Пример: `math\filter\kalman_get_state_vector`

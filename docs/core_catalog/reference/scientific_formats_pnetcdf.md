@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/scientific_formats_pnetcdf.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\netcdf](../bindings/document.lm2#L93103).
+Адаптеры: [document\netcdf](../bindings/document.lm2#L84068).
 
 Версия: `1.15.1`.
 Записей: **925**; кандидатов вызова: **924**; scalar prototypes: **0**.

@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/extras_whereami.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [os\path](../bindings/os.lm2#L8192).
+Адаптеры: [os\path](../bindings/os.lm2#L7410).
 
 Версия: `pinned upstream HEAD`.
 Записей: **4**; кандидатов вызова: **2**; scalar prototypes: **0**.

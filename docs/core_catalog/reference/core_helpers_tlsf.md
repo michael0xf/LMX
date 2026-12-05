@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/core_helpers_tlsf.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [os\memory](../bindings/os.lm2#L6875).
+Адаптеры: [os\memory](../bindings/os.lm2#L6207).
 
 Версия: `3.1 header API; pinned snapshot 2020-03-29`.
 Записей: **21**; кандидатов вызова: **20**; scalar prototypes: **6**.

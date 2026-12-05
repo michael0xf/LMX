@@ -1,6 +1,3 @@
-# Generated from the pinned C catalogue and typed plans by build_adapter_drafts.py.
-# This .lm2 file supplies the L2 profile; grouping names are ordinary DATA.
-# Native ABI admission and runtime acceptance retain their per-entry contracts.
 
 control:
     pid:
@@ -11,7 +8,6 @@ control:
                 float: arg_setpoint
                 float: arg_measurement
                 return: @BridgeData\CallResult
-                # capi_939f3e869425716a | PIDController_Update
                 PIDController_Update:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_pid; arg_setpoint; arg_measurement)
@@ -23,7 +19,6 @@ control:
                 @: context
                 @BridgeAbi\Pointer: arg_pid
                 return: @BridgeData\CallResult
-                # capi_3b81ddd5a532c191 | PIDController_Init
                 PIDController_Init:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_pid)
@@ -33,7 +28,6 @@ control:
         prepared:
             @BridgeData\CallRequest: request
             return: @BridgeData\CallResult
-            # capi_3b81ddd5a532c191 | native gate
             PIDController_Init:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_pid, @C99Catalog_control_extra_pid\Entries\capi_3b81ddd5a532c191)
@@ -41,7 +35,6 @@ control:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_PIDController_Init_3b81ddd5a532c191(f)
                 return: BridgeLower\finish(f, s)
-            # capi_939f3e869425716a | native gate
             PIDController_Update:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_control_extra_pid, @C99Catalog_control_extra_pid\Entries\capi_939f3e869425716a)

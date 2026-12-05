@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/orbits_sgp4.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [orbit](../bindings/orbit.lm2#L7).
+Адаптеры: [orbit](../bindings/orbit.lm2#L4).
 
 Версия: `pinned upstream snapshot 2025-10-03`.
 Записей: **14**; кандидатов вызова: **14**; scalar prototypes: **1**.

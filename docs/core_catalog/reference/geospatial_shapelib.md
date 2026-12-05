@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/geospatial_shapelib.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [geo](../bindings/geo.lm2#L5306).
+Адаптеры: [geo](../bindings/geo.lm2#L4793).
 
 Версия: `1.6.3`.
 Записей: **89**; кандидатов вызова: **76**; scalar prototypes: **0**.

@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/documents_md4c.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\markup](../bindings/document.lm2#L82083).
+Адаптеры: [document\markup](../bindings/document.lm2#L74156).
 
 Версия: `v0.6.0`.
 Записей: **9**; кандидатов вызова: **2**; scalar prototypes: **0**.

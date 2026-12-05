@@ -1,4 +1,3 @@
-# DRAFT; parser, translator and LMX runtime NOT_RUN.
 # Load the selected bindings and signatures for base_sobol and genann_genann,
 # plus their ordinary catalog, ABI and BridgeLower dependencies.
 # The first example needs an admitted direct native entry. The second also

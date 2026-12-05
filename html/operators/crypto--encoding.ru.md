@@ -12,8 +12,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L2226) | Аутентифицированное шифрование, хеширование и защищённая память. |
-| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L10650) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
+| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L2027) | Аутентифицированное шифрование, хеширование и защищённая память. |
+| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L9314) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
 
 <a id="purpose-encoding"></a>
 ## Кодирование и разбор
@@ -32,24 +32,24 @@
 | `tag`, `tag_must_mask`, `tag_must_val`, `tag_may_mask`, `tag_may_val` | Ожидаемый тег; маски и значения задают обязательные и допускаемые теги при обходе последовательности. |
 | `cb`, `ctx` | Callback для найденных элементов и передаваемые ему пользовательские данные. |
 
-- [`crypto\mbedtls_asn1_find_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L28189) — Найти элемент `named_data` в последовательности или списке по OID.
-- [`crypto\mbedtls_asn1_free_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L28190)
-- [`crypto\mbedtls_asn1_free_named_data_list`](../../docs/core_catalog/bindings/crypto.lm2#L28191) — Освободить все элементы списка `mbedtls_asn1_named_data`.
-- [`crypto\mbedtls_asn1_free_named_data_list_shallow`](../../docs/core_catalog/bindings/crypto.lm2#L28192) — Освободить элементы списка `mbedtls_asn1_named_data`, сохранив объекты по внутренним указателям.
-- [`crypto\mbedtls_asn1_get_alg`](../../docs/core_catalog/bindings/crypto.lm2#L28193) — Прочитать последовательность ASN.1 `AlgorithmIdentifier`.
-- [`crypto\mbedtls_asn1_get_alg_null`](../../docs/core_catalog/bindings/crypto.lm2#L28194) — Прочитать последовательность ASN.1 `AlgorithmIdentifier` с параметрами `NULL` или без параметров.
-- [`crypto\mbedtls_asn1_get_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L28195) — Прочитать тег битовой строки ASN.1 и её значение.
-- [`crypto\mbedtls_asn1_get_bitstring_null`](../../docs/core_catalog/bindings/crypto.lm2#L28196) — Прочитать тег битовой строки ASN.1 без неиспользуемых битов и её значение.
-- [`crypto\mbedtls_asn1_get_bool`](../../docs/core_catalog/bindings/crypto.lm2#L28197) — Прочитать логический тег ASN.1 и его значение.
-- [`crypto\mbedtls_asn1_get_enum`](../../docs/core_catalog/bindings/crypto.lm2#L28198) — Прочитать тег перечисления ASN.1 и его значение.
-- [`crypto\mbedtls_asn1_get_int`](../../docs/core_catalog/bindings/crypto.lm2#L28199) — Прочитать целочисленный тег ASN.1 и его значение.
-- [`crypto\mbedtls_asn1_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L28200) — Получить длину элемента ASN.1.
-- [`crypto\mbedtls_asn1_get_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L28201) — Прочитать целочисленный тег ASN.1 и его значение.
-- [`crypto\mbedtls_asn1_get_sequence_of`](../../docs/core_catalog/bindings/crypto.lm2#L28202) — Разобрать ASN.1 `SEQUENCE OF <tag>` на элементы.
-- [`crypto\mbedtls_asn1_get_tag`](../../docs/core_catalog/bindings/crypto.lm2#L28203) — Получить тег и длину элемента.
-- [`crypto\mbedtls_asn1_sequence_free`](../../docs/core_catalog/bindings/crypto.lm2#L28204) — Освободить связный список последовательности ASN.1, включая первый элемент.
-- [`crypto\mbedtls_asn1_store_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L28205) — Создать или найти элемент `named_data` по OID для записи в последовательность или список.
-- [`crypto\mbedtls_asn1_traverse_sequence_of`](../../docs/core_catalog/bindings/crypto.lm2#L28206) — Обойти контейнер ASN.1 `SEQUENCE`, вызывая callback для каждого элемента.
+- [`crypto\mbedtls_asn1_find_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L11897) — Найти элемент `named_data` в последовательности или списке по OID.
+- [`crypto\mbedtls_asn1_free_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L15673)
+- [`crypto\mbedtls_asn1_free_named_data_list`](../../docs/core_catalog/bindings/crypto.lm2#L15771) — Освободить все элементы списка `mbedtls_asn1_named_data`.
+- [`crypto\mbedtls_asn1_free_named_data_list_shallow`](../../docs/core_catalog/bindings/crypto.lm2#L15956) — Освободить элементы списка `mbedtls_asn1_named_data`, сохранив объекты по внутренним указателям.
+- [`crypto\mbedtls_asn1_get_alg`](../../docs/core_catalog/bindings/crypto.lm2#L16218) — Прочитать последовательность ASN.1 `AlgorithmIdentifier`.
+- [`crypto\mbedtls_asn1_get_alg_null`](../../docs/core_catalog/bindings/crypto.lm2#L16205) — Прочитать последовательность ASN.1 `AlgorithmIdentifier` с параметрами `NULL` или без параметров.
+- [`crypto\mbedtls_asn1_get_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L16230) — Прочитать тег битовой строки ASN.1 и её значение.
+- [`crypto\mbedtls_asn1_get_bitstring_null`](../../docs/core_catalog/bindings/crypto.lm2#L16242) — Прочитать тег битовой строки ASN.1 без неиспользуемых битов и её значение.
+- [`crypto\mbedtls_asn1_get_bool`](../../docs/core_catalog/bindings/crypto.lm2#L16271) — Прочитать логический тег ASN.1 и его значение.
+- [`crypto\mbedtls_asn1_get_enum`](../../docs/core_catalog/bindings/crypto.lm2#L16276) — Прочитать тег перечисления ASN.1 и его значение.
+- [`crypto\mbedtls_asn1_get_int`](../../docs/core_catalog/bindings/crypto.lm2#L16281) — Прочитать целочисленный тег ASN.1 и его значение.
+- [`crypto\mbedtls_asn1_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L16247) — Получить длину элемента ASN.1.
+- [`crypto\mbedtls_asn1_get_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L16193) — Прочитать целочисленный тег ASN.1 и его значение.
+- [`crypto\mbedtls_asn1_get_sequence_of`](../../docs/core_catalog/bindings/crypto.lm2#L10947) — Разобрать ASN.1 `SEQUENCE OF <tag>` на элементы.
+- [`crypto\mbedtls_asn1_get_tag`](../../docs/core_catalog/bindings/crypto.lm2#L10960) — Получить тег и длину элемента.
+- [`crypto\mbedtls_asn1_sequence_free`](../../docs/core_catalog/bindings/crypto.lm2#L16399) — Освободить связный список последовательности ASN.1, включая первый элемент.
+- [`crypto\mbedtls_asn1_store_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L12754) — Создать или найти элемент `named_data` по OID для записи в последовательность или список.
+- [`crypto\mbedtls_asn1_traverse_sequence_of`](../../docs/core_catalog/bindings/crypto.lm2#L12828) — Обойти контейнер ASN.1 `SEQUENCE`, вызывая callback для каждого элемента.
 
 ### Запись ASN.1
 
@@ -65,24 +65,24 @@
 
 Результат — число записанных байтов либо отрицательный код ошибки. Следующий вызов продолжает запись с обновлённого `p`.
 
-- [`crypto\mbedtls_asn1_write_algorithm_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L28207) — Записать последовательность `AlgorithmIdentifier` в формате ASN.1.
-- [`crypto\mbedtls_asn1_write_algorithm_identifier_ext`](../../docs/core_catalog/bindings/crypto.lm2#L28208) — Записать последовательность `AlgorithmIdentifier` в формате ASN.1.
-- [`crypto\mbedtls_asn1_write_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L28209) — Записать тег битовой строки `MBEDTLS_ASN1_BIT_STRING` и значение в формате ASN.1.
-- [`crypto\mbedtls_asn1_write_bool`](../../docs/core_catalog/bindings/crypto.lm2#L28210) — Записать логический тег `MBEDTLS_ASN1_BOOLEAN` и значение в формате ASN.1.
-- [`crypto\mbedtls_asn1_write_enum`](../../docs/core_catalog/bindings/crypto.lm2#L28211) — Записать тег перечисления `MBEDTLS_ASN1_ENUMERATED` и значение в формате ASN.1.
-- [`crypto\mbedtls_asn1_write_ia5_string`](../../docs/core_catalog/bindings/crypto.lm2#L28212) — Записать строку в формате ASN.1 с тегом `IA5String` (`MBEDTLS_ASN1_IA5_STRING`).
-- [`crypto\mbedtls_asn1_write_int`](../../docs/core_catalog/bindings/crypto.lm2#L28213) — Записать целочисленный тег `MBEDTLS_ASN1_INTEGER` и значение в формате ASN.1.
-- [`crypto\mbedtls_asn1_write_len`](../../docs/core_catalog/bindings/crypto.lm2#L28214) — Записать поле длины в формате ASN.1.
-- [`crypto\mbedtls_asn1_write_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L28215) — Записать число произвольной точности с тегом `MBEDTLS_ASN1_INTEGER` в формате ASN.1.
-- [`crypto\mbedtls_asn1_write_named_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L28216) — Записать тег именованной битовой строки `MBEDTLS_ASN1_BIT_STRING` и значение в формате ASN.1.
-- [`crypto\mbedtls_asn1_write_null`](../../docs/core_catalog/bindings/crypto.lm2#L28217) — Записать тег `NULL` (`MBEDTLS_ASN1_NULL`) без данных в формате ASN.1.
-- [`crypto\mbedtls_asn1_write_octet_string`](../../docs/core_catalog/bindings/crypto.lm2#L28218) — Записать тег строки октетов `MBEDTLS_ASN1_OCTET_STRING` и значение в формате ASN.1.
-- [`crypto\mbedtls_asn1_write_oid`](../../docs/core_catalog/bindings/crypto.lm2#L28219) — Записать тег OID (`MBEDTLS_ASN1_OID`) и данные в формате ASN.1.
-- [`crypto\mbedtls_asn1_write_printable_string`](../../docs/core_catalog/bindings/crypto.lm2#L28220) — Записать строку в формате ASN.1 с тегом `PrintableString` (`MBEDTLS_ASN1_PRINTABLE_STRING`).
-- [`crypto\mbedtls_asn1_write_raw_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L28221) — Записать необработанные данные буфера.
-- [`crypto\mbedtls_asn1_write_tag`](../../docs/core_catalog/bindings/crypto.lm2#L28222) — Записать тег ASN.1 в формате ASN.1.
-- [`crypto\mbedtls_asn1_write_tagged_string`](../../docs/core_catalog/bindings/crypto.lm2#L28223) — Записать строку в формате ASN.1 с заданным тегом кодировки.
-- [`crypto\mbedtls_asn1_write_utf8_string`](../../docs/core_catalog/bindings/crypto.lm2#L28224) — Записать строку UTF-8 в формате ASN.1 с тегом `UTF8String` (`MBEDTLS_ASN1_UTF8_STRING`).
+- [`crypto\mbedtls_asn1_write_algorithm_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L11446) — Записать последовательность `AlgorithmIdentifier` в формате ASN.1.
+- [`crypto\mbedtls_asn1_write_algorithm_identifier_ext`](../../docs/core_catalog/bindings/crypto.lm2#L11157) — Записать последовательность `AlgorithmIdentifier` в формате ASN.1.
+- [`crypto\mbedtls_asn1_write_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L11039) — Записать тег битовой строки `MBEDTLS_ASN1_BIT_STRING` и значение в формате ASN.1.
+- [`crypto\mbedtls_asn1_write_bool`](../../docs/core_catalog/bindings/crypto.lm2#L10795) — Записать логический тег `MBEDTLS_ASN1_BOOLEAN` и значение в формате ASN.1.
+- [`crypto\mbedtls_asn1_write_enum`](../../docs/core_catalog/bindings/crypto.lm2#L10807) — Записать тег перечисления `MBEDTLS_ASN1_ENUMERATED` и значение в формате ASN.1.
+- [`crypto\mbedtls_asn1_write_ia5_string`](../../docs/core_catalog/bindings/crypto.lm2#L11088) — Записать строку в формате ASN.1 с тегом `IA5String` (`MBEDTLS_ASN1_IA5_STRING`).
+- [`crypto\mbedtls_asn1_write_int`](../../docs/core_catalog/bindings/crypto.lm2#L10812) — Записать целочисленный тег `MBEDTLS_ASN1_INTEGER` и значение в формате ASN.1.
+- [`crypto\mbedtls_asn1_write_len`](../../docs/core_catalog/bindings/crypto.lm2#L12039) — Записать поле длины в формате ASN.1.
+- [`crypto\mbedtls_asn1_write_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L16304) — Записать число произвольной точности с тегом `MBEDTLS_ASN1_INTEGER` в формате ASN.1.
+- [`crypto\mbedtls_asn1_write_named_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L11044) — Записать тег именованной битовой строки `MBEDTLS_ASN1_BIT_STRING` и значение в формате ASN.1.
+- [`crypto\mbedtls_asn1_write_null`](../../docs/core_catalog/bindings/crypto.lm2#L16292) — Записать тег `NULL` (`MBEDTLS_ASN1_NULL`) без данных в формате ASN.1.
+- [`crypto\mbedtls_asn1_write_octet_string`](../../docs/core_catalog/bindings/crypto.lm2#L11057) — Записать тег строки октетов `MBEDTLS_ASN1_OCTET_STRING` и значение в формате ASN.1.
+- [`crypto\mbedtls_asn1_write_oid`](../../docs/core_catalog/bindings/crypto.lm2#L11075) — Записать тег OID (`MBEDTLS_ASN1_OID`) и данные в формате ASN.1.
+- [`crypto\mbedtls_asn1_write_printable_string`](../../docs/core_catalog/bindings/crypto.lm2#L11093) — Записать строку в формате ASN.1 с тегом `PrintableString` (`MBEDTLS_ASN1_PRINTABLE_STRING`).
+- [`crypto\mbedtls_asn1_write_raw_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L11062) — Записать необработанные данные буфера.
+- [`crypto\mbedtls_asn1_write_tag`](../../docs/core_catalog/bindings/crypto.lm2#L12810) — Записать тег ASN.1 в формате ASN.1.
+- [`crypto\mbedtls_asn1_write_tagged_string`](../../docs/core_catalog/bindings/crypto.lm2#L10827) — Записать строку в формате ASN.1 с заданным тегом кодировки.
+- [`crypto\mbedtls_asn1_write_utf8_string`](../../docs/core_catalog/bindings/crypto.lm2#L11098) — Записать строку UTF-8 в формате ASN.1 с тегом `UTF8String` (`MBEDTLS_ASN1_UTF8_STRING`).
 
 ### Текстовые и двоичные представления
 
@@ -99,36 +99,36 @@
 | `der_data`, `der_len`, `buf`, `buf_len`, `buflen` | DER-вход и длина для записи PEM; `buf` — выход, `buf_len` — ёмкость. `pem_get_buffer` возвращает внутренний буфер, а `buflen` получает его длину. Для вывода `oid` `buf` — текстовый выход. |
 | `verbose` | Включает вывод результатов самопроверки. |
 
-- [`crypto\mbedtls_base64_decode`](../../docs/core_catalog/bindings/crypto.lm2#L28225) — Декодировать буфер Base64.
-- [`crypto\mbedtls_base64_encode`](../../docs/core_catalog/bindings/crypto.lm2#L28226) — Закодировать буфер в Base64.
-- [`crypto\mbedtls_base64_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L28227)
-- [`crypto\mbedtls_oid_from_numeric_string`](../../docs/core_catalog/bindings/crypto.lm2#L28604) — Закодировать строку ASN.1 OID с десятичными числами через точку: например, `1.2.840.113549` в `\x2A\x86\x48\x86\xF7\x0D`.
-- [`crypto\mbedtls_oid_get_attr_short_name`](../../docs/core_catalog/bindings/crypto.lm2#L28605) — Получить короткое имя по OID атрибута X.509, например `CN` для X520 Common Name.
-- [`crypto\mbedtls_oid_get_certificate_policies`](../../docs/core_catalog/bindings/crypto.lm2#L28606) — Получить описание по OID политики сертификата.
-- [`crypto\mbedtls_oid_get_ec_grp`](../../docs/core_catalog/bindings/crypto.lm2#L28608) — Преобразовать OID `NamedCurve` в идентификатор группы EC.
-- [`crypto\mbedtls_oid_get_ec_grp_algid`](../../docs/core_catalog/bindings/crypto.lm2#L28609) — Преобразовать OID `AlgorithmIdentifier` в идентификатор группы EC для кривых, кодируемых непосредственно на этом уровне.
-- [`crypto\mbedtls_oid_get_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L28611) — Получить `md_type` по OID хеш-алгоритма.
-- [`crypto\mbedtls_oid_get_numeric_string`](../../docs/core_catalog/bindings/crypto.lm2#L28613) — Преобразовать ASN.1 OID в числовую строку: например, `\x2A\x86\x48\x86\xF7\x0D` в `1.2.840.113549`.
-- [`crypto\mbedtls_oid_get_oid_by_ec_grp`](../../docs/core_catalog/bindings/crypto.lm2#L28614) — Преобразовать идентификатор группы EC в OID `NamedCurve`.
-- [`crypto\mbedtls_oid_get_oid_by_ec_grp_algid`](../../docs/core_catalog/bindings/crypto.lm2#L28615) — Преобразовать идентификатор группы EC в OID `AlgorithmIdentifier` для кривых, кодируемых непосредственно на этом уровне.
-- [`crypto\mbedtls_oid_get_oid_by_md`](../../docs/core_catalog/bindings/crypto.lm2#L28616) — Получить OID хеш-алгоритма по `md_type`.
-- [`crypto\mbedtls_oid_get_oid_by_pk_alg`](../../docs/core_catalog/bindings/crypto.lm2#L28617) — Получить OID `PublicKeyAlgorithm` по `pk_type`.
-- [`crypto\mbedtls_oid_get_oid_by_sig_alg`](../../docs/core_catalog/bindings/crypto.lm2#L28618) — Получить OID `SignatureAlgorithm` по `md_type` и `pk_type`.
-- [`crypto\mbedtls_oid_get_pk_alg`](../../docs/core_catalog/bindings/crypto.lm2#L28619) — Получить `pk_type` по OID `PublicKeyAlgorithm`.
-- [`crypto\mbedtls_oid_get_sig_alg`](../../docs/core_catalog/bindings/crypto.lm2#L28621) — Получить `md_type` и `pk_type` по OID `SignatureAlgorithm`.
-- [`crypto\mbedtls_oid_get_sig_alg_desc`](../../docs/core_catalog/bindings/crypto.lm2#L28622) — Получить описание по OID `SignatureAlgorithm`.
-- [`crypto\mbedtls_oid_get_x509_ext_type`](../../docs/core_catalog/bindings/crypto.lm2#L28623) — Преобразовать OID расширения X.509 в локальные значения.
-- [`crypto\mbedtls_pem_free`](../../docs/core_catalog/bindings/crypto.lm2#L28624) — Освободить память контекста PEM.
-- [`crypto\mbedtls_pem_get_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L28625) — Получить указатель на декодированные двоичные данные контекста PEM.
-- [`crypto\mbedtls_pem_init`](../../docs/core_catalog/bindings/crypto.lm2#L28626)
-- [`crypto\mbedtls_pem_read_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L28627) — Прочитать данные PEM из буфера и сохранить результат в буферах заданного контекста.
-- [`crypto\mbedtls_pem_write_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L28628) — Преобразовать буфер DER в буфер PEM.
-- [`crypto\base642bin`](../../docs/core_catalog/bindings/crypto.lm2#L27369)
-- [`crypto\base64_encoded_len`](../../docs/core_catalog/bindings/crypto.lm2#L27370)
-- [`crypto\bin2base64`](../../docs/core_catalog/bindings/crypto.lm2#L27371)
-- [`crypto\bin2hex`](../../docs/core_catalog/bindings/crypto.lm2#L27372)
-- [`crypto\bin2ip`](../../docs/core_catalog/bindings/crypto.lm2#L27373)
-- [`crypto\hex2bin`](../../docs/core_catalog/bindings/crypto.lm2#L28157)
-- [`crypto\ip2bin`](../../docs/core_catalog/bindings/crypto.lm2#L28160)
+- [`crypto\mbedtls_base64_decode`](../../docs/core_catalog/bindings/crypto.lm2#L13224) — Декодировать буфер Base64.
+- [`crypto\mbedtls_base64_encode`](../../docs/core_catalog/bindings/crypto.lm2#L13229) — Закодировать буфер в Base64.
+- [`crypto\mbedtls_base64_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L16594)
+- [`crypto\mbedtls_oid_from_numeric_string`](../../docs/core_catalog/bindings/crypto.lm2#L11909) — Закодировать строку ASN.1 OID с десятичными числами через точку: например, `1.2.840.113549` в `\x2A\x86\x48\x86\xF7\x0D`.
+- [`crypto\mbedtls_oid_get_attr_short_name`](../../docs/core_catalog/bindings/crypto.lm2#L16088) — Получить короткое имя по OID атрибута X.509, например `CN` для X520 Common Name.
+- [`crypto\mbedtls_oid_get_certificate_policies`](../../docs/core_catalog/bindings/crypto.lm2#L15983) — Получить описание по OID политики сертификата.
+- [`crypto\mbedtls_oid_get_ec_grp`](../../docs/core_catalog/bindings/crypto.lm2#L16015) — Преобразовать OID `NamedCurve` в идентификатор группы EC.
+- [`crypto\mbedtls_oid_get_ec_grp_algid`](../../docs/core_catalog/bindings/crypto.lm2#L16020) — Преобразовать OID `AlgorithmIdentifier` в идентификатор группы EC для кривых, кодируемых непосредственно на этом уровне.
+- [`crypto\mbedtls_oid_get_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L16031) — Получить `md_type` по OID хеш-алгоритма.
+- [`crypto\mbedtls_oid_get_numeric_string`](../../docs/core_catalog/bindings/crypto.lm2#L13141) — Преобразовать ASN.1 OID в числовую строку: например, `\x2A\x86\x48\x86\xF7\x0D` в `1.2.840.113549`.
+- [`crypto\mbedtls_oid_get_oid_by_ec_grp`](../../docs/core_catalog/bindings/crypto.lm2#L9539) — Преобразовать идентификатор группы EC в OID `NamedCurve`.
+- [`crypto\mbedtls_oid_get_oid_by_ec_grp_algid`](../../docs/core_catalog/bindings/crypto.lm2#L9544) — Преобразовать идентификатор группы EC в OID `AlgorithmIdentifier` для кривых, кодируемых непосредственно на этом уровне.
+- [`crypto\mbedtls_oid_get_oid_by_md`](../../docs/core_catalog/bindings/crypto.lm2#L9556) — Получить OID хеш-алгоритма по `md_type`.
+- [`crypto\mbedtls_oid_get_oid_by_pk_alg`](../../docs/core_catalog/bindings/crypto.lm2#L9568) — Получить OID `PublicKeyAlgorithm` по `pk_type`.
+- [`crypto\mbedtls_oid_get_oid_by_sig_alg`](../../docs/core_catalog/bindings/crypto.lm2#L9436) — Получить OID `SignatureAlgorithm` по `md_type` и `pk_type`.
+- [`crypto\mbedtls_oid_get_pk_alg`](../../docs/core_catalog/bindings/crypto.lm2#L16077) — Получить `pk_type` по OID `PublicKeyAlgorithm`.
+- [`crypto\mbedtls_oid_get_sig_alg`](../../docs/core_catalog/bindings/crypto.lm2#L16055) — Получить `md_type` и `pk_type` по OID `SignatureAlgorithm`.
+- [`crypto\mbedtls_oid_get_sig_alg_desc`](../../docs/core_catalog/bindings/crypto.lm2#L15993) — Получить описание по OID `SignatureAlgorithm`.
+- [`crypto\mbedtls_oid_get_x509_ext_type`](../../docs/core_catalog/bindings/crypto.lm2#L16004) — Преобразовать OID расширения X.509 в локальные значения.
+- [`crypto\mbedtls_pem_free`](../../docs/core_catalog/bindings/crypto.lm2#L15171) — Освободить память контекста PEM.
+- [`crypto\mbedtls_pem_get_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L15409) — Получить указатель на декодированные двоичные данные контекста PEM.
+- [`crypto\mbedtls_pem_init`](../../docs/core_catalog/bindings/crypto.lm2#L15176)
+- [`crypto\mbedtls_pem_read_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L11463) — Прочитать данные PEM из буфера и сохранить результат в буферах заданного контекста.
+- [`crypto\mbedtls_pem_write_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L11512) — Преобразовать буфер DER в буфер PEM.
+- [`crypto\base642bin`](../../docs/core_catalog/bindings/crypto.lm2#L3431)
+- [`crypto\base64_encoded_len`](../../docs/core_catalog/bindings/crypto.lm2#L4974)
+- [`crypto\bin2base64`](../../docs/core_catalog/bindings/crypto.lm2#L3516)
+- [`crypto\bin2hex`](../../docs/core_catalog/bindings/crypto.lm2#L3501)
+- [`crypto\bin2ip`](../../docs/core_catalog/bindings/crypto.lm2#L3413)
+- [`crypto\hex2bin`](../../docs/core_catalog/bindings/crypto.lm2#L3487)
+- [`crypto\ip2bin`](../../docs/core_catalog/bindings/crypto.lm2#L2035)
 
 [Все группы операторов](../operators.ru.md) · [Криптография](crypto.ru.md)

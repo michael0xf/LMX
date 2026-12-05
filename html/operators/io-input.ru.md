@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/io.lm2#L471) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/io.lm2#L424) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 ## Содержание
 
@@ -34,7 +34,7 @@
 
 Window — окно, в котором очищается ещё не завершённая композиция ввода IME.
 
-- [`io\input\ClearComposition`](../../docs/core_catalog/bindings/io.lm2#L4645) — Скрыть окно композиции IME, сохранив подсистему включённой.
+- [`io\input\ClearComposition`](../../docs/core_catalog/bindings/io.lm2#L2115) — Скрыть окно композиции IME, сохранив подсистему включённой.
 
 ### Идентификация и свойства устройства
 
@@ -42,8 +42,8 @@ Window — окно, в котором очищается ещё не завер
 
 Name — текстовое имя клавиши для GetKeyFromName; key — SDL_Keycode для обратного преобразования GetKeyName.
 
-- [`io\input\GetKeyFromName`](../../docs/core_catalog/bindings/io.lm2#L4757) — Получить код клавиши по читаемому имени.
-- [`io\input\GetKeyName`](../../docs/core_catalog/bindings/io.lm2#L4759) — Получить читаемое имя клавиши.
+- [`io\input\GetKeyFromName`](../../docs/core_catalog/bindings/io.lm2#L2070) — Получить код клавиши по читаемому имени.
+- [`io\input\GetKeyName`](../../docs/core_catalog/bindings/io.lm2#L1522) — Получить читаемое имя клавиши.
 
 ### Клавиши и текстовый ввод
 
@@ -57,25 +57,25 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 | `window`, `props` | Window выбирает окно текстового ввода; props задаёт свойства StartTextInputWithProperties. Start/Stop включает и выключает ввод, Active/ScreenKeyboardShown запрашивает состояние. |
 | `rect`, `cursor` | SetTextInputArea получает прямоугольник в координатах окна и смещение курсора относительно rect.x. GetTextInputArea записывает эти значения через выходные указатели rect/cursor. |
 
-- [`io\input\GetKeyFromScancode`](../../docs/core_catalog/bindings/io.lm2#L4758) — Получить код клавиши по сканкоду с учётом текущей раскладки.
-- [`io\input\GetKeyboardFocus`](../../docs/core_catalog/bindings/io.lm2#L4760) — Получить окно с текущим фокусом клавиатуры.
-- [`io\input\GetKeyboardNameForID`](../../docs/core_catalog/bindings/io.lm2#L4761) — Получить имя клавиатуры.
-- [`io\input\GetKeyboardState`](../../docs/core_catalog/bindings/io.lm2#L4762) — Получить снимок текущего состояния клавиатуры.
-- [`io\input\GetKeyboards`](../../docs/core_catalog/bindings/io.lm2#L4763) — Получить список подключённых клавиатур.
-- [`io\input\GetScancodeFromKey`](../../docs/core_catalog/bindings/io.lm2#L4782) — Получить сканкод по коду клавиши с учётом текущей раскладки.
-- [`io\input\GetScancodeFromName`](../../docs/core_catalog/bindings/io.lm2#L4783) — Получить сканкод по читаемому имени.
-- [`io\input\GetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L4784) — Получить читаемое имя сканкода.
-- [`io\input\GetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L4785) — Получить область ввода текста Unicode.
-- [`io\input\HasKeyboard`](../../docs/core_catalog/bindings/io.lm2#L4798)
-- [`io\input\HasScreenKeyboardSupport`](../../docs/core_catalog/bindings/io.lm2#L4800) — Проверить поддержку экранной клавиатуры платформой.
-- [`io\input\ResetKeyboard`](../../docs/core_catalog/bindings/io.lm2#L4824) — Сбросить состояние клавиатуры.
-- [`io\input\ScreenKeyboardShown`](../../docs/core_catalog/bindings/io.lm2#L4831) — Проверить, показана ли экранная клавиатура для заданного окна.
-- [`io\input\SetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L4855) — Задать читаемое имя сканкода.
-- [`io\input\SetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L4856) — Задать область ввода текста Unicode.
-- [`io\input\StartTextInput`](../../docs/core_catalog/bindings/io.lm2#L4859) — Начать приём событий ввода текста Unicode в окне.
-- [`io\input\StartTextInputWithProperties`](../../docs/core_catalog/bindings/io.lm2#L4860) — Начать приём событий ввода текста Unicode в окне с заданными свойствами ввода.
-- [`io\input\StopTextInput`](../../docs/core_catalog/bindings/io.lm2#L4864) — Остановить приём событий ввода текста в окне.
-- [`io\input\TextInputActive`](../../docs/core_catalog/bindings/io.lm2#L4865) — Проверить, включены ли для окна события ввода текста Unicode.
+- [`io\input\GetKeyFromScancode`](../../docs/core_catalog/bindings/io.lm2#L541) — Получить код клавиши по сканкоду с учётом текущей раскладки.
+- [`io\input\GetKeyboardFocus`](../../docs/core_catalog/bindings/io.lm2#L1246) — Получить окно с текущим фокусом клавиатуры.
+- [`io\input\GetKeyboardNameForID`](../../docs/core_catalog/bindings/io.lm2#L1472) — Получить имя клавиатуры.
+- [`io\input\GetKeyboardState`](../../docs/core_catalog/bindings/io.lm2#L2085) — Получить снимок текущего состояния клавиатуры.
+- [`io\input\GetKeyboards`](../../docs/core_catalog/bindings/io.lm2#L1640) — Получить список подключённых клавиатур.
+- [`io\input\GetScancodeFromKey`](../../docs/core_catalog/bindings/io.lm2#L564) — Получить сканкод по коду клавиши с учётом текущей раскладки.
+- [`io\input\GetScancodeFromName`](../../docs/core_catalog/bindings/io.lm2#L2075) — Получить сканкод по читаемому имени.
+- [`io\input\GetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L1558) — Получить читаемое имя сканкода.
+- [`io\input\GetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2152) — Получить область ввода текста Unicode.
+- [`io\input\HasKeyboard`](../../docs/core_catalog/bindings/io.lm2#L1271)
+- [`io\input\HasScreenKeyboardSupport`](../../docs/core_catalog/bindings/io.lm2#L1281) — Проверить поддержку экранной клавиатуры платформой.
+- [`io\input\ResetKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2185) — Сбросить состояние клавиатуры.
+- [`io\input\ScreenKeyboardShown`](../../docs/core_catalog/bindings/io.lm2#L2125) — Проверить, показана ли экранная клавиатура для заданного окна.
+- [`io\input\SetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L575) — Задать читаемое имя сканкода.
+- [`io\input\SetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L1200) — Задать область ввода текста Unicode.
+- [`io\input\StartTextInput`](../../docs/core_catalog/bindings/io.lm2#L2130) — Начать приём событий ввода текста Unicode в окне.
+- [`io\input\StartTextInputWithProperties`](../../docs/core_catalog/bindings/io.lm2#L1030) — Начать приём событий ввода текста Unicode в окне с заданными свойствами ввода.
+- [`io\input\StopTextInput`](../../docs/core_catalog/bindings/io.lm2#L2135) — Остановить приём событий ввода текста в окне.
+- [`io\input\TextInputActive`](../../docs/core_catalog/bindings/io.lm2#L2140) — Проверить, включены ли для окна события ввода текста Unicode.
 
 ### Чтение состояния и параметров
 
@@ -83,7 +83,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
 Без аргументов. Возвращает текущую маску модификаторов клавиатуры SDL_Keymod.
 
-- [`io\input\GetModState`](../../docs/core_catalog/bindings/io.lm2#L4767) — Получить текущее состояние клавиш-модификаторов.
+- [`io\input\GetModState`](../../docs/core_catalog/bindings/io.lm2#L1251) — Получить текущее состояние клавиш-модификаторов.
 
 ### Настройки и обработчики
 
@@ -91,7 +91,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
 Modstate — новая маска модификаторов SDL_Keymod, сохраняемая как текущее состояние.
 
-- [`io\input\SetModState`](../../docs/core_catalog/bindings/io.lm2#L4853) — Задать текущее состояние клавиш-модификаторов.
+- [`io\input\SetModState`](../../docs/core_catalog/bindings/io.lm2#L1548) — Задать текущее состояние клавиш-модификаторов.
 
 <a id="purpose-mouse"></a>
 ## Мышь и курсор
@@ -109,13 +109,13 @@ Modstate — новая маска модификаторов SDL_Keymod, сох
 
 ShowCursor/HideCursor меняют видимость без аргументов; CursorVisible и HasMouse запрашивают видимость и наличие мыши.
 
-- [`io\input\CaptureMouse`](../../docs/core_catalog/bindings/io.lm2#L4644) — Захватить мышь для отслеживания ввода за пределами окна SDL.
-- [`io\input\CursorVisible`](../../docs/core_catalog/bindings/io.lm2#L4654)
-- [`io\input\HasMouse`](../../docs/core_catalog/bindings/io.lm2#L4799)
-- [`io\input\HideCursor`](../../docs/core_catalog/bindings/io.lm2#L4801)
-- [`io\input\ShowCursor`](../../docs/core_catalog/bindings/io.lm2#L4858)
-- [`io\input\WarpMouseGlobal`](../../docs/core_catalog/bindings/io.lm2#L4872) — Переместить мышь в заданную позицию глобальных экранных координат.
-- [`io\input\WarpMouseInWindow`](../../docs/core_catalog/bindings/io.lm2#L4873) — Переместить курсор мыши в заданную позицию окна.
+- [`io\input\CaptureMouse`](../../docs/core_catalog/bindings/io.lm2#L430) — Захватить мышь для отслеживания ввода за пределами окна SDL.
+- [`io\input\CursorVisible`](../../docs/core_catalog/bindings/io.lm2#L1226)
+- [`io\input\HasMouse`](../../docs/core_catalog/bindings/io.lm2#L1276)
+- [`io\input\HideCursor`](../../docs/core_catalog/bindings/io.lm2#L1286)
+- [`io\input\ShowCursor`](../../docs/core_catalog/bindings/io.lm2#L1311)
+- [`io\input\WarpMouseGlobal`](../../docs/core_catalog/bindings/io.lm2#L452) — Переместить мышь в заданную позицию глобальных экранных координат.
+- [`io\input\WarpMouseInWindow`](../../docs/core_catalog/bindings/io.lm2#L637) — Переместить курсор мыши в заданную позицию окна.
 
 ### Подготовка и сброс состояния
 
@@ -128,10 +128,10 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 | `hot_x`, `hot_y` | Положение активной точки внутри изображения в пикселях: 0 ≤ hot_x < ширина, 0 ≤ hot_y < высота. |
 | `id` | SDL_SystemCursor выбирает стандартный системный курсор. |
 
-- [`io\input\CreateAnimatedCursor`](../../docs/core_catalog/bindings/io.lm2#L4649) — Создать анимированный цветной курсор.
-- [`io\input\CreateColorCursor`](../../docs/core_catalog/bindings/io.lm2#L4650) — Создать цветной курсор.
-- [`io\input\CreateCursor`](../../docs/core_catalog/bindings/io.lm2#L4651) — Создать курсор из заданных растровых данных и маски в формате MSB.
-- [`io\input\CreateSystemCursor`](../../docs/core_catalog/bindings/io.lm2#L4653) — Создать системный курсор.
+- [`io\input\CreateAnimatedCursor`](../../docs/core_catalog/bindings/io.lm2#L817) — Создать анимированный цветной курсор.
+- [`io\input\CreateColorCursor`](../../docs/core_catalog/bindings/io.lm2#L786) — Создать цветной курсор.
+- [`io\input\CreateCursor`](../../docs/core_catalog/bindings/io.lm2#L1216) — Создать курсор из заданных растровых данных и маски в формате MSB.
+- [`io\input\CreateSystemCursor`](../../docs/core_catalog/bindings/io.lm2#L1352) — Создать системный курсор.
 
 ### Завершение и освобождение
 
@@ -139,7 +139,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
 Cursor — созданный SDL-курсор, память которого освобождается.
 
-- [`io\input\DestroyCursor`](../../docs/core_catalog/bindings/io.lm2#L4655) — Освободить ранее созданный курсор.
+- [`io\input\DestroyCursor`](../../docs/core_catalog/bindings/io.lm2#L1660) — Освободить ранее созданный курсор.
 
 ### Чтение состояния и параметров
 
@@ -153,14 +153,14 @@ Cursor — созданный SDL-курсор, память которого о
 
 GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргументов и возвращают текущий курсор, курсор по умолчанию или окно с фокусом мыши.
 
-- [`io\input\GetCursor`](../../docs/core_catalog/bindings/io.lm2#L4668) — Получить активный курсор.
-- [`io\input\GetDefaultCursor`](../../docs/core_catalog/bindings/io.lm2#L4669) — Получить курсор по умолчанию.
-- [`io\input\GetGlobalMouseState`](../../docs/core_catalog/bindings/io.lm2#L4718) — Запросить у платформы асинхронное состояние кнопок мыши и позицию системного курсора относительно рабочего стола.
-- [`io\input\GetMice`](../../docs/core_catalog/bindings/io.lm2#L4766) — Получить список подключённых мышей.
-- [`io\input\GetMouseFocus`](../../docs/core_catalog/bindings/io.lm2#L4768) — Получить окно с текущим фокусом мыши.
-- [`io\input\GetMouseState`](../../docs/core_catalog/bindings/io.lm2#L4770) — Получить из кеша SDL состояние кнопок мыши и позицию курсора SDL относительно окна.
-- [`io\input\GetRelativeMouseState`](../../docs/core_catalog/bindings/io.lm2#L4781) — Получить из кеша SDL состояние кнопок мыши и накопленное перемещение с предыдущего вызова.
-- [`io\input\GetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L4791) — Проверить, включён ли относительный режим мыши для окна.
+- [`io\input\GetCursor`](../../docs/core_catalog/bindings/io.lm2#L1236) — Получить активный курсор.
+- [`io\input\GetDefaultCursor`](../../docs/core_catalog/bindings/io.lm2#L1241) — Получить курсор по умолчанию.
+- [`io\input\GetGlobalMouseState`](../../docs/core_catalog/bindings/io.lm2#L2163) — Запросить у платформы асинхронное состояние кнопок мыши и позицию системного курсора относительно рабочего стола.
+- [`io\input\GetMice`](../../docs/core_catalog/bindings/io.lm2#L1645) — Получить список подключённых мышей.
+- [`io\input\GetMouseFocus`](../../docs/core_catalog/bindings/io.lm2#L1256) — Получить окно с текущим фокусом мыши.
+- [`io\input\GetMouseState`](../../docs/core_catalog/bindings/io.lm2#L2168) — Получить из кеша SDL состояние кнопок мыши и позицию курсора SDL относительно окна.
+- [`io\input\GetRelativeMouseState`](../../docs/core_catalog/bindings/io.lm2#L2173) — Получить из кеша SDL состояние кнопок мыши и накопленное перемещение с предыдущего вызова.
+- [`io\input\GetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L2120) — Проверить, включён ли относительный режим мыши для окна.
 
 ### Идентификация и свойства устройства
 
@@ -168,7 +168,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
 Instance_id — SDL_MouseID мыши, имя которой запрашивается.
 
-- [`io\input\GetMouseNameForID`](../../docs/core_catalog/bindings/io.lm2#L4769) — Получить имя мыши.
+- [`io\input\GetMouseNameForID`](../../docs/core_catalog/bindings/io.lm2#L1477) — Получить имя мыши.
 
 ### Эффекты и индикация
 
@@ -176,8 +176,8 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 
 Без аргументов. IsMouseHaptic проверяет поддержку тактильной обратной связи, OpenHapticFromMouse открывает устройство для управления эффектами мыши.
 
-- [`io\input\IsMouseHaptic`](../../docs/core_catalog/bindings/io.lm2#L4806) — Проверить наличие тактильной отдачи у текущей мыши.
-- [`io\input\OpenHapticFromMouse`](../../docs/core_catalog/bindings/io.lm2#L4813) — Попытаться открыть устройство тактильной отдачи текущей мыши.
+- [`io\input\IsMouseHaptic`](../../docs/core_catalog/bindings/io.lm2#L1291) — Проверить наличие тактильной отдачи у текущей мыши.
+- [`io\input\OpenHapticFromMouse`](../../docs/core_catalog/bindings/io.lm2#L1301) — Попытаться открыть устройство тактильной отдачи текущей мыши.
 
 ### Настройки и обработчики
 
@@ -189,9 +189,9 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 | `window`, `enabled` | Window выбирает окно; enabled включает или выключает относительный режим мыши. |
 | `callback`, `userdata` | Callback преобразует относительное движение мыши и получает userdata; NULL возвращает стандартное преобразование. |
 
-- [`io\input\SetCursor`](../../docs/core_catalog/bindings/io.lm2#L4835) — Задать активный курсор.
-- [`io\input\SetRelativeMouseTransform`](../../docs/core_catalog/bindings/io.lm2#L4854) — Задать пользовательскую функцию преобразования относительного ввода мыши.
-- [`io\input\SetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L4857) — Задать относительный режим мыши для окна.
+- [`io\input\SetCursor`](../../docs/core_catalog/bindings/io.lm2#L1665) — Задать активный курсор.
+- [`io\input\SetRelativeMouseTransform`](../../docs/core_catalog/bindings/io.lm2#L490) — Задать пользовательскую функцию преобразования относительного ввода мыши.
+- [`io\input\SetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L624) — Задать относительный режим мыши для окна.
 
 <a id="purpose-gamepad"></a>
 ## Gamepad и joystick
@@ -208,16 +208,16 @@ Joystick предоставляет оси и кнопки устройства;
 | `gamepad`, `guid`, `instance_id` | Открытый gamepad, GUID модели или ID устройства выбирает привязки для запроса/замены. |
 | `count` | Выходная длина списка привязок или строк mapping, возвращённого запросом. |
 
-- [`io\input\AddGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L4640) — Добавить поддержку неизвестного SDL геймпада или изменить привязки существующего.
-- [`io\input\AddGamepadMappingsFromFile`](../../docs/core_catalog/bindings/io.lm2#L4641) — Загрузить схемы привязок геймпадов из файла.
-- [`io\input\AddGamepadMappingsFromIO`](../../docs/core_catalog/bindings/io.lm2#L4642) — Загрузить схемы привязок геймпадов из `SDL_IOStream`.
-- [`io\input\GetGamepadBindings`](../../docs/core_catalog/bindings/io.lm2#L4676) — Получить привязки геймпада на уровне джойстиков SDL.
-- [`io\input\GetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L4688) — Получить текущую схему привязок геймпада.
-- [`io\input\GetGamepadMappingForGUID`](../../docs/core_catalog/bindings/io.lm2#L4689) — Получить строку привязок геймпада по GUID.
-- [`io\input\GetGamepadMappingForID`](../../docs/core_catalog/bindings/io.lm2#L4690) — Получить схему привязок геймпада.
-- [`io\input\GetGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L4691) — Получить текущие схемы привязок геймпадов.
-- [`io\input\ReloadGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L4822) — Вернуть базу схем привязок SDL в начальное состояние.
-- [`io\input\SetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L4840) — Задать текущую схему привязок джойстика или геймпада.
+- [`io\input\AddGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L2060) — Добавить поддержку неизвестного SDL геймпада или изменить привязки существующего.
+- [`io\input\AddGamepadMappingsFromFile`](../../docs/core_catalog/bindings/io.lm2#L1710) — Загрузить схемы привязок геймпадов из файла.
+- [`io\input\AddGamepadMappingsFromIO`](../../docs/core_catalog/bindings/io.lm2#L613) — Загрузить схемы привязок геймпадов из `SDL_IOStream`.
+- [`io\input\GetGamepadBindings`](../../docs/core_catalog/bindings/io.lm2#L1832) — Получить привязки геймпада на уровне джойстиков SDL.
+- [`io\input\GetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L1761) — Получить текущую схему привязок геймпада.
+- [`io\input\GetGamepadMappingForGUID`](../../docs/core_catalog/bindings/io.lm2#L1342) — Получить строку привязок геймпада по GUID.
+- [`io\input\GetGamepadMappingForID`](../../docs/core_catalog/bindings/io.lm2#L1377) — Получить схему привязок геймпада.
+- [`io\input\GetGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L1620) — Получить текущие схемы привязок геймпадов.
+- [`io\input\ReloadGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L1306) — Вернуть базу схем привязок SDL в начальное состояние.
+- [`io\input\SetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L553) — Задать текущую схему привязок джойстика или геймпада.
 
 ### Операции над рабочим состоянием
 
@@ -231,20 +231,20 @@ Joystick предоставляет оси и кнопки устройства;
 
 Has*/EventsEnabled запрашивают наличие устройств и включённость событий; Update* обновляет состояние. LockJoysticks/UnlockJoysticks образуют парную блокировку доступа к joystick. Эти операции не принимают аргументов.
 
-- [`io\input\AttachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L4643) — Подключить новый виртуальный джойстик.
-- [`io\input\DetachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L4657) — Отключить виртуальный джойстик.
-- [`io\input\GamepadConnected`](../../docs/core_catalog/bindings/io.lm2#L4662) — Проверить, открыт ли геймпад и подключён ли он сейчас.
-- [`io\input\GamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L4663) — Проверить, включена ли обработка событий геймпадов.
-- [`io\input\HasGamepad`](../../docs/core_catalog/bindings/io.lm2#L4796)
-- [`io\input\HasJoystick`](../../docs/core_catalog/bindings/io.lm2#L4797)
-- [`io\input\IsGamepad`](../../docs/core_catalog/bindings/io.lm2#L4803) — Проверить поддержку заданного джойстика интерфейсом геймпадов.
-- [`io\input\IsJoystickVirtual`](../../docs/core_catalog/bindings/io.lm2#L4805) — Проверить, является ли джойстик виртуальным.
-- [`io\input\JoystickConnected`](../../docs/core_catalog/bindings/io.lm2#L4807) — Получить состояние заданного джойстика.
-- [`io\input\JoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L4808) — Проверить, включена ли обработка событий джойстиков.
-- [`io\input\LockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L4809) — Заблокировать API джойстиков для атомарного доступа.
-- [`io\input\UnlockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L4866) — Снять блокировку атомарного доступа к API джойстиков.
-- [`io\input\UpdateGamepads`](../../docs/core_catalog/bindings/io.lm2#L4867) — Вручную обработать обновления геймпадов, если цикл событий не используется.
-- [`io\input\UpdateJoysticks`](../../docs/core_catalog/bindings/io.lm2#L4869) — Обновить текущее состояние открытых джойстиков.
+- [`io\input\AttachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L1675) — Подключить новый виртуальный джойстик.
+- [`io\input\DetachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L1362) — Отключить виртуальный джойстик.
+- [`io\input\GamepadConnected`](../../docs/core_catalog/bindings/io.lm2#L1736) — Проверить, открыт ли геймпад и подключён ли он сейчас.
+- [`io\input\GamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L1231) — Проверить, включена ли обработка событий геймпадов.
+- [`io\input\HasGamepad`](../../docs/core_catalog/bindings/io.lm2#L1261)
+- [`io\input\HasJoystick`](../../docs/core_catalog/bindings/io.lm2#L1266)
+- [`io\input\IsGamepad`](../../docs/core_catalog/bindings/io.lm2#L1492) — Проверить поддержку заданного джойстика интерфейсом геймпадов.
+- [`io\input\IsJoystickVirtual`](../../docs/core_catalog/bindings/io.lm2#L1497) — Проверить, является ли джойстик виртуальным.
+- [`io\input\JoystickConnected`](../../docs/core_catalog/bindings/io.lm2#L2034) — Получить состояние заданного джойстика.
+- [`io\input\JoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L1296) — Проверить, включена ли обработка событий джойстиков.
+- [`io\input\LockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2181) — Заблокировать API джойстиков для атомарного доступа.
+- [`io\input\UnlockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2187) — Снять блокировку атомарного доступа к API джойстиков.
+- [`io\input\UpdateGamepads`](../../docs/core_catalog/bindings/io.lm2#L2189) — Вручную обработать обновления геймпадов, если цикл событий не используется.
+- [`io\input\UpdateJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2191) — Обновить текущее состояние открытых джойстиков.
 
 ### Завершение и освобождение
 
@@ -252,8 +252,8 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
 Gamepad или joystick — открытое устройство, которое закрывает соответствующая функция.
 
-- [`io\input\CloseGamepad`](../../docs/core_catalog/bindings/io.lm2#L4646) — Закрыть геймпад, открытый через `SDL_OpenGamepad()`.
-- [`io\input\CloseJoystick`](../../docs/core_catalog/bindings/io.lm2#L4648) — Закрыть джойстик, открытый через `SDL_OpenJoystick()`.
+- [`io\input\CloseGamepad`](../../docs/core_catalog/bindings/io.lm2#L1731) — Закрыть геймпад, открытый через `SDL_OpenGamepad()`.
+- [`io\input\CloseJoystick`](../../docs/core_catalog/bindings/io.lm2#L1939) — Закрыть джойстик, открытый через `SDL_OpenJoystick()`.
 
 ### Оси и направленные органы ввода
 
@@ -266,20 +266,20 @@ Gamepad или joystick — открытое устройство, которо�
 | `state`, `dx`, `dy` | Выходы: начальное значение оси в state или относительное перемещение trackball в dx/dy. |
 | `value`, `xrel`, `yrel` | Входы виртуального устройства: value задаёт значение оси Sint16 либо маску SDL_HAT_*; xrel/yrel — относительное движение trackball. |
 
-- [`io\input\GamepadHasAxis`](../../docs/core_catalog/bindings/io.lm2#L4664) — Проверить наличие заданной оси у геймпада.
-- [`io\input\GetGamepadAppleSFSymbolsNameForAxis`](../../docs/core_catalog/bindings/io.lm2#L4672)
-- [`io\input\GetGamepadAxis`](../../docs/core_catalog/bindings/io.lm2#L4674) — Получить текущее состояние оси геймпада.
-- [`io\input\GetGamepadAxisFromString`](../../docs/core_catalog/bindings/io.lm2#L4675) — Преобразовать строку в значение `SDL_GamepadAxis`.
-- [`io\input\GetGamepadStringForAxis`](../../docs/core_catalog/bindings/io.lm2#L4708) — Преобразовать значение `SDL_GamepadAxis` в строку.
-- [`io\input\GetJoystickAxis`](../../docs/core_catalog/bindings/io.lm2#L4726) — Получить текущее состояние оси джойстика.
-- [`io\input\GetJoystickAxisInitialState`](../../docs/core_catalog/bindings/io.lm2#L4727) — Получить начальное состояние оси джойстика.
-- [`io\input\GetJoystickBall`](../../docs/core_catalog/bindings/io.lm2#L4728) — Получить изменение координат трекбола с предыдущего опроса.
-- [`io\input\GetJoystickHat`](../../docs/core_catalog/bindings/io.lm2#L4737) — Получить текущее состояние переключателя POV джойстика.
-- [`io\input\GetNumJoystickBalls`](../../docs/core_catalog/bindings/io.lm2#L4775) — Получить число трекболов джойстика.
-- [`io\input\GetNumJoystickHats`](../../docs/core_catalog/bindings/io.lm2#L4777) — Получить число переключателей POV джойстика.
-- [`io\input\SetJoystickVirtualAxis`](../../docs/core_catalog/bindings/io.lm2#L4848) — Задать состояние оси открытого виртуального джойстика.
-- [`io\input\SetJoystickVirtualBall`](../../docs/core_catalog/bindings/io.lm2#L4849) — Создать движение трекбола на открытом виртуальном джойстике.
-- [`io\input\SetJoystickVirtualHat`](../../docs/core_catalog/bindings/io.lm2#L4851) — Задать состояние переключателя POV открытого виртуального джойстика.
+- [`io\input\GamepadHasAxis`](../../docs/core_catalog/bindings/io.lm2#L962) — Проверить наличие заданной оси у геймпада.
+- [`io\input\GetGamepadAppleSFSymbolsNameForAxis`](../../docs/core_catalog/bindings/io.lm2#L967)
+- [`io\input\GetGamepadAxis`](../../docs/core_catalog/bindings/io.lm2#L972) — Получить текущее состояние оси геймпада.
+- [`io\input\GetGamepadAxisFromString`](../../docs/core_catalog/bindings/io.lm2#L2095) — Преобразовать строку в значение `SDL_GamepadAxis`.
+- [`io\input\GetGamepadStringForAxis`](../../docs/core_catalog/bindings/io.lm2#L1322) — Преобразовать значение `SDL_GamepadAxis` в строку.
+- [`io\input\GetJoystickAxis`](../../docs/core_catalog/bindings/io.lm2#L727) — Получить текущее состояние оси джойстика.
+- [`io\input\GetJoystickAxisInitialState`](../../docs/core_catalog/bindings/io.lm2#L925) — Получить начальное состояние оси джойстика.
+- [`io\input\GetJoystickBall`](../../docs/core_catalog/bindings/io.lm2#L939) — Получить изменение координат трекбола с предыдущего опроса.
+- [`io\input\GetJoystickHat`](../../docs/core_catalog/bindings/io.lm2#L749) — Получить текущее состояние переключателя POV джойстика.
+- [`io\input\GetNumJoystickBalls`](../../docs/core_catalog/bindings/io.lm2#L2014) — Получить число трекболов джойстика.
+- [`io\input\GetNumJoystickHats`](../../docs/core_catalog/bindings/io.lm2#L2024) — Получить число переключателей POV джойстика.
+- [`io\input\SetJoystickVirtualAxis`](../../docs/core_catalog/bindings/io.lm2#L859) — Задать состояние оси открытого виртуального джойстика.
+- [`io\input\SetJoystickVirtualBall`](../../docs/core_catalog/bindings/io.lm2#L900) — Создать движение трекбола на открытом виртуальном джойстике.
+- [`io\input\SetJoystickVirtualHat`](../../docs/core_catalog/bindings/io.lm2#L871) — Задать состояние переключателя POV открытого виртуального джойстика.
 
 ### Кнопки и их обозначения
 
@@ -291,16 +291,16 @@ Gamepad или joystick — открытое устройство, которо�
 | `str`, `type` | Str — имя кнопки для преобразования; type — SDL_GamepadType для выбора обозначения кнопки по виду контроллера. |
 | `down` | Новое состояние кнопки виртуального joystick: true — нажата, false — отпущена. |
 
-- [`io\input\GamepadHasButton`](../../docs/core_catalog/bindings/io.lm2#L4665) — Проверить наличие заданной кнопки у геймпада.
-- [`io\input\GetGamepadAppleSFSymbolsNameForButton`](../../docs/core_catalog/bindings/io.lm2#L4673)
-- [`io\input\GetGamepadButton`](../../docs/core_catalog/bindings/io.lm2#L4677) — Получить текущее состояние кнопки геймпада.
-- [`io\input\GetGamepadButtonFromString`](../../docs/core_catalog/bindings/io.lm2#L4678) — Преобразовать строку в значение `SDL_GamepadButton`.
-- [`io\input\GetGamepadButtonLabel`](../../docs/core_catalog/bindings/io.lm2#L4679) — Получить обозначение кнопки геймпада.
-- [`io\input\GetGamepadButtonLabelForType`](../../docs/core_catalog/bindings/io.lm2#L4680) — Получить обозначение кнопки геймпада.
-- [`io\input\GetGamepadStringForButton`](../../docs/core_catalog/bindings/io.lm2#L4709) — Преобразовать значение `SDL_GamepadButton` в строку.
-- [`io\input\GetJoystickButton`](../../docs/core_catalog/bindings/io.lm2#L4729) — Получить текущее состояние кнопки джойстика.
-- [`io\input\GetNumJoystickButtons`](../../docs/core_catalog/bindings/io.lm2#L4776) — Получить число кнопок джойстика.
-- [`io\input\SetJoystickVirtualButton`](../../docs/core_catalog/bindings/io.lm2#L4850) — Задать состояние кнопки открытого виртуального джойстика.
+- [`io\input\GamepadHasButton`](../../docs/core_catalog/bindings/io.lm2#L983) — Проверить наличие заданной кнопки у геймпада.
+- [`io\input\GetGamepadAppleSFSymbolsNameForButton`](../../docs/core_catalog/bindings/io.lm2#L988)
+- [`io\input\GetGamepadButton`](../../docs/core_catalog/bindings/io.lm2#L993) — Получить текущее состояние кнопки геймпада.
+- [`io\input\GetGamepadButtonFromString`](../../docs/core_catalog/bindings/io.lm2#L2100) — Преобразовать строку в значение `SDL_GamepadButton`.
+- [`io\input\GetGamepadButtonLabel`](../../docs/core_catalog/bindings/io.lm2#L998) — Получить обозначение кнопки геймпада.
+- [`io\input\GetGamepadButtonLabelForType`](../../docs/core_catalog/bindings/io.lm2#L1609) — Получить обозначение кнопки геймпада.
+- [`io\input\GetGamepadStringForButton`](../../docs/core_catalog/bindings/io.lm2#L1332) — Преобразовать значение `SDL_GamepadButton` в строку.
+- [`io\input\GetJoystickButton`](../../docs/core_catalog/bindings/io.lm2#L738) — Получить текущее состояние кнопки джойстика.
+- [`io\input\GetNumJoystickButtons`](../../docs/core_catalog/bindings/io.lm2#L2019) — Получить число кнопок джойстика.
+- [`io\input\SetJoystickVirtualButton`](../../docs/core_catalog/bindings/io.lm2#L773) — Задать состояние кнопки открытого виртуального джойстика.
 
 ### Сенсоры и сенсорные панели
 
@@ -315,16 +315,16 @@ Gamepad или joystick — открытое устройство, которо�
 
 GetGamepadSensorDataRate возвращает частоту обновления сенсора в герцах.
 
-- [`io\input\GamepadHasSensor`](../../docs/core_catalog/bindings/io.lm2#L4666)
-- [`io\input\GamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L4667) — Проверить, включена ли передача данных датчика геймпада.
-- [`io\input\GetGamepadSensorData`](../../docs/core_catalog/bindings/io.lm2#L4704) — Получить текущее состояние датчика геймпада.
-- [`io\input\GetGamepadSensorDataRate`](../../docs/core_catalog/bindings/io.lm2#L4705) — Получить частоту событий датчика геймпада в секунду.
-- [`io\input\GetGamepadTouchpadFinger`](../../docs/core_catalog/bindings/io.lm2#L4711) — Получить текущее состояние касания на тачпаде геймпада.
-- [`io\input\GetNumGamepadTouchpadFingers`](../../docs/core_catalog/bindings/io.lm2#L4771) — Получить максимальное число одновременных касаний тачпада геймпада.
-- [`io\input\GetNumGamepadTouchpads`](../../docs/core_catalog/bindings/io.lm2#L4772) — Получить число тачпадов геймпада.
-- [`io\input\SendJoystickVirtualSensorData`](../../docs/core_catalog/bindings/io.lm2#L4834) — Отправить обновление датчика открытого виртуального джойстика.
-- [`io\input\SetGamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L4842) — Включить или выключить передачу данных датчика геймпада.
-- [`io\input\SetJoystickVirtualTouchpad`](../../docs/core_catalog/bindings/io.lm2#L4852) — Задать состояние касания тачпада открытого виртуального джойстика.
+- [`io\input\GamepadHasSensor`](../../docs/core_catalog/bindings/io.lm2#L1009)
+- [`io\input\GamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1014) — Проверить, включена ли передача данных датчика геймпада.
+- [`io\input\GetGamepadSensorData`](../../docs/core_catalog/bindings/io.lm2#L1151) — Получить текущее состояние датчика геймпада.
+- [`io\input\GetGamepadSensorDataRate`](../../docs/core_catalog/bindings/io.lm2#L1019) — Получить частоту событий датчика геймпада в секунду.
+- [`io\input\GetGamepadTouchpadFinger`](../../docs/core_catalog/bindings/io.lm2#L834) — Получить текущее состояние касания на тачпаде геймпада.
+- [`io\input\GetNumGamepadTouchpadFingers`](../../docs/core_catalog/bindings/io.lm2#L673) — Получить максимальное число одновременных касаний тачпада геймпада.
+- [`io\input\GetNumGamepadTouchpads`](../../docs/core_catalog/bindings/io.lm2#L1816) — Получить число тачпадов геймпада.
+- [`io\input\SendJoystickVirtualSensorData`](../../docs/core_catalog/bindings/io.lm2#L1058) — Отправить обновление датчика открытого виртуального джойстика.
+- [`io\input\SetGamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1043) — Включить или выключить передачу данных датчика геймпада.
+- [`io\input\SetJoystickVirtualTouchpad`](../../docs/core_catalog/bindings/io.lm2#L803) — Задать состояние касания тачпада открытого виртуального джойстика.
 
 ### Чтение состояния и параметров
 
@@ -336,14 +336,14 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 | `percent` | Выходной заряд в процентах; -1 означает, что оценка неизвестна. |
 | `count` | Выходное число ID в возвращённом списке устройств. |
 
-- [`io\input\GetGamepadConnectionState`](../../docs/core_catalog/bindings/io.lm2#L4681) — Получить состояние подключения геймпада.
-- [`io\input\GetGamepadJoystick`](../../docs/core_catalog/bindings/io.lm2#L4687) — Получить джойстик, лежащий в основе геймпада.
-- [`io\input\GetGamepadPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L4698) — Получить состояние батареи геймпада.
-- [`io\input\GetGamepadSteamHandle`](../../docs/core_catalog/bindings/io.lm2#L4707) — Получить дескриптор Steam Input открытого геймпада, если доступен.
-- [`io\input\GetGamepads`](../../docs/core_catalog/bindings/io.lm2#L4717) — Получить список подключённых геймпадов.
-- [`io\input\GetJoystickConnectionState`](../../docs/core_catalog/bindings/io.lm2#L4730) — Получить состояние подключения джойстика.
-- [`io\input\GetJoystickPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L4745) — Получить состояние батареи джойстика.
-- [`io\input\GetJoysticks`](../../docs/core_catalog/bindings/io.lm2#L4756) — Получить список подключённых джойстиков.
+- [`io\input\GetGamepadConnectionState`](../../docs/core_catalog/bindings/io.lm2#L1741) — Получить состояние подключения геймпада.
+- [`io\input\GetGamepadJoystick`](../../docs/core_catalog/bindings/io.lm2#L1756) — Получить джойстик, лежащий в основе геймпада.
+- [`io\input\GetGamepadPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L1843) — Получить состояние батареи геймпада.
+- [`io\input\GetGamepadSteamHandle`](../../docs/core_catalog/bindings/io.lm2#L1801) — Получить дескриптор Steam Input открытого геймпада, если доступен.
+- [`io\input\GetGamepads`](../../docs/core_catalog/bindings/io.lm2#L1625) — Получить список подключённых геймпадов.
+- [`io\input\GetJoystickConnectionState`](../../docs/core_catalog/bindings/io.lm2#L1944) — Получить состояние подключения джойстика.
+- [`io\input\GetJoystickPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L2050) — Получить состояние батареи джойстика.
+- [`io\input\GetJoysticks`](../../docs/core_catalog/bindings/io.lm2#L1635) — Получить список подключённых джойстиков.
 
 ### Идентификация и свойства устройства
 
@@ -356,57 +356,57 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 | `guid`, `vendor`, `product`, `version`, `crc16` | GetJoystickGUIDInfo разбирает входной GUID и записывает vendor/product/version/crc16 через выходные указатели. |
 | `type`, `str` | SDL_GamepadType и его строковое имя для взаимного преобразования. |
 
-- [`io\input\GetGamepadFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L4682) — Получить версию прошивки открытого геймпада, если доступна.
-- [`io\input\GetGamepadFromID`](../../docs/core_catalog/bindings/io.lm2#L4683) — Получить открытый `SDL_Gamepad` по идентификатору экземпляра джойстика.
-- [`io\input\GetGamepadFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L4684) — Получить `SDL_Gamepad` по индексу игрока.
-- [`io\input\GetGamepadGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L4685) — Получить GUID геймпада, определяемый реализацией.
-- [`io\input\GetGamepadID`](../../docs/core_catalog/bindings/io.lm2#L4686) — Получить идентификатор экземпляра открытого геймпада.
-- [`io\input\GetGamepadName`](../../docs/core_catalog/bindings/io.lm2#L4692) — Получить имя открытого геймпада, определяемое реализацией.
-- [`io\input\GetGamepadNameForID`](../../docs/core_catalog/bindings/io.lm2#L4693) — Получить имя геймпада, определяемое реализацией.
-- [`io\input\GetGamepadPath`](../../docs/core_catalog/bindings/io.lm2#L4694) — Получить путь открытого геймпада, определяемый реализацией.
-- [`io\input\GetGamepadPathForID`](../../docs/core_catalog/bindings/io.lm2#L4695) — Получить путь геймпада, определяемый реализацией.
-- [`io\input\GetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L4696) — Получить индекс игрока для открытого геймпада.
-- [`io\input\GetGamepadPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L4697) — Получить индекс игрока для геймпада.
-- [`io\input\GetGamepadProduct`](../../docs/core_catalog/bindings/io.lm2#L4699) — Получить USB Product ID открытого геймпада, если доступен.
-- [`io\input\GetGamepadProductForID`](../../docs/core_catalog/bindings/io.lm2#L4700) — Получить USB Product ID геймпада, если доступен.
-- [`io\input\GetGamepadProductVersion`](../../docs/core_catalog/bindings/io.lm2#L4701) — Получить версию устройства открытого геймпада, если доступна.
-- [`io\input\GetGamepadProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L4702) — Получить версию устройства геймпада, если доступна.
-- [`io\input\GetGamepadProperties`](../../docs/core_catalog/bindings/io.lm2#L4703) — Получить свойства открытого геймпада.
-- [`io\input\GetGamepadSerial`](../../docs/core_catalog/bindings/io.lm2#L4706) — Получить серийный номер открытого геймпада, если доступен.
-- [`io\input\GetGamepadStringForType`](../../docs/core_catalog/bindings/io.lm2#L4710) — Преобразовать значение `SDL_GamepadType` в строку.
-- [`io\input\GetGamepadType`](../../docs/core_catalog/bindings/io.lm2#L4712) — Получить тип открытого геймпада.
-- [`io\input\GetGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L4713) — Получить тип геймпада.
-- [`io\input\GetGamepadTypeFromString`](../../docs/core_catalog/bindings/io.lm2#L4714) — Преобразовать строку в значение `SDL_GamepadType`.
-- [`io\input\GetGamepadVendor`](../../docs/core_catalog/bindings/io.lm2#L4715) — Получить USB Vendor ID открытого геймпада, если доступен.
-- [`io\input\GetGamepadVendorForID`](../../docs/core_catalog/bindings/io.lm2#L4716) — Получить USB Vendor ID геймпада, если доступен.
-- [`io\input\GetJoystickFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L4731) — Получить версию прошивки открытого джойстика, если доступна.
-- [`io\input\GetJoystickFromID`](../../docs/core_catalog/bindings/io.lm2#L4732) — Получить открытый `SDL_Joystick` по идентификатору экземпляра.
-- [`io\input\GetJoystickFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L4733) — Получить `SDL_Joystick` по индексу игрока.
-- [`io\input\GetJoystickGUID`](../../docs/core_catalog/bindings/io.lm2#L4734) — Получить GUID джойстика, определяемый реализацией.
-- [`io\input\GetJoystickGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L4735) — Получить GUID джойстика, определяемый реализацией.
-- [`io\input\GetJoystickGUIDInfo`](../../docs/core_catalog/bindings/io.lm2#L4736) — Получить сведения об устройстве, закодированные в `SDL_GUID`.
-- [`io\input\GetJoystickID`](../../docs/core_catalog/bindings/io.lm2#L4738) — Получить идентификатор экземпляра открытого джойстика.
-- [`io\input\GetJoystickName`](../../docs/core_catalog/bindings/io.lm2#L4739) — Получить имя джойстика, определяемое реализацией.
-- [`io\input\GetJoystickNameForID`](../../docs/core_catalog/bindings/io.lm2#L4740) — Получить имя джойстика, определяемое реализацией.
-- [`io\input\GetJoystickPath`](../../docs/core_catalog/bindings/io.lm2#L4741) — Получить путь джойстика, определяемый реализацией.
-- [`io\input\GetJoystickPathForID`](../../docs/core_catalog/bindings/io.lm2#L4742) — Получить путь джойстика, определяемый реализацией.
-- [`io\input\GetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L4743) — Получить индекс игрока для открытого джойстика.
-- [`io\input\GetJoystickPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L4744) — Получить индекс игрока для джойстика.
-- [`io\input\GetJoystickProduct`](../../docs/core_catalog/bindings/io.lm2#L4746) — Получить USB Product ID открытого джойстика, если доступен.
-- [`io\input\GetJoystickProductForID`](../../docs/core_catalog/bindings/io.lm2#L4747) — Получить USB Product ID джойстика, если доступен.
-- [`io\input\GetJoystickProductVersion`](../../docs/core_catalog/bindings/io.lm2#L4748) — Получить версию устройства открытого джойстика, если доступна.
-- [`io\input\GetJoystickProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L4749) — Получить версию устройства джойстика, если доступна.
-- [`io\input\GetJoystickProperties`](../../docs/core_catalog/bindings/io.lm2#L4750) — Получить свойства джойстика.
-- [`io\input\GetJoystickSerial`](../../docs/core_catalog/bindings/io.lm2#L4751) — Получить серийный номер открытого джойстика, если доступен.
-- [`io\input\GetJoystickType`](../../docs/core_catalog/bindings/io.lm2#L4752) — Получить тип открытого джойстика.
-- [`io\input\GetJoystickTypeForID`](../../docs/core_catalog/bindings/io.lm2#L4753) — Получить тип джойстика, если доступен.
-- [`io\input\GetJoystickVendor`](../../docs/core_catalog/bindings/io.lm2#L4754) — Получить USB Vendor ID открытого джойстика, если доступен.
-- [`io\input\GetJoystickVendorForID`](../../docs/core_catalog/bindings/io.lm2#L4755) — Получить USB Vendor ID джойстика, если доступен.
-- [`io\input\GetNumJoystickAxes`](../../docs/core_catalog/bindings/io.lm2#L4774) — Получить число осей управления джойстика.
-- [`io\input\GetRealGamepadType`](../../docs/core_catalog/bindings/io.lm2#L4779) — Получить тип открытого геймпада без учёта переопределения схемой привязок.
-- [`io\input\GetRealGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L4780) — Получить тип геймпада без учёта переопределения схемой привязок.
-- [`io\input\SetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L4841) — Задать индекс игрока для открытого геймпада.
-- [`io\input\SetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L4847) — Задать индекс игрока для открытого джойстика.
+- [`io\input\GetGamepadFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L1746) — Получить версию прошивки открытого геймпада, если доступна.
+- [`io\input\GetGamepadFromID`](../../docs/core_catalog/bindings/io.lm2#L1367) — Получить открытый `SDL_Gamepad` по идентификатору экземпляра джойстика.
+- [`io\input\GetGamepadFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L473) — Получить `SDL_Gamepad` по индексу игрока.
+- [`io\input\GetGamepadGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L1372) — Получить GUID геймпада, определяемый реализацией.
+- [`io\input\GetGamepadID`](../../docs/core_catalog/bindings/io.lm2#L1751) — Получить идентификатор экземпляра открытого геймпада.
+- [`io\input\GetGamepadName`](../../docs/core_catalog/bindings/io.lm2#L1766) — Получить имя открытого геймпада, определяемое реализацией.
+- [`io\input\GetGamepadNameForID`](../../docs/core_catalog/bindings/io.lm2#L1382) — Получить имя геймпада, определяемое реализацией.
+- [`io\input\GetGamepadPath`](../../docs/core_catalog/bindings/io.lm2#L1771) — Получить путь открытого геймпада, определяемый реализацией.
+- [`io\input\GetGamepadPathForID`](../../docs/core_catalog/bindings/io.lm2#L1387) — Получить путь геймпада, определяемый реализацией.
+- [`io\input\GetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1776) — Получить индекс игрока для открытого геймпада.
+- [`io\input\GetGamepadPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L1392) — Получить индекс игрока для геймпада.
+- [`io\input\GetGamepadProduct`](../../docs/core_catalog/bindings/io.lm2#L1781) — Получить USB Product ID открытого геймпада, если доступен.
+- [`io\input\GetGamepadProductForID`](../../docs/core_catalog/bindings/io.lm2#L1397) — Получить USB Product ID геймпада, если доступен.
+- [`io\input\GetGamepadProductVersion`](../../docs/core_catalog/bindings/io.lm2#L1786) — Получить версию устройства открытого геймпада, если доступна.
+- [`io\input\GetGamepadProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L1402) — Получить версию устройства геймпада, если доступна.
+- [`io\input\GetGamepadProperties`](../../docs/core_catalog/bindings/io.lm2#L1791) — Получить свойства открытого геймпада.
+- [`io\input\GetGamepadSerial`](../../docs/core_catalog/bindings/io.lm2#L1796) — Получить серийный номер открытого геймпада, если доступен.
+- [`io\input\GetGamepadStringForType`](../../docs/core_catalog/bindings/io.lm2#L1593) — Преобразовать значение `SDL_GamepadType` в строку.
+- [`io\input\GetGamepadType`](../../docs/core_catalog/bindings/io.lm2#L1806) — Получить тип открытого геймпада.
+- [`io\input\GetGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L1407) — Получить тип геймпада.
+- [`io\input\GetGamepadTypeFromString`](../../docs/core_catalog/bindings/io.lm2#L2105) — Преобразовать строку в значение `SDL_GamepadType`.
+- [`io\input\GetGamepadVendor`](../../docs/core_catalog/bindings/io.lm2#L1811) — Получить USB Vendor ID открытого геймпада, если доступен.
+- [`io\input\GetGamepadVendorForID`](../../docs/core_catalog/bindings/io.lm2#L1412) — Получить USB Vendor ID геймпада, если доступен.
+- [`io\input\GetJoystickFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L1949) — Получить версию прошивки открытого джойстика, если доступна.
+- [`io\input\GetJoystickFromID`](../../docs/core_catalog/bindings/io.lm2#L1427) — Получить открытый `SDL_Joystick` по идентификатору экземпляра.
+- [`io\input\GetJoystickFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L478) — Получить `SDL_Joystick` по индексу игрока.
+- [`io\input\GetJoystickGUID`](../../docs/core_catalog/bindings/io.lm2#L1954) — Получить GUID джойстика, определяемый реализацией.
+- [`io\input\GetJoystickGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L1432) — Получить GUID джойстика, определяемый реализацией.
+- [`io\input\GetJoystickGUIDInfo`](../../docs/core_catalog/bindings/io.lm2#L601) — Получить сведения об устройстве, закодированные в `SDL_GUID`.
+- [`io\input\GetJoystickID`](../../docs/core_catalog/bindings/io.lm2#L1959) — Получить идентификатор экземпляра открытого джойстика.
+- [`io\input\GetJoystickName`](../../docs/core_catalog/bindings/io.lm2#L1964) — Получить имя джойстика, определяемое реализацией.
+- [`io\input\GetJoystickNameForID`](../../docs/core_catalog/bindings/io.lm2#L1437) — Получить имя джойстика, определяемое реализацией.
+- [`io\input\GetJoystickPath`](../../docs/core_catalog/bindings/io.lm2#L1969) — Получить путь джойстика, определяемый реализацией.
+- [`io\input\GetJoystickPathForID`](../../docs/core_catalog/bindings/io.lm2#L1442) — Получить путь джойстика, определяемый реализацией.
+- [`io\input\GetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1974) — Получить индекс игрока для открытого джойстика.
+- [`io\input\GetJoystickPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L1447) — Получить индекс игрока для джойстика.
+- [`io\input\GetJoystickProduct`](../../docs/core_catalog/bindings/io.lm2#L1979) — Получить USB Product ID открытого джойстика, если доступен.
+- [`io\input\GetJoystickProductForID`](../../docs/core_catalog/bindings/io.lm2#L1452) — Получить USB Product ID джойстика, если доступен.
+- [`io\input\GetJoystickProductVersion`](../../docs/core_catalog/bindings/io.lm2#L1984) — Получить версию устройства открытого джойстика, если доступна.
+- [`io\input\GetJoystickProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L1457) — Получить версию устройства джойстика, если доступна.
+- [`io\input\GetJoystickProperties`](../../docs/core_catalog/bindings/io.lm2#L1989) — Получить свойства джойстика.
+- [`io\input\GetJoystickSerial`](../../docs/core_catalog/bindings/io.lm2#L1994) — Получить серийный номер открытого джойстика, если доступен.
+- [`io\input\GetJoystickType`](../../docs/core_catalog/bindings/io.lm2#L1999) — Получить тип открытого джойстика.
+- [`io\input\GetJoystickTypeForID`](../../docs/core_catalog/bindings/io.lm2#L1462) — Получить тип джойстика, если доступен.
+- [`io\input\GetJoystickVendor`](../../docs/core_catalog/bindings/io.lm2#L2004) — Получить USB Vendor ID открытого джойстика, если доступен.
+- [`io\input\GetJoystickVendorForID`](../../docs/core_catalog/bindings/io.lm2#L1467) — Получить USB Vendor ID джойстика, если доступен.
+- [`io\input\GetNumJoystickAxes`](../../docs/core_catalog/bindings/io.lm2#L2009) — Получить число осей управления джойстика.
+- [`io\input\GetRealGamepadType`](../../docs/core_catalog/bindings/io.lm2#L1821) — Получить тип открытого геймпада без учёта переопределения схемой привязок.
+- [`io\input\GetRealGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L1487) — Получить тип геймпада без учёта переопределения схемой привязок.
+- [`io\input\SetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L662) — Задать индекс игрока для открытого геймпада.
+- [`io\input\SetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L760) — Задать индекс игрока для открытого джойстика.
 
 ### Эффекты и индикация
 
@@ -419,16 +419,16 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 | `data`, `size` | Send*Effect читает описание эффекта из входного буфера на size байтов; формат зависит от устройства. |
 | `red`, `green`, `blue` | Входные компоненты LED от 0 до 255. |
 
-- [`io\input\IsJoystickHaptic`](../../docs/core_catalog/bindings/io.lm2#L4804) — Проверить наличие тактильной отдачи у джойстика.
-- [`io\input\OpenHapticFromJoystick`](../../docs/core_catalog/bindings/io.lm2#L4812) — Открыть устройство тактильной отдачи джойстика.
-- [`io\input\RumbleGamepad`](../../docs/core_catalog/bindings/io.lm2#L4826) — Запустить вибрацию геймпада.
-- [`io\input\RumbleGamepadTriggers`](../../docs/core_catalog/bindings/io.lm2#L4827) — Запустить вибрацию курков геймпада.
-- [`io\input\RumbleJoystick`](../../docs/core_catalog/bindings/io.lm2#L4828) — Запустить вибрацию.
-- [`io\input\RumbleJoystickTriggers`](../../docs/core_catalog/bindings/io.lm2#L4829) — Запустить вибрацию курков джойстика.
-- [`io\input\SendGamepadEffect`](../../docs/core_catalog/bindings/io.lm2#L4832) — Отправить пакет эффекта, специфичного для геймпада.
-- [`io\input\SendJoystickEffect`](../../docs/core_catalog/bindings/io.lm2#L4833) — Отправить пакет эффекта, специфичного для джойстика.
-- [`io\input\SetGamepadLED`](../../docs/core_catalog/bindings/io.lm2#L4839) — Изменить цвет светодиода геймпада.
-- [`io\input\SetJoystickLED`](../../docs/core_catalog/bindings/io.lm2#L4846) — Изменить цвет светодиода джойстика.
+- [`io\input\IsJoystickHaptic`](../../docs/core_catalog/bindings/io.lm2#L2029) — Проверить наличие тактильной отдачи у джойстика.
+- [`io\input\OpenHapticFromJoystick`](../../docs/core_catalog/bindings/io.lm2#L2039) — Открыть устройство тактильной отдачи джойстика.
+- [`io\input\RumbleGamepad`](../../docs/core_catalog/bindings/io.lm2#L1085) — Запустить вибрацию геймпада.
+- [`io\input\RumbleGamepadTriggers`](../../docs/core_catalog/bindings/io.lm2#L1072) — Запустить вибрацию курков геймпада.
+- [`io\input\RumbleJoystick`](../../docs/core_catalog/bindings/io.lm2#L1124) — Запустить вибрацию.
+- [`io\input\RumbleJoystickTriggers`](../../docs/core_catalog/bindings/io.lm2#L1111) — Запустить вибрацию курков джойстика.
+- [`io\input\SendGamepadEffect`](../../docs/core_catalog/bindings/io.lm2#L1176) — Отправить пакет эффекта, специфичного для геймпада.
+- [`io\input\SendJoystickEffect`](../../docs/core_catalog/bindings/io.lm2#L1188) — Отправить пакет эффекта, специфичного для джойстика.
+- [`io\input\SetGamepadLED`](../../docs/core_catalog/bindings/io.lm2#L1098) — Изменить цвет светодиода геймпада.
+- [`io\input\SetJoystickLED`](../../docs/core_catalog/bindings/io.lm2#L1137) — Изменить цвет светодиода джойстика.
 
 ### Подготовка и сброс состояния
 
@@ -436,8 +436,8 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
 Instance_id — SDL_JoystickID устройства; Open возвращает открытый gamepad или joystick для следующих операций.
 
-- [`io\input\OpenGamepad`](../../docs/core_catalog/bindings/io.lm2#L4810) — Открыть геймпад.
-- [`io\input\OpenJoystick`](../../docs/core_catalog/bindings/io.lm2#L4814) — Открыть джойстик.
+- [`io\input\OpenGamepad`](../../docs/core_catalog/bindings/io.lm2#L1502) — Открыть геймпад.
+- [`io\input\OpenJoystick`](../../docs/core_catalog/bindings/io.lm2#L1512) — Открыть джойстик.
 
 ### Настройки и обработчики
 
@@ -445,8 +445,8 @@ Instance_id — SDL_JoystickID устройства; Open возвращает �
 
 Enabled включает или выключает события gamepad либо joystick.
 
-- [`io\input\SetGamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L4838) — Включить или выключить обработку событий геймпадов.
-- [`io\input\SetJoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L4845) — Включить или выключить обработку событий джойстиков.
+- [`io\input\SetGamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L435) — Включить или выключить обработку событий геймпадов.
+- [`io\input\SetJoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L440) — Включить или выключить обработку событий джойстиков.
 
 <a id="purpose-touch"></a>
 ## Сенсорный ввод и перо
@@ -459,12 +459,12 @@ Enabled включает или выключает события gamepad либ
 | `touchID` | Сенсорное устройство для запроса имени, типа или текущих контактов. |
 | `count` | Выходное число устройств или пальцев в возвращённом массиве. |
 
-- [`io\input\GetPenDeviceType`](../../docs/core_catalog/bindings/io.lm2#L4778) — Получить тип устройства заданного пера.
-- [`io\input\GetTouchDeviceName`](../../docs/core_catalog/bindings/io.lm2#L4786) — Получить имя сенсорного устройства, сообщённое драйвером.
-- [`io\input\GetTouchDeviceType`](../../docs/core_catalog/bindings/io.lm2#L4787) — Получить тип заданного сенсорного устройства.
-- [`io\input\GetTouchDevices`](../../docs/core_catalog/bindings/io.lm2#L4788) — Получить список зарегистрированных сенсорных устройств.
-- [`io\input\GetTouchFingers`](../../docs/core_catalog/bindings/io.lm2#L4789) — Получить список активных касаний заданного сенсорного устройства.
-- [`io\input\OpenHaptic`](../../docs/core_catalog/bindings/io.lm2#L4811) — Открыть устройство тактильной отдачи.
+- [`io\input\GetPenDeviceType`](../../docs/core_catalog/bindings/io.lm2#L1482) — Получить тип устройства заданного пера.
+- [`io\input\GetTouchDeviceName`](../../docs/core_catalog/bindings/io.lm2#L1568) — Получить имя сенсорного устройства, сообщённое драйвером.
+- [`io\input\GetTouchDeviceType`](../../docs/core_catalog/bindings/io.lm2#L1573) — Получить тип заданного сенсорного устройства.
+- [`io\input\GetTouchDevices`](../../docs/core_catalog/bindings/io.lm2#L1650) — Получить список зарегистрированных сенсорных устройств.
+- [`io\input\GetTouchFingers`](../../docs/core_catalog/bindings/io.lm2#L586) — Получить список активных касаний заданного сенсорного устройства.
+- [`io\input\OpenHaptic`](../../docs/core_catalog/bindings/io.lm2#L1507) — Открыть устройство тактильной отдачи.
 
 <a id="purpose-haptic"></a>
 ## Тактильная обратная связь
@@ -481,32 +481,32 @@ Enabled включает или выключает события gamepad либ
 | `autocenter`, `gain` | Уровень автоматического центрирования и общий коэффициент усиления в процентах, от 0 до 100. |
 | `count` | Выходная длина списка ID, возвращённого GetHaptics. |
 
-- [`io\input\CloseHaptic`](../../docs/core_catalog/bindings/io.lm2#L4647) — Закрыть устройство тактильной отдачи, открытое через `SDL_OpenHaptic()`.
-- [`io\input\CreateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L4652) — Создать новый эффект тактильной отдачи на заданном устройстве.
-- [`io\input\DestroyHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L4656) — Удалить эффект тактильной отдачи на устройстве.
-- [`io\input\GetHapticEffectStatus`](../../docs/core_catalog/bindings/io.lm2#L4719) — Получить состояние текущего эффекта на заданном устройстве тактильной отдачи.
-- [`io\input\GetHapticFeatures`](../../docs/core_catalog/bindings/io.lm2#L4720) — Получить битовую маску возможностей устройства тактильной отдачи.
-- [`io\input\GetHapticFromID`](../../docs/core_catalog/bindings/io.lm2#L4721) — Получить открытый `SDL_Haptic` по идентификатору экземпляра.
-- [`io\input\GetHapticID`](../../docs/core_catalog/bindings/io.lm2#L4722) — Получить идентификатор экземпляра открытого устройства тактильной отдачи.
-- [`io\input\GetHapticName`](../../docs/core_catalog/bindings/io.lm2#L4723) — Получить имя устройства тактильной отдачи, определяемое реализацией.
-- [`io\input\GetHapticNameForID`](../../docs/core_catalog/bindings/io.lm2#L4724) — Получить имя устройства тактильной отдачи, определяемое реализацией.
-- [`io\input\GetHaptics`](../../docs/core_catalog/bindings/io.lm2#L4725) — Получить список подключённых устройств тактильной отдачи.
-- [`io\input\GetMaxHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L4764) — Получить число эффектов, хранимых устройством тактильной отдачи.
-- [`io\input\GetMaxHapticEffectsPlaying`](../../docs/core_catalog/bindings/io.lm2#L4765) — Получить число эффектов, одновременно воспроизводимых устройством тактильной отдачи.
-- [`io\input\GetNumHapticAxes`](../../docs/core_catalog/bindings/io.lm2#L4773) — Получить число осей тактильной отдачи устройства.
-- [`io\input\HapticEffectSupported`](../../docs/core_catalog/bindings/io.lm2#L4792) — Проверить поддержку эффекта устройством тактильной отдачи.
-- [`io\input\HapticRumbleSupported`](../../docs/core_catalog/bindings/io.lm2#L4793) — Проверить поддержку вибрации устройством тактильной отдачи.
-- [`io\input\InitHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L4802) — Подготовить устройство тактильной отдачи к простой вибрации.
-- [`io\input\PauseHaptic`](../../docs/core_catalog/bindings/io.lm2#L4815) — Приостановить устройство тактильной отдачи.
-- [`io\input\PlayHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L4817) — Запустить простую вибрацию на устройстве тактильной отдачи.
-- [`io\input\ResumeHaptic`](../../docs/core_catalog/bindings/io.lm2#L4825) — Возобновить работу устройства тактильной отдачи.
-- [`io\input\RunHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L4830) — Запустить эффект на связанном с ним устройстве тактильной отдачи.
-- [`io\input\SetHapticAutocenter`](../../docs/core_catalog/bindings/io.lm2#L4843) — Задать общий уровень автоцентрирования устройства.
-- [`io\input\SetHapticGain`](../../docs/core_catalog/bindings/io.lm2#L4844) — Задать общий коэффициент усиления устройства тактильной отдачи.
-- [`io\input\StopHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L4861) — Остановить эффект на связанном с ним устройстве тактильной отдачи.
-- [`io\input\StopHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L4862) — Остановить все воспроизводимые эффекты устройства тактильной отдачи.
-- [`io\input\StopHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L4863) — Остановить простую вибрацию устройства тактильной отдачи.
-- [`io\input\UpdateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L4868) — Обновить свойства эффекта.
+- [`io\input\CloseHaptic`](../../docs/core_catalog/bindings/io.lm2#L1853) — Закрыть устройство тактильной отдачи, открытое через `SDL_OpenHaptic()`.
+- [`io\input\CreateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L1924) — Создать новый эффект тактильной отдачи на заданном устройстве.
+- [`io\input\DestroyHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L695) — Удалить эффект тактильной отдачи на устройстве.
+- [`io\input\GetHapticEffectStatus`](../../docs/core_catalog/bindings/io.lm2#L700) — Получить состояние текущего эффекта на заданном устройстве тактильной отдачи.
+- [`io\input\GetHapticFeatures`](../../docs/core_catalog/bindings/io.lm2#L1858) — Получить битовую маску возможностей устройства тактильной отдачи.
+- [`io\input\GetHapticFromID`](../../docs/core_catalog/bindings/io.lm2#L1417) — Получить открытый `SDL_Haptic` по идентификатору экземпляра.
+- [`io\input\GetHapticID`](../../docs/core_catalog/bindings/io.lm2#L1863) — Получить идентификатор экземпляра открытого устройства тактильной отдачи.
+- [`io\input\GetHapticName`](../../docs/core_catalog/bindings/io.lm2#L1868) — Получить имя устройства тактильной отдачи, определяемое реализацией.
+- [`io\input\GetHapticNameForID`](../../docs/core_catalog/bindings/io.lm2#L1422) — Получить имя устройства тактильной отдачи, определяемое реализацией.
+- [`io\input\GetHaptics`](../../docs/core_catalog/bindings/io.lm2#L1630) — Получить список подключённых устройств тактильной отдачи.
+- [`io\input\GetMaxHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L1873) — Получить число эффектов, хранимых устройством тактильной отдачи.
+- [`io\input\GetMaxHapticEffectsPlaying`](../../docs/core_catalog/bindings/io.lm2#L1878) — Получить число эффектов, одновременно воспроизводимых устройством тактильной отдачи.
+- [`io\input\GetNumHapticAxes`](../../docs/core_catalog/bindings/io.lm2#L1883) — Получить число осей тактильной отдачи устройства.
+- [`io\input\HapticEffectSupported`](../../docs/core_catalog/bindings/io.lm2#L1929) — Проверить поддержку эффекта устройством тактильной отдачи.
+- [`io\input\HapticRumbleSupported`](../../docs/core_catalog/bindings/io.lm2#L1888) — Проверить поддержку вибрации устройством тактильной отдачи.
+- [`io\input\InitHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L1893) — Подготовить устройство тактильной отдачи к простой вибрации.
+- [`io\input\PauseHaptic`](../../docs/core_catalog/bindings/io.lm2#L1898) — Приостановить устройство тактильной отдачи.
+- [`io\input\PlayHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L650) — Запустить простую вибрацию на устройстве тактильной отдачи.
+- [`io\input\ResumeHaptic`](../../docs/core_catalog/bindings/io.lm2#L1903) — Возобновить работу устройства тактильной отдачи.
+- [`io\input\RunHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L847) — Запустить эффект на связанном с ним устройстве тактильной отдачи.
+- [`io\input\SetHapticAutocenter`](../../docs/core_catalog/bindings/io.lm2#L684) — Задать общий уровень автоцентрирования устройства.
+- [`io\input\SetHapticGain`](../../docs/core_catalog/bindings/io.lm2#L716) — Задать общий коэффициент усиления устройства тактильной отдачи.
+- [`io\input\StopHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L705) — Остановить эффект на связанном с ним устройстве тактильной отдачи.
+- [`io\input\StopHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L1908) — Остановить все воспроизводимые эффекты устройства тактильной отдачи.
+- [`io\input\StopHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L1913) — Остановить простую вибрацию устройства тактильной отдачи.
+- [`io\input\UpdateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L913) — Обновить свойства эффекта.
 
 <a id="purpose-events"></a>
 ## События и устройства ввода
@@ -525,21 +525,21 @@ Enabled включает или выключает события gamepad либ
 | `events`, `numevents`, `action` | PeepEvents получает массив и число его элементов; ADD читает events, PEEK/GET заполняет его. RegisterEvents использует numevents как число новых типов для резервирования. |
 | `timeoutMS` | Максимальное время ожидания события в миллисекундах. |
 
-- [`io\input\AddEventWatch`](../../docs/core_catalog/bindings/io.lm2#L4639) — Добавить callback, вызываемый при добавлении события в очередь.
-- [`io\input\EventEnabled`](../../docs/core_catalog/bindings/io.lm2#L4658) — Проверить, включена ли обработка событий заданного типа.
-- [`io\input\FilterEvents`](../../docs/core_catalog/bindings/io.lm2#L4659) — Применить фильтр к текущей очереди событий, удалив события, для которых он вернул `false`.
-- [`io\input\FlushEvent`](../../docs/core_catalog/bindings/io.lm2#L4660) — Удалить из очереди события заданного типа.
-- [`io\input\FlushEvents`](../../docs/core_catalog/bindings/io.lm2#L4661) — Удалить из очереди события диапазона типов.
-- [`io\input\HasEvent`](../../docs/core_catalog/bindings/io.lm2#L4794) — Проверить наличие события заданного типа в очереди.
-- [`io\input\HasEvents`](../../docs/core_catalog/bindings/io.lm2#L4795) — Проверить наличие событий заданных типов в очереди.
-- [`io\input\PeepEvents`](../../docs/core_catalog/bindings/io.lm2#L4816)
-- [`io\input\PollEvent`](../../docs/core_catalog/bindings/io.lm2#L4818) — Получить ожидающие события.
-- [`io\input\PumpEvents`](../../docs/core_catalog/bindings/io.lm2#L4819) — Обработать цикл событий, собрав события устройств ввода.
-- [`io\input\PushEvent`](../../docs/core_catalog/bindings/io.lm2#L4820) — Добавить событие в очередь.
-- [`io\input\RegisterEvents`](../../docs/core_catalog/bindings/io.lm2#L4821) — Выделить набор пользовательских событий и вернуть номер первого события.
-- [`io\input\RemoveEventWatch`](../../docs/core_catalog/bindings/io.lm2#L4823) — Удалить callback наблюдения за событиями, добавленный через `SDL_AddEventWatch()`.
-- [`io\input\WaitEvent`](../../docs/core_catalog/bindings/io.lm2#L4870) — Ожидать следующее событие без ограничения времени.
-- [`io\input\WaitEventTimeout`](../../docs/core_catalog/bindings/io.lm2#L4871) — Ожидать следующее событие не дольше заданного числа миллисекунд.
+- [`io\input\AddEventWatch`](../../docs/core_catalog/bindings/io.lm2#L501) — Добавить callback, вызываемый при добавлении события в очередь.
+- [`io\input\EventEnabled`](../../docs/core_catalog/bindings/io.lm2#L1583) — Проверить, включена ли обработка событий заданного типа.
+- [`io\input\FilterEvents`](../../docs/core_catalog/bindings/io.lm2#L506) — Применить фильтр к текущей очереди событий, удалив события, для которых он вернул `false`.
+- [`io\input\FlushEvent`](../../docs/core_catalog/bindings/io.lm2#L1588) — Удалить из очереди события заданного типа.
+- [`io\input\FlushEvents`](../../docs/core_catalog/bindings/io.lm2#L1533) — Удалить из очереди события диапазона типов.
+- [`io\input\HasEvent`](../../docs/core_catalog/bindings/io.lm2#L1598) — Проверить наличие события заданного типа в очереди.
+- [`io\input\HasEvents`](../../docs/core_catalog/bindings/io.lm2#L1538) — Проверить наличие событий заданных типов в очереди.
+- [`io\input\PeepEvents`](../../docs/core_catalog/bindings/io.lm2#L886)
+- [`io\input\PollEvent`](../../docs/core_catalog/bindings/io.lm2#L1690) — Получить ожидающие события.
+- [`io\input\PumpEvents`](../../docs/core_catalog/bindings/io.lm2#L2183) — Обработать цикл событий, собрав события устройств ввода.
+- [`io\input\PushEvent`](../../docs/core_catalog/bindings/io.lm2#L1695) — Добавить событие в очередь.
+- [`io\input\RegisterEvents`](../../docs/core_catalog/bindings/io.lm2#L463) — Выделить набор пользовательских событий и вернуть номер первого события.
+- [`io\input\RemoveEventWatch`](../../docs/core_catalog/bindings/io.lm2#L511) — Удалить callback наблюдения за событиями, добавленный через `SDL_AddEventWatch()`.
+- [`io\input\WaitEvent`](../../docs/core_catalog/bindings/io.lm2#L1700) — Ожидать следующее событие без ограничения времени.
+- [`io\input\WaitEventTimeout`](../../docs/core_catalog/bindings/io.lm2#L951) — Ожидать следующее событие не дольше заданного числа миллисекунд.
 
 ### Чтение состояния и параметров
 
@@ -550,9 +550,9 @@ Enabled включает или выключает события gamepad либ
 | `event`, `buf`, `buflen` | Event — входное событие. GetEventDescription записывает его описание в buf ёмкостью buflen байтов; GetWindowFromEvent возвращает связанное окно. |
 | `filter`, `userdata` | Выходные указатели для установленного фильтра событий и данных, передаваемых ему. |
 
-- [`io\input\GetEventDescription`](../../docs/core_catalog/bindings/io.lm2#L4670) — Получить описание события на английском языке.
-- [`io\input\GetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L4671) — Получить текущий фильтр событий.
-- [`io\input\GetWindowFromEvent`](../../docs/core_catalog/bindings/io.lm2#L4790) — Получить окно, связанное с событием.
+- [`io\input\GetEventDescription`](../../docs/core_catalog/bindings/io.lm2#L1164) — Получить описание события на английском языке.
+- [`io\input\GetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1721) — Получить текущий фильтр событий.
+- [`io\input\GetWindowFromEvent`](../../docs/core_catalog/bindings/io.lm2#L1685) — Получить окно, связанное с событием.
 
 ### Настройки и обработчики
 
@@ -563,7 +563,7 @@ Enabled включает или выключает события gamepad либ
 | `type`, `enabled` | Type выбирает тип события SDL; enabled включает или выключает его поступление. |
 | `filter`, `userdata` | Новый фильтр событий и данные для его вызовов; фильтр решает, пропускать ли событие в очередь. |
 
-- [`io\input\SetEventEnabled`](../../docs/core_catalog/bindings/io.lm2#L4836) — Включить или выключить обработку событий заданного типа.
-- [`io\input\SetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L4837) — Задать фильтр всех событий перед добавлением во внутреннюю очередь.
+- [`io\input\SetEventEnabled`](../../docs/core_catalog/bindings/io.lm2#L528) — Включить или выключить обработку событий заданного типа.
+- [`io\input\SetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L516) — Задать фильтр всех событий перед добавлением во внутреннюю очередь.
 
 [Все группы операторов](../operators.ru.md)

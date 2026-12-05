@@ -12,7 +12,7 @@ Modbus обращается к битам и регистрам устройст
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| nanoMODBUS | [Справка](../../docs/core_catalog/bindings/control_extra_nanomodbus.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L32047) | Клиентские и серверные операции Modbus RTU/TCP с транспортными функциями приложения. |
+| nanoMODBUS | [Справка](../../docs/core_catalog/bindings/control_extra_nanomodbus.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L28915) | Клиентские и серверные операции Modbus RTU/TCP с транспортными функциями приложения. |
 
 ## Содержание
 
@@ -33,18 +33,18 @@ Modbus обращается к битам и регистрам устройст
 | `ids`, `buffers`, `ids_length`, `objects_count_out` | Extended заполняет массив IDs и соответствующие буферы строк. Ids_length — ёмкость массивов в элементах; objects_count_out получает число возвращённых объектов. |
 | `data_out`, `data_out_len`, `timeout_ms` | Raw response записывает data_out_len байтов в data_out. Timeout_ms задаёт ожидание ответа в миллисекундах. |
 
-- [`net\modbus\nmbs_read_coils`](../../docs/core_catalog/bindings/net.lm2#L32720) — Отправить Modbus FC 01 (0x01): чтение дискретных выходов.
-- [`net\modbus\nmbs_read_device_identification`](../../docs/core_catalog/bindings/net.lm2#L32721) — Отправить Modbus FC 43 / 14 (0x2B / 0x0E) для чтения одного идентификатора объекта устройства; код Read Device ID — 4.
-- [`net\modbus\nmbs_read_device_identification_basic`](../../docs/core_catalog/bindings/net.lm2#L32722) — Отправить Modbus FC 43 / 14 (0x2B / 0x0E) для чтения всех базовых идентификаторов объектов устройства; код Read Device ID — 1.
-- [`net\modbus\nmbs_read_device_identification_extended`](../../docs/core_catalog/bindings/net.lm2#L32723) — Отправить Modbus FC 43 / 14 (0x2B / 0x0E) для чтения всех расширенных идентификаторов объектов устройства; код Read Device ID — 3.
-- [`net\modbus\nmbs_read_device_identification_regular`](../../docs/core_catalog/bindings/net.lm2#L32724) — Отправить Modbus FC 43 / 14 (0x2B / 0x0E) для чтения всех обычных идентификаторов объектов устройства; код Read Device ID — 2.
-- [`net\modbus\nmbs_read_discrete_inputs`](../../docs/core_catalog/bindings/net.lm2#L32725) — Отправить Modbus FC 02 (0x02): чтение дискретных входов.
-- [`net\modbus\nmbs_read_file_record`](../../docs/core_catalog/bindings/net.lm2#L32726) — Отправить Modbus FC 20 (0x14): чтение записи файла.
-- [`net\modbus\nmbs_read_holding_registers`](../../docs/core_catalog/bindings/net.lm2#L32727) — Отправить Modbus FC 03 (0x03): чтение регистров хранения.
-- [`net\modbus\nmbs_read_input_registers`](../../docs/core_catalog/bindings/net.lm2#L32728) — Отправить Modbus FC 04 (0x04): чтение входных регистров.
-- [`net\modbus\nmbs_read_write_registers`](../../docs/core_catalog/bindings/net.lm2#L32729) — Отправить Modbus FC 23 (0x17): чтение и запись нескольких регистров.
-- [`net\modbus\nmbs_receive_raw_pdu_response`](../../docs/core_catalog/bindings/net.lm2#L32730) — Принять сырой ответ Modbus PDU.
-- [`net\modbus\nmbs_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L32738) — Задать тайм-аут запроса и ответа.
+- [`net\modbus\nmbs_read_coils`](../../docs/core_catalog/bindings/net.lm2#L29024) — Отправить Modbus FC 01 (0x01): чтение дискретных выходов.
+- [`net\modbus\nmbs_read_device_identification`](../../docs/core_catalog/bindings/net.lm2#L29190) — Отправить Modbus FC 43 / 14 (0x2B / 0x0E) для чтения одного идентификатора объекта устройства; код Read Device ID — 4.
+- [`net\modbus\nmbs_read_device_identification_basic`](../../docs/core_catalog/bindings/net.lm2#L28958) — Отправить Modbus FC 43 / 14 (0x2B / 0x0E) для чтения всех базовых идентификаторов объектов устройства; код Read Device ID — 1.
+- [`net\modbus\nmbs_read_device_identification_extended`](../../docs/core_catalog/bindings/net.lm2#L29148) — Отправить Modbus FC 43 / 14 (0x2B / 0x0E) для чтения всех расширенных идентификаторов объектов устройства; код Read Device ID — 3.
+- [`net\modbus\nmbs_read_device_identification_regular`](../../docs/core_catalog/bindings/net.lm2#L28943) — Отправить Modbus FC 43 / 14 (0x2B / 0x0E) для чтения всех обычных идентификаторов объектов устройства; код Read Device ID — 2.
+- [`net\modbus\nmbs_read_discrete_inputs`](../../docs/core_catalog/bindings/net.lm2#L29037) — Отправить Modbus FC 02 (0x02): чтение дискретных входов.
+- [`net\modbus\nmbs_read_file_record`](../../docs/core_catalog/bindings/net.lm2#L29084) — Отправить Modbus FC 20 (0x14): чтение записи файла.
+- [`net\modbus\nmbs_read_holding_registers`](../../docs/core_catalog/bindings/net.lm2#L29064) — Отправить Modbus FC 03 (0x03): чтение регистров хранения.
+- [`net\modbus\nmbs_read_input_registers`](../../docs/core_catalog/bindings/net.lm2#L29069) — Отправить Modbus FC 04 (0x04): чтение входных регистров.
+- [`net\modbus\nmbs_read_write_registers`](../../docs/core_catalog/bindings/net.lm2#L29106) — Отправить Modbus FC 23 (0x17): чтение и запись нескольких регистров.
+- [`net\modbus\nmbs_receive_raw_pdu_response`](../../docs/core_catalog/bindings/net.lm2#L28971) — Принять сырой ответ Modbus PDU.
+- [`net\modbus\nmbs_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L28927) — Задать тайм-аут запроса и ответа.
 
 <a id="purpose-write"></a>
 ## Запись регистров и битов
@@ -56,12 +56,12 @@ Modbus обращается к битам и регистрам устройст
 | `nmbs`, `address`, `quantity`, `file_number`, `record_number`, `count` | Nmbs — клиент. Address/quantity выбирает диапазон coils/registers; file_number/record_number — запись файла с count 16-битными регистрами. |
 | `coils`, `registers`, `value`, `fc`, `data`, `data_len` | Coils/registers — входные значения, value — одно значение. Raw PDU передаёт function code fc и data_len байтов data. |
 
-- [`net\modbus\nmbs_send_raw_pdu`](../../docs/core_catalog/bindings/net.lm2#L32731) — Отправить сырой Modbus PDU.
-- [`net\modbus\nmbs_write_file_record`](../../docs/core_catalog/bindings/net.lm2#L32740) — Отправить Modbus FC 21 (0x15): записать файловую запись.
-- [`net\modbus\nmbs_write_multiple_coils`](../../docs/core_catalog/bindings/net.lm2#L32741) — Отправить Modbus FC 15 (0x0F): запись нескольких дискретных выходов.
-- [`net\modbus\nmbs_write_multiple_registers`](../../docs/core_catalog/bindings/net.lm2#L32742) — Отправить Modbus FC 16 (0x10): запись нескольких регистров.
-- [`net\modbus\nmbs_write_single_coil`](../../docs/core_catalog/bindings/net.lm2#L32743) — Отправить Modbus FC 05 (0x05): запись одного дискретного выхода.
-- [`net\modbus\nmbs_write_single_register`](../../docs/core_catalog/bindings/net.lm2#L32744) — Отправить Modbus FC 06 (0x06): запись одного регистра.
+- [`net\modbus\nmbs_send_raw_pdu`](../../docs/core_catalog/bindings/net.lm2#L29176) — Отправить сырой Modbus PDU.
+- [`net\modbus\nmbs_write_file_record`](../../docs/core_catalog/bindings/net.lm2#L29089) — Отправить Modbus FC 21 (0x15): записать файловую запись.
+- [`net\modbus\nmbs_write_multiple_coils`](../../docs/core_catalog/bindings/net.lm2#L29011) — Отправить Modbus FC 15 (0x0F): запись нескольких дискретных выходов.
+- [`net\modbus\nmbs_write_multiple_registers`](../../docs/core_catalog/bindings/net.lm2#L29051) — Отправить Modbus FC 16 (0x10): запись нескольких регистров.
+- [`net\modbus\nmbs_write_single_coil`](../../docs/core_catalog/bindings/net.lm2#L28984) — Отправить Modbus FC 05 (0x05): запись одного дискретного выхода.
+- [`net\modbus\nmbs_write_single_register`](../../docs/core_catalog/bindings/net.lm2#L28997) — Отправить Modbus FC 06 (0x06): запись одного регистра.
 
 <a id="purpose-connection"></a>
 ## Соединение, адресация и параметры
@@ -74,17 +74,17 @@ Modbus обращается к битам и регистрам устройст
 | `address_rtu`, `address`, `timeout_ms` | Address_rtu задаёт RTU unit сервера; address у set_destination_rtu_address — адрес удалённого RTU unit. Timeout_ms ограничивает ожидание следующего байта в миллисекундах. |
 | `data`, `length`, `error` | Crc_calc читает length байтов data; error выбирает сообщение strerror. |
 
-- [`net\modbus\nmbs_callbacks_create`](../../docs/core_catalog/bindings/net.lm2#L32716) — Создать структуру `nmbs_callbacks`.
-- [`net\modbus\nmbs_client_create`](../../docs/core_catalog/bindings/net.lm2#L32717) — Создать клиента Modbus.
-- [`net\modbus\nmbs_crc_calc`](../../docs/core_catalog/bindings/net.lm2#L32718) — Вычислить Modbus CRC данных.
-- [`net\modbus\nmbs_platform_conf_create`](../../docs/core_catalog/bindings/net.lm2#L32719) — Создать структуру `nmbs_platform_conf`.
-- [`net\modbus\nmbs_server_create`](../../docs/core_catalog/bindings/net.lm2#L32732) — Создать сервер Modbus.
-- [`net\modbus\nmbs_server_poll`](../../docs/core_catalog/bindings/net.lm2#L32733) — Обработать входящие запросы к серверу.
-- [`net\modbus\nmbs_set_byte_timeout`](../../docs/core_catalog/bindings/net.lm2#L32734) — Задать тайм-аут между приёмом или передачей двух последовательных байтов.
-- [`net\modbus\nmbs_set_callbacks_arg`](../../docs/core_catalog/bindings/net.lm2#L32735) — Задать указатель пользовательских данных, передаваемый callback запросов сервера.
-- [`net\modbus\nmbs_set_destination_rtu_address`](../../docs/core_catalog/bindings/net.lm2#L32736) — Задать адрес сервера-получателя следующего запроса на транспорте RTU.
-- [`net\modbus\nmbs_set_platform_arg`](../../docs/core_catalog/bindings/net.lm2#L32737) — Задать указатель пользовательских данных, передаваемый платформенным функциям.
-- [`net\modbus\nmbs_strerror`](../../docs/core_catalog/bindings/net.lm2#L32739) — Преобразовать `nmbs_error` в строку.
+- [`net\modbus\nmbs_callbacks_create`](../../docs/core_catalog/bindings/net.lm2#L29212) — Создать структуру `nmbs_callbacks`.
+- [`net\modbus\nmbs_client_create`](../../docs/core_catalog/bindings/net.lm2#L29249) — Создать клиента Modbus.
+- [`net\modbus\nmbs_crc_calc`](../../docs/core_catalog/bindings/net.lm2#L29119) — Вычислить Modbus CRC данных.
+- [`net\modbus\nmbs_platform_conf_create`](../../docs/core_catalog/bindings/net.lm2#L29259) — Создать структуру `nmbs_platform_conf`.
+- [`net\modbus\nmbs_server_create`](../../docs/core_catalog/bindings/net.lm2#L29162) — Создать сервер Modbus.
+- [`net\modbus\nmbs_server_poll`](../../docs/core_catalog/bindings/net.lm2#L29222) — Обработать входящие запросы к серверу.
+- [`net\modbus\nmbs_set_byte_timeout`](../../docs/core_catalog/bindings/net.lm2#L28922) — Задать тайм-аут между приёмом или передачей двух последовательных байтов.
+- [`net\modbus\nmbs_set_callbacks_arg`](../../docs/core_catalog/bindings/net.lm2#L29233) — Задать указатель пользовательских данных, передаваемый callback запросов сервера.
+- [`net\modbus\nmbs_set_destination_rtu_address`](../../docs/core_catalog/bindings/net.lm2#L29131) — Задать адрес сервера-получателя следующего запроса на транспорте RTU.
+- [`net\modbus\nmbs_set_platform_arg`](../../docs/core_catalog/bindings/net.lm2#L29238) — Задать указатель пользовательских данных, передаваемый платформенным функциям.
+- [`net\modbus\nmbs_strerror`](../../docs/core_catalog/bindings/net.lm2#L29201) — Преобразовать `nmbs_error` в строку.
 
 <a id="example-capi_bce7824b23c58671"></a>
 ### Пример: `net\modbus\nmbs_crc_calc`

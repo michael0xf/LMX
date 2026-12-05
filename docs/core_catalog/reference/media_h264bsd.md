@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/media_h264bsd.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [video](../bindings/video.lm2#L6).
+Адаптеры: [video](../bindings/video.lm2#L3).
 
 Версия: `42bcb5d753ad86d84903354bf3c68423c28adb7b`.
 Записей: **140**; кандидатов вызова: **120**; scalar prototypes: **0**.

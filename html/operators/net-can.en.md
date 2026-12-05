@@ -12,7 +12,7 @@ CAN carries short frames identified by numeric IDs. Configure transport and addr
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libcanard | [Help](../../docs/core_catalog/bindings/control_extra_libcanard.help.lmx) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L1144) | Cyphal/CAN transport and versioned data-type helpers with explicit subscriptions, transfer lifetimes and allocator hooks. |
+| libcanard | [Help](../../docs/core_catalog/bindings/control_extra_libcanard.help.lmx) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L1045) | Cyphal/CAN transport and versioned data-type helpers with explicit subscriptions, transfer lifetimes and allocator hooks. |
 
 ## Contents
 
@@ -27,7 +27,7 @@ Frames enter a transmit queue or receive processing with an identifier and paylo
 
 `self` is the Canard instance. `timestamp` is monotonic reception time in microseconds; `iface_index` selects the interface. `extended_can_id` holds the 29-bit CAN ID, and `can_data` holds the frame payload.
 
-- [`net\can\canard_ingest_frame`](../../docs/core_catalog/bindings/net.lm2#L1788)
+- [`net\can\canard_ingest_frame`](../../docs/core_catalog/bindings/net.lm2#L1097)
 
 <a id="purpose-filters"></a>
 ## Filters and addressing
@@ -36,7 +36,7 @@ A filter selects accepted identifiers; addressing associates frames with nodes a
 
 `self` selects a Canard instance; `node_id` sets its local node ID under the selected protocol version’s rules.
 
-- [`net\can\canard_set_node_id`](../../docs/core_catalog/bindings/net.lm2#L1799)
+- [`net\can\canard_set_node_id`](../../docs/core_catalog/bindings/net.lm2#L1181)
 
 <a id="purpose-connection"></a>
 ## Channels and options
@@ -49,7 +49,7 @@ Completion operations close an exchange or release resources owned by an object.
 
 `self` is the Canard instance whose resources are released through its configured memory interface.
 
-- [`net\can\canard_destroy`](../../docs/core_catalog/bindings/net.lm2#L1786)
+- [`net\can\canard_destroy`](../../docs/core_catalog/bindings/net.lm2#L1367)
 
 ### Operations on working state
 
@@ -64,27 +64,27 @@ The following methods operate on the selected family’s state and data.
 | `payload`, `extent` | Payload is the outgoing byte chain. Extent limits the received payload retained in memory, in bytes. |
 | `data_type_signature`, `data_type_id`, `crc_seed` | For UAVCAN v0, data_type_id selects a message/service type; data_type_signature is converted into crc_seed for transfer validation. |
 
-- [`net\can\canard_find_subscription`](../../docs/core_catalog/bindings/net.lm2#L1787)
-- [`net\can\canard_pending_ifaces`](../../docs/core_catalog/bindings/net.lm2#L1791)
-- [`net\can\canard_poll`](../../docs/core_catalog/bindings/net.lm2#L1792)
-- [`net\can\canard_publish_13b`](../../docs/core_catalog/bindings/net.lm2#L1793)
-- [`net\can\canard_publish_16b`](../../docs/core_catalog/bindings/net.lm2#L1794)
-- [`net\can\canard_refcount_dec`](../../docs/core_catalog/bindings/net.lm2#L1795)
-- [`net\can\canard_refcount_inc`](../../docs/core_catalog/bindings/net.lm2#L1796)
-- [`net\can\canard_request`](../../docs/core_catalog/bindings/net.lm2#L1797)
-- [`net\can\canard_respond`](../../docs/core_catalog/bindings/net.lm2#L1798)
-- [`net\can\canard_subscribe_13b`](../../docs/core_catalog/bindings/net.lm2#L1800)
-- [`net\can\canard_subscribe_16b`](../../docs/core_catalog/bindings/net.lm2#L1801)
-- [`net\can\canard_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1802)
-- [`net\can\canard_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L1803)
-- [`net\can\canard_unsubscribe`](../../docs/core_catalog/bindings/net.lm2#L1804)
-- [`net\can\canard_v0_crc_seed_from_data_type_signature`](../../docs/core_catalog/bindings/net.lm2#L1805)
-- [`net\can\canard_v0_publish`](../../docs/core_catalog/bindings/net.lm2#L1806)
-- [`net\can\canard_v0_request`](../../docs/core_catalog/bindings/net.lm2#L1807)
-- [`net\can\canard_v0_respond`](../../docs/core_catalog/bindings/net.lm2#L1808)
-- [`net\can\canard_v0_subscribe`](../../docs/core_catalog/bindings/net.lm2#L1809)
-- [`net\can\canard_v0_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1810)
-- [`net\can\canard_v0_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L1811)
+- [`net\can\canard_find_subscription`](../../docs/core_catalog/bindings/net.lm2#L1217)
+- [`net\can\canard_pending_ifaces`](../../docs/core_catalog/bindings/net.lm2#L1372)
+- [`net\can\canard_poll`](../../docs/core_catalog/bindings/net.lm2#L1192)
+- [`net\can\canard_publish_13b`](../../docs/core_catalog/bindings/net.lm2#L1077)
+- [`net\can\canard_publish_16b`](../../docs/core_catalog/bindings/net.lm2#L1082)
+- [`net\can\canard_refcount_dec`](../../docs/core_catalog/bindings/net.lm2#L1204)
+- [`net\can\canard_refcount_inc`](../../docs/core_catalog/bindings/net.lm2#L1356)
+- [`net\can\canard_request`](../../docs/core_catalog/bindings/net.lm2#L1169)
+- [`net\can\canard_respond`](../../docs/core_catalog/bindings/net.lm2#L1152)
+- [`net\can\canard_subscribe_13b`](../../docs/core_catalog/bindings/net.lm2#L1298)
+- [`net\can\canard_subscribe_16b`](../../docs/core_catalog/bindings/net.lm2#L1303)
+- [`net\can\canard_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1283)
+- [`net\can\canard_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L1318)
+- [`net\can\canard_unsubscribe`](../../docs/core_catalog/bindings/net.lm2#L1383)
+- [`net\can\canard_v0_crc_seed_from_data_type_signature`](../../docs/core_catalog/bindings/net.lm2#L1394)
+- [`net\can\canard_v0_publish`](../../docs/core_catalog/bindings/net.lm2#L1059)
+- [`net\can\canard_v0_request`](../../docs/core_catalog/bindings/net.lm2#L1116)
+- [`net\can\canard_v0_respond`](../../docs/core_catalog/bindings/net.lm2#L1134)
+- [`net\can\canard_v0_subscribe`](../../docs/core_catalog/bindings/net.lm2#L1335)
+- [`net\can\canard_v0_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1251)
+- [`net\can\canard_v0_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L1267)
 
 <a id="example-capi_15f79afcd27ddaef"></a>
 #### Example: `net\can\canard_v0_crc_seed_from_data_type_signature`
@@ -119,7 +119,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 `kind` is a Canard transfer kind; the result identifies its protocol version.
 
-- [`net\can\canard_kind_version`](../../docs/core_catalog/bindings/net.lm2#L1789)
+- [`net\can\canard_kind_version`](../../docs/core_catalog/bindings/net.lm2#L1346)
 
 ### State preparation and reset
 
@@ -131,6 +131,6 @@ Creation and initialization prepare working state; reset returns it to the start
 | `iface_bitmap`, `tx_queue_capacity`, `filter_count` | Iface_bitmap selects interfaces; tx_queue_capacity sets transmit-queue capacity, and filter_count is the number of hardware filters available for configuration. |
 | `prng_seed` | The internal pseudorandom generator seed. |
 
-- [`net\can\canard_new`](../../docs/core_catalog/bindings/net.lm2#L1790)
+- [`net\can\canard_new`](../../docs/core_catalog/bindings/net.lm2#L1234)
 
 [All operator groups](../operators.en.md)

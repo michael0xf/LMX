@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/kann_kann.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [ml](../bindings/ml.lm2#L615).
+Адаптеры: [ml](../bindings/ml.lm2#L555).
 
 Версия: `r557 (Kautodiff r556); pinned snapshot 2025-06-06`.
 Записей: **138**; кандидатов вызова: **120**; scalar prototypes: **1**.

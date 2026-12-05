@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/control_extra_nanomodbus.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [net\modbus](../bindings/net.lm2#L32047).
+Адаптеры: [net\modbus](../bindings/net.lm2#L28915).
 
 Версия: `snapshot 91d6782930ee`.
 Записей: **51**; кандидатов вызова: **29**; scalar prototypes: **0**.

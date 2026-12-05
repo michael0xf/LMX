@@ -10,13 +10,13 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L92943) | Загрузка и обработка изображений, шрифты, геометрия и вспомогательные контейнеры. |
-| cute_png | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2669) | Работа с PNG и распаковка DEFLATE. |
-| libspng | [Справка](../../docs/core_catalog/bindings/graphics_libspng.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L82815) | Декодирование и кодирование PNG с явными контекстами и проверкой выходных размеров. |
-| LodePNG | [Справка](../../docs/core_catalog/bindings/graphics_lodepng.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L87221) | Сжатие и распаковка PNG с явным выбором входного и выходного цветового режима. |
-| NanoJPEG | [Справка](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L88885) | Декодирование baseline JPEG в буферы библиотеки. |
-| libwebp | [Справка](../../docs/core_catalog/bindings/media_libwebp.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L84154) | Кодирование и декодирование WebP, преобразование цвета и работа с анимацией. |
-| LibNSBMP | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L82306) | Анализ BMP и ICO, выбор ближайшего размера значка и декодирование через предоставленные приложением обработчики растровых изображений. |
+| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L83596) | Загрузка и обработка изображений, шрифты, геометрия и вспомогательные контейнеры. |
+| cute_png | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2430) | Работа с PNG и распаковка DEFLATE. |
+| libspng | [Справка](../../docs/core_catalog/bindings/graphics_libspng.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L74427) | Декодирование и кодирование PNG с явными контекстами и проверкой выходных размеров. |
+| LodePNG | [Справка](../../docs/core_catalog/bindings/graphics_lodepng.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L78414) | Сжатие и распаковка PNG с явным выбором входного и выходного цветового режима. |
+| NanoJPEG | [Справка](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L79912) | Декодирование baseline JPEG в буферы библиотеки. |
+| libwebp | [Справка](../../docs/core_catalog/bindings/media_libwebp.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L75638) | Кодирование и декодирование WebP, преобразование цвета и работа с анимацией. |
+| LibNSBMP | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L73964) | Анализ BMP и ICO, выбор ближайшего размера значка и декодирование через предоставленные приложением обработчики растровых изображений. |
 
 <a id="purpose-utilities"></a>
 ## Контексты, память и диагностика
@@ -35,11 +35,11 @@
 | `reflect`, `peak_time`, `half_height`, `zero_wait` | Форма волны: отражение, положение пика, значение в конце полупериода и пауза на нуле. |
 | `width`, `oversample`, `user_buffer` | Настройки рабочего фильтра и предоставленная приложением рабочая память. |
 
-- [`image\hexwave_change`](../../docs/core_catalog/bindings/image.lm2#L100896)
-- [`image\hexwave_create`](../../docs/core_catalog/bindings/image.lm2#L100897)
-- [`image\hexwave_init`](../../docs/core_catalog/bindings/image.lm2#L100899)
-- [`image\hexwave_shutdown`](../../docs/core_catalog/bindings/image.lm2#L100900)
-- [`image\hexwave_generate_samples`](../../docs/core_catalog/bindings/image.lm2#L100898)
+- [`image\hexwave_change`](../../docs/core_catalog/bindings/image.lm2#L84000)
+- [`image\hexwave_create`](../../docs/core_catalog/bindings/image.lm2#L84005)
+- [`image\hexwave_init`](../../docs/core_catalog/bindings/image.lm2#L83776)
+- [`image\hexwave_shutdown`](../../docs/core_catalog/bindings/image.lm2#L85470)
+- [`image\hexwave_generate_samples`](../../docs/core_catalog/bindings/image.lm2#L84512)
 
 <a id="family-utilities-arithmetic"></a>
 ### Целочисленные вычисления и шум
@@ -50,12 +50,12 @@
 | --- | --- |
 | `value_to_be_divided`, `value_to_divide_by` | Делимое и делитель. Суффиксы floor/ceil/trunc выбирают направление округления частного и согласованный с ним остаток. |
 
-- [`image\stb_div_eucl`](../../docs/core_catalog/bindings/image.lm2#L101112)
-- [`image\stb_div_floor`](../../docs/core_catalog/bindings/image.lm2#L101113)
-- [`image\stb_div_trunc`](../../docs/core_catalog/bindings/image.lm2#L101114)
-- [`image\stb_mod_eucl`](../../docs/core_catalog/bindings/image.lm2#L101124)
-- [`image\stb_mod_floor`](../../docs/core_catalog/bindings/image.lm2#L101125)
-- [`image\stb_mod_trunc`](../../docs/core_catalog/bindings/image.lm2#L101126)
+- [`image\stb_div_eucl`](../../docs/core_catalog/bindings/image.lm2#L83725)
+- [`image\stb_div_floor`](../../docs/core_catalog/bindings/image.lm2#L83730)
+- [`image\stb_div_trunc`](../../docs/core_catalog/bindings/image.lm2#L83735)
+- [`image\stb_mod_eucl`](../../docs/core_catalog/bindings/image.lm2#L83740)
+- [`image\stb_mod_floor`](../../docs/core_catalog/bindings/image.lm2#L83745)
+- [`image\stb_mod_trunc`](../../docs/core_catalog/bindings/image.lm2#L83750)
 
 <a id="example-capi_6da1feb467611d74"></a>
 #### Пример: `image\stb_div_eucl`
@@ -93,8 +93,8 @@ Examples:
 | --- | --- |
 | `err` | Код ошибки для spng_strerror. stbi_failure_reason не принимает аргументов и возвращает описание последнего отказа декодера. |
 
-- [`image\spng_strerror`](../../docs/core_catalog/bindings/image.lm2#L101104)
-- [`image\stbi_failure_reason`](../../docs/core_catalog/bindings/image.lm2#L101144)
+- [`image\spng_strerror`](../../docs/core_catalog/bindings/image.lm2#L74433)
+- [`image\stbi_failure_reason`](../../docs/core_catalog/bindings/image.lm2#L85128)
 
 <a id="family-utilities-memory"></a>
 ### Память и завершение работы
@@ -108,23 +108,23 @@ Examples:
 | `size`, `sz`, `nelem` | Размер выделяемого блока или число элементов. |
 | `file`, `line` | Место вызова для учёта выделений памяти. |
 
-- [`image\WebPFree`](../../docs/core_catalog/bindings/image.lm2#L100791)
-- [`image\WebPMalloc`](../../docs/core_catalog/bindings/image.lm2#L100819)
-- [`image\bmp_finalise`](../../docs/core_catalog/bindings/image.lm2#L100873) — Завершить обработку BMP перед уничтожением объекта.
-- [`image\cp_free_indexed_png`](../../docs/core_catalog/bindings/image.lm2#L100877)
-- [`image\cp_free_png`](../../docs/core_catalog/bindings/image.lm2#L100878)
-- [`image\ico_finalise`](../../docs/core_catalog/bindings/image.lm2#L100903) — Завершить обработку ICO перед уничтожением объекта.
-- [`image\lodepng_info_cleanup`](../../docs/core_catalog/bindings/image.lm2#L100967)
-- [`image\lodepng_state_cleanup`](../../docs/core_catalog/bindings/image.lm2#L100981)
-- [`image\njDone`](../../docs/core_catalog/bindings/image.lm2#L100994)
-- [`image\spng_ctx_free`](../../docs/core_catalog/bindings/image.lm2#L101042)
-- [`image\stb_include_free`](../../docs/core_catalog/bindings/image.lm2#L101116)
-- [`image\stb_leakcheck_calloc`](../../docs/core_catalog/bindings/image.lm2#L101119)
-- [`image\stb_leakcheck_dumpmem`](../../docs/core_catalog/bindings/image.lm2#L101120)
-- [`image\stb_leakcheck_free`](../../docs/core_catalog/bindings/image.lm2#L101121)
-- [`image\stb_leakcheck_malloc`](../../docs/core_catalog/bindings/image.lm2#L101122)
-- [`image\stb_leakcheck_realloc`](../../docs/core_catalog/bindings/image.lm2#L101123)
-- [`image\stbi_image_free`](../../docs/core_catalog/bindings/image.lm2#L101148)
+- [`image\WebPFree`](../../docs/core_catalog/bindings/image.lm2#L77050)
+- [`image\WebPMalloc`](../../docs/core_catalog/bindings/image.lm2#L77140)
+- [`image\bmp_finalise`](../../docs/core_catalog/bindings/image.lm2#L74025) — Завершить обработку BMP перед уничтожением объекта.
+- [`image\cp_free_indexed_png`](../../docs/core_catalog/bindings/image.lm2#L2560)
+- [`image\cp_free_png`](../../docs/core_catalog/bindings/image.lm2#L2565)
+- [`image\ico_finalise`](../../docs/core_catalog/bindings/image.lm2#L74046) — Завершить обработку ICO перед уничтожением объекта.
+- [`image\lodepng_info_cleanup`](../../docs/core_catalog/bindings/image.lm2#L78960)
+- [`image\lodepng_state_cleanup`](../../docs/core_catalog/bindings/image.lm2#L79088)
+- [`image\njDone`](../../docs/core_catalog/bindings/image.lm2#L79929)
+- [`image\spng_ctx_free`](../../docs/core_catalog/bindings/image.lm2#L74723)
+- [`image\stb_include_free`](../../docs/core_catalog/bindings/image.lm2#L85372)
+- [`image\stb_leakcheck_calloc`](../../docs/core_catalog/bindings/image.lm2#L85103)
+- [`image\stb_leakcheck_dumpmem`](../../docs/core_catalog/bindings/image.lm2#L85113)
+- [`image\stb_leakcheck_free`](../../docs/core_catalog/bindings/image.lm2#L85382)
+- [`image\stb_leakcheck_malloc`](../../docs/core_catalog/bindings/image.lm2#L85089)
+- [`image\stb_leakcheck_realloc`](../../docs/core_catalog/bindings/image.lm2#L85062)
+- [`image\stbi_image_free`](../../docs/core_catalog/bindings/image.lm2#L85423)
 
 <a id="family-utilities-contexts"></a>
 ### Контексты и параметры
@@ -140,40 +140,40 @@ Examples:
 | `w`, `h`, `width`, `height`, `ihdr`, `plte`, `profile`, `profile_size`, `row_info`, `info` | Размеры и описания изображения, палитры, профиля и текущей строки. |
 | `name`, `loc`, `offs`, `size`, `where` | Имя, позиция и границы запрашиваемого или устанавливаемого элемента. |
 
-- [`image\bmp_create`](../../docs/core_catalog/bindings/image.lm2#L100870) — Инициализировать объект растрового изображения перед анализом.
-- [`image\ico_collection_create`](../../docs/core_catalog/bindings/image.lm2#L100902) — Инициализировать объект значка перед анализом.
-- [`image\lodepng_clear_icc`](../../docs/core_catalog/bindings/image.lm2#L100930)
-- [`image\lodepng_crc32`](../../docs/core_catalog/bindings/image.lm2#L100941)
-- [`image\lodepng_info_init`](../../docs/core_catalog/bindings/image.lm2#L100969)
-- [`image\lodepng_inspect`](../../docs/core_catalog/bindings/image.lm2#L100970)
-- [`image\lodepng_set_icc`](../../docs/core_catalog/bindings/image.lm2#L100980)
-- [`image\lodepng_state_init`](../../docs/core_catalog/bindings/image.lm2#L100983)
-- [`image\njGetHeight`](../../docs/core_catalog/bindings/image.lm2#L100995)
-- [`image\njGetImage`](../../docs/core_catalog/bindings/image.lm2#L100996)
-- [`image\njGetWidth`](../../docs/core_catalog/bindings/image.lm2#L100998)
-- [`image\njInit`](../../docs/core_catalog/bindings/image.lm2#L100999)
-- [`image\spng_ctx_new`](../../docs/core_catalog/bindings/image.lm2#L101043)
-- [`image\spng_ctx_new2`](../../docs/core_catalog/bindings/image.lm2#L101044)
-- [`image\spng_get_ihdr`](../../docs/core_catalog/bindings/image.lm2#L101063)
-- [`image\spng_get_image_limits`](../../docs/core_catalog/bindings/image.lm2#L101064)
-- [`image\spng_get_offs`](../../docs/core_catalog/bindings/image.lm2#L101065)
-- [`image\spng_get_option`](../../docs/core_catalog/bindings/image.lm2#L101066)
-- [`image\spng_get_plte`](../../docs/core_catalog/bindings/image.lm2#L101068)
-- [`image\spng_get_png_buffer`](../../docs/core_catalog/bindings/image.lm2#L101069)
-- [`image\spng_get_row_info`](../../docs/core_catalog/bindings/image.lm2#L101070)
-- [`image\spng_set_crc_action`](../../docs/core_catalog/bindings/image.lm2#L101082)
-- [`image\spng_set_ihdr`](../../docs/core_catalog/bindings/image.lm2#L101088)
-- [`image\spng_set_image_limits`](../../docs/core_catalog/bindings/image.lm2#L101089)
-- [`image\spng_set_offs`](../../docs/core_catalog/bindings/image.lm2#L101090)
-- [`image\spng_set_option`](../../docs/core_catalog/bindings/image.lm2#L101091)
-- [`image\spng_set_plte`](../../docs/core_catalog/bindings/image.lm2#L101093)
-- [`image\spng_set_png_buffer`](../../docs/core_catalog/bindings/image.lm2#L101094)
-- [`image\spng_set_png_file`](../../docs/core_catalog/bindings/image.lm2#L101095)
-- [`image\spng_set_png_stream`](../../docs/core_catalog/bindings/image.lm2#L101096)
-- [`image\spng_version_string`](../../docs/core_catalog/bindings/image.lm2#L101105)
-- [`image\stb_c_lexer_get_location`](../../docs/core_catalog/bindings/image.lm2#L101106)
-- [`image\stb_c_lexer_get_token`](../../docs/core_catalog/bindings/image.lm2#L101107)
-- [`image\stb_c_lexer_init`](../../docs/core_catalog/bindings/image.lm2#L101108)
+- [`image\bmp_create`](../../docs/core_catalog/bindings/image.lm2#L74036) — Инициализировать объект растрового изображения перед анализом.
+- [`image\ico_collection_create`](../../docs/core_catalog/bindings/image.lm2#L74057) — Инициализировать объект значка перед анализом.
+- [`image\lodepng_clear_icc`](../../docs/core_catalog/bindings/image.lm2#L78920)
+- [`image\lodepng_crc32`](../../docs/core_catalog/bindings/image.lm2#L78751)
+- [`image\lodepng_info_init`](../../docs/core_catalog/bindings/image.lm2#L78965)
+- [`image\lodepng_inspect`](../../docs/core_catalog/bindings/image.lm2#L78499)
+- [`image\lodepng_set_icc`](../../docs/core_catalog/bindings/image.lm2#L78465)
+- [`image\lodepng_state_init`](../../docs/core_catalog/bindings/image.lm2#L79093)
+- [`image\njGetHeight`](../../docs/core_catalog/bindings/image.lm2#L79934)
+- [`image\njGetImage`](../../docs/core_catalog/bindings/image.lm2#L79939)
+- [`image\njGetWidth`](../../docs/core_catalog/bindings/image.lm2#L79949)
+- [`image\njInit`](../../docs/core_catalog/bindings/image.lm2#L79954)
+- [`image\spng_ctx_new`](../../docs/core_catalog/bindings/image.lm2#L74443)
+- [`image\spng_ctx_new2`](../../docs/core_catalog/bindings/image.lm2#L74467)
+- [`image\spng_get_ihdr`](../../docs/core_catalog/bindings/image.lm2#L74897)
+- [`image\spng_get_image_limits`](../../docs/core_catalog/bindings/image.lm2#L75068)
+- [`image\spng_get_offs`](../../docs/core_catalog/bindings/image.lm2#L74925)
+- [`image\spng_get_option`](../../docs/core_catalog/bindings/image.lm2#L74532)
+- [`image\spng_get_plte`](../../docs/core_catalog/bindings/image.lm2#L74957)
+- [`image\spng_get_png_buffer`](../../docs/core_catalog/bindings/image.lm2#L74914)
+- [`image\spng_get_row_info`](../../docs/core_catalog/bindings/image.lm2#L74984)
+- [`image\spng_set_crc_action`](../../docs/core_catalog/bindings/image.lm2#L74480)
+- [`image\spng_set_ihdr`](../../docs/core_catalog/bindings/image.lm2#L74902)
+- [`image\spng_set_image_limits`](../../docs/core_catalog/bindings/image.lm2#L74690)
+- [`image\spng_set_offs`](../../docs/core_catalog/bindings/image.lm2#L74930)
+- [`image\spng_set_option`](../../docs/core_catalog/bindings/image.lm2#L74519)
+- [`image\spng_set_plte`](../../docs/core_catalog/bindings/image.lm2#L74962)
+- [`image\spng_set_png_buffer`](../../docs/core_catalog/bindings/image.lm2#L74545)
+- [`image\spng_set_png_file`](../../docs/core_catalog/bindings/image.lm2#L74832)
+- [`image\spng_set_png_stream`](../../docs/core_catalog/bindings/image.lm2#L74506)
+- [`image\spng_version_string`](../../docs/core_catalog/bindings/image.lm2#L74712)
+- [`image\stb_c_lexer_get_location`](../../docs/core_catalog/bindings/image.lm2#L85316)
+- [`image\stb_c_lexer_get_token`](../../docs/core_catalog/bindings/image.lm2#L85304)
+- [`image\stb_c_lexer_init`](../../docs/core_catalog/bindings/image.lm2#L84963)
 
 <a id="example-capi_ce856e10ad48ded1"></a>
 #### Пример: `image\njGetWidth`
@@ -211,9 +211,9 @@ Examples:
 | `inject`, `path_to_includes`, `filename_for_line_directive` | Вставляемый текст, каталог включаемых файлов и имя исходника для директив строк. |
 | `error` | Буфер сообщения об ошибке. |
 
-- [`image\stb_include_file`](../../docs/core_catalog/bindings/image.lm2#L101115)
-- [`image\stb_include_string`](../../docs/core_catalog/bindings/image.lm2#L101117)
-- [`image\stb_include_strings`](../../docs/core_catalog/bindings/image.lm2#L101118)
+- [`image\stb_include_file`](../../docs/core_catalog/bindings/image.lm2#L84992)
+- [`image\stb_include_string`](../../docs/core_catalog/bindings/image.lm2#L84978)
+- [`image\stb_include_strings`](../../docs/core_catalog/bindings/image.lm2#L84606)
 
 <a id="family-utilities-info"></a>
 ### Формат изображения и выбор значка
@@ -226,23 +226,23 @@ Examples:
 | `x`, `y`, `comp` | Выходные ширина, высота и число каналов при чтении сведений об изображении. |
 | `ico`, `width`, `height` | Контейнер значков и требуемый размер для выбора подходящего изображения. |
 
-- [`image\ico_find`](../../docs/core_catalog/bindings/image.lm2#L100904) — Найти наиболее подходящий BMP в коллекции ICO.
-- [`image\stbi_info`](../../docs/core_catalog/bindings/image.lm2#L101149)
-- [`image\stbi_info2`](../../docs/core_catalog/bindings/image.lm2#L101150)
-- [`image\stbi_info2_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L101151)
-- [`image\stbi_info2_from_file`](../../docs/core_catalog/bindings/image.lm2#L101152)
-- [`image\stbi_info2_from_memory`](../../docs/core_catalog/bindings/image.lm2#L101153)
-- [`image\stbi_info_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L101154)
-- [`image\stbi_info_from_file`](../../docs/core_catalog/bindings/image.lm2#L101155)
-- [`image\stbi_info_from_memory`](../../docs/core_catalog/bindings/image.lm2#L101156)
-- [`image\stbi_is_16_bit`](../../docs/core_catalog/bindings/image.lm2#L101157)
-- [`image\stbi_is_16_bit_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L101158)
-- [`image\stbi_is_16_bit_from_file`](../../docs/core_catalog/bindings/image.lm2#L101159)
-- [`image\stbi_is_16_bit_from_memory`](../../docs/core_catalog/bindings/image.lm2#L101160)
-- [`image\stbi_is_hdr`](../../docs/core_catalog/bindings/image.lm2#L101161)
-- [`image\stbi_is_hdr_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L101162)
-- [`image\stbi_is_hdr_from_file`](../../docs/core_catalog/bindings/image.lm2#L101163)
-- [`image\stbi_is_hdr_from_memory`](../../docs/core_catalog/bindings/image.lm2#L101164)
+- [`image\ico_find`](../../docs/core_catalog/bindings/image.lm2#L73997) — Найти наиболее подходящий BMP в коллекции ICO.
+- [`image\stbi_info`](../../docs/core_catalog/bindings/image.lm2#L85279)
+- [`image\stbi_info2`](../../docs/core_catalog/bindings/image.lm2#L85256)
+- [`image\stbi_info2_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L85167)
+- [`image\stbi_info2_from_file`](../../docs/core_catalog/bindings/image.lm2#L85223)
+- [`image\stbi_info2_from_memory`](../../docs/core_catalog/bindings/image.lm2#L83893)
+- [`image\stbi_info_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L85191)
+- [`image\stbi_info_from_file`](../../docs/core_catalog/bindings/image.lm2#L85246)
+- [`image\stbi_info_from_memory`](../../docs/core_catalog/bindings/image.lm2#L84546)
+- [`image\stbi_is_16_bit`](../../docs/core_catalog/bindings/image.lm2#L85261)
+- [`image\stbi_is_16_bit_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L85172)
+- [`image\stbi_is_16_bit_from_file`](../../docs/core_catalog/bindings/image.lm2#L85228)
+- [`image\stbi_is_16_bit_from_memory`](../../docs/core_catalog/bindings/image.lm2#L83898)
+- [`image\stbi_is_hdr`](../../docs/core_catalog/bindings/image.lm2#L85266)
+- [`image\stbi_is_hdr_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L85177)
+- [`image\stbi_is_hdr_from_file`](../../docs/core_catalog/bindings/image.lm2#L85233)
+- [`image\stbi_is_hdr_from_memory`](../../docs/core_catalog/bindings/image.lm2#L83903)
 
 <a id="example-capi_f7586062245cbde5"></a>
 #### Пример: `image\ico_find`
@@ -285,6 +285,6 @@ Examples:
 | --- | --- |
 | `n` | Число, из которого строится строка test_<n>. Результат лежит в общей памяти функции и заменяется следующим вызовом. |
 
-- [`image\strkey`](../../docs/core_catalog/bindings/image.lm2#L101280)
+- [`image\strkey`](../../docs/core_catalog/bindings/image.lm2#L83714)
 
 [Все группы операторов](../operators.ru.md) · [Изображения](image.ru.md)

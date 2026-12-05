@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/pdf_extra_pdfio.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\pdf](../bindings/document.lm2#L110520).
+Адаптеры: [document\pdf](../bindings/document.lm2#L99579).
 
 Версия: `1.6.6`.
 Записей: **223**; кандидатов вызова: **218**; scalar prototypes: **0**.

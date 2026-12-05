@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/knowledge_extra_liblbfgs.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [math\optimize](../bindings/math.lm2#L50353).
+Адаптеры: [math\optimize](../bindings/math.lm2#L44561).
 
 Версия: `1.10.0 snapshot`.
 Записей: **7**; кандидатов вызова: **5**; scalar prototypes: **0**.

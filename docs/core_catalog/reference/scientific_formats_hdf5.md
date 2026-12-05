@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/scientific_formats_hdf5.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\hdf5](../bindings/document.lm2#L50922) · [document\table](../bindings/document.lm2#L118303) · [image\hdf5](../bindings/image.lm2#L81933).
+Адаптеры: [document\hdf5](../bindings/document.lm2#L45841) · [document\table](../bindings/document.lm2#L106599) · [image\hdf5](../bindings/image.lm2#L73621).
 
 Версия: `2.3.0`.
 Записей: **1525**; кандидатов вызова: **1047**; scalar prototypes: **0**.

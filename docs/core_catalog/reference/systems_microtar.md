@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/systems_microtar.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [archive](../bindings/archive.lm2#L9047).
+Адаптеры: [archive](../bindings/archive.lm2#L8110).
 
 Версия: `v0.1.0`.
 Записей: **18**; кандидатов вызова: **14**; scalar prototypes: **0**.

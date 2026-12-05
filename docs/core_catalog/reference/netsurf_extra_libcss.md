@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/netsurf_extra_libcss.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\css](../bindings/document.lm2#L32177).
+Адаптеры: [document\css](../bindings/document.lm2#L29000).
 
 Версия: `0.9.2`.
 Записей: **215**; кандидатов вызова: **162**; scalar prototypes: **0**.

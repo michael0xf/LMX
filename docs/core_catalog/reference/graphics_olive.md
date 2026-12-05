@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/graphics_olive.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image](../bindings/image.lm2#L89024).
+Адаптеры: [image](../bindings/image.lm2#L80035).
 
 Версия: `e2a3edb585ea`.
 Записей: **34**; кандидатов вызова: **23**; scalar prototypes: **0**.

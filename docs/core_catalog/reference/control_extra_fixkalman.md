@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/control_extra_fixkalman.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [math\filter](../bindings/math.lm2#L1496).
+Адаптеры: [math\filter](../bindings/math.lm2#L1302).
 
 Версия: `snapshot fda184f12e42`.
 Записей: **31**; кандидатов вызова: **31**; scalar prototypes: **0**.

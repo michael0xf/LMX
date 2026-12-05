@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/archives_zstd.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [archive](../bindings/archive.lm2#L15366).
+Адаптеры: [archive](../bindings/archive.lm2#L13821).
 
 Версия: `v1.6.0`.
 Записей: **197**; кандидатов вызова: **186**; scalar prototypes: **18**.

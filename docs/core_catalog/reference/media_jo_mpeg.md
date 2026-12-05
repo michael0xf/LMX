@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/media_jo_mpeg.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [video](../bindings/video.lm2#L2588).
+Адаптеры: [video](../bindings/video.lm2#L2345).
 
 Версия: `1.03 (2024-08-15)`.
 Записей: **4**; кандидатов вызова: **1**; scalar prototypes: **0**.

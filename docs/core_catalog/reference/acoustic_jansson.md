@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/acoustic_jansson.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\json](../bindings/document.lm2#L76936).
+Адаптеры: [document\json](../bindings/document.lm2#L69502).
 
 Версия: `2.15.1`.
 Записей: **125**; кандидатов вызова: **98**; scalar prototypes: **2**.

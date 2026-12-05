@@ -149,8 +149,7 @@ with `end: dataset`, and `[]: matrix` with `end: []`. A name supplied in its
 body is not a closing target. The closing line's level selects the open
 occurrence of that head.
 
-An explicit `end:` has its own purpose (the author's clarification of 2026-11-23,
-journal (historical repository reference `../../LMX_blog/2026-11-23.md#end-purpose`)): it closes a long function that
+An explicit `end:` has its own purpose: it closes a long function that
 does not end with `return` and, where it helps the reader, a long nested
 function even when its last statement is `return`. After a short function, or
 after a top-level function that ends with `return`, it is redundant.

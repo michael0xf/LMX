@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/systems_enet.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [net](../bindings/net.lm2#L10193).
+Адаптеры: [net](../bindings/net.lm2#L9234).
 
 Версия: `v1.3.18`.
 Записей: **111**; кандидатов вызова: **75**; scalar prototypes: **2**.

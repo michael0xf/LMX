@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/bundles_extra_cute_sound.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [audio](../bindings/audio.lm2#L1028).
+Адаптеры: [audio](../bindings/audio.lm2#L923).
 
 Версия: `3.00`.
 Записей: **142**; кандидатов вызова: **54**; scalar prototypes: **0**.

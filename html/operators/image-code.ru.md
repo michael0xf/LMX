@@ -10,8 +10,8 @@ QR-коды — библиотеки QR Code Generator и quirc.
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| QR Code Generator | [Справка](../../docs/core_catalog/bindings/extras_qrcodegen.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2099) | Генерация QR-кодов с рабочими буферами вызывающего и выбором компактного режима сегментов. |
-| quirc | [Справка](../../docs/core_catalog/bindings/extras_quirc.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2416) | Обнаружение и декодирование QR-кодов в полутоновых изображениях из буферов декодера quirc. |
+| QR Code Generator | [Справка](../../docs/core_catalog/bindings/extras_qrcodegen.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L1908) | Генерация QR-кодов с рабочими буферами вызывающего и выбором компактного режима сегментов. |
+| quirc | [Справка](../../docs/core_catalog/bindings/extras_quirc.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2199) | Обнаружение и декодирование QR-кодов в полутоновых изображениях из буферов декодера quirc. |
 
 ## Содержание
 
@@ -35,14 +35,14 @@ QR можно построить из текста, бинарных данны�
 | `qrcode`, `tempBuffer`, `dataAndTemp` | Массив результата и рабочая память кодера. Для qrcodegen размеры выбираются по максимальной разрешённой версии QR. |
 | `ecl`, `boostEcl`, `minVersion`, `maxVersion`, `mask` | Уровень исправления ошибок, разрешение его повышения, диапазон версий QR и маска модулей. |
 
-- [`image\code\qrcodegen_encodeBinary`](../../docs/core_catalog/bindings/image.lm2#L2646)
-- [`image\code\qrcodegen_encodeSegments`](../../docs/core_catalog/bindings/image.lm2#L2647)
-- [`image\code\qrcodegen_encodeSegmentsAdvanced`](../../docs/core_catalog/bindings/image.lm2#L2648)
-- [`image\code\qrcodegen_encodeText`](../../docs/core_catalog/bindings/image.lm2#L2649)
-- [`image\code\qrcodegen_makeAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L2654)
-- [`image\code\qrcodegen_makeBytes`](../../docs/core_catalog/bindings/image.lm2#L2655)
-- [`image\code\qrcodegen_makeEci`](../../docs/core_catalog/bindings/image.lm2#L2656)
-- [`image\code\qrcodegen_makeNumeric`](../../docs/core_catalog/bindings/image.lm2#L2657)
+- [`image\code\qrcodegen_encodeBinary`](../../docs/core_catalog/bindings/image.lm2#L1992)
+- [`image\code\qrcodegen_encodeSegments`](../../docs/core_catalog/bindings/image.lm2#L1974)
+- [`image\code\qrcodegen_encodeSegmentsAdvanced`](../../docs/core_catalog/bindings/image.lm2#L1959)
+- [`image\code\qrcodegen_encodeText`](../../docs/core_catalog/bindings/image.lm2#L2046)
+- [`image\code\qrcodegen_makeAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L2028)
+- [`image\code\qrcodegen_makeBytes`](../../docs/core_catalog/bindings/image.lm2#L2005)
+- [`image\code\qrcodegen_makeEci`](../../docs/core_catalog/bindings/image.lm2#L1915)
+- [`image\code\qrcodegen_makeNumeric`](../../docs/core_catalog/bindings/image.lm2#L2017)
 
 <a id="purpose-modules"></a>
 ## Модули и геометрия кода
@@ -59,10 +59,10 @@ QR можно построить из текста, бинарных данны�
 | `w`, `h` | Размеры изображения распознавателя. |
 | `mode`, `numChars` | Режим сегмента и число символов для расчёта размера. |
 
-- [`image\code\qrcodegen_calcSegmentBufferSize`](../../docs/core_catalog/bindings/image.lm2#L2645)
-- [`image\code\qrcodegen_getModule`](../../docs/core_catalog/bindings/image.lm2#L2650)
-- [`image\code\qrcodegen_getSize`](../../docs/core_catalog/bindings/image.lm2#L2651)
-- [`image\code\quirc_resize`](../../docs/core_catalog/bindings/image.lm2#L2666)
+- [`image\code\qrcodegen_calcSegmentBufferSize`](../../docs/core_catalog/bindings/image.lm2#L1927)
+- [`image\code\qrcodegen_getModule`](../../docs/core_catalog/bindings/image.lm2#L1940)
+- [`image\code\qrcodegen_getSize`](../../docs/core_catalog/bindings/image.lm2#L2057)
+- [`image\code\quirc_resize`](../../docs/core_catalog/bindings/image.lm2#L2207)
 
 <a id="purpose-configuration"></a>
 ## Данные и параметры
@@ -78,18 +78,18 @@ QR можно построить из текста, бинарных данны�
 | `text` | Проверяемый текст для выбора режима QR. |
 | `err` | Код ошибки, преобразуемый в сообщение. |
 
-- [`image\code\qrcodegen_isAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L2652)
-- [`image\code\qrcodegen_isNumeric`](../../docs/core_catalog/bindings/image.lm2#L2653)
-- [`image\code\quirc_begin`](../../docs/core_catalog/bindings/image.lm2#L2658)
-- [`image\code\quirc_count`](../../docs/core_catalog/bindings/image.lm2#L2659)
-- [`image\code\quirc_decode`](../../docs/core_catalog/bindings/image.lm2#L2660)
-- [`image\code\quirc_destroy`](../../docs/core_catalog/bindings/image.lm2#L2661)
-- [`image\code\quirc_end`](../../docs/core_catalog/bindings/image.lm2#L2662)
-- [`image\code\quirc_extract`](../../docs/core_catalog/bindings/image.lm2#L2663)
-- [`image\code\quirc_flip`](../../docs/core_catalog/bindings/image.lm2#L2664)
-- [`image\code\quirc_new`](../../docs/core_catalog/bindings/image.lm2#L2665)
-- [`image\code\quirc_strerror`](../../docs/core_catalog/bindings/image.lm2#L2667)
-- [`image\code\quirc_version`](../../docs/core_catalog/bindings/image.lm2#L2668)
+- [`image\code\qrcodegen_isAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L2068)
+- [`image\code\qrcodegen_isNumeric`](../../docs/core_catalog/bindings/image.lm2#L2073)
+- [`image\code\quirc_begin`](../../docs/core_catalog/bindings/image.lm2#L2300)
+- [`image\code\quirc_count`](../../docs/core_catalog/bindings/image.lm2#L2278)
+- [`image\code\quirc_decode`](../../docs/core_catalog/bindings/image.lm2#L2268)
+- [`image\code\quirc_destroy`](../../docs/core_catalog/bindings/image.lm2#L2283)
+- [`image\code\quirc_end`](../../docs/core_catalog/bindings/image.lm2#L2288)
+- [`image\code\quirc_extract`](../../docs/core_catalog/bindings/image.lm2#L2220)
+- [`image\code\quirc_flip`](../../docs/core_catalog/bindings/image.lm2#L2257)
+- [`image\code\quirc_new`](../../docs/core_catalog/bindings/image.lm2#L2230)
+- [`image\code\quirc_strerror`](../../docs/core_catalog/bindings/image.lm2#L2246)
+- [`image\code\quirc_version`](../../docs/core_catalog/bindings/image.lm2#L2235)
 
 <a id="example-capi_4768e115539dce6b"></a>
 ### Пример: `image\code\qrcodegen_isNumeric`

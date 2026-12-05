@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/bundles_extra_cute_c2.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [geo\collision](../bindings/geo.lm2#L7).
+Адаптеры: [geo\collision](../bindings/geo.lm2#L4).
 
 Версия: `1.10`.
 Записей: **116**; кандидатов вызова: **81**; scalar prototypes: **0**.

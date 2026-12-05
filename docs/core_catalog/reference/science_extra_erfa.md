@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/science_extra_erfa.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [astro](../bindings/astro.lm2#L8).
+Адаптеры: [astro](../bindings/astro.lm2#L5).
 
 Версия: `2.0.1`.
 Записей: **259**; кандидатов вызова: **254**; scalar prototypes: **48**.

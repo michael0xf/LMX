@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/media_miniaudio.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [audio](../bindings/audio.lm2#L48473).
+Адаптеры: [audio](../bindings/audio.lm2#L43170).
 
 Версия: `0.11.26`.
 Записей: **3775**; кандидатов вызова: **934**; scalar prototypes: **0**.

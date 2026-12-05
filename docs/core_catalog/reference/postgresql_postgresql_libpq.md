@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/postgresql_postgresql_libpq.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [db\sql](../bindings/db.lm2#L27009).
+Адаптеры: [db\sql](../bindings/db.lm2#L24309).
 
 Версия: `18.7`.
 Записей: **203**; кандидатов вызова: **193**; scalar prototypes: **6**.

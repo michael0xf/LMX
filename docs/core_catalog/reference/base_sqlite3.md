@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/base_sqlite3.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [db\sql](../bindings/db.lm2#L30562).
+Адаптеры: [db\sql](../bindings/db.lm2#L27482).
 
 Версия: `3.54.1`.
 Записей: **477**; кандидатов вызова: **367**; scalar prototypes: **14**.

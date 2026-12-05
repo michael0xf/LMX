@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/media_minih264.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [video](../bindings/video.lm2#L2619).
+Адаптеры: [video](../bindings/video.lm2#L2374).
 
 Версия: `207dee34b6996cc51570ca3b92f2f98c76176749`.
 Записей: **288**; кандидатов вызова: **4**; scalar prototypes: **0**.

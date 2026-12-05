@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/graphics_nanojpeg.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image](../bindings/image.lm2#L88885).
+Адаптеры: [image](../bindings/image.lm2#L79912).
 
 Версия: `1.3.6 (2026-11-03), SVN r21`.
 Записей: **40**; кандидатов вызова: **8**; scalar prototypes: **0**.

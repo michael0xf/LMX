@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/network_extra_mdns.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [net\discovery](../bindings/net.lm2#L5639).
+Адаптеры: [net\discovery](../bindings/net.lm2#L5093).
 
 Версия: `snapshot a569c4759bd4`.
 Записей: **51**; кандидатов вызова: **44**; scalar prototypes: **0**.

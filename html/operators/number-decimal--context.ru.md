@@ -12,8 +12,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| decNumber | [Справка](../../docs/core_catalog/bindings/base_decnumber.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/number.lm2#L5575) | Десятичная арифметика с явными контекстами точности, округления и состояния. |
-| mpdecimal | [Справка](../../docs/core_catalog/bindings/base_mpdecimal.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/number.lm2#L10031) | Десятичная арифметика произвольной точности с явными контекстами округления и состояния. |
+| decNumber | [Справка](../../docs/core_catalog/bindings/base_decnumber.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/number.lm2#L5005) | Десятичная арифметика с явными контекстами точности, округления и состояния. |
+| mpdecimal | [Справка](../../docs/core_catalog/bindings/base_mpdecimal.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/number.lm2#L8901) | Десятичная арифметика произвольной точности с явными контекстами округления и состояния. |
 
 <a id="purpose-context"></a>
 ## Контексты, память и диагностика
@@ -27,13 +27,13 @@
 | `arg1` | В `decContext*` — изменяемый/читаемый контекст. В `TestSavedStatus` — ранее сохранённые флаги. |
 | `arg2`, `arg3` | Маска/сохраняемые флаги; `RestoreStatus` получает значение в `arg2` и маску в `arg3`. У `Default` `arg2` выбирает стандартный набор настроек. |
 
-- [`number\decimal\decContextZeroStatus`](../../docs/core_catalog/bindings/number.lm2#L16096)
-- [`number\decimal\decContextClearStatus`](../../docs/core_catalog/bindings/number.lm2#L16081)
-- [`number\decimal\decContextDefault`](../../docs/core_catalog/bindings/number.lm2#L16082)
-- [`number\decimal\decContextRestoreStatus`](../../docs/core_catalog/bindings/number.lm2#L16085)
-- [`number\decimal\decContextSaveStatus`](../../docs/core_catalog/bindings/number.lm2#L16086)
-- [`number\decimal\decContextTestSavedStatus`](../../docs/core_catalog/bindings/number.lm2#L16094)
-- [`number\decimal\decContextTestStatus`](../../docs/core_catalog/bindings/number.lm2#L16095)
+- [`number\decimal\decContextZeroStatus`](../../docs/core_catalog/bindings/number.lm2#L6495)
+- [`number\decimal\decContextClearStatus`](../../docs/core_catalog/bindings/number.lm2#L5100)
+- [`number\decimal\decContextDefault`](../../docs/core_catalog/bindings/number.lm2#L5012)
+- [`number\decimal\decContextRestoreStatus`](../../docs/core_catalog/bindings/number.lm2#L5133)
+- [`number\decimal\decContextSaveStatus`](../../docs/core_catalog/bindings/number.lm2#L5105)
+- [`number\decimal\decContextTestSavedStatus`](../../docs/core_catalog/bindings/number.lm2#L6610)
+- [`number\decimal\decContextTestStatus`](../../docs/core_catalog/bindings/number.lm2#L5120)
 
 <a id="example-capi_29b390a260c00729"></a>
 #### Пример: `number\decimal\decContextTestSavedStatus`
@@ -68,12 +68,12 @@ Examples:
 
 **Аргументы:** `arg1`, `arg2` — В `Copy*`: `arg1` — назначение, `arg2` — источник. `Digits`/`Radix` читают `arg1`; `Version` вызывается без аргументов и возвращает строку версии.
 
-- [`number\decimal\decDoubleCopy`](../../docs/core_catalog/bindings/number.lm2#L16107)
-- [`number\decimal\decDoubleCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L16108)
-- [`number\decimal\decDoubleCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L16109)
-- [`number\decimal\decDoubleDigits`](../../docs/core_catalog/bindings/number.lm2#L16111)
-- [`number\decimal\decDoubleRadix`](../../docs/core_catalog/bindings/number.lm2#L16152)
-- [`number\decimal\decDoubleVersion`](../../docs/core_catalog/bindings/number.lm2#L16175)
+- [`number\decimal\decDoubleCopy`](../../docs/core_catalog/bindings/number.lm2#L6346)
+- [`number\decimal\decDoubleCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L6351)
+- [`number\decimal\decDoubleCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L6356)
+- [`number\decimal\decDoubleDigits`](../../docs/core_catalog/bindings/number.lm2#L6120)
+- [`number\decimal\decDoubleRadix`](../../docs/core_catalog/bindings/number.lm2#L6200)
+- [`number\decimal\decDoubleVersion`](../../docs/core_catalog/bindings/number.lm2#L6084)
 
 
 <a id="family-precision"></a>
@@ -87,49 +87,49 @@ Examples:
 | `prec`, `ctx` | Точность в десятичных цифрах и контекст с округлением, пределами экспоненты и флагами состояния. |
 | `status` | Место для флагов результата у quiet-форм `mpd_q*`; обычные формы обновляют состояние контекста. |
 
-- [`number\decimal\decNumberCopy`](../../docs/core_catalog/bindings/number.lm2#L16187)
-- [`number\decimal\decNumberCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L16188)
-- [`number\decimal\decNumberCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L16189)
-- [`number\decimal\decNumberVersion`](../../docs/core_catalog/bindings/number.lm2#L16237)
-- [`number\decimal\alloc`](../../docs/core_catalog/bindings/number.lm2#L16056)
-- [`number\decimal\basiccontext`](../../docs/core_catalog/bindings/number.lm2#L16060)
-- [`number\decimal\calloc`](../../docs/core_catalog/bindings/number.lm2#L16061)
-- [`number\decimal\callocfunc_em`](../../docs/core_catalog/bindings/number.lm2#L16062)
-- [`number\decimal\clear_flags`](../../docs/core_catalog/bindings/number.lm2#L16068)
-- [`number\decimal\copy`](../../docs/core_catalog/bindings/number.lm2#L16076)
-- [`number\decimal\copy_abs`](../../docs/core_catalog/bindings/number.lm2#L16077)
-- [`number\decimal\copy_flags`](../../docs/core_catalog/bindings/number.lm2#L16078)
-- [`number\decimal\copy_negate`](../../docs/core_catalog/bindings/number.lm2#L16079)
-- [`number\decimal\defaultcontext`](../../docs/core_catalog/bindings/number.lm2#L16361)
-- [`number\decimal\del`](../../docs/core_catalog/bindings/number.lm2#L16362)
-- [`number\decimal\dflt_traphandler`](../../docs/core_catalog/bindings/number.lm2#L16363)
-- [`number\decimal\etiny`](../../docs/core_catalog/bindings/number.lm2#L16374)
-- [`number\decimal\etop`](../../docs/core_catalog/bindings/number.lm2#L16375)
-- [`number\decimal\init`](../../docs/core_catalog/bindings/number.lm2#L16403)
-- [`number\decimal\lsd`](../../docs/core_catalog/bindings/number.lm2#L16434)
-- [`number\decimal\msd`](../../docs/core_catalog/bindings/number.lm2#L16445)
-- [`number\decimal\msword`](../../docs/core_catalog/bindings/number.lm2#L16446)
-- [`number\decimal\new`](../../docs/core_catalog/bindings/number.lm2#L16454)
-- [`number\decimal\qcopy`](../../docs/core_catalog/bindings/number.lm2#L16480)
-- [`number\decimal\qcopy_abs`](../../docs/core_catalog/bindings/number.lm2#L16481)
-- [`number\decimal\qcopy_cxx`](../../docs/core_catalog/bindings/number.lm2#L16482)
-- [`number\decimal\qcopy_negate`](../../docs/core_catalog/bindings/number.lm2#L16483)
-- [`number\decimal\qcopy_sign`](../../docs/core_catalog/bindings/number.lm2#L16484)
-- [`number\decimal\qncopy`](../../docs/core_catalog/bindings/number.lm2#L16529)
-- [`number\decimal\qnew`](../../docs/core_catalog/bindings/number.lm2#L16530)
-- [`number\decimal\qnew_size`](../../docs/core_catalog/bindings/number.lm2#L16531)
-- [`number\decimal\qresize`](../../docs/core_catalog/bindings/number.lm2#L16545)
-- [`number\decimal\qresize_zero`](../../docs/core_catalog/bindings/number.lm2#L16546)
-- [`number\decimal\radix`](../../docs/core_catalog/bindings/number.lm2#L16591)
-- [`number\decimal\realloc`](../../docs/core_catalog/bindings/number.lm2#L16592)
-- [`number\decimal\resize`](../../docs/core_catalog/bindings/number.lm2#L16597)
-- [`number\decimal\resize_zero`](../../docs/core_catalog/bindings/number.lm2#L16598)
-- [`number\decimal\sh_alloc`](../../docs/core_catalog/bindings/number.lm2#L16628)
-- [`number\decimal\sizeinbase`](../../docs/core_catalog/bindings/number.lm2#L16635)
-- [`number\decimal\trail_zeros`](../../docs/core_catalog/bindings/number.lm2#L16655)
-- [`number\decimal\validate_lconv`](../../docs/core_catalog/bindings/number.lm2#L16658)
-- [`number\decimal\version`](../../docs/core_catalog/bindings/number.lm2#L16659)
-- [`number\decimal\word_digits`](../../docs/core_catalog/bindings/number.lm2#L16660)
+- [`number\decimal\decNumberCopy`](../../docs/core_catalog/bindings/number.lm2#L6371)
+- [`number\decimal\decNumberCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L6376)
+- [`number\decimal\decNumberCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L6381)
+- [`number\decimal\decNumberVersion`](../../docs/core_catalog/bindings/number.lm2#L6089)
+- [`number\decimal\alloc`](../../docs/core_catalog/bindings/number.lm2#L11396)
+- [`number\decimal\basiccontext`](../../docs/core_catalog/bindings/number.lm2#L10627)
+- [`number\decimal\calloc`](../../docs/core_catalog/bindings/number.lm2#L11401)
+- [`number\decimal\callocfunc_em`](../../docs/core_catalog/bindings/number.lm2#L11406)
+- [`number\decimal\clear_flags`](../../docs/core_catalog/bindings/number.lm2#L10918)
+- [`number\decimal\copy`](../../docs/core_catalog/bindings/number.lm2#L11175)
+- [`number\decimal\copy_abs`](../../docs/core_catalog/bindings/number.lm2#L11180)
+- [`number\decimal\copy_flags`](../../docs/core_catalog/bindings/number.lm2#L10999)
+- [`number\decimal\copy_negate`](../../docs/core_catalog/bindings/number.lm2#L11185)
+- [`number\decimal\defaultcontext`](../../docs/core_catalog/bindings/number.lm2#L10632)
+- [`number\decimal\del`](../../docs/core_catalog/bindings/number.lm2#L10712)
+- [`number\decimal\dflt_traphandler`](../../docs/core_catalog/bindings/number.lm2#L10617)
+- [`number\decimal\etiny`](../../docs/core_catalog/bindings/number.lm2#L10637)
+- [`number\decimal\etop`](../../docs/core_catalog/bindings/number.lm2#L10642)
+- [`number\decimal\init`](../../docs/core_catalog/bindings/number.lm2#L9196)
+- [`number\decimal\lsd`](../../docs/core_catalog/bindings/number.lm2#L11374)
+- [`number\decimal\msd`](../../docs/core_catalog/bindings/number.lm2#L11379)
+- [`number\decimal\msword`](../../docs/core_catalog/bindings/number.lm2#L10827)
+- [`number\decimal\new`](../../docs/core_catalog/bindings/number.lm2#L10692)
+- [`number\decimal\qcopy`](../../docs/core_catalog/bindings/number.lm2#L9809)
+- [`number\decimal\qcopy_abs`](../../docs/core_catalog/bindings/number.lm2#L9814)
+- [`number\decimal\qcopy_cxx`](../../docs/core_catalog/bindings/number.lm2#L11004)
+- [`number\decimal\qcopy_negate`](../../docs/core_catalog/bindings/number.lm2#L9819)
+- [`number\decimal\qcopy_sign`](../../docs/core_catalog/bindings/number.lm2#L9888)
+- [`number\decimal\qncopy`](../../docs/core_catalog/bindings/number.lm2#L10528)
+- [`number\decimal\qnew`](../../docs/core_catalog/bindings/number.lm2#L10502)
+- [`number\decimal\qnew_size`](../../docs/core_catalog/bindings/number.lm2#L11359)
+- [`number\decimal\qresize`](../../docs/core_catalog/bindings/number.lm2#L9270)
+- [`number\decimal\qresize_zero`](../../docs/core_catalog/bindings/number.lm2#L9275)
+- [`number\decimal\radix`](../../docs/core_catalog/bindings/number.lm2#L10507)
+- [`number\decimal\realloc`](../../docs/core_catalog/bindings/number.lm2#L8980)
+- [`number\decimal\resize`](../../docs/core_catalog/bindings/number.lm2#L9252)
+- [`number\decimal\resize_zero`](../../docs/core_catalog/bindings/number.lm2#L9257)
+- [`number\decimal\sh_alloc`](../../docs/core_catalog/bindings/number.lm2#L11418)
+- [`number\decimal\sizeinbase`](../../docs/core_catalog/bindings/number.lm2#L10335)
+- [`number\decimal\trail_zeros`](../../docs/core_catalog/bindings/number.lm2#L10842)
+- [`number\decimal\validate_lconv`](../../docs/core_catalog/bindings/number.lm2#L11318)
+- [`number\decimal\version`](../../docs/core_catalog/bindings/number.lm2#L10512)
+- [`number\decimal\word_digits`](../../docs/core_catalog/bindings/number.lm2#L11384)
 
 <a id="example-capi_f065b1982630f0cd"></a>
 #### Пример: `number\decimal\radix`
@@ -157,12 +157,12 @@ Examples:
 
 **Аргументы:** `arg1`, `arg2` — В `Copy*`: `arg1` — назначение, `arg2` — источник. `Digits`/`Radix` читают `arg1`; `Version` вызывается без аргументов и возвращает строку версии.
 
-- [`number\decimal\decQuadCopy`](../../docs/core_catalog/bindings/number.lm2#L16252)
-- [`number\decimal\decQuadCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L16253)
-- [`number\decimal\decQuadCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L16254)
-- [`number\decimal\decQuadDigits`](../../docs/core_catalog/bindings/number.lm2#L16256)
-- [`number\decimal\decQuadRadix`](../../docs/core_catalog/bindings/number.lm2#L16296)
-- [`number\decimal\decQuadVersion`](../../docs/core_catalog/bindings/number.lm2#L16318)
+- [`number\decimal\decQuadCopy`](../../docs/core_catalog/bindings/number.lm2#L6391)
+- [`number\decimal\decQuadCopyAbs`](../../docs/core_catalog/bindings/number.lm2#L6396)
+- [`number\decimal\decQuadCopyNegate`](../../docs/core_catalog/bindings/number.lm2#L6401)
+- [`number\decimal\decQuadDigits`](../../docs/core_catalog/bindings/number.lm2#L6230)
+- [`number\decimal\decQuadRadix`](../../docs/core_catalog/bindings/number.lm2#L6310)
+- [`number\decimal\decQuadVersion`](../../docs/core_catalog/bindings/number.lm2#L6094)
 
 
 <a id="family-decimal32"></a>
@@ -170,8 +170,8 @@ Examples:
 
 **Аргументы:** `arg1` — В `Copy*`: `arg1` — назначение, `arg2` — источник. `Digits`/`Radix` читают `arg1`; `Version` вызывается без аргументов и возвращает строку версии.
 
-- [`number\decimal\decSingleRadix`](../../docs/core_catalog/bindings/number.lm2#L16329)
-- [`number\decimal\decSingleVersion`](../../docs/core_catalog/bindings/number.lm2#L16338)
+- [`number\decimal\decSingleRadix`](../../docs/core_catalog/bindings/number.lm2#L6325)
+- [`number\decimal\decSingleVersion`](../../docs/core_catalog/bindings/number.lm2#L6099)
 
 
 [Все группы операторов](../operators.ru.md) · [Десятичная арифметика](number-decimal.ru.md)

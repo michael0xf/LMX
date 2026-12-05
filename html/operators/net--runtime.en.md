@@ -12,9 +12,9 @@ A network loop needs buffers, queues, timers and error information. These operat
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| cute_net | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lmx) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L4772) | Client/server packet transport, endpoint values and connection tokens. |
-| lwIP | [Help](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L22088) | Lightweight IP/TCP/UDP stack with explicit host port and allocator configuration. |
-| ENet | [Help](../../docs/core_catalog/bindings/systems_enet.help.lmx) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L10193) | Reliable packet delivery over UDP and connection management. |
+| cute_net | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lmx) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L4310) | Client/server packet transport, endpoint values and connection tokens. |
+| lwIP | [Help](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L19968) | Lightweight IP/TCP/UDP stack with explicit host port and allocator configuration. |
+| ENet | [Help](../../docs/core_catalog/bindings/systems_enet.help.lmx) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L9234) | Reliable packet delivery over UDP and connection management. |
 
 <a id="purpose-runtime"></a>
 ## Buffers, timers and system services
@@ -25,12 +25,12 @@ Error codes and text describe operation outcomes; capability information helps s
 
 `details`, `result`, `err` — Details supplies a Cute Net failure message; is_error tests result. Err is a lwIP code to convert to errno or text. Success and the ENet version query take no arguments.
 
-- [`net\cn_error_failure`](../../docs/core_catalog/bindings/net.lm2#L42097)
-- [`net\cn_error_success`](../../docs/core_catalog/bindings/net.lm2#L42098)
-- [`net\cn_is_error`](../../docs/core_catalog/bindings/net.lm2#L42100)
-- [`net\enet_linked_version`](../../docs/core_catalog/bindings/net.lm2#L42301) — Gives the linked version of the ENet library.
-- [`net\err_to_errno`](../../docs/core_catalog/bindings/net.lm2#L42353)
-- [`net\lwip_strerr`](../../docs/core_catalog/bindings/net.lm2#L42484)
+- [`net\cn_error_failure`](../../docs/core_catalog/bindings/net.lm2#L4654)
+- [`net\cn_error_success`](../../docs/core_catalog/bindings/net.lm2#L4521)
+- [`net\cn_is_error`](../../docs/core_catalog/bindings/net.lm2#L4558)
+- [`net\enet_linked_version`](../../docs/core_catalog/bindings/net.lm2#L9637) — Gives the linked version of the ENet library.
+- [`net\err_to_errno`](../../docs/core_catalog/bindings/net.lm2#L22615)
+- [`net\lwip_strerr`](../../docs/core_catalog/bindings/net.lm2#L22620)
 
 ### State preparation and reset
 
@@ -44,43 +44,43 @@ Creation and initialization prepare working state; reset returns it to the start
 | `proto`, `name`, `sys` | Proto/sys holds the counters to print; name labels the protocol group. |
 | `sem`, `mutex`, `count`, `timeout`, `ms`, `pval` | Sem/mutex is a synchronization object; count sets the initial semaphore state. Timeout and ms are milliseconds; zero timeout waits indefinitely. Unprotect restores pval returned by protect. |
 
-- [`net\enet_deinitialize`](../../docs/core_catalog/bindings/net.lm2#L42283) — Shuts down ENet globally.
-- [`net\enet_initialize`](../../docs/core_catalog/bindings/net.lm2#L42299)
-- [`net\enet_initialize_with_callbacks`](../../docs/core_catalog/bindings/net.lm2#L42300)
-- [`net\lwip_fuzz_rand`](../../docs/core_catalog/bindings/net.lm2#L42451)
-- [`net\lwip_if_indextoname`](../../docs/core_catalog/bindings/net.lm2#L42460)
-- [`net\lwip_if_nametoindex`](../../docs/core_catalog/bindings/net.lm2#L42461)
-- [`net\lwip_init`](../../docs/core_catalog/bindings/net.lm2#L42464)
-- [`net\lwip_itoa`](../../docs/core_catalog/bindings/net.lm2#L42466)
-- [`net\lwip_strnistr`](../../docs/core_catalog/bindings/net.lm2#L42487)
-- [`net\lwip_strnstr`](../../docs/core_catalog/bindings/net.lm2#L42488)
-- [`net\netbuf_chain`](../../docs/core_catalog/bindings/net.lm2#L42550)
-- [`net\netbuf_data`](../../docs/core_catalog/bindings/net.lm2#L42551)
-- [`net\netbuf_delete`](../../docs/core_catalog/bindings/net.lm2#L42552)
-- [`net\netbuf_first`](../../docs/core_catalog/bindings/net.lm2#L42553)
-- [`net\netbuf_new`](../../docs/core_catalog/bindings/net.lm2#L42555)
-- [`net\netbuf_next`](../../docs/core_catalog/bindings/net.lm2#L42556)
-- [`net\netbuf_ref`](../../docs/core_catalog/bindings/net.lm2#L42557)
-- [`net\stats_display`](../../docs/core_catalog/bindings/net.lm2#L42716)
-- [`net\stats_display_proto`](../../docs/core_catalog/bindings/net.lm2#L42720)
-- [`net\stats_display_sys`](../../docs/core_catalog/bindings/net.lm2#L42721)
-- [`net\stats_init`](../../docs/core_catalog/bindings/net.lm2#L42722)
-- [`net\sys_arch_protect`](../../docs/core_catalog/bindings/net.lm2#L42727)
-- [`net\sys_arch_sem_wait`](../../docs/core_catalog/bindings/net.lm2#L42728) — Blocks the thread while waiting for the semaphore to be signaled.
-- [`net\sys_arch_unprotect`](../../docs/core_catalog/bindings/net.lm2#L42729)
-- [`net\sys_init`](../../docs/core_catalog/bindings/net.lm2#L42731) — sys_init() must be called before anything else.
-- [`net\sys_jiffies`](../../docs/core_catalog/bindings/net.lm2#L42732) — Ticks/jiffies since power up.
-- [`net\sys_msleep`](../../docs/core_catalog/bindings/net.lm2#L42740) — Sleep for specified number of ms
-- [`net\sys_mutex_lock`](../../docs/core_catalog/bindings/net.lm2#L42742) — Blocks the thread until the mutex can be grabbed.
-- [`net\sys_mutex_new`](../../docs/core_catalog/bindings/net.lm2#L42743) — Create a new mutex.
-- [`net\sys_mutex_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L42744) — Invalidate a mutex so that sys_mutex_valid() returns 0.
-- [`net\sys_mutex_unlock`](../../docs/core_catalog/bindings/net.lm2#L42745) — Releases the mutex previously locked through 'sys_mutex_lock()'.
-- [`net\sys_mutex_valid`](../../docs/core_catalog/bindings/net.lm2#L42746) — Returns 1 if the mutes is valid, 0 if it is not valid.
-- [`net\sys_now`](../../docs/core_catalog/bindings/net.lm2#L42747) — Returns the current time in milliseconds, may be the same as sys_jiffies or at least based on it.
-- [`net\sys_sem_new`](../../docs/core_catalog/bindings/net.lm2#L42750) — Create a new semaphore Creates a new semaphore.
-- [`net\sys_sem_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L42751) — Invalidate a semaphore so that sys_sem_valid() returns 0.
-- [`net\sys_sem_signal`](../../docs/core_catalog/bindings/net.lm2#L42752)
-- [`net\sys_sem_valid`](../../docs/core_catalog/bindings/net.lm2#L42753) — Returns 1 if the semaphore is valid, 0 if it is not valid.
+- [`net\enet_deinitialize`](../../docs/core_catalog/bindings/net.lm2#L9881) — Shuts down ENet globally.
+- [`net\enet_initialize`](../../docs/core_catalog/bindings/net.lm2#L9877)
+- [`net\enet_initialize_with_callbacks`](../../docs/core_catalog/bindings/net.lm2#L9622)
+- [`net\lwip_fuzz_rand`](../../docs/core_catalog/bindings/net.lm2#L22482)
+- [`net\lwip_if_indextoname`](../../docs/core_catalog/bindings/net.lm2#L22467)
+- [`net\lwip_if_nametoindex`](../../docs/core_catalog/bindings/net.lm2#L23100)
+- [`net\lwip_init`](../../docs/core_catalog/bindings/net.lm2#L24474)
+- [`net\lwip_itoa`](../../docs/core_catalog/bindings/net.lm2#L21801)
+- [`net\lwip_strnistr`](../../docs/core_catalog/bindings/net.lm2#L21369)
+- [`net\lwip_strnstr`](../../docs/core_catalog/bindings/net.lm2#L21374)
+- [`net\netbuf_chain`](../../docs/core_catalog/bindings/net.lm2#L23048)
+- [`net\netbuf_data`](../../docs/core_catalog/bindings/net.lm2#L22768)
+- [`net\netbuf_delete`](../../docs/core_catalog/bindings/net.lm2#L22741)
+- [`net\netbuf_first`](../../docs/core_catalog/bindings/net.lm2#L22746)
+- [`net\netbuf_new`](../../docs/core_catalog/bindings/net.lm2#L22497)
+- [`net\netbuf_next`](../../docs/core_catalog/bindings/net.lm2#L22756)
+- [`net\netbuf_ref`](../../docs/core_catalog/bindings/net.lm2#L21470)
+- [`net\stats_display`](../../docs/core_catalog/bindings/net.lm2#L22527)
+- [`net\stats_display_proto`](../../docs/core_catalog/bindings/net.lm2#L24215)
+- [`net\stats_display_sys`](../../docs/core_catalog/bindings/net.lm2#L24293)
+- [`net\stats_init`](../../docs/core_catalog/bindings/net.lm2#L22532)
+- [`net\sys_arch_protect`](../../docs/core_catalog/bindings/net.lm2#L22537)
+- [`net\sys_arch_sem_wait`](../../docs/core_catalog/bindings/net.lm2#L22021) — Blocks the thread while waiting for the semaphore to be signaled.
+- [`net\sys_arch_unprotect`](../../docs/core_catalog/bindings/net.lm2#L22645)
+- [`net\sys_init`](../../docs/core_catalog/bindings/net.lm2#L24490) — sys_init() must be called before anything else.
+- [`net\sys_jiffies`](../../docs/core_catalog/bindings/net.lm2#L22547) — Ticks/jiffies since power up.
+- [`net\sys_msleep`](../../docs/core_catalog/bindings/net.lm2#L24335) — Sleep for specified number of ms
+- [`net\sys_mutex_lock`](../../docs/core_catalog/bindings/net.lm2#L23286) — Blocks the thread until the mutex can be grabbed.
+- [`net\sys_mutex_new`](../../docs/core_catalog/bindings/net.lm2#L23291) — Create a new mutex.
+- [`net\sys_mutex_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L23296) — Invalidate a mutex so that sys_mutex_valid() returns 0.
+- [`net\sys_mutex_unlock`](../../docs/core_catalog/bindings/net.lm2#L23301) — Releases the mutex previously locked through 'sys_mutex_lock()'.
+- [`net\sys_mutex_valid`](../../docs/core_catalog/bindings/net.lm2#L23306) — Returns 1 if the mutes is valid, 0 if it is not valid.
+- [`net\sys_now`](../../docs/core_catalog/bindings/net.lm2#L22552) — Returns the current time in milliseconds, may be the same as sys_jiffies or at least based on it.
+- [`net\sys_sem_new`](../../docs/core_catalog/bindings/net.lm2#L22162) — Create a new semaphore Creates a new semaphore.
+- [`net\sys_sem_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L24230) — Invalidate a semaphore so that sys_sem_valid() returns 0.
+- [`net\sys_sem_signal`](../../docs/core_catalog/bindings/net.lm2#L24235)
+- [`net\sys_sem_valid`](../../docs/core_catalog/bindings/net.lm2#L24240) — Returns 1 if the semaphore is valid, 0 if it is not valid.
 
 ### Allocation and resizing
 
@@ -93,24 +93,24 @@ Allocation specifies block size; resizing follows the supported content-preserva
 | `buf`, `mutex`, `sem` | Buf is the netbuf whose payload alloc/free creates or releases. Mutex/sem is the synchronization object to release. |
 | `name`, `index` | Stats_display reads mem statistics; name labels memory, and index identifies the pool. |
 
-- [`net\enet_free`](../../docs/core_catalog/bindings/net.lm2#L42284)
-- [`net\enet_malloc`](../../docs/core_catalog/bindings/net.lm2#L42307)
-- [`net\mem_calloc`](../../docs/core_catalog/bindings/net.lm2#L42510)
-- [`net\mem_free`](../../docs/core_catalog/bindings/net.lm2#L42511)
-- [`net\mem_free_callback`](../../docs/core_catalog/bindings/net.lm2#L42512)
-- [`net\mem_init`](../../docs/core_catalog/bindings/net.lm2#L42513)
-- [`net\mem_malloc`](../../docs/core_catalog/bindings/net.lm2#L42514)
-- [`net\mem_trim`](../../docs/core_catalog/bindings/net.lm2#L42515)
-- [`net\memp_free`](../../docs/core_catalog/bindings/net.lm2#L42516)
-- [`net\memp_init`](../../docs/core_catalog/bindings/net.lm2#L42517)
-- [`net\memp_malloc`](../../docs/core_catalog/bindings/net.lm2#L42518)
-- [`net\memp_malloc_fn`](../../docs/core_catalog/bindings/net.lm2#L42519)
-- [`net\netbuf_alloc`](../../docs/core_catalog/bindings/net.lm2#L42549)
-- [`net\netbuf_free`](../../docs/core_catalog/bindings/net.lm2#L42554)
-- [`net\stats_display_mem`](../../docs/core_catalog/bindings/net.lm2#L42718)
-- [`net\stats_display_memp`](../../docs/core_catalog/bindings/net.lm2#L42719)
-- [`net\sys_mutex_free`](../../docs/core_catalog/bindings/net.lm2#L42741)
-- [`net\sys_sem_free`](../../docs/core_catalog/bindings/net.lm2#L42749)
+- [`net\enet_free`](../../docs/core_catalog/bindings/net.lm2#L9706)
+- [`net\enet_malloc`](../../docs/core_catalog/bindings/net.lm2#L9846)
+- [`net\mem_calloc`](../../docs/core_catalog/bindings/net.lm2#L22605)
+- [`net\mem_free`](../../docs/core_catalog/bindings/net.lm2#L23240)
+- [`net\mem_free_callback`](../../docs/core_catalog/bindings/net.lm2#L23184)
+- [`net\mem_init`](../../docs/core_catalog/bindings/net.lm2#L24476)
+- [`net\mem_malloc`](../../docs/core_catalog/bindings/net.lm2#L22655)
+- [`net\mem_trim`](../../docs/core_catalog/bindings/net.lm2#L20894)
+- [`net\memp_free`](../../docs/core_catalog/bindings/net.lm2#L20393)
+- [`net\memp_init`](../../docs/core_catalog/bindings/net.lm2#L24478)
+- [`net\memp_malloc`](../../docs/core_catalog/bindings/net.lm2#L22665)
+- [`net\memp_malloc_fn`](../../docs/core_catalog/bindings/net.lm2#L20406)
+- [`net\netbuf_alloc`](../../docs/core_catalog/bindings/net.lm2#L21847)
+- [`net\netbuf_free`](../../docs/core_catalog/bindings/net.lm2#L22751)
+- [`net\stats_display_mem`](../../docs/core_catalog/bindings/net.lm2#L23251)
+- [`net\stats_display_memp`](../../docs/core_catalog/bindings/net.lm2#L20568)
+- [`net\sys_mutex_free`](../../docs/core_catalog/bindings/net.lm2#L23281)
+- [`net\sys_sem_free`](../../docs/core_catalog/bindings/net.lm2#L24225)
 
 ### Queues and event servicing
 
@@ -121,20 +121,20 @@ Queues retain pending work and event servicing advances communication.
 | `list`, `position`, `data`, `dataFirst`, `dataLast` | List is an ENet list. Insert places data before position; move transfers dataFirst…dataLast before position. Remove removes the element at position. |
 | `mbox`, `size`, `msg`, `timeout` | Mbox is a message queue with size-entry capacity. Post submits pointer msg; fetch returns it through msg. Timeout is milliseconds to wait; zero waits indefinitely. |
 
-- [`net\enet_list_clear`](../../docs/core_catalog/bindings/net.lm2#L42302)
-- [`net\enet_list_insert`](../../docs/core_catalog/bindings/net.lm2#L42303)
-- [`net\enet_list_move`](../../docs/core_catalog/bindings/net.lm2#L42304)
-- [`net\enet_list_remove`](../../docs/core_catalog/bindings/net.lm2#L42305)
-- [`net\enet_list_size`](../../docs/core_catalog/bindings/net.lm2#L42306)
-- [`net\sys_arch_mbox_fetch`](../../docs/core_catalog/bindings/net.lm2#L42725) — Blocks the thread until a message arrives in the mailbox, but does not block the thread longer than "timeout" milliseconds (similar to the sys_arch_sem_wait() function).
-- [`net\sys_arch_mbox_tryfetch`](../../docs/core_catalog/bindings/net.lm2#L42726) — This is similar to sys_arch_mbox_fetch, however if a message is not present in the mailbox, it immediately returns with the code SYS_MBOX_EMPTY.
-- [`net\sys_mbox_free`](../../docs/core_catalog/bindings/net.lm2#L42733)
-- [`net\sys_mbox_new`](../../docs/core_catalog/bindings/net.lm2#L42734) — Creates an empty mailbox for maximum "size" elements.
-- [`net\sys_mbox_post`](../../docs/core_catalog/bindings/net.lm2#L42735) — Post a message to an mbox - may not fail -> blocks if full, only to be used from tasks NOT from ISR!
-- [`net\sys_mbox_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L42736) — Invalidate a mailbox so that sys_mbox_valid() returns 0.
-- [`net\sys_mbox_trypost`](../../docs/core_catalog/bindings/net.lm2#L42737) — Try to post a message to an mbox - may fail if full.
-- [`net\sys_mbox_trypost_fromisr`](../../docs/core_catalog/bindings/net.lm2#L42738) — Try to post a message to an mbox - may fail if full.
-- [`net\sys_mbox_valid`](../../docs/core_catalog/bindings/net.lm2#L42739) — Returns 1 if the mailbox is valid, 0 if it is not valid.
+- [`net\enet_list_clear`](../../docs/core_catalog/bindings/net.lm2#L9731)
+- [`net\enet_list_insert`](../../docs/core_catalog/bindings/net.lm2#L9279)
+- [`net\enet_list_move`](../../docs/core_catalog/bindings/net.lm2#L9345)
+- [`net\enet_list_remove`](../../docs/core_catalog/bindings/net.lm2#L9658)
+- [`net\enet_list_size`](../../docs/core_catalog/bindings/net.lm2#L9736)
+- [`net\sys_arch_mbox_fetch`](../../docs/core_catalog/bindings/net.lm2#L21668) — Blocks the thread until a message arrives in the mailbox, but does not block the thread longer than "timeout" milliseconds (similar to the sys_arch_sem_wait() function).
+- [`net\sys_arch_mbox_tryfetch`](../../docs/core_catalog/bindings/net.lm2#L23215) — This is similar to sys_arch_mbox_fetch, however if a message is not present in the mailbox, it immediately returns with the code SYS_MBOX_EMPTY.
+- [`net\sys_mbox_free`](../../docs/core_catalog/bindings/net.lm2#L23194)
+- [`net\sys_mbox_new`](../../docs/core_catalog/bindings/net.lm2#L20557) — Creates an empty mailbox for maximum "size" elements.
+- [`net\sys_mbox_post`](../../docs/core_catalog/bindings/net.lm2#L23220) — Post a message to an mbox - may not fail -> blocks if full, only to be used from tasks NOT from ISR!
+- [`net\sys_mbox_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L23199) — Invalidate a mailbox so that sys_mbox_valid() returns 0.
+- [`net\sys_mbox_trypost`](../../docs/core_catalog/bindings/net.lm2#L23225) — Try to post a message to an mbox - may fail if full.
+- [`net\sys_mbox_trypost_fromisr`](../../docs/core_catalog/bindings/net.lm2#L23230) — Try to post a message to an mbox - may fail if full.
+- [`net\sys_mbox_valid`](../../docs/core_catalog/bindings/net.lm2#L23204) — Returns 1 if the mailbox is valid, 0 if it is not valid.
 
 <a id="example-capi_7c035c48814806b1"></a>
 #### Example: `net\enet_list_size`
@@ -177,18 +177,18 @@ A timer schedules handling after an interval; time queries help determine the ne
 | `newTimeBase`, `msecs`, `handler`, `arg`, `handler_name` | NewTimeBase sets the ENet clock in milliseconds. Timeout schedules handler(arg) after msecs milliseconds; untimeout cancels the same pair. Handler_name is a diagnostic label; cyclic_timer takes a cyclic-timer description as arg. |
 | `s1`, `s2`, `len` | Memcmp_consttime compares len bytes of spans s1/s2. |
 
-- [`net\enet_time_get`](../../docs/core_catalog/bindings/net.lm2#L42351)
-- [`net\enet_time_set`](../../docs/core_catalog/bindings/net.lm2#L42352) — Sets the current wall-time in milliseconds.
-- [`net\lwip_cyclic_timer`](../../docs/core_catalog/bindings/net.lm2#L42448)
-- [`net\lwip_memcmp_consttime`](../../docs/core_catalog/bindings/net.lm2#L42468)
-- [`net\sys_check_timeouts`](../../docs/core_catalog/bindings/net.lm2#L42730)
-- [`net\sys_restart_timeouts`](../../docs/core_catalog/bindings/net.lm2#L42748)
-- [`net\sys_timeout`](../../docs/core_catalog/bindings/net.lm2#L42755)
-- [`net\sys_timeout_debug`](../../docs/core_catalog/bindings/net.lm2#L42756)
-- [`net\sys_timeouts_get_next_timeout`](../../docs/core_catalog/bindings/net.lm2#L42757)
-- [`net\sys_timeouts_init`](../../docs/core_catalog/bindings/net.lm2#L42758)
-- [`net\sys_timeouts_sleeptime`](../../docs/core_catalog/bindings/net.lm2#L42759)
-- [`net\sys_untimeout`](../../docs/core_catalog/bindings/net.lm2#L42760)
+- [`net\enet_time_get`](../../docs/core_catalog/bindings/net.lm2#L9647)
+- [`net\enet_time_set`](../../docs/core_catalog/bindings/net.lm2#L9868) — Sets the current wall-time in milliseconds.
+- [`net\lwip_cyclic_timer`](../../docs/core_catalog/bindings/net.lm2#L22731)
+- [`net\lwip_memcmp_consttime`](../../docs/core_catalog/bindings/net.lm2#L21386)
+- [`net\sys_check_timeouts`](../../docs/core_catalog/bindings/net.lm2#L22542)
+- [`net\sys_restart_timeouts`](../../docs/core_catalog/bindings/net.lm2#L24492)
+- [`net\sys_timeout`](../../docs/core_catalog/bindings/net.lm2#L22351)
+- [`net\sys_timeout_debug`](../../docs/core_catalog/bindings/net.lm2#L22365)
+- [`net\sys_timeouts_get_next_timeout`](../../docs/core_catalog/bindings/net.lm2#L22557)
+- [`net\sys_timeouts_init`](../../docs/core_catalog/bindings/net.lm2#L24494)
+- [`net\sys_timeouts_sleeptime`](../../docs/core_catalog/bindings/net.lm2#L22562)
+- [`net\sys_untimeout`](../../docs/core_catalog/bindings/net.lm2#L20333)
 
 ### Byte order
 
@@ -196,7 +196,7 @@ Conversions translate integers between host byte order and network representatio
 
 `x` — An integer word to convert between host and network byte order; htons handles 16 bits and htonl handles 32.
 
-- [`net\lwip_htonl`](../../docs/core_catalog/bindings/net.lm2#L42458)
-- [`net\lwip_htons`](../../docs/core_catalog/bindings/net.lm2#L42459)
+- [`net\lwip_htonl`](../../docs/core_catalog/bindings/net.lm2#L24355)
+- [`net\lwip_htons`](../../docs/core_catalog/bindings/net.lm2#L24324)
 
 [All operator groups](../operators.en.md) · [Network operations](net.en.md)

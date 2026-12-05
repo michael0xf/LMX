@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/systems_dyad.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [net](../bindings/net.lm2#L9708).
+Адаптеры: [net](../bindings/net.lm2#L8800).
 
 Версия: `915ae4939529b9aaaf6ebfd2f65c6cff45fc0eac`.
 Записей: **31**; кандидатов вызова: **29**; scalar prototypes: **7**.

@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/systems_monocypher.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [crypto](../bindings/crypto.lm2#L26054).
+Адаптеры: [crypto](../bindings/crypto.lm2#L23176).
 
 Версия: `4.0.3`.
 Записей: **61**; кандидатов вызова: **59**; scalar prototypes: **0**.

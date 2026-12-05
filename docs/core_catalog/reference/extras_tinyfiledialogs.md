@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/extras_tinyfiledialogs.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [ui](../bindings/ui.lm2#L17018).
+Адаптеры: [ui](../bindings/ui.lm2#L15358).
 
 Версия: `3.22.2`.
 Записей: **24**; кандидатов вызова: **24**; scalar prototypes: **1**.

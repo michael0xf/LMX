@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/base_decnumber.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [number\decimal](../bindings/number.lm2#L5575).
+Адаптеры: [number\decimal](../bindings/number.lm2#L5005).
 
 Версия: `3.68`.
 Записей: **351**; кандидатов вызова: **280**; scalar prototypes: **0**.

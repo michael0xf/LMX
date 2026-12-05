@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/base_curl.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [net](../bindings/net.lm2#L1812).
+Адаптеры: [net](../bindings/net.lm2#L1661).
 
 Версия: `8.23.0`.
 Записей: **318**; кандидатов вызова: **156**; scalar prototypes: **1**.

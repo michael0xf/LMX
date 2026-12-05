@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/geospatial_minmea.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [geo](../bindings/geo.lm2#L4602).
+Адаптеры: [geo](../bindings/geo.lm2#L4159).
 
 Версия: `1.0.0`.
 Записей: **21**; кандидатов вызова: **21**; scalar prototypes: **0**.

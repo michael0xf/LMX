@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/io.lm2#L12) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/io.lm2#L9) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 ## Содержание
 
@@ -32,10 +32,10 @@
 | `buf`, `buf_size` | Буфер для двоичного дескриптора отчёта и его ёмкость в байтах. |
 | `milliseconds` | Предел ожидания read_timeout в миллисекундах; -1 означает блокирующее ожидание. |
 
-- [`io\device\hid_get_input_report`](../../docs/core_catalog/bindings/io.lm2#L456) — Получить входной отчёт устройства HID.
-- [`io\device\hid_get_report_descriptor`](../../docs/core_catalog/bindings/io.lm2#L460) — Получить дескриптор отчёта устройства HID.
-- [`io\device\hid_read`](../../docs/core_catalog/bindings/io.lm2#L465) — Прочитать входной отчёт устройства HID.
-- [`io\device\hid_read_timeout`](../../docs/core_catalog/bindings/io.lm2#L466) — Прочитать входной отчёт устройства HID с ограничением времени ожидания.
+- [`io\device\hid_get_input_report`](../../docs/core_catalog/bindings/io.lm2#L71) — Получить входной отчёт устройства HID.
+- [`io\device\hid_get_report_descriptor`](../../docs/core_catalog/bindings/io.lm2#L54) — Получить дескриптор отчёта устройства HID.
+- [`io\device\hid_read`](../../docs/core_catalog/bindings/io.lm2#L76) — Прочитать входной отчёт устройства HID.
+- [`io\device\hid_read_timeout`](../../docs/core_catalog/bindings/io.lm2#L122) — Прочитать входной отчёт устройства HID с ограничением времени ожидания.
 
 <a id="purpose-writing"></a>
 ## Запись
@@ -47,8 +47,8 @@
 | `dev` | Открытое HID-устройство назначения. |
 | `data`, `length` | Входной отчёт и его размер в байтах, включая идентификатор отчёта в data[0]. Для отчёта без номера первым байтом передают 0. |
 
-- [`io\device\hid_send_feature_report`](../../docs/core_catalog/bindings/io.lm2#L467)
-- [`io\device\hid_write`](../../docs/core_catalog/bindings/io.lm2#L469) — Записать выходной отчёт в устройство HID.
+- [`io\device\hid_send_feature_report`](../../docs/core_catalog/bindings/io.lm2#L81)
+- [`io\device\hid_write`](../../docs/core_catalog/bindings/io.lm2#L86) — Записать выходной отчёт в устройство HID.
 
 <a id="purpose-devices"></a>
 ## Открытие, устройства и параметры
@@ -66,22 +66,22 @@
 
 Init/exit управляют подсистемой HID без аргументов; device_change_count возвращает счётчик изменений списка устройств.
 
-- [`io\device\hid_ble_scan`](../../docs/core_catalog/bindings/io.lm2#L447) — Начать или остановить поиск BLE на iOS и tvOS для сопряжения Steam Controller.
-- [`io\device\hid_close`](../../docs/core_catalog/bindings/io.lm2#L448) — Закрыть устройство HID.
-- [`io\device\hid_device_change_count`](../../docs/core_catalog/bindings/io.lm2#L449) — Проверить, могли ли устройства быть добавлены или удалены.
-- [`io\device\hid_enumerate`](../../docs/core_catalog/bindings/io.lm2#L450) — Перечислить устройства HID.
-- [`io\device\hid_exit`](../../docs/core_catalog/bindings/io.lm2#L451) — Завершить работу библиотеки HIDAPI.
-- [`io\device\hid_free_enumeration`](../../docs/core_catalog/bindings/io.lm2#L452) — Освободить связный список перечисленных устройств.
-- [`io\device\hid_get_device_info`](../../docs/core_catalog/bindings/io.lm2#L453) — Получить сведения об устройстве HID.
-- [`io\device\hid_get_feature_report`](../../docs/core_catalog/bindings/io.lm2#L454) — Получить Feature Report устройства HID.
-- [`io\device\hid_get_indexed_string`](../../docs/core_catalog/bindings/io.lm2#L455) — Получить строку устройства HID по её индексу.
-- [`io\device\hid_get_manufacturer_string`](../../docs/core_catalog/bindings/io.lm2#L457) — Получить строку производителя устройства HID.
-- [`io\device\hid_get_product_string`](../../docs/core_catalog/bindings/io.lm2#L458) — Получить строку названия продукта устройства HID.
-- [`io\device\hid_get_properties`](../../docs/core_catalog/bindings/io.lm2#L459) — Получить свойства `SDL_hid_device`.
-- [`io\device\hid_get_serial_number_string`](../../docs/core_catalog/bindings/io.lm2#L461) — Получить строку серийного номера устройства HID.
-- [`io\device\hid_init`](../../docs/core_catalog/bindings/io.lm2#L462) — Инициализировать библиотеку HIDAPI.
-- [`io\device\hid_open`](../../docs/core_catalog/bindings/io.lm2#L463) — Открыть устройство HID по Vendor ID (VID), Product ID (PID) и необязательному серийному номеру.
-- [`io\device\hid_open_path`](../../docs/core_catalog/bindings/io.lm2#L464) — Открыть устройство HID по пути.
-- [`io\device\hid_set_nonblocking`](../../docs/core_catalog/bindings/io.lm2#L468) — Перевести дескриптор устройства в неблокирующий режим.
+- [`io\device\hid_ble_scan`](../../docs/core_catalog/bindings/io.lm2#L15) — Начать или остановить поиск BLE на iOS и tvOS для сопряжения Steam Controller.
+- [`io\device\hid_close`](../../docs/core_catalog/bindings/io.lm2#L156) — Закрыть устройство HID.
+- [`io\device\hid_device_change_count`](../../docs/core_catalog/bindings/io.lm2#L145) — Проверить, могли ли устройства быть добавлены или удалены.
+- [`io\device\hid_enumerate`](../../docs/core_catalog/bindings/io.lm2#L198) — Перечислить устройства HID.
+- [`io\device\hid_exit`](../../docs/core_catalog/bindings/io.lm2#L207) — Завершить работу библиотеки HIDAPI.
+- [`io\device\hid_free_enumeration`](../../docs/core_catalog/bindings/io.lm2#L176) — Освободить связный список перечисленных устройств.
+- [`io\device\hid_get_device_info`](../../docs/core_catalog/bindings/io.lm2#L161) — Получить сведения об устройстве HID.
+- [`io\device\hid_get_feature_report`](../../docs/core_catalog/bindings/io.lm2#L66) — Получить Feature Report устройства HID.
+- [`io\device\hid_get_indexed_string`](../../docs/core_catalog/bindings/io.lm2#L41) — Получить строку устройства HID по её индексу.
+- [`io\device\hid_get_manufacturer_string`](../../docs/core_catalog/bindings/io.lm2#L98) — Получить строку производителя устройства HID.
+- [`io\device\hid_get_product_string`](../../docs/core_catalog/bindings/io.lm2#L103) — Получить строку названия продукта устройства HID.
+- [`io\device\hid_get_properties`](../../docs/core_catalog/bindings/io.lm2#L166) — Получить свойства `SDL_hid_device`.
+- [`io\device\hid_get_serial_number_string`](../../docs/core_catalog/bindings/io.lm2#L108) — Получить строку серийного номера устройства HID.
+- [`io\device\hid_init`](../../docs/core_catalog/bindings/io.lm2#L209) — Инициализировать библиотеку HIDAPI.
+- [`io\device\hid_open`](../../docs/core_catalog/bindings/io.lm2#L135) — Открыть устройство HID по Vendor ID (VID), Product ID (PID) и необязательному серийному номеру.
+- [`io\device\hid_open_path`](../../docs/core_catalog/bindings/io.lm2#L186) — Открыть устройство HID по пути.
+- [`io\device\hid_set_nonblocking`](../../docs/core_catalog/bindings/io.lm2#L27) — Перевести дескриптор устройства в неблокирующий режим.
 
 [Все группы операторов](../operators.ru.md)

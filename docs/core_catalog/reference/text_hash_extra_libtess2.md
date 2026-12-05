@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/text_hash_extra_libtess2.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [geo\tessellation](../bindings/geo.lm2#L6962).
+Адаптеры: [geo\tessellation](../bindings/geo.lm2#L6297).
 
 Версия: `1.0.3; pinned upstream commit`.
 Записей: **15**; кандидатов вызова: **11**; scalar prototypes: **0**.

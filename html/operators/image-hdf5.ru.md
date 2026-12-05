@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L81933) | Чтение и запись иерархических наборов данных, многомерных массивов и метаданных. |
+| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L73621) | Чтение и запись иерархических наборов данных, многомерных массивов и метаданных. |
 
 ## Содержание
 
@@ -30,11 +30,11 @@ HDF5 хранит изображение как dataset с соглашения�
 | `buffer` | Пиксели: вход для создания изображения, выход для чтения. |
 | `width`, `height`, `planes`, `interlace`, `npals` | Размеры, число цветовых плоскостей, порядок размещения компонентов и количество связанных палитр. При запросе сведений эти параметры заполняются методом. |
 
-- [`image\hdf5\H5IMget_image_info`](../../docs/core_catalog/bindings/image.lm2#L82216) — Получить сведения об изображении dset_name в файле или группе loc_id.
-- [`image\hdf5\H5IMis_image`](../../docs/core_catalog/bindings/image.lm2#L82220) — Проверить, является ли набор dset_name в файле или группе loc_id изображением по спецификации HDF5 Image and Palette.
-- [`image\hdf5\H5IMmake_image_24bit`](../../docs/core_catalog/bindings/image.lm2#L82223) — Создать и записать 24-битное изображение dset_name в файле или группе loc_id.
-- [`image\hdf5\H5IMmake_image_8bit`](../../docs/core_catalog/bindings/image.lm2#L82224) — Создать и записать 8-битное изображение dset_name в файле или группе loc_id.
-- [`image\hdf5\H5IMread_image`](../../docs/core_catalog/bindings/image.lm2#L82226) — Прочитать изображение dset_name из файла или группы loc_id.
+- [`image\hdf5\H5IMget_image_info`](../../docs/core_catalog/bindings/image.lm2#L73677) — Получить сведения об изображении dset_name в файле или группе loc_id.
+- [`image\hdf5\H5IMis_image`](../../docs/core_catalog/bindings/image.lm2#L73628) — Проверить, является ли набор dset_name в файле или группе loc_id изображением по спецификации HDF5 Image and Palette.
+- [`image\hdf5\H5IMmake_image_24bit`](../../docs/core_catalog/bindings/image.lm2#L73749) — Создать и записать 24-битное изображение dset_name в файле или группе loc_id.
+- [`image\hdf5\H5IMmake_image_8bit`](../../docs/core_catalog/bindings/image.lm2#L73764) — Создать и записать 8-битное изображение dset_name в файле или группе loc_id.
+- [`image\hdf5\H5IMread_image`](../../docs/core_catalog/bindings/image.lm2#L73704) — Прочитать изображение dset_name из файла или группы loc_id.
 
 <a id="purpose-palettes"></a>
 ## Палитры
@@ -57,12 +57,12 @@ IndexedImage:
 | `pal_data`, `pal_dims` | Массив цветов и размерности палитры: число записей и компонентов цвета. |
 | `pal_number`, `npals` | Индекс связанной палитры и выходное количество палитр. |
 
-- [`image\hdf5\H5IMget_npalettes`](../../docs/core_catalog/bindings/image.lm2#L82217) — Получить число палитр, связанных с изображением image_name.
-- [`image\hdf5\H5IMget_palette`](../../docs/core_catalog/bindings/image.lm2#L82218) — Получить палитру изображения image_name по индексу pal_number, считая от нуля.
-- [`image\hdf5\H5IMget_palette_info`](../../docs/core_catalog/bindings/image.lm2#L82219) — Получить размеры палитры изображения image_name по индексу pal_number, считая от нуля.
-- [`image\hdf5\H5IMis_palette`](../../docs/core_catalog/bindings/image.lm2#L82221) — Проверить, является ли набор dset_name в файле или группе loc_id палитрой по спецификации HDF5 Image and Palette.
-- [`image\hdf5\H5IMlink_palette`](../../docs/core_catalog/bindings/image.lm2#L82222) — Прикрепить палитру pal_name к изображению image_name.
-- [`image\hdf5\H5IMmake_palette`](../../docs/core_catalog/bindings/image.lm2#L82225) — Создать и записать палитру pal_name.
-- [`image\hdf5\H5IMunlink_palette`](../../docs/core_catalog/bindings/image.lm2#L82227) — Отсоединить палитру от изображения image_name.
+- [`image\hdf5\H5IMget_npalettes`](../../docs/core_catalog/bindings/image.lm2#L73716) — Получить число палитр, связанных с изображением image_name.
+- [`image\hdf5\H5IMget_palette`](../../docs/core_catalog/bindings/image.lm2#L73647) — Получить палитру изображения image_name по индексу pal_number, считая от нуля.
+- [`image\hdf5\H5IMget_palette_info`](../../docs/core_catalog/bindings/image.lm2#L73660) — Получить размеры палитры изображения image_name по индексу pal_number, считая от нуля.
+- [`image\hdf5\H5IMis_palette`](../../docs/core_catalog/bindings/image.lm2#L73633) — Проверить, является ли набор dset_name в файле или группе loc_id палитрой по спецификации HDF5 Image and Palette.
+- [`image\hdf5\H5IMlink_palette`](../../docs/core_catalog/bindings/image.lm2#L73728) — Прикрепить палитру pal_name к изображению image_name.
+- [`image\hdf5\H5IMmake_palette`](../../docs/core_catalog/bindings/image.lm2#L73691) — Создать и записать палитру pal_name.
+- [`image\hdf5\H5IMunlink_palette`](../../docs/core_catalog/bindings/image.lm2#L73733) — Отсоединить палитру от изображения image_name.
 
 [Все группы операторов](../operators.ru.md)

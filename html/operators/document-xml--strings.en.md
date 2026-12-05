@@ -10,8 +10,8 @@ Group: `document\xml`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L118823) | Additional APR services: encoding, containers, XML and data access. |
-| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lmx) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L119102) | XML parsing, creation and editing, XPath queries and document validation. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L107081) | Additional APR services: encoding, containers, XML and data access. |
+| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lmx) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L107336) | XML parsing, creation and editing, XPath queries and document validation. |
 
 <a id="purpose-strings"></a>
 ## Text, encodings and URIs
@@ -25,35 +25,35 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 | `cur`, `doc` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `len`, `utf`, `str`, `str1`, `str2`, `cur`, `add`, `start` | xmlChar/UTF-8 strings, appended text and a length bound. UTF8 variants select code points; ordinary byte variants count bytes. |
 
-- [`document\xml\xmlStrEqual`](../../docs/core_catalog/bindings/document.lm2#L139418)
-- [`document\xml\xmlStrPrintf`](../../docs/core_catalog/bindings/document.lm2#L139419)
-- [`document\xml\xmlStrQEqual`](../../docs/core_catalog/bindings/document.lm2#L139420)
-- [`document\xml\xmlStrVPrintf`](../../docs/core_catalog/bindings/document.lm2#L139421)
-- [`document\xml\xmlStrcasecmp`](../../docs/core_catalog/bindings/document.lm2#L139422)
-- [`document\xml\xmlStrcasestr`](../../docs/core_catalog/bindings/document.lm2#L139423)
-- [`document\xml\xmlStrcat`](../../docs/core_catalog/bindings/document.lm2#L139424)
-- [`document\xml\xmlStrchr`](../../docs/core_catalog/bindings/document.lm2#L139425)
-- [`document\xml\xmlStrcmp`](../../docs/core_catalog/bindings/document.lm2#L139426)
-- [`document\xml\xmlStrdup`](../../docs/core_catalog/bindings/document.lm2#L139427)
-- [`document\xml\xmlStringGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L139435)
-- [`document\xml\xmlStringLenGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L139437)
-- [`document\xml\xmlStrlen`](../../docs/core_catalog/bindings/document.lm2#L139438)
-- [`document\xml\xmlStrncasecmp`](../../docs/core_catalog/bindings/document.lm2#L139439)
-- [`document\xml\xmlStrncat`](../../docs/core_catalog/bindings/document.lm2#L139440)
-- [`document\xml\xmlStrncatNew`](../../docs/core_catalog/bindings/document.lm2#L139441)
-- [`document\xml\xmlStrncmp`](../../docs/core_catalog/bindings/document.lm2#L139442)
-- [`document\xml\xmlStrndup`](../../docs/core_catalog/bindings/document.lm2#L139443)
-- [`document\xml\xmlStrstr`](../../docs/core_catalog/bindings/document.lm2#L139444)
-- [`document\xml\xmlStrsub`](../../docs/core_catalog/bindings/document.lm2#L139445)
-- [`document\xml\xmlUTF8Charcmp`](../../docs/core_catalog/bindings/document.lm2#L139620)
-- [`document\xml\xmlUTF8Size`](../../docs/core_catalog/bindings/document.lm2#L139621)
-- [`document\xml\xmlUTF8Strlen`](../../docs/core_catalog/bindings/document.lm2#L139622)
-- [`document\xml\xmlUTF8Strloc`](../../docs/core_catalog/bindings/document.lm2#L139623)
-- [`document\xml\xmlUTF8Strndup`](../../docs/core_catalog/bindings/document.lm2#L139624)
-- [`document\xml\xmlUTF8Strpos`](../../docs/core_catalog/bindings/document.lm2#L139625)
-- [`document\xml\xmlUTF8Strsize`](../../docs/core_catalog/bindings/document.lm2#L139626)
-- [`document\xml\xmlUTF8Strsub`](../../docs/core_catalog/bindings/document.lm2#L139627)
-- [`document\xml\xmlUTF8ToIsolat1`](../../docs/core_catalog/bindings/document.lm2#L139628)
+- [`document\xml\xmlStrEqual`](../../docs/core_catalog/bindings/document.lm2#L115303)
+- [`document\xml\xmlStrPrintf`](../../docs/core_catalog/bindings/document.lm2#L108135)
+- [`document\xml\xmlStrQEqual`](../../docs/core_catalog/bindings/document.lm2#L114745)
+- [`document\xml\xmlStrVPrintf`](../../docs/core_catalog/bindings/document.lm2#L108336)
+- [`document\xml\xmlStrcasecmp`](../../docs/core_catalog/bindings/document.lm2#L115308)
+- [`document\xml\xmlStrcasestr`](../../docs/core_catalog/bindings/document.lm2#L115357)
+- [`document\xml\xmlStrcat`](../../docs/core_catalog/bindings/document.lm2#L112919)
+- [`document\xml\xmlStrchr`](../../docs/core_catalog/bindings/document.lm2#L110548)
+- [`document\xml\xmlStrcmp`](../../docs/core_catalog/bindings/document.lm2#L115313)
+- [`document\xml\xmlStrdup`](../../docs/core_catalog/bindings/document.lm2#L112903)
+- [`document\xml\xmlStringGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L113430)
+- [`document\xml\xmlStringLenGetNodeList`](../../docs/core_catalog/bindings/document.lm2#L109064)
+- [`document\xml\xmlStrlen`](../../docs/core_catalog/bindings/document.lm2#L115287)
+- [`document\xml\xmlStrncasecmp`](../../docs/core_catalog/bindings/document.lm2#L109221)
+- [`document\xml\xmlStrncat`](../../docs/core_catalog/bindings/document.lm2#L108972)
+- [`document\xml\xmlStrncatNew`](../../docs/core_catalog/bindings/document.lm2#L109226)
+- [`document\xml\xmlStrncmp`](../../docs/core_catalog/bindings/document.lm2#L109231)
+- [`document\xml\xmlStrndup`](../../docs/core_catalog/bindings/document.lm2#L107665)
+- [`document\xml\xmlStrstr`](../../docs/core_catalog/bindings/document.lm2#L115362)
+- [`document\xml\xmlStrsub`](../../docs/core_catalog/bindings/document.lm2#L107994)
+- [`document\xml\xmlUTF8Charcmp`](../../docs/core_catalog/bindings/document.lm2#L115642)
+- [`document\xml\xmlUTF8Size`](../../docs/core_catalog/bindings/document.lm2#L115626)
+- [`document\xml\xmlUTF8Strlen`](../../docs/core_catalog/bindings/document.lm2#L115631)
+- [`document\xml\xmlUTF8Strloc`](../../docs/core_catalog/bindings/document.lm2#L115664)
+- [`document\xml\xmlUTF8Strndup`](../../docs/core_catalog/bindings/document.lm2#L107904)
+- [`document\xml\xmlUTF8Strpos`](../../docs/core_catalog/bindings/document.lm2#L107920)
+- [`document\xml\xmlUTF8Strsize`](../../docs/core_catalog/bindings/document.lm2#L107909)
+- [`document\xml\xmlUTF8Strsub`](../../docs/core_catalog/bindings/document.lm2#L108006)
+- [`document\xml\xmlUTF8ToIsolat1`](../../docs/core_catalog/bindings/document.lm2#L114551)
 
 <a id="example-capi_de52a96810e94fae"></a>
 #### Example: `document\xml\xmlStrlen`
@@ -91,29 +91,29 @@ The example check expects: `5`.
 | --- | --- |
 | `out`, `name`, `in`, `handler`, `output`, `enc`, `alias`, `input` | Encoding-conversion input/output and available lengths; after the call, inlen/outlen reports consumed/written lengths. Handler and its contexts retain converter state. |
 
-- [`document\xml\xmlAddEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L138635)
-- [`document\xml\xmlCharEncCloseFunc`](../../docs/core_catalog/bindings/document.lm2#L138722)
-- [`document\xml\xmlCharEncFirstLine`](../../docs/core_catalog/bindings/document.lm2#L138723)
-- [`document\xml\xmlCharEncInFunc`](../../docs/core_catalog/bindings/document.lm2#L138724)
-- [`document\xml\xmlCharEncNewCustomHandler`](../../docs/core_catalog/bindings/document.lm2#L138725)
-- [`document\xml\xmlCharEncOutFunc`](../../docs/core_catalog/bindings/document.lm2#L138726)
-- [`document\xml\xmlCheckUTF8`](../../docs/core_catalog/bindings/document.lm2#L138734)
-- [`document\xml\xmlCleanupCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L138737)
-- [`document\xml\xmlCleanupEncodingAliases`](../../docs/core_catalog/bindings/document.lm2#L138738)
-- [`document\xml\xmlCreateCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L138766)
-- [`document\xml\xmlDelEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L138843)
-- [`document\xml\xmlDetectCharEncoding`](../../docs/core_catalog/bindings/document.lm2#L138845)
-- [`document\xml\xmlFindCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L138884)
-- [`document\xml\xmlGetCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L138922)
-- [`document\xml\xmlGetCharEncodingName`](../../docs/core_catalog/bindings/document.lm2#L138923)
-- [`document\xml\xmlGetEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L138933)
-- [`document\xml\xmlGetUTF8Char`](../../docs/core_catalog/bindings/document.lm2#L138949)
-- [`document\xml\xmlInitCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L138988)
-- [`document\xml\xmlIsolat1ToUTF8`](../../docs/core_catalog/bindings/document.lm2#L139012)
-- [`document\xml\xmlLookupCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L139048)
-- [`document\xml\xmlNewCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L139091)
-- [`document\xml\xmlOpenCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L139168)
-- [`document\xml\xmlRegisterCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L139320)
+- [`document\xml\xmlAddEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L114257)
+- [`document\xml\xmlCharEncCloseFunc`](../../docs/core_catalog/bindings/document.lm2#L113810)
+- [`document\xml\xmlCharEncFirstLine`](../../docs/core_catalog/bindings/document.lm2#L113827)
+- [`document\xml\xmlCharEncInFunc`](../../docs/core_catalog/bindings/document.lm2#L113832)
+- [`document\xml\xmlCharEncNewCustomHandler`](../../docs/core_catalog/bindings/document.lm2#L108495)
+- [`document\xml\xmlCharEncOutFunc`](../../docs/core_catalog/bindings/document.lm2#L113837)
+- [`document\xml\xmlCheckUTF8`](../../docs/core_catalog/bindings/document.lm2#L115621)
+- [`document\xml\xmlCleanupCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L116117)
+- [`document\xml\xmlCleanupEncodingAliases`](../../docs/core_catalog/bindings/document.lm2#L116119)
+- [`document\xml\xmlCreateCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L108732)
+- [`document\xml\xmlDelEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L111076)
+- [`document\xml\xmlDetectCharEncoding`](../../docs/core_catalog/bindings/document.lm2#L107780)
+- [`document\xml\xmlFindCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L114236)
+- [`document\xml\xmlGetCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L110893)
+- [`document\xml\xmlGetCharEncodingName`](../../docs/core_catalog/bindings/document.lm2#L110898)
+- [`document\xml\xmlGetEncodingAlias`](../../docs/core_catalog/bindings/document.lm2#L111081)
+- [`document\xml\xmlGetUTF8Char`](../../docs/core_catalog/bindings/document.lm2#L115653)
+- [`document\xml\xmlInitCharEncodingHandlers`](../../docs/core_catalog/bindings/document.lm2#L116137)
+- [`document\xml\xmlIsolat1ToUTF8`](../../docs/core_catalog/bindings/document.lm2#L114546)
+- [`document\xml\xmlLookupCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L107507)
+- [`document\xml\xmlNewCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L108520)
+- [`document\xml\xmlOpenCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L108073)
+- [`document\xml\xmlRegisterCharEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L113815)
 
 ### URIs and text representation
 
@@ -122,25 +122,25 @@ The example check expects: `5`.
 | `cur`, `elem` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `URI`, `base`, `uri`, `path`, `str`, `target`, `text`, `quotes` | A URI/path and base URI for resolution, or text to represent with quotes. Pbuf/psize receives the constructed string and its size. |
 
-- [`document\xml\text_append`](../../docs/core_catalog/bindings/document.lm2#L138616) — Append a piece of text to the end of a list
-- [`document\xml\xml_insert_uri`](../../docs/core_catalog/bindings/document.lm2#L139679)
-- [`document\xml\xml_quote_elem`](../../docs/core_catalog/bindings/document.lm2#L139686) — Quote an XML element
-- [`document\xml\xml_quote_string`](../../docs/core_catalog/bindings/document.lm2#L139687) — quote an XML string Replace '\<', '\>', and '\&' with '\&lt;', '\&gt;', and '\&amp;'.
-- [`document\xml\xml_to_text`](../../docs/core_catalog/bindings/document.lm2#L139688) — Converts an XML element tree to flat text
-- [`document\xml\xmlBuildRelativeURI`](../../docs/core_catalog/bindings/document.lm2#L138691)
-- [`document\xml\xmlBuildRelativeURISafe`](../../docs/core_catalog/bindings/document.lm2#L138692)
-- [`document\xml\xmlBuildURI`](../../docs/core_catalog/bindings/document.lm2#L138693)
-- [`document\xml\xmlBuildURISafe`](../../docs/core_catalog/bindings/document.lm2#L138694)
-- [`document\xml\xmlCanonicPath`](../../docs/core_catalog/bindings/document.lm2#L138700)
-- [`document\xml\xmlCharStrdup`](../../docs/core_catalog/bindings/document.lm2#L138728)
-- [`document\xml\xmlCharStrndup`](../../docs/core_catalog/bindings/document.lm2#L138729)
-- [`document\xml\xmlCreateURI`](../../docs/core_catalog/bindings/document.lm2#L138776)
-- [`document\xml\xmlFreeURI`](../../docs/core_catalog/bindings/document.lm2#L138917)
-- [`document\xml\xmlNormalizeURIPath`](../../docs/core_catalog/bindings/document.lm2#L139166)
-- [`document\xml\xmlPathToURI`](../../docs/core_catalog/bindings/document.lm2#L139269)
-- [`document\xml\xmlPrintURI`](../../docs/core_catalog/bindings/document.lm2#L139283)
-- [`document\xml\xmlURIEscape`](../../docs/core_catalog/bindings/document.lm2#L139617)
-- [`document\xml\xmlURIEscapeStr`](../../docs/core_catalog/bindings/document.lm2#L139618)
-- [`document\xml\xmlURIUnescapeString`](../../docs/core_catalog/bindings/document.lm2#L139619)
+- [`document\xml\text_append`](../../docs/core_catalog/bindings/document.lm2#L107175) — Append a piece of text to the end of a list
+- [`document\xml\xml_insert_uri`](../../docs/core_catalog/bindings/document.lm2#L107219)
+- [`document\xml\xml_quote_elem`](../../docs/core_catalog/bindings/document.lm2#L107163) — Quote an XML element
+- [`document\xml\xml_quote_string`](../../docs/core_catalog/bindings/document.lm2#L107089) — quote an XML string Replace '\<', '\>', and '\&' with '\&lt;', '\&gt;', and '\&amp;'.
+- [`document\xml\xml_to_text`](../../docs/core_catalog/bindings/document.lm2#L107106) — Converts an XML element tree to flat text
+- [`document\xml\xmlBuildRelativeURI`](../../docs/core_catalog/bindings/document.lm2#L110970)
+- [`document\xml\xmlBuildRelativeURISafe`](../../docs/core_catalog/bindings/document.lm2#L110987)
+- [`document\xml\xmlBuildURI`](../../docs/core_catalog/bindings/document.lm2#L110975)
+- [`document\xml\xmlBuildURISafe`](../../docs/core_catalog/bindings/document.lm2#L110992)
+- [`document\xml\xmlCanonicPath`](../../docs/core_catalog/bindings/document.lm2#L114703)
+- [`document\xml\xmlCharStrdup`](../../docs/core_catalog/bindings/document.lm2#L112798)
+- [`document\xml\xmlCharStrndup`](../../docs/core_catalog/bindings/document.lm2#L107660)
+- [`document\xml\xmlCreateURI`](../../docs/core_catalog/bindings/document.lm2#L110692)
+- [`document\xml\xmlFreeURI`](../../docs/core_catalog/bindings/document.lm2#L115595)
+- [`document\xml\xmlNormalizeURIPath`](../../docs/core_catalog/bindings/document.lm2#L114713)
+- [`document\xml\xmlPathToURI`](../../docs/core_catalog/bindings/document.lm2#L114723)
+- [`document\xml\xmlPrintURI`](../../docs/core_catalog/bindings/document.lm2#L115410)
+- [`document\xml\xmlURIEscape`](../../docs/core_catalog/bindings/document.lm2#L115292)
+- [`document\xml\xmlURIEscapeStr`](../../docs/core_catalog/bindings/document.lm2#L115335)
+- [`document\xml\xmlURIUnescapeString`](../../docs/core_catalog/bindings/document.lm2#L108097)
 
 [All operator groups](../operators.en.md) · [XML documents](document-xml.en.md)

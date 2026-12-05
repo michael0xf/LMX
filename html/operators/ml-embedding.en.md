@@ -12,7 +12,7 @@ Rows are selected from a prepared vector table by ID and averaged. The `normaliz
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| LMX Static Embeddings | [Help](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lmx) | [Adapters](../../docs/core_catalog/bindings/ml.lm2#L274) | Averaging vectors from a table with optional L2 normalization. |
+| LMX Static Embeddings | [Help](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lmx) | [Adapters](../../docs/core_catalog/bindings/ml.lm2#L248) | Averaging vectors from a table with optional L2 normalization. |
 
 <a id="purpose-utilities"></a>
 ## Mean vector and operation result
@@ -27,8 +27,8 @@ Rows are selected from a prepared vector table by ID and averaged. The `normaliz
 | `output`, `output_count` | Buffer of at least `dimensions` float elements; capacity is an element count. |
 | `status` | Result code to obtain its textual description. |
 
-- [`ml\embedding\lmx_embedding_status_string`](../../docs/core_catalog/bindings/ml.lm2#L328)
-- [`ml\embedding\lmx_static_embeddings_encode_ids`](../../docs/core_catalog/bindings/ml.lm2#L329)
+- [`ml\embedding\lmx_embedding_status_string`](../../docs/core_catalog/bindings/ml.lm2#L270)
+- [`ml\embedding\lmx_static_embeddings_encode_ids`](../../docs/core_catalog/bindings/ml.lm2#L259)
 
 <a id="example-capi_1366d11eaa6d7b12"></a>
 ### Example: `ml\embedding\lmx_static_embeddings_encode_ids`

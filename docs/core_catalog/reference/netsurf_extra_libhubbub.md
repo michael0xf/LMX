@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/netsurf_extra_libhubbub.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\html](../bindings/document.lm2#L73655).
+Адаптеры: [document\html](../bindings/document.lm2#L66542).
 
 Версия: `0.3.8`.
 Записей: **28**; кандидатов вызова: **8**; scalar prototypes: **0**.

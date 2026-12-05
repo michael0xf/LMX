@@ -1,6 +1,3 @@
-# Generated from the pinned C catalogue and typed plans by build_adapter_drafts.py.
-# This .lm2 file supplies the L2 profile; grouping names are ordinary DATA.
-# Native ABI admission and runtime acceptance retain their per-entry contracts.
 include: "\"SGP4.h\""
 
 orbit:
@@ -11,7 +8,6 @@ orbit:
                 char: arg_opsmode
                 @BridgeAbi\Pointer: arg_satrec
                 return: @BridgeData\CallResult
-                # capi_e57a6d2055f8f964 | sgp4init
                 sgp4init:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_opsmode; arg_satrec)
@@ -57,7 +53,6 @@ orbit:
                 @BridgeAbi\Pointer: arg_rec
                 char: arg_opsmode
                 return: @BridgeData\CallResult
-                # capi_e5b083b5177ef7f8 | dpper
                 dpper:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_e3; arg_ee2; arg_peo; arg_pgho; arg_pho; arg_pinco; arg_plo; arg_se2; arg_se3; arg_sgh2; arg_sgh3; arg_sgh4; arg_sh2; arg_sh3; arg_si2; arg_si3; arg_sl2; arg_sl3; arg_sl4; arg_t; arg_xgh2; arg_xgh3; arg_xgh4; arg_xh2; arg_xh3; arg_xi2; arg_xi3; arg_xl2; arg_xl3; arg_xl4; arg_zmol; arg_zmos; arg_init; arg_rec; arg_opsmode)
@@ -76,7 +71,6 @@ orbit:
                 double: arg_np
                 @BridgeAbi\Pointer: arg_rec
                 return: @BridgeData\CallResult
-                # capi_9b9904d9db6a9cfc | dscom
                 dscom:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_epoch; arg_ep; arg_argpp; arg_tc; arg_inclp; arg_nodep; arg_np; arg_rec)
@@ -90,7 +84,6 @@ orbit:
                 double: arg_xpidot
                 @BridgeAbi\Pointer: arg_rec
                 return: @BridgeData\CallResult
-                # capi_fb4d76cc4ddbd5fc | dsinit
                 dsinit:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_tc; arg_xpidot; arg_rec)
@@ -103,7 +96,6 @@ orbit:
                 double: arg_epoch
                 @BridgeAbi\Pointer: arg_rec
                 return: @BridgeData\CallResult
-                # capi_c8c3fa1d86f6a2b3 | initl
                 initl:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_epoch; arg_rec)
@@ -115,7 +107,6 @@ orbit:
                 double: arg_tc
                 @BridgeAbi\Pointer: arg_rec
                 return: @BridgeData\CallResult
-                # capi_3ed810363f5a1837 | dspace
                 dspace:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_tc; arg_rec)
@@ -134,7 +125,6 @@ orbit:
                 @BridgeAbi\Pointer: arg_jd
                 @BridgeAbi\Pointer: arg_jdfrac
                 return: @BridgeData\CallResult
-                # capi_66143cc0ee8ca1e7 | jday
                 jday:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_year; arg_mon; arg_day; arg_hr; arg_minute; arg_sec; arg_jd; arg_jdfrac)
@@ -147,7 +137,6 @@ orbit:
                 int: arg_whichconst
                 @BridgeAbi\Pointer: arg_rec
                 return: @BridgeData\CallResult
-                # capi_335838512bf0a658 | getgravconst
                 getgravconst:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_whichconst; arg_rec)
@@ -162,7 +151,6 @@ orbit:
                 @BridgeAbi\NativeArray: arg_r
                 @BridgeAbi\NativeArray: arg_v
                 return: @BridgeData\CallResult
-                # capi_140d403250088d3c | getRV
                 getRV:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_tle; arg_minutesAfterEpoch; arg_r; arg_v)
@@ -177,7 +165,6 @@ orbit:
                 @BridgeAbi\Pointer: arg_r
                 @BridgeAbi\Pointer: arg_v
                 return: @BridgeData\CallResult
-                # capi_8d2e944f9c998fbb | sgp4
                 sgp4:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_satrec; arg_tsince; arg_r; arg_v)
@@ -192,7 +179,6 @@ orbit:
                 @BridgeAbi\NativeArray: arg_r
                 @BridgeAbi\NativeArray: arg_v
                 return: @BridgeData\CallResult
-                # capi_11f80119cd8d76ac | getRVForDate
                 getRVForDate:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_tle; arg_millisSince1970; arg_r; arg_v)
@@ -205,7 +191,6 @@ orbit:
                 @BridgeAbi\Pointer: arg_rec
                 @BridgeAbi\Pointer: arg_str
                 return: @BridgeData\CallResult
-                # capi_0a7762e8915ff483 | parseEpoch
                 parseEpoch:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_rec; arg_str)
@@ -218,7 +203,6 @@ orbit:
                 @BridgeAbi\Pointer: arg_line1
                 @BridgeAbi\Pointer: arg_line2
                 return: @BridgeData\CallResult
-                # capi_d70ec05929b7d3cb | parseLines
                 parseLines:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_tle; arg_line1; arg_line2)
@@ -229,14 +213,12 @@ orbit:
             jdut1:
                 double: jdut1
                 return: double
-                # capi_321d925afa0ec545 | gstime
                 gstime:
                     return: c.gstime(jdut1)
         ---
         prepared:
             @BridgeData\CallRequest: request
             return: @BridgeData\CallResult
-            # capi_e5b083b5177ef7f8 | native gate
             dpper:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_orbits_sgp4, @C99Catalog_orbits_sgp4\Entries\capi_e5b083b5177ef7f8)
@@ -244,7 +226,6 @@ orbit:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_dpper_e5b083b5177ef7f8(f)
                 return: BridgeLower\finish(f, s)
-            # capi_9b9904d9db6a9cfc | native gate
             dscom:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_orbits_sgp4, @C99Catalog_orbits_sgp4\Entries\capi_9b9904d9db6a9cfc)
@@ -252,7 +233,6 @@ orbit:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_dscom_9b9904d9db6a9cfc(f)
                 return: BridgeLower\finish(f, s)
-            # capi_fb4d76cc4ddbd5fc | native gate
             dsinit:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_orbits_sgp4, @C99Catalog_orbits_sgp4\Entries\capi_fb4d76cc4ddbd5fc)
@@ -260,7 +240,6 @@ orbit:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_dsinit_fb4d76cc4ddbd5fc(f)
                 return: BridgeLower\finish(f, s)
-            # capi_3ed810363f5a1837 | native gate
             dspace:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_orbits_sgp4, @C99Catalog_orbits_sgp4\Entries\capi_3ed810363f5a1837)
@@ -268,7 +247,6 @@ orbit:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_dspace_3ed810363f5a1837(f)
                 return: BridgeLower\finish(f, s)
-            # capi_140d403250088d3c | native gate
             getRV:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_orbits_sgp4, @C99Catalog_orbits_sgp4\Entries\capi_140d403250088d3c)
@@ -276,7 +254,6 @@ orbit:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_getRV_140d403250088d3c(f)
                 return: BridgeLower\finish(f, s)
-            # capi_11f80119cd8d76ac | native gate
             getRVForDate:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_orbits_sgp4, @C99Catalog_orbits_sgp4\Entries\capi_11f80119cd8d76ac)
@@ -284,7 +261,6 @@ orbit:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_getRVForDate_11f80119cd8d76ac(f)
                 return: BridgeLower\finish(f, s)
-            # capi_335838512bf0a658 | native gate
             getgravconst:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_orbits_sgp4, @C99Catalog_orbits_sgp4\Entries\capi_335838512bf0a658)
@@ -292,7 +268,6 @@ orbit:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_getgravconst_335838512bf0a658(f)
                 return: BridgeLower\finish(f, s)
-            # capi_c8c3fa1d86f6a2b3 | native gate
             initl:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_orbits_sgp4, @C99Catalog_orbits_sgp4\Entries\capi_c8c3fa1d86f6a2b3)
@@ -300,7 +275,6 @@ orbit:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_initl_c8c3fa1d86f6a2b3(f)
                 return: BridgeLower\finish(f, s)
-            # capi_66143cc0ee8ca1e7 | native gate
             jday:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_orbits_sgp4, @C99Catalog_orbits_sgp4\Entries\capi_66143cc0ee8ca1e7)
@@ -308,7 +282,6 @@ orbit:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_jday_66143cc0ee8ca1e7(f)
                 return: BridgeLower\finish(f, s)
-            # capi_0a7762e8915ff483 | native gate
             parseEpoch:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_orbits_sgp4, @C99Catalog_orbits_sgp4\Entries\capi_0a7762e8915ff483)
@@ -316,7 +289,6 @@ orbit:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_parseEpoch_0a7762e8915ff483(f)
                 return: BridgeLower\finish(f, s)
-            # capi_d70ec05929b7d3cb | native gate
             parseLines:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_orbits_sgp4, @C99Catalog_orbits_sgp4\Entries\capi_d70ec05929b7d3cb)
@@ -324,7 +296,6 @@ orbit:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_parseLines_d70ec05929b7d3cb(f)
                 return: BridgeLower\finish(f, s)
-            # capi_8d2e944f9c998fbb | native gate
             sgp4:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_orbits_sgp4, @C99Catalog_orbits_sgp4\Entries\capi_8d2e944f9c998fbb)
@@ -332,7 +303,6 @@ orbit:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_sgp4_8d2e944f9c998fbb(f)
                 return: BridgeLower\finish(f, s)
-            # capi_e57a6d2055f8f964 | native gate
             sgp4init:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_orbits_sgp4, @C99Catalog_orbits_sgp4\Entries\capi_e57a6d2055f8f964)

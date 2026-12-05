@@ -10,8 +10,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| cute_aseprite | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L92584) | Загрузка Aseprite в объект ase_t с кадрами, слоями и пикселями. |
-| cute_spritebatch | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L92657) | Учёт атласов текстур и пакетная отрисовка спрайтов через предоставленные приложением функции управления текстурами и отправки команд. |
+| cute_aseprite | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L83269) | Загрузка Aseprite в объект ase_t с кадрами, слоями и пикселями. |
+| cute_spritebatch | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L83336) | Учёт атласов текстур и пакетная отрисовка спрайтов через предоставленные приложением функции управления текстурами и отправки команд. |
 
 ## Содержание
 
@@ -31,7 +31,7 @@
 | `texture_id`, `w`, `h` | Идентификатор готовой текстуры атласа и её размеры. |
 | `sprites`, `sprite_count` | Массив описаний спрайтов в атласе и число описаний. |
 
-- [`image\sprite\spritebatch_register_premade_atlas`](../../docs/core_catalog/bindings/image.lm2#L92938)
+- [`image\sprite\spritebatch_register_premade_atlas`](../../docs/core_catalog/bindings/image.lm2#L83386)
 
 <a id="purpose-sprites"></a>
 ## Спрайты и анимация
@@ -47,21 +47,21 @@
 | `generate_texture_callback`, `delete_texture_callback`, `get_pixels_callback`, `batch_callback`, `sprites_sorter_callback`, `udata` | Обработчики создания/удаления текстур, получения пикселей, вывода пакета и сортировки; udata передаётся им как данные приложения. |
 | `aseprite`, `memory`, `size`, `path`, `mem_ctx` | Документ Aseprite, его источник в памяти/файле и контекст выделения памяти. |
 
-- [`image\sprite\cute_aseprite_free`](../../docs/core_catalog/bindings/image.lm2#L92927)
-- [`image\sprite\cute_aseprite_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L92928)
-- [`image\sprite\cute_aseprite_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L92929)
-- [`image\sprite\spritebatch_clear`](../../docs/core_catalog/bindings/image.lm2#L92930)
-- [`image\sprite\spritebatch_defrag`](../../docs/core_catalog/bindings/image.lm2#L92931)
-- [`image\sprite\spritebatch_fetch`](../../docs/core_catalog/bindings/image.lm2#L92932)
-- [`image\sprite\spritebatch_flush`](../../docs/core_catalog/bindings/image.lm2#L92933)
-- [`image\sprite\spritebatch_init`](../../docs/core_catalog/bindings/image.lm2#L92934)
-- [`image\sprite\spritebatch_invalidate`](../../docs/core_catalog/bindings/image.lm2#L92935)
-- [`image\sprite\spritebatch_prefetch`](../../docs/core_catalog/bindings/image.lm2#L92936)
-- [`image\sprite\spritebatch_push`](../../docs/core_catalog/bindings/image.lm2#L92937)
-- [`image\sprite\spritebatch_reset_function_ptrs`](../../docs/core_catalog/bindings/image.lm2#L92939)
-- [`image\sprite\spritebatch_set_default_config`](../../docs/core_catalog/bindings/image.lm2#L92940)
-- [`image\sprite\spritebatch_term`](../../docs/core_catalog/bindings/image.lm2#L92941)
-- [`image\sprite\spritebatch_tick`](../../docs/core_catalog/bindings/image.lm2#L92942)
+- [`image\sprite\cute_aseprite_free`](../../docs/core_catalog/bindings/image.lm2#L83288)
+- [`image\sprite\cute_aseprite_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L83299)
+- [`image\sprite\cute_aseprite_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L83277)
+- [`image\sprite\spritebatch_clear`](../../docs/core_catalog/bindings/image.lm2#L83426)
+- [`image\sprite\spritebatch_defrag`](../../docs/core_catalog/bindings/image.lm2#L83431)
+- [`image\sprite\spritebatch_fetch`](../../docs/core_catalog/bindings/image.lm2#L83400)
+- [`image\sprite\spritebatch_flush`](../../docs/core_catalog/bindings/image.lm2#L83436)
+- [`image\sprite\spritebatch_init`](../../docs/core_catalog/bindings/image.lm2#L83458)
+- [`image\sprite\spritebatch_invalidate`](../../docs/core_catalog/bindings/image.lm2#L83359)
+- [`image\sprite\spritebatch_prefetch`](../../docs/core_catalog/bindings/image.lm2#L83405)
+- [`image\sprite\spritebatch_push`](../../docs/core_catalog/bindings/image.lm2#L83370)
+- [`image\sprite\spritebatch_reset_function_ptrs`](../../docs/core_catalog/bindings/image.lm2#L83347)
+- [`image\sprite\spritebatch_set_default_config`](../../docs/core_catalog/bindings/image.lm2#L83416)
+- [`image\sprite\spritebatch_term`](../../docs/core_catalog/bindings/image.lm2#L83441)
+- [`image\sprite\spritebatch_tick`](../../docs/core_catalog/bindings/image.lm2#L83446)
 
 <a id="example-capi_b2567857a78fadec"></a>
 ### Пример: `image\sprite\cute_aseprite_load_from_file`

@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/numeric_extra_libfixmatrix.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [math\linear](../bindings/math.lm2#L45488).
+Адаптеры: [math\linear](../bindings/math.lm2#L39944).
 
 Версия: `snapshot a8d583e4fe1f`.
 Записей: **53**; кандидатов вызова: **53**; scalar prototypes: **0**.

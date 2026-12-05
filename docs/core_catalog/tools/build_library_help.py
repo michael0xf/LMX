@@ -397,6 +397,55 @@ def index_source(topics, language='en'):
     return lines_text(lines)
 
 
+def refresh_binding_sources(catalog_root):
+    """Refresh derived adapter locations after reviewing regenerated source."""
+    from build_adapter_drafts import binding_index
+    from check_library_help import block, header
+
+    input_path = catalog_root / 'help/library_topics.json'
+    document = json.loads(input_path.read_text(encoding='utf-8'))
+    entries = binding_index(catalog_root)['entries']
+    project = catalog_root.parents[1]
+    sources = {}
+    changed = []
+    for topic in document['topics']:
+        selected = topic['selected_candidate']
+        entry = entries[selected['id']]
+        for selected_field, entry_field in (('component', 'component'), ('adapter_mode', 'mode'),
+                                            ('binding_path', 'body_path'), ('public_path', 'public_path'),
+                                            ('alias_path', 'alias_path'),
+                                            ('prepared_binding_path', 'prepared_binding_path')):
+            if selected[selected_field] != entry[entry_field]:
+                raise ValueError(f'Adapter route changed; review help scenario: {topic["component"]}: {selected_field}')
+        path = 'docs/core_catalog/' + entry['adapter_file']
+        if path not in sources:
+            data = (project / path).read_bytes()
+            sources[path] = (data.decode('utf-8'), sha(data))
+        text, digest = sources[path]
+        if header(text, entry['data_path']) != selected['actual_data_header']:
+            raise ValueError(f'Adapter DATA changed; review help scenario: {topic["component"]}')
+        block(text, entry['body_path'])
+        if text.splitlines()[entry['body_line'] - 1].strip() != entry['body_path'].rsplit('\\', 1)[-1] + ':':
+            raise ValueError(f'Grouped index does not locate the adapter body: {topic["component"]}')
+        stored = selected['binding_source']
+        if stored['path'] != path:
+            raise ValueError(f'Adapter file changed; review help scenario: {topic["component"]}')
+        location = {'path': path, 'line': entry['body_line'], 'sha256': digest}
+        changed_topic = stored != location
+        for evidence in topic['evidence']:
+            if evidence['path'].startswith('docs/core_catalog/bindings/'):
+                if evidence['path'] != path or evidence['line'] != stored['line']:
+                    raise ValueError(f'Adapter evidence has a different target; review help scenario: {topic["component"]}')
+                changed_topic |= evidence['line'] != location['line'] or evidence['sha256'] != digest
+                evidence.update(line=location['line'], sha256=digest)
+        if changed_topic:
+            selected['binding_source'] = location
+            changed.append(topic['component'])
+    if changed:
+        input_path.write_text(json.dumps(document, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    return changed
+
+
 def expected_files(catalog_root):
     input_path = catalog_root / 'help/library_topics.json'
     document = json.loads(input_path.read_text(encoding='utf-8'))
@@ -430,9 +479,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--catalog-root', type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument('--check', action='store_true')
+    parser.add_argument('--refresh-binding-sources', action='store_true',
+                        help='refresh adapter body lines and hashes from the grouped index after reviewing source changes')
     parser.add_argument('--report', type=Path)
     args = parser.parse_args()
+    if args.check and args.refresh_binding_sources:
+        parser.error('--check cannot be combined with --refresh-binding-sources')
     root = args.catalog_root.resolve()
+    refreshed = refresh_binding_sources(root) if args.refresh_binding_sources else []
     outputs, topics = expected_files(root)
     changed = []
     for path, text in outputs.items():
@@ -444,6 +498,7 @@ def main():
                 path.write_bytes(data)
     report = {'mode': 'LMX_HELP_SOURCE_GENERATION_NOT_EXECUTION',
               'libraries': len(topics), 'files': len(outputs), 'changed': changed,
+              'refreshed_binding_sources': refreshed,
               'brief_translations': {language: sum(language in t.get('brief_translations', {}) for t in topics)
                                      for language in sorted({language for t in topics for language in t.get('brief_translations', {})})},
               'direct_examples': sum(t['selected_candidate']['adapter_mode'] == 'direct_scalar' for t in topics),

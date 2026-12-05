@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/storage_extra_tinycbor.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\binary](../bindings/document.lm2#L20812).
+Адаптеры: [document\binary](../bindings/document.lm2#L18650).
 
 Версия: `CMake project 7.2, library VERSION 0.7.2; pinned snapshot`.
 Записей: **105**; кандидатов вызова: **90**; scalar prototypes: **0**.

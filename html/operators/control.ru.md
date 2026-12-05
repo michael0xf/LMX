@@ -12,7 +12,7 @@ PID-регулятор хранит состояние между измерен
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| PID | [Справка](../../docs/core_catalog/bindings/control_extra_pid.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/control.lm2#L6) | Дискретное PID-регулирование с фильтрацией производной и ограничениями интегратора и выхода. |
+| PID | [Справка](../../docs/core_catalog/bindings/control_extra_pid.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/control.lm2#L3) | Дискретное PID-регулирование с фильтрацией производной и ограничениями интегратора и выхода. |
 
 <a id="purpose-operations"></a>
 ## Регулирование и управление
@@ -24,8 +24,8 @@ PID-регулятор хранит состояние между измерен
 | `pid` | Состояние PID. До первого обновления задают `Kp`, `Ki`, `Kd`, период `T` в секундах и ограничения выхода/интегратора. |
 | `setpoint`, `measurement` | Желаемое и измеренное значения; ошибка вычисляется как `setpoint − measurement`, результат — новое управление. |
 
-- [`control\PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L57)
-- [`control\PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L58)
+- [`control\PIDController_Init`](../../docs/core_catalog/bindings/control.lm2#L22)
+- [`control\PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L11)
 
 <a id="example-capi_939f3e869425716a"></a>
 ### Пример: `control\PIDController_Update`

@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/graphics_nuklear.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [ui](../bindings/ui.lm2#L1293).
+Адаптеры: [ui](../bindings/ui.lm2#L1164).
 
 Версия: `v4.13.4`.
 Записей: **1036**; кандидатов вызова: **567**; scalar prototypes: **0**.

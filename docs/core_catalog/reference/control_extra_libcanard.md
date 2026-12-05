@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/control_extra_libcanard.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [net\can](../bindings/net.lm2#L1144).
+Адаптеры: [net\can](../bindings/net.lm2#L1045).
 
 Версия: `5.0.0`.
 Записей: **32**; кандидатов вызова: **26**; scalar prototypes: **0**.

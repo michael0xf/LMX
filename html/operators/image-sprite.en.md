@@ -10,8 +10,8 @@ Group: `image\sprite`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| cute_aseprite | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L92584) | Load Aseprite animation documents into an owned ase_t containing frames, layers and pixel data. |
-| cute_spritebatch | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L92657) | Texture atlas bookkeeping and sprite batching through host-supplied texture and submission callbacks. |
+| cute_aseprite | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L83269) | Load Aseprite animation documents into an owned ase_t containing frames, layers and pixel data. |
+| cute_spritebatch | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L83336) | Texture atlas bookkeeping and sprite batching through host-supplied texture and submission callbacks. |
 
 ## Contents
 
@@ -31,7 +31,7 @@ An atlas packs several images into one texture. Register a premade atlas when av
 | `texture_id`, `w`, `h` | Existing atlas texture ID and dimensions. |
 | `sprites`, `sprite_count` | Atlas sprite descriptions and their count. |
 
-- [`image\sprite\spritebatch_register_premade_atlas`](../../docs/core_catalog/bindings/image.lm2#L92938)
+- [`image\sprite\spritebatch_register_premade_atlas`](../../docs/core_catalog/bindings/image.lm2#L83386)
 
 <a id="purpose-sprites"></a>
 ## Sprites and animation
@@ -47,21 +47,21 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 | `generate_texture_callback`, `delete_texture_callback`, `get_pixels_callback`, `batch_callback`, `sprites_sorter_callback`, `udata` | Callbacks for texture creation/release, pixel access, batch output and sorting; udata carries application data. |
 | `aseprite`, `memory`, `size`, `path`, `mem_ctx` | Aseprite document, memory/file source and allocation context. |
 
-- [`image\sprite\cute_aseprite_free`](../../docs/core_catalog/bindings/image.lm2#L92927)
-- [`image\sprite\cute_aseprite_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L92928)
-- [`image\sprite\cute_aseprite_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L92929)
-- [`image\sprite\spritebatch_clear`](../../docs/core_catalog/bindings/image.lm2#L92930)
-- [`image\sprite\spritebatch_defrag`](../../docs/core_catalog/bindings/image.lm2#L92931)
-- [`image\sprite\spritebatch_fetch`](../../docs/core_catalog/bindings/image.lm2#L92932)
-- [`image\sprite\spritebatch_flush`](../../docs/core_catalog/bindings/image.lm2#L92933)
-- [`image\sprite\spritebatch_init`](../../docs/core_catalog/bindings/image.lm2#L92934)
-- [`image\sprite\spritebatch_invalidate`](../../docs/core_catalog/bindings/image.lm2#L92935)
-- [`image\sprite\spritebatch_prefetch`](../../docs/core_catalog/bindings/image.lm2#L92936)
-- [`image\sprite\spritebatch_push`](../../docs/core_catalog/bindings/image.lm2#L92937)
-- [`image\sprite\spritebatch_reset_function_ptrs`](../../docs/core_catalog/bindings/image.lm2#L92939)
-- [`image\sprite\spritebatch_set_default_config`](../../docs/core_catalog/bindings/image.lm2#L92940)
-- [`image\sprite\spritebatch_term`](../../docs/core_catalog/bindings/image.lm2#L92941)
-- [`image\sprite\spritebatch_tick`](../../docs/core_catalog/bindings/image.lm2#L92942)
+- [`image\sprite\cute_aseprite_free`](../../docs/core_catalog/bindings/image.lm2#L83288)
+- [`image\sprite\cute_aseprite_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L83299)
+- [`image\sprite\cute_aseprite_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L83277)
+- [`image\sprite\spritebatch_clear`](../../docs/core_catalog/bindings/image.lm2#L83426)
+- [`image\sprite\spritebatch_defrag`](../../docs/core_catalog/bindings/image.lm2#L83431)
+- [`image\sprite\spritebatch_fetch`](../../docs/core_catalog/bindings/image.lm2#L83400)
+- [`image\sprite\spritebatch_flush`](../../docs/core_catalog/bindings/image.lm2#L83436)
+- [`image\sprite\spritebatch_init`](../../docs/core_catalog/bindings/image.lm2#L83458)
+- [`image\sprite\spritebatch_invalidate`](../../docs/core_catalog/bindings/image.lm2#L83359)
+- [`image\sprite\spritebatch_prefetch`](../../docs/core_catalog/bindings/image.lm2#L83405)
+- [`image\sprite\spritebatch_push`](../../docs/core_catalog/bindings/image.lm2#L83370)
+- [`image\sprite\spritebatch_reset_function_ptrs`](../../docs/core_catalog/bindings/image.lm2#L83347)
+- [`image\sprite\spritebatch_set_default_config`](../../docs/core_catalog/bindings/image.lm2#L83416)
+- [`image\sprite\spritebatch_term`](../../docs/core_catalog/bindings/image.lm2#L83441)
+- [`image\sprite\spritebatch_tick`](../../docs/core_catalog/bindings/image.lm2#L83446)
 
 <a id="example-capi_b2567857a78fadec"></a>
 ### Example: `image\sprite\cute_aseprite_load_from_file`

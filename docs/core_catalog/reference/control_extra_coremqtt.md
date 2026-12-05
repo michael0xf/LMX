@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/control_extra_coremqtt.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [net\mqtt](../bindings/net.lm2#L32746).
+Адаптеры: [net\mqtt](../bindings/net.lm2#L29556).
 
 Версия: `5.0.2`.
 Записей: **116**; кандидатов вызова: **108**; scalar prototypes: **0**.

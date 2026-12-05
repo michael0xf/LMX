@@ -1,6 +1,3 @@
-# Generated from the pinned C catalogue and typed plans by build_adapter_drafts.py.
-# This .lm2 file supplies the L2 profile; grouping names are ordinary DATA.
-# Native ABI admission and runtime acceptance retain their per-entry contracts.
 include: "\"erfa.h\""
 include: "\"erfaextra.h\""
 
@@ -15,7 +12,6 @@ astro:
                 double: arg_asec
                 @BridgeAbi\Pointer: arg_rad
                 return: @BridgeData\CallResult
-                # capi_4129ce2fef72493d | eraAf2a
                 eraAf2a:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_s; arg_ideg; arg_iamin; arg_asec; arg_rad)
@@ -30,7 +26,6 @@ astro:
                 double: arg_sec
                 @BridgeAbi\Pointer: arg_days
                 return: @BridgeData\CallResult
-                # capi_6a25e7f41335fe72 | eraTf2d
                 eraTf2d:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_s; arg_ihour; arg_imin; arg_sec; arg_days)
@@ -45,7 +40,6 @@ astro:
                 double: arg_sec
                 @BridgeAbi\Pointer: arg_rad
                 return: @BridgeData\CallResult
-                # capi_1466c81d2dad6cc5 | eraTf2a
                 eraTf2a:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_s; arg_ihour; arg_imin; arg_sec; arg_rad)
@@ -69,7 +63,6 @@ astro:
                 double: arg_wl
                 @BridgeAbi\Pointer: arg_astrom
                 return: @BridgeData\CallResult
-                # capi_7d16dc7a278e65c0 | eraApio13
                 eraApio13:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_utc1; arg_utc2; arg_dut1; arg_elong; arg_phi; arg_hm; arg_xp; arg_yp; arg_phpa; arg_tc; arg_rh; arg_wl; arg_astrom)
@@ -96,13 +89,11 @@ astro:
                 @BridgeAbi\Pointer: arg_px2
                 @BridgeAbi\Pointer: arg_rv2
                 return: @BridgeData\CallResult
-                # capi_a03069dffbf7f552 | eraPmsafe
                 eraPmsafe:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_ra1; arg_dec1; arg_pmr1; arg_pmd1; arg_px1; arg_rv1; arg_ep1a; arg_ep1b; arg_ep2a; arg_ep2b; arg_ra2; arg_dec2; arg_pmr2; arg_pmd2; arg_px2; arg_rv2)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 16)
                     return: astro\erfa\prepared\eraPmsafe(request := request)
-                # capi_03ba7de34033ed33 | eraStarpm
                 eraStarpm:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_ra1; arg_dec1; arg_pmr1; arg_pmd1; arg_px1; arg_rv1; arg_ep1a; arg_ep1b; arg_ep2a; arg_ep2b; arg_ra2; arg_dec2; arg_pmr2; arg_pmd2; arg_px2; arg_rv2)
@@ -122,7 +113,6 @@ astro:
                 double: arg_yp
                 @BridgeAbi\NativeArray: arg_rc2t
                 return: @BridgeData\CallResult
-                # capi_a8e722688b787874 | eraC2tpe
                 eraC2tpe:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_tta; arg_ttb; arg_uta; arg_utb; arg_dpsi; arg_deps; arg_xp; arg_yp; arg_rc2t)
@@ -141,7 +131,6 @@ astro:
                 double: arg_yp
                 @BridgeAbi\NativeArray: arg_rc2t
                 return: @BridgeData\CallResult
-                # capi_aaa8b17238543440 | eraC2txy
                 eraC2txy:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_tta; arg_ttb; arg_uta; arg_utb; arg_x; arg_y; arg_xp; arg_yp; arg_rc2t)
@@ -166,7 +155,6 @@ astro:
                 @BridgeAbi\Pointer: arg_astrom
                 @BridgeAbi\Pointer: arg_eo
                 return: @BridgeData\CallResult
-                # capi_6392f7b04d673f98 | eraApco13
                 eraApco13:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_utc1; arg_utc2; arg_dut1; arg_elong; arg_phi; arg_hm; arg_xp; arg_yp; arg_phpa; arg_tc; arg_rh; arg_wl; arg_astrom; arg_eo)
@@ -201,7 +189,6 @@ astro:
                 @BridgeAbi\Pointer: arg_rob
                 @BridgeAbi\Pointer: arg_eo
                 return: @BridgeData\CallResult
-                # capi_ff2ea1a979a80e1f | eraAtco13
                 eraAtco13:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_rc; arg_dc; arg_pr; arg_pd; arg_px; arg_rv; arg_utc1; arg_utc2; arg_dut1; arg_elong; arg_phi; arg_hm; arg_xp; arg_yp; arg_phpa; arg_tc; arg_rh; arg_wl; arg_aob; arg_zob; arg_hob; arg_dob; arg_rob; arg_eo)
@@ -223,7 +210,6 @@ astro:
                 @BridgeAbi\Pointer: arg_di
                 @BridgeAbi\Pointer: arg_eo
                 return: @BridgeData\CallResult
-                # capi_9b9506036c1f2dc4 | eraAtci13
                 eraAtci13:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_rc; arg_dc; arg_pr; arg_pd; arg_px; arg_rv; arg_date1; arg_date2; arg_ri; arg_di; arg_eo)
@@ -244,7 +230,6 @@ astro:
                 double: arg_refb
                 @BridgeAbi\Pointer: arg_astrom
                 return: @BridgeData\CallResult
-                # capi_1b652591afe78167 | eraApio
                 eraApio:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_sp; arg_theta; arg_elong; arg_phi; arg_hm; arg_xp; arg_yp; arg_refa; arg_refb; arg_astrom)
@@ -265,7 +250,6 @@ astro:
                 @BridgeAbi\Pointer: arg_ra
                 @BridgeAbi\Pointer: arg_da
                 return: @BridgeData\CallResult
-                # capi_35e679a3d0933544 | eraAtcc13
                 eraAtcc13:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_rc; arg_dc; arg_pr; arg_pd; arg_px; arg_rv; arg_date1; arg_date2; arg_ra; arg_da)
@@ -295,7 +279,6 @@ astro:
                 @BridgeAbi\Pointer: arg_dob
                 @BridgeAbi\Pointer: arg_rob
                 return: @BridgeData\CallResult
-                # capi_eca2081316433be3 | eraAtio13
                 eraAtio13:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_ri; arg_di; arg_utc1; arg_utc2; arg_dut1; arg_elong; arg_phi; arg_hm; arg_xp; arg_yp; arg_phpa; arg_tc; arg_rh; arg_wl; arg_aob; arg_zob; arg_hob; arg_dob; arg_rob)
@@ -315,7 +298,6 @@ astro:
                 @BridgeAbi\NativeArray: arg_pob
                 @BridgeAbi\NativeArray: arg_pco
                 return: @BridgeData\CallResult
-                # capi_9146216701150a2b | eraPmpx
                 eraPmpx:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_rc; arg_dc; arg_pr; arg_pd; arg_px; arg_rv; arg_pmt; arg_pob; arg_pco)
@@ -334,7 +316,6 @@ astro:
                 double: arg_theta
                 @BridgeAbi\NativeArray: arg_pv
                 return: @BridgeData\CallResult
-                # capi_6f80fdd849af0442 | eraPvtob
                 eraPvtob:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_elong; arg_phi; arg_height; arg_xp; arg_yp; arg_sp; arg_theta; arg_pv)
@@ -356,7 +337,6 @@ astro:
                 @BridgeAbi\Pointer: arg_ri
                 @BridgeAbi\Pointer: arg_di
                 return: @BridgeData\CallResult
-                # capi_e79a904e5f5a16e2 | eraAtciqn
                 eraAtciqn:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_rc; arg_dc; arg_pr; arg_pd; arg_px; arg_rv; arg_astrom; arg_n; arg_b; arg_ri; arg_di)
@@ -379,7 +359,6 @@ astro:
                 @BridgeAbi\Pointer: arg_p2000
                 @BridgeAbi\Pointer: arg_v2000
                 return: @BridgeData\CallResult
-                # capi_80a86ba93eaa0b89 | eraFk425
                 eraFk425:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_r1950; arg_d1950; arg_dr1950; arg_dd1950; arg_p1950; arg_v1950; arg_r2000; arg_d2000; arg_dr2000; arg_dd2000; arg_p2000; arg_v2000)
@@ -401,7 +380,6 @@ astro:
                 @BridgeAbi\Pointer: arg_p1950
                 @BridgeAbi\Pointer: arg_v1950
                 return: @BridgeData\CallResult
-                # capi_cdacf2dd329e4716 | eraFk524
                 eraFk524:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_r2000; arg_d2000; arg_dr2000; arg_dd2000; arg_p2000; arg_v2000; arg_r1950; arg_d1950; arg_dr1950; arg_dd1950; arg_p1950; arg_v1950)
@@ -423,7 +401,6 @@ astro:
                 @BridgeAbi\Pointer: arg_pxh
                 @BridgeAbi\Pointer: arg_rvh
                 return: @BridgeData\CallResult
-                # capi_aedb50d0e2d979ca | eraFk52h
                 eraFk52h:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_r5; arg_d5; arg_dr5; arg_dd5; arg_px5; arg_rv5; arg_rh; arg_dh; arg_drh; arg_ddh; arg_pxh; arg_rvh)
@@ -445,7 +422,6 @@ astro:
                 @BridgeAbi\Pointer: arg_px5
                 @BridgeAbi\Pointer: arg_rv5
                 return: @BridgeData\CallResult
-                # capi_c42ee8ccb204c2c7 | eraH2fk5
                 eraH2fk5:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_rh; arg_dh; arg_drh; arg_ddh; arg_pxh; arg_rvh; arg_r5; arg_d5; arg_dr5; arg_dd5; arg_px5; arg_rv5)
@@ -465,7 +441,6 @@ astro:
                 @BridgeAbi\Pointer: arg_ra
                 @BridgeAbi\Pointer: arg_da
                 return: @BridgeData\CallResult
-                # capi_5f36dfcc0cef4539 | eraAtccq
                 eraAtccq:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_rc; arg_dc; arg_pr; arg_pd; arg_px; arg_rv; arg_astrom; arg_ra; arg_da)
@@ -484,7 +459,6 @@ astro:
                 @BridgeAbi\Pointer: arg_ri
                 @BridgeAbi\Pointer: arg_di
                 return: @BridgeData\CallResult
-                # capi_6de117ee0c709430 | eraAtciq
                 eraAtciq:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_rc; arg_dc; arg_pr; arg_pd; arg_px; arg_rv; arg_astrom; arg_ri; arg_di)
@@ -502,7 +476,6 @@ astro:
                 double: arg_rv
                 @BridgeAbi\NativeArray: arg_pv
                 return: @BridgeData\CallResult
-                # capi_e1de34387e2598da | eraStarpv
                 eraStarpv:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_ra; arg_dec; arg_pmr; arg_pmd; arg_px; arg_rv; arg_pv)
@@ -519,7 +492,6 @@ astro:
                 double: arg_rd
                 @BridgeAbi\NativeArray: arg_pv
                 return: @BridgeData\CallResult
-                # capi_b60d234589f2793a | eraS2pv
                 eraS2pv:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_theta; arg_phi; arg_r; arg_td; arg_pd; arg_rd; arg_pv)
@@ -536,19 +508,16 @@ astro:
                 double: arg_yp
                 @BridgeAbi\NativeArray: arg_rc2t
                 return: @BridgeData\CallResult
-                # capi_d026b92b33e5e607 | eraC2t00a
                 eraC2t00a:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_tta; arg_ttb; arg_uta; arg_utb; arg_xp; arg_yp; arg_rc2t)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 7)
                     return: astro\erfa\prepared\eraC2t00a(request := request)
-                # capi_80cce4532c2f5aa0 | eraC2t00b
                 eraC2t00b:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_tta; arg_ttb; arg_uta; arg_utb; arg_xp; arg_yp; arg_rc2t)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 7)
                     return: astro\erfa\prepared\eraC2t00b(request := request)
-                # capi_322d0f7f73d34ac8 | eraC2t06a
                 eraC2t06a:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_tta; arg_ttb; arg_uta; arg_utb; arg_xp; arg_yp; arg_rc2t)
@@ -565,7 +534,6 @@ astro:
                 double: arg_height
                 @BridgeAbi\NativeArray: arg_xyz
                 return: @BridgeData\CallResult
-                # capi_8a269af365036b05 | eraGd2gce
                 eraGd2gce:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_a; arg_f; arg_elong; arg_phi; arg_height; arg_xyz)
@@ -581,7 +549,6 @@ astro:
                 double: arg_y
                 @BridgeAbi\NativeArray: arg_rc2i
                 return: @BridgeData\CallResult
-                # capi_bd77b5e2a75decb6 | eraC2ixy
                 eraC2ixy:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_x; arg_y; arg_rc2i)
@@ -596,7 +563,6 @@ astro:
                 double: arg_eps
                 @BridgeAbi\NativeArray: arg_r
                 return: @BridgeData\CallResult
-                # capi_4309205f39b217ca | eraFw2m
                 eraFw2m:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_gamb; arg_phib; arg_psi; arg_eps; arg_r)
@@ -611,7 +577,6 @@ astro:
                 double: arg_ttb
                 @BridgeAbi\NativeArray: arg_rnpb
                 return: @BridgeData\CallResult
-                # capi_a8489185266070a3 | eraGst06
                 eraGst06:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_uta; arg_utb; arg_tta; arg_ttb; arg_rnpb)
@@ -629,7 +594,6 @@ astro:
                 @BridgeAbi\Pointer: arg_z
                 @BridgeAbi\Pointer: arg_theta
                 return: @BridgeData\CallResult
-                # capi_53ae70c91e9d5979 | eraPrec76
                 eraPrec76:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date01; arg_date02; arg_date11; arg_date12; arg_zeta; arg_z; arg_theta)
@@ -646,7 +610,6 @@ astro:
                 @BridgeAbi\Pointer: arg_dc
                 @BridgeAbi\Pointer: arg_eo
                 return: @BridgeData\CallResult
-                # capi_3697f0fcb511338c | eraAtic13
                 eraAtic13:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_ri; arg_di; arg_date1; arg_date2; arg_rc; arg_dc; arg_eo)
@@ -667,13 +630,11 @@ astro:
                 @BridgeAbi\NativeArray: arg_rn
                 @BridgeAbi\NativeArray: arg_rbpn
                 return: @BridgeData\CallResult
-                # capi_31173781bb289bc3 | eraPn00
                 eraPn00:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_dpsi; arg_deps; arg_epsa; arg_rb; arg_rp; arg_rbp; arg_rn; arg_rbpn)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 10)
                     return: astro\erfa\prepared\eraPn00(request := request)
-                # capi_2b0c4287886e31d5 | eraPn06
                 eraPn06:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_dpsi; arg_deps; arg_epsa; arg_rb; arg_rp; arg_rbp; arg_rn; arg_rbpn)
@@ -692,7 +653,6 @@ astro:
                 @BridgeAbi\Pointer: arg_dr5
                 @BridgeAbi\Pointer: arg_dd5
                 return: @BridgeData\CallResult
-                # capi_d9cf81620e119b33 | eraHfk5z
                 eraHfk5z:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_rh; arg_dh; arg_date1; arg_date2; arg_r5; arg_d5; arg_dr5; arg_dd5)
@@ -710,7 +670,6 @@ astro:
                 @BridgeAbi\Pointer: arg_a02
                 @BridgeAbi\Pointer: arg_b02
                 return: @BridgeData\CallResult
-                # capi_ab7954310ea5d9d6 | eraTpors
                 eraTpors:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_xi; arg_eta; arg_a; arg_b; arg_a01; arg_b01; arg_a02; arg_b02)
@@ -727,7 +686,6 @@ astro:
                 @BridgeAbi\Pointer: arg_xi
                 @BridgeAbi\Pointer: arg_eta
                 return: @BridgeData\CallResult
-                # capi_fccf0ba41cb92f11 | eraTpxes
                 eraTpxes:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_a; arg_b; arg_a0; arg_b0; arg_xi; arg_eta)
@@ -743,7 +701,6 @@ astro:
                 @BridgeAbi\Pointer: arg_dr
                 @BridgeAbi\Pointer: arg_dd
                 return: @BridgeData\CallResult
-                # capi_5795082fb0d9b156 | eraEceq06
                 eraEceq06:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_dl; arg_db; arg_dr; arg_dd)
@@ -759,7 +716,6 @@ astro:
                 @BridgeAbi\Pointer: arg_dl
                 @BridgeAbi\Pointer: arg_db
                 return: @BridgeData\CallResult
-                # capi_22ac651c50c352a5 | eraEqec06
                 eraEqec06:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_dr; arg_dd; arg_dl; arg_db)
@@ -775,7 +731,6 @@ astro:
                 @BridgeAbi\Pointer: arg_x
                 @BridgeAbi\Pointer: arg_y
                 return: @BridgeData\CallResult
-                # capi_61da7f64009d3585 | eraFw2xy
                 eraFw2xy:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_gamb; arg_phib; arg_psi; arg_eps; arg_x; arg_y)
@@ -791,7 +746,6 @@ astro:
                 @BridgeAbi\Pointer: arg_refa
                 @BridgeAbi\Pointer: arg_refb
                 return: @BridgeData\CallResult
-                # capi_b00c1b2a57321d9b | eraRefco
                 eraRefco:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_phpa; arg_tc; arg_rh; arg_wl; arg_refa; arg_refb)
@@ -807,7 +761,6 @@ astro:
                 @BridgeAbi\Pointer: arg_rh
                 @BridgeAbi\Pointer: arg_dh
                 return: @BridgeData\CallResult
-                # capi_9e7dcf4d5f6e6ec4 | eraFk5hz
                 eraFk5hz:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_r5; arg_d5; arg_date1; arg_date2; arg_rh; arg_dh)
@@ -823,7 +776,6 @@ astro:
                 @BridgeAbi\Pointer: arg_a
                 @BridgeAbi\Pointer: arg_b
                 return: @BridgeData\CallResult
-                # capi_199e0fdcff3ffb67 | eraTpsts
                 eraTpsts:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_xi; arg_eta; arg_a0; arg_b0; arg_a; arg_b)
@@ -838,7 +790,6 @@ astro:
                 double: arg_deps
                 @BridgeAbi\NativeArray: arg_rmatn
                 return: @BridgeData\CallResult
-                # capi_f7e99c4c45207030 | eraNumat
                 eraNumat:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_epsa; arg_dpsi; arg_deps; arg_rmatn)
@@ -852,7 +803,6 @@ astro:
                 double: arg_r
                 @BridgeAbi\NativeArray: arg_p
                 return: @BridgeData\CallResult
-                # capi_3c83e5d66dd6caa0 | eraS2p
                 eraS2p:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_theta; arg_phi; arg_r; arg_p)
@@ -866,7 +816,6 @@ astro:
                 double: arg_s
                 @BridgeAbi\NativeArray: arg_rc2i
                 return: @BridgeData\CallResult
-                # capi_3985e7f0805b1e70 | eraC2ixys
                 eraC2ixys:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_x; arg_y; arg_s; arg_rc2i)
@@ -880,7 +829,6 @@ astro:
                 double: arg_sp
                 @BridgeAbi\NativeArray: arg_rpom
                 return: @BridgeData\CallResult
-                # capi_630ad5a4c70b413d | eraPom00
                 eraPom00:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_xp; arg_yp; arg_sp; arg_rpom)
@@ -898,7 +846,6 @@ astro:
                 @BridgeAbi\Pointer: arg_dr1950
                 @BridgeAbi\Pointer: arg_dd1950
                 return: @BridgeData\CallResult
-                # capi_61666c86b501ed2e | eraFk54z
                 eraFk54z:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_r2000; arg_d2000; arg_bepoch; arg_r1950; arg_d1950; arg_dr1950; arg_dd1950)
@@ -914,7 +861,6 @@ astro:
                 @BridgeAbi\Pointer: arg_ha
                 @BridgeAbi\Pointer: arg_dec
                 return: @BridgeData\CallResult
-                # capi_f1f961242d064650 | eraAe2hd
                 eraAe2hd:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_az; arg_el; arg_phi; arg_ha; arg_dec)
@@ -929,7 +875,6 @@ astro:
                 @BridgeAbi\Pointer: arg_dr
                 @BridgeAbi\Pointer: arg_dd
                 return: @BridgeData\CallResult
-                # capi_07ff2b10d45d65c3 | eraLteceq
                 eraLteceq:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_epj; arg_dl; arg_db; arg_dr; arg_dd)
@@ -944,7 +889,6 @@ astro:
                 @BridgeAbi\Pointer: arg_dl
                 @BridgeAbi\Pointer: arg_db
                 return: @BridgeData\CallResult
-                # capi_bc07d0569f2bfc6b | eraLteqec
                 eraLteqec:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_epj; arg_dr; arg_dd; arg_dl; arg_db)
@@ -959,7 +903,6 @@ astro:
                 @BridgeAbi\Pointer: arg_az
                 @BridgeAbi\Pointer: arg_el
                 return: @BridgeData\CallResult
-                # capi_c1d9a23f88e92484 | eraHd2ae
                 eraHd2ae:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_ha; arg_dec; arg_phi; arg_az; arg_el)
@@ -974,7 +917,6 @@ astro:
                 @BridgeAbi\Pointer: arg_r2000
                 @BridgeAbi\Pointer: arg_d2000
                 return: @BridgeData\CallResult
-                # capi_b68a9880a1b134c6 | eraFk45z
                 eraFk45z:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_r1950; arg_d1950; arg_bepoch; arg_r2000; arg_d2000)
@@ -989,7 +931,6 @@ astro:
                 @BridgeAbi\Pointer: arg_ut11
                 @BridgeAbi\Pointer: arg_ut12
                 return: @BridgeData\CallResult
-                # capi_69e08451d8750d34 | eraTaiut1
                 eraTaiut1:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_tai1; arg_tai2; arg_dta; arg_ut11; arg_ut12)
@@ -1004,7 +945,6 @@ astro:
                 @BridgeAbi\Pointer: arg_tt1
                 @BridgeAbi\Pointer: arg_tt2
                 return: @BridgeData\CallResult
-                # capi_9114d3b4d1f7bdd8 | eraTdbtt
                 eraTdbtt:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_tdb1; arg_tdb2; arg_dtr; arg_tt1; arg_tt2)
@@ -1019,7 +959,6 @@ astro:
                 @BridgeAbi\Pointer: arg_ut11
                 @BridgeAbi\Pointer: arg_ut12
                 return: @BridgeData\CallResult
-                # capi_0544b8941b15bf93 | eraTtut1
                 eraTtut1:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_tt1; arg_tt2; arg_dt; arg_ut11; arg_ut12)
@@ -1034,7 +973,6 @@ astro:
                 @BridgeAbi\Pointer: arg_tdb1
                 @BridgeAbi\Pointer: arg_tdb2
                 return: @BridgeData\CallResult
-                # capi_1cb9cb9f27cba9bc | eraTttdb
                 eraTttdb:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_tt1; arg_tt2; arg_dtr; arg_tdb1; arg_tdb2)
@@ -1049,7 +987,6 @@ astro:
                 @BridgeAbi\Pointer: arg_tt1
                 @BridgeAbi\Pointer: arg_tt2
                 return: @BridgeData\CallResult
-                # capi_d352980bb2e0c9e8 | eraUt1tt
                 eraUt1tt:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_ut11; arg_ut12; arg_dt; arg_tt1; arg_tt2)
@@ -1064,7 +1001,6 @@ astro:
                 @BridgeAbi\Pointer: arg_tai1
                 @BridgeAbi\Pointer: arg_tai2
                 return: @BridgeData\CallResult
-                # capi_f9f4c81d988afe20 | eraUt1tai
                 eraUt1tai:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_ut11; arg_ut12; arg_dta; arg_tai1; arg_tai2)
@@ -1079,7 +1015,6 @@ astro:
                 @BridgeAbi\Pointer: arg_utc1
                 @BridgeAbi\Pointer: arg_utc2
                 return: @BridgeData\CallResult
-                # capi_f3b8a0f419dad119 | eraUt1utc
                 eraUt1utc:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_ut11; arg_ut12; arg_dut1; arg_utc1; arg_utc2)
@@ -1094,7 +1029,6 @@ astro:
                 @BridgeAbi\Pointer: arg_ut11
                 @BridgeAbi\Pointer: arg_ut12
                 return: @BridgeData\CallResult
-                # capi_d4f8240129e0d054 | eraUtcut1
                 eraUtcut1:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_utc1; arg_utc2; arg_dut1; arg_ut11; arg_ut12)
@@ -1109,7 +1043,6 @@ astro:
                 int: arg_np
                 @BridgeAbi\NativeArray: arg_pv
                 return: @BridgeData\CallResult
-                # capi_2e4a79ca59c0ab83 | eraPlan94
                 eraPlan94:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_np; arg_pv)
@@ -1123,7 +1056,6 @@ astro:
                 double: arg_date2
                 @BridgeAbi\NativeArray: arg_pv
                 return: @BridgeData\CallResult
-                # capi_efc8851b3578c9d6 | eraMoon98
                 eraMoon98:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_pv)
@@ -1136,13 +1068,11 @@ astro:
                 double: arg_date2
                 @BridgeAbi\NativeArray: arg_rbp
                 return: @BridgeData\CallResult
-                # capi_725fd345760f7b12 | eraPmat00
                 eraPmat00:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_rbp)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
                     return: astro\erfa\prepared\eraPmat00(request := request)
-                # capi_e13128b09ebee9e1 | eraPmat06
                 eraPmat06:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_rbp)
@@ -1155,13 +1085,11 @@ astro:
                 double: arg_date2
                 @BridgeAbi\NativeArray: arg_rbpn
                 return: @BridgeData\CallResult
-                # capi_3a564a5b0ac52a3a | eraPnm00a
                 eraPnm00a:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_rbpn)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
                     return: astro\erfa\prepared\eraPnm00a(request := request)
-                # capi_c3b1c88c57b0326e | eraPnm00b
                 eraPnm00b:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_rbpn)
@@ -1174,19 +1102,16 @@ astro:
                 double: arg_date2
                 @BridgeAbi\NativeArray: arg_rc2i
                 return: @BridgeData\CallResult
-                # capi_0d6bcb59a4b60397 | eraC2i00a
                 eraC2i00a:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_rc2i)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
                     return: astro\erfa\prepared\eraC2i00a(request := request)
-                # capi_b926a4079219f0dd | eraC2i00b
                 eraC2i00b:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_rc2i)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
                     return: astro\erfa\prepared\eraC2i00b(request := request)
-                # capi_a604c98d74210608 | eraC2i06a
                 eraC2i06a:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_rc2i)
@@ -1199,7 +1124,6 @@ astro:
                 double: arg_date2
                 @BridgeAbi\NativeArray: arg_rm
                 return: @BridgeData\CallResult
-                # capi_a140c0a9261f6966 | eraEcm06
                 eraEcm06:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_rm)
@@ -1212,25 +1136,21 @@ astro:
                 double: arg_date2
                 @BridgeAbi\NativeArray: arg_rmatn
                 return: @BridgeData\CallResult
-                # capi_04dbe3231e82a72c | eraNum00a
                 eraNum00a:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_rmatn)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
                     return: astro\erfa\prepared\eraNum00a(request := request)
-                # capi_46e1a617821dc77c | eraNum00b
                 eraNum00b:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_rmatn)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
                     return: astro\erfa\prepared\eraNum00b(request := request)
-                # capi_7fb9df4aa33a644a | eraNum06a
                 eraNum06a:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_rmatn)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
                     return: astro\erfa\prepared\eraNum06a(request := request)
-                # capi_bcd9d64dcb182e0b | eraNutm80
                 eraNutm80:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_rmatn)
@@ -1243,7 +1163,6 @@ astro:
                 double: arg_date2
                 @BridgeAbi\NativeArray: arg_rmatp
                 return: @BridgeData\CallResult
-                # capi_431601e72cc80bd3 | eraPmat76
                 eraPmat76:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_rmatp)
@@ -1256,7 +1175,6 @@ astro:
                 double: arg_date2
                 @BridgeAbi\NativeArray: arg_rmatpn
                 return: @BridgeData\CallResult
-                # capi_bb18df9a705af6c8 | eraPnm80
                 eraPnm80:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_rmatpn)
@@ -1269,7 +1187,6 @@ astro:
                 double: arg_date2
                 @BridgeAbi\NativeArray: arg_rnpb
                 return: @BridgeData\CallResult
-                # capi_467676fb91f33166 | eraPnm06a
                 eraPnm06a:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_rnpb)
@@ -1282,7 +1199,6 @@ astro:
                 double: arg_phi
                 @BridgeAbi\NativeArray: arg_c
                 return: @BridgeData\CallResult
-                # capi_00e949a4d10d7562 | eraS2c
                 eraS2c:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_theta; arg_phi; arg_c)
@@ -1299,7 +1215,6 @@ astro:
                 @BridgeAbi\NativeArray: arg_ehp
                 @BridgeAbi\Pointer: arg_astrom
                 return: @BridgeData\CallResult
-                # capi_11f913ec19c559ef | eraApcs
                 eraApcs:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_pv; arg_ebpv; arg_ehp; arg_astrom)
@@ -1315,13 +1230,11 @@ astro:
                 @BridgeAbi\NativeArray: arg_rp
                 @BridgeAbi\NativeArray: arg_rbp
                 return: @BridgeData\CallResult
-                # capi_0f1392ca24809929 | eraBp00
                 eraBp00:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_rb; arg_rp; arg_rbp)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
                     return: astro\erfa\prepared\eraBp00(request := request)
-                # capi_cae8a0298ff8d917 | eraBp06
                 eraBp06:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_rb; arg_rp; arg_rbp)
@@ -1336,7 +1249,6 @@ astro:
                 @BridgeAbi\NativeArray: arg_v01
                 @BridgeAbi\NativeArray: arg_v02
                 return: @BridgeData\CallResult
-                # capi_a55945cd2b0f7321 | eraTporv
                 eraTporv:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_xi; arg_eta; arg_v; arg_v01; arg_v02)
@@ -1364,7 +1276,6 @@ astro:
                 double: arg_refb
                 @BridgeAbi\Pointer: arg_astrom
                 return: @BridgeData\CallResult
-                # capi_2cabe8723cb5562f | eraApco
                 eraApco:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_ebpv; arg_ehp; arg_x; arg_y; arg_s; arg_theta; arg_elong; arg_phi; arg_hm; arg_xp; arg_yp; arg_sp; arg_refa; arg_refb; arg_astrom)
@@ -1379,7 +1290,6 @@ astro:
                 @BridgeAbi\NativeArray: arg_pvh
                 @BridgeAbi\NativeArray: arg_pvb
                 return: @BridgeData\CallResult
-                # capi_a181ee2fab5178d3 | eraEpv00
                 eraEpv00:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_pvh; arg_pvb)
@@ -1393,7 +1303,6 @@ astro:
                 @BridgeAbi\NativeArray: arg_rbpn
                 @BridgeAbi\NativeArray: arg_rc2i
                 return: @BridgeData\CallResult
-                # capi_eefcf8047ca96e1b | eraC2ibpn
                 eraC2ibpn:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_rbpn; arg_rc2i)
@@ -1407,7 +1316,6 @@ astro:
                 @BridgeAbi\NativeArray: arg_pv
                 @BridgeAbi\NativeArray: arg_spv
                 return: @BridgeData\CallResult
-                # capi_42e45fe6f38ba8f1 | eraS2xpv
                 eraS2xpv:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_s1; arg_s2; arg_pv; arg_spv)
@@ -1421,7 +1329,6 @@ astro:
                 @BridgeAbi\NativeArray: arg_v0
                 @BridgeAbi\NativeArray: arg_v
                 return: @BridgeData\CallResult
-                # capi_1a3f84e6700c045c | eraTpstv
                 eraTpstv:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_xi; arg_eta; arg_v0; arg_v)
@@ -1436,7 +1343,6 @@ astro:
                 @BridgeAbi\NativeArray: arg_pv
                 @BridgeAbi\Pointer: arg_astrom
                 return: @BridgeData\CallResult
-                # capi_b997d9b7d2b39929 | eraApcs13
                 eraApcs13:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_pv; arg_astrom)
@@ -1453,7 +1359,6 @@ astro:
                 @BridgeAbi\Pointer: arg_phi
                 @BridgeAbi\Pointer: arg_height
                 return: @BridgeData\CallResult
-                # capi_38e80c6131081f35 | eraGc2gde
                 eraGc2gde:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_a; arg_f; arg_xyz; arg_elong; arg_phi; arg_height)
@@ -1469,7 +1374,6 @@ astro:
                 @BridgeAbi\NativeArray: arg_ehp
                 @BridgeAbi\Pointer: arg_astrom
                 return: @BridgeData\CallResult
-                # capi_9641288de014e81e | eraApcg
                 eraApcg:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_ebpv; arg_ehp; arg_astrom)
@@ -1488,7 +1392,6 @@ astro:
                 double: arg_s
                 @BridgeAbi\Pointer: arg_astrom
                 return: @BridgeData\CallResult
-                # capi_b1ce12b61a28f528 | eraApci
                 eraApci:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_ebpv; arg_ehp; arg_x; arg_y; arg_s; arg_astrom)
@@ -1502,7 +1405,6 @@ astro:
                 double: arg_date2
                 @BridgeAbi\Pointer: arg_astrom
                 return: @BridgeData\CallResult
-                # capi_c18a7e65781cbb04 | eraApcg13
                 eraApcg13:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_astrom)
@@ -1515,7 +1417,6 @@ astro:
                 double: arg_ut12
                 @BridgeAbi\Pointer: arg_astrom
                 return: @BridgeData\CallResult
-                # capi_da0fc0d436c2e8a7 | eraAper13
                 eraAper13:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_ut11; arg_ut12; arg_astrom)
@@ -1533,7 +1434,6 @@ astro:
                 @BridgeAbi\Pointer: arg_rc
                 @BridgeAbi\Pointer: arg_dc
                 return: @BridgeData\CallResult
-                # capi_677019739754799e | eraAticqn
                 eraAticqn:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_ri; arg_di; arg_astrom; arg_n; arg_b; arg_rc; arg_dc)
@@ -1554,19 +1454,16 @@ astro:
                 @BridgeAbi\NativeArray: arg_rn
                 @BridgeAbi\NativeArray: arg_rbpn
                 return: @BridgeData\CallResult
-                # capi_dd5b54774aeb471d | eraPn00a
                 eraPn00a:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_dpsi; arg_deps; arg_epsa; arg_rb; arg_rp; arg_rbp; arg_rn; arg_rbpn)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 10)
                     return: astro\erfa\prepared\eraPn00a(request := request)
-                # capi_bbfb71eb1e1cf729 | eraPn00b
                 eraPn00b:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_dpsi; arg_deps; arg_epsa; arg_rb; arg_rp; arg_rbp; arg_rn; arg_rbpn)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 10)
                     return: astro\erfa\prepared\eraPn00b(request := request)
-                # capi_f31af7d836933260 | eraPn06a
                 eraPn06a:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_dpsi; arg_deps; arg_epsa; arg_rb; arg_rp; arg_rbp; arg_rn; arg_rbpn)
@@ -1585,7 +1482,6 @@ astro:
                 @BridgeAbi\Pointer: arg_dob
                 @BridgeAbi\Pointer: arg_rob
                 return: @BridgeData\CallResult
-                # capi_c3f2da91d5d49571 | eraAtioq
                 eraAtioq:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_ri; arg_di; arg_astrom; arg_aob; arg_zob; arg_hob; arg_dob; arg_rob)
@@ -1602,7 +1498,6 @@ astro:
                 @BridgeAbi\Pointer: arg_psib
                 @BridgeAbi\Pointer: arg_epsa
                 return: @BridgeData\CallResult
-                # capi_a9fed392bd892dfa | eraPfw06
                 eraPfw06:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_gamb; arg_phib; arg_psib; arg_epsa)
@@ -1618,7 +1513,6 @@ astro:
                 @BridgeAbi\Pointer: arg_id
                 @BridgeAbi\Pointer: arg_fd
                 return: @BridgeData\CallResult
-                # capi_306e36455a585a81 | eraJd2cal
                 eraJd2cal:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_dj1; arg_dj2; arg_iy; arg_im; arg_id; arg_fd)
@@ -1647,7 +1541,6 @@ astro:
                 @BridgeAbi\Pointer: arg_phi
                 @BridgeAbi\Pointer: arg_psi
                 return: @BridgeData\CallResult
-                # capi_e73dd73718b7d56b | eraP06e
                 eraP06e:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_eps0; arg_psia; arg_oma; arg_bpa; arg_bqa; arg_pia; arg_bpia; arg_epsa; arg_chia; arg_za; arg_zetaa; arg_thetaa; arg_pa; arg_gam; arg_phi; arg_psi)
@@ -1663,7 +1556,6 @@ astro:
                 @BridgeAbi\Pointer: arg_bz
                 @BridgeAbi\Pointer: arg_btheta
                 return: @BridgeData\CallResult
-                # capi_0617d01ad64e9ba2 | eraPb06
                 eraPb06:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_bzeta; arg_bz; arg_btheta)
@@ -1678,19 +1570,16 @@ astro:
                 @BridgeAbi\Pointer: arg_y
                 @BridgeAbi\Pointer: arg_s
                 return: @BridgeData\CallResult
-                # capi_13024ac1d68b8a86 | eraXys00a
                 eraXys00a:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_x; arg_y; arg_s)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
                     return: astro\erfa\prepared\eraXys00a(request := request)
-                # capi_ab74c5ba44fee39c | eraXys00b
                 eraXys00b:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_x; arg_y; arg_s)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 5)
                     return: astro\erfa\prepared\eraXys00b(request := request)
-                # capi_436c8f93896a53b3 | eraXys06a
                 eraXys06a:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_x; arg_y; arg_s)
@@ -1705,7 +1594,6 @@ astro:
                 @BridgeAbi\Pointer: arg_ri
                 @BridgeAbi\Pointer: arg_di
                 return: @BridgeData\CallResult
-                # capi_e2f7313009c21a01 | eraAtciqz
                 eraAtciqz:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_rc; arg_dc; arg_astrom; arg_ri; arg_di)
@@ -1720,7 +1608,6 @@ astro:
                 @BridgeAbi\Pointer: arg_rc
                 @BridgeAbi\Pointer: arg_dc
                 return: @BridgeData\CallResult
-                # capi_7e1fa7c37acdbbbe | eraAticq
                 eraAticq:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_ri; arg_di; arg_astrom; arg_rc; arg_dc)
@@ -1735,7 +1622,6 @@ astro:
                 @BridgeAbi\Pointer: arg_astrom
                 @BridgeAbi\Pointer: arg_eo
                 return: @BridgeData\CallResult
-                # capi_f752eef5efb3ff57 | eraApci13
                 eraApci13:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_astrom; arg_eo)
@@ -1749,25 +1635,21 @@ astro:
                 @BridgeAbi\Pointer: arg_dpsi
                 @BridgeAbi\Pointer: arg_deps
                 return: @BridgeData\CallResult
-                # capi_65927e5a5251823d | eraNut00a
                 eraNut00a:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_dpsi; arg_deps)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
                     return: astro\erfa\prepared\eraNut00a(request := request)
-                # capi_44ac6eb22c3f483c | eraNut00b
                 eraNut00b:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_dpsi; arg_deps)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
                     return: astro\erfa\prepared\eraNut00b(request := request)
-                # capi_993933c37341d545 | eraNut06a
                 eraNut06a:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_dpsi; arg_deps)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 4)
                     return: astro\erfa\prepared\eraNut06a(request := request)
-                # capi_2c18d5b542494ebb | eraNut80
                 eraNut80:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_dpsi; arg_deps)
@@ -1781,7 +1663,6 @@ astro:
                 @BridgeAbi\Pointer: arg_dpsipr
                 @BridgeAbi\Pointer: arg_depspr
                 return: @BridgeData\CallResult
-                # capi_b711333f615992c4 | eraPr00
                 eraPr00:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_dpsipr; arg_depspr)
@@ -1795,7 +1676,6 @@ astro:
                 @BridgeAbi\Pointer: arg_x
                 @BridgeAbi\Pointer: arg_y
                 return: @BridgeData\CallResult
-                # capi_d9a2cc0853c4b5fc | eraXy06
                 eraXy06:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_date1; arg_date2; arg_x; arg_y)
@@ -1809,7 +1689,6 @@ astro:
                 @BridgeAbi\Pointer: arg_dr
                 @BridgeAbi\Pointer: arg_dd
                 return: @BridgeData\CallResult
-                # capi_8a89ac616fdf1860 | eraG2icrs
                 eraG2icrs:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_dl; arg_db; arg_dr; arg_dd)
@@ -1823,7 +1702,6 @@ astro:
                 @BridgeAbi\Pointer: arg_dl
                 @BridgeAbi\Pointer: arg_db
                 return: @BridgeData\CallResult
-                # capi_d0f1c8dab6ba3b1b | eraIcrs2g
                 eraIcrs2g:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_dr; arg_dd; arg_dl; arg_db)
@@ -1837,7 +1715,6 @@ astro:
                 @BridgeAbi\Pointer: arg_tt1
                 @BridgeAbi\Pointer: arg_tt2
                 return: @BridgeData\CallResult
-                # capi_720b0ecd03d398dd | eraTaitt
                 eraTaitt:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_tai1; arg_tai2; arg_tt1; arg_tt2)
@@ -1851,7 +1728,6 @@ astro:
                 @BridgeAbi\Pointer: arg_utc1
                 @BridgeAbi\Pointer: arg_utc2
                 return: @BridgeData\CallResult
-                # capi_da4fad6d481de084 | eraTaiutc
                 eraTaiutc:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_tai1; arg_tai2; arg_utc1; arg_utc2)
@@ -1865,7 +1741,6 @@ astro:
                 @BridgeAbi\Pointer: arg_tdb1
                 @BridgeAbi\Pointer: arg_tdb2
                 return: @BridgeData\CallResult
-                # capi_2bf88bd9a8ffa433 | eraTcbtdb
                 eraTcbtdb:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_tcb1; arg_tcb2; arg_tdb1; arg_tdb2)
@@ -1879,7 +1754,6 @@ astro:
                 @BridgeAbi\Pointer: arg_tt1
                 @BridgeAbi\Pointer: arg_tt2
                 return: @BridgeData\CallResult
-                # capi_100cca20ceb1c1db | eraTcgtt
                 eraTcgtt:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_tcg1; arg_tcg2; arg_tt1; arg_tt2)
@@ -1893,7 +1767,6 @@ astro:
                 @BridgeAbi\Pointer: arg_tcb1
                 @BridgeAbi\Pointer: arg_tcb2
                 return: @BridgeData\CallResult
-                # capi_77b21084c415350d | eraTdbtcb
                 eraTdbtcb:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_tdb1; arg_tdb2; arg_tcb1; arg_tcb2)
@@ -1907,7 +1780,6 @@ astro:
                 @BridgeAbi\Pointer: arg_tai1
                 @BridgeAbi\Pointer: arg_tai2
                 return: @BridgeData\CallResult
-                # capi_4b2d637c0c9698ed | eraTttai
                 eraTttai:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_tt1; arg_tt2; arg_tai1; arg_tai2)
@@ -1921,7 +1793,6 @@ astro:
                 @BridgeAbi\Pointer: arg_tcg1
                 @BridgeAbi\Pointer: arg_tcg2
                 return: @BridgeData\CallResult
-                # capi_e1226554e9e2cfe1 | eraTttcg
                 eraTttcg:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_tt1; arg_tt2; arg_tcg1; arg_tcg2)
@@ -1935,7 +1806,6 @@ astro:
                 @BridgeAbi\Pointer: arg_tai1
                 @BridgeAbi\Pointer: arg_tai2
                 return: @BridgeData\CallResult
-                # capi_43b09af049d9ef69 | eraUtctai
                 eraUtctai:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_utc1; arg_utc2; arg_tai1; arg_tai2)
@@ -1948,7 +1818,6 @@ astro:
                 double: arg_epj
                 @BridgeAbi\NativeArray: arg_rm
                 return: @BridgeData\CallResult
-                # capi_b0646f3beb0ed6da | eraLtecm
                 eraLtecm:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_epj; arg_rm)
@@ -1960,7 +1829,6 @@ astro:
                 double: arg_epj
                 @BridgeAbi\NativeArray: arg_rp
                 return: @BridgeData\CallResult
-                # capi_b7f2f61b98cebd22 | eraLtp
                 eraLtp:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_epj; arg_rp)
@@ -1972,7 +1840,6 @@ astro:
                 double: arg_epj
                 @BridgeAbi\NativeArray: arg_rpb
                 return: @BridgeData\CallResult
-                # capi_8e021044852681f3 | eraLtpb
                 eraLtpb:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_epj; arg_rpb)
@@ -1984,7 +1851,6 @@ astro:
                 double: arg_epj
                 @BridgeAbi\NativeArray: arg_vec
                 return: @BridgeData\CallResult
-                # capi_d686904272bfb00e | eraLtpecl
                 eraLtpecl:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_epj; arg_vec)
@@ -1996,7 +1862,6 @@ astro:
                 double: arg_epj
                 @BridgeAbi\NativeArray: arg_veq
                 return: @BridgeData\CallResult
-                # capi_c98496e6d1d2fc6d | eraLtpequ
                 eraLtpequ:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_epj; arg_veq)
@@ -2008,7 +1873,6 @@ astro:
                 double: arg_phi
                 @BridgeAbi\NativeArray: arg_r
                 return: @BridgeData\CallResult
-                # capi_ffafccf0aa489ca5 | eraRx
                 eraRx:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_phi; arg_r)
@@ -2020,7 +1884,6 @@ astro:
                 double: arg_psi
                 @BridgeAbi\NativeArray: arg_r
                 return: @BridgeData\CallResult
-                # capi_7af55ce6e6145a79 | eraRz
                 eraRz:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_psi; arg_r)
@@ -2032,7 +1895,6 @@ astro:
                 double: arg_theta
                 @BridgeAbi\NativeArray: arg_r
                 return: @BridgeData\CallResult
-                # capi_2878fa4197ef9687 | eraRy
                 eraRy:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_theta; arg_r)
@@ -2050,7 +1912,6 @@ astro:
                 double: arg_dlim
                 @BridgeAbi\NativeArray: arg_p1
                 return: @BridgeData\CallResult
-                # capi_e5e07e6896ff9648 | eraLd
                 eraLd:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_bm; arg_p; arg_q; arg_e; arg_em; arg_dlim; arg_p1)
@@ -2064,7 +1925,6 @@ astro:
                 @BridgeAbi\NativeArray: arg_pv
                 @BridgeAbi\NativeArray: arg_p
                 return: @BridgeData\CallResult
-                # capi_173cbac2f675ecbe | eraPvup
                 eraPvup:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_dt; arg_pv; arg_p)
@@ -2077,7 +1937,6 @@ astro:
                 @BridgeAbi\NativeArray: arg_pv
                 @BridgeAbi\NativeArray: arg_upv
                 return: @BridgeData\CallResult
-                # capi_6255a08c7a492a19 | eraPvu
                 eraPvu:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_dt; arg_pv; arg_upv)
@@ -2090,7 +1949,6 @@ astro:
                 @BridgeAbi\NativeArray: arg_p
                 @BridgeAbi\NativeArray: arg_sp
                 return: @BridgeData\CallResult
-                # capi_3e7ffb75bee67400 | eraSxp
                 eraSxp:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_s; arg_p; arg_sp)
@@ -2103,7 +1961,6 @@ astro:
                 @BridgeAbi\NativeArray: arg_pv
                 @BridgeAbi\NativeArray: arg_spv
                 return: @BridgeData\CallResult
-                # capi_013c165b836e2c08 | eraSxpv
                 eraSxpv:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_s; arg_pv; arg_spv)
@@ -2116,7 +1973,6 @@ astro:
                 double: arg_theta
                 @BridgeAbi\Pointer: arg_astrom
                 return: @BridgeData\CallResult
-                # capi_b994973c0d659b75 | eraAper
                 eraAper:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_theta; arg_astrom)
@@ -2130,7 +1986,6 @@ astro:
                 @BridgeAbi\Pointer: arg_djm0
                 @BridgeAbi\Pointer: arg_djm
                 return: @BridgeData\CallResult
-                # capi_1e81448e2b4dbbc3 | eraEpb2jd
                 eraEpb2jd:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_epb; arg_djm0; arg_djm)
@@ -2143,7 +1998,6 @@ astro:
                 @BridgeAbi\Pointer: arg_djm0
                 @BridgeAbi\Pointer: arg_djm
                 return: @BridgeData\CallResult
-                # capi_6020d808bfe2a7d3 | eraEpj2jd
                 eraEpj2jd:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_epj; arg_djm0; arg_djm)
@@ -2159,7 +2013,6 @@ astro:
                 double: arg_height
                 @BridgeAbi\NativeArray: arg_xyz
                 return: @BridgeData\CallResult
-                # capi_001e11d2b327849b | eraGd2gc
                 eraGd2gc:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_n; arg_elong; arg_phi; arg_height; arg_xyz)
@@ -2174,7 +2027,6 @@ astro:
                 double: arg_dj2
                 @BridgeAbi\NativeArray: arg_iymdf
                 return: @BridgeData\CallResult
-                # capi_9ddad21dc7040360 | eraJdcalf
                 eraJdcalf:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_ndp; arg_dj1; arg_dj2; arg_iymdf)
@@ -2189,7 +2041,6 @@ astro:
                 @BridgeAbi\Pointer: arg_sign
                 @BridgeAbi\NativeArray: arg_idmsf
                 return: @BridgeData\CallResult
-                # capi_bde448c0023b3706 | eraA2af
                 eraA2af:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_ndp; arg_angle; arg_sign; arg_idmsf)
@@ -2203,7 +2054,6 @@ astro:
                 @BridgeAbi\Pointer: arg_sign
                 @BridgeAbi\NativeArray: arg_ihmsf
                 return: @BridgeData\CallResult
-                # capi_3ea308b92df3baa5 | eraA2tf
                 eraA2tf:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_ndp; arg_angle; arg_sign; arg_ihmsf)
@@ -2217,7 +2067,6 @@ astro:
                 @BridgeAbi\Pointer: arg_sign
                 @BridgeAbi\NativeArray: arg_ihmsf
                 return: @BridgeData\CallResult
-                # capi_cc8390b8546f6d6f | eraD2tf
                 eraD2tf:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_ndp; arg_days; arg_sign; arg_ihmsf)
@@ -2233,7 +2082,6 @@ astro:
                 double: arg_fd
                 @BridgeAbi\Pointer: arg_deltat
                 return: @BridgeData\CallResult
-                # capi_1672d6a71f0d69de | eraDat
                 eraDat:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_iy; arg_im; arg_id; arg_fd; arg_deltat)
@@ -2249,7 +2097,6 @@ astro:
                 @BridgeAbi\Pointer: arg_djm0
                 @BridgeAbi\Pointer: arg_djm
                 return: @BridgeData\CallResult
-                # capi_d862494f7b336d95 | eraCal2jd
                 eraCal2jd:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_iy; arg_im; arg_id; arg_djm0; arg_djm)
@@ -2265,7 +2112,6 @@ astro:
                 @BridgeAbi\NativeArray: arg_sc
                 @BridgeAbi\NativeArray: arg_sn
                 return: @BridgeData\CallResult
-                # capi_60fe4944af12c910 | eraLdn
                 eraLdn:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_n; arg_b; arg_ob; arg_sc; arg_sn)
@@ -2281,7 +2127,6 @@ astro:
                 @BridgeAbi\Pointer: arg_phi
                 @BridgeAbi\Pointer: arg_height
                 return: @BridgeData\CallResult
-                # capi_9319bd88f71867a4 | eraGc2gd
                 eraGc2gd:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_n; arg_xyz; arg_elong; arg_phi; arg_height)
@@ -2295,7 +2140,6 @@ astro:
                 @BridgeAbi\Pointer: arg_a
                 @BridgeAbi\Pointer: arg_f
                 return: @BridgeData\CallResult
-                # capi_0c754ba51202fdf5 | eraEform
                 eraEform:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_n; arg_a; arg_f)
@@ -2308,7 +2152,6 @@ astro:
                 @BridgeAbi\NativeArray: arg_rnpb
                 double: arg_s
                 return: @BridgeData\CallResult
-                # capi_c424759edced09b1 | eraEors
                 eraEors:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_rnpb; arg_s)
@@ -2323,7 +2166,6 @@ astro:
                 @BridgeAbi\NativeArray: arg_b
                 @BridgeAbi\NativeArray: arg_apsb
                 return: @BridgeData\CallResult
-                # capi_14a5de8fcc65b38e | eraPpsp
                 eraPpsp:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_a; arg_s; arg_b; arg_apsb)
@@ -2337,7 +2179,6 @@ astro:
                 @BridgeAbi\NativeArray: arg_rpom
                 @BridgeAbi\NativeArray: arg_rc2t
                 return: @BridgeData\CallResult
-                # capi_ffbb72c297b40898 | eraC2teqx
                 eraC2teqx:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_rbpn; arg_gst; arg_rpom; arg_rc2t)
@@ -2351,7 +2192,6 @@ astro:
                 @BridgeAbi\NativeArray: arg_rpom
                 @BridgeAbi\NativeArray: arg_rc2t
                 return: @BridgeData\CallResult
-                # capi_20856b3514f7a915 | eraC2tcio
                 eraC2tcio:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_rc2i; arg_era; arg_rpom; arg_rc2t)
@@ -2367,7 +2207,6 @@ astro:
                 double: arg_bm1
                 @BridgeAbi\NativeArray: arg_ppr
                 return: @BridgeData\CallResult
-                # capi_ff365e3a0423b5da | eraAb
                 eraAb:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_pnat; arg_v; arg_s; arg_bm1; arg_ppr)
@@ -2382,7 +2221,6 @@ astro:
                 double: arg_em
                 @BridgeAbi\NativeArray: arg_p1
                 return: @BridgeData\CallResult
-                # capi_10be2e4f54b9597d | eraLdsun
                 eraLdsun:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_p; arg_e; arg_em; arg_p1)
@@ -2397,7 +2235,6 @@ astro:
                 @BridgeAbi\Pointer: arg_xi
                 @BridgeAbi\Pointer: arg_eta
                 return: @BridgeData\CallResult
-                # capi_2748d3262367a39b | eraTpxev
                 eraTpxev:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_v; arg_v0; arg_xi; arg_eta)
@@ -2415,7 +2252,6 @@ astro:
                 @BridgeAbi\Pointer: arg_px
                 @BridgeAbi\Pointer: arg_rv
                 return: @BridgeData\CallResult
-                # capi_247e308844c15175 | eraPvstar
                 eraPvstar:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_pv; arg_ra; arg_dec; arg_pmr; arg_pmd; arg_px; arg_rv)
@@ -2432,7 +2268,6 @@ astro:
                 @BridgeAbi\Pointer: arg_pd
                 @BridgeAbi\Pointer: arg_rd
                 return: @BridgeData\CallResult
-                # capi_72c52fa57a85e345 | eraPv2s
                 eraPv2s:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_pv; arg_theta; arg_phi; arg_r; arg_td; arg_pd; arg_rd)
@@ -2447,7 +2282,6 @@ astro:
                 @BridgeAbi\Pointer: arg_phi
                 @BridgeAbi\Pointer: arg_r
                 return: @BridgeData\CallResult
-                # capi_fddd09db243795cd | eraP2s
                 eraP2s:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_p; arg_theta; arg_phi; arg_r)
@@ -2461,7 +2295,6 @@ astro:
                 @BridgeAbi\Pointer: arg_r
                 @BridgeAbi\NativeArray: arg_u
                 return: @BridgeData\CallResult
-                # capi_58a213635e1f3c33 | eraPn
                 eraPn:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_p; arg_r; arg_u)
@@ -2475,7 +2308,6 @@ astro:
                 @BridgeAbi\Pointer: arg_theta
                 @BridgeAbi\Pointer: arg_phi
                 return: @BridgeData\CallResult
-                # capi_e197142b743eb051 | eraC2s
                 eraC2s:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_p; arg_theta; arg_phi)
@@ -2488,7 +2320,6 @@ astro:
                 @BridgeAbi\Pointer: arg_r
                 @BridgeAbi\Pointer: arg_s
                 return: @BridgeData\CallResult
-                # capi_f30f3d104f504308 | eraPvm
                 eraPvm:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_pv; arg_r; arg_s)
@@ -2501,7 +2332,6 @@ astro:
                 @BridgeAbi\Pointer: arg_x
                 @BridgeAbi\Pointer: arg_y
                 return: @BridgeData\CallResult
-                # capi_e6cd1feb1ba521aa | eraBpn2xy
                 eraBpn2xy:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_rbpn; arg_x; arg_y)
@@ -2529,7 +2359,6 @@ astro:
                 @BridgeAbi\Pointer: arg_rc
                 @BridgeAbi\Pointer: arg_dc
                 return: @BridgeData\CallResult
-                # capi_38f8cab91a6cb835 | eraAtoc13
                 eraAtoc13:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_type; arg_ob1; arg_ob2; arg_utc1; arg_utc2; arg_dut1; arg_elong; arg_phi; arg_hm; arg_xp; arg_yp; arg_phpa; arg_tc; arg_rh; arg_wl; arg_rc; arg_dc)
@@ -2556,7 +2385,6 @@ astro:
                 @BridgeAbi\Pointer: arg_ri
                 @BridgeAbi\Pointer: arg_di
                 return: @BridgeData\CallResult
-                # capi_4bc39aa12870d107 | eraAtoi13
                 eraAtoi13:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_type; arg_ob1; arg_ob2; arg_utc1; arg_utc2; arg_dut1; arg_elong; arg_phi; arg_hm; arg_xp; arg_yp; arg_phpa; arg_tc; arg_rh; arg_wl; arg_ri; arg_di)
@@ -2573,7 +2401,6 @@ astro:
                 @BridgeAbi\Pointer: arg_ri
                 @BridgeAbi\Pointer: arg_di
                 return: @BridgeData\CallResult
-                # capi_d852a2cf08b186c0 | eraAtoiq
                 eraAtoiq:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_type; arg_ob1; arg_ob2; arg_astrom; arg_ri; arg_di)
@@ -2586,7 +2413,6 @@ astro:
                 @BridgeAbi\Pointer: arg_leapseconds
                 int: arg_count
                 return: @BridgeData\CallResult
-                # capi_ad160e1e554f91c6 | eraSetLeapSeconds
                 eraSetLeapSeconds:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_leapseconds; arg_count)
@@ -2605,7 +2431,6 @@ astro:
                 @BridgeAbi\Pointer: arg_id
                 @BridgeAbi\NativeArray: arg_ihmsf
                 return: @BridgeData\CallResult
-                # capi_84563a7958ef2fa5 | eraD2dtf
                 eraD2dtf:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_scale; arg_ndp; arg_d1; arg_d2; arg_iy; arg_im; arg_id; arg_ihmsf)
@@ -2625,7 +2450,6 @@ astro:
                 @BridgeAbi\Pointer: arg_d1
                 @BridgeAbi\Pointer: arg_d2
                 return: @BridgeData\CallResult
-                # capi_14e353024bc3ffa7 | eraDtf2d
                 eraDtf2d:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_scale; arg_iy; arg_im; arg_id; arg_ihr; arg_imn; arg_sec; arg_d1; arg_d2)
@@ -2636,13 +2460,11 @@ astro:
             empty:
                 @: context
                 return: @BridgeData\CallResult
-                # capi_829cb52971946b97 | eraSofaVersion
                 eraSofaVersion:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()))
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 0)
                     return: astro\erfa\prepared\eraSofaVersion(request := request)
-                # capi_a3fc426a4cda2cba | eraVersion
                 eraVersion:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()))
@@ -2655,19 +2477,16 @@ astro:
                 @BridgeAbi\NativeArray: arg_a
                 @BridgeAbi\NativeArray: arg_b
                 return: @BridgeData\CallResult
-                # capi_a0caf67b36370b1e | eraPap
                 eraPap:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_a; arg_b)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: astro\erfa\prepared\eraPap(request := request)
-                # capi_46012da0a9b23792 | eraPdp
                 eraPdp:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_a; arg_b)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 2)
                     return: astro\erfa\prepared\eraPdp(request := request)
-                # capi_790e032e5187fc2c | eraSepp
                 eraSepp:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_a; arg_b)
@@ -2680,7 +2499,6 @@ astro:
                 @BridgeAbi\NativeArray: arg_b
                 @BridgeAbi\NativeArray: arg_adb
                 return: @BridgeData\CallResult
-                # capi_924e83b3e06c27a0 | eraPvdpv
                 eraPvdpv:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_a; arg_b; arg_adb)
@@ -2693,13 +2511,11 @@ astro:
                 @BridgeAbi\NativeArray: arg_b
                 @BridgeAbi\NativeArray: arg_amb
                 return: @BridgeData\CallResult
-                # capi_89c0a274ef433bf9 | eraPmp
                 eraPmp:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_a; arg_b; arg_amb)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
                     return: astro\erfa\prepared\eraPmp(request := request)
-                # capi_1650c429e91e1fce | eraPvmpv
                 eraPvmpv:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_a; arg_b; arg_amb)
@@ -2712,13 +2528,11 @@ astro:
                 @BridgeAbi\NativeArray: arg_b
                 @BridgeAbi\NativeArray: arg_apb
                 return: @BridgeData\CallResult
-                # capi_5aea49dd05f0f6a2 | eraPpp
                 eraPpp:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_a; arg_b; arg_apb)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
                     return: astro\erfa\prepared\eraPpp(request := request)
-                # capi_fc091eb467fb53e6 | eraPvppv
                 eraPvppv:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_a; arg_b; arg_apb)
@@ -2731,7 +2545,6 @@ astro:
                 @BridgeAbi\NativeArray: arg_b
                 @BridgeAbi\NativeArray: arg_atb
                 return: @BridgeData\CallResult
-                # capi_9d724135dc16fb82 | eraRxr
                 eraRxr:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_a; arg_b; arg_atb)
@@ -2744,13 +2557,11 @@ astro:
                 @BridgeAbi\NativeArray: arg_b
                 @BridgeAbi\NativeArray: arg_axb
                 return: @BridgeData\CallResult
-                # capi_62a289c32c42fc7f | eraPvxpv
                 eraPvxpv:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_a; arg_b; arg_axb)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 3)
                     return: astro\erfa\prepared\eraPvxpv(request := request)
-                # capi_914b5519b824f9c3 | eraPxp
                 eraPxp:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_a; arg_b; arg_axb)
@@ -2761,13 +2572,11 @@ astro:
                 @: context
                 @BridgeAbi\NativeArray: arg_p
                 return: @BridgeData\CallResult
-                # capi_1211587f2ddd1f98 | eraPm
                 eraPm:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_p)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: astro\erfa\prepared\eraPm(request := request)
-                # capi_4066e082bc59350a | eraZp
                 eraZp:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_p)
@@ -2779,7 +2588,6 @@ astro:
                 @BridgeAbi\NativeArray: arg_p
                 @BridgeAbi\NativeArray: arg_c
                 return: @BridgeData\CallResult
-                # capi_f257df4a71838d8e | eraCp
                 eraCp:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_p; arg_c)
@@ -2791,7 +2599,6 @@ astro:
                 @BridgeAbi\NativeArray: arg_p
                 @BridgeAbi\NativeArray: arg_pv
                 return: @BridgeData\CallResult
-                # capi_03f0bbbee1018129 | eraP2pv
                 eraP2pv:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_p; arg_pv)
@@ -2802,7 +2609,6 @@ astro:
                 @: context
                 @BridgeAbi\NativeArray: arg_pv
                 return: @BridgeData\CallResult
-                # capi_5d0bd9d99c1e60d3 | eraZpv
                 eraZpv:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_pv)
@@ -2814,7 +2620,6 @@ astro:
                 @BridgeAbi\NativeArray: arg_pv
                 @BridgeAbi\NativeArray: arg_c
                 return: @BridgeData\CallResult
-                # capi_1a7bf4f302bc16f0 | eraCpv
                 eraCpv:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_pv; arg_c)
@@ -2826,7 +2631,6 @@ astro:
                 @BridgeAbi\NativeArray: arg_pv
                 @BridgeAbi\NativeArray: arg_p
                 return: @BridgeData\CallResult
-                # capi_ccea65c4d349e75f | eraPv2p
                 eraPv2p:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_pv; arg_p)
@@ -2837,13 +2641,11 @@ astro:
                 @: context
                 @BridgeAbi\NativeArray: arg_r
                 return: @BridgeData\CallResult
-                # capi_7448f064615586d6 | eraIr
                 eraIr:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_r)
                     @: request BridgeDraftRequest\make(context := context; arguments := argumentsVector; expectedArity := 1)
                     return: astro\erfa\prepared\eraIr(request := request)
-                # capi_b944969d956b00fb | eraZr
                 eraZr:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_r)
@@ -2855,7 +2657,6 @@ astro:
                 @BridgeAbi\NativeArray: arg_r5h
                 @BridgeAbi\NativeArray: arg_s5h
                 return: @BridgeData\CallResult
-                # capi_8e7131031ffefe61 | eraFk5hip
                 eraFk5hip:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_r5h; arg_s5h)
@@ -2867,7 +2668,6 @@ astro:
                 @BridgeAbi\NativeArray: arg_r
                 @BridgeAbi\NativeArray: arg_c
                 return: @BridgeData\CallResult
-                # capi_0c4ddeb7a8f5c811 | eraCr
                 eraCr:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_r; arg_c)
@@ -2880,7 +2680,6 @@ astro:
                 @BridgeAbi\NativeArray: arg_p
                 @BridgeAbi\NativeArray: arg_rp
                 return: @BridgeData\CallResult
-                # capi_13a0b2a5781299af | eraRxp
                 eraRxp:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_r; arg_p; arg_rp)
@@ -2893,7 +2692,6 @@ astro:
                 @BridgeAbi\NativeArray: arg_p
                 @BridgeAbi\NativeArray: arg_trp
                 return: @BridgeData\CallResult
-                # capi_e40fc85faea00690 | eraTrxp
                 eraTrxp:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_r; arg_p; arg_trp)
@@ -2906,7 +2704,6 @@ astro:
                 @BridgeAbi\NativeArray: arg_pv
                 @BridgeAbi\NativeArray: arg_rpv
                 return: @BridgeData\CallResult
-                # capi_d4b1dfb196dac001 | eraRxpv
                 eraRxpv:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_r; arg_pv; arg_rpv)
@@ -2919,7 +2716,6 @@ astro:
                 @BridgeAbi\NativeArray: arg_pv
                 @BridgeAbi\NativeArray: arg_trpv
                 return: @BridgeData\CallResult
-                # capi_39e7252d42c6300e | eraTrxpv
                 eraTrxpv:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_r; arg_pv; arg_trpv)
@@ -2931,7 +2727,6 @@ astro:
                 @BridgeAbi\NativeArray: arg_r
                 @BridgeAbi\NativeArray: arg_rt
                 return: @BridgeData\CallResult
-                # capi_fe6e091c5096977d | eraTr
                 eraTr:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_r; arg_rt)
@@ -2943,7 +2738,6 @@ astro:
                 @BridgeAbi\NativeArray: arg_r
                 @BridgeAbi\NativeArray: arg_w
                 return: @BridgeData\CallResult
-                # capi_0003c13aa1446c24 | eraRm2v
                 eraRm2v:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_r; arg_w)
@@ -2955,7 +2749,6 @@ astro:
                 @BridgeAbi\NativeArray: arg_w
                 @BridgeAbi\NativeArray: arg_r
                 return: @BridgeData\CallResult
-                # capi_1aad26e2bf9fe3b5 | eraRv2m
                 eraRv2m:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_w; arg_r)
@@ -2969,7 +2762,6 @@ astro:
                 @BridgeAbi\Pointer: arg_depsbi
                 @BridgeAbi\Pointer: arg_dra
                 return: @BridgeData\CallResult
-                # capi_1382de5cd58da2b9 | eraBi00
                 eraBi00:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_dpsibi; arg_depsbi; arg_dra)
@@ -2980,7 +2772,6 @@ astro:
                 @: context
                 @BridgeAbi\Pointer: arg_leapseconds
                 return: @BridgeData\CallResult
-                # capi_a8c0d5ac95784893 | eraGetLeapSeconds
                 eraGetLeapSeconds:
                     throws: BridgeLowerError
                     @: argumentsVector (copy(()); arg_leapseconds)
@@ -2991,10 +2782,8 @@ astro:
             a:
                 double: a
                 return: double
-                # capi_d75e5c4f7bf302fb | eraAnp
                 eraAnp:
                     return: c.eraAnp(a)
-                # capi_f8c98d4361137977 | eraAnpm
                 eraAnpm:
                     return: c.eraAnpm(a)
             ---
@@ -3004,10 +2793,8 @@ astro:
                 double: bl
                 double: bp
                 return: double
-                # capi_55eb6951dec08043 | eraPas
                 eraPas:
                     return: c.eraPas(al, ap, bl, bp)
-                # capi_72017a131272651b | eraSeps
                 eraSeps:
                     return: c.eraSeps(al, ap, bl, bp)
             ---
@@ -3015,40 +2802,28 @@ astro:
                 double: date1
                 double: date2
                 return: double
-                # capi_7b97cc4d4fbe88d2 | eraEe00a
                 eraEe00a:
                     return: c.eraEe00a(date1, date2)
-                # capi_15fdbada9272dd7e | eraEe00b
                 eraEe00b:
                     return: c.eraEe00b(date1, date2)
-                # capi_886720143bbb84d1 | eraEe06a
                 eraEe06a:
                     return: c.eraEe06a(date1, date2)
-                # capi_168114aa60da3dfd | eraEect00
                 eraEect00:
                     return: c.eraEect00(date1, date2)
-                # capi_e5bb57e8fb25c33c | eraEo06a
                 eraEo06a:
                     return: c.eraEo06a(date1, date2)
-                # capi_9de21b86113e84d5 | eraEqeq94
                 eraEqeq94:
                     return: c.eraEqeq94(date1, date2)
-                # capi_cf96cef6d16df9e8 | eraObl06
                 eraObl06:
                     return: c.eraObl06(date1, date2)
-                # capi_d5faa0c84fc2ba63 | eraObl80
                 eraObl80:
                     return: c.eraObl80(date1, date2)
-                # capi_0afe551e5626306b | eraS00a
                 eraS00a:
                     return: c.eraS00a(date1, date2)
-                # capi_3ff6f16c46bab0df | eraS00b
                 eraS00b:
                     return: c.eraS00b(date1, date2)
-                # capi_0ca2aeb745da2c50 | eraS06a
                 eraS06a:
                     return: c.eraS06a(date1, date2)
-                # capi_ad401db7ee77dc28 | eraSp00
                 eraSp00:
                     return: c.eraSp00(date1, date2)
             ---
@@ -3058,7 +2833,6 @@ astro:
                 double: epsa
                 double: dpsi
                 return: double
-                # capi_22796729158b9a98 | eraEe00
                 eraEe00:
                     return: c.eraEe00(date1, date2, epsa, dpsi)
             ---
@@ -3070,7 +2844,6 @@ astro:
                 double: u
                 double: v
                 return: double
-                # capi_491474806ca8e7d9 | eraDtdb
                 eraDtdb:
                     return: c.eraDtdb(date1, date2, ut, elong, u, v)
             ---
@@ -3080,10 +2853,8 @@ astro:
                 double: x
                 double: y
                 return: double
-                # capi_621d64311cdf694a | eraS00
                 eraS00:
                     return: c.eraS00(date1, date2, x, y)
-                # capi_7dfbcb94d5e76607 | eraS06
                 eraS06:
                     return: c.eraS06(date1, date2, x, y)
             ---
@@ -3091,16 +2862,12 @@ astro:
                 double: dj1
                 double: dj2
                 return: double
-                # capi_cff463e139ba6d73 | eraEpb
                 eraEpb:
                     return: c.eraEpb(dj1, dj2)
-                # capi_2d019c8fcddcccef | eraEpj
                 eraEpj:
                     return: c.eraEpj(dj1, dj2)
-                # capi_0dc6ed437c19e835 | eraEra00
                 eraEra00:
                     return: c.eraEra00(dj1, dj2)
-                # capi_eda3c471c61a9754 | eraGmst82
                 eraGmst82:
                     return: c.eraGmst82(dj1, dj2)
             ---
@@ -3109,53 +2876,38 @@ astro:
                 double: dec
                 double: phi
                 return: double
-                # capi_ce86a33a043a00e4 | eraHd2pa
                 eraHd2pa:
                     return: c.eraHd2pa(ha, dec, phi)
             ---
             t:
                 double: t
                 return: double
-                # capi_22047e155dbb40be | eraFad03
                 eraFad03:
                     return: c.eraFad03(t)
-                # capi_5bf2fc2cec699fa1 | eraFae03
                 eraFae03:
                     return: c.eraFae03(t)
-                # capi_5f8c48e8a8d6b6e7 | eraFaf03
                 eraFaf03:
                     return: c.eraFaf03(t)
-                # capi_eb8db714fce43f5c | eraFaju03
                 eraFaju03:
                     return: c.eraFaju03(t)
-                # capi_d3fbc4ea010dd6ef | eraFal03
                 eraFal03:
                     return: c.eraFal03(t)
-                # capi_464f30d393b4fe0d | eraFalp03
                 eraFalp03:
                     return: c.eraFalp03(t)
-                # capi_3356a2b1cb73824a | eraFama03
                 eraFama03:
                     return: c.eraFama03(t)
-                # capi_d240f645b1163ca6 | eraFame03
                 eraFame03:
                     return: c.eraFame03(t)
-                # capi_ff8d4cffa8328b35 | eraFane03
                 eraFane03:
                     return: c.eraFane03(t)
-                # capi_b61a57aed52c8178 | eraFaom03
                 eraFaom03:
                     return: c.eraFaom03(t)
-                # capi_655d1eda1c937779 | eraFapa03
                 eraFapa03:
                     return: c.eraFapa03(t)
-                # capi_fb7d125a0bace9bc | eraFasa03
                 eraFasa03:
                     return: c.eraFasa03(t)
-                # capi_a40e58ed44e8337f | eraFaur03
                 eraFaur03:
                     return: c.eraFaur03(t)
-                # capi_a61f8622bd5a590f | eraFave03
                 eraFave03:
                     return: c.eraFave03(t)
             ---
@@ -3163,10 +2915,8 @@ astro:
                 double: uta
                 double: utb
                 return: double
-                # capi_36a43bea025a80f9 | eraGst00b
                 eraGst00b:
                     return: c.eraGst00b(uta, utb)
-                # capi_a1706a175bf5c7d5 | eraGst94
                 eraGst94:
                     return: c.eraGst94(uta, utb)
             ---
@@ -3176,36 +2926,28 @@ astro:
                 double: tta
                 double: ttb
                 return: double
-                # capi_935565e21b67b9de | eraGmst00
                 eraGmst00:
                     return: c.eraGmst00(uta, utb, tta, ttb)
-                # capi_53e5e20ffcb5d3f3 | eraGmst06
                 eraGmst06:
                     return: c.eraGmst06(uta, utb, tta, ttb)
-                # capi_20d4792532a4304b | eraGst00a
                 eraGst00a:
                     return: c.eraGst00a(uta, utb, tta, ttb)
-                # capi_7ff690c64216005a | eraGst06a
                 eraGst06a:
                     return: c.eraGst06a(uta, utb, tta, ttb)
         ---
         none:
             empty_to_int:
                 return: int
-                # capi_b4865be6302a62a2 | eraVersionMajor
                 eraVersionMajor:
                     return: c.eraVersionMajor()
-                # capi_fdd537f651c29220 | eraVersionMicro
                 eraVersionMicro:
                     return: c.eraVersionMicro()
-                # capi_1912fd28910e6539 | eraVersionMinor
                 eraVersionMinor:
                     return: c.eraVersionMinor()
         ---
         prepared:
             @BridgeData\CallRequest: request
             return: @BridgeData\CallResult
-            # capi_bde448c0023b3706 | native gate
             eraA2af:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_bde448c0023b3706)
@@ -3213,7 +2955,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraA2af_bde448c0023b3706(f)
                 return: BridgeLower\finish(f, s)
-            # capi_3ea308b92df3baa5 | native gate
             eraA2tf:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_3ea308b92df3baa5)
@@ -3221,7 +2962,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraA2tf_3ea308b92df3baa5(f)
                 return: BridgeLower\finish(f, s)
-            # capi_ff365e3a0423b5da | native gate
             eraAb:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_ff365e3a0423b5da)
@@ -3229,7 +2969,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraAb_ff365e3a0423b5da(f)
                 return: BridgeLower\finish(f, s)
-            # capi_f1f961242d064650 | native gate
             eraAe2hd:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_f1f961242d064650)
@@ -3237,7 +2976,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraAe2hd_f1f961242d064650(f)
                 return: BridgeLower\finish(f, s)
-            # capi_4129ce2fef72493d | native gate
             eraAf2a:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_4129ce2fef72493d)
@@ -3245,7 +2983,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraAf2a_4129ce2fef72493d(f)
                 return: BridgeLower\finish(f, s)
-            # capi_9641288de014e81e | native gate
             eraApcg:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_9641288de014e81e)
@@ -3253,7 +2990,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraApcg_9641288de014e81e(f)
                 return: BridgeLower\finish(f, s)
-            # capi_c18a7e65781cbb04 | native gate
             eraApcg13:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_c18a7e65781cbb04)
@@ -3261,7 +2997,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraApcg13_c18a7e65781cbb04(f)
                 return: BridgeLower\finish(f, s)
-            # capi_b1ce12b61a28f528 | native gate
             eraApci:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_b1ce12b61a28f528)
@@ -3269,7 +3004,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraApci_b1ce12b61a28f528(f)
                 return: BridgeLower\finish(f, s)
-            # capi_f752eef5efb3ff57 | native gate
             eraApci13:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_f752eef5efb3ff57)
@@ -3277,7 +3011,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraApci13_f752eef5efb3ff57(f)
                 return: BridgeLower\finish(f, s)
-            # capi_2cabe8723cb5562f | native gate
             eraApco:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_2cabe8723cb5562f)
@@ -3285,7 +3018,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraApco_2cabe8723cb5562f(f)
                 return: BridgeLower\finish(f, s)
-            # capi_6392f7b04d673f98 | native gate
             eraApco13:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_6392f7b04d673f98)
@@ -3293,7 +3025,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraApco13_6392f7b04d673f98(f)
                 return: BridgeLower\finish(f, s)
-            # capi_11f913ec19c559ef | native gate
             eraApcs:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_11f913ec19c559ef)
@@ -3301,7 +3032,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraApcs_11f913ec19c559ef(f)
                 return: BridgeLower\finish(f, s)
-            # capi_b997d9b7d2b39929 | native gate
             eraApcs13:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_b997d9b7d2b39929)
@@ -3309,7 +3039,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraApcs13_b997d9b7d2b39929(f)
                 return: BridgeLower\finish(f, s)
-            # capi_b994973c0d659b75 | native gate
             eraAper:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_b994973c0d659b75)
@@ -3317,7 +3046,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraAper_b994973c0d659b75(f)
                 return: BridgeLower\finish(f, s)
-            # capi_da0fc0d436c2e8a7 | native gate
             eraAper13:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_da0fc0d436c2e8a7)
@@ -3325,7 +3053,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraAper13_da0fc0d436c2e8a7(f)
                 return: BridgeLower\finish(f, s)
-            # capi_1b652591afe78167 | native gate
             eraApio:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_1b652591afe78167)
@@ -3333,7 +3060,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraApio_1b652591afe78167(f)
                 return: BridgeLower\finish(f, s)
-            # capi_7d16dc7a278e65c0 | native gate
             eraApio13:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_7d16dc7a278e65c0)
@@ -3341,7 +3067,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraApio13_7d16dc7a278e65c0(f)
                 return: BridgeLower\finish(f, s)
-            # capi_35e679a3d0933544 | native gate
             eraAtcc13:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_35e679a3d0933544)
@@ -3349,7 +3074,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraAtcc13_35e679a3d0933544(f)
                 return: BridgeLower\finish(f, s)
-            # capi_5f36dfcc0cef4539 | native gate
             eraAtccq:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_5f36dfcc0cef4539)
@@ -3357,7 +3081,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraAtccq_5f36dfcc0cef4539(f)
                 return: BridgeLower\finish(f, s)
-            # capi_9b9506036c1f2dc4 | native gate
             eraAtci13:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_9b9506036c1f2dc4)
@@ -3365,7 +3088,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraAtci13_9b9506036c1f2dc4(f)
                 return: BridgeLower\finish(f, s)
-            # capi_6de117ee0c709430 | native gate
             eraAtciq:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_6de117ee0c709430)
@@ -3373,7 +3095,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraAtciq_6de117ee0c709430(f)
                 return: BridgeLower\finish(f, s)
-            # capi_e79a904e5f5a16e2 | native gate
             eraAtciqn:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_e79a904e5f5a16e2)
@@ -3381,7 +3102,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraAtciqn_e79a904e5f5a16e2(f)
                 return: BridgeLower\finish(f, s)
-            # capi_e2f7313009c21a01 | native gate
             eraAtciqz:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_e2f7313009c21a01)
@@ -3389,7 +3109,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraAtciqz_e2f7313009c21a01(f)
                 return: BridgeLower\finish(f, s)
-            # capi_ff2ea1a979a80e1f | native gate
             eraAtco13:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_ff2ea1a979a80e1f)
@@ -3397,7 +3116,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraAtco13_ff2ea1a979a80e1f(f)
                 return: BridgeLower\finish(f, s)
-            # capi_3697f0fcb511338c | native gate
             eraAtic13:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_3697f0fcb511338c)
@@ -3405,7 +3123,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraAtic13_3697f0fcb511338c(f)
                 return: BridgeLower\finish(f, s)
-            # capi_7e1fa7c37acdbbbe | native gate
             eraAticq:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_7e1fa7c37acdbbbe)
@@ -3413,7 +3130,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraAticq_7e1fa7c37acdbbbe(f)
                 return: BridgeLower\finish(f, s)
-            # capi_677019739754799e | native gate
             eraAticqn:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_677019739754799e)
@@ -3421,7 +3137,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraAticqn_677019739754799e(f)
                 return: BridgeLower\finish(f, s)
-            # capi_eca2081316433be3 | native gate
             eraAtio13:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_eca2081316433be3)
@@ -3429,7 +3144,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraAtio13_eca2081316433be3(f)
                 return: BridgeLower\finish(f, s)
-            # capi_c3f2da91d5d49571 | native gate
             eraAtioq:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_c3f2da91d5d49571)
@@ -3437,7 +3151,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraAtioq_c3f2da91d5d49571(f)
                 return: BridgeLower\finish(f, s)
-            # capi_38f8cab91a6cb835 | native gate
             eraAtoc13:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_38f8cab91a6cb835)
@@ -3445,7 +3158,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraAtoc13_38f8cab91a6cb835(f)
                 return: BridgeLower\finish(f, s)
-            # capi_4bc39aa12870d107 | native gate
             eraAtoi13:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_4bc39aa12870d107)
@@ -3453,7 +3165,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraAtoi13_4bc39aa12870d107(f)
                 return: BridgeLower\finish(f, s)
-            # capi_d852a2cf08b186c0 | native gate
             eraAtoiq:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_d852a2cf08b186c0)
@@ -3461,7 +3172,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraAtoiq_d852a2cf08b186c0(f)
                 return: BridgeLower\finish(f, s)
-            # capi_1382de5cd58da2b9 | native gate
             eraBi00:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_1382de5cd58da2b9)
@@ -3469,7 +3179,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraBi00_1382de5cd58da2b9(f)
                 return: BridgeLower\finish(f, s)
-            # capi_0f1392ca24809929 | native gate
             eraBp00:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_0f1392ca24809929)
@@ -3477,7 +3186,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraBp00_0f1392ca24809929(f)
                 return: BridgeLower\finish(f, s)
-            # capi_cae8a0298ff8d917 | native gate
             eraBp06:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_cae8a0298ff8d917)
@@ -3485,7 +3193,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraBp06_cae8a0298ff8d917(f)
                 return: BridgeLower\finish(f, s)
-            # capi_e6cd1feb1ba521aa | native gate
             eraBpn2xy:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_e6cd1feb1ba521aa)
@@ -3493,7 +3200,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraBpn2xy_e6cd1feb1ba521aa(f)
                 return: BridgeLower\finish(f, s)
-            # capi_0d6bcb59a4b60397 | native gate
             eraC2i00a:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_0d6bcb59a4b60397)
@@ -3501,7 +3207,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraC2i00a_0d6bcb59a4b60397(f)
                 return: BridgeLower\finish(f, s)
-            # capi_b926a4079219f0dd | native gate
             eraC2i00b:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_b926a4079219f0dd)
@@ -3509,7 +3214,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraC2i00b_b926a4079219f0dd(f)
                 return: BridgeLower\finish(f, s)
-            # capi_a604c98d74210608 | native gate
             eraC2i06a:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_a604c98d74210608)
@@ -3517,7 +3221,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraC2i06a_a604c98d74210608(f)
                 return: BridgeLower\finish(f, s)
-            # capi_eefcf8047ca96e1b | native gate
             eraC2ibpn:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_eefcf8047ca96e1b)
@@ -3525,7 +3228,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraC2ibpn_eefcf8047ca96e1b(f)
                 return: BridgeLower\finish(f, s)
-            # capi_bd77b5e2a75decb6 | native gate
             eraC2ixy:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_bd77b5e2a75decb6)
@@ -3533,7 +3235,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraC2ixy_bd77b5e2a75decb6(f)
                 return: BridgeLower\finish(f, s)
-            # capi_3985e7f0805b1e70 | native gate
             eraC2ixys:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_3985e7f0805b1e70)
@@ -3541,7 +3242,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraC2ixys_3985e7f0805b1e70(f)
                 return: BridgeLower\finish(f, s)
-            # capi_e197142b743eb051 | native gate
             eraC2s:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_e197142b743eb051)
@@ -3549,7 +3249,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraC2s_e197142b743eb051(f)
                 return: BridgeLower\finish(f, s)
-            # capi_d026b92b33e5e607 | native gate
             eraC2t00a:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_d026b92b33e5e607)
@@ -3557,7 +3256,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraC2t00a_d026b92b33e5e607(f)
                 return: BridgeLower\finish(f, s)
-            # capi_80cce4532c2f5aa0 | native gate
             eraC2t00b:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_80cce4532c2f5aa0)
@@ -3565,7 +3263,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraC2t00b_80cce4532c2f5aa0(f)
                 return: BridgeLower\finish(f, s)
-            # capi_322d0f7f73d34ac8 | native gate
             eraC2t06a:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_322d0f7f73d34ac8)
@@ -3573,7 +3270,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraC2t06a_322d0f7f73d34ac8(f)
                 return: BridgeLower\finish(f, s)
-            # capi_20856b3514f7a915 | native gate
             eraC2tcio:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_20856b3514f7a915)
@@ -3581,7 +3277,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraC2tcio_20856b3514f7a915(f)
                 return: BridgeLower\finish(f, s)
-            # capi_ffbb72c297b40898 | native gate
             eraC2teqx:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_ffbb72c297b40898)
@@ -3589,7 +3284,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraC2teqx_ffbb72c297b40898(f)
                 return: BridgeLower\finish(f, s)
-            # capi_a8e722688b787874 | native gate
             eraC2tpe:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_a8e722688b787874)
@@ -3597,7 +3291,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraC2tpe_a8e722688b787874(f)
                 return: BridgeLower\finish(f, s)
-            # capi_aaa8b17238543440 | native gate
             eraC2txy:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_aaa8b17238543440)
@@ -3605,7 +3298,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraC2txy_aaa8b17238543440(f)
                 return: BridgeLower\finish(f, s)
-            # capi_d862494f7b336d95 | native gate
             eraCal2jd:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_d862494f7b336d95)
@@ -3613,7 +3305,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraCal2jd_d862494f7b336d95(f)
                 return: BridgeLower\finish(f, s)
-            # capi_f257df4a71838d8e | native gate
             eraCp:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_f257df4a71838d8e)
@@ -3621,7 +3312,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraCp_f257df4a71838d8e(f)
                 return: BridgeLower\finish(f, s)
-            # capi_1a7bf4f302bc16f0 | native gate
             eraCpv:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_1a7bf4f302bc16f0)
@@ -3629,7 +3319,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraCpv_1a7bf4f302bc16f0(f)
                 return: BridgeLower\finish(f, s)
-            # capi_0c4ddeb7a8f5c811 | native gate
             eraCr:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_0c4ddeb7a8f5c811)
@@ -3637,7 +3326,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraCr_0c4ddeb7a8f5c811(f)
                 return: BridgeLower\finish(f, s)
-            # capi_84563a7958ef2fa5 | native gate
             eraD2dtf:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_84563a7958ef2fa5)
@@ -3645,7 +3333,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraD2dtf_84563a7958ef2fa5(f)
                 return: BridgeLower\finish(f, s)
-            # capi_cc8390b8546f6d6f | native gate
             eraD2tf:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_cc8390b8546f6d6f)
@@ -3653,7 +3340,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraD2tf_cc8390b8546f6d6f(f)
                 return: BridgeLower\finish(f, s)
-            # capi_1672d6a71f0d69de | native gate
             eraDat:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_1672d6a71f0d69de)
@@ -3661,7 +3347,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraDat_1672d6a71f0d69de(f)
                 return: BridgeLower\finish(f, s)
-            # capi_14e353024bc3ffa7 | native gate
             eraDtf2d:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_14e353024bc3ffa7)
@@ -3669,7 +3354,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraDtf2d_14e353024bc3ffa7(f)
                 return: BridgeLower\finish(f, s)
-            # capi_5795082fb0d9b156 | native gate
             eraEceq06:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_5795082fb0d9b156)
@@ -3677,7 +3361,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraEceq06_5795082fb0d9b156(f)
                 return: BridgeLower\finish(f, s)
-            # capi_a140c0a9261f6966 | native gate
             eraEcm06:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_a140c0a9261f6966)
@@ -3685,7 +3368,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraEcm06_a140c0a9261f6966(f)
                 return: BridgeLower\finish(f, s)
-            # capi_0c754ba51202fdf5 | native gate
             eraEform:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_0c754ba51202fdf5)
@@ -3693,7 +3375,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraEform_0c754ba51202fdf5(f)
                 return: BridgeLower\finish(f, s)
-            # capi_c424759edced09b1 | native gate
             eraEors:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_c424759edced09b1)
@@ -3701,7 +3382,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraEors_c424759edced09b1(f)
                 return: BridgeLower\finish(f, s)
-            # capi_1e81448e2b4dbbc3 | native gate
             eraEpb2jd:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_1e81448e2b4dbbc3)
@@ -3709,7 +3389,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraEpb2jd_1e81448e2b4dbbc3(f)
                 return: BridgeLower\finish(f, s)
-            # capi_6020d808bfe2a7d3 | native gate
             eraEpj2jd:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_6020d808bfe2a7d3)
@@ -3717,7 +3396,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraEpj2jd_6020d808bfe2a7d3(f)
                 return: BridgeLower\finish(f, s)
-            # capi_a181ee2fab5178d3 | native gate
             eraEpv00:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_a181ee2fab5178d3)
@@ -3725,7 +3403,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraEpv00_a181ee2fab5178d3(f)
                 return: BridgeLower\finish(f, s)
-            # capi_22ac651c50c352a5 | native gate
             eraEqec06:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_22ac651c50c352a5)
@@ -3733,7 +3410,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraEqec06_22ac651c50c352a5(f)
                 return: BridgeLower\finish(f, s)
-            # capi_80a86ba93eaa0b89 | native gate
             eraFk425:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_80a86ba93eaa0b89)
@@ -3741,7 +3417,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraFk425_80a86ba93eaa0b89(f)
                 return: BridgeLower\finish(f, s)
-            # capi_b68a9880a1b134c6 | native gate
             eraFk45z:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_b68a9880a1b134c6)
@@ -3749,7 +3424,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraFk45z_b68a9880a1b134c6(f)
                 return: BridgeLower\finish(f, s)
-            # capi_cdacf2dd329e4716 | native gate
             eraFk524:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_cdacf2dd329e4716)
@@ -3757,7 +3431,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraFk524_cdacf2dd329e4716(f)
                 return: BridgeLower\finish(f, s)
-            # capi_aedb50d0e2d979ca | native gate
             eraFk52h:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_aedb50d0e2d979ca)
@@ -3765,7 +3438,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraFk52h_aedb50d0e2d979ca(f)
                 return: BridgeLower\finish(f, s)
-            # capi_61666c86b501ed2e | native gate
             eraFk54z:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_61666c86b501ed2e)
@@ -3773,7 +3445,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraFk54z_61666c86b501ed2e(f)
                 return: BridgeLower\finish(f, s)
-            # capi_8e7131031ffefe61 | native gate
             eraFk5hip:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_8e7131031ffefe61)
@@ -3781,7 +3452,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraFk5hip_8e7131031ffefe61(f)
                 return: BridgeLower\finish(f, s)
-            # capi_9e7dcf4d5f6e6ec4 | native gate
             eraFk5hz:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_9e7dcf4d5f6e6ec4)
@@ -3789,7 +3459,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraFk5hz_9e7dcf4d5f6e6ec4(f)
                 return: BridgeLower\finish(f, s)
-            # capi_4309205f39b217ca | native gate
             eraFw2m:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_4309205f39b217ca)
@@ -3797,7 +3466,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraFw2m_4309205f39b217ca(f)
                 return: BridgeLower\finish(f, s)
-            # capi_61da7f64009d3585 | native gate
             eraFw2xy:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_61da7f64009d3585)
@@ -3805,7 +3473,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraFw2xy_61da7f64009d3585(f)
                 return: BridgeLower\finish(f, s)
-            # capi_8a89ac616fdf1860 | native gate
             eraG2icrs:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_8a89ac616fdf1860)
@@ -3813,7 +3480,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraG2icrs_8a89ac616fdf1860(f)
                 return: BridgeLower\finish(f, s)
-            # capi_9319bd88f71867a4 | native gate
             eraGc2gd:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_9319bd88f71867a4)
@@ -3821,7 +3487,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraGc2gd_9319bd88f71867a4(f)
                 return: BridgeLower\finish(f, s)
-            # capi_38e80c6131081f35 | native gate
             eraGc2gde:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_38e80c6131081f35)
@@ -3829,7 +3494,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraGc2gde_38e80c6131081f35(f)
                 return: BridgeLower\finish(f, s)
-            # capi_001e11d2b327849b | native gate
             eraGd2gc:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_001e11d2b327849b)
@@ -3837,7 +3501,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraGd2gc_001e11d2b327849b(f)
                 return: BridgeLower\finish(f, s)
-            # capi_8a269af365036b05 | native gate
             eraGd2gce:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_8a269af365036b05)
@@ -3845,7 +3508,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraGd2gce_8a269af365036b05(f)
                 return: BridgeLower\finish(f, s)
-            # capi_a8c0d5ac95784893 | native gate
             eraGetLeapSeconds:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_a8c0d5ac95784893)
@@ -3853,7 +3515,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraGetLeapSeconds_a8c0d5ac95784893(f)
                 return: BridgeLower\finish(f, s)
-            # capi_a8489185266070a3 | native gate
             eraGst06:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_a8489185266070a3)
@@ -3861,7 +3522,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraGst06_a8489185266070a3(f)
                 return: BridgeLower\finish(f, s)
-            # capi_c42ee8ccb204c2c7 | native gate
             eraH2fk5:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_c42ee8ccb204c2c7)
@@ -3869,7 +3529,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraH2fk5_c42ee8ccb204c2c7(f)
                 return: BridgeLower\finish(f, s)
-            # capi_c1d9a23f88e92484 | native gate
             eraHd2ae:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_c1d9a23f88e92484)
@@ -3877,7 +3536,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraHd2ae_c1d9a23f88e92484(f)
                 return: BridgeLower\finish(f, s)
-            # capi_d9cf81620e119b33 | native gate
             eraHfk5z:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_d9cf81620e119b33)
@@ -3885,7 +3543,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraHfk5z_d9cf81620e119b33(f)
                 return: BridgeLower\finish(f, s)
-            # capi_d0f1c8dab6ba3b1b | native gate
             eraIcrs2g:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_d0f1c8dab6ba3b1b)
@@ -3893,7 +3550,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraIcrs2g_d0f1c8dab6ba3b1b(f)
                 return: BridgeLower\finish(f, s)
-            # capi_7448f064615586d6 | native gate
             eraIr:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_7448f064615586d6)
@@ -3901,7 +3557,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraIr_7448f064615586d6(f)
                 return: BridgeLower\finish(f, s)
-            # capi_306e36455a585a81 | native gate
             eraJd2cal:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_306e36455a585a81)
@@ -3909,7 +3564,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraJd2cal_306e36455a585a81(f)
                 return: BridgeLower\finish(f, s)
-            # capi_9ddad21dc7040360 | native gate
             eraJdcalf:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_9ddad21dc7040360)
@@ -3917,7 +3571,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraJdcalf_9ddad21dc7040360(f)
                 return: BridgeLower\finish(f, s)
-            # capi_e5e07e6896ff9648 | native gate
             eraLd:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_e5e07e6896ff9648)
@@ -3925,7 +3578,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraLd_e5e07e6896ff9648(f)
                 return: BridgeLower\finish(f, s)
-            # capi_60fe4944af12c910 | native gate
             eraLdn:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_60fe4944af12c910)
@@ -3933,7 +3585,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraLdn_60fe4944af12c910(f)
                 return: BridgeLower\finish(f, s)
-            # capi_10be2e4f54b9597d | native gate
             eraLdsun:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_10be2e4f54b9597d)
@@ -3941,7 +3592,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraLdsun_10be2e4f54b9597d(f)
                 return: BridgeLower\finish(f, s)
-            # capi_07ff2b10d45d65c3 | native gate
             eraLteceq:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_07ff2b10d45d65c3)
@@ -3949,7 +3599,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraLteceq_07ff2b10d45d65c3(f)
                 return: BridgeLower\finish(f, s)
-            # capi_b0646f3beb0ed6da | native gate
             eraLtecm:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_b0646f3beb0ed6da)
@@ -3957,7 +3606,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraLtecm_b0646f3beb0ed6da(f)
                 return: BridgeLower\finish(f, s)
-            # capi_bc07d0569f2bfc6b | native gate
             eraLteqec:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_bc07d0569f2bfc6b)
@@ -3965,7 +3613,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraLteqec_bc07d0569f2bfc6b(f)
                 return: BridgeLower\finish(f, s)
-            # capi_b7f2f61b98cebd22 | native gate
             eraLtp:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_b7f2f61b98cebd22)
@@ -3973,7 +3620,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraLtp_b7f2f61b98cebd22(f)
                 return: BridgeLower\finish(f, s)
-            # capi_8e021044852681f3 | native gate
             eraLtpb:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_8e021044852681f3)
@@ -3981,7 +3627,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraLtpb_8e021044852681f3(f)
                 return: BridgeLower\finish(f, s)
-            # capi_d686904272bfb00e | native gate
             eraLtpecl:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_d686904272bfb00e)
@@ -3989,7 +3634,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraLtpecl_d686904272bfb00e(f)
                 return: BridgeLower\finish(f, s)
-            # capi_c98496e6d1d2fc6d | native gate
             eraLtpequ:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_c98496e6d1d2fc6d)
@@ -3997,7 +3641,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraLtpequ_c98496e6d1d2fc6d(f)
                 return: BridgeLower\finish(f, s)
-            # capi_efc8851b3578c9d6 | native gate
             eraMoon98:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_efc8851b3578c9d6)
@@ -4005,7 +3648,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraMoon98_efc8851b3578c9d6(f)
                 return: BridgeLower\finish(f, s)
-            # capi_04dbe3231e82a72c | native gate
             eraNum00a:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_04dbe3231e82a72c)
@@ -4013,7 +3655,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraNum00a_04dbe3231e82a72c(f)
                 return: BridgeLower\finish(f, s)
-            # capi_46e1a617821dc77c | native gate
             eraNum00b:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_46e1a617821dc77c)
@@ -4021,7 +3662,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraNum00b_46e1a617821dc77c(f)
                 return: BridgeLower\finish(f, s)
-            # capi_7fb9df4aa33a644a | native gate
             eraNum06a:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_7fb9df4aa33a644a)
@@ -4029,7 +3669,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraNum06a_7fb9df4aa33a644a(f)
                 return: BridgeLower\finish(f, s)
-            # capi_f7e99c4c45207030 | native gate
             eraNumat:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_f7e99c4c45207030)
@@ -4037,7 +3676,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraNumat_f7e99c4c45207030(f)
                 return: BridgeLower\finish(f, s)
-            # capi_65927e5a5251823d | native gate
             eraNut00a:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_65927e5a5251823d)
@@ -4045,7 +3683,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraNut00a_65927e5a5251823d(f)
                 return: BridgeLower\finish(f, s)
-            # capi_44ac6eb22c3f483c | native gate
             eraNut00b:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_44ac6eb22c3f483c)
@@ -4053,7 +3690,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraNut00b_44ac6eb22c3f483c(f)
                 return: BridgeLower\finish(f, s)
-            # capi_993933c37341d545 | native gate
             eraNut06a:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_993933c37341d545)
@@ -4061,7 +3697,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraNut06a_993933c37341d545(f)
                 return: BridgeLower\finish(f, s)
-            # capi_2c18d5b542494ebb | native gate
             eraNut80:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_2c18d5b542494ebb)
@@ -4069,7 +3704,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraNut80_2c18d5b542494ebb(f)
                 return: BridgeLower\finish(f, s)
-            # capi_bcd9d64dcb182e0b | native gate
             eraNutm80:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_bcd9d64dcb182e0b)
@@ -4077,7 +3711,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraNutm80_bcd9d64dcb182e0b(f)
                 return: BridgeLower\finish(f, s)
-            # capi_e73dd73718b7d56b | native gate
             eraP06e:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_e73dd73718b7d56b)
@@ -4085,7 +3718,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraP06e_e73dd73718b7d56b(f)
                 return: BridgeLower\finish(f, s)
-            # capi_03f0bbbee1018129 | native gate
             eraP2pv:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_03f0bbbee1018129)
@@ -4093,7 +3725,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraP2pv_03f0bbbee1018129(f)
                 return: BridgeLower\finish(f, s)
-            # capi_fddd09db243795cd | native gate
             eraP2s:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_fddd09db243795cd)
@@ -4101,7 +3732,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraP2s_fddd09db243795cd(f)
                 return: BridgeLower\finish(f, s)
-            # capi_a0caf67b36370b1e | native gate
             eraPap:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_a0caf67b36370b1e)
@@ -4109,7 +3739,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPap_a0caf67b36370b1e(f)
                 return: BridgeLower\finish(f, s)
-            # capi_0617d01ad64e9ba2 | native gate
             eraPb06:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_0617d01ad64e9ba2)
@@ -4117,7 +3746,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPb06_0617d01ad64e9ba2(f)
                 return: BridgeLower\finish(f, s)
-            # capi_46012da0a9b23792 | native gate
             eraPdp:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_46012da0a9b23792)
@@ -4125,7 +3753,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPdp_46012da0a9b23792(f)
                 return: BridgeLower\finish(f, s)
-            # capi_a9fed392bd892dfa | native gate
             eraPfw06:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_a9fed392bd892dfa)
@@ -4133,7 +3760,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPfw06_a9fed392bd892dfa(f)
                 return: BridgeLower\finish(f, s)
-            # capi_2e4a79ca59c0ab83 | native gate
             eraPlan94:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_2e4a79ca59c0ab83)
@@ -4141,7 +3767,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPlan94_2e4a79ca59c0ab83(f)
                 return: BridgeLower\finish(f, s)
-            # capi_1211587f2ddd1f98 | native gate
             eraPm:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_1211587f2ddd1f98)
@@ -4149,7 +3774,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPm_1211587f2ddd1f98(f)
                 return: BridgeLower\finish(f, s)
-            # capi_725fd345760f7b12 | native gate
             eraPmat00:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_725fd345760f7b12)
@@ -4157,7 +3781,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPmat00_725fd345760f7b12(f)
                 return: BridgeLower\finish(f, s)
-            # capi_e13128b09ebee9e1 | native gate
             eraPmat06:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_e13128b09ebee9e1)
@@ -4165,7 +3788,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPmat06_e13128b09ebee9e1(f)
                 return: BridgeLower\finish(f, s)
-            # capi_431601e72cc80bd3 | native gate
             eraPmat76:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_431601e72cc80bd3)
@@ -4173,7 +3795,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPmat76_431601e72cc80bd3(f)
                 return: BridgeLower\finish(f, s)
-            # capi_89c0a274ef433bf9 | native gate
             eraPmp:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_89c0a274ef433bf9)
@@ -4181,7 +3802,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPmp_89c0a274ef433bf9(f)
                 return: BridgeLower\finish(f, s)
-            # capi_9146216701150a2b | native gate
             eraPmpx:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_9146216701150a2b)
@@ -4189,7 +3809,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPmpx_9146216701150a2b(f)
                 return: BridgeLower\finish(f, s)
-            # capi_a03069dffbf7f552 | native gate
             eraPmsafe:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_a03069dffbf7f552)
@@ -4197,7 +3816,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPmsafe_a03069dffbf7f552(f)
                 return: BridgeLower\finish(f, s)
-            # capi_58a213635e1f3c33 | native gate
             eraPn:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_58a213635e1f3c33)
@@ -4205,7 +3823,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPn_58a213635e1f3c33(f)
                 return: BridgeLower\finish(f, s)
-            # capi_31173781bb289bc3 | native gate
             eraPn00:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_31173781bb289bc3)
@@ -4213,7 +3830,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPn00_31173781bb289bc3(f)
                 return: BridgeLower\finish(f, s)
-            # capi_dd5b54774aeb471d | native gate
             eraPn00a:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_dd5b54774aeb471d)
@@ -4221,7 +3837,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPn00a_dd5b54774aeb471d(f)
                 return: BridgeLower\finish(f, s)
-            # capi_bbfb71eb1e1cf729 | native gate
             eraPn00b:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_bbfb71eb1e1cf729)
@@ -4229,7 +3844,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPn00b_bbfb71eb1e1cf729(f)
                 return: BridgeLower\finish(f, s)
-            # capi_2b0c4287886e31d5 | native gate
             eraPn06:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_2b0c4287886e31d5)
@@ -4237,7 +3851,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPn06_2b0c4287886e31d5(f)
                 return: BridgeLower\finish(f, s)
-            # capi_f31af7d836933260 | native gate
             eraPn06a:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_f31af7d836933260)
@@ -4245,7 +3858,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPn06a_f31af7d836933260(f)
                 return: BridgeLower\finish(f, s)
-            # capi_3a564a5b0ac52a3a | native gate
             eraPnm00a:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_3a564a5b0ac52a3a)
@@ -4253,7 +3865,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPnm00a_3a564a5b0ac52a3a(f)
                 return: BridgeLower\finish(f, s)
-            # capi_c3b1c88c57b0326e | native gate
             eraPnm00b:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_c3b1c88c57b0326e)
@@ -4261,7 +3872,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPnm00b_c3b1c88c57b0326e(f)
                 return: BridgeLower\finish(f, s)
-            # capi_467676fb91f33166 | native gate
             eraPnm06a:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_467676fb91f33166)
@@ -4269,7 +3879,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPnm06a_467676fb91f33166(f)
                 return: BridgeLower\finish(f, s)
-            # capi_bb18df9a705af6c8 | native gate
             eraPnm80:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_bb18df9a705af6c8)
@@ -4277,7 +3886,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPnm80_bb18df9a705af6c8(f)
                 return: BridgeLower\finish(f, s)
-            # capi_630ad5a4c70b413d | native gate
             eraPom00:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_630ad5a4c70b413d)
@@ -4285,7 +3893,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPom00_630ad5a4c70b413d(f)
                 return: BridgeLower\finish(f, s)
-            # capi_5aea49dd05f0f6a2 | native gate
             eraPpp:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_5aea49dd05f0f6a2)
@@ -4293,7 +3900,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPpp_5aea49dd05f0f6a2(f)
                 return: BridgeLower\finish(f, s)
-            # capi_14a5de8fcc65b38e | native gate
             eraPpsp:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_14a5de8fcc65b38e)
@@ -4301,7 +3907,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPpsp_14a5de8fcc65b38e(f)
                 return: BridgeLower\finish(f, s)
-            # capi_b711333f615992c4 | native gate
             eraPr00:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_b711333f615992c4)
@@ -4309,7 +3914,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPr00_b711333f615992c4(f)
                 return: BridgeLower\finish(f, s)
-            # capi_53ae70c91e9d5979 | native gate
             eraPrec76:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_53ae70c91e9d5979)
@@ -4317,7 +3921,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPrec76_53ae70c91e9d5979(f)
                 return: BridgeLower\finish(f, s)
-            # capi_ccea65c4d349e75f | native gate
             eraPv2p:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_ccea65c4d349e75f)
@@ -4325,7 +3928,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPv2p_ccea65c4d349e75f(f)
                 return: BridgeLower\finish(f, s)
-            # capi_72c52fa57a85e345 | native gate
             eraPv2s:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_72c52fa57a85e345)
@@ -4333,7 +3935,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPv2s_72c52fa57a85e345(f)
                 return: BridgeLower\finish(f, s)
-            # capi_924e83b3e06c27a0 | native gate
             eraPvdpv:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_924e83b3e06c27a0)
@@ -4341,7 +3942,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPvdpv_924e83b3e06c27a0(f)
                 return: BridgeLower\finish(f, s)
-            # capi_f30f3d104f504308 | native gate
             eraPvm:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_f30f3d104f504308)
@@ -4349,7 +3949,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPvm_f30f3d104f504308(f)
                 return: BridgeLower\finish(f, s)
-            # capi_1650c429e91e1fce | native gate
             eraPvmpv:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_1650c429e91e1fce)
@@ -4357,7 +3956,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPvmpv_1650c429e91e1fce(f)
                 return: BridgeLower\finish(f, s)
-            # capi_fc091eb467fb53e6 | native gate
             eraPvppv:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_fc091eb467fb53e6)
@@ -4365,7 +3963,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPvppv_fc091eb467fb53e6(f)
                 return: BridgeLower\finish(f, s)
-            # capi_247e308844c15175 | native gate
             eraPvstar:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_247e308844c15175)
@@ -4373,7 +3970,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPvstar_247e308844c15175(f)
                 return: BridgeLower\finish(f, s)
-            # capi_6f80fdd849af0442 | native gate
             eraPvtob:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_6f80fdd849af0442)
@@ -4381,7 +3977,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPvtob_6f80fdd849af0442(f)
                 return: BridgeLower\finish(f, s)
-            # capi_6255a08c7a492a19 | native gate
             eraPvu:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_6255a08c7a492a19)
@@ -4389,7 +3984,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPvu_6255a08c7a492a19(f)
                 return: BridgeLower\finish(f, s)
-            # capi_173cbac2f675ecbe | native gate
             eraPvup:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_173cbac2f675ecbe)
@@ -4397,7 +3991,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPvup_173cbac2f675ecbe(f)
                 return: BridgeLower\finish(f, s)
-            # capi_62a289c32c42fc7f | native gate
             eraPvxpv:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_62a289c32c42fc7f)
@@ -4405,7 +3998,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPvxpv_62a289c32c42fc7f(f)
                 return: BridgeLower\finish(f, s)
-            # capi_914b5519b824f9c3 | native gate
             eraPxp:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_914b5519b824f9c3)
@@ -4413,7 +4005,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraPxp_914b5519b824f9c3(f)
                 return: BridgeLower\finish(f, s)
-            # capi_b00c1b2a57321d9b | native gate
             eraRefco:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_b00c1b2a57321d9b)
@@ -4421,7 +4012,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraRefco_b00c1b2a57321d9b(f)
                 return: BridgeLower\finish(f, s)
-            # capi_0003c13aa1446c24 | native gate
             eraRm2v:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_0003c13aa1446c24)
@@ -4429,7 +4019,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraRm2v_0003c13aa1446c24(f)
                 return: BridgeLower\finish(f, s)
-            # capi_1aad26e2bf9fe3b5 | native gate
             eraRv2m:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_1aad26e2bf9fe3b5)
@@ -4437,7 +4026,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraRv2m_1aad26e2bf9fe3b5(f)
                 return: BridgeLower\finish(f, s)
-            # capi_ffafccf0aa489ca5 | native gate
             eraRx:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_ffafccf0aa489ca5)
@@ -4445,7 +4033,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraRx_ffafccf0aa489ca5(f)
                 return: BridgeLower\finish(f, s)
-            # capi_13a0b2a5781299af | native gate
             eraRxp:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_13a0b2a5781299af)
@@ -4453,7 +4040,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraRxp_13a0b2a5781299af(f)
                 return: BridgeLower\finish(f, s)
-            # capi_d4b1dfb196dac001 | native gate
             eraRxpv:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_d4b1dfb196dac001)
@@ -4461,7 +4047,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraRxpv_d4b1dfb196dac001(f)
                 return: BridgeLower\finish(f, s)
-            # capi_9d724135dc16fb82 | native gate
             eraRxr:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_9d724135dc16fb82)
@@ -4469,7 +4054,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraRxr_9d724135dc16fb82(f)
                 return: BridgeLower\finish(f, s)
-            # capi_2878fa4197ef9687 | native gate
             eraRy:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_2878fa4197ef9687)
@@ -4477,7 +4061,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraRy_2878fa4197ef9687(f)
                 return: BridgeLower\finish(f, s)
-            # capi_7af55ce6e6145a79 | native gate
             eraRz:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_7af55ce6e6145a79)
@@ -4485,7 +4068,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraRz_7af55ce6e6145a79(f)
                 return: BridgeLower\finish(f, s)
-            # capi_00e949a4d10d7562 | native gate
             eraS2c:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_00e949a4d10d7562)
@@ -4493,7 +4075,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraS2c_00e949a4d10d7562(f)
                 return: BridgeLower\finish(f, s)
-            # capi_3c83e5d66dd6caa0 | native gate
             eraS2p:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_3c83e5d66dd6caa0)
@@ -4501,7 +4082,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraS2p_3c83e5d66dd6caa0(f)
                 return: BridgeLower\finish(f, s)
-            # capi_b60d234589f2793a | native gate
             eraS2pv:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_b60d234589f2793a)
@@ -4509,7 +4089,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraS2pv_b60d234589f2793a(f)
                 return: BridgeLower\finish(f, s)
-            # capi_42e45fe6f38ba8f1 | native gate
             eraS2xpv:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_42e45fe6f38ba8f1)
@@ -4517,7 +4096,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraS2xpv_42e45fe6f38ba8f1(f)
                 return: BridgeLower\finish(f, s)
-            # capi_790e032e5187fc2c | native gate
             eraSepp:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_790e032e5187fc2c)
@@ -4525,7 +4103,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraSepp_790e032e5187fc2c(f)
                 return: BridgeLower\finish(f, s)
-            # capi_ad160e1e554f91c6 | native gate
             eraSetLeapSeconds:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_ad160e1e554f91c6)
@@ -4533,7 +4110,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraSetLeapSeconds_ad160e1e554f91c6(f)
                 return: BridgeLower\finish(f, s)
-            # capi_829cb52971946b97 | native gate
             eraSofaVersion:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_829cb52971946b97)
@@ -4541,7 +4117,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraSofaVersion_829cb52971946b97(f)
                 return: BridgeLower\finish(f, s)
-            # capi_03ba7de34033ed33 | native gate
             eraStarpm:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_03ba7de34033ed33)
@@ -4549,7 +4124,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraStarpm_03ba7de34033ed33(f)
                 return: BridgeLower\finish(f, s)
-            # capi_e1de34387e2598da | native gate
             eraStarpv:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_e1de34387e2598da)
@@ -4557,7 +4131,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraStarpv_e1de34387e2598da(f)
                 return: BridgeLower\finish(f, s)
-            # capi_3e7ffb75bee67400 | native gate
             eraSxp:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_3e7ffb75bee67400)
@@ -4565,7 +4138,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraSxp_3e7ffb75bee67400(f)
                 return: BridgeLower\finish(f, s)
-            # capi_013c165b836e2c08 | native gate
             eraSxpv:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_013c165b836e2c08)
@@ -4573,7 +4145,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraSxpv_013c165b836e2c08(f)
                 return: BridgeLower\finish(f, s)
-            # capi_720b0ecd03d398dd | native gate
             eraTaitt:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_720b0ecd03d398dd)
@@ -4581,7 +4152,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraTaitt_720b0ecd03d398dd(f)
                 return: BridgeLower\finish(f, s)
-            # capi_69e08451d8750d34 | native gate
             eraTaiut1:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_69e08451d8750d34)
@@ -4589,7 +4159,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraTaiut1_69e08451d8750d34(f)
                 return: BridgeLower\finish(f, s)
-            # capi_da4fad6d481de084 | native gate
             eraTaiutc:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_da4fad6d481de084)
@@ -4597,7 +4166,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraTaiutc_da4fad6d481de084(f)
                 return: BridgeLower\finish(f, s)
-            # capi_2bf88bd9a8ffa433 | native gate
             eraTcbtdb:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_2bf88bd9a8ffa433)
@@ -4605,7 +4173,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraTcbtdb_2bf88bd9a8ffa433(f)
                 return: BridgeLower\finish(f, s)
-            # capi_100cca20ceb1c1db | native gate
             eraTcgtt:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_100cca20ceb1c1db)
@@ -4613,7 +4180,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraTcgtt_100cca20ceb1c1db(f)
                 return: BridgeLower\finish(f, s)
-            # capi_77b21084c415350d | native gate
             eraTdbtcb:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_77b21084c415350d)
@@ -4621,7 +4187,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraTdbtcb_77b21084c415350d(f)
                 return: BridgeLower\finish(f, s)
-            # capi_9114d3b4d1f7bdd8 | native gate
             eraTdbtt:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_9114d3b4d1f7bdd8)
@@ -4629,7 +4194,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraTdbtt_9114d3b4d1f7bdd8(f)
                 return: BridgeLower\finish(f, s)
-            # capi_1466c81d2dad6cc5 | native gate
             eraTf2a:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_1466c81d2dad6cc5)
@@ -4637,7 +4201,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraTf2a_1466c81d2dad6cc5(f)
                 return: BridgeLower\finish(f, s)
-            # capi_6a25e7f41335fe72 | native gate
             eraTf2d:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_6a25e7f41335fe72)
@@ -4645,7 +4208,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraTf2d_6a25e7f41335fe72(f)
                 return: BridgeLower\finish(f, s)
-            # capi_ab7954310ea5d9d6 | native gate
             eraTpors:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_ab7954310ea5d9d6)
@@ -4653,7 +4215,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraTpors_ab7954310ea5d9d6(f)
                 return: BridgeLower\finish(f, s)
-            # capi_a55945cd2b0f7321 | native gate
             eraTporv:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_a55945cd2b0f7321)
@@ -4661,7 +4222,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraTporv_a55945cd2b0f7321(f)
                 return: BridgeLower\finish(f, s)
-            # capi_199e0fdcff3ffb67 | native gate
             eraTpsts:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_199e0fdcff3ffb67)
@@ -4669,7 +4229,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraTpsts_199e0fdcff3ffb67(f)
                 return: BridgeLower\finish(f, s)
-            # capi_1a3f84e6700c045c | native gate
             eraTpstv:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_1a3f84e6700c045c)
@@ -4677,7 +4236,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraTpstv_1a3f84e6700c045c(f)
                 return: BridgeLower\finish(f, s)
-            # capi_fccf0ba41cb92f11 | native gate
             eraTpxes:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_fccf0ba41cb92f11)
@@ -4685,7 +4243,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraTpxes_fccf0ba41cb92f11(f)
                 return: BridgeLower\finish(f, s)
-            # capi_2748d3262367a39b | native gate
             eraTpxev:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_2748d3262367a39b)
@@ -4693,7 +4250,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraTpxev_2748d3262367a39b(f)
                 return: BridgeLower\finish(f, s)
-            # capi_fe6e091c5096977d | native gate
             eraTr:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_fe6e091c5096977d)
@@ -4701,7 +4257,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraTr_fe6e091c5096977d(f)
                 return: BridgeLower\finish(f, s)
-            # capi_e40fc85faea00690 | native gate
             eraTrxp:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_e40fc85faea00690)
@@ -4709,7 +4264,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraTrxp_e40fc85faea00690(f)
                 return: BridgeLower\finish(f, s)
-            # capi_39e7252d42c6300e | native gate
             eraTrxpv:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_39e7252d42c6300e)
@@ -4717,7 +4271,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraTrxpv_39e7252d42c6300e(f)
                 return: BridgeLower\finish(f, s)
-            # capi_4b2d637c0c9698ed | native gate
             eraTttai:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_4b2d637c0c9698ed)
@@ -4725,7 +4278,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraTttai_4b2d637c0c9698ed(f)
                 return: BridgeLower\finish(f, s)
-            # capi_e1226554e9e2cfe1 | native gate
             eraTttcg:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_e1226554e9e2cfe1)
@@ -4733,7 +4285,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraTttcg_e1226554e9e2cfe1(f)
                 return: BridgeLower\finish(f, s)
-            # capi_1cb9cb9f27cba9bc | native gate
             eraTttdb:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_1cb9cb9f27cba9bc)
@@ -4741,7 +4292,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraTttdb_1cb9cb9f27cba9bc(f)
                 return: BridgeLower\finish(f, s)
-            # capi_0544b8941b15bf93 | native gate
             eraTtut1:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_0544b8941b15bf93)
@@ -4749,7 +4299,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraTtut1_0544b8941b15bf93(f)
                 return: BridgeLower\finish(f, s)
-            # capi_f9f4c81d988afe20 | native gate
             eraUt1tai:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_f9f4c81d988afe20)
@@ -4757,7 +4306,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraUt1tai_f9f4c81d988afe20(f)
                 return: BridgeLower\finish(f, s)
-            # capi_d352980bb2e0c9e8 | native gate
             eraUt1tt:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_d352980bb2e0c9e8)
@@ -4765,7 +4313,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraUt1tt_d352980bb2e0c9e8(f)
                 return: BridgeLower\finish(f, s)
-            # capi_f3b8a0f419dad119 | native gate
             eraUt1utc:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_f3b8a0f419dad119)
@@ -4773,7 +4320,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraUt1utc_f3b8a0f419dad119(f)
                 return: BridgeLower\finish(f, s)
-            # capi_43b09af049d9ef69 | native gate
             eraUtctai:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_43b09af049d9ef69)
@@ -4781,7 +4327,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraUtctai_43b09af049d9ef69(f)
                 return: BridgeLower\finish(f, s)
-            # capi_d4f8240129e0d054 | native gate
             eraUtcut1:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_d4f8240129e0d054)
@@ -4789,7 +4334,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraUtcut1_d4f8240129e0d054(f)
                 return: BridgeLower\finish(f, s)
-            # capi_a3fc426a4cda2cba | native gate
             eraVersion:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_a3fc426a4cda2cba)
@@ -4797,7 +4341,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraVersion_a3fc426a4cda2cba(f)
                 return: BridgeLower\finish(f, s)
-            # capi_d9a2cc0853c4b5fc | native gate
             eraXy06:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_d9a2cc0853c4b5fc)
@@ -4805,7 +4348,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraXy06_d9a2cc0853c4b5fc(f)
                 return: BridgeLower\finish(f, s)
-            # capi_13024ac1d68b8a86 | native gate
             eraXys00a:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_13024ac1d68b8a86)
@@ -4813,7 +4355,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraXys00a_13024ac1d68b8a86(f)
                 return: BridgeLower\finish(f, s)
-            # capi_ab74c5ba44fee39c | native gate
             eraXys00b:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_ab74c5ba44fee39c)
@@ -4821,7 +4362,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraXys00b_ab74c5ba44fee39c(f)
                 return: BridgeLower\finish(f, s)
-            # capi_436c8f93896a53b3 | native gate
             eraXys06a:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_436c8f93896a53b3)
@@ -4829,7 +4369,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraXys06a_436c8f93896a53b3(f)
                 return: BridgeLower\finish(f, s)
-            # capi_4066e082bc59350a | native gate
             eraZp:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_4066e082bc59350a)
@@ -4837,7 +4376,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraZp_4066e082bc59350a(f)
                 return: BridgeLower\finish(f, s)
-            # capi_5d0bd9d99c1e60d3 | native gate
             eraZpv:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_5d0bd9d99c1e60d3)
@@ -4845,7 +4383,6 @@ astro:
                     BridgeLower\release(f)
                 int: s c.lmx_bridge_eraZpv_5d0bd9d99c1e60d3(f)
                 return: BridgeLower\finish(f, s)
-            # capi_b944969d956b00fb | native gate
             eraZr:
                 throws: BridgeLowerError
                 @: f BridgeLower\open(request, @C99Catalog_science_extra_erfa, @C99Catalog_science_extra_erfa\Entries\capi_b944969d956b00fb)

@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/graphics_gifdec.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image](../bindings/image.lm2#L2993).
+Адаптеры: [image](../bindings/image.lm2#L2722).
 
 Версия: `1dcbae193635`.
 Записей: **9**; кандидатов вызова: **6**; scalar prototypes: **0**.

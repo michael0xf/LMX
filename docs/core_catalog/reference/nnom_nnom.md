@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/nnom_nnom.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [ml](../bindings/ml.lm2#L6577).
+Адаптеры: [ml](../bindings/ml.lm2#L5853).
 
 Версия: `0.4.3 API, pinned post-release snapshot 2024-04-08`.
 Записей: **267**; кандидатов вызова: **244**; scalar prototypes: **1**.

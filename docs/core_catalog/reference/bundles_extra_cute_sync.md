@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/bundles_extra_cute_sync.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [os\thread](../bindings/os.lm2#L12928).
+Адаптеры: [os\thread](../bindings/os.lm2#L11645).
 
 Версия: `1.02`.
 Записей: **54**; кандидатов вызова: **42**; scalar prototypes: **0**.

@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/netsurf_extra_libnsgif.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image](../bindings/image.lm2#L82507).
+Адаптеры: [image](../bindings/image.lm2#L74147).
 
 Версия: `1.0.0`.
 Записей: **21**; кандидатов вызова: **14**; scalar prototypes: **0**.

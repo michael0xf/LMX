@@ -1,6 +1,4 @@
-# Shared LMX source adapter for generated callback builders.
-# This file constructs ordinary records; LMX execution and native registration
-# are NOT_RUN. It does not implement or install a C callback trampoline.
+# This file constructs ordinary records; it does not install a C callback trampoline.
 # Dependencies: types/common_models.lmx, types/abi_types.lmx,
 # bridge/lowering_contract.lmx, and the generated named target signatures.
 #
@@ -99,8 +97,7 @@ BridgeSignatureCallbackBuild:
 # Variadic callbacks require a finite typed specialization with C promotions
 # before native entry. Frame arguments are ordinary LMX values, not a generic
 # va_list, C stack image or permission to reinterpret graph storage. The
-# builder below only creates the normalized callback record. Its LMX execution
-# and the required provider implementation remain NOT_RUN.
+# builder below only creates the normalized callback record.
 
 BridgeSignatureFrameCallbackBuild:
     @BridgeSignatureAdapters\FrameTarget: target

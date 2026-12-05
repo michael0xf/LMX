@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/network_extra_cares.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [net\dns](../bindings/net.lm2#L6713).
+Адаптеры: [net\dns](../bindings/net.lm2#L6079).
 
 Версия: `1.34.9`.
 Записей: **206**; кандидатов вызова: **139**; scalar prototypes: **4**.

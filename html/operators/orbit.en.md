@@ -12,7 +12,7 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| SGP4 | [Help](../../docs/core_catalog/bindings/orbits_sgp4.help.lmx) | [Adapters](../../docs/core_catalog/bindings/orbit.lm2#L7) | Satellite orbit propagation utilities include Greenwich sidereal time from a UT1 Julian date. |
+| SGP4 | [Help](../../docs/core_catalog/bindings/orbits_sgp4.help.lmx) | [Adapters](../../docs/core_catalog/bindings/orbit.lm2#L4) | Satellite orbit propagation utilities include Greenwich sidereal time from a UT1 Julian date. |
 
 ## Contents
 
@@ -29,16 +29,16 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 | `r`, `v` | Three-component output arrays: position in km and velocity in km/s. |
 | `epoch`, `opsmode` | Epoch and selected SGP4 operating mode at initialization. |
 
-- [`orbit\dpper`](../../docs/core_catalog/bindings/orbit.lm2#L372)
-- [`orbit\dscom`](../../docs/core_catalog/bindings/orbit.lm2#L373)
-- [`orbit\dsinit`](../../docs/core_catalog/bindings/orbit.lm2#L374)
-- [`orbit\dspace`](../../docs/core_catalog/bindings/orbit.lm2#L375)
-- [`orbit\getgravconst`](../../docs/core_catalog/bindings/orbit.lm2#L378)
-- [`orbit\gstime`](../../docs/core_catalog/bindings/orbit.lm2#L379)
-- [`orbit\initl`](../../docs/core_catalog/bindings/orbit.lm2#L380)
-- [`orbit\jday`](../../docs/core_catalog/bindings/orbit.lm2#L381)
-- [`orbit\sgp4_call`](../../docs/core_catalog/bindings/orbit.lm2#L384)
-- [`orbit\sgp4init`](../../docs/core_catalog/bindings/orbit.lm2#L385)
+- [`orbit\dpper`](../../docs/core_catalog/bindings/orbit.lm2#L56)
+- [`orbit\dscom`](../../docs/core_catalog/bindings/orbit.lm2#L74)
+- [`orbit\dsinit`](../../docs/core_catalog/bindings/orbit.lm2#L87)
+- [`orbit\dspace`](../../docs/core_catalog/bindings/orbit.lm2#L110)
+- [`orbit\getgravconst`](../../docs/core_catalog/bindings/orbit.lm2#L140)
+- [`orbit\gstime`](../../docs/core_catalog/bindings/orbit.lm2#L216)
+- [`orbit\initl`](../../docs/core_catalog/bindings/orbit.lm2#L99)
+- [`orbit\jday`](../../docs/core_catalog/bindings/orbit.lm2#L128)
+- [`orbit\sgp4_call`](../../docs/core_catalog/bindings/orbit.lm2#L168)
+- [`orbit\sgp4init`](../../docs/core_catalog/bindings/orbit.lm2#L11)
 
 <a id="example-capi_321d925afa0ec545"></a>
 ### Example: `orbit\gstime`
@@ -82,9 +82,9 @@ The example check expects: `4.894961212823059`.
 | `r`, `v` | Three-component output arrays: km and km/s. |
 | `rec`, `str` | Orbit state and TLE epoch text for `parseEpoch`. |
 
-- [`orbit\getRV`](../../docs/core_catalog/bindings/orbit.lm2#L376)
-- [`orbit\getRVForDate`](../../docs/core_catalog/bindings/orbit.lm2#L377)
-- [`orbit\parseEpoch`](../../docs/core_catalog/bindings/orbit.lm2#L382)
-- [`orbit\parseLines`](../../docs/core_catalog/bindings/orbit.lm2#L383)
+- [`orbit\getRV`](../../docs/core_catalog/bindings/orbit.lm2#L154)
+- [`orbit\getRVForDate`](../../docs/core_catalog/bindings/orbit.lm2#L182)
+- [`orbit\parseEpoch`](../../docs/core_catalog/bindings/orbit.lm2#L194)
+- [`orbit\parseLines`](../../docs/core_catalog/bindings/orbit.lm2#L206)
 
 [All operator groups](../operators.en.md)

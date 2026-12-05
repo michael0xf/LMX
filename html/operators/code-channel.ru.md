@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libcorrect | [Справка](../../docs/core_catalog/bindings/channel_codes_libcorrect.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/code.lm2#L9) | Свёрточные коды, коды Рида — Соломона и вспомогательные операции совместимости. |
+| libcorrect | [Справка](../../docs/core_catalog/bindings/channel_codes_libcorrect.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/code.lm2#L6) | Свёрточные коды, коды Рида — Соломона и вспомогательные операции совместимости. |
 
 ## Содержание
 
@@ -32,13 +32,13 @@
 | `encoded`, `parity` | `encoded` получает кодовый блок, `parity` — проверочные байты Reed–Solomon. `encode_len` свёрточного кодера возвращает биты; ёмкость `encoded` в байтах округляют вверх. |
 | `x` | Слово для `parity`: результат 1 при нечётном числе единичных битов, иначе 0. |
 
-- [`code\channel\correct_convolutional_encode`](../../docs/core_catalog/bindings/code.lm2#L814) — Закодировать блок данных свёрточным кодом и записать результат в `encoded`.
-- [`code\channel\correct_convolutional_encode_len`](../../docs/core_catalog/bindings/code.lm2#L815) — Получить число выходных битов для сообщения длины `msg_len` байтов.
-- [`code\channel\correct_convolutional_sse_encode`](../../docs/core_catalog/bindings/code.lm2#L820)
-- [`code\channel\correct_convolutional_sse_encode_len`](../../docs/core_catalog/bindings/code.lm2#L821)
-- [`code\channel\correct_reed_solomon_encode`](../../docs/core_catalog/bindings/code.lm2#L826) — Дополнить блок проверочными данными Reed–Solomon; `msg_length` не должен превышать ёмкость блока, например `223` для кода `(255,223)`.
-- [`code\channel\encode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L836)
-- [`code\channel\parity`](../../docs/core_catalog/bindings/code.lm2#L843)
+- [`code\channel\correct_convolutional_encode`](../../docs/core_catalog/bindings/code.lm2#L154) — Закодировать блок данных свёрточным кодом и записать результат в `encoded`.
+- [`code\channel\correct_convolutional_encode_len`](../../docs/core_catalog/bindings/code.lm2#L242) — Получить число выходных битов для сообщения длины `msg_len` байтов.
+- [`code\channel\correct_convolutional_sse_encode`](../../docs/core_catalog/bindings/code.lm2#L159)
+- [`code\channel\correct_convolutional_sse_encode_len`](../../docs/core_catalog/bindings/code.lm2#L247)
+- [`code\channel\correct_reed_solomon_encode`](../../docs/core_catalog/bindings/code.lm2#L185) — Дополнить блок проверочными данными Reed–Solomon; `msg_length` не должен превышать ёмкость блока, например `223` для кода `(255,223)`.
+- [`code\channel\encode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L329)
+- [`code\channel\parity`](../../docs/core_catalog/bindings/code.lm2#L655)
 
 <a id="example-capi_3a3fdd65c233230c"></a>
 ### Пример: `code\channel\parity`
@@ -80,13 +80,13 @@ Examples:
 
 В soft-варианте `encoded` содержит оценки 0…255: 0 обозначает бит 0, 255 — бит 1, 128 — стирание. Декодеры `correct_*` возвращают число записанных байтов либо −1 при ошибке. Обёртка `decode_rs_char` в libcorrect возвращает `void` и записывает восстановленные данные в начало `block`. Целостность восстановленного сообщения проверяют отдельно.
 
-- [`code\channel\correct_convolutional_decode`](../../docs/core_catalog/bindings/code.lm2#L811) — Декодировать блок свёрточного кода с помощью контекста `conv`.
-- [`code\channel\correct_convolutional_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L812) — Декодировать свёрточный код после модуляции и демодуляции в 8-битные символы с мягким решением.
-- [`code\channel\correct_convolutional_sse_decode`](../../docs/core_catalog/bindings/code.lm2#L817)
-- [`code\channel\correct_convolutional_sse_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L818)
-- [`code\channel\correct_reed_solomon_decode`](../../docs/core_catalog/bindings/code.lm2#L823) — Декодировать полезные данные блока Reed–Solomon, содержащего данные и проверочные байты.
-- [`code\channel\correct_reed_solomon_decode_with_erasures`](../../docs/core_catalog/bindings/code.lm2#L824) — Декодировать полезные данные блока Reed–Solomon с учётом стираний.
-- [`code\channel\decode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L831)
+- [`code\channel\correct_convolutional_decode`](../../docs/core_catalog/bindings/code.lm2#L126) — Декодировать блок свёрточного кода с помощью контекста `conv`.
+- [`code\channel\correct_convolutional_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L131) — Декодировать свёрточный код после модуляции и демодуляции в 8-битные символы с мягким решением.
+- [`code\channel\correct_convolutional_sse_decode`](../../docs/core_catalog/bindings/code.lm2#L136)
+- [`code\channel\correct_convolutional_sse_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L141)
+- [`code\channel\correct_reed_solomon_decode`](../../docs/core_catalog/bindings/code.lm2#L172) — Декодировать полезные данные блока Reed–Solomon, содержащего данные и проверочные байты.
+- [`code\channel\correct_reed_solomon_decode_with_erasures`](../../docs/core_catalog/bindings/code.lm2#L201) — Декодировать полезные данные блока Reed–Solomon с учётом стираний.
+- [`code\channel\decode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L112)
 
 <a id="purpose-configuration"></a>
 ## Параметры кода и рабочая память
@@ -104,18 +104,18 @@ Examples:
 | `decoded`, `n_decoded_bits` | Выходные восстановленные байты и требуемое число декодированных битов. |
 | `_mystery` | Параметр совместимости интерфейса `chainback`; эта обёртка его игнорирует, передавайте 0. |
 
-- [`code\channel\chainback_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L806)
-- [`code\channel\chainback_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L807)
-- [`code\channel\chainback_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L808)
-- [`code\channel\chainback_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L809)
-- [`code\channel\delete_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L832)
-- [`code\channel\delete_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L833)
-- [`code\channel\delete_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L834)
-- [`code\channel\delete_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L835)
-- [`code\channel\update_viterbi27_blk`](../../docs/core_catalog/bindings/code.lm2#L844)
-- [`code\channel\update_viterbi29_blk`](../../docs/core_catalog/bindings/code.lm2#L845)
-- [`code\channel\update_viterbi39_blk`](../../docs/core_catalog/bindings/code.lm2#L846)
-- [`code\channel\update_viterbi615_blk`](../../docs/core_catalog/bindings/code.lm2#L847)
+- [`code\channel\chainback_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L215)
+- [`code\channel\chainback_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L220)
+- [`code\channel\chainback_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L225)
+- [`code\channel\chainback_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L230)
+- [`code\channel\delete_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L339)
+- [`code\channel\delete_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L344)
+- [`code\channel\delete_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L349)
+- [`code\channel\delete_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L354)
+- [`code\channel\update_viterbi27_blk`](../../docs/core_catalog/bindings/code.lm2#L83)
+- [`code\channel\update_viterbi29_blk`](../../docs/core_catalog/bindings/code.lm2#L88)
+- [`code\channel\update_viterbi39_blk`](../../docs/core_catalog/bindings/code.lm2#L93)
+- [`code\channel\update_viterbi615_blk`](../../docs/core_catalog/bindings/code.lm2#L98)
 
 ### Подготовка и сброс состояния
 
@@ -128,18 +128,18 @@ Examples:
 | `symbol_size`, `pad` | `init_rs_char` получает `symbol_size` = 8; `pad` сокращает блок с 255 до 255 − `pad` байтов. |
 | `num_decoded_bits`, `vit`, `_mystery` | `create_viterbi` получает ёмкость декодируемого сообщения в битах. `init_viterbi` сбрасывает состояние `vit`; `_mystery` — совместимый параметр интерфейса, его передают как 0. |
 
-- [`code\channel\create_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L827)
-- [`code\channel\create_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L828)
-- [`code\channel\create_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L829)
-- [`code\channel\create_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L830)
-- [`code\channel\init_rs_char`](../../docs/core_catalog/bindings/code.lm2#L838)
-- [`code\channel\init_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L839)
-- [`code\channel\init_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L840)
-- [`code\channel\init_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L841)
-- [`code\channel\init_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L842)
-- [`code\channel\correct_convolutional_create`](../../docs/core_catalog/bindings/code.lm2#L810) — Выделить и инициализировать кодировщик-декодировщик свёрточного кода с заданными параметрами.
-- [`code\channel\correct_convolutional_sse_create`](../../docs/core_catalog/bindings/code.lm2#L816)
-- [`code\channel\correct_reed_solomon_create`](../../docs/core_catalog/bindings/code.lm2#L822) — Выделить и инициализировать кодировщик-декодировщик выбранного кода Reed–Solomon.
+- [`code\channel\create_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L12)
+- [`code\channel\create_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L17)
+- [`code\channel\create_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L22)
+- [`code\channel\create_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L27)
+- [`code\channel\init_rs_char`](../../docs/core_catalog/bindings/code.lm2#L43)
+- [`code\channel\init_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L55)
+- [`code\channel\init_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L60)
+- [`code\channel\init_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L65)
+- [`code\channel\init_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L70)
+- [`code\channel\correct_convolutional_create`](../../docs/core_catalog/bindings/code.lm2#L260) — Выделить и инициализировать кодировщик-декодировщик свёрточного кода с заданными параметрами.
+- [`code\channel\correct_convolutional_sse_create`](../../docs/core_catalog/bindings/code.lm2#L272)
+- [`code\channel\correct_reed_solomon_create`](../../docs/core_catalog/bindings/code.lm2#L286) — Выделить и инициализировать кодировщик-декодировщик выбранного кода Reed–Solomon.
 
 ### Завершение и освобождение
 
@@ -147,9 +147,9 @@ Examples:
 
 `conv` или `rs` — объект, созданный соответствующей create/init-функцией. Destroy/free освобождает его; дальнейшие обращения используют новый объект.
 
-- [`code\channel\free_rs_char`](../../docs/core_catalog/bindings/code.lm2#L837)
-- [`code\channel\correct_convolutional_destroy`](../../docs/core_catalog/bindings/code.lm2#L813) — Освободить все ресурсы контекста свёрточного кода `conv`.
-- [`code\channel\correct_convolutional_sse_destroy`](../../docs/core_catalog/bindings/code.lm2#L819)
-- [`code\channel\correct_reed_solomon_destroy`](../../docs/core_catalog/bindings/code.lm2#L825) — Освободить ресурсы контекста Reed–Solomon `rs`.
+- [`code\channel\free_rs_char`](../../docs/core_catalog/bindings/code.lm2#L317)
+- [`code\channel\correct_convolutional_destroy`](../../docs/core_catalog/bindings/code.lm2#L297) — Освободить все ресурсы контекста свёрточного кода `conv`.
+- [`code\channel\correct_convolutional_sse_destroy`](../../docs/core_catalog/bindings/code.lm2#L302)
+- [`code\channel\correct_reed_solomon_destroy`](../../docs/core_catalog/bindings/code.lm2#L312) — Освободить ресурсы контекста Reed–Solomon `rs`.
 
 [Все группы операторов](../operators.ru.md)

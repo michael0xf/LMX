@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/platform_extra_apr_util.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [crypto](../bindings/crypto.lm2#L105) · [db](../bindings/db.lm2#L11) · [db\redis](../bindings/db.lm2#L20104) · [db\sql](../bindings/db.lm2#L26258) · [document\binary](../bindings/document.lm2#L417) · [document\xml](../bindings/document.lm2#L118823) · [hash](../bindings/hash.lm2#L6) · [net](../bindings/net.lm2#L1046) · [os](../bindings/os.lm2#L1862) · [os\memory](../bindings/os.lm2#L5274) · [os\thread](../bindings/os.lm2#L12489) · [os\time](../bindings/os.lm2#L16911) · [random](../bindings/random.lm2#L218) · [seq](../bindings/seq.lm2#L956) · [text\search](../bindings/text.lm2#L10136) · [text\unicode](../bindings/text.lm2#L10824).
+Адаптеры: [crypto](../bindings/crypto.lm2#L102) · [db](../bindings/db.lm2#L8) · [db\redis](../bindings/db.lm2#L18076) · [db\sql](../bindings/db.lm2#L23622) · [document\binary](../bindings/document.lm2#L366) · [document\xml](../bindings/document.lm2#L107081) · [hash](../bindings/hash.lm2#L3) · [net](../bindings/net.lm2#L955) · [os](../bindings/os.lm2#L1683) · [os\memory](../bindings/os.lm2#L4755) · [os\thread](../bindings/os.lm2#L11254) · [os\time](../bindings/os.lm2#L15233) · [random](../bindings/random.lm2#L195) · [seq](../bindings/seq.lm2#L859) · [text\search](../bindings/text.lm2#L9093) · [text\unicode](../bindings/text.lm2#L9728).
 
 Версия: `1.6.6`.
 Записей: **405**; кандидатов вызова: **315**; scalar prototypes: **0**.

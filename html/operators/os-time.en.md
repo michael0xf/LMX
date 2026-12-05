@@ -12,10 +12,10 @@ Measure a duration from clock differences and represent a date with calendar fie
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L16975) | Memory, strings, containers, files and system services. |
-| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L16656) | Apache Portable Runtime provides pools, collections and operating-system abstractions. |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L16911) | Additional APR services: encoding, containers, XML and data access. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L17001) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L15291) | Memory, strings, containers, files and system services. |
+| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L15002) | Apache Portable Runtime provides pools, collections and operating-system abstractions. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L15233) | Additional APR services: encoding, containers, XML and data access. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L15315) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 ## Contents
 
@@ -38,19 +38,19 @@ Counter differences and frequency determine elapsed time.
 
 Clock-reading methods take no arguments. SDL_GetTicks/SDL_GetTicksNS return milliseconds/nanoseconds since SDL initialization. Divide the difference between SDL_GetPerformanceCounter readings by SDL_GetPerformanceFrequency to obtain seconds. apr_time_now returns microseconds since the Unix epoch; gb_time_now returns a high-resolution clock reading in seconds, suitable for measuring an interval by subtraction.
 
-- [`os\time\AddTimer`](../../docs/core_catalog/bindings/os.lm2#L17352)
-- [`os\time\AddTimerNS`](../../docs/core_catalog/bindings/os.lm2#L17353)
-- [`os\time\Delay`](../../docs/core_catalog/bindings/os.lm2#L17355) — Wait a specified number of milliseconds before returning.
-- [`os\time\DelayNS`](../../docs/core_catalog/bindings/os.lm2#L17356) — Wait a specified number of nanoseconds before returning.
-- [`os\time\DelayPrecise`](../../docs/core_catalog/bindings/os.lm2#L17357) — Wait a specified number of nanoseconds before returning.
-- [`os\time\GetPerformanceCounter`](../../docs/core_catalog/bindings/os.lm2#L17363) — Get the current value of the high resolution counter.
-- [`os\time\GetPerformanceFrequency`](../../docs/core_catalog/bindings/os.lm2#L17364) — Get the count per second of the high resolution counter.
-- [`os\time\GetTicks`](../../docs/core_catalog/bindings/os.lm2#L17365) — Get the number of milliseconds that have elapsed since the SDL library initialization.
-- [`os\time\GetTicksNS`](../../docs/core_catalog/bindings/os.lm2#L17366) — Get the number of nanoseconds since SDL library initialization.
-- [`os\time\RemoveTimer`](../../docs/core_catalog/bindings/os.lm2#L17367) — Remove a timer created with SDL_AddTimer().
-- [`os\time\time_clock_hires`](../../docs/core_catalog/bindings/os.lm2#L17379) — Improve the clock resolution for the lifetime of the given pool.
-- [`os\time\time_now`](../../docs/core_catalog/bindings/os.lm2#L17385)
-- [`os\time\gb\time_now`](../../docs/core_catalog/bindings/os.lm2#L17000)
+- [`os\time\AddTimer`](../../docs/core_catalog/bindings/os.lm2#L15323)
+- [`os\time\AddTimerNS`](../../docs/core_catalog/bindings/os.lm2#L15328)
+- [`os\time\Delay`](../../docs/core_catalog/bindings/os.lm2#L15411) — Wait a specified number of milliseconds before returning.
+- [`os\time\DelayNS`](../../docs/core_catalog/bindings/os.lm2#L15421) — Wait a specified number of nanoseconds before returning.
+- [`os\time\DelayPrecise`](../../docs/core_catalog/bindings/os.lm2#L15426) — Wait a specified number of nanoseconds before returning.
+- [`os\time\GetPerformanceCounter`](../../docs/core_catalog/bindings/os.lm2#L15364) — Get the current value of the high resolution counter.
+- [`os\time\GetPerformanceFrequency`](../../docs/core_catalog/bindings/os.lm2#L15369) — Get the count per second of the high resolution counter.
+- [`os\time\GetTicks`](../../docs/core_catalog/bindings/os.lm2#L15374) — Get the number of milliseconds that have elapsed since the SDL library initialization.
+- [`os\time\GetTicksNS`](../../docs/core_catalog/bindings/os.lm2#L15379) — Get the number of nanoseconds since SDL library initialization.
+- [`os\time\RemoveTimer`](../../docs/core_catalog/bindings/os.lm2#L15401) — Remove a timer created with SDL_AddTimer().
+- [`os\time\time_clock_hires`](../../docs/core_catalog/bindings/os.lm2#L15102) — Improve the clock resolution for the lifetime of the given pool.
+- [`os\time\time_now`](../../docs/core_catalog/bindings/os.lm2#L15080)
+- [`os\time\gb\time_now`](../../docs/core_catalog/bindings/os.lm2#L15296)
 
 <a id="purpose-calendar"></a>
 ## Calendar and conversions
@@ -68,17 +68,17 @@ A calendar representation splits time into a date and time of day under the sele
 | `date` | Input string for apr_date_parse_http or apr_date_parse_rfc. The result is APR time in microseconds; 0 indicates an invalid or out-of-range date. |
 | `data`, `mask` | The input string and apr_date_checkmask pattern: @ means uppercase letter, $ lowercase letter, & hexadecimal digit, # digit, ~ digit or space, and * the remaining text. Other characters match literally; the result is 1 for a match and 0 otherwise. |
 
-- [`os\time\DateTimeToTime`](../../docs/core_catalog/bindings/os.lm2#L17354) — Converts a calendar time to an SDL_Time in nanoseconds since the epoch.
-- [`os\time\GetDateTimeLocalePreferences`](../../docs/core_catalog/bindings/os.lm2#L17359) — Gets the current preferred date and time format for the system locale.
-- [`os\time\TimeToDateTime`](../../docs/core_catalog/bindings/os.lm2#L17369) — Converts an SDL_Time in nanoseconds since the epoch to a calendar time in the SDL_DateTime format.
-- [`os\time\ctime`](../../docs/core_catalog/bindings/os.lm2#L17371) — apr_ctime formats dates in the ctime() format in an efficient manner.
-- [`os\time\date_checkmask`](../../docs/core_catalog/bindings/os.lm2#L17372) — Compare a string to a mask
-- [`os\time\date_parse_http`](../../docs/core_catalog/bindings/os.lm2#L17373)
-- [`os\time\date_parse_rfc`](../../docs/core_catalog/bindings/os.lm2#L17374)
-- [`os\time\rfc822_date`](../../docs/core_catalog/bindings/os.lm2#L17375) — apr_rfc822_date formats dates in the RFC822 format in an efficient manner.
-- [`os\time\strftime`](../../docs/core_catalog/bindings/os.lm2#L17377) — Formats the exploded time according to the format specified
-- [`os\time\time_exp_gmt`](../../docs/core_catalog/bindings/os.lm2#L17381) — Convert a time to its human readable components (GMT).
-- [`os\time\time_exp_gmt_get`](../../docs/core_catalog/bindings/os.lm2#L17382) — Convert time value from human readable format to a numeric apr_time_t that always represents GMT.
+- [`os\time\DateTimeToTime`](../../docs/core_catalog/bindings/os.lm2#L15449) — Converts a calendar time to an SDL_Time in nanoseconds since the epoch.
+- [`os\time\GetDateTimeLocalePreferences`](../../docs/core_catalog/bindings/os.lm2#L15438) — Gets the current preferred date and time format for the system locale.
+- [`os\time\TimeToDateTime`](../../docs/core_catalog/bindings/os.lm2#L15341) — Converts an SDL_Time in nanoseconds since the epoch to a calendar time in the SDL_DateTime format.
+- [`os\time\ctime`](../../docs/core_catalog/bindings/os.lm2#L15009) — apr_ctime formats dates in the ctime() format in an efficient manner.
+- [`os\time\date_checkmask`](../../docs/core_catalog/bindings/os.lm2#L15240) — Compare a string to a mask
+- [`os\time\date_parse_http`](../../docs/core_catalog/bindings/os.lm2#L15250)
+- [`os\time\date_parse_rfc`](../../docs/core_catalog/bindings/os.lm2#L15255)
+- [`os\time\rfc822_date`](../../docs/core_catalog/bindings/os.lm2#L15014) — apr_rfc822_date formats dates in the RFC822 format in an efficient manner.
+- [`os\time\strftime`](../../docs/core_catalog/bindings/os.lm2#L15058) — Formats the exploded time according to the format specified
+- [`os\time\time_exp_gmt`](../../docs/core_catalog/bindings/os.lm2#L15025) — Convert a time to its human readable components (GMT).
+- [`os\time\time_exp_gmt_get`](../../docs/core_catalog/bindings/os.lm2#L15118) — Convert time value from human readable format to a numeric apr_time_t that always represents GMT.
 
 <a id="purpose-waiting"></a>
 ## Waiting and intervals
@@ -94,16 +94,16 @@ Waiting pauses work for an interval or until a specified condition.
 | `input`, `result` | apr_time_ansi_put reads time_t and writes APR time. apr_time_exp_get reads calendar fields and writes numeric time; apr_time_exp_lt and apr_time_exp_tz read numeric time and fill calendar fields. result always denotes the output location; numeric APR time uses microseconds since the Unix epoch. |
 | `offs` | The offset from GMT in seconds for apr_time_exp_tz; a positive value denotes a timezone east of UTC. apr_time_exp_lt selects the local timezone without this argument. |
 
-- [`os\time\GetCurrentTime`](../../docs/core_catalog/bindings/os.lm2#L17358) — Gets the current value of the system realtime clock in nanoseconds since Jan 1, 1970 in Universal Coordinated Time (UTC).
-- [`os\time\GetDayOfWeek`](../../docs/core_catalog/bindings/os.lm2#L17360) — Get the day of week for a calendar date.
-- [`os\time\GetDayOfYear`](../../docs/core_catalog/bindings/os.lm2#L17361) — Get the day of year for a calendar date.
-- [`os\time\GetDaysInMonth`](../../docs/core_catalog/bindings/os.lm2#L17362) — Get the number of days in a month for a given year.
-- [`os\time\TimeFromWindows`](../../docs/core_catalog/bindings/os.lm2#L17368) — Converts a Windows FILETIME (100-nanosecond intervals since January 1, 1601) to an SDL time.
-- [`os\time\TimeToWindows`](../../docs/core_catalog/bindings/os.lm2#L17370) — Converts an SDL time into a Windows FILETIME (100-nanosecond intervals since January 1, 1601).
-- [`os\time\sleep`](../../docs/core_catalog/bindings/os.lm2#L17376) — Sleep for the specified number of micro-seconds.
-- [`os\time\time_ansi_put`](../../docs/core_catalog/bindings/os.lm2#L17378) — Convert an ansi time_t to an apr_time_t
-- [`os\time\time_exp_get`](../../docs/core_catalog/bindings/os.lm2#L17380) — Convert time value from human readable format to a numeric apr_time_t (elapsed microseconds since the epoch).
-- [`os\time\time_exp_lt`](../../docs/core_catalog/bindings/os.lm2#L17383) — Convert a time to its human readable components in the local timezone.
-- [`os\time\time_exp_tz`](../../docs/core_catalog/bindings/os.lm2#L17384) — Convert a time to its human readable components using an offset from GMT.
+- [`os\time\GetCurrentTime`](../../docs/core_catalog/bindings/os.lm2#L15459) — Gets the current value of the system realtime clock in nanoseconds since Jan 1, 1970 in Universal Coordinated Time (UTC).
+- [`os\time\GetDayOfWeek`](../../docs/core_catalog/bindings/os.lm2#L15478) — Get the day of week for a calendar date.
+- [`os\time\GetDayOfYear`](../../docs/core_catalog/bindings/os.lm2#L15480) — Get the day of year for a calendar date.
+- [`os\time\GetDaysInMonth`](../../docs/core_catalog/bindings/os.lm2#L15470) — Get the number of days in a month for a given year.
+- [`os\time\TimeFromWindows`](../../docs/core_catalog/bindings/os.lm2#L15391) — Converts a Windows FILETIME (100-nanosecond intervals since January 1, 1601) to an SDL time.
+- [`os\time\TimeToWindows`](../../docs/core_catalog/bindings/os.lm2#L15354) — Converts an SDL time into a Windows FILETIME (100-nanosecond intervals since January 1, 1601).
+- [`os\time\sleep`](../../docs/core_catalog/bindings/os.lm2#L15091) — Sleep for the specified number of micro-seconds.
+- [`os\time\time_ansi_put`](../../docs/core_catalog/bindings/os.lm2#L15070) — Convert an ansi time_t to an apr_time_t
+- [`os\time\time_exp_get`](../../docs/core_catalog/bindings/os.lm2#L15113) — Convert time value from human readable format to a numeric apr_time_t (elapsed microseconds since the epoch).
+- [`os\time\time_exp_lt`](../../docs/core_catalog/bindings/os.lm2#L15030) — Convert a time to its human readable components in the local timezone.
+- [`os\time\time_exp_tz`](../../docs/core_catalog/bindings/os.lm2#L15043) — Convert a time to its human readable components using an offset from GMT.
 
 [All operator groups](../operators.en.md)

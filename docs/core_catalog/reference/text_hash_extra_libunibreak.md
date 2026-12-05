@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/text_hash_extra_libunibreak.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [text\unicode](../bindings/text.lm2#L12503).
+Адаптеры: [text\unicode](../bindings/text.lm2#L11239).
 
 Версия: `8.0`.
 Записей: **21**; кандидатов вызова: **19**; scalar prototypes: **3**.

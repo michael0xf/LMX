@@ -1,7 +1,7 @@
 # nnabla_c_runtime:nnabla_c_runtime — NNabla C Runtime
 
 [Первичный LMX-каталог](../catalog/nnabla_c_runtime_nnabla_c_runtime.lmx) ·
-[LMX-тела](../bindings/ml.lm2#L3088) ·
+[LMX-тела](../bindings/ml.lm2#L2789) ·
 [Типизированные планы](../adapter_plans/nnabla_c_runtime_nnabla_c_runtime.lmx) ·
 [Модели данных](../types/nnabla_models.lmx)
 

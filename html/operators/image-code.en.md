@@ -10,8 +10,8 @@ Group: `image\code`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| QR Code Generator | [Help](../../docs/core_catalog/bindings/extras_qrcodegen.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2099) | Generate QR symbols with caller-managed work buffers and select compact segment modes. |
-| quirc | [Help](../../docs/core_catalog/bindings/extras_quirc.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2416) | Detect and decode QR symbols from grayscale image buffers owned by a quirc decoder. |
+| QR Code Generator | [Help](../../docs/core_catalog/bindings/extras_qrcodegen.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L1908) | Generate QR symbols with caller-managed work buffers and select compact segment modes. |
+| quirc | [Help](../../docs/core_catalog/bindings/extras_quirc.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2199) | Detect and decode QR symbols from grayscale image buffers owned by a quirc decoder. |
 
 ## Contents
 
@@ -35,14 +35,14 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 | `qrcode`, `tempBuffer`, `dataAndTemp` | Result array and encoder work storage. For qrcodegen, size them for the largest allowed QR version. |
 | `ecl`, `boostEcl`, `minVersion`, `maxVersion`, `mask` | Error-correction level, permission to increase it, QR-version bounds and module mask. |
 
-- [`image\code\qrcodegen_encodeBinary`](../../docs/core_catalog/bindings/image.lm2#L2646)
-- [`image\code\qrcodegen_encodeSegments`](../../docs/core_catalog/bindings/image.lm2#L2647)
-- [`image\code\qrcodegen_encodeSegmentsAdvanced`](../../docs/core_catalog/bindings/image.lm2#L2648)
-- [`image\code\qrcodegen_encodeText`](../../docs/core_catalog/bindings/image.lm2#L2649)
-- [`image\code\qrcodegen_makeAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L2654)
-- [`image\code\qrcodegen_makeBytes`](../../docs/core_catalog/bindings/image.lm2#L2655)
-- [`image\code\qrcodegen_makeEci`](../../docs/core_catalog/bindings/image.lm2#L2656)
-- [`image\code\qrcodegen_makeNumeric`](../../docs/core_catalog/bindings/image.lm2#L2657)
+- [`image\code\qrcodegen_encodeBinary`](../../docs/core_catalog/bindings/image.lm2#L1992)
+- [`image\code\qrcodegen_encodeSegments`](../../docs/core_catalog/bindings/image.lm2#L1974)
+- [`image\code\qrcodegen_encodeSegmentsAdvanced`](../../docs/core_catalog/bindings/image.lm2#L1959)
+- [`image\code\qrcodegen_encodeText`](../../docs/core_catalog/bindings/image.lm2#L2046)
+- [`image\code\qrcodegen_makeAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L2028)
+- [`image\code\qrcodegen_makeBytes`](../../docs/core_catalog/bindings/image.lm2#L2005)
+- [`image\code\qrcodegen_makeEci`](../../docs/core_catalog/bindings/image.lm2#L1915)
+- [`image\code\qrcodegen_makeNumeric`](../../docs/core_catalog/bindings/image.lm2#L2017)
 
 <a id="purpose-modules"></a>
 ## Code modules and geometry
@@ -59,10 +59,10 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
 | `w`, `h` | Recognizer image dimensions. |
 | `mode`, `numChars` | Segment mode and character count used to calculate size. |
 
-- [`image\code\qrcodegen_calcSegmentBufferSize`](../../docs/core_catalog/bindings/image.lm2#L2645)
-- [`image\code\qrcodegen_getModule`](../../docs/core_catalog/bindings/image.lm2#L2650)
-- [`image\code\qrcodegen_getSize`](../../docs/core_catalog/bindings/image.lm2#L2651)
-- [`image\code\quirc_resize`](../../docs/core_catalog/bindings/image.lm2#L2666)
+- [`image\code\qrcodegen_calcSegmentBufferSize`](../../docs/core_catalog/bindings/image.lm2#L1927)
+- [`image\code\qrcodegen_getModule`](../../docs/core_catalog/bindings/image.lm2#L1940)
+- [`image\code\qrcodegen_getSize`](../../docs/core_catalog/bindings/image.lm2#L2057)
+- [`image\code\quirc_resize`](../../docs/core_catalog/bindings/image.lm2#L2207)
 
 <a id="purpose-configuration"></a>
 ## Data and options
@@ -78,18 +78,18 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 | `text` | Text checked when selecting a QR mode. |
 | `err` | Error code to describe as text. |
 
-- [`image\code\qrcodegen_isAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L2652)
-- [`image\code\qrcodegen_isNumeric`](../../docs/core_catalog/bindings/image.lm2#L2653)
-- [`image\code\quirc_begin`](../../docs/core_catalog/bindings/image.lm2#L2658)
-- [`image\code\quirc_count`](../../docs/core_catalog/bindings/image.lm2#L2659)
-- [`image\code\quirc_decode`](../../docs/core_catalog/bindings/image.lm2#L2660)
-- [`image\code\quirc_destroy`](../../docs/core_catalog/bindings/image.lm2#L2661)
-- [`image\code\quirc_end`](../../docs/core_catalog/bindings/image.lm2#L2662)
-- [`image\code\quirc_extract`](../../docs/core_catalog/bindings/image.lm2#L2663)
-- [`image\code\quirc_flip`](../../docs/core_catalog/bindings/image.lm2#L2664)
-- [`image\code\quirc_new`](../../docs/core_catalog/bindings/image.lm2#L2665)
-- [`image\code\quirc_strerror`](../../docs/core_catalog/bindings/image.lm2#L2667)
-- [`image\code\quirc_version`](../../docs/core_catalog/bindings/image.lm2#L2668)
+- [`image\code\qrcodegen_isAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L2068)
+- [`image\code\qrcodegen_isNumeric`](../../docs/core_catalog/bindings/image.lm2#L2073)
+- [`image\code\quirc_begin`](../../docs/core_catalog/bindings/image.lm2#L2300)
+- [`image\code\quirc_count`](../../docs/core_catalog/bindings/image.lm2#L2278)
+- [`image\code\quirc_decode`](../../docs/core_catalog/bindings/image.lm2#L2268)
+- [`image\code\quirc_destroy`](../../docs/core_catalog/bindings/image.lm2#L2283)
+- [`image\code\quirc_end`](../../docs/core_catalog/bindings/image.lm2#L2288)
+- [`image\code\quirc_extract`](../../docs/core_catalog/bindings/image.lm2#L2220)
+- [`image\code\quirc_flip`](../../docs/core_catalog/bindings/image.lm2#L2257)
+- [`image\code\quirc_new`](../../docs/core_catalog/bindings/image.lm2#L2230)
+- [`image\code\quirc_strerror`](../../docs/core_catalog/bindings/image.lm2#L2246)
+- [`image\code\quirc_version`](../../docs/core_catalog/bindings/image.lm2#L2235)
 
 <a id="example-capi_4768e115539dce6b"></a>
 ### Example: `image\code\qrcodegen_isNumeric`

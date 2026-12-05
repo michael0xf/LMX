@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| LibSVGTiny | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L96747) | Разбор поддерживаемого подмножества SVG в диаграмму путей, текста и цветов с явным владением диаграммой. |
+| LibSVGTiny | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L87040) | Разбор поддерживаемого подмножества SVG в диаграмму путей, текста и цветов с явным владением диаграммой. |
 
 <a id="purpose-operations"></a>
 ## Разбор SVG в векторные фигуры
@@ -26,9 +26,9 @@
 | `buffer`, `size` | Исходные байты SVG и их длина. |
 | `url` | Базовый адрес документа. |
 
-- [`image\svg\svgtiny_create`](../../docs/core_catalog/bindings/image.lm2#L96822)
-- [`image\svg\svgtiny_free`](../../docs/core_catalog/bindings/image.lm2#L96823)
-- [`image\svg\svgtiny_parse`](../../docs/core_catalog/bindings/image.lm2#L96824)
+- [`image\svg\svgtiny_create`](../../docs/core_catalog/bindings/image.lm2#L87061)
+- [`image\svg\svgtiny_free`](../../docs/core_catalog/bindings/image.lm2#L87072)
+- [`image\svg\svgtiny_parse`](../../docs/core_catalog/bindings/image.lm2#L87051)
 
 <a id="example-capi_58bd4a7e8160fa7a"></a>
 ### Пример: `image\svg\svgtiny_parse`

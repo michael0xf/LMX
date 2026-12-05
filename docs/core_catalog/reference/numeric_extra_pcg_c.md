@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/numeric_extra_pcg_c.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [random](../bindings/random.lm2#L868).
+Адаптеры: [random](../bindings/random.lm2#L782).
 
 Версия: `snapshot 83252d9c23df`.
 Записей: **324**; кандидатов вызова: **251**; scalar prototypes: **0**.

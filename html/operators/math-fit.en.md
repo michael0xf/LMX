@@ -12,8 +12,8 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| CMPFIT | [Help](../../docs/core_catalog/bindings/base_cmpfit.help.lmx) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L2860) | Levenberg-Marquardt fitting of residual functions with parameter bounds and fit diagnostics. |
-| CMinpack | [Help](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lmx) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L2058) | MINPACK nonlinear least-squares and root-finding routines, including a scaled norm that avoids unnecessary floating-point overflow and underflow. |
+| CMPFIT | [Help](../../docs/core_catalog/bindings/base_cmpfit.help.lmx) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L2555) | Levenberg-Marquardt fitting of residual functions with parameter bounds and fit diagnostics. |
+| CMinpack | [Help](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lmx) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L1802) | MINPACK nonlinear least-squares and root-finding routines, including a scaled norm that avoids unnecessary floating-point overflow and underflow. |
 
 ## Contents
 
@@ -33,17 +33,17 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 | `wa`, `wa1`, `wa2`, `wa3`, `wa4`, `lwa`, `ipvt`, `qtf` | Work arrays, their available length and factorization results; capacity depends on the solver and n/m. |
 | `nfev`, `njev`, `nprint` | Output function/Jacobian counters and diagnostic-callback interval. |
 
-- [`math\fit\lmstr1`](../../docs/core_catalog/bindings/math.lm2#L2912)
-- [`math\fit\lmstr`](../../docs/core_catalog/bindings/math.lm2#L2911)
-- [`math\fit\hybrj1`](../../docs/core_catalog/bindings/math.lm2#L2905)
-- [`math\fit\hybrj`](../../docs/core_catalog/bindings/math.lm2#L2904)
-- [`math\fit\hybrd1`](../../docs/core_catalog/bindings/math.lm2#L2903)
-- [`math\fit\hybrd`](../../docs/core_catalog/bindings/math.lm2#L2902)
-- [`math\fit\lmder`](../../docs/core_catalog/bindings/math.lm2#L2906)
-- [`math\fit\lmder1`](../../docs/core_catalog/bindings/math.lm2#L2907)
-- [`math\fit\lmdif`](../../docs/core_catalog/bindings/math.lm2#L2908)
-- [`math\fit\lmdif1`](../../docs/core_catalog/bindings/math.lm2#L2909)
-- [`math\fit\mpfit`](../../docs/core_catalog/bindings/math.lm2#L2913)
+- [`math\fit\lmstr1`](../../docs/core_catalog/bindings/math.lm2#L2107)
+- [`math\fit\lmstr`](../../docs/core_catalog/bindings/math.lm2#L2194)
+- [`math\fit\hybrj1`](../../docs/core_catalog/bindings/math.lm2#L2232)
+- [`math\fit\hybrj`](../../docs/core_catalog/bindings/math.lm2#L2320)
+- [`math\fit\hybrd1`](../../docs/core_catalog/bindings/math.lm2#L2212)
+- [`math\fit\hybrd`](../../docs/core_catalog/bindings/math.lm2#L2288)
+- [`math\fit\lmder`](../../docs/core_catalog/bindings/math.lm2#L2161)
+- [`math\fit\lmder1`](../../docs/core_catalog/bindings/math.lm2#L2086)
+- [`math\fit\lmdif`](../../docs/core_catalog/bindings/math.lm2#L2064)
+- [`math\fit\lmdif1`](../../docs/core_catalog/bindings/math.lm2#L2030)
+- [`math\fit\mpfit`](../../docs/core_catalog/bindings/math.lm2#L2568)
 
 <a id="example-capi_093ab4309a828439"></a>
 ### Example: `math\fit\mpfit`
@@ -96,21 +96,21 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 | `wa`, `wa1`, `wa2`, `sdiag`, `qtb`, `ipvt` | Work buffers, diagonal/transformed right-hand vector and column permutation. |
 | `tol`, `epsfcn`, `p` | Tolerance, estimated relative function error and callback user data. |
 
-- [`math\fit\chkder`](../../docs/core_catalog/bindings/math.lm2#L2894)
-- [`math\fit\covar`](../../docs/core_catalog/bindings/math.lm2#L2895)
-- [`math\fit\covar1`](../../docs/core_catalog/bindings/math.lm2#L2896)
-- [`math\fit\dogleg`](../../docs/core_catalog/bindings/math.lm2#L2897)
-- [`math\fit\dpmpar`](../../docs/core_catalog/bindings/math.lm2#L2898)
-- [`math\fit\enorm`](../../docs/core_catalog/bindings/math.lm2#L2899)
-- [`math\fit\fdjac1`](../../docs/core_catalog/bindings/math.lm2#L2900)
-- [`math\fit\fdjac2`](../../docs/core_catalog/bindings/math.lm2#L2901)
-- [`math\fit\lmpar`](../../docs/core_catalog/bindings/math.lm2#L2910)
-- [`math\fit\qform`](../../docs/core_catalog/bindings/math.lm2#L2914)
-- [`math\fit\qrfac`](../../docs/core_catalog/bindings/math.lm2#L2915)
-- [`math\fit\qrsolv`](../../docs/core_catalog/bindings/math.lm2#L2916)
-- [`math\fit\r1mpyq`](../../docs/core_catalog/bindings/math.lm2#L2917)
-- [`math\fit\r1updt`](../../docs/core_catalog/bindings/math.lm2#L2918)
-- [`math\fit\rwupdt`](../../docs/core_catalog/bindings/math.lm2#L2919)
+- [`math\fit\chkder`](../../docs/core_catalog/bindings/math.lm2#L1904)
+- [`math\fit\covar`](../../docs/core_catalog/bindings/math.lm2#L1932)
+- [`math\fit\covar1`](../../docs/core_catalog/bindings/math.lm2#L1815)
+- [`math\fit\dogleg`](../../docs/core_catalog/bindings/math.lm2#L1951)
+- [`math\fit\dpmpar`](../../docs/core_catalog/bindings/math.lm2#L2330)
+- [`math\fit\enorm`](../../docs/core_catalog/bindings/math.lm2#L1916)
+- [`math\fit\fdjac1`](../../docs/core_catalog/bindings/math.lm2#L2254)
+- [`math\fit\fdjac2`](../../docs/core_catalog/bindings/math.lm2#L2127)
+- [`math\fit\lmpar`](../../docs/core_catalog/bindings/math.lm2#L1973)
+- [`math\fit\qform`](../../docs/core_catalog/bindings/math.lm2#L1884)
+- [`math\fit\qrfac`](../../docs/core_catalog/bindings/math.lm2#L1835)
+- [`math\fit\qrsolv`](../../docs/core_catalog/bindings/math.lm2#L1992)
+- [`math\fit\r1mpyq`](../../docs/core_catalog/bindings/math.lm2#L1851)
+- [`math\fit\r1updt`](../../docs/core_catalog/bindings/math.lm2#L1869)
+- [`math\fit\rwupdt`](../../docs/core_catalog/bindings/math.lm2#L2010)
 
 <a id="example-capi_a3b86c2a6774e584"></a>
 ### Example: `math\fit\enorm`

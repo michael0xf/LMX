@@ -12,13 +12,13 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| cglm | [Справка](../../docs/core_catalog/bindings/extras_cglm.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L9029) | Векторы, матрицы, кватернионы и преобразования для графики. |
-| libfixmatrix | [Справка](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L45488) | Небольшие матрицы, векторы и кватернионы на значениях libfixmath Q16.16. |
+| cglm | [Справка](../../docs/core_catalog/bindings/extras_cglm.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L8117) | Векторы, матрицы, кватернионы и преобразования для графики. |
+| libfixmatrix | [Справка](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L39944) | Небольшие матрицы, векторы и кватернионы на значениях libfixmath Q16.16. |
 
 <a id="adapter-examples"></a>
 ## Примеры адаптеров на LMX
 
-- [Умножение матриц через `MatrixNativePrepared\liquidFloatMul`](../../docs/core_catalog/signatures/examples/usage.lm2#L43)
+- [Умножение матриц через `MatrixNativePrepared\liquidFloatMul`](../../docs/core_catalog/signatures/examples/usage.lm2#L42)
 
 ### Общая сигнатура подготовленного матричного вызова
 
@@ -96,8 +96,8 @@ PreparedSignatureExample:
 
 **Аргументы:** `rgb` — Три компонента RGB; функция возвращает скалярную яркость.
 
-- [`math\linear\luminance`](../../docs/core_catalog/bindings/math.lm2#L49521) — Свести цветовые каналы к одному значению.
-- [`math\linear\glms_luminance`](../../docs/core_catalog/bindings/math.lm2#L48840) — Свести цветовые каналы к одному значению.
+- [`math\linear\luminance`](../../docs/core_catalog/bindings/math.lm2#L19570) — Свести цветовые каналы к одному значению.
+- [`math\linear\glms_luminance`](../../docs/core_catalog/bindings/math.lm2#L19565) — Свести цветовые каналы к одному значению.
 
 <a id="purpose-utilities"></a>
 ## Числовые преобразования и сравнения
@@ -109,30 +109,30 @@ PreparedSignatureExample:
 | `from`, `to`, `current`, `minVal`, `maxVal`, `edge`, `value` | Границы интервала, текущее значение или порог выбранной операции. |
 | `vector`, `matrix`, `quat`, `stream`, `ostream`, `width`, `decimals` | Объект и поток для печати; у Q16.16 `width` задаёт ширину поля, `decimals` — число десятичных знаков. |
 
-- [`math\linear\arch_print`](../../docs/core_catalog/bindings/math.lm2#L47802) — Вывести текущий вариант SIMD.
-- [`math\linear\arch_print_name`](../../docs/core_catalog/bindings/math.lm2#L47803) — Вывести текущий вариант SIMD.
-- [`math\linear\clamp`](../../docs/core_catalog/bindings/math.lm2#L47805) — Ограничить число диапазоном от минимума до максимума.
-- [`math\linear\clamp_zo`](../../docs/core_catalog/bindings/math.lm2#L47806) — Ограничить число диапазоном `[0, 1]`.
-- [`math\linear\deg`](../../docs/core_catalog/bindings/math.lm2#L47812) — Преобразовать радианы в градусы.
-- [`math\linear\eq`](../../docs/core_catalog/bindings/math.lm2#L47845) — Проверить равенство двух `float` с допуском `EPSILON`.
-- [`math\linear\imax`](../../docs/core_catalog/bindings/math.lm2#L49379) — Найти максимум двух значений.
-- [`math\linear\imin`](../../docs/core_catalog/bindings/math.lm2#L49380) — Найти минимум двух значений.
-- [`math\linear\make_deg`](../../docs/core_catalog/bindings/math.lm2#L49522) — Преобразовать радианы в градусы, заменив исходное значение.
-- [`math\linear\make_rad`](../../docs/core_catalog/bindings/math.lm2#L49523) — Преобразовать градусы в радианы, заменив исходное значение.
-- [`math\linear\max`](../../docs/core_catalog/bindings/math.lm2#L49659) — Найти максимум двух значений.
-- [`math\linear\min`](../../docs/core_catalog/bindings/math.lm2#L49674) — Найти минимум двух значений.
-- [`math\linear\percent`](../../docs/core_catalog/bindings/math.lm2#L49709) — Определить процентное положение текущего значения между начальным и конечным.
-- [`math\linear\percentc`](../../docs/core_catalog/bindings/math.lm2#L49710) — Получить ограниченную диапазоном долю текущего значения между начальным и конечным.
-- [`math\linear\pow2`](../../docs/core_catalog/bindings/math.lm2#L49796) — Умножить параметр на себя: `x * x` или `powf(x, 2)`.
-- [`math\linear\rad`](../../docs/core_catalog/bindings/math.lm2#L49865) — Преобразовать градусы в радианы.
-- [`math\linear\sign`](../../docs/core_catalog/bindings/math.lm2#L49895) — Получить знак 32-битного целого: +1, -1 или 0.
-- [`math\linear\signf`](../../docs/core_catalog/bindings/math.lm2#L49896) — Получить знак 32-битного `float`: +1, -1 или 0.
-- [`math\linear\step`](../../docs/core_catalog/bindings/math.lm2#L49909)
-- [`math\linear\swapf`](../../docs/core_catalog/bindings/math.lm2#L49910) — Поменять местами два значения `float`.
-- [`math\linear\print_fix16_t`](../../docs/core_catalog/bindings/math.lm2#L49797)
-- [`math\linear\print_mf16`](../../docs/core_catalog/bindings/math.lm2#L49798)
-- [`math\linear\print_qf16`](../../docs/core_catalog/bindings/math.lm2#L49799)
-- [`math\linear\print_v2d`](../../docs/core_catalog/bindings/math.lm2#L49800)
-- [`math\linear\print_v3d`](../../docs/core_catalog/bindings/math.lm2#L49801)
+- [`math\linear\arch_print`](../../docs/core_catalog/bindings/math.lm2#L21081) — Вывести текущий вариант SIMD.
+- [`math\linear\arch_print_name`](../../docs/core_catalog/bindings/math.lm2#L21086) — Вывести текущий вариант SIMD.
+- [`math\linear\clamp`](../../docs/core_catalog/bindings/math.lm2#L8711) — Ограничить число диапазоном от минимума до максимума.
+- [`math\linear\clamp_zo`](../../docs/core_catalog/bindings/math.lm2#L8669) — Ограничить число диапазоном `[0, 1]`.
+- [`math\linear\deg`](../../docs/core_catalog/bindings/math.lm2#L8437) — Преобразовать радианы в градусы.
+- [`math\linear\eq`](../../docs/core_catalog/bindings/math.lm2#L8124) — Проверить равенство двух `float` с допуском `EPSILON`.
+- [`math\linear\imax`](../../docs/core_catalog/bindings/math.lm2#L8746) — Найти максимум двух значений.
+- [`math\linear\imin`](../../docs/core_catalog/bindings/math.lm2#L8751) — Найти минимум двух значений.
+- [`math\linear\make_deg`](../../docs/core_catalog/bindings/math.lm2#L21096) — Преобразовать радианы в градусы, заменив исходное значение.
+- [`math\linear\make_rad`](../../docs/core_catalog/bindings/math.lm2#L21071) — Преобразовать градусы в радианы, заменив исходное значение.
+- [`math\linear\max`](../../docs/core_catalog/bindings/math.lm2#L8129) — Найти максимум двух значений.
+- [`math\linear\min`](../../docs/core_catalog/bindings/math.lm2#L8134) — Найти минимум двух значений.
+- [`math\linear\percent`](../../docs/core_catalog/bindings/math.lm2#L8321) — Определить процентное положение текущего значения между начальным и конечным.
+- [`math\linear\percentc`](../../docs/core_catalog/bindings/math.lm2#L8326) — Получить ограниченную диапазоном долю текущего значения между начальным и конечным.
+- [`math\linear\pow2`](../../docs/core_catalog/bindings/math.lm2#L8721) — Умножить параметр на себя: `x * x` или `powf(x, 2)`.
+- [`math\linear\rad`](../../docs/core_catalog/bindings/math.lm2#L8253) — Преобразовать градусы в радианы.
+- [`math\linear\sign`](../../docs/core_catalog/bindings/math.lm2#L8771) — Получить знак 32-битного целого: +1, -1 или 0.
+- [`math\linear\signf`](../../docs/core_catalog/bindings/math.lm2#L8699) — Получить знак 32-битного `float`: +1, -1 или 0.
+- [`math\linear\step`](../../docs/core_catalog/bindings/math.lm2#L8276)
+- [`math\linear\swapf`](../../docs/core_catalog/bindings/math.lm2#L21061) — Поменять местами два значения `float`.
+- [`math\linear\print_fix16_t`](../../docs/core_catalog/bindings/math.lm2#L39998)
+- [`math\linear\print_mf16`](../../docs/core_catalog/bindings/math.lm2#L40386)
+- [`math\linear\print_qf16`](../../docs/core_catalog/bindings/math.lm2#L40397)
+- [`math\linear\print_v2d`](../../docs/core_catalog/bindings/math.lm2#L40408)
+- [`math\linear\print_v3d`](../../docs/core_catalog/bindings/math.lm2#L40413)
 
 [Все группы операторов](../operators.ru.md)

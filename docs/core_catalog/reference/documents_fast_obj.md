@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/documents_fast_obj.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image\scene](../bindings/image.lm2#L90496).
+Адаптеры: [image\scene](../bindings/image.lm2#L81375).
 
 Версия: `v1.3`.
 Записей: **63**; кандидатов вызова: **3**; scalar prototypes: **0**.

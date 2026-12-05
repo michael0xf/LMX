@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/tensors_mint.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [tensor](../bindings/tensor.lm2#L6).
+Адаптеры: [tensor](../bindings/tensor.lm2#L3).
 
 Версия: `pinned upstream snapshot 2025-07-19`.
 Записей: **116**; кандидатов вызова: **51**; scalar prototypes: **0**.

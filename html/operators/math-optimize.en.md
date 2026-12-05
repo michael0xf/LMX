@@ -12,7 +12,7 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libLBFGS | [Help](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lmx) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L50353) | Minimize differentiable objectives through a synchronous value-and-gradient callback and optional progress callback. |
+| libLBFGS | [Help](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lmx) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L44561) | Minimize differentiable objectives through a synchronous value-and-gradient callback and optional progress callback. |
 
 <a id="purpose-operations"></a>
 ## Minimization and optimization
@@ -25,11 +25,11 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
 | `param`, `ptr_fx` | Stopping/line-search parameters and final objective-value destination. |
 | `err` | Completion code to obtain its textual description. |
 
-- [`math\optimize\lbfgs`](../../docs/core_catalog/bindings/math.lm2#L50472) — Start a L-BFGS optimization.
-- [`math\optimize\lbfgs_free`](../../docs/core_catalog/bindings/math.lm2#L50473) — Free an array of variables.
-- [`math\optimize\lbfgs_malloc`](../../docs/core_catalog/bindings/math.lm2#L50474) — Allocate an array for variables.
-- [`math\optimize\lbfgs_parameter_init`](../../docs/core_catalog/bindings/math.lm2#L50475) — Initialize L-BFGS parameters to the default values.
-- [`math\optimize\lbfgs_strerror`](../../docs/core_catalog/bindings/math.lm2#L50476) — Get string description of an lbfgs() return code.
+- [`math\optimize\lbfgs`](../../docs/core_catalog/bindings/math.lm2#L44594) — Start a L-BFGS optimization.
+- [`math\optimize\lbfgs_free`](../../docs/core_catalog/bindings/math.lm2#L44615) — Free an array of variables.
+- [`math\optimize\lbfgs_malloc`](../../docs/core_catalog/bindings/math.lm2#L44577) — Allocate an array for variables.
+- [`math\optimize\lbfgs_parameter_init`](../../docs/core_catalog/bindings/math.lm2#L44605) — Initialize L-BFGS parameters to the default values.
+- [`math\optimize\lbfgs_strerror`](../../docs/core_catalog/bindings/math.lm2#L44567) — Get string description of an lbfgs() return code.
 
 <a id="example-capi_3269b6dba5e31cab"></a>
 ### Example: `math\optimize\lbfgs`

@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/numeric_extra_softfloat.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [number\float](../bindings/number.lm2#L17797).
+Адаптеры: [number\float](../bindings/number.lm2#L15875).
 
 Версия: `3e (2018-01-20)`.
 Записей: **222**; кандидатов вызова: **222**; scalar prototypes: **0**.

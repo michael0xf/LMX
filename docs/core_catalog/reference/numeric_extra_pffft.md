@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/numeric_extra_pffft.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [math\transform](../bindings/math.lm2#L53377).
+Адаптеры: [math\transform](../bindings/math.lm2#L47289).
 
 Версия: `snapshot bffd965c3b07`.
 Записей: **46**; кандидатов вызова: **46**; scalar prototypes: **3**.

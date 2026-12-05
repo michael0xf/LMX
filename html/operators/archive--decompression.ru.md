@@ -10,12 +10,12 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| LZMA SDK | [Справка](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L3441) | Кодирование LZMA/LZMA2, архивные операции и контрольные суммы. |
-| Zstandard | [Справка](../../docs/core_catalog/bindings/archives_zstd.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L15366) | Быстрое сжатие без потерь с однократными и потоковыми операциями. |
-| zlib | [Справка](../../docs/core_catalog/bindings/base_zlib.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L13469) | Сжатие DEFLATE/zlib, контрольные суммы и потоковое состояние. |
-| heatshrink | [Справка](../../docs/core_catalog/bindings/storage_extra_heatshrink.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L17) | Потоковое сжатие для ограниченных систем с состояниями sink, poll и finish. |
-| LZ4 | [Справка](../../docs/core_catalog/bindings/systems_lz4.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L1123) | Быстрое сжатие блоков без потерь. |
-| miniz | [Справка](../../docs/core_catalog/bindings/systems_miniz.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L9339) | Deflate, zlib-совместимое сжатие, ZIP и самостоятельные операции контрольных сумм. |
+| LZMA SDK | [Справка](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L3111) | Кодирование LZMA/LZMA2, архивные операции и контрольные суммы. |
+| Zstandard | [Справка](../../docs/core_catalog/bindings/archives_zstd.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L13821) | Быстрое сжатие без потерь с однократными и потоковыми операциями. |
+| zlib | [Справка](../../docs/core_catalog/bindings/base_zlib.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L12116) | Сжатие DEFLATE/zlib, контрольные суммы и потоковое состояние. |
+| heatshrink | [Справка](../../docs/core_catalog/bindings/storage_extra_heatshrink.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L14) | Потоковое сжатие для ограниченных систем с состояниями sink, poll и finish. |
+| LZ4 | [Справка](../../docs/core_catalog/bindings/systems_lz4.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L1010) | Быстрое сжатие блоков без потерь. |
+| miniz | [Справка](../../docs/core_catalog/bindings/systems_miniz.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L8374) | Deflate, zlib-совместимое сжатие, ZIP и самостоятельные операции контрольных сумм. |
 
 <a id="purpose-decompression"></a>
 ## Распаковка
@@ -32,12 +32,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 | `data`, `numBlocks`, `state`, `delta`, `size` | AES изменяет `data` на месте, `numBlocks` считает 16-байтовые блоки. Delta также изменяет `data` на месте: `size` — число байтов, `delta` — расстояние до предыдущего байта, `state` сохраняет историю между порциями. |
 | `p` | Состояние BCJ2: содержит позиции его входных и выходных потоков. `Init` подготавливает состояние, `Encode` или `Decode` обрабатывает доступные данные. |
 
-- [`archive\AesCbc_Decode`](../../docs/core_catalog/bindings/archive.lm2#L18976)
-- [`archive\AesCbc_Decode_HW`](../../docs/core_catalog/bindings/archive.lm2#L18977)
-- [`archive\AesCbc_Decode_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L18978)
-- [`archive\Bcj2Dec_Decode`](../../docs/core_catalog/bindings/archive.lm2#L18992)
-- [`archive\Bcj2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L18993)
-- [`archive\Delta_Decode`](../../docs/core_catalog/bindings/archive.lm2#L19066)
+- [`archive\AesCbc_Decode`](../../docs/core_catalog/bindings/archive.lm2#L4163)
+- [`archive\AesCbc_Decode_HW`](../../docs/core_catalog/bindings/archive.lm2#L4168)
+- [`archive\AesCbc_Decode_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L4173)
+- [`archive\Bcj2Dec_Decode`](../../docs/core_catalog/bindings/archive.lm2#L4909)
+- [`archive\Bcj2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L4914)
+- [`archive\Delta_Decode`](../../docs/core_catalog/bindings/archive.lm2#L4457)
 
 ### Оценка размеров и параметры
 
@@ -48,20 +48,20 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 | `unpackSize`, `folderIndex` | `Lzma86_GetUnpackSize` записывает распакованный размер в `unpackSize`. `folderIndex` выбирает блок архива 7z, размер которого требуется узнать. |
 | `maxBlockSize`, `windowSize`, `frameContentSize` | Размер максимального блока LZ4, окна Zstandard и распакованного кадра — в байтах. По ним вычисляется требуемая ёмкость буфера декодирования. |
 
-- [`archive\decoderRingBufferSize`](../../docs/core_catalog/bindings/archive.lm2#L19444)
-- [`archive\Lzma2DecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L19148)
-- [`archive\Lzma86_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L19171) — Получить размер распакованного потока в `unpackSize`; вернуть `SZ_OK` или `SZ_ERROR_INPUT_EOF` при ошибке заголовков.
-- [`archive\LzmaProps_Decode`](../../docs/core_catalog/bindings/archive.lm2#L19193) — Декодировать свойства LZMA.
-- [`archive\SzAr_GetFolderUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L19280)
-- [`archive\XzDecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L19316)
-- [`archive\XzUnpacker_GetExtraSize`](../../docs/core_catalog/bindings/archive.lm2#L19333) — Получить число неподтверждённых байтов в состоянии `XZ_STATE_STREAM_HEADER` или `XZ_STATE_STREAM_PADDING`.
-- [`archive\Xz_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L19344)
-- [`archive\Xzs_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L19353)
-- [`archive\decodingBufferSize_min`](../../docs/core_catalog/bindings/archive.lm2#L19445)
-- [`archive\decompressBound`](../../docs/core_catalog/bindings/archive.lm2#L19451) — Оценить размер распаковки последовательности кадров; `srcSize` должен точно заканчиваться на границе кадра.
-- [`archive\findDecompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L19504) — Оценить размер распаковки последовательности кадров; `srcSize` должен точно заканчиваться на границе кадра.
-- [`archive\getDecompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L19522)
-- [`archive\nextSrcSizeToDecompress`](../../docs/core_catalog/bindings/archive.lm2#L19743)
+- [`archive\decoderRingBufferSize`](../../docs/core_catalog/bindings/archive.lm2#L2158)
+- [`archive\Lzma2DecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L4994)
+- [`archive\Lzma86_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L3978) — Получить размер распакованного потока в `unpackSize`; вернуть `SZ_OK` или `SZ_ERROR_INPUT_EOF` при ошибке заголовков.
+- [`archive\LzmaProps_Decode`](../../docs/core_catalog/bindings/archive.lm2#L4271) — Декодировать свойства LZMA.
+- [`archive\SzAr_GetFolderUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L3609)
+- [`archive\XzDecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5249)
+- [`archive\XzUnpacker_GetExtraSize`](../../docs/core_catalog/bindings/archive.lm2#L5274) — Получить число неподтверждённых байтов в состоянии `XZ_STATE_STREAM_HEADER` или `XZ_STATE_STREAM_PADDING`.
+- [`archive\Xz_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L5309)
+- [`archive\Xzs_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L5324)
+- [`archive\decodingBufferSize_min`](../../docs/core_catalog/bindings/archive.lm2#L15512)
+- [`archive\decompressBound`](../../docs/core_catalog/bindings/archive.lm2#L14679) — Оценить размер распаковки последовательности кадров; `srcSize` должен точно заканчиваться на границе кадра.
+- [`archive\findDecompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L14694) — Оценить размер распаковки последовательности кадров; `srcSize` должен точно заканчиваться на границе кадра.
+- [`archive\getDecompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L14709)
+- [`archive\nextSrcSizeToDecompress`](../../docs/core_catalog/bindings/archive.lm2#L15281)
 
 ### Создание, сброс и освобождение контекста
 
@@ -76,47 +76,47 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 | `dctxPtr`, `version`, `stream_size`, `window` | `dctxPtr` принимает новый контекст LZ4F, `version` передаёт `LZ4F_VERSION`. В zlib `version` — `ZLIB_VERSION`, `stream_size` — размер `z_stream`; `inflateBackInit_` получает готовое окно `window`. |
 | `pp`, `t`, `LZ4_stream`, `pDecomp` | Состояния LZMA2, рабочего потока LZMA, LZ4 и miniz соответственно; передают объект, созданный для того же семейства методов. |
 
-- [`archive\LZ4F_createDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L19111) — Создать контекст `LZ4F_dctx`; `version` должен быть равен `LZ4F_VERSION`, а `dctxPtr` должен быть допустимым.
-- [`archive\LZ4F_createDecompressionContext_advanced`](../../docs/core_catalog/bindings/archive.lm2#L19112)
-- [`archive\LZ4F_freeDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L19119)
-- [`archive\LZ4F_resetDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L19132) — После ошибки состояние контекста не определено; сбросить контекст распаковки.
-- [`archive\createStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L19440)
-- [`archive\freeStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L19516)
-- [`archive\Lzma2DecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L19149)
-- [`archive\Lzma2DecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L19151)
-- [`archive\Lzma2DecMt_Init`](../../docs/core_catalog/bindings/archive.lm2#L19152)
-- [`archive\Lzma2Dec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L19154)
-- [`archive\Lzma2Dec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L19155)
-- [`archive\Lzma2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L19158)
-- [`archive\LzmaDec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L19173)
-- [`archive\LzmaDec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L19174)
-- [`archive\LzmaDec_Free`](../../docs/core_catalog/bindings/archive.lm2#L19177)
-- [`archive\LzmaDec_FreeProbs`](../../docs/core_catalog/bindings/archive.lm2#L19178)
-- [`archive\LzmaDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L19179)
-- [`archive\MtDecThread_FreeInBufs`](../../docs/core_catalog/bindings/archive.lm2#L19220)
-- [`archive\Ppmd7a_RangeDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L19248)
-- [`archive\Ppmd7z_RangeDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L19253)
-- [`archive\XzDecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L19317)
-- [`archive\XzDecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L19319)
-- [`archive\XzUnpacker_Free`](../../docs/core_catalog/bindings/archive.lm2#L19332)
-- [`archive\XzUnpacker_Init`](../../docs/core_catalog/bindings/archive.lm2#L19334)
-- [`archive\heatshrink_decoder_alloc`](../../docs/core_catalog/bindings/archive.lm2#L19569)
-- [`archive\heatshrink_decoder_free`](../../docs/core_catalog/bindings/archive.lm2#L19571)
-- [`archive\heatshrink_decoder_reset`](../../docs/core_catalog/bindings/archive.lm2#L19573)
-- [`archive\inflateBackInit_`](../../docs/core_catalog/bindings/archive.lm2#L19584)
-- [`archive\inflateInit`](../../docs/core_catalog/bindings/archive.lm2#L19590)
-- [`archive\inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L19591)
-- [`archive\inflateInit2_`](../../docs/core_catalog/bindings/archive.lm2#L19592)
-- [`archive\inflateInit_`](../../docs/core_catalog/bindings/archive.lm2#L19593)
-- [`archive\inflateReset2`](../../docs/core_catalog/bindings/archive.lm2#L19597) — Сбросить состояние распаковки с возможностью изменить обёртку и размер окна.
-- [`archive\inflateResetKeep`](../../docs/core_catalog/bindings/archive.lm2#L19598)
-- [`archive\inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L19596)
-- [`archive\mz_inflateInit`](../../docs/core_catalog/bindings/archive.lm2#L19664)
-- [`archive\mz_inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L19665)
-- [`archive\mz_inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L19666)
-- [`archive\tinfl_decompressor_alloc`](../../docs/core_catalog/bindings/archive.lm2#L19782)
-- [`archive\tinfl_decompressor_free`](../../docs/core_catalog/bindings/archive.lm2#L19783)
-- [`archive\zlib\inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L15351) — Сбросить состояние распаковки как `inflateEnd` и `inflateInit`, сохранив выделенную внутреннюю память.
+- [`archive\LZ4F_createDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L1785) — Создать контекст `LZ4F_dctx`; `version` должен быть равен `LZ4F_VERSION`, а `dctxPtr` должен быть допустимым.
+- [`archive\LZ4F_createDecompressionContext_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1035)
+- [`archive\LZ4F_freeDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L1927)
+- [`archive\LZ4F_resetDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L1932) — После ошибки состояние контекста не определено; сбросить контекст распаковки.
+- [`archive\createStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L1855)
+- [`archive\freeStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L1897)
+- [`archive\Lzma2DecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L4628)
+- [`archive\Lzma2DecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4663)
+- [`archive\Lzma2DecMt_Init`](../../docs/core_catalog/bindings/archive.lm2#L3430)
+- [`archive\Lzma2Dec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L4391)
+- [`archive\Lzma2Dec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L4396)
+- [`archive\Lzma2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L4999)
+- [`archive\LzmaDec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L4285)
+- [`archive\LzmaDec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L4290)
+- [`archive\LzmaDec_Free`](../../docs/core_catalog/bindings/archive.lm2#L3558)
+- [`archive\LzmaDec_FreeProbs`](../../docs/core_catalog/bindings/archive.lm2#L3563)
+- [`archive\LzmaDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L5014)
+- [`archive\MtDecThread_FreeInBufs`](../../docs/core_catalog/bindings/archive.lm2#L5506)
+- [`archive\Ppmd7a_RangeDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L5169)
+- [`archive\Ppmd7z_RangeDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L5189)
+- [`archive\XzDecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L4633)
+- [`archive\XzDecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4683)
+- [`archive\XzUnpacker_Free`](../../docs/core_catalog/bindings/archive.lm2#L5269)
+- [`archive\XzUnpacker_Init`](../../docs/core_catalog/bindings/archive.lm2#L5279)
+- [`archive\heatshrink_decoder_alloc`](../../docs/core_catalog/bindings/archive.lm2#L75)
+- [`archive\heatshrink_decoder_free`](../../docs/core_catalog/bindings/archive.lm2#L91)
+- [`archive\heatshrink_decoder_reset`](../../docs/core_catalog/bindings/archive.lm2#L96)
+- [`archive\inflateBackInit_`](../../docs/core_catalog/bindings/archive.lm2#L12329)
+- [`archive\inflateInit`](../../docs/core_catalog/bindings/archive.lm2#L9528)
+- [`archive\inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8451)
+- [`archive\inflateInit2_`](../../docs/core_catalog/bindings/archive.lm2#L12314)
+- [`archive\inflateInit_`](../../docs/core_catalog/bindings/archive.lm2#L12452)
+- [`archive\inflateReset2`](../../docs/core_catalog/bindings/archive.lm2#L12212) — Сбросить состояние распаковки с возможностью изменить обёртку и размер окна.
+- [`archive\inflateResetKeep`](../../docs/core_catalog/bindings/archive.lm2#L12754)
+- [`archive\inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L9533)
+- [`archive\mz_inflateInit`](../../docs/core_catalog/bindings/archive.lm2#L9553)
+- [`archive\mz_inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8456)
+- [`archive\mz_inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L9558)
+- [`archive\tinfl_decompressor_alloc`](../../docs/core_catalog/bindings/archive.lm2#L9492)
+- [`archive\tinfl_decompressor_free`](../../docs/core_catalog/bindings/archive.lm2#L9615)
+- [`archive\zlib\inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L12888) — Сбросить состояние распаковки как `inflateEnd` и `inflateInit`, сохранив выделенную внутреннюю память.
 
 ### Словари и подготовленные состояния
 
@@ -130,16 +130,16 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 | `originalSize`, `targetOutputSize`, `maxOutputSize`, `compressedSize` | В LZ4 `originalSize` — точный распакованный размер; `compressedSize` — размер сжатого входа. Частичные формы отдельно принимают желаемый выход `targetOutputSize` и его предел `maxOutputSize`. Все размеры — в байтах. |
 | `decompressOptionsPtr` | Настройки текущего вызова LZ4F, включая обещание сохранять выходной буфер между вызовами при `stableDst`. |
 
-- [`archive\LZ4F_decompress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L19115)
-- [`archive\decompress_fast_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L19458)
-- [`archive\decompress_safe_partial_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L19462) — Выполнить `LZ4_decompress_safe_partial()` с указанным участком памяти ранее распакованных данных.
-- [`archive\decompress_safe_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L19463) — Распаковать данные со словарём как при `LZ4_setStreamDecode()` и `LZ4_decompress_safe_continue()`, без отдельного состояния `LZ4_streamDecode_t`.
-- [`archive\decompressBegin_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L19448)
-- [`archive\decompressBegin_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L19449)
-- [`archive\decompress_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L19464) — Распаковать данные с подготовленным словарём.
-- [`archive\decompress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L19465) — Распаковать данные с известным словарём.
-- [`archive\inflateGetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L19588)
-- [`archive\inflateSetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L19599) — Инициализировать словарь распаковки заданной последовательностью несжатых байтов.
+- [`archive\LZ4F_decompress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1496)
+- [`archive\decompress_fast_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1283)
+- [`archive\decompress_safe_partial_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1209) — Выполнить `LZ4_decompress_safe_partial()` с указанным участком памяти ранее распакованных данных.
+- [`archive\decompress_safe_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1268) — Распаковать данные со словарём как при `LZ4_setStreamDecode()` и `LZ4_decompress_safe_continue()`, без отдельного состояния `LZ4_streamDecode_t`.
+- [`archive\decompressBegin_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L15302)
+- [`archive\decompressBegin_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L14176)
+- [`archive\decompress_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L14479) — Распаковать данные с подготовленным словарём.
+- [`archive\decompress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L14272) — Распаковать данные с известным словарём.
+- [`archive\inflateGetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12470)
+- [`archive\inflateSetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12513) — Инициализировать словарь распаковки заданной последовательностью несжатых байтов.
 
 ### Обработка последовательных порций
 
@@ -155,30 +155,30 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 | `bits`, `value` | В `*Prime` значение `bits` задаёт число младших битов `value`, добавляемых в битовый буфер потока. |
 | `srcFinished`, `finishMode`, `status` | XZ: `srcFinished` сообщает, что вход закончился; `finishMode` задаёт требование завершения. `status` принимает состояние декодера после обработки. |
 
-- [`archive\decompress_fast_continue`](../../docs/core_catalog/bindings/archive.lm2#L19457)
-- [`archive\decompress_safe_continue`](../../docs/core_catalog/bindings/archive.lm2#L19460) — Последовательно распаковывать зависимые блоки в потоковом режиме.
-- [`archive\setStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L19756) — Подготовить контекст `LZ4_streamDecode_t` для многократного использования.
-- [`archive\XzUnpacker_Code`](../../docs/core_catalog/bindings/archive.lm2#L19329)
-- [`archive\XzUnpacker_CodeFull`](../../docs/core_catalog/bindings/archive.lm2#L19330)
-- [`archive\XzUnpacker_Construct`](../../docs/core_catalog/bindings/archive.lm2#L19331)
-- [`archive\XzUnpacker_IsBlockFinished`](../../docs/core_catalog/bindings/archive.lm2#L19335)
-- [`archive\XzUnpacker_IsStreamWasFinished`](../../docs/core_catalog/bindings/archive.lm2#L19336)
-- [`archive\XzUnpacker_PrepareToRandomBlockDecoding`](../../docs/core_catalog/bindings/archive.lm2#L19337)
-- [`archive\XzUnpacker_SetOutBuf`](../../docs/core_catalog/bindings/archive.lm2#L19338)
-- [`archive\decompressBegin`](../../docs/core_catalog/bindings/archive.lm2#L19447) — Подготовить декодер без внутреннего буфера к новому кадру без словаря.
-- [`archive\decompressContinue`](../../docs/core_catalog/bindings/archive.lm2#L19452) — Декодировать следующую часть кадра после `ZSTD_decompressBegin()` или его варианта со словарём.
-- [`archive\decompressStream`](../../docs/core_catalog/bindings/archive.lm2#L19454)
-- [`archive\decompressStream_simpleArgs`](../../docs/core_catalog/bindings/archive.lm2#L19455) — Вариант `ZSTD_decompressStream()` только с целочисленными аргументами.
-- [`archive\heatshrink_decoder_finish`](../../docs/core_catalog/bindings/archive.lm2#L19570)
-- [`archive\heatshrink_decoder_poll`](../../docs/core_catalog/bindings/archive.lm2#L19572)
-- [`archive\heatshrink_decoder_sink`](../../docs/core_catalog/bindings/archive.lm2#L19574)
-- [`archive\inflateBackEnd`](../../docs/core_catalog/bindings/archive.lm2#L19583) — Освободить всю память, выделенную `inflateBackInit()`.
-- [`archive\inflateCodesUsed`](../../docs/core_catalog/bindings/archive.lm2#L19585)
-- [`archive\inflateCopy`](../../docs/core_catalog/bindings/archive.lm2#L19586) — Полностью скопировать исходный поток в поток назначения.
-- [`archive\inflatePrime`](../../docs/core_catalog/bindings/archive.lm2#L19595) — Вставить биты во входной поток inflate.
-- [`archive\inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L19587)
-- [`archive\mz_inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L19663)
-- [`archive\zlib\inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L15344) — Освободить все динамически выделенные структуры данных потока.
+- [`archive\decompress_fast_continue`](../../docs/core_catalog/bindings/archive.lm2#L1310)
+- [`archive\decompress_safe_continue`](../../docs/core_catalog/bindings/archive.lm2#L1338) — Последовательно распаковывать зависимые блоки в потоковом режиме.
+- [`archive\setStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L1100) — Подготовить контекст `LZ4_streamDecode_t` для многократного использования.
+- [`archive\XzUnpacker_Code`](../../docs/core_catalog/bindings/archive.lm2#L4131)
+- [`archive\XzUnpacker_CodeFull`](../../docs/core_catalog/bindings/archive.lm2#L4113)
+- [`archive\XzUnpacker_Construct`](../../docs/core_catalog/bindings/archive.lm2#L3588)
+- [`archive\XzUnpacker_IsBlockFinished`](../../docs/core_catalog/bindings/archive.lm2#L5284)
+- [`archive\XzUnpacker_IsStreamWasFinished`](../../docs/core_catalog/bindings/archive.lm2#L5289)
+- [`archive\XzUnpacker_PrepareToRandomBlockDecoding`](../../docs/core_catalog/bindings/archive.lm2#L5294)
+- [`archive\XzUnpacker_SetOutBuf`](../../docs/core_catalog/bindings/archive.lm2#L4227)
+- [`archive\decompressBegin`](../../docs/core_catalog/bindings/archive.lm2#L15266) — Подготовить декодер без внутреннего буфера к новому кадру без словаря.
+- [`archive\decompressContinue`](../../docs/core_catalog/bindings/archive.lm2#L14573) — Декодировать следующую часть кадра после `ZSTD_decompressBegin()` или его варианта со словарём.
+- [`archive\decompressStream`](../../docs/core_catalog/bindings/archive.lm2#L15459)
+- [`archive\decompressStream_simpleArgs`](../../docs/core_catalog/bindings/archive.lm2#L14430) — Вариант `ZSTD_decompressStream()` только с целочисленными аргументами.
+- [`archive\heatshrink_decoder_finish`](../../docs/core_catalog/bindings/archive.lm2#L86)
+- [`archive\heatshrink_decoder_poll`](../../docs/core_catalog/bindings/archive.lm2#L36)
+- [`archive\heatshrink_decoder_sink`](../../docs/core_catalog/bindings/archive.lm2#L23)
+- [`archive\inflateBackEnd`](../../docs/core_catalog/bindings/archive.lm2#L12873) — Освободить всю память, выделенную `inflateBackInit()`.
+- [`archive\inflateCodesUsed`](../../docs/core_catalog/bindings/archive.lm2#L12749)
+- [`archive\inflateCopy`](../../docs/core_catalog/bindings/archive.lm2#L12793) — Полностью скопировать исходный поток в поток назначения.
+- [`archive\inflatePrime`](../../docs/core_catalog/bindings/archive.lm2#L12242) — Вставить биты во входной поток inflate.
+- [`archive\inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9523)
+- [`archive\mz_inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9548)
+- [`archive\zlib\inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L12878) — Освободить все динамически выделенные структуры данных потока.
 
 <a id="example-capi_0789c79a656d9661"></a>
 #### Пример: `archive\heatshrink_decoder_finish`
@@ -223,49 +223,49 @@ Examples:
 | `srcLen`, `finishMode`, `destLen`, `status`, `flush`, `srcSizePtr`, `dstSizePtr` | Указатели размеров сначала задают доступный вход и выходную ёмкость, затем получают использованные и записанные байты. `finishMode` задаёт требование завершения LZMA, `status` принимает состояние декодера; `flush` выбирает режим обработки zlib/miniz. |
 | `alloc`, `progress`, `pPut_buf_func`, `pPut_buf_user` | Аллокаторы, обработчик прогресса или callback передачи данных. Пользовательское состояние callback передают вместе с обработчиком. |
 
-- [`archive\LZ4F_decompress`](../../docs/core_catalog/bindings/archive.lm2#L19114) — Постепенно распаковывать кадр LZ4 в предоставленные буферы.
-- [`archive\decompress_fast`](../../docs/core_catalog/bindings/archive.lm2#L19456)
-- [`archive\decompress_safe`](../../docs/core_catalog/bindings/archive.lm2#L19459)
-- [`archive\decompress_safe_partial`](../../docs/core_catalog/bindings/archive.lm2#L19461) — Распаковать блок LZ4 из `src` размером `srcSize` в `dst` ёмкостью `dstCapacity`.
-- [`archive\favorDecompressionSpeed`](../../docs/core_catalog/bindings/archive.lm2#L19500)
-- [`archive\Lzma2DecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L19150)
-- [`archive\Lzma2DecMt_Read`](../../docs/core_catalog/bindings/archive.lm2#L19153)
-- [`archive\Lzma2Dec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L19156)
-- [`archive\Lzma2Dec_DecodeToDic`](../../docs/core_catalog/bindings/archive.lm2#L19157)
-- [`archive\Lzma2Dec_Parse`](../../docs/core_catalog/bindings/archive.lm2#L19159)
-- [`archive\Lzma2Decode`](../../docs/core_catalog/bindings/archive.lm2#L19160)
-- [`archive\Lzma86_Decode`](../../docs/core_catalog/bindings/archive.lm2#L19169) — Декодировать данные из `src` в `dest`, обновив обработанные размеры `srcLen` и `destLen`; вернуть код успеха, ошибки данных, памяти, неподдерживаемого файла или нехватки входных байтов.
-- [`archive\LzmaDec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L19175)
-- [`archive\LzmaDec_DecodeToDic`](../../docs/core_catalog/bindings/archive.lm2#L19176)
-- [`archive\LzmaDecode`](../../docs/core_catalog/bindings/archive.lm2#L19180)
-- [`archive\MtDec_Code`](../../docs/core_catalog/bindings/archive.lm2#L19221) — Вернуть `SZ_OK` либо преобразованный код неожиданной ошибки операции с потоками.
-- [`archive\MtDec_Construct`](../../docs/core_catalog/bindings/archive.lm2#L19222)
-- [`archive\MtDec_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L19223)
-- [`archive\MtDec_GetCrossBuff`](../../docs/core_catalog/bindings/archive.lm2#L19224)
-- [`archive\MtDec_PrepareRead`](../../docs/core_catalog/bindings/archive.lm2#L19225)
-- [`archive\MtDec_Read`](../../docs/core_catalog/bindings/archive.lm2#L19226)
-- [`archive\Ppmd7a_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L19247)
-- [`archive\Ppmd7z_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L19249)
-- [`archive\SzAr_DecodeFolder`](../../docs/core_catalog/bindings/archive.lm2#L19279)
-- [`archive\XzDecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L19318)
-- [`archive\decompress`](../../docs/core_catalog/bindings/archive.lm2#L19446) — Распаковать кадры; `compressedSize` должен точно охватывать целое число сжатых или пропускаемых кадров.
-- [`archive\decompressBlock`](../../docs/core_catalog/bindings/archive.lm2#L19450)
-- [`archive\decompressDCtx`](../../docs/core_catalog/bindings/archive.lm2#L19453)
-- [`archive\decompressionMargin`](../../docs/core_catalog/bindings/archive.lm2#L19466) — Определить запас памяти для распаковки с перекрывающимися входным и выходным буферами.
-- [`archive\inflateBack`](../../docs/core_catalog/bindings/archive.lm2#L19582) — Распаковать сырой поток за один вызов с вводом и выводом через callback.
-- [`archive\inflateGetHeader`](../../docs/core_catalog/bindings/archive.lm2#L19589) — Сохранить сведения заголовка gzip в `gz_header`; запрос задаётся после инициализации или сброса и до первого `inflate()`.
-- [`archive\inflateMark`](../../docs/core_catalog/bindings/archive.lm2#L19594) — Вернуть два значения: одно в младших 16 битах, другое в оставшихся старших битах.
-- [`archive\inflateSync`](../../docs/core_catalog/bindings/archive.lm2#L19600)
-- [`archive\inflateSyncPoint`](../../docs/core_catalog/bindings/archive.lm2#L19601)
-- [`archive\inflateUndermine`](../../docs/core_catalog/bindings/archive.lm2#L19602)
-- [`archive\inflateValidate`](../../docs/core_catalog/bindings/archive.lm2#L19603)
-- [`archive\inflate`](../../docs/core_catalog/bindings/archive.lm2#L19581)
-- [`archive\mz_inflate`](../../docs/core_catalog/bindings/archive.lm2#L19662)
-- [`archive\tinfl_decompress`](../../docs/core_catalog/bindings/archive.lm2#L19778)
-- [`archive\tinfl_decompress_mem_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L19779)
-- [`archive\tinfl_decompress_mem_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L19780)
-- [`archive\tinfl_decompress_mem_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L19781)
-- [`archive\zlib\inflate`](../../docs/core_catalog/bindings/archive.lm2#L15338) — Распаковать максимально возможный объём до опустошения входного или заполнения выходного буфера.
-- [`archive\LzmaUncompress`](../../docs/core_catalog/bindings/archive.lm2#L19194)
+- [`archive\LZ4F_decompress`](../../docs/core_catalog/bindings/archive.lm2#L1947) — Постепенно распаковывать кадр LZ4 в предоставленные буферы.
+- [`archive\decompress_fast`](../../docs/core_catalog/bindings/archive.lm2#L1112)
+- [`archive\decompress_safe`](../../docs/core_catalog/bindings/archive.lm2#L1179)
+- [`archive\decompress_safe_partial`](../../docs/core_catalog/bindings/archive.lm2#L1252) — Распаковать блок LZ4 из `src` размером `srcSize` в `dst` ёмкостью `dstCapacity`.
+- [`archive\favorDecompressionSpeed`](../../docs/core_catalog/bindings/archive.lm2#L1058)
+- [`archive\Lzma2DecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L3414)
+- [`archive\Lzma2DecMt_Read`](../../docs/core_catalog/bindings/archive.lm2#L3271)
+- [`archive\Lzma2Dec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L4103)
+- [`archive\Lzma2Dec_DecodeToDic`](../../docs/core_catalog/bindings/archive.lm2#L3682)
+- [`archive\Lzma2Dec_Parse`](../../docs/core_catalog/bindings/archive.lm2#L3737)
+- [`archive\Lzma2Decode`](../../docs/core_catalog/bindings/archive.lm2#L4086)
+- [`archive\Lzma86_Decode`](../../docs/core_catalog/bindings/archive.lm2#L4829) — Декодировать данные из `src` в `dest`, обновив обработанные размеры `srcLen` и `destLen`; вернуть код успеха, ошибки данных, памяти, неподдерживаемого файла или нехватки входных байтов.
+- [`archive\LzmaDec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L4108)
+- [`archive\LzmaDec_DecodeToDic`](../../docs/core_catalog/bindings/archive.lm2#L3687)
+- [`archive\LzmaDecode`](../../docs/core_catalog/bindings/archive.lm2#L4150)
+- [`archive\MtDec_Code`](../../docs/core_catalog/bindings/archive.lm2#L5104) — Вернуть `SZ_OK` либо преобразованный код неожиданной ошибки операции с потоками.
+- [`archive\MtDec_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5109)
+- [`archive\MtDec_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L5114)
+- [`archive\MtDec_GetCrossBuff`](../../docs/core_catalog/bindings/archive.lm2#L5119)
+- [`archive\MtDec_PrepareRead`](../../docs/core_catalog/bindings/archive.lm2#L5124)
+- [`archive\MtDec_Read`](../../docs/core_catalog/bindings/archive.lm2#L5423)
+- [`archive\Ppmd7a_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L5164)
+- [`archive\Ppmd7z_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L5174)
+- [`archive\SzAr_DecodeFolder`](../../docs/core_catalog/bindings/archive.lm2#L3768)
+- [`archive\XzDecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L3238)
+- [`archive\decompress`](../../docs/core_catalog/bindings/archive.lm2#L14952) — Распаковать кадры; `compressedSize` должен точно охватывать целое число сжатых или пропускаемых кадров.
+- [`archive\decompressBlock`](../../docs/core_catalog/bindings/archive.lm2#L14568)
+- [`archive\decompressDCtx`](../../docs/core_catalog/bindings/archive.lm2#L14578)
+- [`archive\decompressionMargin`](../../docs/core_catalog/bindings/archive.lm2#L14684) — Определить запас памяти для распаковки с перекрывающимися входным и выходным буферами.
+- [`archive\inflateBack`](../../docs/core_catalog/bindings/archive.lm2#L12344) — Распаковать сырой поток за один вызов с вводом и выводом через callback.
+- [`archive\inflateGetHeader`](../../docs/core_catalog/bindings/archive.lm2#L12909) — Сохранить сведения заголовка gzip в `gz_header`; запрос задаётся после инициализации или сброса и до первого `inflate()`.
+- [`archive\inflateMark`](../../docs/core_catalog/bindings/archive.lm2#L12883) — Вернуть два значения: одно в младших 16 битах, другое в оставшихся старших битах.
+- [`archive\inflateSync`](../../docs/core_catalog/bindings/archive.lm2#L12893)
+- [`archive\inflateSyncPoint`](../../docs/core_catalog/bindings/archive.lm2#L12759)
+- [`archive\inflateUndermine`](../../docs/core_catalog/bindings/archive.lm2#L12158)
+- [`archive\inflateValidate`](../../docs/core_catalog/bindings/archive.lm2#L12163)
+- [`archive\inflate`](../../docs/core_catalog/bindings/archive.lm2#L8414)
+- [`archive\mz_inflate`](../../docs/core_catalog/bindings/archive.lm2#L8424)
+- [`archive\tinfl_decompress`](../../docs/core_catalog/bindings/archive.lm2#L8831)
+- [`archive\tinfl_decompress_mem_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L8680)
+- [`archive\tinfl_decompress_mem_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L9137)
+- [`archive\tinfl_decompress_mem_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L9157)
+- [`archive\zlib\inflate`](../../docs/core_catalog/bindings/archive.lm2#L12201) — Распаковать максимально возможный объём до опустошения входного или заполнения выходного буфера.
+- [`archive\LzmaUncompress`](../../docs/core_catalog/bindings/archive.lm2#L4030)
 
 [Все группы операторов](../operators.ru.md) · [Архивы и сжатие](archive.ru.md)

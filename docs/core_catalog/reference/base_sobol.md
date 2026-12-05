@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/base_sobol.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [random](../bindings/random.lm2#L5102).
+Адаптеры: [random](../bindings/random.lm2#L4501).
 
 Версия: `upstream-snapshot-2026-11-25`.
 Записей: **18**; кандидатов вызова: **18**; scalar prototypes: **5**.

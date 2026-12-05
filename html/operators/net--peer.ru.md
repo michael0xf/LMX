@@ -12,8 +12,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| cute_net | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L4772) | Клиент-серверная передача пакетов, адреса соединений и токены подключения. |
-| ENet | [Справка](../../docs/core_catalog/bindings/systems_enet.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L10193) | Надёжная передача пакетов по UDP и управление соединениями. |
+| cute_net | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L4310) | Клиент-серверная передача пакетов, адреса соединений и токены подключения. |
+| ENet | [Справка](../../docs/core_catalog/bindings/systems_enet.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L9234) | Надёжная передача пакетов по UDP и управление соединениями. |
 
 <a id="purpose-peer"></a>
 ## Обмен между узлами
@@ -29,24 +29,24 @@
 | `channelCount`, `peerCount`, `channelLimit`, `incomingBandwidth`, `outgoingBandwidth` | PeerCount ограничивает число peers, channelLimit/channelCount — число каналов. Incoming/outgoingBandwidth задаёт лимиты ENet в байтах в секунду; ноль снимает соответствующий лимит. |
 | `user_allocator_context`, `notify_client`, `data` | User_allocator_context передаётся выделению памяти Cute Net. Notify_client выбирает отправку уведомления об отключении. Data — пользовательское число, передаваемое в событии подключения/отключения ENet. |
 
-- [`net\cn_client_connect`](../../docs/core_catalog/bindings/net.lm2#L42076) — Последовательно попытаться подключить клиента ко всем серверам из токена подключения.
-- [`net\cn_client_create`](../../docs/core_catalog/bindings/net.lm2#L42077)
-- [`net\cn_client_destroy`](../../docs/core_catalog/bindings/net.lm2#L42078)
-- [`net\cn_client_disconnect`](../../docs/core_catalog/bindings/net.lm2#L42079)
-- [`net\cn_server_create`](../../docs/core_catalog/bindings/net.lm2#L42102)
-- [`net\cn_server_destroy`](../../docs/core_catalog/bindings/net.lm2#L42103)
-- [`net\cn_server_disconnect_client`](../../docs/core_catalog/bindings/net.lm2#L42104)
-- [`net\cn_server_is_client_connected`](../../docs/core_catalog/bindings/net.lm2#L42111)
-- [`net\enet_host_connect`](../../docs/core_catalog/bindings/net.lm2#L42292)
-- [`net\enet_host_create`](../../docs/core_catalog/bindings/net.lm2#L42293)
-- [`net\enet_host_destroy`](../../docs/core_catalog/bindings/net.lm2#L42294)
-- [`net\enet_peer_disconnect`](../../docs/core_catalog/bindings/net.lm2#L42311)
-- [`net\enet_peer_disconnect_later`](../../docs/core_catalog/bindings/net.lm2#L42312)
-- [`net\enet_peer_disconnect_now`](../../docs/core_catalog/bindings/net.lm2#L42313)
-- [`net\enet_peer_on_connect`](../../docs/core_catalog/bindings/net.lm2#L42317)
-- [`net\enet_peer_on_disconnect`](../../docs/core_catalog/bindings/net.lm2#L42318)
-- [`net\enet_peer_reset`](../../docs/core_catalog/bindings/net.lm2#L42325)
-- [`net\enet_peer_reset_queues`](../../docs/core_catalog/bindings/net.lm2#L42326)
+- [`net\cn_client_connect`](../../docs/core_catalog/bindings/net.lm2#L4620) — Последовательно попытаться подключить клиента ко всем серверам из токена подключения.
+- [`net\cn_client_create`](../../docs/core_catalog/bindings/net.lm2#L4484)
+- [`net\cn_client_destroy`](../../docs/core_catalog/bindings/net.lm2#L4579)
+- [`net\cn_client_disconnect`](../../docs/core_catalog/bindings/net.lm2#L4584)
+- [`net\cn_server_create`](../../docs/core_catalog/bindings/net.lm2#L4548)
+- [`net\cn_server_destroy`](../../docs/core_catalog/bindings/net.lm2#L4686)
+- [`net\cn_server_disconnect_client`](../../docs/core_catalog/bindings/net.lm2#L4428)
+- [`net\cn_server_is_client_connected`](../../docs/core_catalog/bindings/net.lm2#L4415)
+- [`net\enet_host_connect`](../../docs/core_catalog/bindings/net.lm2#L9452)
+- [`net\enet_host_create`](../../docs/core_catalog/bindings/net.lm2#L9515)
+- [`net\enet_host_destroy`](../../docs/core_catalog/bindings/net.lm2#L9716)
+- [`net\enet_peer_disconnect`](../../docs/core_catalog/bindings/net.lm2#L9558)
+- [`net\enet_peer_disconnect_later`](../../docs/core_catalog/bindings/net.lm2#L9563)
+- [`net\enet_peer_disconnect_now`](../../docs/core_catalog/bindings/net.lm2#L9568)
+- [`net\enet_peer_on_connect`](../../docs/core_catalog/bindings/net.lm2#L9751)
+- [`net\enet_peer_on_disconnect`](../../docs/core_catalog/bindings/net.lm2#L9756)
+- [`net\enet_peer_reset`](../../docs/core_catalog/bindings/net.lm2#L9766)
+- [`net\enet_peer_reset_queues`](../../docs/core_catalog/bindings/net.lm2#L9771)
 
 ### Параметры соединения
 
@@ -60,35 +60,35 @@
 | `pingInterval`, `rtt`, `interval`, `acceleration`, `deceleration`, `timeoutLimit`, `timeoutMinimum`, `timeoutMaximum` | PingInterval, rtt, interval и границы timeout измеряются в миллисекундах. Acceleration/deceleration меняют throttle; timeoutLimit — множитель, используемый при определении timeout. |
 | `compressor`, `outgoingCommand` | Compressor задаёт функции сжатия и их состояние; outgoingCommand — подготовленная протокольная команда для очереди peer. |
 
-- [`net\cn_client_enable_network_simulator`](../../docs/core_catalog/bindings/net.lm2#L42080)
-- [`net\cn_client_get_incoming_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L42082)
-- [`net\cn_client_get_outgoing_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L42083)
-- [`net\cn_client_get_rtt_estimate`](../../docs/core_catalog/bindings/net.lm2#L42085)
-- [`net\cn_client_state_get`](../../docs/core_catalog/bindings/net.lm2#L42088)
-- [`net\cn_client_state_string`](../../docs/core_catalog/bindings/net.lm2#L42089)
-- [`net\cn_server_config_defaults`](../../docs/core_catalog/bindings/net.lm2#L42101)
-- [`net\cn_server_enable_network_simulator`](../../docs/core_catalog/bindings/net.lm2#L42105)
-- [`net\cn_server_get_incoming_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L42107)
-- [`net\cn_server_get_outgoing_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L42108)
-- [`net\cn_server_get_rtt_estimate`](../../docs/core_catalog/bindings/net.lm2#L42110)
-- [`net\cn_server_set_public_ip`](../../docs/core_catalog/bindings/net.lm2#L42114)
-- [`net\cn_server_start`](../../docs/core_catalog/bindings/net.lm2#L42115) — Запустить сервер для приёма новых клиентских соединений.
-- [`net\cn_server_stop`](../../docs/core_catalog/bindings/net.lm2#L42116)
-- [`net\enet_host_bandwidth_limit`](../../docs/core_catalog/bindings/net.lm2#L42285)
-- [`net\enet_host_bandwidth_throttle`](../../docs/core_catalog/bindings/net.lm2#L42286)
-- [`net\enet_host_broadcast`](../../docs/core_catalog/bindings/net.lm2#L42287)
-- [`net\enet_host_channel_limit`](../../docs/core_catalog/bindings/net.lm2#L42288)
-- [`net\enet_host_compress`](../../docs/core_catalog/bindings/net.lm2#L42290)
-- [`net\enet_host_compress_with_range_coder`](../../docs/core_catalog/bindings/net.lm2#L42291)
-- [`net\enet_host_random`](../../docs/core_catalog/bindings/net.lm2#L42296)
-- [`net\enet_host_random_seed`](../../docs/core_catalog/bindings/net.lm2#L42297)
-- [`net\enet_peer_has_outgoing_commands`](../../docs/core_catalog/bindings/net.lm2#L42316)
-- [`net\enet_peer_ping`](../../docs/core_catalog/bindings/net.lm2#L42319)
-- [`net\enet_peer_ping_interval`](../../docs/core_catalog/bindings/net.lm2#L42320)
-- [`net\enet_peer_setup_outgoing_command`](../../docs/core_catalog/bindings/net.lm2#L42328)
-- [`net\enet_peer_throttle`](../../docs/core_catalog/bindings/net.lm2#L42329)
-- [`net\enet_peer_throttle_configure`](../../docs/core_catalog/bindings/net.lm2#L42330)
-- [`net\enet_peer_timeout`](../../docs/core_catalog/bindings/net.lm2#L42331)
+- [`net\cn_client_enable_network_simulator`](../../docs/core_catalog/bindings/net.lm2#L4333)
+- [`net\cn_client_get_incoming_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L4589)
+- [`net\cn_client_get_outgoing_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L4594)
+- [`net\cn_client_get_rtt_estimate`](../../docs/core_catalog/bindings/net.lm2#L4604)
+- [`net\cn_client_state_get`](../../docs/core_catalog/bindings/net.lm2#L4609)
+- [`net\cn_client_state_string`](../../docs/core_catalog/bindings/net.lm2#L4568)
+- [`net\cn_server_config_defaults`](../../docs/core_catalog/bindings/net.lm2#L4526)
+- [`net\cn_server_enable_network_simulator`](../../docs/core_catalog/bindings/net.lm2#L4347)
+- [`net\cn_server_get_incoming_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L4395)
+- [`net\cn_server_get_outgoing_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L4400)
+- [`net\cn_server_get_rtt_estimate`](../../docs/core_catalog/bindings/net.lm2#L4410)
+- [`net\cn_server_set_public_ip`](../../docs/core_catalog/bindings/net.lm2#L4702)
+- [`net\cn_server_start`](../../docs/core_catalog/bindings/net.lm2#L4707) — Запустить сервер для приёма новых клиентских соединений.
+- [`net\cn_server_stop`](../../docs/core_catalog/bindings/net.lm2#L4691)
+- [`net\enet_host_bandwidth_limit`](../../docs/core_catalog/bindings/net.lm2#L9591)
+- [`net\enet_host_bandwidth_throttle`](../../docs/core_catalog/bindings/net.lm2#L9711)
+- [`net\enet_host_broadcast`](../../docs/core_catalog/bindings/net.lm2#L9541)
+- [`net\enet_host_channel_limit`](../../docs/core_catalog/bindings/net.lm2#L9495)
+- [`net\enet_host_compress`](../../docs/core_catalog/bindings/net.lm2#L9792)
+- [`net\enet_host_compress_with_range_coder`](../../docs/core_catalog/bindings/net.lm2#L9835)
+- [`net\enet_host_random`](../../docs/core_catalog/bindings/net.lm2#L9726)
+- [`net\enet_host_random_seed`](../../docs/core_catalog/bindings/net.lm2#L9632)
+- [`net\enet_peer_has_outgoing_commands`](../../docs/core_catalog/bindings/net.lm2#L9746)
+- [`net\enet_peer_ping`](../../docs/core_catalog/bindings/net.lm2#L9761)
+- [`net\enet_peer_ping_interval`](../../docs/core_catalog/bindings/net.lm2#L9573)
+- [`net\enet_peer_setup_outgoing_command`](../../docs/core_catalog/bindings/net.lm2#L9797)
+- [`net\enet_peer_throttle`](../../docs/core_catalog/bindings/net.lm2#L9578)
+- [`net\enet_peer_throttle_configure`](../../docs/core_catalog/bindings/net.lm2#L9605)
+- [`net\enet_peer_timeout`](../../docs/core_catalog/bindings/net.lm2#L9610)
 
 ### Передача и приём данных
 
@@ -99,10 +99,10 @@
 | `client`, `server`, `peer`, `client_index` | Объект соединения и, у сервера Cute Net, индекс получателя. |
 | `packet`, `size`, `send_reliably`, `channelID` | Cute Net send читает size байтов из packet; send_reliably выбирает надёжную доставку. ENet send читает packet и номер канала; receive возвращает пакет результатом, а его channelID — через указатель. |
 
-- [`net\cn_client_send`](../../docs/core_catalog/bindings/net.lm2#L42087) — Отправить пакет серверу.
-- [`net\cn_server_send`](../../docs/core_catalog/bindings/net.lm2#L42113) — Отправить пакет клиенту.
-- [`net\enet_peer_receive`](../../docs/core_catalog/bindings/net.lm2#L42324)
-- [`net\enet_peer_send`](../../docs/core_catalog/bindings/net.lm2#L42327)
+- [`net\cn_client_send`](../../docs/core_catalog/bindings/net.lm2#L4455) — Отправить пакет серверу.
+- [`net\cn_server_send`](../../docs/core_catalog/bindings/net.lm2#L4470) — Отправить пакет клиенту.
+- [`net\enet_peer_receive`](../../docs/core_catalog/bindings/net.lm2#L9825)
+- [`net\enet_peer_send`](../../docs/core_catalog/bindings/net.lm2#L9546)
 
 ### Очереди и обслуживание событий
 
@@ -115,16 +115,16 @@
 | `channel`, `queuedCommand`, `command`, `sentTime` | Channel выбирает очередь входящих команд; queuedCommand/command содержит команду. SentTime — отметка времени подтверждаемого пакета ENet. |
 | `data`, `dataLength`, `flags`, `fragmentCount`, `packet`, `offset`, `length` | Входящая команда читает dataLength байтов data с flags и числом фрагментов fragmentCount. Исходящая команда ссылается на length байтов packet начиная с offset. |
 
-- [`net\cn_client_update`](../../docs/core_catalog/bindings/net.lm2#L42090) — Вызывать один раз за итерацию игрового цикла после `cn_client_connect`.
-- [`net\cn_server_pop_event`](../../docs/core_catalog/bindings/net.lm2#L42112) — Получить события подключения, отключения клиента или приёма пакета данных сервером.
-- [`net\cn_server_update`](../../docs/core_catalog/bindings/net.lm2#L42117)
-- [`net\enet_host_check_events`](../../docs/core_catalog/bindings/net.lm2#L42289)
-- [`net\enet_host_flush`](../../docs/core_catalog/bindings/net.lm2#L42295)
-- [`net\enet_host_service`](../../docs/core_catalog/bindings/net.lm2#L42298)
-- [`net\enet_peer_dispatch_incoming_reliable_commands`](../../docs/core_catalog/bindings/net.lm2#L42314)
-- [`net\enet_peer_dispatch_incoming_unreliable_commands`](../../docs/core_catalog/bindings/net.lm2#L42315)
-- [`net\enet_peer_queue_acknowledgement`](../../docs/core_catalog/bindings/net.lm2#L42321)
-- [`net\enet_peer_queue_incoming_command`](../../docs/core_catalog/bindings/net.lm2#L42322)
-- [`net\enet_peer_queue_outgoing_command`](../../docs/core_catalog/bindings/net.lm2#L42323)
+- [`net\cn_client_update`](../../docs/core_catalog/bindings/net.lm2#L4360) — Вызывать один раз за итерацию игрового цикла после `cn_client_connect`.
+- [`net\cn_server_pop_event`](../../docs/core_catalog/bindings/net.lm2#L4718) — Получить события подключения, отключения клиента или приёма пакета данных сервером.
+- [`net\cn_server_update`](../../docs/core_catalog/bindings/net.lm2#L4372)
+- [`net\enet_host_check_events`](../../docs/core_catalog/bindings/net.lm2#L9787)
+- [`net\enet_host_flush`](../../docs/core_catalog/bindings/net.lm2#L9721)
+- [`net\enet_host_service`](../../docs/core_catalog/bindings/net.lm2#L9465)
+- [`net\enet_peer_dispatch_incoming_reliable_commands`](../../docs/core_catalog/bindings/net.lm2#L9809)
+- [`net\enet_peer_dispatch_incoming_unreliable_commands`](../../docs/core_catalog/bindings/net.lm2#L9814)
+- [`net\enet_peer_queue_acknowledgement`](../../docs/core_catalog/bindings/net.lm2#L9478)
+- [`net\enet_peer_queue_incoming_command`](../../docs/core_catalog/bindings/net.lm2#L9389)
+- [`net\enet_peer_queue_outgoing_command`](../../docs/core_catalog/bindings/net.lm2#L9373)
 
 [Все группы операторов](../operators.ru.md) · [Сетевые операции](net.ru.md)

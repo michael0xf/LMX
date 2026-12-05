@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/knowledge_extra_libxls.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\sheet](../bindings/document.lm2#L116884).
+Адаптеры: [document\sheet](../bindings/document.lm2#L105313).
 
 Версия: `1.6.4`.
 Записей: **34**; кандидатов вызова: **32**; scalar prototypes: **1**.

@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/netsurf_extra_libwapcaplet.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [text](../bindings/text.lm2#L4664).
+Адаптеры: [text](../bindings/text.lm2#L4245).
 
 Версия: `0.4.3`.
 Записей: **18**; кандидатов вызова: **8**; scalar prototypes: **0**.

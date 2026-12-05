@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/bundles_extra_cute_png.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image](../bindings/image.lm2#L2669).
+Адаптеры: [image](../bindings/image.lm2#L2430).
 
 Версия: `1.06`.
 Записей: **71**; кандидатов вызова: **16**; scalar prototypes: **0**.

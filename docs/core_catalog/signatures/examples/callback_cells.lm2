@@ -1,4 +1,3 @@
-# DRAFT; native lowering is an explicit integration dependency; LMX NOT_RUN.
 # mallocPointerType describes json_malloc_t*, freePointerType json_free_t*
 # in one selected Jansson ABI. These are admitted Type records, not guessed
 # names, raw addresses, typedef-independent casts or new primitive types.

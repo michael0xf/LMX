@@ -12,7 +12,7 @@ Establish an SSH session, verify the remote peer’s key and authenticate the us
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libssh2 | [Help](../../docs/core_catalog/bindings/systems_libssh2.help.lmx) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L35373) | SSH2 connections, remote commands and SCP/SFTP file transfer. |
+| libssh2 | [Help](../../docs/core_catalog/bindings/systems_libssh2.help.lmx) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L31967) | SSH2 connections, remote commands and SCP/SFTP file transfer. |
 
 ## Contents
 
@@ -37,14 +37,14 @@ Settings control subsequent work; a callback connects an event to an application
 | `cbtype`, `callback`, `errcode`, `errmsg` | cbtype selects the callback role. Set_last_error stores errcode and errmsg in the session. |
 | `want_reply`, `interval`, `timeout` | want_reply requests a keepalive reply; interval is seconds between checks. Set_timeout takes milliseconds and 0 disables the timeout. Set_read_timeout takes seconds; a value ≤ 0 selects 60 seconds. |
 
-- [`net\ssh\keepalive_config`](../../docs/core_catalog/bindings/net.lm2#L38426)
-- [`net\ssh\session_banner_set`](../../docs/core_catalog/bindings/net.lm2#L38454)
-- [`net\ssh\session_callback_set`](../../docs/core_catalog/bindings/net.lm2#L38456)
-- [`net\ssh\session_callback_set2`](../../docs/core_catalog/bindings/net.lm2#L38457)
-- [`net\ssh\session_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L38471)
-- [`net\ssh\session_set_last_error`](../../docs/core_catalog/bindings/net.lm2#L38472)
-- [`net\ssh\session_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L38473)
-- [`net\ssh\session_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L38474)
+- [`net\ssh\keepalive_config`](../../docs/core_catalog/bindings/net.lm2#L32243)
+- [`net\ssh\session_banner_set`](../../docs/core_catalog/bindings/net.lm2#L33408)
+- [`net\ssh\session_callback_set`](../../docs/core_catalog/bindings/net.lm2#L32146)
+- [`net\ssh\session_callback_set2`](../../docs/core_catalog/bindings/net.lm2#L32133)
+- [`net\ssh\session_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L32059)
+- [`net\ssh\session_set_last_error`](../../docs/core_catalog/bindings/net.lm2#L32158)
+- [`net\ssh\session_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L32255)
+- [`net\ssh\session_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L32260)
 
 ### Operations on working state
 
@@ -57,17 +57,17 @@ The following methods operate on the selected family’s state and data.
 | `errmsg`, `errmsg_len`, `want_buf` | Last_error returns text and its byte length; want_buf requests an allocated copy instead of the internal pointer. Release the copy with libssh2_free. |
 | `method_type`, `prefs`, `algs` | method_type selects an algorithm category. prefs supplies preferences, methods returns the negotiated algorithm, and supported_algs returns available names through algs. |
 
-- [`net\ssh\keepalive_send`](../../docs/core_catalog/bindings/net.lm2#L38427)
-- [`net\ssh\session_abstract`](../../docs/core_catalog/bindings/net.lm2#L38452)
-- [`net\ssh\session_disconnect_ex`](../../docs/core_catalog/bindings/net.lm2#L38458)
-- [`net\ssh\session_flag`](../../docs/core_catalog/bindings/net.lm2#L38459)
-- [`net\ssh\session_handshake`](../../docs/core_catalog/bindings/net.lm2#L38464)
-- [`net\ssh\session_last_errno`](../../docs/core_catalog/bindings/net.lm2#L38467)
-- [`net\ssh\session_last_error`](../../docs/core_catalog/bindings/net.lm2#L38468)
-- [`net\ssh\session_method_pref`](../../docs/core_catalog/bindings/net.lm2#L38469)
-- [`net\ssh\session_methods`](../../docs/core_catalog/bindings/net.lm2#L38470)
-- [`net\ssh\session_startup`](../../docs/core_catalog/bindings/net.lm2#L38475)
-- [`net\ssh\session_supported_algs`](../../docs/core_catalog/bindings/net.lm2#L38476)
+- [`net\ssh\keepalive_send`](../../docs/core_catalog/bindings/net.lm2#L33464)
+- [`net\ssh\session_abstract`](../../docs/core_catalog/bindings/net.lm2#L33347)
+- [`net\ssh\session_disconnect_ex`](../../docs/core_catalog/bindings/net.lm2#L32196)
+- [`net\ssh\session_flag`](../../docs/core_catalog/bindings/net.lm2#L32105)
+- [`net\ssh\session_handshake`](../../docs/core_catalog/bindings/net.lm2#L32283)
+- [`net\ssh\session_last_errno`](../../docs/core_catalog/bindings/net.lm2#L33382)
+- [`net\ssh\session_last_error`](../../docs/core_catalog/bindings/net.lm2#L32418)
+- [`net\ssh\session_method_pref`](../../docs/core_catalog/bindings/net.lm2#L32182)
+- [`net\ssh\session_methods`](../../docs/core_catalog/bindings/net.lm2#L32081)
+- [`net\ssh\session_startup`](../../docs/core_catalog/bindings/net.lm2#L32092)
+- [`net\ssh\session_supported_algs`](../../docs/core_catalog/bindings/net.lm2#L32170)
 
 ### State and parameter queries
 
@@ -75,10 +75,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 `session` is an existing session; the query returns its banner, blocking mode, or timeout. Get_timeout returns milliseconds; get_read_timeout returns seconds.
 
-- [`net\ssh\session_banner_get`](../../docs/core_catalog/bindings/net.lm2#L38453)
-- [`net\ssh\session_get_blocking`](../../docs/core_catalog/bindings/net.lm2#L38461)
-- [`net\ssh\session_get_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L38462)
-- [`net\ssh\session_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L38463)
+- [`net\ssh\session_banner_get`](../../docs/core_catalog/bindings/net.lm2#L33352)
+- [`net\ssh\session_get_blocking`](../../docs/core_catalog/bindings/net.lm2#L33367)
+- [`net\ssh\session_get_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L33372)
+- [`net\ssh\session_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L33377)
 
 <a id="example-capi_a6a231b558cfc21e"></a>
 #### Example: `net\ssh\session_get_blocking`
@@ -118,7 +118,7 @@ Completion operations close an exchange or release resources owned by an object.
 
 `session` is the SSH session to free; a successful return ends its lifetime.
 
-- [`net\ssh\session_free`](../../docs/core_catalog/bindings/net.lm2#L38460)
+- [`net\ssh\session_free`](../../docs/core_catalog/bindings/net.lm2#L33362)
 
 ### State preparation and reset
 
@@ -129,7 +129,7 @@ Creation and initialization prepare working state; reset returns it to the start
 | `my_alloc`, `my_free`, `my_realloc` | Optional allocation, release, and resizing functions for the new session; NULL selects the default function. |
 | `abstract` | User pointer associated with the session and supplied to its callbacks. |
 
-- [`net\ssh\session_init_ex`](../../docs/core_catalog/bindings/net.lm2#L38466)
+- [`net\ssh\session_init_ex`](../../docs/core_catalog/bindings/net.lm2#L31987)
 
 <a id="purpose-authentication"></a>
 ## Authentication and keys
@@ -151,36 +151,36 @@ The following methods operate on the selected family’s state and data.
 | `filename`, `line`, `len`, `type`, `known`, `buffer`, `buflen`, `outlen`, `comment`, `commentlen` | Readfile/writeline reads or writes records in format type; line/comment have byte lengths. Writeline formats known into buffer of capacity buflen and reports outlen. For session_hostkey, len/type are key-length/type outputs. |
 | `name`, `name_len`, `blob`, `blob_len`, `attrs`, `num_attrs`, `overwrite`, `num_keys`, `pkey_list`, `banner` | Public-key management takes a name, binary data, and num_attrs attributes; overwrite permits replacement. List_fetch returns num_keys records through pkey_list. Userauth_banner returns a greeting through banner. |
 
-- [`net\ssh\agent_connect`](../../docs/core_catalog/bindings/net.lm2#L38378)
-- [`net\ssh\agent_disconnect`](../../docs/core_catalog/bindings/net.lm2#L38379)
-- [`net\ssh\agent_list_identities`](../../docs/core_catalog/bindings/net.lm2#L38384)
-- [`net\ssh\agent_sign`](../../docs/core_catalog/bindings/net.lm2#L38386)
-- [`net\ssh\agent_userauth`](../../docs/core_catalog/bindings/net.lm2#L38387)
-- [`net\ssh\channel_request_auth_agent`](../../docs/core_catalog/bindings/net.lm2#L38408)
-- [`net\ssh\hostkey_hash`](../../docs/core_catalog/bindings/net.lm2#L38424)
-- [`net\ssh\knownhost_add`](../../docs/core_catalog/bindings/net.lm2#L38428)
-- [`net\ssh\knownhost_addc`](../../docs/core_catalog/bindings/net.lm2#L38429)
-- [`net\ssh\knownhost_check`](../../docs/core_catalog/bindings/net.lm2#L38430)
-- [`net\ssh\knownhost_checkp`](../../docs/core_catalog/bindings/net.lm2#L38431)
-- [`net\ssh\knownhost_del`](../../docs/core_catalog/bindings/net.lm2#L38432)
-- [`net\ssh\knownhost_readfile`](../../docs/core_catalog/bindings/net.lm2#L38436)
-- [`net\ssh\knownhost_readline`](../../docs/core_catalog/bindings/net.lm2#L38437)
-- [`net\ssh\knownhost_writefile`](../../docs/core_catalog/bindings/net.lm2#L38438)
-- [`net\ssh\knownhost_writeline`](../../docs/core_catalog/bindings/net.lm2#L38439)
-- [`net\ssh\publickey_add_ex`](../../docs/core_catalog/bindings/net.lm2#L38442)
-- [`net\ssh\publickey_list_fetch`](../../docs/core_catalog/bindings/net.lm2#L38444)
-- [`net\ssh\publickey_remove_ex`](../../docs/core_catalog/bindings/net.lm2#L38446)
-- [`net\ssh\session_hostkey`](../../docs/core_catalog/bindings/net.lm2#L38465)
-- [`net\ssh\userauth_authenticated`](../../docs/core_catalog/bindings/net.lm2#L38505)
-- [`net\ssh\userauth_banner`](../../docs/core_catalog/bindings/net.lm2#L38506)
-- [`net\ssh\userauth_hostbased_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L38507)
-- [`net\ssh\userauth_keyboard_interactive_ex`](../../docs/core_catalog/bindings/net.lm2#L38508)
-- [`net\ssh\userauth_list`](../../docs/core_catalog/bindings/net.lm2#L38509)
-- [`net\ssh\userauth_password_ex`](../../docs/core_catalog/bindings/net.lm2#L38510)
-- [`net\ssh\userauth_publickey`](../../docs/core_catalog/bindings/net.lm2#L38511)
-- [`net\ssh\userauth_publickey_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L38512)
-- [`net\ssh\userauth_publickey_frommemory`](../../docs/core_catalog/bindings/net.lm2#L38513)
-- [`net\ssh\userauth_publickey_sk`](../../docs/core_catalog/bindings/net.lm2#L38514)
+- [`net\ssh\agent_connect`](../../docs/core_catalog/bindings/net.lm2#L33066)
+- [`net\ssh\agent_disconnect`](../../docs/core_catalog/bindings/net.lm2#L33071)
+- [`net\ssh\agent_list_identities`](../../docs/core_catalog/bindings/net.lm2#L33086)
+- [`net\ssh\agent_sign`](../../docs/core_catalog/bindings/net.lm2#L32512)
+- [`net\ssh\agent_userauth`](../../docs/core_catalog/bindings/net.lm2#L33121)
+- [`net\ssh\channel_request_auth_agent`](../../docs/core_catalog/bindings/net.lm2#L33151)
+- [`net\ssh\hostkey_hash`](../../docs/core_catalog/bindings/net.lm2#L32070)
+- [`net\ssh\knownhost_add`](../../docs/core_catalog/bindings/net.lm2#L32564)
+- [`net\ssh\knownhost_addc`](../../docs/core_catalog/bindings/net.lm2#L32531)
+- [`net\ssh\knownhost_check`](../../docs/core_catalog/bindings/net.lm2#L32547)
+- [`net\ssh\knownhost_checkp`](../../docs/core_catalog/bindings/net.lm2#L32346)
+- [`net\ssh\knownhost_del`](../../docs/core_catalog/bindings/net.lm2#L33262)
+- [`net\ssh\knownhost_readfile`](../../docs/core_catalog/bindings/net.lm2#L32308)
+- [`net\ssh\knownhost_readline`](../../docs/core_catalog/bindings/net.lm2#L32615)
+- [`net\ssh\knownhost_writefile`](../../docs/core_catalog/bindings/net.lm2#L32313)
+- [`net\ssh\knownhost_writeline`](../../docs/core_catalog/bindings/net.lm2#L32463)
+- [`net\ssh\publickey_add_ex`](../../docs/core_catalog/bindings/net.lm2#L32748)
+- [`net\ssh\publickey_list_fetch`](../../docs/core_catalog/bindings/net.lm2#L33311)
+- [`net\ssh\publickey_remove_ex`](../../docs/core_catalog/bindings/net.lm2#L32730)
+- [`net\ssh\session_hostkey`](../../docs/core_catalog/bindings/net.lm2#L33425)
+- [`net\ssh\userauth_authenticated`](../../docs/core_catalog/bindings/net.lm2#L33392)
+- [`net\ssh\userauth_banner`](../../docs/core_catalog/bindings/net.lm2#L33413)
+- [`net\ssh\userauth_hostbased_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L32960)
+- [`net\ssh\userauth_keyboard_interactive_ex`](../../docs/core_catalog/bindings/net.lm2#L32863)
+- [`net\ssh\userauth_list`](../../docs/core_catalog/bindings/net.lm2#L32761)
+- [`net\ssh\userauth_password_ex`](../../docs/core_catalog/bindings/net.lm2#L32830)
+- [`net\ssh\userauth_publickey`](../../docs/core_catalog/bindings/net.lm2#L32479)
+- [`net\ssh\userauth_publickey_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L32879)
+- [`net\ssh\userauth_publickey_frommemory`](../../docs/core_catalog/bindings/net.lm2#L32683)
+- [`net\ssh\userauth_publickey_sk`](../../docs/core_catalog/bindings/net.lm2#L32635)
 
 ### Completion and release
 
@@ -191,10 +191,10 @@ Completion operations close an exchange or release resources owned by an object.
 | `agent`, `hosts` | Agent object or known-host collection released by the corresponding free function. |
 | `pkey`, `pkey_list` | List_free releases pkey_list obtained from subsystem pkey; shutdown closes the subsystem itself. |
 
-- [`net\ssh\agent_free`](../../docs/core_catalog/bindings/net.lm2#L38380)
-- [`net\ssh\knownhost_free`](../../docs/core_catalog/bindings/net.lm2#L38433)
-- [`net\ssh\publickey_list_free`](../../docs/core_catalog/bindings/net.lm2#L38445)
-- [`net\ssh\publickey_shutdown`](../../docs/core_catalog/bindings/net.lm2#L38447)
+- [`net\ssh\agent_free`](../../docs/core_catalog/bindings/net.lm2#L33076)
+- [`net\ssh\knownhost_free`](../../docs/core_catalog/bindings/net.lm2#L33251)
+- [`net\ssh\publickey_list_free`](../../docs/core_catalog/bindings/net.lm2#L33322)
+- [`net\ssh\publickey_shutdown`](../../docs/core_catalog/bindings/net.lm2#L33299)
 
 ### State and parameter queries
 
@@ -205,9 +205,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `agent`, `hosts` | Agent object or known-host collection to enumerate; get_identity_path returns the agent socket path. |
 | `prev`, `store` | prev is the previous record, or NULL to start enumeration; store receives the next record. |
 
-- [`net\ssh\agent_get_identity`](../../docs/core_catalog/bindings/net.lm2#L38381)
-- [`net\ssh\agent_get_identity_path`](../../docs/core_catalog/bindings/net.lm2#L38382)
-- [`net\ssh\knownhost_get`](../../docs/core_catalog/bindings/net.lm2#L38434)
+- [`net\ssh\agent_get_identity`](../../docs/core_catalog/bindings/net.lm2#L33109)
+- [`net\ssh\agent_get_identity_path`](../../docs/core_catalog/bindings/net.lm2#L33081)
+- [`net\ssh\knownhost_get`](../../docs/core_catalog/bindings/net.lm2#L33274)
 
 ### State preparation and reset
 
@@ -215,9 +215,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `session` is the session associated with the new agent, known-host collection, or public-key subsystem.
 
-- [`net\ssh\agent_init`](../../docs/core_catalog/bindings/net.lm2#L38383)
-- [`net\ssh\knownhost_init`](../../docs/core_catalog/bindings/net.lm2#L38435)
-- [`net\ssh\publickey_init`](../../docs/core_catalog/bindings/net.lm2#L38443)
+- [`net\ssh\agent_init`](../../docs/core_catalog/bindings/net.lm2#L33332)
+- [`net\ssh\knownhost_init`](../../docs/core_catalog/bindings/net.lm2#L33337)
+- [`net\ssh\publickey_init`](../../docs/core_catalog/bindings/net.lm2#L33342)
 
 ### Settings and callbacks
 
@@ -225,7 +225,7 @@ Settings control subsequent work; a callback connects an event to an application
 
 `agent` is the agent object; `path` supplies its socket path for the subsequent connection.
 
-- [`net\ssh\agent_set_identity_path`](../../docs/core_catalog/bindings/net.lm2#L38385)
+- [`net\ssh\agent_set_identity_path`](../../docs/core_catalog/bindings/net.lm2#L33097)
 
 <a id="purpose-channels"></a>
 ## Channels and commands
@@ -238,9 +238,9 @@ Completion operations close an exchange or release resources owned by an object.
 
 `channel` is the channel: close starts closing it, wait_closed waits for completion, and free releases the channel object.
 
-- [`net\ssh\channel_close`](../../docs/core_catalog/bindings/net.lm2#L38390)
-- [`net\ssh\channel_free`](../../docs/core_catalog/bindings/net.lm2#L38398)
-- [`net\ssh\channel_wait_closed`](../../docs/core_catalog/bindings/net.lm2#L38415)
+- [`net\ssh\channel_close`](../../docs/core_catalog/bindings/net.lm2#L33131)
+- [`net\ssh\channel_free`](../../docs/core_catalog/bindings/net.lm2#L33141)
+- [`net\ssh\channel_wait_closed`](../../docs/core_catalog/bindings/net.lm2#L33161)
 
 ### Operations on working state
 
@@ -256,29 +256,29 @@ The following methods operate on the selected family’s state and data.
 | `term`, `term_len`, `modes`, `modes_len`, `width`, `height`, `width_px`, `height_px` | PTY takes a terminal name and encoded modes with byte lengths; width/height are columns/rows and width_px/height_px are pixels. |
 | `signame`, `signame_len`, `single_connection`, `auth_proto`, `auth_cookie`, `screen_number` | signame identifies the signal to send. For X11, single_connection limits connections, auth_proto/auth_cookie supplies authentication, and screen_number selects the screen. |
 
-- [`net\ssh\channel_direct_streamlocal_ex`](../../docs/core_catalog/bindings/net.lm2#L38391)
-- [`net\ssh\channel_direct_tcpip_ex`](../../docs/core_catalog/bindings/net.lm2#L38392)
-- [`net\ssh\channel_eof`](../../docs/core_catalog/bindings/net.lm2#L38393)
-- [`net\ssh\channel_flush_ex`](../../docs/core_catalog/bindings/net.lm2#L38394)
-- [`net\ssh\channel_forward_accept`](../../docs/core_catalog/bindings/net.lm2#L38395)
-- [`net\ssh\channel_forward_cancel`](../../docs/core_catalog/bindings/net.lm2#L38396)
-- [`net\ssh\channel_forward_listen_ex`](../../docs/core_catalog/bindings/net.lm2#L38397)
-- [`net\ssh\channel_handle_extended_data`](../../docs/core_catalog/bindings/net.lm2#L38401)
-- [`net\ssh\channel_handle_extended_data2`](../../docs/core_catalog/bindings/net.lm2#L38402)
-- [`net\ssh\channel_open_ex`](../../docs/core_catalog/bindings/net.lm2#L38403)
-- [`net\ssh\channel_process_startup`](../../docs/core_catalog/bindings/net.lm2#L38404)
-- [`net\ssh\channel_read_ex`](../../docs/core_catalog/bindings/net.lm2#L38405)
-- [`net\ssh\channel_receive_window_adjust`](../../docs/core_catalog/bindings/net.lm2#L38406)
-- [`net\ssh\channel_receive_window_adjust2`](../../docs/core_catalog/bindings/net.lm2#L38407)
-- [`net\ssh\channel_request_pty_ex`](../../docs/core_catalog/bindings/net.lm2#L38409)
-- [`net\ssh\channel_send_eof`](../../docs/core_catalog/bindings/net.lm2#L38411)
-- [`net\ssh\channel_signal_ex`](../../docs/core_catalog/bindings/net.lm2#L38414)
-- [`net\ssh\channel_wait_eof`](../../docs/core_catalog/bindings/net.lm2#L38416)
-- [`net\ssh\channel_window_read_ex`](../../docs/core_catalog/bindings/net.lm2#L38417)
-- [`net\ssh\channel_window_write_ex`](../../docs/core_catalog/bindings/net.lm2#L38418)
-- [`net\ssh\channel_write_ex`](../../docs/core_catalog/bindings/net.lm2#L38419)
-- [`net\ssh\channel_x11_req_ex`](../../docs/core_catalog/bindings/net.lm2#L38420)
-- [`net\ssh\poll_channel_read`](../../docs/core_catalog/bindings/net.lm2#L38441)
+- [`net\ssh\channel_direct_streamlocal_ex`](../../docs/core_catalog/bindings/net.lm2#L32431)
+- [`net\ssh\channel_direct_tcpip_ex`](../../docs/core_catalog/bindings/net.lm2#L32375)
+- [`net\ssh\channel_eof`](../../docs/core_catalog/bindings/net.lm2#L33136)
+- [`net\ssh\channel_flush_ex`](../../docs/core_catalog/bindings/net.lm2#L32037)
+- [`net\ssh\channel_forward_accept`](../../docs/core_catalog/bindings/net.lm2#L33284)
+- [`net\ssh\channel_forward_cancel`](../../docs/core_catalog/bindings/net.lm2#L33289)
+- [`net\ssh\channel_forward_listen_ex`](../../docs/core_catalog/bindings/net.lm2#L32361)
+- [`net\ssh\channel_handle_extended_data`](../../docs/core_catalog/bindings/net.lm2#L32021)
+- [`net\ssh\channel_handle_extended_data2`](../../docs/core_catalog/bindings/net.lm2#L32026)
+- [`net\ssh\channel_open_ex`](../../docs/core_catalog/bindings/net.lm2#L32977)
+- [`net\ssh\channel_process_startup`](../../docs/core_catalog/bindings/net.lm2#L32910)
+- [`net\ssh\channel_read_ex`](../../docs/core_catalog/bindings/net.lm2#L32225)
+- [`net\ssh\channel_receive_window_adjust`](../../docs/core_catalog/bindings/net.lm2#L33018)
+- [`net\ssh\channel_receive_window_adjust2`](../../docs/core_catalog/bindings/net.lm2#L33032)
+- [`net\ssh\channel_request_pty_ex`](../../docs/core_catalog/bindings/net.lm2#L32849)
+- [`net\ssh\channel_send_eof`](../../docs/core_catalog/bindings/net.lm2#L33156)
+- [`net\ssh\channel_signal_ex`](../../docs/core_catalog/bindings/net.lm2#L32577)
+- [`net\ssh\channel_wait_eof`](../../docs/core_catalog/bindings/net.lm2#L33166)
+- [`net\ssh\channel_window_read_ex`](../../docs/core_catalog/bindings/net.lm2#L33194)
+- [`net\ssh\channel_window_write_ex`](../../docs/core_catalog/bindings/net.lm2#L33205)
+- [`net\ssh\channel_write_ex`](../../docs/core_catalog/bindings/net.lm2#L32230)
+- [`net\ssh\channel_x11_req_ex`](../../docs/core_catalog/bindings/net.lm2#L32211)
+- [`net\ssh\poll_channel_read`](../../docs/core_catalog/bindings/net.lm2#L32010)
 
 ### State and parameter queries
 
@@ -290,10 +290,10 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `exitsignal`, `exitsignal_len`, `errmsg`, `errmsg_len`, `langtag`, `langtag_len` | Outputs receive the exit signal, error description, and language with separate byte lengths. |
 | `width`, `height`, `width_px`, `height_px` | Request_pty_size changes terminal dimensions: columns/rows and optional pixel dimensions. |
 
-- [`net\ssh\channel_get_exit_signal`](../../docs/core_catalog/bindings/net.lm2#L38399)
-- [`net\ssh\channel_get_exit_status`](../../docs/core_catalog/bindings/net.lm2#L38400)
-- [`net\ssh\channel_request_pty_size_ex`](../../docs/core_catalog/bindings/net.lm2#L38410)
-- [`net\ssh\sftp_get_channel`](../../docs/core_catalog/bindings/net.lm2#L38481)
+- [`net\ssh\channel_get_exit_signal`](../../docs/core_catalog/bindings/net.lm2#L33182)
+- [`net\ssh\channel_get_exit_status`](../../docs/core_catalog/bindings/net.lm2#L33146)
+- [`net\ssh\channel_request_pty_size_ex`](../../docs/core_catalog/bindings/net.lm2#L32120)
+- [`net\ssh\sftp_get_channel`](../../docs/core_catalog/bindings/net.lm2#L33474)
 
 ### Settings and callbacks
 
@@ -304,8 +304,8 @@ Settings control subsequent work; a callback connects an event to an application
 | `channel`, `blocking` | Channel and blocking-mode flag; the mode is associated with the session containing the channel. |
 | `varname`, `varname_len`, `value`, `value_len` | Remote-process environment variable name and value, each with its byte length. |
 
-- [`net\ssh\channel_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L38412)
-- [`net\ssh\channel_setenv_ex`](../../docs/core_catalog/bindings/net.lm2#L38413)
+- [`net\ssh\channel_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L31999)
+- [`net\ssh\channel_setenv_ex`](../../docs/core_catalog/bindings/net.lm2#L32924)
 
 <a id="purpose-files"></a>
 ## File transfer
@@ -325,32 +325,32 @@ The following methods operate on the selected family’s state and data.
 | `buffer`, `buffer_maxlen`, `count`, `longentry`, `longentry_maxlen`, `offset` | Read/readdir fills buffer with buffer_maxlen capacity; write reads count bytes. Readdir can return a long listing entry in longentry. Seek sets absolute byte offset offset. |
 | `target`, `target_len`, `link_type` | link_type selects link creation, reading, or path resolution; target is an input path when creating or an output buffer of target_len capacity when reading. |
 
-- [`net\ssh\scp_recv`](../../docs/core_catalog/bindings/net.lm2#L38448)
-- [`net\ssh\scp_recv2`](../../docs/core_catalog/bindings/net.lm2#L38449)
-- [`net\ssh\scp_send64`](../../docs/core_catalog/bindings/net.lm2#L38450)
-- [`net\ssh\scp_send_ex`](../../docs/core_catalog/bindings/net.lm2#L38451)
-- [`net\ssh\session_block_directions`](../../docs/core_catalog/bindings/net.lm2#L38455)
-- [`net\ssh\sftp_fstat_ex`](../../docs/core_catalog/bindings/net.lm2#L38478)
-- [`net\ssh\sftp_fstatvfs`](../../docs/core_catalog/bindings/net.lm2#L38479)
-- [`net\ssh\sftp_fsync`](../../docs/core_catalog/bindings/net.lm2#L38480)
-- [`net\ssh\sftp_last_error`](../../docs/core_catalog/bindings/net.lm2#L38483)
-- [`net\ssh\sftp_mkdir_ex`](../../docs/core_catalog/bindings/net.lm2#L38484)
-- [`net\ssh\sftp_open_ex`](../../docs/core_catalog/bindings/net.lm2#L38485)
-- [`net\ssh\sftp_open_ex_r`](../../docs/core_catalog/bindings/net.lm2#L38486)
-- [`net\ssh\sftp_posix_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L38487)
-- [`net\ssh\sftp_read`](../../docs/core_catalog/bindings/net.lm2#L38488)
-- [`net\ssh\sftp_readdir_ex`](../../docs/core_catalog/bindings/net.lm2#L38489)
-- [`net\ssh\sftp_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L38490)
-- [`net\ssh\sftp_rmdir_ex`](../../docs/core_catalog/bindings/net.lm2#L38491)
-- [`net\ssh\sftp_seek`](../../docs/core_catalog/bindings/net.lm2#L38492)
-- [`net\ssh\sftp_seek64`](../../docs/core_catalog/bindings/net.lm2#L38493)
-- [`net\ssh\sftp_stat_ex`](../../docs/core_catalog/bindings/net.lm2#L38495)
-- [`net\ssh\sftp_statvfs`](../../docs/core_catalog/bindings/net.lm2#L38496)
-- [`net\ssh\sftp_symlink_ex`](../../docs/core_catalog/bindings/net.lm2#L38497)
-- [`net\ssh\sftp_tell`](../../docs/core_catalog/bindings/net.lm2#L38498)
-- [`net\ssh\sftp_tell64`](../../docs/core_catalog/bindings/net.lm2#L38499)
-- [`net\ssh\sftp_unlink_ex`](../../docs/core_catalog/bindings/net.lm2#L38500)
-- [`net\ssh\sftp_write`](../../docs/core_catalog/bindings/net.lm2#L38501)
+- [`net\ssh\scp_recv`](../../docs/core_catalog/bindings/net.lm2#L33437)
+- [`net\ssh\scp_recv2`](../../docs/core_catalog/bindings/net.lm2#L33442)
+- [`net\ssh\scp_send64`](../../docs/core_catalog/bindings/net.lm2#L32329)
+- [`net\ssh\scp_send_ex`](../../docs/core_catalog/bindings/net.lm2#L32391)
+- [`net\ssh\session_block_directions`](../../docs/core_catalog/bindings/net.lm2#L33357)
+- [`net\ssh\sftp_fstat_ex`](../../docs/core_catalog/bindings/net.lm2#L32296)
+- [`net\ssh\sftp_fstatvfs`](../../docs/core_catalog/bindings/net.lm2#L33241)
+- [`net\ssh\sftp_fsync`](../../docs/core_catalog/bindings/net.lm2#L33220)
+- [`net\ssh\sftp_last_error`](../../docs/core_catalog/bindings/net.lm2#L33479)
+- [`net\ssh\sftp_mkdir_ex`](../../docs/core_catalog/bindings/net.lm2#L32814)
+- [`net\ssh\sftp_open_ex`](../../docs/core_catalog/bindings/net.lm2#L32993)
+- [`net\ssh\sftp_open_ex_r`](../../docs/core_catalog/bindings/net.lm2#L32715)
+- [`net\ssh\sftp_posix_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L32698)
+- [`net\ssh\sftp_read`](../../docs/core_catalog/bindings/net.lm2#L32589)
+- [`net\ssh\sftp_readdir_ex`](../../docs/core_catalog/bindings/net.lm2#L32665)
+- [`net\ssh\sftp_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L32940)
+- [`net\ssh\sftp_rmdir_ex`](../../docs/core_catalog/bindings/net.lm2#L32785)
+- [`net\ssh\sftp_seek`](../../docs/core_catalog/bindings/net.lm2#L33005)
+- [`net\ssh\sftp_seek64`](../../docs/core_catalog/bindings/net.lm2#L32272)
+- [`net\ssh\sftp_stat_ex`](../../docs/core_catalog/bindings/net.lm2#L32800)
+- [`net\ssh\sftp_statvfs`](../../docs/core_catalog/bindings/net.lm2#L32649)
+- [`net\ssh\sftp_symlink_ex`](../../docs/core_catalog/bindings/net.lm2#L32895)
+- [`net\ssh\sftp_tell`](../../docs/core_catalog/bindings/net.lm2#L33225)
+- [`net\ssh\sftp_tell64`](../../docs/core_catalog/bindings/net.lm2#L33230)
+- [`net\ssh\sftp_unlink_ex`](../../docs/core_catalog/bindings/net.lm2#L32773)
+- [`net\ssh\sftp_write`](../../docs/core_catalog/bindings/net.lm2#L32601)
 
 ### Completion and release
 
@@ -358,8 +358,8 @@ Completion operations close an exchange or release resources owned by an object.
 
 `handle` is the file/directory to close; `sftp` is the file-transfer subsystem to shut down.
 
-- [`net\ssh\sftp_close_handle`](../../docs/core_catalog/bindings/net.lm2#L38477)
-- [`net\ssh\sftp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L38494)
+- [`net\ssh\sftp_close_handle`](../../docs/core_catalog/bindings/net.lm2#L33215)
+- [`net\ssh\sftp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L33484)
 
 ### State preparation and reset
 
@@ -367,7 +367,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `session` is the established SSH session in which the SFTP subsystem is created.
 
-- [`net\ssh\sftp_init`](../../docs/core_catalog/bindings/net.lm2#L38482)
+- [`net\ssh\sftp_init`](../../docs/core_catalog/bindings/net.lm2#L33387)
 
 <a id="purpose-resources"></a>
 ## Configuration, resources and diagnostics
@@ -382,16 +382,16 @@ Settings determine operating mode; error codes and text describe session-operati
 | `data`, `data_len`, `sig`, `sig_len`, `abstract` | Security-key signing reads data_len bytes from data, uses abstract state, and returns the signature and length through sig/sig_len. |
 | `bitmask`, `context`, `callback` | bitmask selects trace categories; callback receives messages and user context. |
 
-- [`net\ssh\banner_set`](../../docs/core_catalog/bindings/net.lm2#L38388)
-- [`net\ssh\base64_decode`](../../docs/core_catalog/bindings/net.lm2#L38389)
-- [`net\ssh\crypto_engine`](../../docs/core_catalog/bindings/net.lm2#L38421)
-- [`net\ssh\exit`](../../docs/core_catalog/bindings/net.lm2#L38422)
-- [`net\ssh\free`](../../docs/core_catalog/bindings/net.lm2#L38423)
-- [`net\ssh\init`](../../docs/core_catalog/bindings/net.lm2#L38425)
-- [`net\ssh\poll`](../../docs/core_catalog/bindings/net.lm2#L38440)
-- [`net\ssh\sign_sk`](../../docs/core_catalog/bindings/net.lm2#L38502)
-- [`net\ssh\trace`](../../docs/core_catalog/bindings/net.lm2#L38503)
-- [`net\ssh\trace_sethandler`](../../docs/core_catalog/bindings/net.lm2#L38504)
-- [`net\ssh\version`](../../docs/core_catalog/bindings/net.lm2#L38515)
+- [`net\ssh\banner_set`](../../docs/core_catalog/bindings/net.lm2#L33403)
+- [`net\ssh\base64_decode`](../../docs/core_catalog/bindings/net.lm2#L32494)
+- [`net\ssh\crypto_engine`](../../docs/core_catalog/bindings/net.lm2#L33055)
+- [`net\ssh\exit`](../../docs/core_catalog/bindings/net.lm2#L33499)
+- [`net\ssh\free`](../../docs/core_catalog/bindings/net.lm2#L33453)
+- [`net\ssh\init`](../../docs/core_catalog/bindings/net.lm2#L33494)
+- [`net\ssh\poll`](../../docs/core_catalog/bindings/net.lm2#L33045)
+- [`net\ssh\sign_sk`](../../docs/core_catalog/bindings/net.lm2#L32447)
+- [`net\ssh\trace`](../../docs/core_catalog/bindings/net.lm2#L32048)
+- [`net\ssh\trace_sethandler`](../../docs/core_catalog/bindings/net.lm2#L32404)
+- [`net\ssh\version`](../../docs/core_catalog/bindings/net.lm2#L31973)
 
 [All operator groups](../operators.en.md)

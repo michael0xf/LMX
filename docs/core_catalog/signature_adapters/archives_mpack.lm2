@@ -1,6 +1,3 @@
-# Typed LMX callback adapters; identical complete DATA is shared.
-# Native registration requires the admitted provider; this is not a C trampoline.
-
 C99CallbackAdapters_archives_mpack:
     Callbacks:
         mpack_print_callback_t:

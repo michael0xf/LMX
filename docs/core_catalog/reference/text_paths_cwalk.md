@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/text_paths_cwalk.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [os\path](../bindings/os.lm2#L7367).
+Адаптеры: [os\path](../bindings/os.lm2#L6665).
 
 Версия: `1.2.9`.
 Записей: **26**; кандидатов вызова: **26**; scalar prototypes: **0**.

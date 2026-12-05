@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/archives_nanopb.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\binary](../bindings/document.lm2#L10994).
+Адаптеры: [document\binary](../bindings/document.lm2#L9791).
 
 Версия: `nanopb-0.4.9.3`.
 Записей: **212**; кандидатов вызова: **39**; scalar prototypes: **0**.

@@ -16,7 +16,6 @@ MatrixBackendCall:
         @BridgeData\CallResult: result selected(request := prepared\request)
         return: activePort\finish(prepared := prepared; result := result)
 
-# The following named facade has no native algorithm or success stub.
 # The caller supplies a managed request for the exact catalogue entry.
 MatrixNativePrepared:
     @BridgeData\CallRequest: request

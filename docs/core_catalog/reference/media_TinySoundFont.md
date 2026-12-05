@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/media_TinySoundFont.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [audio](../bindings/audio.lm2#L7).
+Адаптеры: [audio](../bindings/audio.lm2#L4).
 
 Версия: `header v0.9; pinned commit`.
 Записей: **109**; кандидатов вызова: **51**; scalar prototypes: **0**.

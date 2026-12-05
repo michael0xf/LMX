@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/bundles_extra_cute_tiled.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\map](../bindings/document.lm2#L79591).
+Адаптеры: [document\map](../bindings/document.lm2#L71915).
 
 Версия: `1.06`.
 Записей: **97**; кандидатов вызова: **9**; scalar prototypes: **1**.

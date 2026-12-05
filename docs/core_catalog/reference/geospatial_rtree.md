@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/geospatial_rtree.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [geo](../bindings/geo.lm2#L5005).
+Адаптеры: [geo](../bindings/geo.lm2#L4520).
 
 Версия: `0.6.1`.
 Записей: **14**; кандидатов вызова: **14**; scalar prototypes: **0**.

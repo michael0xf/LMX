@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/systems_libvterm.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [ui\terminal](../bindings/ui.lm2#L15359).
+Адаптеры: [ui\terminal](../bindings/ui.lm2#L13840).
 
 Версия: `v0.3.3`.
 Записей: **111**; кандидатов вызова: **71**; scalar prototypes: **1**.

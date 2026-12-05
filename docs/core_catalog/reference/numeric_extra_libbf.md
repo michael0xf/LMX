@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/numeric_extra_libbf.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [number\real](../bindings/number.lm2#L21537).
+Адаптеры: [number\real](../bindings/number.lm2#L19171).
 
 Версия: `2025-06-03`.
 Записей: **162**; кандидатов вызова: **151**; scalar prototypes: **5**.

@@ -1,6 +1,6 @@
 # Lingvamyxa — current specification and examples
 
-**3 December 2026.** An untyped `[]` uses one C byte per element. A visible Structure under `const:` keeps its physical parent for calls. The revised books also cover the harvest separator, names by address and moving a field. [Grammar](LMX_grammar.en.md) · [Semantics](LMX_semantics.en.md) · [Worked call examples](LMX_semantics_guide.en.md#data-name-and-explicit-path) · [Author's notes](../../LMX_blog/2026-12-03-grammar-graph-methods.md)
+**3 December 2026.** An untyped `[]` uses one C byte per element. A visible Structure under `const:` keeps its physical parent for calls. The revised books also cover the harvest separator, names by address and moving a field. [Grammar](LMX_grammar.en.md) · [Semantics](LMX_semantics.en.md) · [Worked call examples](LMX_semantics_guide.en.md#data-name-and-explicit-path)
 
 **Archive v5 review — 2 December 2026:** [drafts, test migration, shared Array descriptors, matrix operations and verification scope](REVISION_2026-12-02_DRAFT_REVIEW_V5.md). The platform-dependent graph address-slot size is `LMX_POINTER_SIZE`, defined as `sizeof(TypeRef)` in the C projection; `size_t` remains the size/length type.
 

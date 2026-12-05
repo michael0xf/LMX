@@ -10,11 +10,11 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| CMP | [Справка](../../docs/core_catalog/bindings/archives_cmp.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L542) | Чтение и запись MessagePack через функции ввода-вывода, переданные вызывающим кодом. |
-| MPack | [Справка](../../docs/core_catalog/bindings/archives_mpack.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L3549) | Чтение и запись MessagePack, теги и деревья. |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L417) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
-| QCBOR | [Справка](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L11788) | Кодирование и декодирование CBOR с поддержкой семантических тегов. |
-| TinyCBOR | [Справка](../../docs/core_catalog/bindings/storage_extra_tinycbor.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L20812) | Компактный кодер и декодер CBOR с буферами вызывающего и явными результатами ошибок. |
+| CMP | [Справка](../../docs/core_catalog/bindings/archives_cmp.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L479) | Чтение и запись MessagePack через функции ввода-вывода, переданные вызывающим кодом. |
+| MPack | [Справка](../../docs/core_catalog/bindings/archives_mpack.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L3146) | Чтение и запись MessagePack, теги и деревья. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L366) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| QCBOR | [Справка](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L10507) | Кодирование и декодирование CBOR с поддержкой семантических тегов. |
+| TinyCBOR | [Справка](../../docs/core_catalog/bindings/storage_extra_tinycbor.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L18650) | Компактный кодер и декодер CBOR с буферами вызывающего и явными результатами ошибок. |
 
 <a id="purpose-read"></a>
 ## Декодирование и чтение
@@ -32,105 +32,105 @@
 | `uTagRequirement`, `uConvertTypes`, `max_count`, `count`, `min_count` | Ограничения значения или числа элементов, допустимые численные преобразования и требования к семантическому тегу CBOR. |
 | `size` | Место для прочитанных байтов и его ёмкость. Byte/string-операции считают байты; array/map count считает элементы или пары по формату. |
 
-- [`document\binary\QCBORDecode_EnterArray`](../../docs/core_catalog/bindings/document.lm2#L22461) — Войти в массив для декодирования в режиме с ограничением границ.
-- [`document\binary\QCBORDecode_EnterArrayFromMapN`](../../docs/core_catalog/bindings/document.lm2#L22462)
-- [`document\binary\QCBORDecode_EnterArrayFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22463)
-- [`document\binary\QCBORDecode_EnterBstrWrapped`](../../docs/core_catalog/bindings/document.lm2#L22464) — Декодировать CBOR внутри строки байтов.
-- [`document\binary\QCBORDecode_EnterBstrWrappedFromMapN`](../../docs/core_catalog/bindings/document.lm2#L22465)
-- [`document\binary\QCBORDecode_EnterBstrWrappedFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22466)
-- [`document\binary\QCBORDecode_EnterMap`](../../docs/core_catalog/bindings/document.lm2#L22467) — Войти в словарь для декодирования и поиска.
-- [`document\binary\QCBORDecode_EnterMapFromMapN`](../../docs/core_catalog/bindings/document.lm2#L22468)
-- [`document\binary\QCBORDecode_EnterMapFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22469)
-- [`document\binary\QCBORDecode_ExitArray`](../../docs/core_catalog/bindings/document.lm2#L22470) — Выйти из ранее открытого для декодирования массива.
-- [`document\binary\QCBORDecode_ExitBstrWrapped`](../../docs/core_catalog/bindings/document.lm2#L22471) — Выйти из ранее открытого CBOR, обёрнутого в строку байтов.
-- [`document\binary\QCBORDecode_ExitMap`](../../docs/core_catalog/bindings/document.lm2#L22472) — Выйти из ранее открытого для декодирования словаря.
-- [`document\binary\QCBORDecode_GetArrayFromMapN`](../../docs/core_catalog/bindings/document.lm2#L22476)
-- [`document\binary\QCBORDecode_GetArrayFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22477)
-- [`document\binary\QCBORDecode_GetB64InMapN`](../../docs/core_catalog/bindings/document.lm2#L22479)
-- [`document\binary\QCBORDecode_GetB64InMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22480)
-- [`document\binary\QCBORDecode_GetB64URLInMapN`](../../docs/core_catalog/bindings/document.lm2#L22482)
-- [`document\binary\QCBORDecode_GetB64URLInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22483)
-- [`document\binary\QCBORDecode_GetBigFloatBigInMapN`](../../docs/core_catalog/bindings/document.lm2#L22486)
-- [`document\binary\QCBORDecode_GetBigFloatBigInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22487)
-- [`document\binary\QCBORDecode_GetBigFloatInMapN`](../../docs/core_catalog/bindings/document.lm2#L22488)
-- [`document\binary\QCBORDecode_GetBigFloatInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22489)
-- [`document\binary\QCBORDecode_GetBignumInMapN`](../../docs/core_catalog/bindings/document.lm2#L22491)
-- [`document\binary\QCBORDecode_GetBignumInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22492)
-- [`document\binary\QCBORDecode_GetBinaryUUIDInMapN`](../../docs/core_catalog/bindings/document.lm2#L22494)
-- [`document\binary\QCBORDecode_GetBinaryUUIDInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22495)
-- [`document\binary\QCBORDecode_GetBoolInMapN`](../../docs/core_catalog/bindings/document.lm2#L22497)
-- [`document\binary\QCBORDecode_GetBoolInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22498)
-- [`document\binary\QCBORDecode_GetByteStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L22500)
-- [`document\binary\QCBORDecode_GetByteStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22501)
-- [`document\binary\QCBORDecode_GetDateStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L22503)
-- [`document\binary\QCBORDecode_GetDateStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22504)
-- [`document\binary\QCBORDecode_GetDaysStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L22506)
-- [`document\binary\QCBORDecode_GetDaysStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22507)
-- [`document\binary\QCBORDecode_GetDecimalFractionBigInMapN`](../../docs/core_catalog/bindings/document.lm2#L22510)
-- [`document\binary\QCBORDecode_GetDecimalFractionBigInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22511)
-- [`document\binary\QCBORDecode_GetDecimalFractionInMapN`](../../docs/core_catalog/bindings/document.lm2#L22512)
-- [`document\binary\QCBORDecode_GetDecimalFractionInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22513)
-- [`document\binary\QCBORDecode_GetDoubleConvertAllInMapN`](../../docs/core_catalog/bindings/document.lm2#L22517)
-- [`document\binary\QCBORDecode_GetDoubleConvertAllInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22518)
-- [`document\binary\QCBORDecode_GetDoubleConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L22519)
-- [`document\binary\QCBORDecode_GetDoubleConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22520)
-- [`document\binary\QCBORDecode_GetDoubleInMapN`](../../docs/core_catalog/bindings/document.lm2#L22521)
-- [`document\binary\QCBORDecode_GetDoubleInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22522)
-- [`document\binary\QCBORDecode_GetEpochDateInMapN`](../../docs/core_catalog/bindings/document.lm2#L22524)
-- [`document\binary\QCBORDecode_GetEpochDateInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22525)
-- [`document\binary\QCBORDecode_GetEpochDaysInMapN`](../../docs/core_catalog/bindings/document.lm2#L22527)
-- [`document\binary\QCBORDecode_GetEpochDaysInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22528)
-- [`document\binary\QCBORDecode_GetInt64ConvertAllInMapN`](../../docs/core_catalog/bindings/document.lm2#L22533)
-- [`document\binary\QCBORDecode_GetInt64ConvertAllInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22534)
-- [`document\binary\QCBORDecode_GetInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L22535)
-- [`document\binary\QCBORDecode_GetInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22536)
-- [`document\binary\QCBORDecode_GetInt64InMapN`](../../docs/core_catalog/bindings/document.lm2#L22537)
-- [`document\binary\QCBORDecode_GetInt64InMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22538)
-- [`document\binary\QCBORDecode_GetItemInMapN`](../../docs/core_catalog/bindings/document.lm2#L22539) — Получить элемент словаря по метке и типу.
-- [`document\binary\QCBORDecode_GetItemInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22540)
-- [`document\binary\QCBORDecode_GetItemsInMap`](../../docs/core_catalog/bindings/document.lm2#L22541) — Получить несколько помеченных элементов словаря CBOR.
-- [`document\binary\QCBORDecode_GetItemsInMapWithCallback`](../../docs/core_catalog/bindings/document.lm2#L22542) — Получить сразу группу помеченных элементов словаря с помощью callback.
-- [`document\binary\QCBORDecode_GetMIMEMessageInMapN`](../../docs/core_catalog/bindings/document.lm2#L22544)
-- [`document\binary\QCBORDecode_GetMIMEMessageInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22545)
-- [`document\binary\QCBORDecode_GetMapFromMapN`](../../docs/core_catalog/bindings/document.lm2#L22547)
-- [`document\binary\QCBORDecode_GetMapFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22548)
-- [`document\binary\QCBORDecode_GetNullInMapN`](../../docs/core_catalog/bindings/document.lm2#L22554)
-- [`document\binary\QCBORDecode_GetNullInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22555)
-- [`document\binary\QCBORDecode_GetRegexInMapN`](../../docs/core_catalog/bindings/document.lm2#L22557)
-- [`document\binary\QCBORDecode_GetRegexInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22558)
-- [`document\binary\QCBORDecode_GetSimpleInMapN`](../../docs/core_catalog/bindings/document.lm2#L22560)
-- [`document\binary\QCBORDecode_GetSimpleInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22561)
-- [`document\binary\QCBORDecode_GetTextStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L22563)
-- [`document\binary\QCBORDecode_GetTextStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22564)
-- [`document\binary\QCBORDecode_GetUInt64ConvertAllInMapN`](../../docs/core_catalog/bindings/document.lm2#L22568)
-- [`document\binary\QCBORDecode_GetUInt64ConvertAllInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22569)
-- [`document\binary\QCBORDecode_GetUInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L22570)
-- [`document\binary\QCBORDecode_GetUInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22571)
-- [`document\binary\QCBORDecode_GetUInt64InMapN`](../../docs/core_catalog/bindings/document.lm2#L22572)
-- [`document\binary\QCBORDecode_GetUInt64InMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22573)
-- [`document\binary\QCBORDecode_GetURIInMapN`](../../docs/core_catalog/bindings/document.lm2#L22575)
-- [`document\binary\QCBORDecode_GetURIInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22576)
-- [`document\binary\QCBORDecode_GetUndefinedInMapN`](../../docs/core_catalog/bindings/document.lm2#L22578)
-- [`document\binary\QCBORDecode_GetUndefinedInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22579)
-- [`document\binary\QCBORDecode_Private_EnterBoundedMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L22586)
-- [`document\binary\QCBORDecode_Private_ExitBoundedMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L22587)
-- [`document\binary\QCBORDecode_Private_GetDoubleConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L22590)
-- [`document\binary\QCBORDecode_Private_GetDoubleConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22591)
-- [`document\binary\QCBORDecode_Private_GetInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L22593)
-- [`document\binary\QCBORDecode_Private_GetInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22594)
-- [`document\binary\QCBORDecode_Private_GetTaggedStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L22597)
-- [`document\binary\QCBORDecode_Private_GetTaggedStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22598)
-- [`document\binary\QCBORDecode_Private_GetUInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L22600)
-- [`document\binary\QCBORDecode_Private_GetUInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L22601)
-- [`document\binary\cmp_read_array`](../../docs/core_catalog/bindings/document.lm2#L23037)
-- [`document\binary\cmp_read_map`](../../docs/core_catalog/bindings/document.lm2#L23067)
-- [`document\binary\mpack_expect_array`](../../docs/core_catalog/bindings/document.lm2#L23195) — Прочитать начало массива и вернуть число элементов.
-- [`document\binary\mpack_expect_array_alloc_impl`](../../docs/core_catalog/bindings/document.lm2#L23196)
-- [`document\binary\mpack_expect_array_match`](../../docs/core_catalog/bindings/document.lm2#L23197) — Прочитать начало массива точно заданного размера.
-- [`document\binary\mpack_expect_array_max`](../../docs/core_catalog/bindings/document.lm2#L23198) — Прочитать начало массива не более чем из max_count элементов и вернуть их число.
-- [`document\binary\mpack_expect_array_max_or_nil`](../../docs/core_catalog/bindings/document.lm2#L23199) — Прочитать nil или начало массива не более чем из max_count элементов; вернуть признак массива и число элементов в count.
-- [`document\binary\mpack_expect_array_or_nil`](../../docs/core_catalog/bindings/document.lm2#L23200) — Прочитать nil или начало массива; вернуть признак массива и число элементов в count.
-- [`document\binary\mpack_expect_array_range`](../../docs/core_catalog/bindings/document.lm2#L23201) — Прочитать начало массива с числом элементов в заданном диапазоне и вернуть их число.
+- [`document\binary\QCBORDecode_EnterArray`](../../docs/core_catalog/bindings/document.lm2#L14204) — Войти в массив для декодирования в режиме с ограничением границ.
+- [`document\binary\QCBORDecode_EnterArrayFromMapN`](../../docs/core_catalog/bindings/document.lm2#L10888)
+- [`document\binary\QCBORDecode_EnterArrayFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L14638)
+- [`document\binary\QCBORDecode_EnterBstrWrapped`](../../docs/core_catalog/bindings/document.lm2#L13655) — Декодировать CBOR внутри строки байтов.
+- [`document\binary\QCBORDecode_EnterBstrWrappedFromMapN`](../../docs/core_catalog/bindings/document.lm2#L11698)
+- [`document\binary\QCBORDecode_EnterBstrWrappedFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12933)
+- [`document\binary\QCBORDecode_EnterMap`](../../docs/core_catalog/bindings/document.lm2#L14209) — Войти в словарь для декодирования и поиска.
+- [`document\binary\QCBORDecode_EnterMapFromMapN`](../../docs/core_catalog/bindings/document.lm2#L10821)
+- [`document\binary\QCBORDecode_EnterMapFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L14382)
+- [`document\binary\QCBORDecode_ExitArray`](../../docs/core_catalog/bindings/document.lm2#L13998) — Выйти из ранее открытого для декодирования массива.
+- [`document\binary\QCBORDecode_ExitBstrWrapped`](../../docs/core_catalog/bindings/document.lm2#L14003) — Выйти из ранее открытого CBOR, обёрнутого в строку байтов.
+- [`document\binary\QCBORDecode_ExitMap`](../../docs/core_catalog/bindings/document.lm2#L14008) — Выйти из ранее открытого для декодирования словаря.
+- [`document\binary\QCBORDecode_GetArrayFromMapN`](../../docs/core_catalog/bindings/document.lm2#L11315)
+- [`document\binary\QCBORDecode_GetArrayFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L14487)
+- [`document\binary\QCBORDecode_GetB64InMapN`](../../docs/core_catalog/bindings/document.lm2#L11680)
+- [`document\binary\QCBORDecode_GetB64InMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12915)
+- [`document\binary\QCBORDecode_GetB64URLInMapN`](../../docs/core_catalog/bindings/document.lm2#L11685)
+- [`document\binary\QCBORDecode_GetB64URLInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12920)
+- [`document\binary\QCBORDecode_GetBigFloatBigInMapN`](../../docs/core_catalog/bindings/document.lm2#L11606)
+- [`document\binary\QCBORDecode_GetBigFloatBigInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12794)
+- [`document\binary\QCBORDecode_GetBigFloatInMapN`](../../docs/core_catalog/bindings/document.lm2#L11842)
+- [`document\binary\QCBORDecode_GetBigFloatInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12732)
+- [`document\binary\QCBORDecode_GetBignumInMapN`](../../docs/core_catalog/bindings/document.lm2#L11828)
+- [`document\binary\QCBORDecode_GetBignumInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12718)
+- [`document\binary\QCBORDecode_GetBinaryUUIDInMapN`](../../docs/core_catalog/bindings/document.lm2#L11755)
+- [`document\binary\QCBORDecode_GetBinaryUUIDInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12990)
+- [`document\binary\QCBORDecode_GetBoolInMapN`](../../docs/core_catalog/bindings/document.lm2#L11229)
+- [`document\binary\QCBORDecode_GetBoolInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L14528)
+- [`document\binary\QCBORDecode_GetByteStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L11193)
+- [`document\binary\QCBORDecode_GetByteStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L14474)
+- [`document\binary\QCBORDecode_GetDateStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L11711)
+- [`document\binary\QCBORDecode_GetDateStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12946)
+- [`document\binary\QCBORDecode_GetDaysStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L11716)
+- [`document\binary\QCBORDecode_GetDaysStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12951)
+- [`document\binary\QCBORDecode_GetDecimalFractionBigInMapN`](../../docs/core_catalog/bindings/document.lm2#L11622)
+- [`document\binary\QCBORDecode_GetDecimalFractionBigInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12799)
+- [`document\binary\QCBORDecode_GetDecimalFractionInMapN`](../../docs/core_catalog/bindings/document.lm2#L11847)
+- [`document\binary\QCBORDecode_GetDecimalFractionInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12746)
+- [`document\binary\QCBORDecode_GetDoubleConvertAllInMapN`](../../docs/core_catalog/bindings/document.lm2#L11334)
+- [`document\binary\QCBORDecode_GetDoubleConvertAllInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12544)
+- [`document\binary\QCBORDecode_GetDoubleConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L11339)
+- [`document\binary\QCBORDecode_GetDoubleConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12549)
+- [`document\binary\QCBORDecode_GetDoubleInMapN`](../../docs/core_catalog/bindings/document.lm2#L11241)
+- [`document\binary\QCBORDecode_GetDoubleInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L14540)
+- [`document\binary\QCBORDecode_GetEpochDateInMapN`](../../docs/core_catalog/bindings/document.lm2#L11781)
+- [`document\binary\QCBORDecode_GetEpochDateInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L13016)
+- [`document\binary\QCBORDecode_GetEpochDaysInMapN`](../../docs/core_catalog/bindings/document.lm2#L11768)
+- [`document\binary\QCBORDecode_GetEpochDaysInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L13003)
+- [`document\binary\QCBORDecode_GetInt64ConvertAllInMapN`](../../docs/core_catalog/bindings/document.lm2#L11352)
+- [`document\binary\QCBORDecode_GetInt64ConvertAllInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12562)
+- [`document\binary\QCBORDecode_GetInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L11357)
+- [`document\binary\QCBORDecode_GetInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12567)
+- [`document\binary\QCBORDecode_GetInt64InMapN`](../../docs/core_catalog/bindings/document.lm2#L11253)
+- [`document\binary\QCBORDecode_GetInt64InMapSZ`](../../docs/core_catalog/bindings/document.lm2#L14552)
+- [`document\binary\QCBORDecode_GetItemInMapN`](../../docs/core_catalog/bindings/document.lm2#L11667) — Получить элемент словаря по метке и типу.
+- [`document\binary\QCBORDecode_GetItemInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12902)
+- [`document\binary\QCBORDecode_GetItemsInMap`](../../docs/core_catalog/bindings/document.lm2#L14220) — Получить несколько помеченных элементов словаря CBOR.
+- [`document\binary\QCBORDecode_GetItemsInMapWithCallback`](../../docs/core_catalog/bindings/document.lm2#L12421) — Получить сразу группу помеченных элементов словаря с помощью callback.
+- [`document\binary\QCBORDecode_GetMIMEMessageInMapN`](../../docs/core_catalog/bindings/document.lm2#L11814)
+- [`document\binary\QCBORDecode_GetMIMEMessageInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12704)
+- [`document\binary\QCBORDecode_GetMapFromMapN`](../../docs/core_catalog/bindings/document.lm2#L11320)
+- [`document\binary\QCBORDecode_GetMapFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L14492)
+- [`document\binary\QCBORDecode_GetNullInMapN`](../../docs/core_catalog/bindings/document.lm2#L10826)
+- [`document\binary\QCBORDecode_GetNullInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L14387)
+- [`document\binary\QCBORDecode_GetRegexInMapN`](../../docs/core_catalog/bindings/document.lm2#L11729)
+- [`document\binary\QCBORDecode_GetRegexInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12964)
+- [`document\binary\QCBORDecode_GetSimpleInMapN`](../../docs/core_catalog/bindings/document.lm2#L11265)
+- [`document\binary\QCBORDecode_GetSimpleInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L14564)
+- [`document\binary\QCBORDecode_GetTextStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L11217)
+- [`document\binary\QCBORDecode_GetTextStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L14516)
+- [`document\binary\QCBORDecode_GetUInt64ConvertAllInMapN`](../../docs/core_catalog/bindings/document.lm2#L11370)
+- [`document\binary\QCBORDecode_GetUInt64ConvertAllInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12580)
+- [`document\binary\QCBORDecode_GetUInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L11375)
+- [`document\binary\QCBORDecode_GetUInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12585)
+- [`document\binary\QCBORDecode_GetUInt64InMapN`](../../docs/core_catalog/bindings/document.lm2#L11277)
+- [`document\binary\QCBORDecode_GetUInt64InMapSZ`](../../docs/core_catalog/bindings/document.lm2#L14576)
+- [`document\binary\QCBORDecode_GetURIInMapN`](../../docs/core_catalog/bindings/document.lm2#L11742)
+- [`document\binary\QCBORDecode_GetURIInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12977)
+- [`document\binary\QCBORDecode_GetUndefinedInMapN`](../../docs/core_catalog/bindings/document.lm2#L10831)
+- [`document\binary\QCBORDecode_GetUndefinedInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L14392)
+- [`document\binary\QCBORDecode_Private_EnterBoundedMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L13761)
+- [`document\binary\QCBORDecode_Private_ExitBoundedMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L13417)
+- [`document\binary\QCBORDecode_Private_GetDoubleConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L11390)
+- [`document\binary\QCBORDecode_Private_GetDoubleConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12502)
+- [`document\binary\QCBORDecode_Private_GetInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L11404)
+- [`document\binary\QCBORDecode_Private_GetInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12516)
+- [`document\binary\QCBORDecode_Private_GetTaggedStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L11180)
+- [`document\binary\QCBORDecode_Private_GetTaggedStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12435)
+- [`document\binary\QCBORDecode_Private_GetUInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L11418)
+- [`document\binary\QCBORDecode_Private_GetUInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12530)
+- [`document\binary\cmp_read_array`](../../docs/core_catalog/bindings/document.lm2#L1324)
+- [`document\binary\cmp_read_map`](../../docs/core_catalog/bindings/document.lm2#L1334)
+- [`document\binary\mpack_expect_array`](../../docs/core_catalog/bindings/document.lm2#L5740) — Прочитать начало массива и вернуть число элементов.
+- [`document\binary\mpack_expect_array_alloc_impl`](../../docs/core_catalog/bindings/document.lm2#L4940)
+- [`document\binary\mpack_expect_array_match`](../../docs/core_catalog/bindings/document.lm2#L5010) — Прочитать начало массива точно заданного размера.
+- [`document\binary\mpack_expect_array_max`](../../docs/core_catalog/bindings/document.lm2#L5036) — Прочитать начало массива не более чем из max_count элементов и вернуть их число.
+- [`document\binary\mpack_expect_array_max_or_nil`](../../docs/core_catalog/bindings/document.lm2#L5129) — Прочитать nil или начало массива не более чем из max_count элементов; вернуть признак массива и число элементов в count.
+- [`document\binary\mpack_expect_array_or_nil`](../../docs/core_catalog/bindings/document.lm2#L5922) — Прочитать nil или начало массива; вернуть признак массива и число элементов в count.
+- [`document\binary\mpack_expect_array_range`](../../docs/core_catalog/bindings/document.lm2#L5147) — Прочитать начало массива с числом элементов в заданном диапазоне и вернуть их число.
 
 ### Числа и логические значения
 
@@ -142,71 +142,71 @@
 | `uConvertTypes`, `uTagRequirement`, `min_value`, `max_value` | Ограничения значения или числа элементов, допустимые численные преобразования и требования к семантическому тегу CBOR. |
 | `dest` | Место для прочитанных байтов и его ёмкость. Byte/string-операции считают байты; array/map count считает элементы или пары по формату. |
 
-- [`document\binary\QCBORDecode_GetBigFloat`](../../docs/core_catalog/bindings/document.lm2#L22484) — Декодировать следующий элемент как большое число с плавающей точкой.
-- [`document\binary\QCBORDecode_GetBigFloatBig`](../../docs/core_catalog/bindings/document.lm2#L22485) — Декодировать следующий элемент как большое число с плавающей точкой и мантиссой произвольной точности.
-- [`document\binary\QCBORDecode_GetBignum`](../../docs/core_catalog/bindings/document.lm2#L22490) — Декодировать следующий элемент как число произвольной точности.
-- [`document\binary\QCBORDecode_GetBool`](../../docs/core_catalog/bindings/document.lm2#L22496) — Декодировать следующий элемент как логическое значение.
-- [`document\binary\QCBORDecode_GetDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L22508) — Декодировать следующий элемент как десятичную дробь.
-- [`document\binary\QCBORDecode_GetDecimalFractionBig`](../../docs/core_catalog/bindings/document.lm2#L22509) — Декодировать следующий элемент как десятичную дробь с мантиссой произвольной точности.
-- [`document\binary\QCBORDecode_GetDouble`](../../docs/core_catalog/bindings/document.lm2#L22514) — Декодировать следующий элемент как число двойной точности.
-- [`document\binary\QCBORDecode_GetDoubleConvert`](../../docs/core_catalog/bindings/document.lm2#L22515) — Декодировать следующий элемент как число двойной точности с базовым преобразованием.
-- [`document\binary\QCBORDecode_GetDoubleConvertAll`](../../docs/core_catalog/bindings/document.lm2#L22516) — Декодировать следующий элемент как число двойной точности с преобразованием.
-- [`document\binary\QCBORDecode_GetInt64`](../../docs/core_catalog/bindings/document.lm2#L22530) — Декодировать следующий элемент как 64-битное целое число со знаком.
-- [`document\binary\QCBORDecode_GetInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L22531) — Декодировать следующий элемент как 64-битное целое число со знаком с базовыми преобразованиями.
-- [`document\binary\QCBORDecode_GetInt64ConvertAll`](../../docs/core_catalog/bindings/document.lm2#L22532) — Декодировать следующий элемент как 64-битное целое число со знаком с преобразованиями.
-- [`document\binary\QCBORDecode_GetUInt64`](../../docs/core_catalog/bindings/document.lm2#L22565) — Декодировать следующий элемент как 64-битное беззнаковое целое число.
-- [`document\binary\QCBORDecode_GetUInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L22566) — Декодировать следующий элемент как 64-битное беззнаковое целое число с базовыми преобразованиями.
-- [`document\binary\QCBORDecode_GetUInt64ConvertAll`](../../docs/core_catalog/bindings/document.lm2#L22567) — Декодировать следующий элемент как 64-битное беззнаковое целое число с преобразованиями.
-- [`document\binary\QCBORDecode_Private_GetDoubleConvert`](../../docs/core_catalog/bindings/document.lm2#L22589)
-- [`document\binary\QCBORDecode_Private_GetInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L22592)
-- [`document\binary\QCBORDecode_Private_GetUInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L22599)
-- [`document\binary\QCBOR_Int64ToInt16`](../../docs/core_catalog/bindings/document.lm2#L22813)
-- [`document\binary\QCBOR_Int64ToInt32`](../../docs/core_catalog/bindings/document.lm2#L22814) — Безопасно преобразовать `int64_t` в целочисленные типы меньшего размера.
-- [`document\binary\QCBOR_Int64ToInt8`](../../docs/core_catalog/bindings/document.lm2#L22815)
-- [`document\binary\QCBOR_Int64ToUInt16`](../../docs/core_catalog/bindings/document.lm2#L22816)
-- [`document\binary\QCBOR_Int64ToUInt32`](../../docs/core_catalog/bindings/document.lm2#L22817)
-- [`document\binary\QCBOR_Int64ToUInt64`](../../docs/core_catalog/bindings/document.lm2#L22818)
-- [`document\binary\QCBOR_Int64ToUInt8`](../../docs/core_catalog/bindings/document.lm2#L22819)
-- [`document\binary\UsefulInputBuf_GetDouble`](../../docs/core_catalog/bindings/document.lm2#L22854) — Прочитать `double` из входного буфера.
-- [`document\binary\UsefulInputBuf_GetFloat`](../../docs/core_catalog/bindings/document.lm2#L22856) — Прочитать `float` из входного буфера.
-- [`document\binary\UsefulInputBuf_GetUint16`](../../docs/core_catalog/bindings/document.lm2#L22857) — Прочитать `uint16_t` из входного буфера.
-- [`document\binary\UsefulInputBuf_GetUint32`](../../docs/core_catalog/bindings/document.lm2#L22858) — Прочитать `uint32_t` из входного буфера.
-- [`document\binary\UsefulInputBuf_GetUint64`](../../docs/core_catalog/bindings/document.lm2#L22859) — Прочитать `uint64_t` из входного буфера.
-- [`document\binary\cbor_value_get_boolean`](../../docs/core_catalog/bindings/document.lm2#L22946)
-- [`document\binary\cbor_value_get_double`](../../docs/core_catalog/bindings/document.lm2#L22948)
-- [`document\binary\cbor_value_get_float`](../../docs/core_catalog/bindings/document.lm2#L22949)
-- [`document\binary\cbor_value_get_half_float`](../../docs/core_catalog/bindings/document.lm2#L22950)
-- [`document\binary\cbor_value_get_half_float_as_float`](../../docs/core_catalog/bindings/document.lm2#L22951)
-- [`document\binary\cbor_value_get_int`](../../docs/core_catalog/bindings/document.lm2#L22952)
-- [`document\binary\cbor_value_get_int64`](../../docs/core_catalog/bindings/document.lm2#L22953)
-- [`document\binary\cbor_value_get_int64_checked`](../../docs/core_catalog/bindings/document.lm2#L22954)
-- [`document\binary\cbor_value_get_int_checked`](../../docs/core_catalog/bindings/document.lm2#L22955)
-- [`document\binary\cbor_value_get_raw_integer`](../../docs/core_catalog/bindings/document.lm2#L22958)
-- [`document\binary\cbor_value_get_uint64`](../../docs/core_catalog/bindings/document.lm2#L22965)
-- [`document\binary\cmp_read_bool`](../../docs/core_catalog/bindings/document.lm2#L23040)
-- [`document\binary\cmp_read_bool_as_u8`](../../docs/core_catalog/bindings/document.lm2#L23041)
-- [`document\binary\cmp_read_decimal`](../../docs/core_catalog/bindings/document.lm2#L23043)
-- [`document\binary\cmp_read_double`](../../docs/core_catalog/bindings/document.lm2#L23044)
-- [`document\binary\cmp_read_float`](../../docs/core_catalog/bindings/document.lm2#L23063)
-- [`document\binary\cmp_read_int`](../../docs/core_catalog/bindings/document.lm2#L23064)
-- [`document\binary\cmp_read_integer`](../../docs/core_catalog/bindings/document.lm2#L23065)
-- [`document\binary\cmp_read_s16`](../../docs/core_catalog/bindings/document.lm2#L23072)
-- [`document\binary\cmp_read_s32`](../../docs/core_catalog/bindings/document.lm2#L23073)
-- [`document\binary\cmp_read_s64`](../../docs/core_catalog/bindings/document.lm2#L23074)
-- [`document\binary\cmp_read_s8`](../../docs/core_catalog/bindings/document.lm2#L23075)
-- [`document\binary\cmp_read_u16`](../../docs/core_catalog/bindings/document.lm2#L23080)
-- [`document\binary\cmp_read_u32`](../../docs/core_catalog/bindings/document.lm2#L23081)
-- [`document\binary\cmp_read_u64`](../../docs/core_catalog/bindings/document.lm2#L23082)
-- [`document\binary\cmp_read_u8`](../../docs/core_catalog/bindings/document.lm2#L23083)
-- [`document\binary\cmp_read_uint`](../../docs/core_catalog/bindings/document.lm2#L23086)
-- [`document\binary\cmp_read_uinteger`](../../docs/core_catalog/bindings/document.lm2#L23087)
-- [`document\binary\mpack_expect_bool`](../../docs/core_catalog/bindings/document.lm2#L23208)
-- [`document\binary\mpack_expect_double`](../../docs/core_catalog/bindings/document.lm2#L23212) — Прочитать число и вернуть double.
-- [`document\binary\mpack_expect_double_range`](../../docs/core_catalog/bindings/document.lm2#L23213) — Прочитать число с проверкой заданного диапазона и вернуть double.
-- [`document\binary\mpack_expect_double_strict`](../../docs/core_catalog/bindings/document.lm2#L23214)
-- [`document\binary\mpack_expect_float`](../../docs/core_catalog/bindings/document.lm2#L23223) — Прочитать число и вернуть float.
-- [`document\binary\mpack_expect_float_range`](../../docs/core_catalog/bindings/document.lm2#L23224) — Прочитать число с проверкой заданного диапазона и вернуть float.
-- [`document\binary\mpack_expect_float_strict`](../../docs/core_catalog/bindings/document.lm2#L23225)
+- [`document\binary\QCBORDecode_GetBigFloat`](../../docs/core_catalog/bindings/document.lm2#L13801) — Декодировать следующий элемент как большое число с плавающей точкой.
+- [`document\binary\QCBORDecode_GetBigFloatBig`](../../docs/core_catalog/bindings/document.lm2#L13620) — Декодировать следующий элемент как большое число с плавающей точкой и мантиссой произвольной точности.
+- [`document\binary\QCBORDecode_GetBignum`](../../docs/core_catalog/bindings/document.lm2#L13788) — Декодировать следующий элемент как число произвольной точности.
+- [`document\binary\QCBORDecode_GetBool`](../../docs/core_catalog/bindings/document.lm2#L14316) — Декодировать следующий элемент как логическое значение.
+- [`document\binary\QCBORDecode_GetDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L13806) — Декодировать следующий элемент как десятичную дробь.
+- [`document\binary\QCBORDecode_GetDecimalFractionBig`](../../docs/core_catalog/bindings/document.lm2#L13625) — Декодировать следующий элемент как десятичную дробь с мантиссой произвольной точности.
+- [`document\binary\QCBORDecode_GetDouble`](../../docs/core_catalog/bindings/document.lm2#L14294) — Декодировать следующий элемент как число двойной точности.
+- [`document\binary\QCBORDecode_GetDoubleConvert`](../../docs/core_catalog/bindings/document.lm2#L13213) — Декодировать следующий элемент как число двойной точности с базовым преобразованием.
+- [`document\binary\QCBORDecode_GetDoubleConvertAll`](../../docs/core_catalog/bindings/document.lm2#L13218) — Декодировать следующий элемент как число двойной точности с преобразованием.
+- [`document\binary\QCBORDecode_GetInt64`](../../docs/core_catalog/bindings/document.lm2#L14327) — Декодировать следующий элемент как 64-битное целое число со знаком.
+- [`document\binary\QCBORDecode_GetInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L13230) — Декодировать следующий элемент как 64-битное целое число со знаком с базовыми преобразованиями.
+- [`document\binary\QCBORDecode_GetInt64ConvertAll`](../../docs/core_catalog/bindings/document.lm2#L13235) — Декодировать следующий элемент как 64-битное целое число со знаком с преобразованиями.
+- [`document\binary\QCBORDecode_GetUInt64`](../../docs/core_catalog/bindings/document.lm2#L14360) — Декодировать следующий элемент как 64-битное беззнаковое целое число.
+- [`document\binary\QCBORDecode_GetUInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L13247) — Декодировать следующий элемент как 64-битное беззнаковое целое число с базовыми преобразованиями.
+- [`document\binary\QCBORDecode_GetUInt64ConvertAll`](../../docs/core_catalog/bindings/document.lm2#L13252) — Декодировать следующий элемент как 64-битное беззнаковое целое число с преобразованиями.
+- [`document\binary\QCBORDecode_Private_GetDoubleConvert`](../../docs/core_catalog/bindings/document.lm2#L13266)
+- [`document\binary\QCBORDecode_Private_GetInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L13279)
+- [`document\binary\QCBORDecode_Private_GetUInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L13292)
+- [`document\binary\QCBOR_Int64ToInt16`](../../docs/core_catalog/bindings/document.lm2#L10536)
+- [`document\binary\QCBOR_Int64ToInt32`](../../docs/core_catalog/bindings/document.lm2#L10541) — Безопасно преобразовать `int64_t` в целочисленные типы меньшего размера.
+- [`document\binary\QCBOR_Int64ToInt8`](../../docs/core_catalog/bindings/document.lm2#L10546)
+- [`document\binary\QCBOR_Int64ToUInt16`](../../docs/core_catalog/bindings/document.lm2#L10551)
+- [`document\binary\QCBOR_Int64ToUInt32`](../../docs/core_catalog/bindings/document.lm2#L10556)
+- [`document\binary\QCBOR_Int64ToUInt64`](../../docs/core_catalog/bindings/document.lm2#L10561)
+- [`document\binary\QCBOR_Int64ToUInt8`](../../docs/core_catalog/bindings/document.lm2#L10566)
+- [`document\binary\UsefulInputBuf_GetDouble`](../../docs/core_catalog/bindings/document.lm2#L14663) — Прочитать `double` из входного буфера.
+- [`document\binary\UsefulInputBuf_GetFloat`](../../docs/core_catalog/bindings/document.lm2#L14673) — Прочитать `float` из входного буфера.
+- [`document\binary\UsefulInputBuf_GetUint16`](../../docs/core_catalog/bindings/document.lm2#L14678) — Прочитать `uint16_t` из входного буфера.
+- [`document\binary\UsefulInputBuf_GetUint32`](../../docs/core_catalog/bindings/document.lm2#L14683) — Прочитать `uint32_t` из входного буфера.
+- [`document\binary\UsefulInputBuf_GetUint64`](../../docs/core_catalog/bindings/document.lm2#L14688) — Прочитать `uint64_t` из входного буфера.
+- [`document\binary\cbor_value_get_boolean`](../../docs/core_catalog/bindings/document.lm2#L19279)
+- [`document\binary\cbor_value_get_double`](../../docs/core_catalog/bindings/document.lm2#L19284)
+- [`document\binary\cbor_value_get_float`](../../docs/core_catalog/bindings/document.lm2#L19289)
+- [`document\binary\cbor_value_get_half_float`](../../docs/core_catalog/bindings/document.lm2#L19294)
+- [`document\binary\cbor_value_get_half_float_as_float`](../../docs/core_catalog/bindings/document.lm2#L19299)
+- [`document\binary\cbor_value_get_int`](../../docs/core_catalog/bindings/document.lm2#L19304)
+- [`document\binary\cbor_value_get_int64`](../../docs/core_catalog/bindings/document.lm2#L19309)
+- [`document\binary\cbor_value_get_int64_checked`](../../docs/core_catalog/bindings/document.lm2#L19314)
+- [`document\binary\cbor_value_get_int_checked`](../../docs/core_catalog/bindings/document.lm2#L19319)
+- [`document\binary\cbor_value_get_raw_integer`](../../docs/core_catalog/bindings/document.lm2#L19324)
+- [`document\binary\cbor_value_get_uint64`](../../docs/core_catalog/bindings/document.lm2#L19339)
+- [`document\binary\cmp_read_bool`](../../docs/core_catalog/bindings/document.lm2#L1109)
+- [`document\binary\cmp_read_bool_as_u8`](../../docs/core_catalog/bindings/document.lm2#L1114)
+- [`document\binary\cmp_read_decimal`](../../docs/core_catalog/bindings/document.lm2#L1171)
+- [`document\binary\cmp_read_double`](../../docs/core_catalog/bindings/document.lm2#L1176)
+- [`document\binary\cmp_read_float`](../../docs/core_catalog/bindings/document.lm2#L1214)
+- [`document\binary\cmp_read_int`](../../docs/core_catalog/bindings/document.lm2#L1225)
+- [`document\binary\cmp_read_integer`](../../docs/core_catalog/bindings/document.lm2#L1181)
+- [`document\binary\cmp_read_s16`](../../docs/core_catalog/bindings/document.lm2#L1298)
+- [`document\binary\cmp_read_s32`](../../docs/core_catalog/bindings/document.lm2#L1230)
+- [`document\binary\cmp_read_s64`](../../docs/core_catalog/bindings/document.lm2#L1251)
+- [`document\binary\cmp_read_s8`](../../docs/core_catalog/bindings/document.lm2#L1140)
+- [`document\binary\cmp_read_u16`](../../docs/core_catalog/bindings/document.lm2#L1308)
+- [`document\binary\cmp_read_u32`](../../docs/core_catalog/bindings/document.lm2#L1235)
+- [`document\binary\cmp_read_u64`](../../docs/core_catalog/bindings/document.lm2#L1256)
+- [`document\binary\cmp_read_u8`](../../docs/core_catalog/bindings/document.lm2#L1150)
+- [`document\binary\cmp_read_uint`](../../docs/core_catalog/bindings/document.lm2#L1240)
+- [`document\binary\cmp_read_uinteger`](../../docs/core_catalog/bindings/document.lm2#L1468)
+- [`document\binary\mpack_expect_bool`](../../docs/core_catalog/bindings/document.lm2#L5750)
+- [`document\binary\mpack_expect_double`](../../docs/core_catalog/bindings/document.lm2#L5755) — Прочитать число и вернуть double.
+- [`document\binary\mpack_expect_double_range`](../../docs/core_catalog/bindings/document.lm2#L3613) — Прочитать число с проверкой заданного диапазона и вернуть double.
+- [`document\binary\mpack_expect_double_strict`](../../docs/core_catalog/bindings/document.lm2#L5760)
+- [`document\binary\mpack_expect_float`](../../docs/core_catalog/bindings/document.lm2#L5770) — Прочитать число и вернуть float.
+- [`document\binary\mpack_expect_float_range`](../../docs/core_catalog/bindings/document.lm2#L3649) — Прочитать число с проверкой заданного диапазона и вернуть float.
+- [`document\binary\mpack_expect_float_strict`](../../docs/core_catalog/bindings/document.lm2#L5775)
 
 ### Строки, байты и специальные значения
 
@@ -218,80 +218,80 @@
 | `uTagRequirement`, `count` | Ограничения значения или числа элементов, допустимые численные преобразования и требования к семантическому тегу CBOR. |
 | `size`, `data`, `maxsize`, `buf`, `length` | Место для прочитанных байтов и его ёмкость. Byte/string-операции считают байты; array/map count считает элементы или пары по формату. |
 
-- [`document\binary\QCBORDecode_GetBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L22493) — Декодировать следующий элемент как UUID.
-- [`document\binary\QCBORDecode_GetByteString`](../../docs/core_catalog/bindings/document.lm2#L22499) — Декодировать следующий элемент как строку байтов.
-- [`document\binary\QCBORDecode_GetDateString`](../../docs/core_catalog/bindings/document.lm2#L22502) — Декодировать следующий элемент как строку даты.
-- [`document\binary\QCBORDecode_GetDaysString`](../../docs/core_catalog/bindings/document.lm2#L22505) — Декодировать следующий элемент как строку даты без времени.
-- [`document\binary\QCBORDecode_GetEpochDate`](../../docs/core_catalog/bindings/document.lm2#L22523) — Декодировать следующий элемент как дату, отсчитываемую от эпохи.
-- [`document\binary\QCBORDecode_GetEpochDays`](../../docs/core_catalog/bindings/document.lm2#L22526) — Декодировать следующий элемент как число дней от эпохи.
-- [`document\binary\QCBORDecode_GetMIMEMessage`](../../docs/core_catalog/bindings/document.lm2#L22543) — Декодировать следующий элемент как сообщение MIME.
-- [`document\binary\QCBORDecode_GetNext`](../../docs/core_catalog/bindings/document.lm2#L22549) — Обойти дерево от родителя к потомкам, как QCBORDecode_VGetNext(), без внутреннего состояния ошибки.
-- [`document\binary\QCBORDecode_GetNextWithTags`](../../docs/core_catalog/bindings/document.lm2#L22550)
-- [`document\binary\QCBORDecode_GetNthTag`](../../docs/core_catalog/bindings/document.lm2#L22551) — Получить номера тегов элемента.
-- [`document\binary\QCBORDecode_GetNthTagOfLast`](../../docs/core_catalog/bindings/document.lm2#L22552) — Получить номера тегов последнего декодированного элемента.
-- [`document\binary\QCBORDecode_GetNull`](../../docs/core_catalog/bindings/document.lm2#L22553) — Декодировать следующий элемент как `null`.
-- [`document\binary\QCBORDecode_GetSimple`](../../docs/core_catalog/bindings/document.lm2#L22559) — Декодировать следующий элемент как простое значение CBOR.
-- [`document\binary\QCBORDecode_GetTextString`](../../docs/core_catalog/bindings/document.lm2#L22562) — Декодировать следующий элемент как текстовую строку.
-- [`document\binary\QCBORDecode_GetURI`](../../docs/core_catalog/bindings/document.lm2#L22574) — Декодировать следующий элемент как URI.
-- [`document\binary\QCBORDecode_GetUndefined`](../../docs/core_catalog/bindings/document.lm2#L22577) — Декодировать следующий элемент как значение CBOR `undefined`.
-- [`document\binary\QCBORDecode_IsTagged`](../../docs/core_catalog/bindings/document.lm2#L22582)
-- [`document\binary\QCBORDecode_PeekNext`](../../docs/core_catalog/bindings/document.lm2#L22585) — Посмотреть следующий элемент без его потребления и без использования внутреннего состояния ошибки.
-- [`document\binary\QCBORDecode_Private_GetMIME`](../../docs/core_catalog/bindings/document.lm2#L22595)
-- [`document\binary\QCBORDecode_Private_GetTaggedString`](../../docs/core_catalog/bindings/document.lm2#L22596)
-- [`document\binary\QCBORDecode_SetCallerConfiguredTagList`](../../docs/core_catalog/bindings/document.lm2#L22605)
-- [`document\binary\QCBORDecode_VGetNext`](../../docs/core_catalog/bindings/document.lm2#L22610)
-- [`document\binary\QCBORDecode_VGetNextConsume`](../../docs/core_catalog/bindings/document.lm2#L22611) — Получить следующий элемент, полностью прочитав его, если это словарь или массив.
-- [`document\binary\QCBORDecode_VPeekNext`](../../docs/core_catalog/bindings/document.lm2#L22612) — Посмотреть следующий элемент без его потребления.
-- [`document\binary\UsefulInputBuf_GetByte`](../../docs/core_catalog/bindings/document.lm2#L22852) — Прочитать байт из входного буфера.
-- [`document\binary\UsefulInputBuf_GetBytes`](../../docs/core_catalog/bindings/document.lm2#L22853) — Получить указатель на байты входного буфера.
-- [`document\binary\base64_decode_binary`](../../docs/core_catalog/bindings/document.lm2#L22901) — Декодировать Base64 в двоичные данные.
-- [`document\binary\cbor_value_get_byte_string_chunk`](../../docs/core_catalog/bindings/document.lm2#L22947)
-- [`document\binary\cbor_value_get_next_byte`](../../docs/core_catalog/bindings/document.lm2#L22957)
-- [`document\binary\cbor_value_get_simple_type`](../../docs/core_catalog/bindings/document.lm2#L22959)
-- [`document\binary\cbor_value_get_string_chunk_size`](../../docs/core_catalog/bindings/document.lm2#L22960)
-- [`document\binary\cbor_value_get_string_length`](../../docs/core_catalog/bindings/document.lm2#L22961)
-- [`document\binary\cbor_value_get_tag`](../../docs/core_catalog/bindings/document.lm2#L22962)
-- [`document\binary\cbor_value_get_text_string_chunk`](../../docs/core_catalog/bindings/document.lm2#L22963)
-- [`document\binary\cmp_read_bin`](../../docs/core_catalog/bindings/document.lm2#L23038)
-- [`document\binary\cmp_read_bin_size`](../../docs/core_catalog/bindings/document.lm2#L23039)
-- [`document\binary\cmp_read_ext`](../../docs/core_catalog/bindings/document.lm2#L23045)
-- [`document\binary\cmp_read_ext16`](../../docs/core_catalog/bindings/document.lm2#L23046)
-- [`document\binary\cmp_read_ext16_marker`](../../docs/core_catalog/bindings/document.lm2#L23047)
-- [`document\binary\cmp_read_ext32`](../../docs/core_catalog/bindings/document.lm2#L23048)
-- [`document\binary\cmp_read_ext32_marker`](../../docs/core_catalog/bindings/document.lm2#L23049)
-- [`document\binary\cmp_read_ext8`](../../docs/core_catalog/bindings/document.lm2#L23050)
-- [`document\binary\cmp_read_ext8_marker`](../../docs/core_catalog/bindings/document.lm2#L23051)
-- [`document\binary\cmp_read_ext_marker`](../../docs/core_catalog/bindings/document.lm2#L23052)
-- [`document\binary\cmp_read_fixext1`](../../docs/core_catalog/bindings/document.lm2#L23053)
-- [`document\binary\cmp_read_fixext16`](../../docs/core_catalog/bindings/document.lm2#L23054)
-- [`document\binary\cmp_read_fixext16_marker`](../../docs/core_catalog/bindings/document.lm2#L23055)
-- [`document\binary\cmp_read_fixext1_marker`](../../docs/core_catalog/bindings/document.lm2#L23056)
-- [`document\binary\cmp_read_fixext2`](../../docs/core_catalog/bindings/document.lm2#L23057)
-- [`document\binary\cmp_read_fixext2_marker`](../../docs/core_catalog/bindings/document.lm2#L23058)
-- [`document\binary\cmp_read_fixext4`](../../docs/core_catalog/bindings/document.lm2#L23059)
-- [`document\binary\cmp_read_fixext4_marker`](../../docs/core_catalog/bindings/document.lm2#L23060)
-- [`document\binary\cmp_read_fixext8`](../../docs/core_catalog/bindings/document.lm2#L23061)
-- [`document\binary\cmp_read_fixext8_marker`](../../docs/core_catalog/bindings/document.lm2#L23062)
-- [`document\binary\cmp_read_nil`](../../docs/core_catalog/bindings/document.lm2#L23069)
-- [`document\binary\cmp_read_str`](../../docs/core_catalog/bindings/document.lm2#L23078)
-- [`document\binary\cmp_read_str_size`](../../docs/core_catalog/bindings/document.lm2#L23079)
-- [`document\binary\mpack_done_bin`](../../docs/core_catalog/bindings/document.lm2#L23189) — Завершить чтение двоичного блока.
-- [`document\binary\mpack_done_ext`](../../docs/core_catalog/bindings/document.lm2#L23190) — Завершить чтение двоичного блока расширенного типа.
-- [`document\binary\mpack_done_str`](../../docs/core_catalog/bindings/document.lm2#L23192) — Завершить чтение строки.
-- [`document\binary\mpack_expect_bin`](../../docs/core_catalog/bindings/document.lm2#L23202) — Прочитать начало двоичного блока и вернуть размер в байтах.
-- [`document\binary\mpack_expect_bin_alloc`](../../docs/core_catalog/bindings/document.lm2#L23203) — Прочитать двоичный блок с ограничением максимального размера, выделив память для данных.
-- [`document\binary\mpack_expect_bin_buf`](../../docs/core_catalog/bindings/document.lm2#L23204) — Прочитать двоичный блок в указанный буфер и вернуть размер в байтах.
-- [`document\binary\mpack_expect_bin_max`](../../docs/core_catalog/bindings/document.lm2#L23205) — Прочитать начало двоичного блока и проверить, что размер не превышает заданного числа байтов.
-- [`document\binary\mpack_expect_bin_size`](../../docs/core_catalog/bindings/document.lm2#L23206) — Прочитать начало двоичного блока и проверить точное совпадение размера с заданным числом байтов.
-- [`document\binary\mpack_expect_bin_size_buf`](../../docs/core_catalog/bindings/document.lm2#L23207) — Прочитать двоичный блок точно заданного размера в указанный буфер.
-- [`document\binary\mpack_expect_cstr`](../../docs/core_catalog/bindings/document.lm2#L23209) — Прочитать строку в указанный буфер, проверить отсутствие NUL внутри и добавить завершающий NUL.
-- [`document\binary\mpack_expect_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L23210) — Выделить память и прочитать строку без NUL внутри, добавив завершающий NUL; ограничение размера учитывает этот байт.
-- [`document\binary\mpack_expect_cstr_match`](../../docs/core_catalog/bindings/document.lm2#L23211) — Прочитать строку и проверить точное совпадение с заданной строкой с завершающим NUL.
-- [`document\binary\mpack_expect_ext`](../../docs/core_catalog/bindings/document.lm2#L23217) — Прочитать начало объекта расширенного типа, вернуть размер в байтах и записать тип в type.
-- [`document\binary\mpack_expect_ext_alloc`](../../docs/core_catalog/bindings/document.lm2#L23218) — Прочитать данные расширенного типа с ограничением размера, выделить память и записать тип в type.
-- [`document\binary\mpack_expect_ext_buf`](../../docs/core_catalog/bindings/document.lm2#L23219) — Прочитать данные расширенного типа в буфер, вернуть размер в байтах и записать тип в type.
-- [`document\binary\mpack_expect_ext_max`](../../docs/core_catalog/bindings/document.lm2#L23220) — Прочитать начало объекта расширенного типа, проверить ограничение размера в байтах и записать тип в type.
-- [`document\binary\mpack_expect_ext_size`](../../docs/core_catalog/bindings/document.lm2#L23221) — Прочитать начало объекта расширенного типа, проверить точный размер в байтах и записать тип в type.
+- [`document\binary\QCBORDecode_GetBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L13708) — Декодировать следующий элемент как UUID.
+- [`document\binary\QCBORDecode_GetByteString`](../../docs/core_catalog/bindings/document.lm2#L14139) — Декодировать следующий элемент как строку байтов.
+- [`document\binary\QCBORDecode_GetDateString`](../../docs/core_catalog/bindings/document.lm2#L13667) — Декодировать следующий элемент как строку даты.
+- [`document\binary\QCBORDecode_GetDaysString`](../../docs/core_catalog/bindings/document.lm2#L13672) — Декодировать следующий элемент как строку даты без времени.
+- [`document\binary\QCBORDecode_GetEpochDate`](../../docs/core_catalog/bindings/document.lm2#L13732) — Декодировать следующий элемент как дату, отсчитываемую от эпохи.
+- [`document\binary\QCBORDecode_GetEpochDays`](../../docs/core_catalog/bindings/document.lm2#L13720) — Декодировать следующий элемент как число дней от эпохи.
+- [`document\binary\QCBORDecode_GetMIMEMessage`](../../docs/core_catalog/bindings/document.lm2#L13775) — Декодировать следующий элемент как сообщение MIME.
+- [`document\binary\QCBORDecode_GetNext`](../../docs/core_catalog/bindings/document.lm2#L14150) — Обойти дерево от родителя к потомкам, как QCBORDecode_VGetNext(), без внутреннего состояния ошибки.
+- [`document\binary\QCBORDecode_GetNextWithTags`](../../docs/core_catalog/bindings/document.lm2#L14182)
+- [`document\binary\QCBORDecode_GetNthTag`](../../docs/core_catalog/bindings/document.lm2#L12487) — Получить номера тегов элемента.
+- [`document\binary\QCBORDecode_GetNthTagOfLast`](../../docs/core_catalog/bindings/document.lm2#L13189) — Получить номера тегов последнего декодированного элемента.
+- [`document\binary\QCBORDecode_GetNull`](../../docs/core_catalog/bindings/document.lm2#L14028) — Декодировать следующий элемент как `null`.
+- [`document\binary\QCBORDecode_GetSimple`](../../docs/core_catalog/bindings/document.lm2#L14349) — Декодировать следующий элемент как простое значение CBOR.
+- [`document\binary\QCBORDecode_GetTextString`](../../docs/core_catalog/bindings/document.lm2#L14283) — Декодировать следующий элемент как текстовую строку.
+- [`document\binary\QCBORDecode_GetURI`](../../docs/core_catalog/bindings/document.lm2#L13696) — Декодировать следующий элемент как URI.
+- [`document\binary\QCBORDecode_GetUndefined`](../../docs/core_catalog/bindings/document.lm2#L14033) — Декодировать следующий элемент как значение CBOR `undefined`.
+- [`document\binary\QCBORDecode_IsTagged`](../../docs/core_catalog/bindings/document.lm2#L12598)
+- [`document\binary\QCBORDecode_PeekNext`](../../docs/core_catalog/bindings/document.lm2#L14155) — Посмотреть следующий элемент без его потребления и без использования внутреннего состояния ошибки.
+- [`document\binary\QCBORDecode_Private_GetMIME`](../../docs/core_catalog/bindings/document.lm2#L13873)
+- [`document\binary\QCBORDecode_Private_GetTaggedString`](../../docs/core_catalog/bindings/document.lm2#L12102)
+- [`document\binary\QCBORDecode_SetCallerConfiguredTagList`](../../docs/core_catalog/bindings/document.lm2#L14259)
+- [`document\binary\QCBORDecode_VGetNext`](../../docs/core_catalog/bindings/document.lm2#L14160)
+- [`document\binary\QCBORDecode_VGetNextConsume`](../../docs/core_catalog/bindings/document.lm2#L14165) — Получить следующий элемент, полностью прочитав его, если это словарь или массив.
+- [`document\binary\QCBORDecode_VPeekNext`](../../docs/core_catalog/bindings/document.lm2#L14170) — Посмотреть следующий элемент без его потребления.
+- [`document\binary\UsefulInputBuf_GetByte`](../../docs/core_catalog/bindings/document.lm2#L14658) — Прочитать байт из входного буфера.
+- [`document\binary\UsefulInputBuf_GetBytes`](../../docs/core_catalog/bindings/document.lm2#L13090) — Получить указатель на байты входного буфера.
+- [`document\binary\base64_decode_binary`](../../docs/core_catalog/bindings/document.lm2#L417) — Декодировать Base64 в двоичные данные.
+- [`document\binary\cbor_value_get_byte_string_chunk`](../../docs/core_catalog/bindings/document.lm2#L19226)
+- [`document\binary\cbor_value_get_next_byte`](../../docs/core_catalog/bindings/document.lm2#L18982)
+- [`document\binary\cbor_value_get_simple_type`](../../docs/core_catalog/bindings/document.lm2#L19329)
+- [`document\binary\cbor_value_get_string_chunk_size`](../../docs/core_catalog/bindings/document.lm2#L19242)
+- [`document\binary\cbor_value_get_string_length`](../../docs/core_catalog/bindings/document.lm2#L19268)
+- [`document\binary\cbor_value_get_tag`](../../docs/core_catalog/bindings/document.lm2#L19334)
+- [`document\binary\cbor_value_get_text_string_chunk`](../../docs/core_catalog/bindings/document.lm2#L19231)
+- [`document\binary\cmp_read_bin`](../../docs/core_catalog/bindings/document.lm2#L1198)
+- [`document\binary\cmp_read_bin_size`](../../docs/core_catalog/bindings/document.lm2#L1329)
+- [`document\binary\cmp_read_ext`](../../docs/core_catalog/bindings/document.lm2#L1442)
+- [`document\binary\cmp_read_ext16`](../../docs/core_catalog/bindings/document.lm2#L1447)
+- [`document\binary\cmp_read_ext16_marker`](../../docs/core_catalog/bindings/document.lm2#L1414)
+- [`document\binary\cmp_read_ext32`](../../docs/core_catalog/bindings/document.lm2#L1452)
+- [`document\binary\cmp_read_ext32_marker`](../../docs/core_catalog/bindings/document.lm2#L1419)
+- [`document\binary\cmp_read_ext8`](../../docs/core_catalog/bindings/document.lm2#L1457)
+- [`document\binary\cmp_read_ext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1424)
+- [`document\binary\cmp_read_ext_marker`](../../docs/core_catalog/bindings/document.lm2#L1429)
+- [`document\binary\cmp_read_fixext1`](../../docs/core_catalog/bindings/document.lm2#L1382)
+- [`document\binary\cmp_read_fixext16`](../../docs/core_catalog/bindings/document.lm2#L1387)
+- [`document\binary\cmp_read_fixext16_marker`](../../docs/core_catalog/bindings/document.lm2#L1350)
+- [`document\binary\cmp_read_fixext1_marker`](../../docs/core_catalog/bindings/document.lm2#L1355)
+- [`document\binary\cmp_read_fixext2`](../../docs/core_catalog/bindings/document.lm2#L1392)
+- [`document\binary\cmp_read_fixext2_marker`](../../docs/core_catalog/bindings/document.lm2#L1360)
+- [`document\binary\cmp_read_fixext4`](../../docs/core_catalog/bindings/document.lm2#L1397)
+- [`document\binary\cmp_read_fixext4_marker`](../../docs/core_catalog/bindings/document.lm2#L1365)
+- [`document\binary\cmp_read_fixext8`](../../docs/core_catalog/bindings/document.lm2#L1402)
+- [`document\binary\cmp_read_fixext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1370)
+- [`document\binary\cmp_read_nil`](../../docs/core_catalog/bindings/document.lm2#L1073)
+- [`document\binary\cmp_read_str`](../../docs/core_catalog/bindings/document.lm2#L1203)
+- [`document\binary\cmp_read_str_size`](../../docs/core_catalog/bindings/document.lm2#L1339)
+- [`document\binary\mpack_done_bin`](../../docs/core_catalog/bindings/document.lm2#L5720) — Завершить чтение двоичного блока.
+- [`document\binary\mpack_done_ext`](../../docs/core_catalog/bindings/document.lm2#L5725) — Завершить чтение двоичного блока расширенного типа.
+- [`document\binary\mpack_done_str`](../../docs/core_catalog/bindings/document.lm2#L5735) — Завершить чтение строки.
+- [`document\binary\mpack_expect_bin`](../../docs/core_catalog/bindings/document.lm2#L5745) — Прочитать начало двоичного блока и вернуть размер в байтах.
+- [`document\binary\mpack_expect_bin_alloc`](../../docs/core_catalog/bindings/document.lm2#L4886) — Прочитать двоичный блок с ограничением максимального размера, выделив память для данных.
+- [`document\binary\mpack_expect_bin_buf`](../../docs/core_catalog/bindings/document.lm2#L4406) — Прочитать двоичный блок в указанный буфер и вернуть размер в байтах.
+- [`document\binary\mpack_expect_bin_max`](../../docs/core_catalog/bindings/document.lm2#L5063) — Прочитать начало двоичного блока и проверить, что размер не превышает заданного числа байтов.
+- [`document\binary\mpack_expect_bin_size`](../../docs/core_catalog/bindings/document.lm2#L5015) — Прочитать начало двоичного блока и проверить точное совпадение размера с заданным числом байтов.
+- [`document\binary\mpack_expect_bin_size_buf`](../../docs/core_catalog/bindings/document.lm2#L4654) — Прочитать двоичный блок точно заданного размера в указанный буфер.
+- [`document\binary\mpack_expect_cstr`](../../docs/core_catalog/bindings/document.lm2#L4411) — Прочитать строку в указанный буфер, проверить отсутствие NUL внутри и добавить завершающий NUL.
+- [`document\binary\mpack_expect_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L4786) — Выделить память и прочитать строку без NUL внутри, добавив завершающий NUL; ограничение размера учитывает этот байт.
+- [`document\binary\mpack_expect_cstr_match`](../../docs/core_catalog/bindings/document.lm2#L5938) — Прочитать строку и проверить точное совпадение с заданной строкой с завершающим NUL.
+- [`document\binary\mpack_expect_ext`](../../docs/core_catalog/bindings/document.lm2#L5976) — Прочитать начало объекта расширенного типа, вернуть размер в байтах и записать тип в type.
+- [`document\binary\mpack_expect_ext_alloc`](../../docs/core_catalog/bindings/document.lm2#L4594) — Прочитать данные расширенного типа с ограничением размера, выделить память и записать тип в type.
+- [`document\binary\mpack_expect_ext_buf`](../../docs/core_catalog/bindings/document.lm2#L4352) — Прочитать данные расширенного типа в буфер, вернуть размер в байтах и записать тип в type.
+- [`document\binary\mpack_expect_ext_max`](../../docs/core_catalog/bindings/document.lm2#L4678) — Прочитать начало объекта расширенного типа, проверить ограничение размера в байтах и записать тип в type.
+- [`document\binary\mpack_expect_ext_size`](../../docs/core_catalog/bindings/document.lm2#L4666) — Прочитать начало объекта расширенного типа, проверить точный размер в байтах и записать тип в type.
 
 <a id="example-capi_d5ae757195ca7bc1"></a>
 #### Пример: `document\binary\QCBORDecode_GetNthTag`
@@ -337,69 +337,69 @@ Examples:
 | `max_value`, `min_value`, `uTagRequirement`, `count` | Ограничения значения или числа элементов, допустимые численные преобразования и требования к семантическому тегу CBOR. |
 | `length` | Место для прочитанных байтов и его ёмкость. Byte/string-операции считают байты; array/map count считает элементы или пары по формату. |
 
-- [`document\binary\QCBORDecode_EndCheck`](../../docs/core_catalog/bindings/document.lm2#L22460) — Проверить, находится ли курсор в конце входных данных.
-- [`document\binary\QCBORDecode_GetAndResetError`](../../docs/core_catalog/bindings/document.lm2#L22474) — Получить и сбросить ошибку декодирования.
-- [`document\binary\QCBORDecode_GetArray`](../../docs/core_catalog/bindings/document.lm2#L22475) — Получить закодированные байты массива.
-- [`document\binary\QCBORDecode_GetB64`](../../docs/core_catalog/bindings/document.lm2#L22478) — Декодировать следующий элемент как текст base64.
-- [`document\binary\QCBORDecode_GetB64URL`](../../docs/core_catalog/bindings/document.lm2#L22481) — Декодировать следующий элемент как текст base64URL.
-- [`document\binary\QCBORDecode_GetError`](../../docs/core_catalog/bindings/document.lm2#L22529) — Получить ошибку декодирования.
-- [`document\binary\QCBORDecode_GetMap`](../../docs/core_catalog/bindings/document.lm2#L22546) — Получить байты, составляющие словарь.
-- [`document\binary\QCBORDecode_GetRegex`](../../docs/core_catalog/bindings/document.lm2#L22556) — Декодировать следующий элемент как регулярное выражение.
-- [`document\binary\QCBORDecode_Init`](../../docs/core_catalog/bindings/document.lm2#L22580) — Инициализировать контекст декодера CBOR.
-- [`document\binary\QCBORDecode_IsNotWellFormedError`](../../docs/core_catalog/bindings/document.lm2#L22581) — Проверить, означает ли ошибка некорректную структуру CBOR.
-- [`document\binary\QCBORDecode_IsUnrecoverableError`](../../docs/core_catalog/bindings/document.lm2#L22583) — Проверить, допускает ли ошибка декодирования восстановление.
-- [`document\binary\QCBORDecode_Private_GetArrayOrMap`](../../docs/core_catalog/bindings/document.lm2#L22588)
-- [`document\binary\QCBORDecode_Private_SearchAndGetArrayOrMap`](../../docs/core_catalog/bindings/document.lm2#L22602)
-- [`document\binary\QCBORDecode_RetrieveUndecodedInput`](../../docs/core_catalog/bindings/document.lm2#L22603) — Получить ещё не декодированную часть входного буфера.
-- [`document\binary\QCBORDecode_Rewind`](../../docs/core_catalog/bindings/document.lm2#L22604) — Переместить курсор обхода в начало отображения, массива, CBOR в байтовой строке или входных данных.
-- [`document\binary\QCBORDecode_SetError`](../../docs/core_catalog/bindings/document.lm2#L22606) — Вручную установить состояние ошибки или пользовательскую ошибку.
-- [`document\binary\QCBORDecode_SetMemPool`](../../docs/core_catalog/bindings/document.lm2#L22607) — Настроить MemPool для выделения памяти под строки неопределённой длины.
-- [`document\binary\QCBORDecode_SetUpAllocator`](../../docs/core_catalog/bindings/document.lm2#L22608) — Задать пользовательское средство выделения памяти для строк неопределённой длины.
-- [`document\binary\QCBORDecode_Tell`](../../docs/core_catalog/bindings/document.lm2#L22609) — Получить текущее смещение курсора обхода во входном CBOR.
-- [`document\binary\UsefulInputBuf_GetBufferLength`](../../docs/core_catalog/bindings/document.lm2#L22851) — Получить длину входного буфера.
-- [`document\binary\UsefulInputBuf_GetError`](../../docs/core_catalog/bindings/document.lm2#L22855) — Получить состояние ошибки.
-- [`document\binary\UsefulInputBuf_GetUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L22860) — Прочитать `UsefulBuf` из входного буфера.
-- [`document\binary\UsefulInputBuf_RetrieveUndecodedInput`](../../docs/core_catalog/bindings/document.lm2#L22864) — Получить ещё не декодированную часть входного буфера.
-- [`document\binary\UsefulOutBuf_GetEndPosition`](../../docs/core_catalog/bindings/document.lm2#L22880) — Получить позицию конца данных в UsefulOutBuf.
-- [`document\binary\UsefulOutBuf_GetError`](../../docs/core_catalog/bindings/document.lm2#L22881) — Получить текущее состояние ошибки.
-- [`document\binary\UsefulOutBuf_GetOutPlace`](../../docs/core_catalog/bindings/document.lm2#L22882) — Получить указатель и длину неиспользованной части выходного буфера.
-- [`document\binary\base64_decode`](../../docs/core_catalog/bindings/document.lm2#L22900) — Декодировать строку в обычный текст.
-- [`document\binary\base64_decode_len`](../../docs/core_catalog/bindings/document.lm2#L22902) — Получить максимальную длину буфера для декодирования заданной строки в обычный текст.
-- [`document\binary\cbor_parser_init_reader`](../../docs/core_catalog/bindings/document.lm2#L22933)
-- [`document\binary\cbor_value_get_array_length`](../../docs/core_catalog/bindings/document.lm2#L22945)
-- [`document\binary\cbor_value_get_map_length`](../../docs/core_catalog/bindings/document.lm2#L22956)
-- [`document\binary\cbor_value_get_type`](../../docs/core_catalog/bindings/document.lm2#L22964)
-- [`document\binary\cmp_read_char`](../../docs/core_catalog/bindings/document.lm2#L23042)
-- [`document\binary\cmp_read_long`](../../docs/core_catalog/bindings/document.lm2#L23066)
-- [`document\binary\cmp_read_nfix`](../../docs/core_catalog/bindings/document.lm2#L23068)
-- [`document\binary\cmp_read_object`](../../docs/core_catalog/bindings/document.lm2#L23070)
-- [`document\binary\cmp_read_pfix`](../../docs/core_catalog/bindings/document.lm2#L23071)
-- [`document\binary\cmp_read_sfix`](../../docs/core_catalog/bindings/document.lm2#L23076)
-- [`document\binary\cmp_read_short`](../../docs/core_catalog/bindings/document.lm2#L23077)
-- [`document\binary\cmp_read_uchar`](../../docs/core_catalog/bindings/document.lm2#L23084)
-- [`document\binary\cmp_read_ufix`](../../docs/core_catalog/bindings/document.lm2#L23085)
-- [`document\binary\cmp_read_ulong`](../../docs/core_catalog/bindings/document.lm2#L23088)
-- [`document\binary\cmp_read_ushort`](../../docs/core_catalog/bindings/document.lm2#L23089)
-- [`document\binary\mpack_discard`](../../docs/core_catalog/bindings/document.lm2#L23187) — Прочитать и отбросить следующий объект.
-- [`document\binary\mpack_done_array`](../../docs/core_catalog/bindings/document.lm2#L23188) — Завершить чтение массива.
-- [`document\binary\mpack_done_map`](../../docs/core_catalog/bindings/document.lm2#L23191) — Завершить чтение словаря.
-- [`document\binary\mpack_done_type`](../../docs/core_catalog/bindings/document.lm2#L23193) — Завершить чтение заданного типа.
-- [`document\binary\mpack_expect_enum`](../../docs/core_catalog/bindings/document.lm2#L23215) — Прочитать строку из заданного списка и вернуть её индекс.
-- [`document\binary\mpack_expect_enum_optional`](../../docs/core_catalog/bindings/document.lm2#L23216) — Прочитать строку из заданного списка и вернуть её индекс; при отсутствии совпадения вернуть `count`.
-- [`document\binary\mpack_expect_false`](../../docs/core_catalog/bindings/document.lm2#L23222) — Прочитать логическое значение; если оно не false, установить mpack_error_type.
-- [`document\binary\mpack_expect_i16`](../../docs/core_catalog/bindings/document.lm2#L23226) — Прочитать 16-битное знаковое целое.
-- [`document\binary\mpack_expect_i16_max`](../../docs/core_catalog/bindings/document.lm2#L23227) — Прочитать 16-битное знаковое целое в диапазоне от 0 до max_value.
-- [`document\binary\mpack_expect_i16_range`](../../docs/core_catalog/bindings/document.lm2#L23228) — Прочитать 16-битное знаковое целое с проверкой заданного диапазона.
-- [`document\binary\mpack_expect_i32`](../../docs/core_catalog/bindings/document.lm2#L23229) — Прочитать 32-битное знаковое целое.
-- [`document\binary\mpack_expect_i32_max`](../../docs/core_catalog/bindings/document.lm2#L23230) — Прочитать 32-битное знаковое целое в диапазоне от 0 до max_value.
-- [`document\binary\mpack_expect_i32_range`](../../docs/core_catalog/bindings/document.lm2#L23231) — Прочитать 32-битное знаковое целое с проверкой заданного диапазона.
-- [`document\binary\mpack_expect_i64`](../../docs/core_catalog/bindings/document.lm2#L23232) — Прочитать 64-битное знаковое целое.
-- [`document\binary\mpack_expect_i64_max`](../../docs/core_catalog/bindings/document.lm2#L23233) — Прочитать 64-битное знаковое целое в диапазоне от 0 до max_value.
-- [`document\binary\mpack_expect_i64_range`](../../docs/core_catalog/bindings/document.lm2#L23234) — Прочитать 64-битное знаковое целое с проверкой заданного диапазона.
-- [`document\binary\mpack_expect_i8`](../../docs/core_catalog/bindings/document.lm2#L23235) — Прочитать 8-битное знаковое целое.
-- [`document\binary\mpack_expect_i8_max`](../../docs/core_catalog/bindings/document.lm2#L23236) — Прочитать 8-битное знаковое целое в диапазоне от 0 до max_value.
-- [`document\binary\mpack_expect_i8_range`](../../docs/core_catalog/bindings/document.lm2#L23237) — Прочитать 8-битное знаковое целое с проверкой заданного диапазона.
-- [`document\binary\QCBORDecode_Finish`](../../docs/core_catalog/bindings/document.lm2#L22473) — Проверить успешное завершение декодирования.
-- [`document\binary\QCBORDecode_PartialFinish`](../../docs/core_catalog/bindings/document.lm2#L22584) — Получить число уже прочитанных байтов.
+- [`document\binary\QCBORDecode_EndCheck`](../../docs/core_catalog/bindings/document.lm2#L13993) — Проверить, находится ли курсор в конце входных данных.
+- [`document\binary\QCBORDecode_GetAndResetError`](../../docs/core_catalog/bindings/document.lm2#L14018) — Получить и сбросить ошибку декодирования.
+- [`document\binary\QCBORDecode_GetArray`](../../docs/core_catalog/bindings/document.lm2#L14232) — Получить закодированные байты массива.
+- [`document\binary\QCBORDecode_GetB64`](../../docs/core_catalog/bindings/document.lm2#L13638) — Декодировать следующий элемент как текст base64.
+- [`document\binary\QCBORDecode_GetB64URL`](../../docs/core_catalog/bindings/document.lm2#L13643) — Декодировать следующий элемент как текст base64URL.
+- [`document\binary\QCBORDecode_GetError`](../../docs/core_catalog/bindings/document.lm2#L14023) — Получить ошибку декодирования.
+- [`document\binary\QCBORDecode_GetMap`](../../docs/core_catalog/bindings/document.lm2#L14237) — Получить байты, составляющие словарь.
+- [`document\binary\QCBORDecode_GetRegex`](../../docs/core_catalog/bindings/document.lm2#L13684) — Декодировать следующий элемент как регулярное выражение.
+- [`document\binary\QCBORDecode_Init`](../../docs/core_catalog/bindings/document.lm2#L12089) — Инициализировать контекст декодера CBOR.
+- [`document\binary\QCBORDecode_IsNotWellFormedError`](../../docs/core_catalog/bindings/document.lm2#L13972) — Проверить, означает ли ошибка некорректную структуру CBOR.
+- [`document\binary\QCBORDecode_IsUnrecoverableError`](../../docs/core_catalog/bindings/document.lm2#L13977) — Проверить, допускает ли ошибка декодирования восстановление.
+- [`document\binary\QCBORDecode_Private_GetArrayOrMap`](../../docs/core_catalog/bindings/document.lm2#L13819)
+- [`document\binary\QCBORDecode_Private_SearchAndGetArrayOrMap`](../../docs/core_catalog/bindings/document.lm2#L14272)
+- [`document\binary\QCBORDecode_RetrieveUndecodedInput`](../../docs/core_catalog/bindings/document.lm2#L14038) — Получить ещё не декодированную часть входного буфера.
+- [`document\binary\QCBORDecode_Rewind`](../../docs/core_catalog/bindings/document.lm2#L14043) — Переместить курсор обхода в начало отображения, массива, CBOR в байтовой строке или входных данных.
+- [`document\binary\QCBORDecode_SetError`](../../docs/core_catalog/bindings/document.lm2#L11992) — Вручную установить состояние ошибки или пользовательскую ошибку.
+- [`document\binary\QCBORDecode_SetMemPool`](../../docs/core_catalog/bindings/document.lm2#L12049) — Настроить MemPool для выделения памяти под строки неопределённой длины.
+- [`document\binary\QCBORDecode_SetUpAllocator`](../../docs/core_catalog/bindings/document.lm2#L11861) — Задать пользовательское средство выделения памяти для строк неопределённой длины.
+- [`document\binary\QCBORDecode_Tell`](../../docs/core_catalog/bindings/document.lm2#L14048) — Получить текущее смещение курсора обхода во входном CBOR.
+- [`document\binary\UsefulInputBuf_GetBufferLength`](../../docs/core_catalog/bindings/document.lm2#L14653) — Получить длину входного буфера.
+- [`document\binary\UsefulInputBuf_GetError`](../../docs/core_catalog/bindings/document.lm2#L14668) — Получить состояние ошибки.
+- [`document\binary\UsefulInputBuf_GetUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L13095) — Прочитать `UsefulBuf` из входного буфера.
+- [`document\binary\UsefulInputBuf_RetrieveUndecodedInput`](../../docs/core_catalog/bindings/document.lm2#L14693) — Получить ещё не декодированную часть входного буфера.
+- [`document\binary\UsefulOutBuf_GetEndPosition`](../../docs/core_catalog/bindings/document.lm2#L14724) — Получить позицию конца данных в UsefulOutBuf.
+- [`document\binary\UsefulOutBuf_GetError`](../../docs/core_catalog/bindings/document.lm2#L14729) — Получить текущее состояние ошибки.
+- [`document\binary\UsefulOutBuf_GetOutPlace`](../../docs/core_catalog/bindings/document.lm2#L14734) — Получить указатель и длину неиспользованной части выходного буфера.
+- [`document\binary\base64_decode`](../../docs/core_catalog/bindings/document.lm2#L412) — Декодировать строку в обычный текст.
+- [`document\binary\base64_decode_len`](../../docs/core_catalog/bindings/document.lm2#L401) — Получить максимальную длину буфера для декодирования заданной строки в обычный текст.
+- [`document\binary\cbor_parser_init_reader`](../../docs/core_catalog/bindings/document.lm2#L19043)
+- [`document\binary\cbor_value_get_array_length`](../../docs/core_catalog/bindings/document.lm2#L19258)
+- [`document\binary\cbor_value_get_map_length`](../../docs/core_catalog/bindings/document.lm2#L19263)
+- [`document\binary\cbor_value_get_type`](../../docs/core_catalog/bindings/document.lm2#L19095)
+- [`document\binary\cmp_read_char`](../../docs/core_catalog/bindings/document.lm2#L1125)
+- [`document\binary\cmp_read_long`](../../docs/core_catalog/bindings/document.lm2#L1186)
+- [`document\binary\cmp_read_nfix`](../../docs/core_catalog/bindings/document.lm2#L1130)
+- [`document\binary\cmp_read_object`](../../docs/core_catalog/bindings/document.lm2#L1267)
+- [`document\binary\cmp_read_pfix`](../../docs/core_catalog/bindings/document.lm2#L1135)
+- [`document\binary\cmp_read_sfix`](../../docs/core_catalog/bindings/document.lm2#L1145)
+- [`document\binary\cmp_read_short`](../../docs/core_catalog/bindings/document.lm2#L1303)
+- [`document\binary\cmp_read_uchar`](../../docs/core_catalog/bindings/document.lm2#L1155)
+- [`document\binary\cmp_read_ufix`](../../docs/core_catalog/bindings/document.lm2#L1160)
+- [`document\binary\cmp_read_ulong`](../../docs/core_catalog/bindings/document.lm2#L1473)
+- [`document\binary\cmp_read_ushort`](../../docs/core_catalog/bindings/document.lm2#L1313)
+- [`document\binary\mpack_discard`](../../docs/core_catalog/bindings/document.lm2#L5710) — Прочитать и отбросить следующий объект.
+- [`document\binary\mpack_done_array`](../../docs/core_catalog/bindings/document.lm2#L5715) — Завершить чтение массива.
+- [`document\binary\mpack_done_map`](../../docs/core_catalog/bindings/document.lm2#L5730) — Завершить чтение словаря.
+- [`document\binary\mpack_done_type`](../../docs/core_catalog/bindings/document.lm2#L4163) — Завершить чтение заданного типа.
+- [`document\binary\mpack_expect_enum`](../../docs/core_catalog/bindings/document.lm2#L4114) — Прочитать строку из заданного списка и вернуть её индекс.
+- [`document\binary\mpack_expect_enum_optional`](../../docs/core_catalog/bindings/document.lm2#L4119) — Прочитать строку из заданного списка и вернуть её индекс; при отсутствии совпадения вернуть `count`.
+- [`document\binary\mpack_expect_false`](../../docs/core_catalog/bindings/document.lm2#L5765) — Прочитать логическое значение; если оно не false, установить mpack_error_type.
+- [`document\binary\mpack_expect_i16`](../../docs/core_catalog/bindings/document.lm2#L5780) — Прочитать 16-битное знаковое целое.
+- [`document\binary\mpack_expect_i16_max`](../../docs/core_catalog/bindings/document.lm2#L3672) — Прочитать 16-битное знаковое целое в диапазоне от 0 до max_value.
+- [`document\binary\mpack_expect_i16_range`](../../docs/core_catalog/bindings/document.lm2#L3696) — Прочитать 16-битное знаковое целое с проверкой заданного диапазона.
+- [`document\binary\mpack_expect_i32`](../../docs/core_catalog/bindings/document.lm2#L5785) — Прочитать 32-битное знаковое целое.
+- [`document\binary\mpack_expect_i32_max`](../../docs/core_catalog/bindings/document.lm2#L3719) — Прочитать 32-битное знаковое целое в диапазоне от 0 до max_value.
+- [`document\binary\mpack_expect_i32_range`](../../docs/core_catalog/bindings/document.lm2#L3743) — Прочитать 32-битное знаковое целое с проверкой заданного диапазона.
+- [`document\binary\mpack_expect_i64`](../../docs/core_catalog/bindings/document.lm2#L5790) — Прочитать 64-битное знаковое целое.
+- [`document\binary\mpack_expect_i64_max`](../../docs/core_catalog/bindings/document.lm2#L3766) — Прочитать 64-битное знаковое целое в диапазоне от 0 до max_value.
+- [`document\binary\mpack_expect_i64_range`](../../docs/core_catalog/bindings/document.lm2#L3817) — Прочитать 64-битное знаковое целое с проверкой заданного диапазона.
+- [`document\binary\mpack_expect_i8`](../../docs/core_catalog/bindings/document.lm2#L5795) — Прочитать 8-битное знаковое целое.
+- [`document\binary\mpack_expect_i8_max`](../../docs/core_catalog/bindings/document.lm2#L3853) — Прочитать 8-битное знаковое целое в диапазоне от 0 до max_value.
+- [`document\binary\mpack_expect_i8_range`](../../docs/core_catalog/bindings/document.lm2#L3882) — Прочитать 8-битное знаковое целое с проверкой заданного диапазона.
+- [`document\binary\QCBORDecode_Finish`](../../docs/core_catalog/bindings/document.lm2#L14013) — Проверить успешное завершение декодирования.
+- [`document\binary\QCBORDecode_PartialFinish`](../../docs/core_catalog/bindings/document.lm2#L14338) — Получить число уже прочитанных байтов.
 
 [Все группы операторов](../operators.ru.md) · [Бинарные форматы данных](document-binary.ru.md)

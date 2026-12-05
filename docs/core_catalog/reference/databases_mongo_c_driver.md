@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/databases_mongo_c_driver.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [db\document](../bindings/db.lm2#L1008) · [document\bson](../bindings/document.lm2#L23631).
+Адаптеры: [db\document](../bindings/db.lm2#L915) · [document\bson](../bindings/document.lm2#L21289).
 
 Версия: `2.5.9`.
 Записей: **2466**; кандидатов вызова: **1258**; scalar prototypes: **2**.

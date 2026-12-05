@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/knowledge_extra_libdmtx.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image\barcode](../bindings/image.lm2#L19).
+Адаптеры: [image\barcode](../bindings/image.lm2#L16).
 
 Версия: `0.7.9 snapshot`.
 Записей: **82**; кандидатов вызова: **81**; scalar prototypes: **3**.

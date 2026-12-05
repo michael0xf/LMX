@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/archives_kuba_zip.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [archive](../bindings/archive.lm2#L269).
+Адаптеры: [archive](../bindings/archive.lm2#L242).
 
 Версия: `v0.3.15+miniz.3.1.2`.
 Записей: **43**; кандидатов вызова: **43**; scalar prototypes: **0**.

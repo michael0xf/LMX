@@ -12,7 +12,7 @@ Interpolation computes a value between specified points or states. Linear varian
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| cglm | [Help](../../docs/core_catalog/bindings/extras_cglm.help.lmx) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L9029) | Vectors, matrices, quaternions and graphics transforms. |
+| cglm | [Help](../../docs/core_catalog/bindings/extras_cglm.help.lmx) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L8117) | Vectors, matrices, quaternions and graphics transforms. |
 
 <a id="purpose-interpolation"></a>
 ## Curves and interpolation
@@ -27,12 +27,12 @@ Interpolation computes a value between specified points or states. Linear varian
 | `c0`, `c1`, `t0`, `t1` | Bézier control values or Hermite endpoint tangents. |
 | `s`, `prm` | Curve parameter; 0 and 1 correspond to its endpoints. |
 
-- [`math\linear\bezier`](../../docs/core_catalog/bindings/math.lm2#L47804)
-- [`math\linear\decasteljau`](../../docs/core_catalog/bindings/math.lm2#L47808) — iterative way to solve cubic equation
-- [`math\linear\hermite`](../../docs/core_catalog/bindings/math.lm2#L49378)
-- [`math\linear\glmc_bezier`](../../docs/core_catalog/bindings/math.lm2#L47917)
-- [`math\linear\glmc_decasteljau`](../../docs/core_catalog/bindings/math.lm2#L47918)
-- [`math\linear\glmc_hermite`](../../docs/core_catalog/bindings/math.lm2#L47978)
+- [`math\linear\bezier`](../../docs/core_catalog/bindings/math.lm2#L8461)
+- [`math\linear\decasteljau`](../../docs/core_catalog/bindings/math.lm2#L8427) — iterative way to solve cubic equation
+- [`math\linear\hermite`](../../docs/core_catalog/bindings/math.lm2#L8475)
+- [`math\linear\glmc_bezier`](../../docs/core_catalog/bindings/math.lm2#L21200)
+- [`math\linear\glmc_decasteljau`](../../docs/core_catalog/bindings/math.lm2#L21190)
+- [`math\linear\glmc_hermite`](../../docs/core_catalog/bindings/math.lm2#L21210)
 
 
 <a id="family-easing"></a>
@@ -40,68 +40,68 @@ Interpolation computes a value between specified points or states. Linear varian
 
 **Arguments:** `t` — Normalized interpolation progress from 0 to 1; the function returns progress adjusted by the chosen easing curve.
 
-- [`math\linear\ease_back_in`](../../docs/core_catalog/bindings/math.lm2#L47814)
-- [`math\linear\ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L47815)
-- [`math\linear\ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L47816)
-- [`math\linear\ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L47817)
-- [`math\linear\ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L47818)
-- [`math\linear\ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L47819)
-- [`math\linear\ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L47820)
-- [`math\linear\ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L47821)
-- [`math\linear\ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L47822)
-- [`math\linear\ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L47823)
-- [`math\linear\ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L47824)
-- [`math\linear\ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L47825)
-- [`math\linear\ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L47826)
-- [`math\linear\ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L47827)
-- [`math\linear\ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L47828)
-- [`math\linear\ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L47829)
-- [`math\linear\ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L47830)
-- [`math\linear\ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L47831)
-- [`math\linear\ease_linear`](../../docs/core_catalog/bindings/math.lm2#L47832)
-- [`math\linear\ease_quad_in`](../../docs/core_catalog/bindings/math.lm2#L47833)
-- [`math\linear\ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L47834)
-- [`math\linear\ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L47835)
-- [`math\linear\ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L47836)
-- [`math\linear\ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L47837)
-- [`math\linear\ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L47838)
-- [`math\linear\ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L47839)
-- [`math\linear\ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L47840)
-- [`math\linear\ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L47841)
-- [`math\linear\ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L47842)
-- [`math\linear\ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L47843)
-- [`math\linear\ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L47844)
-- [`math\linear\glmc_ease_back_in`](../../docs/core_catalog/bindings/math.lm2#L47922)
-- [`math\linear\glmc_ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L47923)
-- [`math\linear\glmc_ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L47924)
-- [`math\linear\glmc_ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L47925)
-- [`math\linear\glmc_ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L47926)
-- [`math\linear\glmc_ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L47927)
-- [`math\linear\glmc_ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L47928)
-- [`math\linear\glmc_ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L47929)
-- [`math\linear\glmc_ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L47930)
-- [`math\linear\glmc_ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L47931)
-- [`math\linear\glmc_ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L47932)
-- [`math\linear\glmc_ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L47933)
-- [`math\linear\glmc_ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L47934)
-- [`math\linear\glmc_ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L47935)
-- [`math\linear\glmc_ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L47936)
-- [`math\linear\glmc_ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L47937)
-- [`math\linear\glmc_ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L47938)
-- [`math\linear\glmc_ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L47939)
-- [`math\linear\glmc_ease_linear`](../../docs/core_catalog/bindings/math.lm2#L47940)
-- [`math\linear\glmc_ease_quad_in`](../../docs/core_catalog/bindings/math.lm2#L47941)
-- [`math\linear\glmc_ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L47942)
-- [`math\linear\glmc_ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L47943)
-- [`math\linear\glmc_ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L47944)
-- [`math\linear\glmc_ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L47945)
-- [`math\linear\glmc_ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L47946)
-- [`math\linear\glmc_ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L47947)
-- [`math\linear\glmc_ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L47948)
-- [`math\linear\glmc_ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L47949)
-- [`math\linear\glmc_ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L47950)
-- [`math\linear\glmc_ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L47951)
-- [`math\linear\glmc_ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L47952)
+- [`math\linear\ease_back_in`](../../docs/core_catalog/bindings/math.lm2#L8504)
+- [`math\linear\ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L8509)
+- [`math\linear\ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L8514)
+- [`math\linear\ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L8519)
+- [`math\linear\ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L8524)
+- [`math\linear\ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L8529)
+- [`math\linear\ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L8534)
+- [`math\linear\ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L8539)
+- [`math\linear\ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L8544)
+- [`math\linear\ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L8549)
+- [`math\linear\ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L8554)
+- [`math\linear\ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L8559)
+- [`math\linear\ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L8564)
+- [`math\linear\ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L8569)
+- [`math\linear\ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L8574)
+- [`math\linear\ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L8579)
+- [`math\linear\ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L8584)
+- [`math\linear\ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L8589)
+- [`math\linear\ease_linear`](../../docs/core_catalog/bindings/math.lm2#L8594)
+- [`math\linear\ease_quad_in`](../../docs/core_catalog/bindings/math.lm2#L8599)
+- [`math\linear\ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L8604)
+- [`math\linear\ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L8609)
+- [`math\linear\ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L8614)
+- [`math\linear\ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L8619)
+- [`math\linear\ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L8624)
+- [`math\linear\ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L8629)
+- [`math\linear\ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L8634)
+- [`math\linear\ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L8639)
+- [`math\linear\ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L8644)
+- [`math\linear\ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L8649)
+- [`math\linear\ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L8654)
+- [`math\linear\glmc_ease_back_in`](../../docs/core_catalog/bindings/math.lm2#L21216)
+- [`math\linear\glmc_ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L21218)
+- [`math\linear\glmc_ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L21220)
+- [`math\linear\glmc_ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L21222)
+- [`math\linear\glmc_ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L21224)
+- [`math\linear\glmc_ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L21226)
+- [`math\linear\glmc_ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L21228)
+- [`math\linear\glmc_ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L21230)
+- [`math\linear\glmc_ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L21232)
+- [`math\linear\glmc_ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L21234)
+- [`math\linear\glmc_ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L21236)
+- [`math\linear\glmc_ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L21238)
+- [`math\linear\glmc_ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L21240)
+- [`math\linear\glmc_ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L21242)
+- [`math\linear\glmc_ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L21244)
+- [`math\linear\glmc_ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L21246)
+- [`math\linear\glmc_ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L21248)
+- [`math\linear\glmc_ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L21250)
+- [`math\linear\glmc_ease_linear`](../../docs/core_catalog/bindings/math.lm2#L21252)
+- [`math\linear\glmc_ease_quad_in`](../../docs/core_catalog/bindings/math.lm2#L21254)
+- [`math\linear\glmc_ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L21256)
+- [`math\linear\glmc_ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L21258)
+- [`math\linear\glmc_ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L21260)
+- [`math\linear\glmc_ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L21262)
+- [`math\linear\glmc_ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L21264)
+- [`math\linear\glmc_ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L21266)
+- [`math\linear\glmc_ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L21268)
+- [`math\linear\glmc_ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L21270)
+- [`math\linear\glmc_ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L21272)
+- [`math\linear\glmc_ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L21274)
+- [`math\linear\glmc_ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L21276)
 
 <a id="example-capi_849d06d403a165fa"></a>
 #### Example: `math\linear\glmc_ease_quad_in`
@@ -148,15 +148,15 @@ The example check expects: `0.25`.
 | `edge0`, `edge1`, `x` | Transition bounds and the `smoothstep` input. |
 | `s`, `m`, `c` | Cubic polynomial parameter, 4 × 4 basis matrix and four-component coefficient vector. |
 
-- [`math\linear\lerp`](../../docs/core_catalog/bindings/math.lm2#L49498) — linear interpolation between two numbers
-- [`math\linear\lerpc`](../../docs/core_catalog/bindings/math.lm2#L49499) — clamped linear interpolation between two numbers
-- [`math\linear\smc`](../../docs/core_catalog/bindings/math.lm2#L49897) — helper function to calculate S*M*C multiplication for curves
-- [`math\linear\smooth`](../../docs/core_catalog/bindings/math.lm2#L49898)
-- [`math\linear\smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L49899) — smoothstep interpolation between two numbers
-- [`math\linear\smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L49900) — clamped smoothstep interpolation between two numbers
-- [`math\linear\smoothstep`](../../docs/core_catalog/bindings/math.lm2#L49901) — threshold function with a smooth transition (according to OpenCL specs)
-- [`math\linear\glmc_smc`](../../docs/core_catalog/bindings/math.lm2#L48390)
-- [`math\linear\glms_smc`](../../docs/core_catalog/bindings/math.lm2#L49120) — helper function to calculate S*M*C multiplication for curves
+- [`math\linear\lerp`](../../docs/core_catalog/bindings/math.lm2#L8338) — linear interpolation between two numbers
+- [`math\linear\lerpc`](../../docs/core_catalog/bindings/math.lm2#L8343) — clamped linear interpolation between two numbers
+- [`math\linear\smc`](../../docs/core_catalog/bindings/math.lm2#L9438) — helper function to calculate S*M*C multiplication for curves
+- [`math\linear\smooth`](../../docs/core_catalog/bindings/math.lm2#L8659)
+- [`math\linear\smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L8348) — smoothstep interpolation between two numbers
+- [`math\linear\smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L8353) — clamped smoothstep interpolation between two numbers
+- [`math\linear\smoothstep`](../../docs/core_catalog/bindings/math.lm2#L8265) — threshold function with a smooth transition (according to OpenCL specs)
+- [`math\linear\glmc_smc`](../../docs/core_catalog/bindings/math.lm2#L9428)
+- [`math\linear\glms_smc`](../../docs/core_catalog/bindings/math.lm2#L9433) — helper function to calculate S*M*C multiplication for curves
 
 
 [All operator groups](../operators.en.md) · [Linear algebra](math-linear.en.md)

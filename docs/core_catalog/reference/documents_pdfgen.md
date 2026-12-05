@@ -2,7 +2,7 @@
 
 [Первичный LMX-каталог](../catalog/documents_pdfgen.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\pdf](../bindings/document.lm2#L109803).
+Адаптеры: [document\pdf](../bindings/document.lm2#L98920).
 
 Версия: `0.1.0`.
 Записей: **33**; кандидатов вызова: **29**; scalar prototypes: **0**.

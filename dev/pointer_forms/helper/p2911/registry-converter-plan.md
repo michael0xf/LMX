@@ -24,6 +24,16 @@ until the ok.
 Question 2 answered by the probe: in a machine module the line is NOT the value layer's
 record and NOT `[]char` — it is the converter's own record.
 
+## The C probes (the graph route; the stage graph tool, run FILE 1 ENTRY; no builds)
+
+- C1: a method-LOCAL record is refused TODAY in every form — typed `Line: t` and dynamic `t: (offset: 3; length: 5)`, with and without an initializer: answer 3 (the probe files c_probe.lm2, min_c1*.lm2). The flat int local works; the ROOT records work. THE GAP: local records.
+- C2: the root-record chains: the pointer-field assignments `LineA
+ext := LineB` and `:= @LineB` answer 4 (the value the place does not admit); the read of a root field from another record's method needs the direct body form (the nested `body:` I first wrote refuses 3 — the working methods carry the statements directly, as the accepted rows do). The chain end-to-end = not yet green; the next iteration.
+- C3: `length("abc")` = 3, rc 0 (min3.lm2); `slice`/`range`/`concat` calls on literals EXECUTE (rc 0) but the result into an int place does not land (Seen stays at the sentinel) — the same value-delivery refusal family my strings map records (length reads only literal expressions, not places; the element read of a literal refuses 11; two literals compare — refusal 3).
+- C4/C5: **THE DUMP IS THE PRINT CHANNEL — PROVEN**: a multi-line text literal (the raw series) inside a record runs rc 0 and the AFTER dump prints the text verbatim (c5b.lm2: the header's struct lines as data, two occurrences = the BEFORE and the AFTER). The host-wrapper form the review named = PROVEN at the print end: the launcher composes the converter's records + the header's text as ONE literal + the call; the unit's text lands in the printed dump.
+
+The decision inputs: C1 (the local records) and the C3 value-delivery = the named gaps; C4/C5 = proven; C2 = the pointer admission open (4).
+
 ## The route
 
 The converter is a machine module CALLED BY A METHOD OF THE TOOL — a command like the

@@ -1,0 +1,3 @@
+# gp_compound_paren, 4 Dec 2026 (helper, Request CODER-HELPER-S4-GROUPING-20261204-S4): P0 reading of (x += 3) alone.
+int: x 1
+(x += 3)

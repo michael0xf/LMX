@@ -1,0 +1,10 @@
+# f_priority_plus_value: `sys\priority("+")` must BE 100; any other value divides by zero (exit 6).
+Case:
+    int: seen 0
+    run:
+        int: p sys\priority("+")
+        if: p = 100
+            data\seen := p
+        else:
+            data\seen := 1 / 0
+        ---

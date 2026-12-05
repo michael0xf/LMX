@@ -1,0 +1,14 @@
+# f_operand_result: the operand with a result (return: int), an apply body, used infix; the exit tells the route:
+# 5 = apply_selected without a result (run:11887), 2 = grouping refusal, 3 = unknown name, 11 = the receiver-form route.
+Case:
+    int: seen 0
+    run:
+        data\seen := (3 myOp 4)
+    myOp:
+        left: @int
+        depth: int
+        right: @int
+        PRIORITY: 100
+        return: int
+        apply:
+            return: 7

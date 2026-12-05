@@ -1,0 +1,8 @@
+# b_dot_infix_atoms: `a .: b` on two int places -- is `.:` read at all outside a slice?
+Case:
+    int: a 1
+    int: b 2
+    int: seen 0
+    run:
+        a .: b
+        data\seen := a

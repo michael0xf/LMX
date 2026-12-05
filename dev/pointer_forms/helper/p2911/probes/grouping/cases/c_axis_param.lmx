@@ -1,0 +1,6 @@
+# c_axis_param: `sum(M; axis := 1)` -- the norm's axis reduction call (TENSOR 6.3).
+Case:
+    []int: values [1 2 3 4]
+    int: seen 0
+    run:
+        data\seen := sum(values; axis := 1)

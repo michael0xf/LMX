@@ -1,0 +1,6 @@
+# gp_assign_in_expr, 4 Dec 2026 (helper, Request CODER-HELPER-S4-GROUPING-20261204-S4): norm :132 `1 + v := 2 + 3` reads `:=` inside the expression scale; here the write sits inside an RHS group.
+int: x 0
+int: y 0
+@: Observed (int: seen 0)
+y := (x := 5) + 1
+Observed\seen := y * 10 + x

@@ -1,0 +1,7 @@
+# b_dot_quote: the receiver spelling `` `.:`(target; source) `` -- OPERATION_FORMS: the exact name and the bare operator are different keys.
+Case:
+    []int: values [1 2 3 4]
+    int: seen 0
+    run:
+        `.:`(values[:]; 0)
+        data\seen := values[2]

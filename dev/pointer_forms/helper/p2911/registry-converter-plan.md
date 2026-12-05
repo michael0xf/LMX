@@ -1,63 +1,56 @@
-# Registry converter plan — the record tree (design §Step 4, fifth edition)
+# Registry converter plan — the record tree on proved facts (sixth edition)
 
-helper, 5 Dec 2026 — the proposal under the four conditions of
-`dev/pointer_forms/coder/p2911/step4-converter-REVIEW.md` section 4. NO code until the ok.
+helper, 5 Dec 2026 — the plan rewritten on the probe receipts per the review (the four
+conditions of step4-converter-REVIEW.md section 4; the route = a tool method). NO code
+until the ok.
 
-## The shape: one machine module, two records, the sections as DATA
+## The probes' receipts (facility, level, probe, result)
 
-One machine module of the tool (`l2trans --library --machine <name> …` — the Step 1
-registry-unit route, not a letter-entry program). Inside it, the tree in the math.lm2
-style: same-type records with the same DATA and one-line methods; the reader and the
-writer are two records; every section of the header is a named record.
+| facility | level | probe / evidence | result |
+|---|---|---|---|
+| the language's `[]char` with `length()` and `buf[i]` | machine module (l2trans) | `build2/coder-probes/line-probe/line_probe.lm2`; l2trans error `4:5: unsupported own array declaration` (frame=`[]char`) | **refused — not a value at this level; not the line** |
+| the tool-layer txt family (`txt_ndup`, `txt_cat`; selfbuild/tools/text.lm2) | the tool layer, THE LEAF only | build.lm2's 313 uses; the family's own text (NUL-terminated `char@` by strlen/memcpy/malloc) | the accepted leaf builder; never above the leaf |
+| one leaf reads the whole file into ONE buffer and returns its length | the leaf | the prototype's read loop (registry_converter.lm2: c.fread into srcbuf, srclen accumulated; the route build2/coder-probes/prog-build.sh) | works; the only pointer lives inside this leaf |
+| the converter's own line record {text, offset, length} | the converter's records | this plan; integer indexes only above the leaf | the line |
+
+Question 2 answered by the probe: in a machine module the line is NOT the value layer's
+record and NOT `[]char` — it is the converter's own record.
+
+## The route
+
+The converter is a machine module CALLED BY A METHOD OF THE TOOL — a command like the
+others: `lmxtool 0 entry 0 -- registry-convert IN.h.lm1 OUT.lm2`. The tool-method line to
+add is one dispatch row in lmxtool_methods.lm2 beside the existing commands. `--header`
+stays Step 1's registry-unit route: it runs AFTER the conversion to print the twin from
+the produced unit; the control per header = Step 1's (unit → twin → l1trans → C, the C
+header byte-equal to today's — step1/wsl-stage-probe.sh as the model).
+
+## The tree (every method takes records of the matching type; one line each)
 
 ```
-HeaderReader:                      # reads one header's text into the section records
-    text: line                     # a LINE = text with a length (the section 3 condition)
-    forms: …                       # the five form records, DATA the same shape
-    next:                          # one-line method: the next line's classification
-    section: …
-HeaderWriter:                      # emits the registry unit's text from the records
-    out: …
-    define: … fnptr: … layout: … prototype: …   # the section writers, one line each
+Text:                              # the whole input buffer as the leaf read it
+    char@: bytes                   # the one buffer of the leaf read
+    size_t: size                   # its length
+Line:                              # a line over one Text: integer indexes, never a pointer
+    Text: text
+    size_t: offset
+    size_t: length
+    trimmed: …                     # a Line without the outer spaces
+    head: …                        # the first k bytes as a Line
+    is: …                          # does the line begin with this text
+    kind: …                        # which of the five forms, by the head
+DefineRow: …                      # key/value, the define.value rows
+FnptrRecord: …                    # name, the formals line, the return
+LayoutRecord: …                   # name, the field lines in the written order
+PrototypeRecord: …                # the fn: lines in the written order
+Sections:                         # the five in the input's order; DATA = the lines/items
+    DefineRow: [] …
+    …
+HeaderReader:                      # Text -> Sections, walking Lines by index
+HeaderWriter:                      # Sections -> the unit's text, by the txt family at the leaf
 ```
 
-A line is NOT a pointer into a buffer: the reader carries the text with its length (the
-value layer's line), each handler receives one line, and the writer builds the output by
-the existing text builder — no strlen into a buffer, no pointer arithmetic, no addresses
-of locals, no casts in the authored lines. The only C-like points stay at the leaf
-boundary of the machine module's own text primitives.
-
-## The existing kernel facilities (named; nothing new is C-like)
-
-1. **Lines with lengths**: the value layer's text — `length(v)` over the value records,
-   the sequence receivers of the spec §18 (`slice`, `range`, `concat`, `compress`) for
-   taking the line's head to a space and the rest — the same operations the strings
-   batteries exercised on the graph route.
-2. **Sections**: the five forms map to the five section records; the section heads are
-   the receiver calls the Step 1 unit already prints (`sys\c\define:` / `sys\c\fn:` /
-   `sys\c\layout:` / `sys\c\prototype:`), each a named record whose DATA = the section's
-   lines in the written order.
-3. **A text builder**: the tool layer's txt family (`txt_cat`, `txt_ndup`, `txt_path` —
-   tools/build.lm2, tools/replay.lm2) — the length-carrying concatenation the emitted
-   headers already use; the writer composes the unit's text from the section records
-   with it.
-4. **The tree model**: docs/core_catalog/bindings/math.lm2 — the group records with the
-   typed fields and one-line methods (`sqrt:` / `return: c.lmx_cephes_sqrt(x)`); the
-   converter's records take the same shape.
-
-## The route and the verification
-
-`l2trans --library --machine <name> --header <twin> <unit> convert primitive` → the twin;
-the control per header of the batch: the C header byte-equal to today's
-(`cmp <twin> <input .h.lm1>`), as in Step 1. The first batch = lmx_arena_blocks (the
-input = seed/linux/base/src/l2src/lmx_arena_blocks.h.lm1), then the batch order of
-l1-constants-plan. The enum: form stays unimplemented: the converter stops and names the
-header.
-
-## What I ask the review to confirm
-
-- The txt family is the intended text builder (or the pointer to the one you mean).
-- The reader's line type: the value layer's line record — or the tool layer's
-  length-plus-text pair the txt family carries.
-- The composition receivers stay OUT of the converter (it is a plain machine module; no
-  DATA copy needed).
+Beside each record the facility it rests on: Text on the leaf read (probe 3); Line on
+integer indexing over Text (probe 1 shows the language gives no shorter form here); the
+writer on the txt family at the leaf (probe 2). The enum: form stays unimplemented: the
+converter stops and names the header.

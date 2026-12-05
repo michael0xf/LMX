@@ -94,3 +94,25 @@ the route-discrepancy test ~30 min; the cross-translation script + the first FE0
 plus the tree-composition fix for the replay carrier (a decision + one overlay line). R1
 (alive variant via a pe-construct rewrite) = a norm change I do not recommend; as pure
 intermediate builds it does not reach HEAD at all.
+
+
+## CORRECTION (gate-zero, 5 Dec later): blocker #1 reclassified
+
+The gate-zero run (d110-gate-zero.md) overturned section 1 blocker 1: on the TRUE route
+(lmxtool_methods.lm2 + build.lm2 + 32 parts as ONE unit, cwd = stage src; the record.txt of the
+accepted str11/s5-15 builds) the s5-15 feh01 TRANSLATES the pe construct (42 checks, 0 roots).
+The earlier refusals came from the stale win-stage parts: every win-reachable build.lm2 lacks
+exe_pe_offset (the definition exists only in the astra overlay and selfbuild/) -- the call does
+not resolve and the assignment refuses at the destination atom. Blocker #1 = a COMPOSITION gap
+(the same class as the replay carrier), not a frontend gap; the census sweep rows that refused
+at :1233 must be read under this lens. Two REAL additions from the gate-zero:
+1. the K27b win-setter had a genuine const-binding bug (os_env_set_stage(const char@) into
+   os_native(char@)) -- refused at lmxtool_methods :100:99 on the win target before reaching the
+   construct; FIXED in the working tree (both signatures made non-const, with the comment);
+2. with the callee present, the win target translates the whole unit (the tree1c root text,
+   win target: PASS).
+Net: the Windows blockers are ALL composition (the stale build.lm2, the stale replay.lm2) plus
+the now-fixed setter bug. The tree unification (17.6) removes the composition class; the
+frontend generation gap remains only as the original D-110 question for the files the OLD
+frontend genuinely cannot translate (the faithful-route census minus the composition rows).
+

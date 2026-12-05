@@ -1,0 +1,9 @@
+run:
+    int: a
+    a := 7
+    int: b
+    b := a
+    @: p @b
+    p := @a
+    log "done"
+end: run

@@ -1,0 +1,124 @@
+# Shared LMX source adapter for generated callback builders.
+# This file constructs ordinary records; LMX execution and native registration
+# are NOT_RUN. It does not implement or install a C callback trampoline.
+# Dependencies: types/common_models.lmx, types/abi_types.lmx,
+# bridge/lowering_contract.lmx, and the generated named target signatures.
+#
+# targetSignature is a ready named :: description supplied by the generated
+# facade. Its positional LMX contract is separate from the selected C ABI.
+# nativeSignature must be an actual BridgeAbi\Signature with admitted native
+# Type references. A source spelling, catalogue row or TypePlan is not one.
+# The provider must check nativeSignature against sourceContract and the exact
+# selected C declaration, calling convention, target ABI and profile before
+# constructing/registering a trampoline. The record builder proves none of
+# those native facts and does not make an unavailable function callable.
+#
+# The provider retains owner/context/target for the required interval, admits
+# the native thread and translates errors by the specific C API contract.
+# An ordinary C callback returns the actual result of its admitted LMX target;
+# it does not substitute Message delivery, a future or a synthetic zero.
+# A record stores the same target/context/owner references. This neither copies
+# their live state nor grants ownership, extends a native lifetime by itself,
+# creates an arbitrary address or executes the target during construction.
+
+BridgeSignatureAdapters:
+    # Direct ready fields: copy preserves written receiver records, so a
+    # nested copy expression is not used as physical graph-field storage.
+    Callback:
+        @: target 0
+        @: context 0
+        @: owner 0
+        []char: delivery "ordinary_direct"
+        []char: lifetime ""
+        @BridgeAbi\Signature: signature 0
+        @: targetSignature 0
+        @: sourceContract 0
+        []char: sourceId ""
+#
+    CallbackFrame:
+        @BridgeAbi\Signature: nativeSignature
+        []@: arguments
+        @: context
+        @: owner
+#
+    FrameTargetData:
+        @BridgeSignatureAdapters\CallbackFrame: call
+        return: @BridgeData\CallResult
+#
+    FrameTarget :: FrameTargetData
+
+BridgeSignatureCallbackBuild:
+    @: target
+    @: targetSignature
+    @BridgeAbi\Signature: nativeSignature
+    @: sourceContract
+    []char: sourceId
+    @: context
+    @: owner
+    []char: lifetime
+    required: target targetSignature nativeSignature sourceContract sourceId context owner lifetime
+    return: @BridgeSignatureAdapters\Callback
+    make:
+        throws: BridgeLowerError
+        if: satisfies(target; targetSignature) = 0
+            throw: BridgeLowerError(4; "Callback target does not satisfy its named LMX signature")
+        @: result (merge(@BridgeSignatureAdapters\Callback; ()))
+        result\target := target
+        result\context := context
+        result\owner := owner
+        sys\resize(result\lifetime; length(lifetime))
+        result\lifetime := lifetime
+        result\signature := nativeSignature
+        result\targetSignature := targetSignature
+        result\sourceContract := sourceContract
+        sys\resize(result\sourceId; length(sourceId))
+        result\sourceId := sourceId
+        return: result
+
+# A normalized LMX target can be written before the native declaration's
+# conditional ABI or finite variadic specialization has been selected. Its
+# fixed contract is one CallbackFrame -> CallResult; this is not a claim that
+# the underlying C callback has one parameter or returns that record.
+#
+# For delivery ordinary_call_frame the provider must select and validate the
+# nativeSignature against sourceContract before registering/entering native
+# code. It constructs a fresh CallbackFrame and argument vector for every C
+# callback activation, converts the exact native actuals into that vector,
+# then invokes the admitted target synchronously exactly once with the frame.
+# Frame context is explicit data; it neither replaces parent(target) nor
+# reparents the callable. The provider keeps its own activation's frame,
+# native arguments, selected signature, owner and cleanup identity stable
+# across nested callbacks; it does not recover them from shared target DATA.
+#
+# The actual returned CallResult is consumed: on ok=1 its value is converted
+# according to the selected non-void C result. A void C result consumes no
+# value. ok=0 or an exception follows an explicit error policy of that C API;
+# absent such a policy the provider refuses admission, rather than inventing
+# a successful zero/null return. No Message, implicit wait or deferred result
+# substitutes for the synchronous target result.
+#
+# Variadic callbacks require a finite typed specialization with C promotions
+# before native entry. Frame arguments are ordinary LMX values, not a generic
+# va_list, C stack image or permission to reinterpret graph storage. The
+# builder below only creates the normalized callback record. Its LMX execution
+# and the required provider implementation remain NOT_RUN.
+
+BridgeSignatureFrameCallbackBuild:
+    @BridgeSignatureAdapters\FrameTarget: target
+    @BridgeAbi\Signature: nativeSignature
+    @: sourceContract
+    []char: sourceId
+    @: context
+    @: owner
+    []char: lifetime
+    required: target nativeSignature sourceContract sourceId context owner lifetime
+    return: @BridgeSignatureAdapters\Callback
+    make:
+        throws: BridgeLowerError
+        @: result BridgeSignatureCallbackBuild\make(target := target; targetSignature := BridgeSignatureAdapters\FrameTarget; nativeSignature := nativeSignature; sourceContract := sourceContract; sourceId := sourceId; context := context; owner := owner; lifetime := lifetime)
+        sys\resize(result\delivery; length("ordinary_call_frame"))
+        result\delivery := "ordinary_call_frame"
+        return: result
+
+BridgeSignatureCallbackBuildSignature :: BridgeSignatureCallbackBuild
+BridgeSignatureFrameCallbackBuildSignature :: BridgeSignatureFrameCallbackBuild

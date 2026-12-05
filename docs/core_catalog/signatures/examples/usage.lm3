@@ -1,0 +1,96 @@
+# DRAFT; parser, translator and LMX runtime NOT_RUN.
+# Load the selected bindings and signatures for base_sobol and genann_genann,
+# plus their ordinary catalog, ABI and BridgeLower dependencies.
+# The first example needs an admitted direct native entry. The second also
+# needs real BridgeLower and genann pointer/profile admission.
+DirectSignatureExample:
+    return: int
+    run:
+        @C99Signatures_base_sobol\Facades\lmx_sobol_i4_bit_hi1: highest @C99Direct_capi_e2f2b23ce8df5e52\invoke
+        return: highest(n := 7)
+
+# A typed native facade returns the managed CallResult, not the C double.
+TypedSignatureExample:
+    @: context
+    @BridgeAbi\Pointer: ann
+    double: value
+    required: context ann value
+    return: @BridgeData\CallResult
+    run:
+        throws: BridgeLowerError
+        @C99Signatures_genann_genann\Facades\genann_act_linear: linear @C99Typed_capi_44616543c9845426\invoke
+        return: linear(context := context; arg_ann := ann; arg_a := value)
+
+# Ordinary synchronous LMX callback implementation: the linear activation
+# returns its input and does not inspect the supplied network descriptor.
+# A matching LMX shape is not a C function pointer or callback registration.
+LinearActivation:
+    @BridgeAbi\Pointer: arg_ann
+    double: arg_a
+    required: arg_ann arg_a
+    return: double
+    apply:
+        return: arg_a
+
+CallbackSignatureExample:
+    @BridgeAbi\Pointer: ann
+    double: value
+    required: ann value
+    return: double
+    run:
+        @C99Signatures_genann_genann\Callbacks\genann_actfun: activation @LinearActivation\apply
+        return: activation(arg_ann := ann; arg_a := value)
+
+# One shared DATA describes five prepared matrix calls. Choosing a callable
+# remains explicit; the signature does not select an algorithm by its name.
+PreparedSignatureExample:
+    @BridgeData\CallRequest: request
+    required: request
+    return: @BridgeData\CallResult
+    run:
+        throws: BridgeLowerError
+        @C99MatrixSignatures\Prepared: multiply @MatrixNativePrepared\liquidFloatMul
+        return: multiply(request := request)
+
+# Construct the actual adapter record for the ordinary callback above.
+# nativeSignature is supplied by the admitted genann provider; it is never
+# synthesized from the C spelling by this LMX method.
+CallbackAdapterExample:
+    @BridgeAbi\Signature: nativeSignature
+    @: context
+    @: owner
+    []char: lifetime
+    required: nativeSignature context owner lifetime
+    return: @BridgeSignatureAdapters\Callback
+    make:
+        throws: BridgeLowerError
+        return: C99CallbackAdapter_capi_c92d533d3deca5f1\make(target := @LinearActivation\apply; nativeSignature := nativeSignature; context := context; owner := owner; lifetime := lifetime)
+
+# A normalized target receives a per-activation argument frame and returns
+# its first converted argument. Select a native profile whose result admits
+# that value. Missing input is an explicit error, not an invented return.
+EchoCallbackFrame:
+    @BridgeSignatureAdapters\CallbackFrame: call
+    required: call
+    return: @BridgeData\CallResult
+    echo:
+        throws: BridgeLowerError
+        if: length(call\arguments) = 0
+            throw: BridgeLowerError(5; "Echo callback needs one converted argument")
+        @: result (merge(@BridgeData\CallResult; ()))
+        result\ok := 1
+        result\value := call\arguments[0]
+        return: result
+
+NormalizedCallbackAdapterExample:
+    @BridgeAbi\Signature: nativeSignature
+    @: sourceContract
+    []char: sourceId
+    @: context
+    @: owner
+    []char: lifetime
+    required: nativeSignature sourceContract sourceId context owner lifetime
+    return: @BridgeSignatureAdapters\Callback
+    make:
+        throws: BridgeLowerError
+        return: BridgeSignatureFrameCallbackBuild\make(target := @EchoCallbackFrame\echo; nativeSignature := nativeSignature; sourceContract := sourceContract; sourceId := sourceId; context := context; owner := owner; lifetime := lifetime)

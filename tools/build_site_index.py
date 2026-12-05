@@ -168,12 +168,11 @@ def main():
     sitemap_url, = [line.split(None, 1)[1] for line in (ROOT / "robots.txt").read_text().splitlines()
                     if line.startswith("Sitemap: ")]
     base = urljoin(sitemap_url, "./")
-    # Jekyll include/exclude rules apply only to GitHub Pages builds of the project tree
-    # (michael0xf.github.io). Bitbucket/GitLab mirrors localize robots.txt away from
-    # github.io; their public trees are staged with --publish-to and do not use this
-    # _config.yml filter. Sync runs this script on those mirrors without --publish-to
-    # to refresh sitemap.xml — skip the GH-only guard there.
-    if not output and "github.io" in urlsplit(base).netloc:
+    # Jekyll include rules apply to GitHub Pages builds of the project tree, not to the
+    # staged Bitbucket site tree which already contains only published paths.
+    # Sync also regenerates sitemap.xml on bb/gitlab mirrors without --publish-to; those
+    # trees share html/ links and _config.yml, so the same publishability guard applies.
+    if not output:
         check_jekyll_links(base)
     manifest = json.loads((ROOT / "html/patterns-documents.json").read_text())
     ET.register_namespace("", SITEMAP)

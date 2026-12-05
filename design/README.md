@@ -25,6 +25,7 @@ executors (code copies, controls, counters, inventories, OUTCOMES) stay under `d
 | The author's revision of 1 Dec (plan 29.11) | [revision-20261201](revision-20261201/) | the set rows whose expectation the revision changes; step 1 (redeclaration refused) |
 | The author's revision of 2 Dec (plan 29.12) | [revision-20261202](revision-20261202/) | step 2 (Array instance at declaration), step 3 (assignment into existing storage), step 4 (pointer assignment by the RHS obtained), [step 5 (lmx-link and the target Structure address)](revision-20261202/STEP5-LMX-LINK.md) |
 | The fixed point of the self-build: the unit identifier of the generated C from the unit's path inside the stage (build order step 4, decision K22 rule 3) | [leaf-writer](leaf-writer/) | coder: [the design](leaf-writer/DESIGN-UNIT-IDENTIFIER.md) (5 Dec); helper's inventory is in dev/pointer_forms/helper/p2911 |
+| The hand-written L1 headers of the kernel: what is removed, what moves to L2 now, what waits for the kernel stage (the author's rule of 5 Dec, K31) | [l1-to-l2](l1-to-l2/) | coder: [the design](l1-to-l2/DESIGN-L1-TO-L2.md) (5 Dec); helper's census, the shape of the 49 headers and the form probes are in dev/pointer_forms/helper/p2911; the open question is in LMX_blog/q/current |
 
 New designs go into the folder of their step; a new step gets a new folder and a row here.
 

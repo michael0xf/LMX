@@ -785,3 +785,45 @@ LMX\docs\core_catalog\bindings\math.lm2 (было с дебильным capi к�
 
 Наблюдение. Форма «тонкой обёртки» (текст заголовка литералом, вывод дампом) доказана со стороны печати и не нужна, пока нет
 записей-значений и текста-значения.
+
+## К39. D-113 — противоречия правил нет: норма старше пакета, фикс идёт по ней; на «схлопывании» стоит одна зелёная строка корпуса
+
+Вопрос. Helper остановил D-113 по правилу противоречия ([диагноз](../../dev/pointer_forms/helper/p2911/d113-diagnosis.md), `57782701f`):
+норма читает поданную декларацию как DATA, а «корпус стоит на схлопывании» — `R(int: name N)` будто подаёт значение поля
+числовому формалу, и списал девять фикстур широкого набора. Решение — автору?
+
+Факты (coder, 20:10).
+
+1. Норма не менялась пакетом. Строки «A supplied declaration remains DATA; choosing its input by position or an explicit outer label
+   does not execute its initializer or use its inner name as an argument label» ([structural-call](../../docs/spec/LMX_semantics.en.md#structural-call),
+   :1316–1319), «There is one common argument sequence, not W/E candidates» ([declaration-selection](../../docs/spec/L2_spec_en.md#declaration-selection),
+   :624) и «A place-declaration receiver supplied in a CODE argument context is read as DATA» ([declaration-arguments](../../docs/spec/L2_spec_en.md#declaration-arguments),
+   :690) стоят в спецификации ДО пакета — дословно те же в `ca5c47027` (`git show ca5c47027:docs/spec/…`). Пакет лишь добавил
+   наблюдение, ждущее отказа (`explicit_wrong_type`).
+2. Цензус helper неверен для названных строк. `A(int: a 1)`, `Inner(int: v 1)`, `sub: bump (int: d 1)`, `fn: outer () int (int: total 4)`,
+   `args: (int: a 2)` — это DATA, записанные в скобках ОБЪЯВЛЕНИЯ (запись с данными, метод со данными по умолчанию): путь построителя,
+   не поток actuals; со схлопыванием они не связаны. Их пометки: `0 1 0` ×6, `1 1 4`, `0 2 0`, `1 1 5` — не меняются.
+3. Настоящий цензус — операторы CODE, передающие вызывающему вызову группу-декларацию `(T: name N)`
+   (`build2/coder-probes/census_decl_actuals.py`, `census_filter.py`): `p0_argument_structure` (`take_field((int: x 7))`),
+   `struct_launch_literal` (`Host\Add((int: v 5))`), `admission_structure_values` (:27), `grouped_actual_contract` (:69),
+   `received_structure_values` (:9), `descriptor` (:13), `merge_arguments` (:20–27; источники merge). Вердикты на `linux-s5-24`:
+   зелёная одна — `p0_argument_structure` (пометка `0 1 0`); остальные красные и сегодня (`ans3`, `ans4`, `ans5`, `ans11`).
+   `struct_actual_opened`, `descriptor_body` — не строки широкого набора. Их письмо — прежнее чтение E («or fields for numeric
+   formals», M8; «the opened reading of a structural call», шаг 21.7 K2) — старше нормы.
+
+Правило. AGENTS.md: общее правило, раз утверждённое, управляет спецификацией, реализацией и тестами; если тест или реализация с ним
+расходятся — записать правило, ожидание и наблюдение; к автору возвращаться только при противоречии самих требований.
+
+Решение — ответил coder.
+
+1. Противоречия требований нет: норма одна и старше пакета. Остановка снята; D-113 исправляется по норме — тест в
+   `lmx_graph_actual_receive` видит декларацию сквозь группу одного поля, и поданная декларация идёт приёмнику
+   «записанная декларация как DATA» (`lmx_graph_read_formal_value_in`): числовой вход отказывает, вход-модель допускает.
+2. Строки корпуса перепомечаются по правилу с записью, как девять строк `required` ([К37](#к37-проверка-пакета-от-5-декабря-по-правилу-широкий-набор-маршрут-входа-раннер-testsrequired_actual-фикстуры-стадии)):
+   `p0_argument_structure` — `take_value((int: x 7))` даёт 7 (вход-модель), `take_field((int: x 7))` отказывает; программа
+   останавливается на втором операторе, `Observed` остаётся 0 и 0 — пометка отказа; красные строки меняют ответ или печать —
+   каждая объясняется тем же правилом. Контроли, не меняющиеся: буквальный actual, actual-Structure для входа-модели, все строки
+   с DATA в скобках объявления.
+3. Пара проб и таблица строк — у helper; прогон — кандидат `linux-s5-27` (или следующий).
+
+Наблюдение. Цензус по письменной форме без чтения механизма — не цензус: девять названных строк не касались пути.

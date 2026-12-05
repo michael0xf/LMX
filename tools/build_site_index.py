@@ -36,13 +36,23 @@ def main():
 
     languages = ("en", "ru")
     add_pair({"en": "./", "ru": "?lang=ru"})
-    for name in ("catalog", "patterns"):
+    for name in ("catalog", "patterns", "operators"):
         add_pair({lang: f"html/{name}.html?lang={lang}" for lang in languages})
 
     docs = []
     for reader_id, book in (("semantics", "semantics"), ("grammar", "grammar"), ("guide", "semantics_guide")):
         add_pair({lang: f"html/read.html?doc={reader_id}&lang={lang}" for lang in languages})
         docs.extend(f"docs/spec/LMX_{book}.{lang}.md" for lang in languages)
+    operator_pages = sorted({source.relative_to(ROOT / "html").as_posix().rsplit(".", 2)[0]
+                             for source in (ROOT / "html/operators").rglob("*.md")
+                             if source.name.endswith((".en.md", ".ru.md"))})
+    for page in operator_pages:
+        paths = {}
+        for lang in languages:
+            name = f"{page}.{lang}.md"
+            docs.append("html/" + name)
+            paths[lang] = "html/read.html?" + urlencode({"doc": name, "lang": lang})
+        add_pair(paths)
     for pattern in manifest:
         paths = {}
         for lang in languages:

@@ -22,7 +22,7 @@ for p in "$@"; do
   for root in "$W" "$R"; do
     for layer in dev/leaf_writer/opus/l1/tree1c dev/leaf_writer/sonnet/l1_3 dev/leaf_writer/helper/l1_3 dev/leaf_writer/haiku/l1_3 \
                  dev/pointer_forms/sonnet dev/pointer_forms/helper dev/pointer_forms/haiku \
-                 dev/pointer_forms/sonnet/s5 dev/pointer_forms/helper/s5 dev/pointer_forms/haiku/s5 dev/linux_bootstrap/sonnet/astra_port; do
+                 dev/pointer_forms/sonnet/s5 dev/pointer_forms/helper/s5 dev/pointer_forms/haiku/s5; do # 17.6: astra_port removed from the overlays
       if [ -f "$root/$layer/$p" ]; then
         holders="$holders $(echo "$root" | sed 's#/mnt/c/Nyasha_Planet/LMX#WIN#; s#/opt/apps/LMX#WSL#'):$layer=$(sha256sum < "$root/$layer/$p" | cut -c1-12)"
       fi

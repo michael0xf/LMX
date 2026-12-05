@@ -1,2 +1,0 @@
-# the one file of Astra's Linux delivery that the base stage s3-01 does not have (tree-relative path, overlay_tree.py)
-src/l2src/lmx_platform.lm2

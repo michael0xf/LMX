@@ -56,11 +56,9 @@ Y=${X}-s5; mkdir -p $Y || exit 4
 S5=""; for e in sonnet helper haiku; do git cat-file -e "$REV:dev/pointer_forms/$e/s5" 2>/dev/null && S5="$S5 dev/pointer_forms/$e/s5"; done
 echo "S5:$S5" >> $O/$L-overlay.out
 [ -n "$S5" ] && { git archive "$REV" $S5 | tar -x -C $Y || { echo "S5 ARCHIVE FAILED" >> $O/$L-overlay.out; exit 4; }; }
-# sonnet, 4 Dec 2026: on Linux the s5 sources (the base stage s3-01 under them) have no POSIX branch in the kernel clock, deadline and manager, and the
-# recipe has no compiler choice; Astra's Linux delivery merged into them (dev/linux_bootstrap/sonnet/WSL-BUILD.md) is laid on top as one more overlay,
-# taken from HEAD like the others. LW_EXTRA_OVERLAY (repo-relative folders, blank-separated, laid last) names such overlays: it defaults to that folder
-# on Linux and to nothing on Windows; LW_EXTRA_OVERLAY= (empty) lays none.
-if [[ -z ${LW_EXTRA_OVERLAY+x} && $LW_HOST == linux ]]; then LW_EXTRA_OVERLAY=dev/linux_bootstrap/sonnet/astra_port; fi
+# sonnet, 4 Dec 2026, amended 5 Dec (17.6): the Astra Linux delivery merged into the line -- the ten files moved
+# into tree1c and the s5 layer (one holder per file), astra_port removed from the overlays. LW_EXTRA_OVERLAY
+# (repo-relative folders, blank-separated, laid last) stays as the escape hatch; it defaults to empty on both hosts.
 EXTRA_ARGS=""
 for d in ${LW_EXTRA_OVERLAY:-}; do
   git archive "$REV" "$d" | tar -x -C $X || { echo "EXTRA ARCHIVE FAILED $d" >> $O/$L-overlay.out; exit 4; }

@@ -4,8 +4,8 @@
 #   bash make_wt_tree.sh OUT_TREE [SOURCE_ROOT]
 # SOURCE_ROOT defaults to the checkout this script sits in. Pass another checkout when the working copy lives on
 # another host (on WSL: /mnt/c/Nyasha_Planet/LMX for the Windows working copy). The layers: tree1c, l1_3 of the three
-# executors, pointer_forms of the three and their s5 folders, and -- on Linux, last -- Astra's Linux delivery
-# (dev/linux_bootstrap/sonnet/astra_port), exactly as start_pf_s5.sh lays them from committed HEAD (LW_EXTRA_OVERLAY).
+# executors, pointer_forms of the three and their s5 folders, the same layers on both hosts (17.6: the Astra delivery
+# merged into tree1c and the s5 layer; LW_EXTRA_OVERLAY stays as the escape hatch).
 # start_pf_s5.sh itself takes only committed HEAD; a candidate of uncommitted files had to be laid by hand, and on
 # 4 December 2026 three launches of the strings candidate stopped before the build: once without a fix (the file was
 # copied into the tree, its manifest line was not), once without the Linux delivery (seven VERIFY-FAIL).
@@ -37,9 +37,8 @@ done
 for e in sonnet helper haiku; do
   [ -d "$SRC/dev/pointer_forms/$e/s5" ] && layers+=("$SRC/dev/pointer_forms/$e/s5")
 done
-if [ -z "${LW_EXTRA_OVERLAY+x}" ] && [ "$LW_HOST" = linux ]; then
-  LW_EXTRA_OVERLAY=dev/linux_bootstrap/sonnet/astra_port
-fi
+# 17.6 (5 Dec 2026): the Astra delivery merged into the line (tree1c + the s5 layer), astra_port
+# removed from the overlays; LW_EXTRA_OVERLAY stays as the escape hatch, empty by default.
 for d in ${LW_EXTRA_OVERLAY:-}; do
   [ -d "$SRC/$d" ] || { echo "missing extra overlay: $SRC/$d" >&2; exit 3; }
   layers+=("$SRC/$d")

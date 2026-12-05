@@ -83,7 +83,10 @@ if use_seed B "$B/."; then seed_load; B=$LW_SEED_B; fi
 [[ $seed_loaded == 1 ]] && echo "seed: $LW_SEED_ROOT (base $BASE, tool $T1, frontend $FE0, runtime $RT0)"
 echo "accepted: tool $(sha256sum $T1 | cut -c1-8) frontend $(sha256sum $FE0 | cut -c1-8) driver.o $(sha256sum $RT0/driver.o | cut -c1-8)"
 # The overlay is already a tree with src/. The checked-in stage copier verifies every copy.
-mapfile -t rels < <(cd "$TREE" && find . -type f | sed 's#^\./##' | LC_ALL=C sort)
+# bash 3.2 (macOS /bin/bash) has no mapfile; the while-read form is the same list on bash 4+.
+rels=()
+while IFS= read -r _rel; do rels+=("$_rel"); done < <(cd "$TREE" && find . -type f | sed 's#^\./##' | LC_ALL=C sort)
+unset _rel
 $PYBIN -I "$R/steps/handoff/coder-20261129/coder-tools-20261129/d7_stage.py" "$BASE" "$S" "$TREE" "${rels[@]}" > "$A/stage.log" 2>&1 \
   || { echo "LW-STOPPED at the stage"; cat $A/stage.log; exit 3; }
 echo "stage: $(tail -n 1 $A/stage.log)"

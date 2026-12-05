@@ -28,18 +28,28 @@ R=$(cd "$HERE/.." && { pwd -W 2>/dev/null || pwd; })
 # TARGET names the seed: win = seed/, linux = seed/linux/ (its own C, headers, manifest and base stage seed/linux/base;
 # refresh-probe makes all of them from the cross-target probe stage).
 TARGET=${LMX_SEED_TARGET:-}
+HOST_UNAME=$(uname -s 2>/dev/null || echo unknown)
 if [[ -z $TARGET ]]; then
-  case "$(uname -s 2>/dev/null)" in
+  case "$HOST_UNAME" in
     MINGW*|MSYS*|CYGWIN*) TARGET=win ;;
-    Linux) TARGET=linux ;;
-    *) say "SEED-REFUSED: unknown host $(uname -s); set LMX_SEED_TARGET=win|linux"; exit 6 ;;
+    # Darwin uses the linux (POSIX) seed: same L2_OS_TARGET=default C, pthread, no Win32.
+    # A separate seed/darwin/ is not required for the first Mac self-build (5 Dec 2026).
+    Linux|Darwin) TARGET=linux ;;
+    *) say "SEED-REFUSED: unknown host $HOST_UNAME; set LMX_SEED_TARGET=win|linux"; exit 6 ;;
   esac
 fi
 export LMX_SEED_TARGET=$TARGET
+STRIP_DEBUG="-Wl,--strip-debug"
 if [[ $TARGET == win ]]; then SD=$R/seed; DEFAULT_CC=C:/Qt/Tools/mingw1310_64/bin/gcc.exe; OSC=""; OSL=""; OSL_TOOL="-lshell32 -lbcrypt"
 else SD=$R/seed/$TARGET; DEFAULT_CC=gcc
   # the Linux delivery's flags (dev/linux_bootstrap/README.md): POSIX feature macros at compile time, -pthread at compile and link
   OSC="-D_POSIX_C_SOURCE=200809L -D_DEFAULT_SOURCE -pthread"; OSL="-pthread"; OSL_TOOL="-pthread"
+  if [[ $HOST_UNAME == Darwin ]]; then
+    # Apple clang + fortified headers need fortify off; Apple ld has no --strip-debug (tools/darwin_cc.sh).
+    DEFAULT_CC=$R/tools/darwin_cc.sh
+    OSC="$OSC -D_FORTIFY_SOURCE=0"
+    STRIP_DEBUG="-Wl,-S"
+  fi
 fi
 [[ -f $SD/MANIFEST.tsv ]] || { say "SEED-REFUSED: there is no seed for the $TARGET target ($SD/MANIFEST.tsv)"; exit 6; }
 # The interpreter that actually runs: on Windows `python3` may resolve to a foreign broken
@@ -113,11 +123,11 @@ if [[ $HAVE_RT0 == 1 ]]; then
   step rt0-driver -pipe -std=c99 -O2 -fstrict-aliasing -DLMX_OBSERVE_WALK=0 $STRICT -I $OUT/rt0-headers $PARAMS $OSC -c $SD/rt0/driver.c -o $RT0/driver.o
 fi
 step l2trans -pipe -std=c99 -O2 -fno-strict-aliasing -DLMX_OBSERVE_WALK=0 $STRICT -I $H $PARAMS $OSC $HOSTED -c $C/l2trans.c -o $F/l2trans.o
-step l2trans-link $F/l2trans.o $RT/driver.o $F/l2_libc.o $OSL -Wl,--strip-debug -o $F/l2trans-host.exe
+step l2trans-link $F/l2trans.o $RT/driver.o $F/l2_libc.o $OSL $STRIP_DEBUG -o $F/l2trans-host.exe
 cp "$F/l2trans-host.exe" "$F/l2trans.exe" || exit 5
 printf '0 entry 0 --\n' > "$F/launch.txt"   # the words of the driver that hosts the frontend (the bundle's launch declaration)
 step lmxtool -pipe -std=c99 -O0 -DLMX_OBSERVE_WALK=0 $STRICT -I $H $PARAMS $OSC $HOSTED -c $C/lmxtool.c -o $TL/lmxtool.o
-step lmxtool-link $TL/lmxtool.o $RT/driver.o $F/l2_libc.o $OSL_TOOL -Wl,--strip-debug -o $TL/lmxtool-tool.exe
+step lmxtool-link $TL/lmxtool.o $RT/driver.o $F/l2_libc.o $OSL_TOOL $STRIP_DEBUG -o $TL/lmxtool-tool.exe
 
 $PY base "$OUT/base-stage" >&2 || { say "SEED-BUILD-STOPPED: the base stage"; exit 3; }
 $PY compare "$OUT" > "$OUT/products-compare.txt"; compare_rc=$?

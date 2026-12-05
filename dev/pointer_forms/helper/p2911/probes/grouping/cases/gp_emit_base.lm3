@@ -1,0 +1,5 @@
+# gp_emit_base, 4 Dec 2026 (helper, Request CODER-HELPER-S4-GROUPING-20261204-S4): ordinary method, + and = only.
+@: Observed (int: seen 0)
+fn: Compute (int: a; int: b) int
+    return: a + b
+Observed\seen := Compute(3; 4)

@@ -1,0 +1,9 @@
+# f_operand_no_depth: a DATA with left/right but NO depth field -- run:13402 refuses (0) when depth is missing.
+Case:
+    int: seen 0
+    myOp:
+        left: @int
+        right: @int
+        PRIORITY: 100
+    run:
+        data\seen := 3 myOp 4

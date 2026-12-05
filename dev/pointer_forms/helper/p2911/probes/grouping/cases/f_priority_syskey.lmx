@@ -1,0 +1,10 @@
+# f_priority_syskey: PRIORITY from sys\priority of another operand key inside the operand DATA (run:13353-13371).
+Case:
+    int: seen 0
+    myOp:
+        left: @int
+        depth: int
+        right: @int
+        PRIORITY: sys\priority("*")
+    run:
+        data\seen := 42

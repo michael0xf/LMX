@@ -1,0 +1,5 @@
+# c_fuse_scalar: `fuse(1 + 2)` -- the minimal Scalar plan (TENSOR 10.1).
+Case:
+    int: seen 0
+    run:
+        data\seen := fuse(1 + 2)

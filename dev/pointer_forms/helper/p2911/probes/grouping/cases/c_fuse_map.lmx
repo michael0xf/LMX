@@ -1,0 +1,9 @@
+# c_fuse_map: `result := fuse(A + B)` -- the minimal Map plan with a new Array result (TENSOR 10.4).
+Case:
+    []int: a [1 2 3]
+    []int: b [10 20 30]
+    []int: result [0 0 0]
+    int: seen 0
+    run:
+        result := fuse(a + b)
+        data\seen := result[1]

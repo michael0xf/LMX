@@ -1,0 +1,7 @@
+# gp_compound_method, 4 Dec 2026 (helper, Request CODER-HELPER-S4-GROUPING-20261204-S4): the spec's statement-level compound write in a method body (L2_spec_en.md:728 `total += item` shape).
+@: Observed (int: seen 0)
+fn: Demo () int
+    int: total 0
+    total += 2 * 3
+    return: total
+Observed\seen := Demo()

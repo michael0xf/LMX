@@ -1,0 +1,5 @@
+# gp_compound_paren3, 4 Dec 2026 (helper, Request CODER-HELPER-S4-GROUPING-20261204-S4): P0 of (x += 2 * 3) vs (x += (2 * 3)).
+int: x 1
+@: Observed (int: seen 0)
+(x += 2 * 3)
+Observed\seen := x

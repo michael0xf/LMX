@@ -1,0 +1,5 @@
+# f_priority_plus: `sys\priority("+")` -- the S1 finding says ok seen 100; verify the exact bare key.
+Case:
+    int: seen 0
+    run:
+        data\seen := sys\priority("+")

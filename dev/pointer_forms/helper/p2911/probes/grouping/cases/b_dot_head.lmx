@@ -1,0 +1,6 @@
+# b_dot_head: a statement whose head is the bare `.:` atom (parser: an atom of its own, never a Frame head).
+Case:
+    int: seen 0
+    run:
+        .:
+        data\seen := 42

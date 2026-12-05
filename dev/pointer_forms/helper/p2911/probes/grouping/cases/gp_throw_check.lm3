@@ -1,0 +1,11 @@
+# gp_throw_check, 4 Dec 2026 (helper, Request CODER-HELPER-S4-GROUPING-20261204-S4): isolate b04's answer 3 - the throw/catch shape, no compound writes.
+@: Observed (int: seen 0)
+fn: Probe () int
+    int: total 0
+    catch:
+        throw: Stop()
+        total += 100
+    ---
+    total += 7
+    return: total
+Observed\seen := Probe()

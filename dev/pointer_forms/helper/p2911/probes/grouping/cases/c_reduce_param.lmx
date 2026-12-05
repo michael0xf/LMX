@@ -1,0 +1,6 @@
+# c_reduce_param: the norm's `reduce := @min` inside an index plan (TENSOR 7.1; A [/ 1:0; reduce := `+`]).
+Case:
+    []int: values [3 1 2]
+    int: seen 0
+    run:
+        data\seen := values[0:2; reduce := @min]

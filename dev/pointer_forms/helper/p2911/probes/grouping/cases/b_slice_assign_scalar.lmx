@@ -1,0 +1,7 @@
+# b_slice_assign_scalar: control -- `values[:] := 0`, the ordinary slice assignment (norm: works).
+Case:
+    []int: values [1 2 3 4]
+    int: seen 0
+    run:
+        values[:] := 0
+        data\seen := values[2]

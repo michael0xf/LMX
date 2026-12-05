@@ -1,0 +1,7 @@
+# b_matrix_dot_bad: `matrix[:][:] .: [1 2]` -- the norm refuses: last length 2 is neither 3 nor 1.
+Case:
+    [2][3]int: matrix [0 0 0; 0 0 0]
+    int: seen 0
+    run:
+        matrix[:][:] .: [1 2]
+        data\seen := 42

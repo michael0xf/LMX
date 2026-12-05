@@ -6,10 +6,32 @@ Linear algebra — the cglm, libfixmatrix and linmath.h libraries.
 
 Group: `math\linear`.
 
-| Library | Help | Adapters | Catalog |
+Named matrix methods operate on an entire matrix. Vector and matrix adapters specify dimensions, element types and result storage in their signatures: `vec3` holds three `float` values, `ivec3` three `int` values, and `dest` identifies the output storage.
+
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| cglm | [Help](../../docs/core_catalog/bindings/extras_cglm.help.lmx) | [Adapters](../../docs/core_catalog/bindings/extras_cglm.lm3) | [Catalog](../../docs/core_catalog/catalog/extras_cglm.lmx) |
-| libfixmatrix | [Help](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.help.lmx) | [Adapters](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.lm3) | [Catalog](../../docs/core_catalog/catalog/numeric_extra_libfixmatrix.lmx) |
+| cglm | [Help](../../docs/core_catalog/bindings/extras_cglm.help.lmx) | [Adapters](../../docs/core_catalog/bindings/extras_cglm.lm3) | Vectors, matrices, quaternions and graphics transforms. |
+| libfixmatrix | [Help](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.help.lmx) | [Adapters](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.lm3) | Small matrices, vectors and quaternions built on libfixmath Q16.16 values. |
+
+<a id="adapter-examples"></a>
+## Adapter examples in LMX
+
+- [Matrix multiplication through `MatrixNativePrepared\liquidFloatMul`](../../docs/core_catalog/signatures/examples/usage.lm3#L46)
+
+### A shared signature for a prepared matrix call
+
+The `request` argument holds the prepared native arguments for matrix multiplication. The `Prepared` signature describes the call, while `@MatrixNativePrepared\liquidFloatMul` selects its method.
+
+```lmx
+PreparedSignatureExample:
+    @BridgeData\CallRequest: request
+    required: request
+    return: @BridgeData\CallResult
+    run:
+        throws: BridgeLowerError
+        @C99MatrixSignatures\Prepared: multiply @MatrixNativePrepared\liquidFloatMul
+        return: multiply(request := request)
+```
 
 ## Matrix methods
 
@@ -71,36 +93,36 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
 <a id="purpose-colors"></a>
 ## Color calculations
 
-- [`math\linear\glm_luminance`](../../docs/core_catalog/catalog/extras_cglm.lmx#L570) — averages the color channels into one value
-- [`math\linear\glms_luminance`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2250) — averages the color channels into one value
+- `math\linear\glm_luminance` — averages the color channels into one value
+- `math\linear\glms_luminance` — averages the color channels into one value
 
 <a id="purpose-utilities"></a>
 ## Numeric conversions and comparisons
 
-- [`math\linear\glm_arch_print`](../../docs/core_catalog/catalog/extras_cglm.lmx#L338) — prints current SIMD path in general
-- [`math\linear\glm_arch_print_name`](../../docs/core_catalog/catalog/extras_cglm.lmx#L340) — prints current SIMD path in general
-- [`math\linear\glm_clamp`](../../docs/core_catalog/catalog/extras_cglm.lmx#L342) — clamp a number between min and max
-- [`math\linear\glm_clamp_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L343) — clamp a number to zero and one
-- [`math\linear\glm_deg`](../../docs/core_catalog/catalog/extras_cglm.lmx#L349) — convert radians to degree
-- [`math\linear\glm_eq`](../../docs/core_catalog/catalog/extras_cglm.lmx#L382) — check if two float equal with using EPSILON
-- [`math\linear\glm_imax`](../../docs/core_catalog/catalog/extras_cglm.lmx#L422) — find maximum of given two values
-- [`math\linear\glm_imin`](../../docs/core_catalog/catalog/extras_cglm.lmx#L423) — find minimum of given two values
-- [`math\linear\glm_make_deg`](../../docs/core_catalog/catalog/extras_cglm.lmx#L571) — convert existing radians to degree. this will override radians value
-- [`math\linear\glm_make_rad`](../../docs/core_catalog/catalog/extras_cglm.lmx#L572) — convert existing degree to radians. this will override degrees value
-- [`math\linear\glm_max`](../../docs/core_catalog/catalog/extras_cglm.lmx#L720) — find maximum of given two values
-- [`math\linear\glm_min`](../../docs/core_catalog/catalog/extras_cglm.lmx#L721) — find minimum of given two values
-- [`math\linear\glm_percent`](../../docs/core_catalog/catalog/extras_cglm.lmx#L763) — percentage of current value between start and end value
-- [`math\linear\glm_percentc`](../../docs/core_catalog/catalog/extras_cglm.lmx#L764) — clamped percentage of current value between start and end value
-- [`math\linear\glm_pow2`](../../docs/core_catalog/catalog/extras_cglm.lmx#L850) — multiplies given parameter with itself = x * x or powf(x, 2)
-- [`math\linear\glm_rad`](../../docs/core_catalog/catalog/extras_cglm.lmx#L899) — convert degree to radians
-- [`math\linear\glm_sign`](../../docs/core_catalog/catalog/extras_cglm.lmx#L929) — get sign of 32 bit integer as +1, -1, 0
-- [`math\linear\glm_signf`](../../docs/core_catalog/catalog/extras_cglm.lmx#L930) — get sign of 32 bit float as +1, -1, 0
-- [`math\linear\glm_step`](../../docs/core_catalog/catalog/extras_cglm.lmx#L943)
-- [`math\linear\glm_swapf`](../../docs/core_catalog/catalog/extras_cglm.lmx#L944) — swap two float values
-- [`math\linear\print_fix16_t`](../../docs/core_catalog/catalog/numeric_extra_libfixmatrix.lmx#L60)
-- [`math\linear\print_mf16`](../../docs/core_catalog/catalog/numeric_extra_libfixmatrix.lmx#L61)
-- [`math\linear\print_qf16`](../../docs/core_catalog/catalog/numeric_extra_libfixmatrix.lmx#L62)
-- [`math\linear\print_v2d`](../../docs/core_catalog/catalog/numeric_extra_libfixmatrix.lmx#L63)
-- [`math\linear\print_v3d`](../../docs/core_catalog/catalog/numeric_extra_libfixmatrix.lmx#L64)
+- `math\linear\glm_arch_print` — prints current SIMD path in general
+- `math\linear\glm_arch_print_name` — prints current SIMD path in general
+- `math\linear\glm_clamp` — clamp a number between min and max
+- `math\linear\glm_clamp_zo` — clamp a number to zero and one
+- `math\linear\glm_deg` — convert radians to degree
+- `math\linear\glm_eq` — check if two float equal with using EPSILON
+- `math\linear\glm_imax` — find maximum of given two values
+- `math\linear\glm_imin` — find minimum of given two values
+- `math\linear\glm_make_deg` — convert existing radians to degree. this will override radians value
+- `math\linear\glm_make_rad` — convert existing degree to radians. this will override degrees value
+- `math\linear\glm_max` — find maximum of given two values
+- `math\linear\glm_min` — find minimum of given two values
+- `math\linear\glm_percent` — percentage of current value between start and end value
+- `math\linear\glm_percentc` — clamped percentage of current value between start and end value
+- `math\linear\glm_pow2` — multiplies given parameter with itself = x * x or powf(x, 2)
+- `math\linear\glm_rad` — convert degree to radians
+- `math\linear\glm_sign` — get sign of 32 bit integer as +1, -1, 0
+- `math\linear\glm_signf` — get sign of 32 bit float as +1, -1, 0
+- `math\linear\glm_step`
+- `math\linear\glm_swapf` — swap two float values
+- `math\linear\print_fix16_t`
+- `math\linear\print_mf16`
+- `math\linear\print_qf16`
+- `math\linear\print_v2d`
+- `math\linear\print_v3d`
 
 [All operator groups](../operators.en.md)

@@ -6,127 +6,200 @@ Coordinates and transformations — the SDL 3 and Sokol libraries.
 
 Group: `image\gpu`.
 
-| Library | Help | Adapters | Catalog |
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Sokol | [Help](../../docs/core_catalog/bindings/graphics_sokol.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_sokol.lm3) | [Catalog](../../docs/core_catalog/catalog/graphics_sokol.lmx) |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| Sokol | [Help](../../docs/core_catalog/bindings/graphics_sokol.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_sokol.lm3) | Application windows, input, graphics and resource loading. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 <a id="purpose-transforms"></a>
 ## Coordinates and transformations
 
-- [`image\gpu\SDL_SetGPUScissor`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5915) — Sets the current scissor state on a command buffer.
-- [`image\gpu\SDL_SetGPUViewport`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5919) — Sets the current viewport state on a command buffer.
-- [`image\gpu\glCurrentPaletteMatrixARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7017)
-- [`image\gpu\glFrustum`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7357)
-- [`image\gpu\glFrustumfOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7358)
-- [`image\gpu\glFrustumxOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7359)
-- [`image\gpu\glGetTrackMatrixivNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7777)
-- [`image\gpu\glLoadIdentity`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8033)
-- [`image\gpu\glLoadMatrixd`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8035)
-- [`image\gpu\glLoadMatrixf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8036)
-- [`image\gpu\glLoadMatrixxOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8037)
-- [`image\gpu\glLoadTransposeMatrixd`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8040)
-- [`image\gpu\glLoadTransposeMatrixdARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8041)
-- [`image\gpu\glLoadTransposeMatrixf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8042)
-- [`image\gpu\glLoadTransposeMatrixfARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8043)
-- [`image\gpu\glLoadTransposeMatrixxOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8044)
-- [`image\gpu\glMatrixFrustumEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8095)
-- [`image\gpu\glMatrixIndexubvARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8097)
-- [`image\gpu\glMatrixIndexuivARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8098)
-- [`image\gpu\glMatrixIndexusvARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8099)
-- [`image\gpu\glMatrixLoad3x2fNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8100)
-- [`image\gpu\glMatrixLoad3x3fNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8101)
-- [`image\gpu\glMatrixLoadIdentityEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8102)
-- [`image\gpu\glMatrixLoadTranspose3x3fNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8103)
-- [`image\gpu\glMatrixLoadTransposedEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8104)
-- [`image\gpu\glMatrixLoadTransposefEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8105)
-- [`image\gpu\glMatrixLoaddEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8106)
-- [`image\gpu\glMatrixLoadfEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8107)
-- [`image\gpu\glMatrixMode`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8108)
-- [`image\gpu\glMatrixMult3x2fNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8109)
-- [`image\gpu\glMatrixMult3x3fNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8110)
-- [`image\gpu\glMatrixMultTranspose3x3fNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8111)
-- [`image\gpu\glMatrixMultTransposedEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8112)
-- [`image\gpu\glMatrixMultTransposefEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8113)
-- [`image\gpu\glMatrixMultdEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8114)
-- [`image\gpu\glMatrixMultfEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8115)
-- [`image\gpu\glMatrixOrthoEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8116)
-- [`image\gpu\glMatrixPopEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8117)
-- [`image\gpu\glMatrixPushEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8118)
-- [`image\gpu\glMatrixRotatedEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8119)
-- [`image\gpu\glMatrixRotatefEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8120)
-- [`image\gpu\glMatrixScaledEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8121)
-- [`image\gpu\glMatrixScalefEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8122)
-- [`image\gpu\glMatrixTranslatedEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8123)
-- [`image\gpu\glMatrixTranslatefEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8124)
-- [`image\gpu\glMultMatrixd`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8136)
-- [`image\gpu\glMultMatrixf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8137)
-- [`image\gpu\glMultMatrixxOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8138)
-- [`image\gpu\glMultTransposeMatrixd`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8139)
-- [`image\gpu\glMultTransposeMatrixdARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8140)
-- [`image\gpu\glMultTransposeMatrixf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8141)
-- [`image\gpu\glMultTransposeMatrixfARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8142)
-- [`image\gpu\glMultTransposeMatrixxOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8143)
-- [`image\gpu\glMulticastScissorArrayvNVX`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8301)
-- [`image\gpu\glMulticastViewportArrayvNVX`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8302)
-- [`image\gpu\glMulticastViewportPositionWScaleNVX`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8303)
-- [`image\gpu\glOrtho`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8396)
-- [`image\gpu\glOrthofOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8397)
-- [`image\gpu\glOrthoxOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8398)
-- [`image\gpu\glPopMatrix`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8484)
-- [`image\gpu\glPushMatrix`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8689)
-- [`image\gpu\glRotated`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8796)
-- [`image\gpu\glRotatef`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8797)
-- [`image\gpu\glRotatexOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8798)
-- [`image\gpu\glScaled`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8818)
-- [`image\gpu\glScalef`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8819)
-- [`image\gpu\glScalexOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8820)
-- [`image\gpu\glScissor`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8821)
-- [`image\gpu\glScissorArrayv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8822)
-- [`image\gpu\glScissorArrayvNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8823)
-- [`image\gpu\glScissorArrayvOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8824)
-- [`image\gpu\glScissorExclusiveArrayvNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8825)
-- [`image\gpu\glScissorExclusiveNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8826)
-- [`image\gpu\glScissorIndexed`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8827)
-- [`image\gpu\glScissorIndexedNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8828)
-- [`image\gpu\glScissorIndexedOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8829)
-- [`image\gpu\glScissorIndexedv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8830)
-- [`image\gpu\glScissorIndexedvNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8831)
-- [`image\gpu\glScissorIndexedvOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8832)
-- [`image\gpu\glTrackMatrixNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9176)
-- [`image\gpu\glTranslated`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9185)
-- [`image\gpu\glTranslatef`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9186)
-- [`image\gpu\glTranslatexOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9187)
-- [`image\gpu\glViewport`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9708)
-- [`image\gpu\glViewportArrayv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9709)
-- [`image\gpu\glViewportArrayvNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9710)
-- [`image\gpu\glViewportArrayvOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9711)
-- [`image\gpu\glViewportIndexedf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9712)
-- [`image\gpu\glViewportIndexedfNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9713)
-- [`image\gpu\glViewportIndexedfOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9714)
-- [`image\gpu\glViewportIndexedfv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9715)
-- [`image\gpu\glViewportIndexedfvNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9716)
-- [`image\gpu\glViewportIndexedfvOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9717)
-- [`image\gpu\glViewportPositionWScaleNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9718)
-- [`image\gpu\scb_apply_viewport`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2136)
-- [`image\gpu\scb_apply_viewportf`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2137)
-- [`image\gpu\sg_apply_viewport`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2230)
-- [`image\gpu\sg_apply_viewportf`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2231)
-- [`image\gpu\sgl_frustum`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2407)
-- [`image\gpu\sgl_load_identity`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2411)
-- [`image\gpu\sgl_load_matrix`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2412)
-- [`image\gpu\sgl_load_transpose_matrix`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2414)
-- [`image\gpu\sgl_matrix_mode_modelview`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2418)
-- [`image\gpu\sgl_matrix_mode_projection`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2419)
-- [`image\gpu\sgl_mult_matrix`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2421)
-- [`image\gpu\sgl_mult_transpose_matrix`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2422)
-- [`image\gpu\sgl_ortho`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2425)
-- [`image\gpu\sgl_pop_matrix`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2428)
-- [`image\gpu\sgl_push_matrix`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2430)
-- [`image\gpu\sgl_rotate`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2433)
-- [`image\gpu\sgl_scale`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2434)
-- [`image\gpu\sgl_translate`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2442)
-- [`image\gpu\sgl_viewport`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2467)
-- [`image\gpu\sgl_viewportf`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2468)
+Transforms change coordinate systems; the viewport defines the output region and the scissor rectangle limits writes. Keep the matrix, region dimensions and coordinate units consistent.
+
+Values for an 800-by-600 viewport and an inner scissor rectangle. These structures hold parameters for the graphics method.
+
+```lmx
+Viewport:
+    int: x 0
+    int: y 0
+    int: width 800
+    int: height 600
+
+Scissor:
+    int: x 100
+    int: y 50
+    int: width 200
+    int: height 150
+```
+
+<a id="family-transforms-viewport"></a>
+### Viewport and scissor
+
+- `image\gpu\SDL_SetGPUScissor` — Sets the current scissor state on a command buffer.
+- `image\gpu\SDL_SetGPUViewport` — Sets the current viewport state on a command buffer.
+- `image\gpu\glMulticastScissorArrayvNVX`
+- `image\gpu\glMulticastViewportArrayvNVX`
+- `image\gpu\glMulticastViewportPositionWScaleNVX`
+- `image\gpu\glScissor`
+- `image\gpu\glScissorArrayv`
+- `image\gpu\glScissorArrayvNV`
+- `image\gpu\glScissorArrayvOES`
+- `image\gpu\glScissorExclusiveArrayvNV`
+- `image\gpu\glScissorExclusiveNV`
+- `image\gpu\glScissorIndexed`
+- `image\gpu\glScissorIndexedNV`
+- `image\gpu\glScissorIndexedOES`
+- `image\gpu\glScissorIndexedv`
+- `image\gpu\glScissorIndexedvNV`
+- `image\gpu\glScissorIndexedvOES`
+- `image\gpu\glViewport`
+- `image\gpu\glViewportArrayv`
+- `image\gpu\glViewportArrayvNV`
+- `image\gpu\glViewportArrayvOES`
+- `image\gpu\glViewportIndexedf`
+- `image\gpu\glViewportIndexedfNV`
+- `image\gpu\glViewportIndexedfOES`
+- `image\gpu\glViewportIndexedfv`
+- `image\gpu\glViewportIndexedfvNV`
+- `image\gpu\glViewportIndexedfvOES`
+- `image\gpu\glViewportPositionWScaleNV`
+- `image\gpu\scb_apply_viewport`
+- `image\gpu\scb_apply_viewportf`
+- `image\gpu\sg_apply_viewport`
+- `image\gpu\sg_apply_viewportf`
+- `image\gpu\sgl_viewport`
+- `image\gpu\sgl_viewportf`
+
+<a id="family-transforms-matrix"></a>
+### Matrices and transform stack
+
+- `image\gpu\glCurrentPaletteMatrixARB`
+- `image\gpu\glGetTrackMatrixivNV`
+- `image\gpu\glLoadIdentity`
+- `image\gpu\glLoadMatrixd`
+- `image\gpu\glLoadMatrixf`
+- `image\gpu\glLoadMatrixxOES`
+- `image\gpu\glLoadTransposeMatrixd`
+- `image\gpu\glLoadTransposeMatrixdARB`
+- `image\gpu\glLoadTransposeMatrixf`
+- `image\gpu\glLoadTransposeMatrixfARB`
+- `image\gpu\glLoadTransposeMatrixxOES`
+- `image\gpu\glMatrixFrustumEXT`
+- `image\gpu\glMatrixIndexubvARB`
+- `image\gpu\glMatrixIndexuivARB`
+- `image\gpu\glMatrixIndexusvARB`
+- `image\gpu\glMatrixLoad3x2fNV`
+- `image\gpu\glMatrixLoad3x3fNV`
+- `image\gpu\glMatrixLoadIdentityEXT`
+- `image\gpu\glMatrixLoadTranspose3x3fNV`
+- `image\gpu\glMatrixLoadTransposedEXT`
+- `image\gpu\glMatrixLoadTransposefEXT`
+- `image\gpu\glMatrixLoaddEXT`
+- `image\gpu\glMatrixLoadfEXT`
+- `image\gpu\glMatrixMode`
+- `image\gpu\glMatrixMult3x2fNV`
+- `image\gpu\glMatrixMult3x3fNV`
+- `image\gpu\glMatrixMultTranspose3x3fNV`
+- `image\gpu\glMatrixMultTransposedEXT`
+- `image\gpu\glMatrixMultTransposefEXT`
+- `image\gpu\glMatrixMultdEXT`
+- `image\gpu\glMatrixMultfEXT`
+- `image\gpu\glMatrixOrthoEXT`
+- `image\gpu\glMatrixPopEXT`
+- `image\gpu\glMatrixPushEXT`
+- `image\gpu\glMatrixRotatedEXT`
+- `image\gpu\glMatrixRotatefEXT`
+- `image\gpu\glMatrixScaledEXT`
+- `image\gpu\glMatrixScalefEXT`
+- `image\gpu\glMatrixTranslatedEXT`
+- `image\gpu\glMatrixTranslatefEXT`
+- `image\gpu\glMultMatrixd`
+- `image\gpu\glMultMatrixf`
+- `image\gpu\glMultMatrixxOES`
+- `image\gpu\glMultTransposeMatrixd`
+- `image\gpu\glMultTransposeMatrixdARB`
+- `image\gpu\glMultTransposeMatrixf`
+- `image\gpu\glMultTransposeMatrixfARB`
+- `image\gpu\glMultTransposeMatrixxOES`
+- `image\gpu\glPopMatrix`
+- `image\gpu\glPushMatrix`
+- `image\gpu\glTrackMatrixNV`
+- `image\gpu\sgl_load_identity`
+- `image\gpu\sgl_load_matrix`
+- `image\gpu\sgl_load_transpose_matrix`
+- `image\gpu\sgl_matrix_mode_modelview`
+- `image\gpu\sgl_matrix_mode_projection`
+- `image\gpu\sgl_mult_matrix`
+- `image\gpu\sgl_mult_transpose_matrix`
+- `image\gpu\sgl_pop_matrix`
+- `image\gpu\sgl_push_matrix`
+- `image\gpu\glQueryMatrixxOES`
+
+<a id="family-transforms-projection"></a>
+### Projection and coordinate transforms
+
+- `image\gpu\glFrustum`
+- `image\gpu\glFrustumfOES`
+- `image\gpu\glFrustumxOES`
+- `image\gpu\glOrtho`
+- `image\gpu\glOrthofOES`
+- `image\gpu\glOrthoxOES`
+- `image\gpu\glRotated`
+- `image\gpu\glRotatef`
+- `image\gpu\glRotatexOES`
+- `image\gpu\glScaled`
+- `image\gpu\glScalef`
+- `image\gpu\glScalexOES`
+- `image\gpu\glTranslated`
+- `image\gpu\glTranslatef`
+- `image\gpu\glTranslatexOES`
+- `image\gpu\sgl_frustum`
+- `image\gpu\sgl_ortho`
+- `image\gpu\sgl_rotate`
+- `image\gpu\sgl_scale`
+- `image\gpu\sgl_translate`
+- `image\gpu\sgl_perspective`
+
+<a id="family-transforms-raster-position"></a>
+### Raster-data position
+
+- `image\gpu\glRasterPos2d`
+- `image\gpu\glRasterPos2dv`
+- `image\gpu\glRasterPos2f`
+- `image\gpu\glRasterPos2fv`
+- `image\gpu\glRasterPos2i`
+- `image\gpu\glRasterPos2iv`
+- `image\gpu\glRasterPos2s`
+- `image\gpu\glRasterPos2sv`
+- `image\gpu\glRasterPos2xOES`
+- `image\gpu\glRasterPos2xvOES`
+- `image\gpu\glRasterPos3d`
+- `image\gpu\glRasterPos3dv`
+- `image\gpu\glRasterPos3f`
+- `image\gpu\glRasterPos3fv`
+- `image\gpu\glRasterPos3i`
+- `image\gpu\glRasterPos3iv`
+- `image\gpu\glRasterPos3s`
+- `image\gpu\glRasterPos3sv`
+- `image\gpu\glRasterPos3xOES`
+- `image\gpu\glRasterPos3xvOES`
+- `image\gpu\glRasterPos4d`
+- `image\gpu\glRasterPos4dv`
+- `image\gpu\glRasterPos4f`
+- `image\gpu\glRasterPos4fv`
+- `image\gpu\glRasterPos4i`
+- `image\gpu\glRasterPos4iv`
+- `image\gpu\glRasterPos4s`
+- `image\gpu\glRasterPos4sv`
+- `image\gpu\glRasterPos4xOES`
+- `image\gpu\glRasterPos4xvOES`
+
+<a id="family-transforms-camera"></a>
+### Camera, angles and aspect-fit regions
+
+- `image\gpu\sgl_deg`
+- `image\gpu\sgl_lookat`
+- `image\gpu\sgl_rad`
+- `image\gpu\slbx_letterbox`
 
 [All operator groups](../operators.en.md) · [Graphics and GPU](image-gpu.en.md)

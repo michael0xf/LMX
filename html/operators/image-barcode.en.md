@@ -6,9 +6,9 @@ Barcodes — the libdmtx library.
 
 Group: `image\barcode`.
 
-| Library | Help | Adapters | Catalog |
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libdmtx | [Help](../../docs/core_catalog/bindings/knowledge_extra_libdmtx.help.lmx) | [Adapters](../../docs/core_catalog/bindings/knowledge_extra_libdmtx.lm3) | [Catalog](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx) |
+| libdmtx | [Help](../../docs/core_catalog/bindings/knowledge_extra_libdmtx.help.lmx) | [Adapters](../../docs/core_catalog/bindings/knowledge_extra_libdmtx.lm3) | Encode and decode Data Matrix symbols and use the supporting two-dimensional geometry routines. |
 
 ## Contents
 
@@ -20,102 +20,70 @@ Group: `image\barcode`.
 <a id="purpose-encoding"></a>
 ## Code creation
 
-- [`image\barcode\dmtxDecodeCreate`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L56)
-- [`image\barcode\dmtxDecodeCreateDiagnostic`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L57)
-- [`image\barcode\dmtxDecodeSetProp`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L65)
-- [`image\barcode\dmtxEncodeCreate`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L68)
-- [`image\barcode\dmtxEncodeDataMatrix`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L69)
-- [`image\barcode\dmtxEncodeDataMosaic`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L70)
-- [`image\barcode\dmtxEncodeDestroy`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L71)
-- [`image\barcode\dmtxEncodeGetProp`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L72)
-- [`image\barcode\dmtxEncodeSetProp`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L73)
-- [`image\barcode\dmtxImageCreate`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L79)
-- [`image\barcode\dmtxImageGetByteOffset`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L81)
-- [`image\barcode\dmtxImageSetChannel`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L84)
-- [`image\barcode\dmtxImageSetPixelValue`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L85)
-- [`image\barcode\dmtxImageSetProp`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L86)
-- [`image\barcode\dmtxMessageCreate`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L102)
-- [`image\barcode\dmtxRegionCreate`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L106)
+Data Matrix encoding starts with an encoder context and input bytes. Options control symbol shape and size; the resulting image belongs to the encoder context.
+
+- `image\barcode\dmtxDecodeCreate`
+- `image\barcode\dmtxDecodeCreateDiagnostic`
+- `image\barcode\dmtxDecodeSetProp`
+- `image\barcode\dmtxEncodeCreate`
+- `image\barcode\dmtxEncodeDataMatrix`
+- `image\barcode\dmtxEncodeDataMosaic`
+- `image\barcode\dmtxEncodeDestroy`
+- `image\barcode\dmtxEncodeGetProp`
+- `image\barcode\dmtxEncodeSetProp`
+- `image\barcode\dmtxImageCreate`
+- `image\barcode\dmtxImageGetByteOffset`
+- `image\barcode\dmtxImageSetChannel`
+- `image\barcode\dmtxImageSetPixelValue`
+- `image\barcode\dmtxImageSetProp`
+- `image\barcode\dmtxMessageCreate`
+- `image\barcode\dmtxRegionCreate`
 
 <a id="purpose-decoding"></a>
 ## Code recognition
 
-- [`image\barcode\dmtxDecodeDestroy`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L58)
-- [`image\barcode\dmtxDecodeGetCache`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L59)
-- [`image\barcode\dmtxDecodeGetPixelValue`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L60)
-- [`image\barcode\dmtxDecodeGetProp`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L61)
-- [`image\barcode\dmtxDecodeMatrixRegion`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L62)
-- [`image\barcode\dmtxDecodeMosaicRegion`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L63)
-- [`image\barcode\dmtxDecodePopulatedArray`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L64)
-- [`image\barcode\dmtxRegionScanPixel`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L110)
+Recognition locates a code region in the image, determines its geometry and decodes the payload. Keep the image alive while the decoder and detected regions use it.
+
+- `image\barcode\dmtxDecodeDestroy`
+- `image\barcode\dmtxDecodeGetCache`
+- `image\barcode\dmtxDecodeGetPixelValue`
+- `image\barcode\dmtxDecodeGetProp`
+- `image\barcode\dmtxDecodeMatrixRegion`
+- `image\barcode\dmtxDecodeMosaicRegion`
+- `image\barcode\dmtxDecodePopulatedArray`
+- `image\barcode\dmtxRegionScanPixel`
 
 <a id="purpose-results"></a>
 ## Data and recognition results
 
-- [`image\barcode\dmtxGetBlockDataSize`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L74)
-- [`image\barcode\dmtxGetSymbolAttribute`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L75)
-- [`image\barcode\dmtxSymbolModuleStatus`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L113)
-- [`image\barcode\getSizeIdxFromSymbolDimension`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L128)
+A message holds decoded bytes; a region describes the detected symbol’s position and geometry. Read each result before releasing its owning object.
+
+- `image\barcode\dmtxGetBlockDataSize`
+- `image\barcode\dmtxGetSymbolAttribute`
+- `image\barcode\dmtxSymbolModuleStatus`
+- `image\barcode\getSizeIdxFromSymbolDimension`
 
 <a id="purpose-configuration"></a>
 ## Images, options and resources
 
-- [`image\barcode\dmtxByteListBuild`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L48)
-- [`image\barcode\dmtxByteListClear`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L49)
-- [`image\barcode\dmtxByteListCopy`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L50)
-- [`image\barcode\dmtxByteListHasCapacity`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L51)
-- [`image\barcode\dmtxByteListInit`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L52)
-- [`image\barcode\dmtxByteListPop`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L53)
-- [`image\barcode\dmtxByteListPrint`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L54)
-- [`image\barcode\dmtxByteListPush`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L55)
-- [`image\barcode\dmtxDistanceAlongRay2`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L66)
-- [`image\barcode\dmtxDistanceFromRay2`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L67)
-- [`image\barcode\dmtxHasReaderProgramming`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L76)
-- [`image\barcode\dmtxImageContainsFloat`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L77)
-- [`image\barcode\dmtxImageContainsInt`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L78)
-- [`image\barcode\dmtxImageDestroy`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L80)
-- [`image\barcode\dmtxImageGetPixelValue`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L82)
-- [`image\barcode\dmtxImageGetProp`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L83)
-- [`image\barcode\dmtxMatrix3Copy`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L87)
-- [`image\barcode\dmtxMatrix3Identity`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L88)
-- [`image\barcode\dmtxMatrix3LineSkewSide`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L89)
-- [`image\barcode\dmtxMatrix3LineSkewSideInv`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L90)
-- [`image\barcode\dmtxMatrix3LineSkewTop`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L91)
-- [`image\barcode\dmtxMatrix3LineSkewTopInv`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L92)
-- [`image\barcode\dmtxMatrix3Multiply`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L93)
-- [`image\barcode\dmtxMatrix3MultiplyBy`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L94)
-- [`image\barcode\dmtxMatrix3Print`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L95)
-- [`image\barcode\dmtxMatrix3Rotate`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L96)
-- [`image\barcode\dmtxMatrix3Scale`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L97)
-- [`image\barcode\dmtxMatrix3Shear`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L98)
-- [`image\barcode\dmtxMatrix3Translate`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L99)
-- [`image\barcode\dmtxMatrix3VMultiply`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L100)
-- [`image\barcode\dmtxMatrix3VMultiplyBy`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L101)
-- [`image\barcode\dmtxMessageDestroy`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L103)
-- [`image\barcode\dmtxPointAlongRay2`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L104)
-- [`image\barcode\dmtxRay2Intersect`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L105)
-- [`image\barcode\dmtxRegionDestroy`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L107)
-- [`image\barcode\dmtxRegionFindNext`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L108)
-- [`image\barcode\dmtxRegionFindNextDeterministic`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L109)
-- [`image\barcode\dmtxRegionUpdateCorners`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L111)
-- [`image\barcode\dmtxRegionUpdateXfrms`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L112)
-- [`image\barcode\dmtxTimeAdd`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L114)
-- [`image\barcode\dmtxTimeExceeded`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L115)
-- [`image\barcode\dmtxTimeNow`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L116)
-- [`image\barcode\dmtxVector2Add`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L117)
-- [`image\barcode\dmtxVector2AddTo`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L118)
-- [`image\barcode\dmtxVector2Cross`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L119)
-- [`image\barcode\dmtxVector2Dot`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L120)
-- [`image\barcode\dmtxVector2Mag`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L121)
-- [`image\barcode\dmtxVector2Norm`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L122)
-- [`image\barcode\dmtxVector2Scale`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L123)
-- [`image\barcode\dmtxVector2ScaleBy`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L124)
-- [`image\barcode\dmtxVector2Sub`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L125)
-- [`image\barcode\dmtxVector2SubFrom`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L126)
-- [`image\barcode\dmtxVersion`](../../docs/core_catalog/catalog/knowledge_extra_libdmtx.lmx#L127)
+An image is described by pixel storage, dimensions and channel layout. Geometry helpers operate on vectors, rays and matrices used to locate and transform the code region.
+
+<a id="family-configuration-vectors"></a>
+### Vectors and distances
+
+- `image\barcode\dmtxVector2Add`
+- `image\barcode\dmtxVector2AddTo`
+- `image\barcode\dmtxVector2Cross`
+- `image\barcode\dmtxVector2Dot`
+- `image\barcode\dmtxVector2Mag`
+- `image\barcode\dmtxVector2Norm`
+- `image\barcode\dmtxVector2Scale`
+- `image\barcode\dmtxVector2ScaleBy`
+- `image\barcode\dmtxVector2Sub`
+- `image\barcode\dmtxVector2SubFrom`
 
 <a id="example-capi_8ce0865f63ab68ef"></a>
-### Example: `image\barcode\dmtxVector2Mag`
+#### Example: `image\barcode\dmtxVector2Mag`
 
 The magnitude of vector (3,4) is 5.
 
@@ -139,6 +107,77 @@ The prepared request contains these native arguments:
 
 The example check expects: `5.0`.
 
-[Example and result check](../../docs/core_catalog/bindings/knowledge_extra_libdmtx.help.lmx)
+[LMX example](../../docs/core_catalog/bindings/knowledge_extra_libdmtx.help.lmx#L43) · [LMX test](../../docs/core_catalog/bindings/knowledge_extra_libdmtx.help.lmx#L60)
+
+<a id="family-configuration-matrices"></a>
+### Matrices and transforms
+
+- `image\barcode\dmtxMatrix3Copy`
+- `image\barcode\dmtxMatrix3Identity`
+- `image\barcode\dmtxMatrix3LineSkewSide`
+- `image\barcode\dmtxMatrix3LineSkewSideInv`
+- `image\barcode\dmtxMatrix3LineSkewTop`
+- `image\barcode\dmtxMatrix3LineSkewTopInv`
+- `image\barcode\dmtxMatrix3Multiply`
+- `image\barcode\dmtxMatrix3MultiplyBy`
+- `image\barcode\dmtxMatrix3Print`
+- `image\barcode\dmtxMatrix3Rotate`
+- `image\barcode\dmtxMatrix3Scale`
+- `image\barcode\dmtxMatrix3Shear`
+- `image\barcode\dmtxMatrix3Translate`
+- `image\barcode\dmtxMatrix3VMultiply`
+- `image\barcode\dmtxMatrix3VMultiplyBy`
+
+<a id="family-configuration-time"></a>
+### Search time limits
+
+- `image\barcode\dmtxTimeAdd`
+- `image\barcode\dmtxTimeExceeded`
+- `image\barcode\dmtxTimeNow`
+
+<a id="family-configuration-image"></a>
+### Pixels and image properties
+
+- `image\barcode\dmtxImageContainsFloat`
+- `image\barcode\dmtxImageContainsInt`
+- `image\barcode\dmtxImageDestroy`
+- `image\barcode\dmtxImageGetPixelValue`
+- `image\barcode\dmtxImageGetProp`
+
+<a id="family-configuration-bytes"></a>
+### Byte sequences
+
+- `image\barcode\dmtxByteListBuild`
+- `image\barcode\dmtxByteListClear`
+- `image\barcode\dmtxByteListCopy`
+- `image\barcode\dmtxByteListHasCapacity`
+- `image\barcode\dmtxByteListInit`
+- `image\barcode\dmtxByteListPop`
+- `image\barcode\dmtxByteListPrint`
+- `image\barcode\dmtxByteListPush`
+
+<a id="family-configuration-rays"></a>
+### Rays and distances
+
+- `image\barcode\dmtxDistanceAlongRay2`
+- `image\barcode\dmtxDistanceFromRay2`
+- `image\barcode\dmtxPointAlongRay2`
+- `image\barcode\dmtxRay2Intersect`
+
+<a id="family-configuration-regions"></a>
+### Code-region search and geometry
+
+- `image\barcode\dmtxRegionDestroy`
+- `image\barcode\dmtxRegionFindNext`
+- `image\barcode\dmtxRegionFindNextDeterministic`
+- `image\barcode\dmtxRegionUpdateCorners`
+- `image\barcode\dmtxRegionUpdateXfrms`
+
+<a id="family-configuration-message"></a>
+### Message storage and decoder properties
+
+- `image\barcode\dmtxHasReaderProgramming`
+- `image\barcode\dmtxMessageDestroy`
+- `image\barcode\dmtxVersion`
 
 [All operator groups](../operators.en.md)

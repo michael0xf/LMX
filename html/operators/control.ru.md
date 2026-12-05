@@ -6,15 +6,19 @@
 
 Группа: `control`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+PID-регулятор хранит состояние между измерениями. Задайте коэффициенты, период `T` и ограничения, вызовите `PIDController_Init`, затем передавайте заданное и измеренное значения в `PIDController_Update` на каждом шаге.
+
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| PID | [Справка](../../docs/core_catalog/bindings/control_extra_pid.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/control_extra_pid.lm3) | [Каталог](../../docs/core_catalog/catalog/control_extra_pid.lmx) |
+| PID | [Справка](../../docs/core_catalog/bindings/control_extra_pid.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/control_extra_pid.lm3) | Дискретное PID-регулирование с фильтрацией производной и ограничениями интегратора и выхода. |
 
 <a id="purpose-operations"></a>
 ## Регулирование и управление
 
-- [`control\PIDController_Init`](../../docs/core_catalog/catalog/control_extra_pid.lmx#L41)
-- [`control\PIDController_Update`](../../docs/core_catalog/catalog/control_extra_pid.lmx#L42)
+`Init` обнуляет накопленный интеграл, историю измерений и выход. `Update` вычисляет ошибку `setpoint − measurement`, обновляет состояние и возвращает управляющее воздействие.
+
+- `control\PIDController_Init`
+- `control\PIDController_Update`
 
 <a id="example-capi_939f3e869425716a"></a>
 ### Пример: `control\PIDController_Update`
@@ -47,6 +51,7 @@ Examples:
 
 В проверке примера ожидается: `4.0`.
 
-[Пример и проверка результата](../../docs/core_catalog/bindings/control_extra_pid.help.lmx)
+[Пример на LMX](../../docs/core_catalog/bindings/control_extra_pid.help.lmx#L52) · [Тест на LMX](../../docs/core_catalog/bindings/control_extra_pid.help.lmx#L69)
+
 
 [Все группы операторов](../operators.ru.md)

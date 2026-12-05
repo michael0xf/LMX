@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_media_dr_mp3:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_media_dr_mp3:
         []char: version "0.7.5"
         []char: license "Unlicense OR MIT-0"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Обнаружение MPEG-аудиокадров"
+            []char: summary "Декодирование MPEG-аудиокадров с явным состоянием декодера и PCM-буфером вызывающего."
+            []char: operation "Буфер из 16 нулевых байтов не содержит MPEG-аудиокадра и даёт ноль PCM-кадров."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

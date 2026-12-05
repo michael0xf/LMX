@@ -18,6 +18,7 @@ The reference includes 33,256 adapter catalog entries, 221 standard-method paths
 - [Networking and cryptography](#theme-network)
 - [System, devices and tools](#theme-system)
 - [Calling through adapters](#adapter-use)
+- [Adapter examples in LMX](#adapter-examples)
 
 <a id="theme-core"></a>
 ## Structures, calls and data processing
@@ -180,8 +181,8 @@ The reference includes 33,256 adapter catalog entries, 221 standard-method paths
 | --- | ---: |
 | [Conversion and formatting](operators/number-decimal--conversion.en.md) | 202 |
 | [Comparison and number classification](operators/number-decimal--comparison.en.md) | 127 |
-| [Arithmetic](operators/number-decimal--arithmetic.en.md) | 115 |
-| [Contexts, memory and diagnostics](operators/number-decimal--context.en.md) | 63 |
+| [Arithmetic](operators/number-decimal--arithmetic.en.md) | 114 |
+| [Contexts, memory and diagnostics](operators/number-decimal--context.en.md) | 64 |
 
 ### [Fixed-point arithmetic](operators/number-fixed.en.md)
 
@@ -217,11 +218,11 @@ The reference includes 33,256 adapter catalog entries, 221 standard-method paths
 | Section | Operations |
 | --- | ---: |
 | [Archive entries and files](operators/archive--archives.en.md) | 267 |
-| [Decompression](operators/archive--decompression.en.md) | 138 |
-| [Compression](operators/archive--compression.en.md) | 170 |
-| [Dictionaries and stream options](operators/archive--dictionaries.en.md) | 112 |
-| [Checksums](operators/archive--checksums.en.md) | 56 |
-| [Buffers and support operations](operators/archive--support.en.md) | 221 |
+| [Decompression](operators/archive--decompression.en.md) | 139 |
+| [Compression](operators/archive--compression.en.md) | 165 |
+| [Dictionaries and stream options](operators/archive--dictionaries.en.md) | 116 |
+| [Checksums](operators/archive--checksums.en.md) | 54 |
+| [Buffers and support operations](operators/archive--support.en.md) | 223 |
 
 ### [Data stores](operators/db.en.md)
 
@@ -272,9 +273,9 @@ The reference includes 33,256 adapter catalog entries, 221 standard-method paths
 | --- | ---: |
 | [Byte buffers](operators/document-binary--buffers.en.md) | 51 |
 | [Types and values](operators/document-binary--values.en.md) | 214 |
-| [Decoding and reading — 1](operators/document-binary--read-01.en.md) | 300 |
+| [Decoding and reading — 1](operators/document-binary--read-01.en.md) | 302 |
 | [Decoding and reading — 2](operators/document-binary--read-02.en.md) | 113 |
-| [Encoding and writing — 1](operators/document-binary--write-01.en.md) | 300 |
+| [Encoding and writing — 1](operators/document-binary--write-01.en.md) | 298 |
 | [Encoding and writing — 2](operators/document-binary--write-02.en.md) | 145 |
 
 ### [BSON documents](operators/document-bson.en.md)
@@ -377,11 +378,11 @@ The reference includes 33,256 adapter catalog entries, 221 standard-method paths
 
 | Section | Operations |
 | --- | ---: |
-| [Devices and streams](operators/audio--devices.en.md) | 90 |
+| [Devices and streams](operators/audio--devices.en.md) | 89 |
 | [Audio engine and processing graph](operators/audio--engine.en.md) | 83 |
 | [Files, containers and seeking](operators/audio--files.en.md) | 61 |
 | [Reading and decoding](operators/audio--decoding.en.md) | 143 |
-| [Buffers and data sources](operators/audio--buffers.en.md) | 145 |
+| [Buffers and data sources](operators/audio--buffers.en.md) | 146 |
 | [Sample formats and channels](operators/audio--conversion.en.md) | 91 |
 | [Filters and effects](operators/audio--filters.en.md) | 159 |
 | [Synthesis and instruments](operators/audio--synthesis.en.md) | 78 |
@@ -398,17 +399,17 @@ The reference includes 33,256 adapter catalog entries, 221 standard-method paths
 | [Oscillators and signal generation](operators/audio-dsp--oscillators.en.md) | 145 |
 | [Gain and automatic gain control](operators/audio-dsp--gain.en.md) | 81 |
 | [Filters — 1](operators/audio-dsp--filters-01.en.md) | 300 |
-| [Filters — 2](operators/audio-dsp--filters-02.en.md) | 220 |
+| [Filters — 2](operators/audio-dsp--filters-02.en.md) | 215 |
 | [Resampling](operators/audio-dsp--resampling.en.md) | 217 |
 | [Spectral transforms](operators/audio-dsp--transforms.en.md) | 154 |
-| [Vector and matrix calculations](operators/audio-dsp--vector-math.en.md) | 262 |
-| [Numeric and special functions](operators/audio-dsp--numeric.en.md) | 51 |
+| [Vector and matrix calculations](operators/audio-dsp--vector-math.en.md) | 260 |
+| [Numeric and special functions](operators/audio-dsp--numeric.en.md) | 56 |
 | [Modulation and demodulation](operators/audio-dsp--modulation.en.md) | 178 |
 | [Frames and packet transmission](operators/audio-dsp--framing.en.md) | 194 |
 | [Coding and error detection](operators/audio-dsp--coding.en.md) | 62 |
 | [Synchronization and channel estimation](operators/audio-dsp--synchronization.en.md) | 255 |
 | [Buffers and delays](operators/audio-dsp--buffers.en.md) | 82 |
-| [Optimization and genetic algorithms](operators/audio-dsp--optimization.en.md) | 52 |
+| [Optimization and genetic algorithms](operators/audio-dsp--optimization.en.md) | 54 |
 
 ### [Data over audio](operators/audio-modem.en.md)
 
@@ -440,13 +441,13 @@ The reference includes 33,256 adapter catalog entries, 221 standard-method paths
 
 | Section | Operations |
 | --- | ---: |
-| [Decoding and reading](operators/image--decoding.en.md) | 114 |
-| [Colors, palettes and pixel formats](operators/image--colors.en.md) | 61 |
-| [Tiles, voxels and connectivity](operators/image--tiles.en.md) | 53 |
+| [Decoding and reading](operators/image--decoding.en.md) | 112 |
+| [Colors, palettes and pixel formats](operators/image--colors.en.md) | 66 |
+| [Tiles, voxels and connectivity](operators/image--tiles.en.md) | 54 |
 | [Frames and animation](operators/image--animation.en.md) | 66 |
 | [Metadata and file chunks](operators/image--metadata.en.md) | 59 |
 | [Encoding and writing](operators/image--encoding.en.md) | 107 |
-| [Contexts, memory and diagnostics](operators/image--utilities.en.md) | 87 |
+| [Contexts, memory and diagnostics](operators/image--utilities.en.md) | 85 |
 
 ### [Barcodes](operators/image-barcode.en.md)
 
@@ -468,25 +469,25 @@ The reference includes 33,256 adapter catalog entries, 221 standard-method paths
 | --- | ---: |
 | [Devices, contexts and surfaces — 1](operators/image-gpu--context-01.en.md) | 300 |
 | [Devices, contexts and surfaces — 2](operators/image-gpu--context-02.en.md) | 20 |
-| [Buffers and data transfer](operators/image-gpu--buffers.en.md) | 176 |
+| [Buffers and data transfer](operators/image-gpu--buffers.en.md) | 160 |
 | [Textures, images and samplers — 1](operators/image-gpu--textures-01.en.md) | 300 |
-| [Textures, images and samplers — 2](operators/image-gpu--textures-02.en.md) | 300 |
+| [Textures, images and samplers — 2](operators/image-gpu--textures-02.en.md) | 301 |
 | [Textures, images and samplers — 3](operators/image-gpu--textures-03.en.md) | 63 |
-| [Shaders, programs and uniforms — 1](operators/image-gpu--shaders-01.en.md) | 300 |
+| [Shaders, programs and uniforms — 1](operators/image-gpu--shaders-01.en.md) | 301 |
 | [Shaders, programs and uniforms — 2](operators/image-gpu--shaders-02.en.md) | 259 |
-| [Vertices and attributes — 1](operators/image-gpu--vertices-01.en.md) | 300 |
+| [Vertices and attributes — 1](operators/image-gpu--vertices-01.en.md) | 324 |
 | [Vertices and attributes — 2](operators/image-gpu--vertices-02.en.md) | 284 |
-| [Framebuffers and render targets](operators/image-gpu--framebuffers.en.md) | 146 |
-| [Coordinates and transformations](operators/image-gpu--transforms.en.md) | 114 |
-| [Color, depth and raster state — 1](operators/image-gpu--raster-state-01.en.md) | 300 |
-| [Color, depth and raster state — 2](operators/image-gpu--raster-state-02.en.md) | 60 |
-| [Drawing and dispatch — 1](operators/image-gpu--drawing-01.en.md) | 300 |
+| [Framebuffers and render targets](operators/image-gpu--framebuffers.en.md) | 157 |
+| [Coordinates and transformations](operators/image-gpu--transforms.en.md) | 150 |
+| [Color, depth and raster state — 1](operators/image-gpu--raster-state-01.en.md) | 283 |
+| [Color, depth and raster state — 2](operators/image-gpu--raster-state-02.en.md) | 62 |
+| [Drawing and dispatch — 1](operators/image-gpu--drawing-01.en.md) | 249 |
 | [Drawing and dispatch — 2](operators/image-gpu--drawing-02.en.md) | 37 |
-| [Commands and graphics pipelines](operators/image-gpu--commands.en.md) | 148 |
-| [Pixel processing and convolution](operators/image-gpu--image-processing.en.md) | 78 |
+| [Commands and graphics pipelines](operators/image-gpu--commands.en.md) | 114 |
+| [Pixel processing and convolution](operators/image-gpu--image-processing.en.md) | 113 |
 | [GPU synchronization](operators/image-gpu--synchronization.en.md) | 87 |
-| [State and result queries](operators/image-gpu--queries.en.md) | 162 |
-| [Diagnostics and implementation information](operators/image-gpu--diagnostics.en.md) | 60 |
+| [State and result queries](operators/image-gpu--queries.en.md) | 164 |
+| [Diagnostics and implementation information](operators/image-gpu--diagnostics.en.md) | 61 |
 
 ### [Images in HDF5](operators/image-hdf5.en.md)
 
@@ -544,14 +545,14 @@ The reference includes 33,256 adapter catalog entries, 221 standard-method paths
 | [Passwords and key derivation](operators/crypto--passwords.en.md) | 191 |
 | [Key agreement](operators/crypto--key-exchange.en.md) | 93 |
 | [Asymmetric encryption and keys](operators/crypto--public-key.en.md) | 101 |
-| [Symmetric ciphers](operators/crypto--symmetric.en.md) | 216 |
+| [Symmetric ciphers](operators/crypto--symmetric.en.md) | 223 |
 | [Authenticated encryption](operators/crypto--aead.en.md) | 166 |
 | [Message authentication](operators/crypto--mac.en.md) | 99 |
-| [Cryptographic hashes](operators/crypto--hashing.en.md) | 197 |
-| [Digital signatures](operators/crypto--signatures.en.md) | 137 |
-| [Elliptic curves](operators/crypto--elliptic-curves.en.md) | 78 |
+| [Cryptographic hashes](operators/crypto--hashing.en.md) | 195 |
+| [Digital signatures](operators/crypto--signatures.en.md) | 143 |
+| [Elliptic curves](operators/crypto--elliptic-curves.en.md) | 74 |
 | [Encoding and parsing](operators/crypto--encoding.en.md) | 67 |
-| [Memory and secret clearing](operators/crypto--memory.en.md) | 54 |
+| [Memory and secret clearing](operators/crypto--memory.en.md) | 47 |
 | [Configuration and diagnostics](operators/crypto--configuration.en.md) | 56 |
 
 ### [Certificates](operators/crypto-certificate.en.md)
@@ -692,5 +693,30 @@ An adapter defines the LMX arguments, result and ownership requirements for a na
 The examples use a prepared CallRequest with the native arguments described beside the listing. Direct scalar adapters accept their declared arguments. Keep buffers, resources and callbacks alive for the required duration.
 
 [Adapter contracts](../docs/core_catalog/CATALOG_FORMAT.ru.md) · [Examples and request layout](../docs/core_catalog/help/FORMAT.md) · [Standard-method catalog](../docs/core_catalog/core/inventory.lmx)
+
+<a id="adapter-examples"></a>
+## Adapter examples in LMX
+
+### Signatures and calls
+
+- [Calling `lmx_sobol_i4_bit_hi1` through a named signature](../docs/core_catalog/signatures/examples/usage.lm3#L6)
+- [Calling `genann_act_linear` with a `BridgeData\CallResult` result](../docs/core_catalog/signatures/examples/usage.lm3#L13)
+
+### Callbacks
+
+- [Binding `LinearActivation\apply` to the `genann_actfun` signature](../docs/core_catalog/signatures/examples/usage.lm3#L35)
+- [Creating a callback adapter for `genann_actfun`](../docs/core_catalog/signatures/examples/usage.lm3#L58)
+- [Creating an adapter with `CallbackFrame`](../docs/core_catalog/signatures/examples/usage.lm3#L85)
+- [Retrieving allocation and deallocation functions through `json_get_alloc_funcs`](../docs/core_catalog/signatures/examples/callback_cells.lm3#L5)
+
+### Mathematics
+
+- [Matrix multiplication through `MatrixNativePrepared\liquidFloatMul`](../docs/core_catalog/signatures/examples/usage.lm3#L46)
+- [A `sqrt` wrapper: argument validation and handling `NumericDomain`](../docs/core_catalog/core/wrapper_examples.lm3#L7)
+
+### Graph catalog
+
+- [Saving a graph in a SQLite catalog](../docs/core_catalog/sqlite_catalog/examples/catalogue_adapters.lmx#L4)
+- [Saving a graph parsed from LMX text in a SQLite catalog](../docs/core_catalog/sqlite_catalog/examples/catalogue_adapters.lmx#L17)
 
 [Document catalog](catalog.en.md)

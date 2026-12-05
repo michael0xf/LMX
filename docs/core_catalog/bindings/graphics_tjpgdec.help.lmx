@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_graphics_tjpgdec:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_graphics_tjpgdec:
         []char: version "R0.03 + official patch1 (2023-05-17; build view)"
         []char: license "ChaN permissive notice"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Потоковый ввод Tiny JPEG"
+            []char: summary "Декодирование baseline JPEG через синхронный обработчик потока и рабочий пул памяти вызывающего."
+            []char: operation "Поток из 16 нулевых байтов заканчивается до маркера SOI и возвращает JDR_INP."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

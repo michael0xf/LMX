@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_graphics_nanojpeg:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_graphics_nanojpeg:
         []char: version "1.3.6 (2026-11-03), SVN r21"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Размеры baseline JPEG"
+            []char: summary "Декодирование baseline JPEG в буферы библиотеки. Декодер хранит одно глобальное состояние изображения."
+            []char: operation "Чтение ширины 16 после успешного декодирования baseline JPEG 16 × 8."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

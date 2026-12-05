@@ -6,78 +6,109 @@ Textures, images and samplers — the SDL 3 and Sokol libraries.
 
 Group: `image\gpu`.
 
-| Library | Help | Adapters | Catalog |
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Sokol | [Help](../../docs/core_catalog/bindings/graphics_sokol.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_sokol.lm3) | [Catalog](../../docs/core_catalog/catalog/graphics_sokol.lmx) |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| Sokol | [Help](../../docs/core_catalog/bindings/graphics_sokol.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_sokol.lm3) | Application windows, input, graphics and resource loading. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 <a id="purpose-textures"></a>
 ## Textures, images and samplers
 
-Image storage, texture sampling and sampler configuration.
+A texture describes image dimensions and format; a sampler controls reading, filtering and boundary handling. Allocate storage, upload pixels, configure the required mip levels and bind the resource to its consuming stage.
 
-- [`image\gpu\glTextureParameterIivEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9138)
-- [`image\gpu\glTextureParameterIuiv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9139)
-- [`image\gpu\glTextureParameterIuivEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9140)
-- [`image\gpu\glTextureParameterf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9141)
-- [`image\gpu\glTextureParameterfEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9142)
-- [`image\gpu\glTextureParameterfv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9143)
-- [`image\gpu\glTextureParameterfvEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9144)
-- [`image\gpu\glTextureParameteri`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9145)
-- [`image\gpu\glTextureParameteriEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9146)
-- [`image\gpu\glTextureParameteriv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9147)
-- [`image\gpu\glTextureParameterivEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9148)
-- [`image\gpu\glTextureRangeAPPLE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9149)
-- [`image\gpu\glTextureStorage1D`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9151)
-- [`image\gpu\glTextureStorage1DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9152)
-- [`image\gpu\glTextureStorage2D`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9153)
-- [`image\gpu\glTextureStorage2DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9154)
-- [`image\gpu\glTextureStorage2DMultisample`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9155)
-- [`image\gpu\glTextureStorage2DMultisampleEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9156)
-- [`image\gpu\glTextureStorage3D`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9157)
-- [`image\gpu\glTextureStorage3DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9158)
-- [`image\gpu\glTextureStorage3DMultisample`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9159)
-- [`image\gpu\glTextureStorage3DMultisampleEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9160)
-- [`image\gpu\glTextureStorageMem1DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9161)
-- [`image\gpu\glTextureStorageMem2DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9162)
-- [`image\gpu\glTextureStorageMem2DMultisampleEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9163)
-- [`image\gpu\glTextureStorageMem3DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9164)
-- [`image\gpu\glTextureStorageMem3DMultisampleEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9165)
-- [`image\gpu\glTextureStorageSparseAMD`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9166)
-- [`image\gpu\glTextureSubImage1D`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9167)
-- [`image\gpu\glTextureSubImage1DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9168)
-- [`image\gpu\glTextureSubImage2D`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9169)
-- [`image\gpu\glTextureSubImage2DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9170)
-- [`image\gpu\glTextureSubImage3D`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9171)
-- [`image\gpu\glTextureSubImage3DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9172)
-- [`image\gpu\glTextureView`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9173)
-- [`image\gpu\glTextureViewEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9174)
-- [`image\gpu\glTextureViewOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9175)
-- [`image\gpu\glUnmapTexture2DINTEL`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9321)
-- [`image\gpu\glVertexArrayMultiTexCoordOffsetEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9407)
-- [`image\gpu\glVertexArrayTexCoordOffsetEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9413)
-- [`image\gpu\sg_alloc_image`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2220)
-- [`image\gpu\sg_alloc_sampler`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2222)
-- [`image\gpu\sg_copy_buffer_to_image`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2238)
-- [`image\gpu\sg_copy_image_to_image`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2239)
-- [`image\gpu\sg_dealloc_image`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2249)
-- [`image\gpu\sg_dealloc_sampler`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2251)
-- [`image\gpu\sg_destroy_image`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2255)
-- [`image\gpu\sg_destroy_sampler`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2257)
-- [`image\gpu\sg_fail_image`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2269)
-- [`image\gpu\sg_fail_sampler`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2271)
-- [`image\gpu\sg_init_image`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2280)
-- [`image\gpu\sg_init_sampler`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2282)
-- [`image\gpu\sg_make_image`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2291)
-- [`image\gpu\sg_make_sampler`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2293)
-- [`image\gpu\sg_seal_image`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2356)
-- [`image\gpu\sg_uninit_image`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2361)
-- [`image\gpu\sg_uninit_sampler`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2363)
-- [`image\gpu\sg_write_image_transient`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2379)
-- [`image\gpu\sg_write_image_unsealed`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2380)
-- [`image\gpu\sgl_disable_texture`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2401)
-- [`image\gpu\sgl_enable_texture`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2404)
-- [`image\gpu\sgl_matrix_mode_texture`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2420)
-- [`image\gpu\sgl_texture`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2441)
+<a id="family-textures-lifetime"></a>
+### Creation, dimensions and storage
+
+- `image\gpu\glTextureStorage1D`
+- `image\gpu\glTextureStorage1DEXT`
+- `image\gpu\glTextureStorage2D`
+- `image\gpu\glTextureStorage2DEXT`
+- `image\gpu\glTextureStorage2DMultisample`
+- `image\gpu\glTextureStorage2DMultisampleEXT`
+- `image\gpu\glTextureStorage3D`
+- `image\gpu\glTextureStorage3DEXT`
+- `image\gpu\glTextureStorage3DMultisample`
+- `image\gpu\glTextureStorage3DMultisampleEXT`
+- `image\gpu\glTextureStorageMem1DEXT`
+- `image\gpu\glTextureStorageMem2DEXT`
+- `image\gpu\glTextureStorageMem2DMultisampleEXT`
+- `image\gpu\glTextureStorageMem3DEXT`
+- `image\gpu\glTextureStorageMem3DMultisampleEXT`
+- `image\gpu\glTextureStorageSparseAMD`
+- `image\gpu\sg_alloc_image`
+- `image\gpu\sg_alloc_sampler`
+- `image\gpu\sg_dealloc_image`
+- `image\gpu\sg_dealloc_sampler`
+- `image\gpu\sg_destroy_image`
+- `image\gpu\sg_destroy_sampler`
+- `image\gpu\sg_fail_image`
+- `image\gpu\sg_fail_sampler`
+- `image\gpu\sg_init_image`
+- `image\gpu\sg_init_sampler`
+- `image\gpu\sg_make_image`
+- `image\gpu\sg_make_sampler`
+- `image\gpu\sg_uninit_image`
+- `image\gpu\sg_uninit_sampler`
+
+<a id="family-textures-pixels"></a>
+### Pixel transfer and reading
+
+- `image\gpu\glTextureSubImage1D`
+- `image\gpu\glTextureSubImage1DEXT`
+- `image\gpu\glTextureSubImage2D`
+- `image\gpu\glTextureSubImage2DEXT`
+- `image\gpu\glTextureSubImage3D`
+- `image\gpu\glTextureSubImage3DEXT`
+- `image\gpu\sg_copy_buffer_to_image`
+- `image\gpu\sg_copy_image_to_image`
+- `image\gpu\sg_seal_image`
+- `image\gpu\sg_write_image_transient`
+- `image\gpu\sg_write_image_unsealed`
+
+<a id="family-textures-sampling"></a>
+### Samplers, filtering and parameters
+
+- `image\gpu\glTextureParameterIivEXT`
+- `image\gpu\glTextureParameterIuiv`
+- `image\gpu\glTextureParameterIuivEXT`
+- `image\gpu\glTextureParameterf`
+- `image\gpu\glTextureParameterfEXT`
+- `image\gpu\glTextureParameterfv`
+- `image\gpu\glTextureParameterfvEXT`
+- `image\gpu\glTextureParameteri`
+- `image\gpu\glTextureParameteriEXT`
+- `image\gpu\glTextureParameteriv`
+- `image\gpu\glTextureParameterivEXT`
+
+<a id="family-textures-binding"></a>
+### Texture bindings
+
+- `image\gpu\sgl_disable_texture`
+- `image\gpu\sgl_enable_texture`
+- `image\gpu\sgl_texture`
+
+<a id="family-textures-coordinates"></a>
+### Texture coordinates
+
+- `image\gpu\glVertexArrayMultiTexCoordOffsetEXT`
+- `image\gpu\glVertexArrayTexCoordOffsetEXT`
+
+<a id="family-textures-access"></a>
+### Pixel access and updates
+
+- `image\gpu\glUnmapTexture2DINTEL`
+
+<a id="family-textures-view"></a>
+### Views and memory placement
+
+- `image\gpu\glTextureRangeAPPLE`
+- `image\gpu\glTextureView`
+- `image\gpu\glTextureViewEXT`
+- `image\gpu\glTextureViewOES`
+
+<a id="family-textures-coordinates-extra"></a>
+### Texture coordinates and matrix
+
+- `image\gpu\sgl_matrix_mode_texture`
 
 [All operator groups](../operators.en.md) · [Graphics and GPU](image-gpu.en.md)

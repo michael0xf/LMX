@@ -6,9 +6,11 @@ Orbits — the SGP4 library.
 
 Group: `orbit`.
 
-| Library | Help | Adapters | Catalog |
+A pair of TLE lines specifies orbital elements and an epoch. After parsing and initialization, SGP4 calculates position and velocity at the requested time; calendar and sidereal-time functions prepare time arguments.
+
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| SGP4 | [Help](../../docs/core_catalog/bindings/orbits_sgp4.help.lmx) | [Adapters](../../docs/core_catalog/bindings/orbits_sgp4.lm3) | [Catalog](../../docs/core_catalog/catalog/orbits_sgp4.lmx) |
+| SGP4 | [Help](../../docs/core_catalog/bindings/orbits_sgp4.help.lmx) | [Adapters](../../docs/core_catalog/bindings/orbits_sgp4.lm3) | Satellite orbit propagation utilities include Greenwich sidereal time from a UT1 Julian date. |
 
 ## Contents
 
@@ -18,16 +20,16 @@ Group: `orbit`.
 <a id="purpose-propagation"></a>
 ## Orbital position calculation
 
-- [`orbit\dpper`](../../docs/core_catalog/catalog/orbits_sgp4.lmx#L43)
-- [`orbit\dscom`](../../docs/core_catalog/catalog/orbits_sgp4.lmx#L44)
-- [`orbit\dsinit`](../../docs/core_catalog/catalog/orbits_sgp4.lmx#L45)
-- [`orbit\dspace`](../../docs/core_catalog/catalog/orbits_sgp4.lmx#L46)
-- [`orbit\getgravconst`](../../docs/core_catalog/catalog/orbits_sgp4.lmx#L49)
-- [`orbit\gstime`](../../docs/core_catalog/catalog/orbits_sgp4.lmx#L50)
-- [`orbit\initl`](../../docs/core_catalog/catalog/orbits_sgp4.lmx#L51)
-- [`orbit\jday`](../../docs/core_catalog/catalog/orbits_sgp4.lmx#L52)
-- [`orbit\sgp4`](../../docs/core_catalog/catalog/orbits_sgp4.lmx#L55)
-- [`orbit\sgp4init`](../../docs/core_catalog/catalog/orbits_sgp4.lmx#L56)
+- `orbit\dpper`
+- `orbit\dscom`
+- `orbit\dsinit`
+- `orbit\dspace`
+- `orbit\getgravconst`
+- `orbit\gstime`
+- `orbit\initl`
+- `orbit\jday`
+- `orbit\sgp4`
+- `orbit\sgp4init`
 
 <a id="example-capi_321d925afa0ec545"></a>
 ### Example: `orbit\gstime`
@@ -43,20 +45,30 @@ Examples:
             return: C99Direct_capi_321d925afa0ec545\invoke(jdut1 := jdut1)
 ```
 
+In CODE, call this example with concrete arguments:
+
+```lmx
+C99Help_orbits_sgp4\Examples\usage\run(2451545.0)
+```
+
+Results in order: `4.894961212823059`. Tolerance: `0.000000000001`.
+
+
 Conditions of this example:
 
 - The input is a UT1 Julian date, not a Unix timestamp or UTC date string.
 
 The example check expects: `4.894961212823059`.
 
-[Example and result check](../../docs/core_catalog/bindings/orbits_sgp4.help.lmx)
+[LMX example](../../docs/core_catalog/bindings/orbits_sgp4.help.lmx#L40) · [LMX test](../../docs/core_catalog/bindings/orbits_sgp4.help.lmx#L54)
+
 
 <a id="purpose-elements"></a>
 ## Orbital elements and time
 
-- [`orbit\getRV`](../../docs/core_catalog/catalog/orbits_sgp4.lmx#L47)
-- [`orbit\getRVForDate`](../../docs/core_catalog/catalog/orbits_sgp4.lmx#L48)
-- [`orbit\parseEpoch`](../../docs/core_catalog/catalog/orbits_sgp4.lmx#L53)
-- [`orbit\parseLines`](../../docs/core_catalog/catalog/orbits_sgp4.lmx#L54)
+- `orbit\getRV`
+- `orbit\getRVForDate`
+- `orbit\parseEpoch`
+- `orbit\parseLines`
 
 [All operator groups](../operators.en.md)

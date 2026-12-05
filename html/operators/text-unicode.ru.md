@@ -6,83 +6,89 @@
 
 Группа: `text\unicode`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| Embedded Artistry libc | [Справка](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx) |
-| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_gb.lmx) |
-| LibParserUtils | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libparserutils.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/netsurf_extra_libparserutils.lm3) | [Каталог](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx) |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
-| libunibreak | [Справка](../../docs/core_catalog/bindings/text_hash_extra_libunibreak.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/text_hash_extra_libunibreak.lm3) | [Каталог](../../docs/core_catalog/catalog/text_hash_extra_libunibreak.lmx) |
+| Embedded Artistry libc | [Справка](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3) | Строки, память и переносимые операции стандартной библиотеки. |
+| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) | Память, строки, контейнеры, файлы и системные службы. |
+| LibParserUtils | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libparserutils.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/netsurf_extra_libparserutils.lm3) | Кодировки, потоковые преобразования и буферы для обработки текста. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | Обход UTF-8, преобразование кодировок и операции широких строк. |
+| libunibreak | [Справка](../../docs/core_catalog/bindings/text_hash_extra_libunibreak.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/text_hash_extra_libunibreak.lm3) | Определение Unicode-границ строк, слов и графем. |
 
 ## Содержание
 
 - [Кодирование и декодирование](#purpose-conversion)
-- [Нормализация и регистр](#purpose-normalization)
+- [Регистр и сравнение](#purpose-normalization)
 - [Свойства символов](#purpose-properties)
 - [Строковые операции](#purpose-strings)
 
 <a id="purpose-conversion"></a>
 ## Кодирование и декодирование
 
-- [`text\unicode\gb_utf8_decode`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L684)
-- [`text\unicode\gb_utf8_encode_rune`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L685)
-- [`text\unicode\gb_utf8_to_ucs2`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L688)
-- [`text\unicode\gb_utf8_to_ucs2_buf`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L689)
-- [`text\unicode\parserutils_charset_codec_decode`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L54)
-- [`text\unicode\parserutils_charset_codec_encode`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L56)
-- [`text\unicode\parserutils_charset_utf16_to_ucs4`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L69)
-- [`text\unicode\parserutils_charset_utf8_to_ucs4`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L76)
-- [`text\unicode\parserutils_vector_iterate`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L98)
+Декодирование получает кодовую точку из байтов, кодирование выполняет обратное преобразование. Потоковый codec хранит состояние между порциями; размер входа и выхода измеряют в единицах соответствующего интерфейса.
+
+- `text\unicode\gb_utf8_decode`
+- `text\unicode\gb_utf8_encode_rune`
+- `text\unicode\gb_utf8_to_ucs2`
+- `text\unicode\gb_utf8_to_ucs2_buf`
+- `text\unicode\parserutils_charset_codec_decode`
+- `text\unicode\parserutils_charset_codec_encode`
+- `text\unicode\parserutils_charset_utf16_to_ucs4`
+- `text\unicode\parserutils_charset_utf8_to_ucs4`
+- `text\unicode\parserutils_vector_iterate`
 
 <a id="purpose-normalization"></a>
-## Нормализация и регистр
+## Регистр и сравнение
 
-- [`text\unicode\SDL_wcscasecmp`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6395) — Сравнить две строки широких символов с завершающим нулём без учёта регистра.
-- [`text\unicode\SDL_wcsncasecmp`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6403) — Сравнить две строки широких символов без учёта регистра в пределах указанного числа `wchar_t`.
-- [`text\unicode\lmx_ea_iswlower`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L75)
-- [`text\unicode\lmx_ea_iswupper`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L79)
-- [`text\unicode\lmx_ea_towlower`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L120)
-- [`text\unicode\lmx_ea_towupper`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L121)
+Сравнение без учёта регистра и изменение регистра применяются к широким символам и строкам. Предикаты iswlower и iswupper определяют регистр символа, towlower и towupper преобразуют его.
+
+- `text\unicode\SDL_wcscasecmp` — Сравнить две строки широких символов с завершающим нулём без учёта регистра.
+- `text\unicode\SDL_wcsncasecmp` — Сравнить две строки широких символов без учёта регистра в пределах указанного числа `wchar_t`.
+- `text\unicode\lmx_ea_iswlower`
+- `text\unicode\lmx_ea_iswupper`
+- `text\unicode\lmx_ea_towlower`
+- `text\unicode\lmx_ea_towupper`
 
 <a id="purpose-properties"></a>
 ## Свойства символов
 
-- [`text\unicode\apr_xlate_conv_char`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L460) — Преобразовать кодировку одного символа.
-- [`text\unicode\init_graphemebreak`](../../docs/core_catalog/catalog/text_hash_extra_libunibreak.lmx#L43)
-- [`text\unicode\lmx_ea_iswalpha`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L70)
-- [`text\unicode\lmx_ea_iswdigit`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L73)
-- [`text\unicode\lmx_ea_iswspace`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L78)
-- [`text\unicode\lmx_ea_iswxdigit`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L80)
-- [`text\unicode\lmx_ea_wcswidth`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L122)
-- [`text\unicode\lmx_ea_wcwidth`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L123)
-- [`text\unicode\parserutils_charset_codec_create`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L53)
-- [`text\unicode\parserutils_charset_codec_destroy`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L55)
-- [`text\unicode\parserutils_charset_codec_reset`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L57)
-- [`text\unicode\parserutils_charset_codec_setopt`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L58)
-- [`text\unicode\parserutils_charset_mibenum_from_name`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L60)
-- [`text\unicode\parserutils_charset_mibenum_is_unicode`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L61)
-- [`text\unicode\parserutils_charset_mibenum_to_name`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L62)
-- [`text\unicode\parserutils_charset_utf16_char_byte_length`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L63)
-- [`text\unicode\parserutils_charset_utf16_from_ucs4`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L64)
-- [`text\unicode\parserutils_charset_utf16_length`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L65)
-- [`text\unicode\parserutils_charset_utf16_next`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L66)
-- [`text\unicode\parserutils_charset_utf16_next_paranoid`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L67)
-- [`text\unicode\parserutils_charset_utf16_prev`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L68)
-- [`text\unicode\parserutils_charset_utf8_char_byte_length`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L70)
-- [`text\unicode\parserutils_charset_utf8_from_ucs4`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L71)
-- [`text\unicode\parserutils_charset_utf8_length`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L72)
-- [`text\unicode\parserutils_charset_utf8_next`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L73)
-- [`text\unicode\parserutils_charset_utf8_next_paranoid`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L74)
-- [`text\unicode\parserutils_charset_utf8_prev`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L75)
-- [`text\unicode\parserutils_inputstream_change_charset`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L81)
-- [`text\unicode\parserutils_inputstream_read_charset`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L87)
-- [`text\unicode\set_graphemebreaks_utf16`](../../docs/core_catalog/catalog/text_hash_extra_libunibreak.lmx#L47)
-- [`text\unicode\set_graphemebreaks_utf32`](../../docs/core_catalog/catalog/text_hash_extra_libunibreak.lmx#L48)
-- [`text\unicode\set_graphemebreaks_utf8`](../../docs/core_catalog/catalog/text_hash_extra_libunibreak.lmx#L49)
-- [`text\unicode\ub_get_next_char_utf16`](../../docs/core_catalog/catalog/text_hash_extra_libunibreak.lmx#L59)
-- [`text\unicode\ub_get_next_char_utf32`](../../docs/core_catalog/catalog/text_hash_extra_libunibreak.lmx#L60)
-- [`text\unicode\ub_get_next_char_utf8`](../../docs/core_catalog/catalog/text_hash_extra_libunibreak.lmx#L61)
+Свойства кодовых точек и границы графем, слов и строк отвечают на разные вопросы. Алгоритмы переноса возвращают классы границ, а средства кодировок определяют, как читать исходные байты.
+
+- `text\unicode\apr_xlate_conv_char` — Преобразовать кодировку одного символа.
+- `text\unicode\init_graphemebreak`
+- `text\unicode\lmx_ea_iswalpha`
+- `text\unicode\lmx_ea_iswdigit`
+- `text\unicode\lmx_ea_iswspace`
+- `text\unicode\lmx_ea_iswxdigit`
+- `text\unicode\lmx_ea_wcswidth`
+- `text\unicode\lmx_ea_wcwidth`
+- `text\unicode\parserutils_charset_codec_create`
+- `text\unicode\parserutils_charset_codec_destroy`
+- `text\unicode\parserutils_charset_codec_reset`
+- `text\unicode\parserutils_charset_codec_setopt`
+- `text\unicode\parserutils_charset_mibenum_from_name`
+- `text\unicode\parserutils_charset_mibenum_is_unicode`
+- `text\unicode\parserutils_charset_mibenum_to_name`
+- `text\unicode\parserutils_charset_utf16_char_byte_length`
+- `text\unicode\parserutils_charset_utf16_from_ucs4`
+- `text\unicode\parserutils_charset_utf16_length`
+- `text\unicode\parserutils_charset_utf16_next`
+- `text\unicode\parserutils_charset_utf16_next_paranoid`
+- `text\unicode\parserutils_charset_utf16_prev`
+- `text\unicode\parserutils_charset_utf8_char_byte_length`
+- `text\unicode\parserutils_charset_utf8_from_ucs4`
+- `text\unicode\parserutils_charset_utf8_length`
+- `text\unicode\parserutils_charset_utf8_next`
+- `text\unicode\parserutils_charset_utf8_next_paranoid`
+- `text\unicode\parserutils_charset_utf8_prev`
+- `text\unicode\parserutils_inputstream_change_charset`
+- `text\unicode\parserutils_inputstream_read_charset`
+- `text\unicode\set_graphemebreaks_utf16`
+- `text\unicode\set_graphemebreaks_utf32`
+- `text\unicode\set_graphemebreaks_utf8`
+- `text\unicode\ub_get_next_char_utf16`
+- `text\unicode\ub_get_next_char_utf32`
+- `text\unicode\ub_get_next_char_utf8`
 
 <a id="example-capi_3cad491b1a01facf"></a>
 ### Пример: `text\unicode\parserutils_charset_mibenum_from_name`
@@ -110,89 +116,102 @@ Examples:
 
 В проверке примера ожидается: `106`.
 
-[Пример и проверка результата](../../docs/core_catalog/bindings/netsurf_extra_libparserutils.help.lmx)
+[Пример на LMX](../../docs/core_catalog/bindings/netsurf_extra_libparserutils.help.lmx#L47) · [Тест на LMX](../../docs/core_catalog/bindings/netsurf_extra_libparserutils.help.lmx#L64)
 
 <a id="purpose-strings"></a>
 ## Строковые операции
 
-- [`text\unicode\SDL_StepBackUTF8`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6038) — Декодировать строку UTF-8 в обратном направлении по одной кодовой точке Unicode.
-- [`text\unicode\SDL_StepUTF8`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6039) — Декодировать строку UTF-8 по одной кодовой точке Unicode.
-- [`text\unicode\SDL_UCS4ToUTF8`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6090) — Закодировать одну кодовую точку Unicode в UTF-8.
-- [`text\unicode\SDL_iconv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6264) — Преобразовать кодировку текста, читая из входного буфера и записывая в выходной.
-- [`text\unicode\SDL_iconv_close`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6265) — Освободить контекст преобразования кодировки.
-- [`text\unicode\SDL_iconv_open`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6266) — Выделить контекст для заданного преобразования кодировки.
-- [`text\unicode\SDL_iconv_string`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6267) — Преобразовать кодировку строки одним вызовом.
-- [`text\unicode\SDL_utf8strlcpy`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6388) — Скопировать строку UTF-8.
-- [`text\unicode\SDL_utf8strlen`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6389) — Подсчитать кодовые точки в строке UTF-8.
-- [`text\unicode\SDL_utf8strnlen`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6390) — Подсчитать кодовые точки в строке UTF-8 в пределах `n` байтов.
-- [`text\unicode\SDL_wcscmp`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6396) — Сравнить две строки широких символов с завершающим нулём.
-- [`text\unicode\SDL_wcsdup`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6397) — Выделить копию строки широких символов.
-- [`text\unicode\SDL_wcslcat`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6399)
-- [`text\unicode\SDL_wcslcpy`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6401) — Скопировать строку широких символов.
-- [`text\unicode\SDL_wcslen`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6402) — Получить длину строки широких символов как `wcslen()` без зависимости от стандартного runtime C.
-- [`text\unicode\SDL_wcsncmp`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6404) — Сравнить две строки широких символов в пределах указанного числа значений `wchar_t`.
-- [`text\unicode\SDL_wcsnlen`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6405) — Получить ограниченную длину строки широких символов как `wcsnlen()` без зависимости от стандартного runtime C.
-- [`text\unicode\SDL_wcsnstr`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6406) — Найти первое вхождение подстроки, проверяя не более `n` широких символов.
-- [`text\unicode\SDL_wcsstr`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6407) — Найти первое вхождение подстроки в строке широких символов.
-- [`text\unicode\SDL_wcstol`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6408) — Прочитать `long` из строки широких символов.
-- [`text\unicode\apr_xlate_close`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L457) — Закрыть дескриптор преобразования кодовых страниц.
-- [`text\unicode\apr_xlate_conv_buffer`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L458) — Преобразовать текстовый буфер из одной кодовой страницы в другую.
-- [`text\unicode\apr_xlate_conv_byte`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L459) — Преобразовать однобайтовый символ из одной кодировки в другую.
-- [`text\unicode\apr_xlate_open`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L461) — Подготовить преобразование текста из одной кодировки в другую.
-- [`text\unicode\apr_xlate_sb_get`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L462) — Проверить, работает ли указанное преобразование только с однобайтовыми кодировками.
-- [`text\unicode\gb_utf8_codepoint_size`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L683)
-- [`text\unicode\gb_utf8_strlen`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L686)
-- [`text\unicode\gb_utf8_strnlen`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L687)
-- [`text\unicode\init_linebreak`](../../docs/core_catalog/catalog/text_hash_extra_libunibreak.lmx#L44)
-- [`text\unicode\init_wordbreak`](../../docs/core_catalog/catalog/text_hash_extra_libunibreak.lmx#L45)
-- [`text\unicode\is_line_breakable`](../../docs/core_catalog/catalog/text_hash_extra_libunibreak.lmx#L46)
-- [`text\unicode\lmx_ea_iswalnum`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L69)
-- [`text\unicode\lmx_ea_iswblank`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L71)
-- [`text\unicode\lmx_ea_iswcntrl`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L72)
-- [`text\unicode\lmx_ea_iswgraph`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L74)
-- [`text\unicode\lmx_ea_iswprint`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L76)
-- [`text\unicode\lmx_ea_iswpunct`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L77)
-- [`text\unicode\parserutils_buffer_append`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L45)
-- [`text\unicode\parserutils_buffer_appendv`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L46)
-- [`text\unicode\parserutils_buffer_create`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L47)
-- [`text\unicode\parserutils_buffer_destroy`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L48)
-- [`text\unicode\parserutils_buffer_discard`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L49)
-- [`text\unicode\parserutils_buffer_grow`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L50)
-- [`text\unicode\parserutils_buffer_insert`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L51)
-- [`text\unicode\parserutils_buffer_randomise`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L52)
-- [`text\unicode\parserutils_error_from_string`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L77)
-- [`text\unicode\parserutils_error_to_string`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L78)
-- [`text\unicode\parserutils_inputstream_advance`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L79) — Продвинуть текущую позицию потока.
-- [`text\unicode\parserutils_inputstream_append`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L80)
-- [`text\unicode\parserutils_inputstream_create`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L82)
-- [`text\unicode\parserutils_inputstream_destroy`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L83)
-- [`text\unicode\parserutils_inputstream_insert`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L84)
-- [`text\unicode\parserutils_inputstream_peek`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L85) — Прочитать символ потока на расстоянии `offset` байтов от курсора.
-- [`text\unicode\parserutils_inputstream_peek_slow`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L86)
-- [`text\unicode\parserutils_stack_create`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L88)
-- [`text\unicode\parserutils_stack_destroy`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L89)
-- [`text\unicode\parserutils_stack_get_current`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L90)
-- [`text\unicode\parserutils_stack_pop`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L91)
-- [`text\unicode\parserutils_stack_push`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L92)
-- [`text\unicode\parserutils_vector_append`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L93)
-- [`text\unicode\parserutils_vector_clear`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L94)
-- [`text\unicode\parserutils_vector_create`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L95)
-- [`text\unicode\parserutils_vector_destroy`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L96)
-- [`text\unicode\parserutils_vector_get_length`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L97)
-- [`text\unicode\parserutils_vector_peek`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L99)
-- [`text\unicode\parserutils_vector_remove_last`](../../docs/core_catalog/catalog/netsurf_extra_libparserutils.lmx#L100)
-- [`text\unicode\set_linebreaks_utf16`](../../docs/core_catalog/catalog/text_hash_extra_libunibreak.lmx#L50)
-- [`text\unicode\set_linebreaks_utf16_per_code_point`](../../docs/core_catalog/catalog/text_hash_extra_libunibreak.lmx#L51)
-- [`text\unicode\set_linebreaks_utf32`](../../docs/core_catalog/catalog/text_hash_extra_libunibreak.lmx#L52)
-- [`text\unicode\set_linebreaks_utf8`](../../docs/core_catalog/catalog/text_hash_extra_libunibreak.lmx#L53)
-- [`text\unicode\set_linebreaks_utf8_per_code_point`](../../docs/core_catalog/catalog/text_hash_extra_libunibreak.lmx#L54)
-- [`text\unicode\set_wordbreaks_utf16`](../../docs/core_catalog/catalog/text_hash_extra_libunibreak.lmx#L55)
-- [`text\unicode\set_wordbreaks_utf32`](../../docs/core_catalog/catalog/text_hash_extra_libunibreak.lmx#L56)
-- [`text\unicode\set_wordbreaks_utf8`](../../docs/core_catalog/catalog/text_hash_extra_libunibreak.lmx#L57)
-- [`text\unicode\ub_bsearch`](../../docs/core_catalog/catalog/text_hash_extra_libunibreak.lmx#L58)
+Обход UTF-8 перемещается по кодовым точкам, сохраняя позиции в байтах. iconv преобразует между кодировками, а потоковые буферы и векторы хранят промежуточные данные обработки текста.
+
+### Преобразование кодировок
+
+- `text\unicode\SDL_UCS4ToUTF8` — Закодировать одну кодовую точку Unicode в UTF-8.
+- `text\unicode\SDL_iconv` — Преобразовать кодировку текста, читая из входного буфера и записывая в выходной.
+- `text\unicode\SDL_iconv_close` — Освободить контекст преобразования кодировки.
+- `text\unicode\SDL_iconv_open` — Выделить контекст для заданного преобразования кодировки.
+- `text\unicode\SDL_iconv_string` — Преобразовать кодировку строки одним вызовом.
+- `text\unicode\apr_xlate_conv_buffer` — Преобразовать текстовый буфер из одной кодовой страницы в другую.
+- `text\unicode\apr_xlate_conv_byte` — Преобразовать однобайтовый символ из одной кодировки в другую.
+
+### Обход UTF-8 и длины
+
+- `text\unicode\SDL_StepBackUTF8` — Декодировать строку UTF-8 в обратном направлении по одной кодовой точке Unicode.
+- `text\unicode\SDL_StepUTF8` — Декодировать строку UTF-8 по одной кодовой точке Unicode.
+- `text\unicode\SDL_utf8strlcpy` — Скопировать строку UTF-8.
+- `text\unicode\SDL_utf8strlen` — Подсчитать кодовые точки в строке UTF-8.
+- `text\unicode\SDL_utf8strnlen` — Подсчитать кодовые точки в строке UTF-8 в пределах `n` байтов.
+- `text\unicode\SDL_wcslen` — Получить длину строки широких символов как `wcslen()` без зависимости от стандартного runtime C.
+- `text\unicode\SDL_wcsnlen` — Получить ограниченную длину строки широких символов как `wcsnlen()` без зависимости от стандартного runtime C.
+- `text\unicode\gb_utf8_codepoint_size`
+- `text\unicode\gb_utf8_strlen`
+- `text\unicode\gb_utf8_strnlen`
+- `text\unicode\set_linebreaks_utf8`
+- `text\unicode\set_linebreaks_utf8_per_code_point`
+- `text\unicode\set_wordbreaks_utf8`
+
+### Потоковые буферы и векторы
+
+- `text\unicode\parserutils_buffer_append`
+- `text\unicode\parserutils_buffer_appendv`
+- `text\unicode\parserutils_buffer_create`
+- `text\unicode\parserutils_buffer_destroy`
+- `text\unicode\parserutils_buffer_discard`
+- `text\unicode\parserutils_buffer_grow`
+- `text\unicode\parserutils_buffer_insert`
+- `text\unicode\parserutils_buffer_randomise`
+- `text\unicode\parserutils_inputstream_advance` — Продвинуть текущую позицию потока.
+- `text\unicode\parserutils_inputstream_append`
+- `text\unicode\parserutils_inputstream_create`
+- `text\unicode\parserutils_inputstream_destroy`
+- `text\unicode\parserutils_inputstream_insert`
+- `text\unicode\parserutils_inputstream_peek` — Прочитать символ потока на расстоянии `offset` байтов от курсора.
+- `text\unicode\parserutils_inputstream_peek_slow`
+- `text\unicode\parserutils_vector_append`
+- `text\unicode\parserutils_vector_clear`
+- `text\unicode\parserutils_vector_create`
+- `text\unicode\parserutils_vector_destroy`
+- `text\unicode\parserutils_vector_get_length`
+- `text\unicode\parserutils_vector_peek`
+- `text\unicode\parserutils_vector_remove_last`
+
+### Широкие строки и вспомогательные операции
+
+- `text\unicode\SDL_wcscmp` — Сравнить две строки широких символов с завершающим нулём.
+- `text\unicode\SDL_wcsdup` — Выделить копию строки широких символов.
+- `text\unicode\SDL_wcslcat`
+- `text\unicode\SDL_wcslcpy` — Скопировать строку широких символов.
+- `text\unicode\SDL_wcsncmp` — Сравнить две строки широких символов в пределах указанного числа значений `wchar_t`.
+- `text\unicode\SDL_wcsnstr` — Найти первое вхождение подстроки, проверяя не более `n` широких символов.
+- `text\unicode\SDL_wcsstr` — Найти первое вхождение подстроки в строке широких символов.
+- `text\unicode\SDL_wcstol` — Прочитать `long` из строки широких символов.
+- `text\unicode\apr_xlate_close` — Закрыть дескриптор преобразования кодовых страниц.
+- `text\unicode\apr_xlate_open` — Подготовить преобразование текста из одной кодировки в другую.
+- `text\unicode\apr_xlate_sb_get` — Проверить, работает ли указанное преобразование только с однобайтовыми кодировками.
+- `text\unicode\init_linebreak`
+- `text\unicode\init_wordbreak`
+- `text\unicode\is_line_breakable`
+- `text\unicode\lmx_ea_iswalnum`
+- `text\unicode\lmx_ea_iswblank`
+- `text\unicode\lmx_ea_iswcntrl`
+- `text\unicode\lmx_ea_iswgraph`
+- `text\unicode\lmx_ea_iswprint`
+- `text\unicode\lmx_ea_iswpunct`
+- `text\unicode\parserutils_error_from_string`
+- `text\unicode\parserutils_error_to_string`
+- `text\unicode\parserutils_stack_create`
+- `text\unicode\parserutils_stack_destroy`
+- `text\unicode\parserutils_stack_get_current`
+- `text\unicode\parserutils_stack_pop`
+- `text\unicode\parserutils_stack_push`
+- `text\unicode\set_linebreaks_utf16`
+- `text\unicode\set_linebreaks_utf16_per_code_point`
+- `text\unicode\set_linebreaks_utf32`
+- `text\unicode\set_wordbreaks_utf16`
+- `text\unicode\set_wordbreaks_utf32`
+- `text\unicode\ub_bsearch`
 
 <a id="example-capi_2478e5bc67112c89"></a>
-### Пример: `text\unicode\is_line_breakable`
+#### Пример: `text\unicode\is_line_breakable`
 
 Проверка запрета переноса между обычными латинскими буквами a и b.
 
@@ -222,6 +241,6 @@ Examples:
 
 В проверке примера ожидается: `2`.
 
-[Пример и проверка результата](../../docs/core_catalog/bindings/text_hash_extra_libunibreak.help.lmx)
+[Пример на LMX](../../docs/core_catalog/bindings/text_hash_extra_libunibreak.help.lmx#L52) · [Тест на LMX](../../docs/core_catalog/bindings/text_hash_extra_libunibreak.help.lmx#L69)
 
 [Все группы операторов](../operators.ru.md)

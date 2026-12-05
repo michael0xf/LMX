@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_embeddings_static_embeddings:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_embeddings_static_embeddings:
         []char: version "1.0.0-lmx"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Усреднение строк по ID токенов"
+            []char: summary "Усреднение строк таблицы float вызывающего с построчным хранением и необязательной нормализацией. Токенизация и загрузка модели выполняются отдельно."
+            []char: operation "Усреднение строк [1, 0] и [0, 1] по ID [0, 1] без нормализации даёт [0.5, 0.5]."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

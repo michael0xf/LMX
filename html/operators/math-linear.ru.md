@@ -6,10 +6,32 @@
 
 Группа: `math\linear`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+Именованные матричные методы работают с матрицей целиком. В адаптерах векторов и матриц размер, тип элементов и место результата заданы сигнатурой: `vec3` содержит три `float`, `ivec3` — три `int`, а `dest` указывает, куда записать результат.
+
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| cglm | [Справка](../../docs/core_catalog/bindings/extras_cglm.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/extras_cglm.lm3) | [Каталог](../../docs/core_catalog/catalog/extras_cglm.lmx) |
-| libfixmatrix | [Справка](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.lm3) | [Каталог](../../docs/core_catalog/catalog/numeric_extra_libfixmatrix.lmx) |
+| cglm | [Справка](../../docs/core_catalog/bindings/extras_cglm.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/extras_cglm.lm3) | Векторы, матрицы, кватернионы и преобразования для графики. |
+| libfixmatrix | [Справка](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.lm3) | Небольшие матрицы, векторы и кватернионы на значениях libfixmath Q16.16. |
+
+<a id="adapter-examples"></a>
+## Примеры адаптеров на LMX
+
+- [Умножение матриц через `MatrixNativePrepared\liquidFloatMul`](../../docs/core_catalog/signatures/examples/usage.lm3#L46)
+
+### Общая сигнатура подготовленного матричного вызова
+
+Аргумент `request` содержит подготовленные нативные аргументы матричного умножения. Сигнатура `Prepared` описывает вызов, а указатель `@MatrixNativePrepared\liquidFloatMul` выбирает конкретный метод.
+
+```lmx
+PreparedSignatureExample:
+    @BridgeData\CallRequest: request
+    required: request
+    return: @BridgeData\CallResult
+    run:
+        throws: BridgeLowerError
+        @C99MatrixSignatures\Prepared: multiply @MatrixNativePrepared\liquidFloatMul
+        return: multiply(request := request)
+```
 
 ## Матричные методы
 
@@ -71,36 +93,36 @@
 <a id="purpose-colors"></a>
 ## Цветовые вычисления
 
-- [`math\linear\glm_luminance`](../../docs/core_catalog/catalog/extras_cglm.lmx#L570) — Свести цветовые каналы к одному значению.
-- [`math\linear\glms_luminance`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2250) — Свести цветовые каналы к одному значению.
+- `math\linear\glm_luminance` — Свести цветовые каналы к одному значению.
+- `math\linear\glms_luminance` — Свести цветовые каналы к одному значению.
 
 <a id="purpose-utilities"></a>
 ## Числовые преобразования и сравнения
 
-- [`math\linear\glm_arch_print`](../../docs/core_catalog/catalog/extras_cglm.lmx#L338) — Вывести текущий вариант SIMD.
-- [`math\linear\glm_arch_print_name`](../../docs/core_catalog/catalog/extras_cglm.lmx#L340) — Вывести текущий вариант SIMD.
-- [`math\linear\glm_clamp`](../../docs/core_catalog/catalog/extras_cglm.lmx#L342) — Ограничить число диапазоном от минимума до максимума.
-- [`math\linear\glm_clamp_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L343) — Ограничить число диапазоном `[0, 1]`.
-- [`math\linear\glm_deg`](../../docs/core_catalog/catalog/extras_cglm.lmx#L349) — Преобразовать радианы в градусы.
-- [`math\linear\glm_eq`](../../docs/core_catalog/catalog/extras_cglm.lmx#L382) — Проверить равенство двух `float` с допуском `EPSILON`.
-- [`math\linear\glm_imax`](../../docs/core_catalog/catalog/extras_cglm.lmx#L422) — Найти максимум двух значений.
-- [`math\linear\glm_imin`](../../docs/core_catalog/catalog/extras_cglm.lmx#L423) — Найти минимум двух значений.
-- [`math\linear\glm_make_deg`](../../docs/core_catalog/catalog/extras_cglm.lmx#L571) — Преобразовать радианы в градусы, заменив исходное значение.
-- [`math\linear\glm_make_rad`](../../docs/core_catalog/catalog/extras_cglm.lmx#L572) — Преобразовать градусы в радианы, заменив исходное значение.
-- [`math\linear\glm_max`](../../docs/core_catalog/catalog/extras_cglm.lmx#L720) — Найти максимум двух значений.
-- [`math\linear\glm_min`](../../docs/core_catalog/catalog/extras_cglm.lmx#L721) — Найти минимум двух значений.
-- [`math\linear\glm_percent`](../../docs/core_catalog/catalog/extras_cglm.lmx#L763) — Определить процентное положение текущего значения между начальным и конечным.
-- [`math\linear\glm_percentc`](../../docs/core_catalog/catalog/extras_cglm.lmx#L764) — Получить ограниченную диапазоном долю текущего значения между начальным и конечным.
-- [`math\linear\glm_pow2`](../../docs/core_catalog/catalog/extras_cglm.lmx#L850) — Умножить параметр на себя: `x * x` или `powf(x, 2)`.
-- [`math\linear\glm_rad`](../../docs/core_catalog/catalog/extras_cglm.lmx#L899) — Преобразовать градусы в радианы.
-- [`math\linear\glm_sign`](../../docs/core_catalog/catalog/extras_cglm.lmx#L929) — Получить знак 32-битного целого: +1, -1 или 0.
-- [`math\linear\glm_signf`](../../docs/core_catalog/catalog/extras_cglm.lmx#L930) — Получить знак 32-битного `float`: +1, -1 или 0.
-- [`math\linear\glm_step`](../../docs/core_catalog/catalog/extras_cglm.lmx#L943)
-- [`math\linear\glm_swapf`](../../docs/core_catalog/catalog/extras_cglm.lmx#L944) — Поменять местами два значения `float`.
-- [`math\linear\print_fix16_t`](../../docs/core_catalog/catalog/numeric_extra_libfixmatrix.lmx#L60)
-- [`math\linear\print_mf16`](../../docs/core_catalog/catalog/numeric_extra_libfixmatrix.lmx#L61)
-- [`math\linear\print_qf16`](../../docs/core_catalog/catalog/numeric_extra_libfixmatrix.lmx#L62)
-- [`math\linear\print_v2d`](../../docs/core_catalog/catalog/numeric_extra_libfixmatrix.lmx#L63)
-- [`math\linear\print_v3d`](../../docs/core_catalog/catalog/numeric_extra_libfixmatrix.lmx#L64)
+- `math\linear\glm_arch_print` — Вывести текущий вариант SIMD.
+- `math\linear\glm_arch_print_name` — Вывести текущий вариант SIMD.
+- `math\linear\glm_clamp` — Ограничить число диапазоном от минимума до максимума.
+- `math\linear\glm_clamp_zo` — Ограничить число диапазоном `[0, 1]`.
+- `math\linear\glm_deg` — Преобразовать радианы в градусы.
+- `math\linear\glm_eq` — Проверить равенство двух `float` с допуском `EPSILON`.
+- `math\linear\glm_imax` — Найти максимум двух значений.
+- `math\linear\glm_imin` — Найти минимум двух значений.
+- `math\linear\glm_make_deg` — Преобразовать радианы в градусы, заменив исходное значение.
+- `math\linear\glm_make_rad` — Преобразовать градусы в радианы, заменив исходное значение.
+- `math\linear\glm_max` — Найти максимум двух значений.
+- `math\linear\glm_min` — Найти минимум двух значений.
+- `math\linear\glm_percent` — Определить процентное положение текущего значения между начальным и конечным.
+- `math\linear\glm_percentc` — Получить ограниченную диапазоном долю текущего значения между начальным и конечным.
+- `math\linear\glm_pow2` — Умножить параметр на себя: `x * x` или `powf(x, 2)`.
+- `math\linear\glm_rad` — Преобразовать градусы в радианы.
+- `math\linear\glm_sign` — Получить знак 32-битного целого: +1, -1 или 0.
+- `math\linear\glm_signf` — Получить знак 32-битного `float`: +1, -1 или 0.
+- `math\linear\glm_step`
+- `math\linear\glm_swapf` — Поменять местами два значения `float`.
+- `math\linear\print_fix16_t`
+- `math\linear\print_mf16`
+- `math\linear\print_qf16`
+- `math\linear\print_v2d`
+- `math\linear\print_v3d`
 
 [Все группы операторов](../operators.ru.md)

@@ -6,315 +6,309 @@
 
 Группа: `image\gpu`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| Sokol | [Справка](../../docs/core_catalog/bindings/graphics_sokol.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_sokol.lm3) | [Каталог](../../docs/core_catalog/catalog/graphics_sokol.lmx) |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| Sokol | [Справка](../../docs/core_catalog/bindings/graphics_sokol.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_sokol.lm3) | Окно приложения, ввод, графика и загрузка ресурсов. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 <a id="purpose-drawing"></a>
 ## Рисование и dispatch
 
-Команды рисования геометрии и запуска вычислений на GPU.
+Команда рисования использует подготовленные вершины, программу, ресурсы и состояние. Индексные формы читают порядок вершин из отдельного буфера; indirect-формы получают параметры команды из памяти. Dispatch запускает вычислительные группы.
 
-- [`image\gpu\SDL_BeginGPUComputePass`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4694) — Начать этап вычислений в командном буфере.
-- [`image\gpu\SDL_BeginGPUCopyPass`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4695) — Начать этап копирования в командном буфере.
-- [`image\gpu\SDL_BindGPUComputePipeline`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4699) — Привязать вычислительный конвейер к командному буферу для запуска вычислений.
-- [`image\gpu\SDL_BindGPUGraphicsPipeline`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4706) — Привязать графический конвейер к этапу отрисовки.
-- [`image\gpu\SDL_ComposeCustomBlendMode`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4764) — Составить пользовательский режим смешивания для отрисовки.
-- [`image\gpu\SDL_ConvertEventToRenderCoordinates`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4770) — Преобразовать координаты события в координаты отрисовки.
-- [`image\gpu\SDL_CreateGPUComputePipeline`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4791) — Создать вычислительный конвейер.
-- [`image\gpu\SDL_CreateGPUGraphicsPipeline`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4794) — Создать графический конвейер.
-- [`image\gpu\SDL_CreateGPURenderState`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4795) — Создать пользовательское состояние отрисовки GPU.
-- [`image\gpu\SDL_CreateGPURenderer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4796) — Создать контекст двумерной отрисовки на GPU.
-- [`image\gpu\SDL_CreateSoftwareRenderer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4812) — Создать контекст программной двумерной отрисовки на поверхности.
-- [`image\gpu\SDL_DestroyGPURenderState`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4864) — Уничтожить пользовательское состояние отрисовки GPU.
-- [`image\gpu\SDL_DispatchGPUCompute`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4883)
-- [`image\gpu\SDL_DispatchGPUComputeIndirect`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4884) — Запустить вычисления с параметрами из буфера.
-- [`image\gpu\SDL_EndGPUComputePass`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4906) — Завершить текущий этап вычислений.
-- [`image\gpu\SDL_EndGPUCopyPass`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4907) — Завершить текущий этап копирования.
-- [`image\gpu\SDL_GDKSuspendGPU`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4943)
-- [`image\gpu\SDL_GetCurrentRenderOutputSize`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5078) — Получить текущий размер вывода контекста отрисовки в пикселях.
-- [`image\gpu\SDL_GetRenderClipRect`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5282) — Получить прямоугольник отсечения для текущей цели отрисовки.
-- [`image\gpu\SDL_GetRenderColorScale`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5283) — Получить цветовой масштаб операций отрисовки.
-- [`image\gpu\SDL_GetRenderDrawBlendMode`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5284) — Получить режим смешивания при рисовании.
-- [`image\gpu\SDL_GetRenderDrawColor`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5285) — Получить цвет рисования прямоугольников, линий и очистки.
-- [`image\gpu\SDL_GetRenderDrawColorFloat`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5286) — Получить цвет рисования прямоугольников, линий и очистки.
-- [`image\gpu\SDL_GetRenderLogicalPresentation`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5288) — Получить логическое разрешение и режим показа результатов отрисовки.
-- [`image\gpu\SDL_GetRenderLogicalPresentationRect`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5289) — Получить итоговый прямоугольник показа результатов отрисовки.
-- [`image\gpu\SDL_GetRenderOutputSize`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5292) — Получить размер вывода контекста отрисовки в пикселях.
-- [`image\gpu\SDL_GetRenderSafeArea`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5293) — Получить безопасную для отрисовки область внутри текущего окна просмотра.
-- [`image\gpu\SDL_GetRenderScale`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5294) — Получить масштаб рисования текущей цели.
-- [`image\gpu\SDL_GetRenderViewport`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5298) — Получить область рисования текущей цели.
-- [`image\gpu\SDL_ReleaseGPUComputePipeline`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5747) — Освободить вычислительный конвейер после завершения использующих его операций.
-- [`image\gpu\SDL_ReleaseGPUGraphicsPipeline`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5749) — Освободить графический конвейер после завершения использующих его операций.
-- [`image\gpu\SDL_RenderClear`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5765) — Очистить текущую цель отрисовки цветом рисования.
-- [`image\gpu\SDL_RenderClipEnabled`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5766) — Проверить, включено ли отсечение на указанной цели отрисовки.
-- [`image\gpu\SDL_RenderFillRect`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5787) — Залить прямоугольник текущим цветом на цели отрисовки с субпиксельной точностью.
-- [`image\gpu\SDL_RenderFillRects`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5789) — Залить несколько прямоугольников текущим цветом на цели отрисовки с субпиксельной точностью.
-- [`image\gpu\SDL_RenderGeometry`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5792) — Отрисовать список треугольников с необязательной текстурой и индексами массива вершин; цвет и альфа задаются для каждой вершины, `SDL_SetTextureColorMod` и `SDL_SetTextureAlphaMod` игнорируются.
-- [`image\gpu\SDL_RenderGeometryRaw`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5793) — Отрисовать список треугольников с необязательной текстурой и индексами массивов вершин; цвет и альфа задаются для каждой вершины, `SDL_SetTextureColorMod` и `SDL_SetTextureAlphaMod` игнорируются.
-- [`image\gpu\SDL_RenderLine`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5802) — Нарисовать линию на текущей цели отрисовки с субпиксельной точностью.
-- [`image\gpu\SDL_RenderLines`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5803) — Нарисовать ломаную на текущей цели отрисовки с субпиксельной точностью.
-- [`image\gpu\SDL_RenderPoint`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5805) — Нарисовать точку на текущей цели отрисовки с субпиксельной точностью.
-- [`image\gpu\SDL_RenderPoints`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5806) — Нарисовать несколько точек на текущей цели отрисовки с субпиксельной точностью.
-- [`image\gpu\SDL_RenderPresent`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5807) — Показать на экране результат рендеринга, выполненного с предыдущего вызова.
-- [`image\gpu\SDL_RenderReadPixels`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5808) — Прочитать пиксели из текущей цели рендеринга.
-- [`image\gpu\SDL_RenderRect`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5809) — Нарисовать прямоугольник на текущей цели отрисовки с субпиксельной точностью.
-- [`image\gpu\SDL_RenderRects`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5810) — Нарисовать несколько прямоугольников на текущей цели отрисовки с субпиксельной точностью.
-- [`image\gpu\SDL_RenderViewportSet`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5822)
-- [`image\gpu\SDL_SetGPUBlendConstants`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5911) — Задать текущие константы смешивания в буфере команд.
-- [`image\gpu\SDL_SetGPURenderState`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5913) — Задать пользовательское состояние рендеринга GPU.
-- [`image\gpu\SDL_SetRenderClipRect`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5953) — Задать прямоугольник отсечения для рендеринга в указанную цель.
-- [`image\gpu\SDL_SetRenderColorScale`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5954) — Задать цветовой масштаб рендеринга.
-- [`image\gpu\SDL_SetRenderDrawBlendMode`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5955) — Задать режим смешивания для рисования.
-- [`image\gpu\SDL_SetRenderDrawColor`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5956) — Задать цвет рисования.
-- [`image\gpu\SDL_SetRenderDrawColorFloat`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5957) — Задать цвет рисования прямоугольников, линий и очистки.
-- [`image\gpu\SDL_SetRenderLogicalPresentation`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5958) — Задать независимое от устройства разрешение и режим показа рендеринга.
-- [`image\gpu\SDL_SetRenderScale`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5959) — Задать масштаб рисования в текущей цели рендеринга.
-- [`image\gpu\SDL_SetRenderViewport`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5963) — Задать область рисования в текущей цели рендеринга.
-- [`image\gpu\glBegin`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6620)
-- [`image\gpu\glBitmap`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6701)
-- [`image\gpu\glBitmapxOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6702)
-- [`image\gpu\glBlendColor`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6705)
-- [`image\gpu\glBlendColorEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6706)
-- [`image\gpu\glBlendColorxOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6707)
-- [`image\gpu\glBlendEquation`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6708)
-- [`image\gpu\glBlendEquationEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6709)
-- [`image\gpu\glBlendEquationIndexedAMD`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6710)
-- [`image\gpu\glBlendEquationSeparate`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6711)
-- [`image\gpu\glBlendEquationSeparateEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6712)
-- [`image\gpu\glBlendEquationSeparateIndexedAMD`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6713)
-- [`image\gpu\glBlendEquationSeparatei`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6714)
-- [`image\gpu\glBlendEquationSeparateiARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6715)
-- [`image\gpu\glBlendEquationSeparateiEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6716)
-- [`image\gpu\glBlendEquationSeparateiOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6717)
-- [`image\gpu\glBlendEquationi`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6718)
-- [`image\gpu\glBlendEquationiARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6719)
-- [`image\gpu\glBlendEquationiEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6720)
-- [`image\gpu\glBlendEquationiOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6721)
-- [`image\gpu\glBlendFunc`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6722)
-- [`image\gpu\glBlendFuncIndexedAMD`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6723)
-- [`image\gpu\glBlendFuncSeparate`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6724)
-- [`image\gpu\glBlendFuncSeparateEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6725)
-- [`image\gpu\glBlendFuncSeparateINGR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6726)
-- [`image\gpu\glBlendFuncSeparateIndexedAMD`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6727)
-- [`image\gpu\glBlendFuncSeparatei`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6728)
-- [`image\gpu\glBlendFuncSeparateiARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6729)
-- [`image\gpu\glBlendFuncSeparateiEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6730)
-- [`image\gpu\glBlendFuncSeparateiOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6731)
-- [`image\gpu\glBlendFunci`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6732)
-- [`image\gpu\glBlendFunciARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6733)
-- [`image\gpu\glBlendFunciEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6734)
-- [`image\gpu\glBlendFunciOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6735)
-- [`image\gpu\glBlendParameteriNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6736)
-- [`image\gpu\glCallCommandListNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6755)
-- [`image\gpu\glCallList`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6756)
-- [`image\gpu\glCallLists`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6757)
-- [`image\gpu\glCommandListSegmentsNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6891)
-- [`image\gpu\glCompileCommandListNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6892)
-- [`image\gpu\glConservativeRasterParameterfNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6925)
-- [`image\gpu\glConservativeRasterParameteriNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6926)
-- [`image\gpu\glCopyPathNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6961)
-- [`image\gpu\glCoverFillPathInstancedNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6983)
-- [`image\gpu\glCoverFillPathNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6984)
-- [`image\gpu\glCoverStrokePathInstancedNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6985)
-- [`image\gpu\glCoverStrokePathNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6986)
-- [`image\gpu\glCreateCommandListsNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6992)
-- [`image\gpu\glDeleteCommandListsNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7036)
-- [`image\gpu\glDeleteLists`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7042)
-- [`image\gpu\glDeletePathsNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7048)
-- [`image\gpu\glDispatchCompute`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7114)
-- [`image\gpu\glDispatchComputeGroupSizeARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7115)
-- [`image\gpu\glDispatchComputeIndirect`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7116)
-- [`image\gpu\glDrawArrays`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7117)
-- [`image\gpu\glDrawArraysEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7118)
-- [`image\gpu\glDrawArraysIndirect`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7119)
-- [`image\gpu\glDrawArraysInstanced`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7120)
-- [`image\gpu\glDrawArraysInstancedANGLE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7121)
-- [`image\gpu\glDrawArraysInstancedARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7122)
-- [`image\gpu\glDrawArraysInstancedBaseInstance`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7123)
-- [`image\gpu\glDrawArraysInstancedBaseInstanceEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7124)
-- [`image\gpu\glDrawArraysInstancedEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7125)
-- [`image\gpu\glDrawArraysInstancedNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7126)
-- [`image\gpu\glDrawCommandsAddressNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7134)
-- [`image\gpu\glDrawCommandsNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7135)
-- [`image\gpu\glDrawCommandsStatesAddressNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7136)
-- [`image\gpu\glDrawCommandsStatesNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7137)
-- [`image\gpu\glDrawElementArrayAPPLE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7138)
-- [`image\gpu\glDrawElementArrayATI`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7139)
-- [`image\gpu\glDrawElements`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7140)
-- [`image\gpu\glDrawElementsIndirect`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7144)
-- [`image\gpu\glDrawElementsInstanced`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7145)
-- [`image\gpu\glDrawElementsInstancedANGLE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7146)
-- [`image\gpu\glDrawElementsInstancedARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7147)
-- [`image\gpu\glDrawElementsInstancedBaseInstance`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7148)
-- [`image\gpu\glDrawElementsInstancedBaseInstanceEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7149)
-- [`image\gpu\glDrawElementsInstancedEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7155)
-- [`image\gpu\glDrawElementsInstancedNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7156)
-- [`image\gpu\glDrawMeshArraysSUN`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7157)
-- [`image\gpu\glDrawMeshTasksIndirectNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7158)
-- [`image\gpu\glDrawMeshTasksNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7159)
-- [`image\gpu\glDrawPixels`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7160)
-- [`image\gpu\glDrawRangeElementArrayAPPLE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7161)
-- [`image\gpu\glDrawRangeElementArrayATI`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7162)
-- [`image\gpu\glDrawRangeElements`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7163)
-- [`image\gpu\glDrawRangeElementsEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7167)
-- [`image\gpu\glEndList`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7211)
-- [`image\gpu\glEndTilingQCOM`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7219)
-- [`image\gpu\glGenLists`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7368)
-- [`image\gpu\glGenPathsNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7371)
-- [`image\gpu\glGetListParameterfvSGIX`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7539)
-- [`image\gpu\glGetListParameterivSGIX`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7540)
-- [`image\gpu\glGetMapControlPointsNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7546)
-- [`image\gpu\glGetPathColorGenfvNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7614)
-- [`image\gpu\glGetPathColorGenivNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7615)
-- [`image\gpu\glGetPathCommandsNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7616)
-- [`image\gpu\glGetPathCoordsNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7617)
-- [`image\gpu\glGetPathDashArrayNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7618)
-- [`image\gpu\glGetPathLengthNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7619)
-- [`image\gpu\glGetPathMetricRangeNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7620)
-- [`image\gpu\glGetPathMetricsNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7621)
-- [`image\gpu\glGetPathParameterfvNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7622)
-- [`image\gpu\glGetPathParameterivNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7623)
-- [`image\gpu\glGetPathSpacingNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7624)
-- [`image\gpu\glInterpolatePathsNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7942)
-- [`image\gpu\glIsCommandListNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7955)
-- [`image\gpu\glIsList`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7968)
-- [`image\gpu\glIsPathNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7975)
-- [`image\gpu\glIsPointInFillPathNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7976)
-- [`image\gpu\glIsPointInStrokePathNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7977)
-- [`image\gpu\glLineStipple`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8022)
-- [`image\gpu\glLineWidth`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8023)
-- [`image\gpu\glLineWidthxOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8024)
-- [`image\gpu\glListBase`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8027)
-- [`image\gpu\glListDrawCommandsStatesClientNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8028)
-- [`image\gpu\glListParameterfSGIX`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8029)
-- [`image\gpu\glListParameterfvSGIX`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8030)
-- [`image\gpu\glListParameteriSGIX`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8031)
-- [`image\gpu\glListParameterivSGIX`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8032)
-- [`image\gpu\glMapControlPointsNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8070)
-- [`image\gpu\glMultiDrawArrays`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8144)
-- [`image\gpu\glMultiDrawArraysEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8145)
-- [`image\gpu\glMultiDrawArraysIndirect`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8146)
-- [`image\gpu\glMultiDrawArraysIndirectAMD`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8147)
-- [`image\gpu\glMultiDrawArraysIndirectBindlessCountNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8148)
-- [`image\gpu\glMultiDrawArraysIndirectBindlessNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8149)
-- [`image\gpu\glMultiDrawArraysIndirectCount`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8150)
-- [`image\gpu\glMultiDrawArraysIndirectCountARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8151)
-- [`image\gpu\glMultiDrawArraysIndirectEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8152)
-- [`image\gpu\glMultiDrawElementArrayAPPLE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8153)
-- [`image\gpu\glMultiDrawElements`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8154)
-- [`image\gpu\glMultiDrawElementsEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8157)
-- [`image\gpu\glMultiDrawElementsIndirect`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8158)
-- [`image\gpu\glMultiDrawElementsIndirectAMD`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8159)
-- [`image\gpu\glMultiDrawElementsIndirectBindlessCountNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8160)
-- [`image\gpu\glMultiDrawElementsIndirectBindlessNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8161)
-- [`image\gpu\glMultiDrawElementsIndirectCount`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8162)
-- [`image\gpu\glMultiDrawElementsIndirectCountARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8163)
-- [`image\gpu\glMultiDrawElementsIndirectEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8164)
-- [`image\gpu\glMultiDrawMeshTasksIndirectCountNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8165)
-- [`image\gpu\glMultiDrawMeshTasksIndirectNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8166)
-- [`image\gpu\glMultiDrawRangeElementArrayAPPLE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8167)
-- [`image\gpu\glMultiModeDrawArraysIBM`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8168)
-- [`image\gpu\glMultiModeDrawElementsIBM`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8169)
-- [`image\gpu\glNewList`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8355)
-- [`image\gpu\glPNTrianglesfATI`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8399)
-- [`image\gpu\glPNTrianglesiATI`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8400)
-- [`image\gpu\glPathColorGenNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8408)
-- [`image\gpu\glPathCommandsNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8409)
-- [`image\gpu\glPathCoordsNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8410)
-- [`image\gpu\glPathCoverDepthFuncNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8411)
-- [`image\gpu\glPathDashArrayNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8412)
-- [`image\gpu\glPathFogGenNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8413)
-- [`image\gpu\glPathGlyphIndexArrayNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8414)
-- [`image\gpu\glPathGlyphIndexRangeNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8415)
-- [`image\gpu\glPathGlyphRangeNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8416)
-- [`image\gpu\glPathGlyphsNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8417)
-- [`image\gpu\glPathParameterfNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8419)
-- [`image\gpu\glPathParameterfvNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8420)
-- [`image\gpu\glPathParameteriNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8421)
-- [`image\gpu\glPathParameterivNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8422)
-- [`image\gpu\glPathStencilDepthOffsetNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8423)
-- [`image\gpu\glPathStencilFuncNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8424)
-- [`image\gpu\glPathStringNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8425)
-- [`image\gpu\glPathSubCommandsNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8426)
-- [`image\gpu\glPathSubCoordsNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8427)
-- [`image\gpu\glPointAlongPathNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8453)
-- [`image\gpu\glPointParameterf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8454)
-- [`image\gpu\glPointParameterfARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8455)
-- [`image\gpu\glPointParameterfEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8456)
-- [`image\gpu\glPointParameterfSGIS`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8457)
-- [`image\gpu\glPointParameterfv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8458)
-- [`image\gpu\glPointParameterfvARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8459)
-- [`image\gpu\glPointParameterfvEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8460)
-- [`image\gpu\glPointParameterfvSGIS`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8461)
-- [`image\gpu\glPointParameteri`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8462)
-- [`image\gpu\glPointParameteriNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8463)
-- [`image\gpu\glPointParameteriv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8464)
-- [`image\gpu\glPointParameterivNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8465)
-- [`image\gpu\glPointParameterxvOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8466)
-- [`image\gpu\glPointSize`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8467)
-- [`image\gpu\glPointSizexOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8468)
-- [`image\gpu\glRasterPos2d`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8697)
-- [`image\gpu\glRasterPos2dv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8698)
-- [`image\gpu\glRasterPos2f`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8699)
-- [`image\gpu\glRasterPos2fv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8700)
-- [`image\gpu\glRasterPos2i`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8701)
-- [`image\gpu\glRasterPos2iv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8702)
-- [`image\gpu\glRasterPos2s`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8703)
-- [`image\gpu\glRasterPos2sv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8704)
-- [`image\gpu\glRasterPos2xOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8705)
-- [`image\gpu\glRasterPos2xvOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8706)
-- [`image\gpu\glRasterPos3d`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8707)
-- [`image\gpu\glRasterPos3dv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8708)
-- [`image\gpu\glRasterPos3f`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8709)
-- [`image\gpu\glRasterPos3fv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8710)
-- [`image\gpu\glRasterPos3i`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8711)
-- [`image\gpu\glRasterPos3iv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8712)
-- [`image\gpu\glRasterPos3s`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8713)
-- [`image\gpu\glRasterPos3sv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8714)
-- [`image\gpu\glRasterPos3xOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8715)
-- [`image\gpu\glRasterPos3xvOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8716)
-- [`image\gpu\glRasterPos4d`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8717)
-- [`image\gpu\glRasterPos4dv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8718)
-- [`image\gpu\glRasterPos4f`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8719)
-- [`image\gpu\glRasterPos4fv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8720)
-- [`image\gpu\glRasterPos4i`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8721)
-- [`image\gpu\glRasterPos4iv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8722)
-- [`image\gpu\glRasterPos4s`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8723)
-- [`image\gpu\glRasterPos4sv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8724)
-- [`image\gpu\glRasterPos4xOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8725)
-- [`image\gpu\glRasterPos4xvOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8726)
-- [`image\gpu\glRasterSamplesEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8727)
-- [`image\gpu\glRectd`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8737)
-- [`image\gpu\glRectdv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8738)
-- [`image\gpu\glRectf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8739)
-- [`image\gpu\glRectfv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8740)
-- [`image\gpu\glRecti`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8741)
-- [`image\gpu\glRectiv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8742)
-- [`image\gpu\glRects`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8743)
-- [`image\gpu\glRectsv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8744)
-- [`image\gpu\glRectxOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8745)
-- [`image\gpu\glRectxvOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8746)
-- [`image\gpu\glRenderGpuMaskNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8750)
-- [`image\gpu\glStencilFillPathInstancedNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8915)
-- [`image\gpu\glStencilFillPathNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8916)
-- [`image\gpu\glStencilStrokePathInstancedNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8926)
-- [`image\gpu\glStencilStrokePathNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8927)
-- [`image\gpu\glStencilThenCoverFillPathInstancedNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8928)
-- [`image\gpu\glStencilThenCoverFillPathNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8929)
-- [`image\gpu\glStencilThenCoverStrokePathInstancedNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8930)
-- [`image\gpu\glStencilThenCoverStrokePathNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8931)
-- [`image\gpu\glTransformPathNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9184)
-- [`image\gpu\glWeightPathsNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9725)
-- [`image\gpu\scb_apply_pipeline`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2132)
-- [`image\gpu\scb_apply_scissor_rect`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2133)
-- [`image\gpu\scb_apply_scissor_rectf`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2134)
-- [`image\gpu\scb_dispatch`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2139)
-- [`image\gpu\scb_dispatch_indirect`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2140)
-- [`image\gpu\scb_draw`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2141)
-- [`image\gpu\scb_draw_ex`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2142)
-- [`image\gpu\scb_draw_indirect`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2143)
-- [`image\gpu\sg_add_commit_listener`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2218)
+Обычный метод LMX вычисляет число групп при groupSize > 0. Для 1000 элементов при размере группы 64 получается 16 групп; шейдер обрабатывает только индексы меньше count.
+
+```lmx
+DispatchSize:
+    size_t: count 1000
+    size_t: groupSize 64
+    return: size_t
+    groups:
+        size_t: full count / groupSize
+        if: count % groupSize != 0
+            return: full + 1
+        return: full
+```
+
+<a id="family-drawing-pipeline"></a>
+### Подготовка pipeline
+
+- `image\gpu\SDL_BindGPUComputePipeline` — Привязать вычислительный конвейер к командному буферу для запуска вычислений.
+- `image\gpu\SDL_BindGPUGraphicsPipeline` — Привязать графический конвейер к этапу отрисовки.
+- `image\gpu\SDL_ComposeCustomBlendMode` — Составить пользовательский режим смешивания для отрисовки.
+- `image\gpu\SDL_CreateGPUComputePipeline` — Создать вычислительный конвейер.
+- `image\gpu\SDL_CreateGPUGraphicsPipeline` — Создать графический конвейер.
+- `image\gpu\SDL_CreateGPURenderState` — Создать пользовательское состояние отрисовки GPU.
+- `image\gpu\SDL_CreateGPURenderer` — Создать контекст двумерной отрисовки на GPU.
+- `image\gpu\SDL_CreateSoftwareRenderer` — Создать контекст программной двумерной отрисовки на поверхности.
+- `image\gpu\SDL_DestroyGPURenderState` — Уничтожить пользовательское состояние отрисовки GPU.
+- `image\gpu\SDL_GetRenderDrawBlendMode` — Получить режим смешивания при рисовании.
+- `image\gpu\SDL_ReleaseGPUComputePipeline` — Освободить вычислительный конвейер после завершения использующих его операций.
+- `image\gpu\SDL_ReleaseGPUGraphicsPipeline` — Освободить графический конвейер после завершения использующих его операций.
+- `image\gpu\SDL_SetGPURenderState` — Задать пользовательское состояние рендеринга GPU.
+- `image\gpu\SDL_SetRenderDrawBlendMode` — Задать режим смешивания для рисования.
+- `image\gpu\scb_apply_pipeline`
+
+<a id="family-drawing-compute"></a>
+### Вычисления и копирование
+
+- `image\gpu\SDL_BeginGPUComputePass` — Начать этап вычислений в командном буфере.
+- `image\gpu\SDL_BeginGPUCopyPass` — Начать этап копирования в командном буфере.
+- `image\gpu\SDL_DispatchGPUCompute`
+- `image\gpu\SDL_DispatchGPUComputeIndirect` — Запустить вычисления с параметрами из буфера.
+- `image\gpu\SDL_EndGPUComputePass` — Завершить текущий этап вычислений.
+- `image\gpu\SDL_EndGPUCopyPass` — Завершить текущий этап копирования.
+- `image\gpu\glDispatchCompute`
+- `image\gpu\glDispatchComputeGroupSizeARB`
+- `image\gpu\glDispatchComputeIndirect`
+- `image\gpu\scb_dispatch`
+- `image\gpu\scb_dispatch_indirect`
+
+<a id="family-drawing-indirect"></a>
+### Indirect-команды
+
+- `image\gpu\glDrawArraysIndirect`
+- `image\gpu\glDrawElementsIndirect`
+- `image\gpu\glDrawMeshTasksIndirectNV`
+- `image\gpu\glMultiDrawArraysIndirect`
+- `image\gpu\glMultiDrawArraysIndirectAMD`
+- `image\gpu\glMultiDrawArraysIndirectBindlessCountNV`
+- `image\gpu\glMultiDrawArraysIndirectBindlessNV`
+- `image\gpu\glMultiDrawArraysIndirectCount`
+- `image\gpu\glMultiDrawArraysIndirectCountARB`
+- `image\gpu\glMultiDrawArraysIndirectEXT`
+- `image\gpu\glMultiDrawElementsIndirect`
+- `image\gpu\glMultiDrawElementsIndirectAMD`
+- `image\gpu\glMultiDrawElementsIndirectBindlessCountNV`
+- `image\gpu\glMultiDrawElementsIndirectBindlessNV`
+- `image\gpu\glMultiDrawElementsIndirectCount`
+- `image\gpu\glMultiDrawElementsIndirectCountARB`
+- `image\gpu\glMultiDrawElementsIndirectEXT`
+- `image\gpu\glMultiDrawMeshTasksIndirectCountNV`
+- `image\gpu\glMultiDrawMeshTasksIndirectNV`
+- `image\gpu\scb_draw_indirect`
+
+<a id="family-drawing-geometry"></a>
+### Геометрия и рисование
+
+- `image\gpu\SDL_ConvertEventToRenderCoordinates` — Преобразовать координаты события в координаты отрисовки.
+- `image\gpu\SDL_GDKSuspendGPU`
+- `image\gpu\SDL_GetCurrentRenderOutputSize` — Получить текущий размер вывода контекста отрисовки в пикселях.
+- `image\gpu\SDL_GetRenderClipRect` — Получить прямоугольник отсечения для текущей цели отрисовки.
+- `image\gpu\SDL_GetRenderColorScale` — Получить цветовой масштаб операций отрисовки.
+- `image\gpu\SDL_GetRenderDrawColor` — Получить цвет рисования прямоугольников, линий и очистки.
+- `image\gpu\SDL_GetRenderDrawColorFloat` — Получить цвет рисования прямоугольников, линий и очистки.
+- `image\gpu\SDL_GetRenderLogicalPresentation` — Получить логическое разрешение и режим показа результатов отрисовки.
+- `image\gpu\SDL_GetRenderLogicalPresentationRect` — Получить итоговый прямоугольник показа результатов отрисовки.
+- `image\gpu\SDL_GetRenderOutputSize` — Получить размер вывода контекста отрисовки в пикселях.
+- `image\gpu\SDL_GetRenderSafeArea` — Получить безопасную для отрисовки область внутри текущего окна просмотра.
+- `image\gpu\SDL_GetRenderScale` — Получить масштаб рисования текущей цели.
+- `image\gpu\SDL_GetRenderViewport` — Получить область рисования текущей цели.
+- `image\gpu\SDL_RenderClear` — Очистить текущую цель отрисовки цветом рисования.
+- `image\gpu\SDL_RenderClipEnabled` — Проверить, включено ли отсечение на указанной цели отрисовки.
+- `image\gpu\SDL_RenderFillRect` — Залить прямоугольник текущим цветом на цели отрисовки с субпиксельной точностью.
+- `image\gpu\SDL_RenderFillRects` — Залить несколько прямоугольников текущим цветом на цели отрисовки с субпиксельной точностью.
+- `image\gpu\SDL_RenderGeometry` — Отрисовать список треугольников с необязательной текстурой и индексами массива вершин; цвет и альфа задаются для каждой вершины, `SDL_SetTextureColorMod` и `SDL_SetTextureAlphaMod` игнорируются.
+- `image\gpu\SDL_RenderGeometryRaw` — Отрисовать список треугольников с необязательной текстурой и индексами массивов вершин; цвет и альфа задаются для каждой вершины, `SDL_SetTextureColorMod` и `SDL_SetTextureAlphaMod` игнорируются.
+- `image\gpu\SDL_RenderLine` — Нарисовать линию на текущей цели отрисовки с субпиксельной точностью.
+- `image\gpu\SDL_RenderLines` — Нарисовать ломаную на текущей цели отрисовки с субпиксельной точностью.
+- `image\gpu\SDL_RenderPoint` — Нарисовать точку на текущей цели отрисовки с субпиксельной точностью.
+- `image\gpu\SDL_RenderPoints` — Нарисовать несколько точек на текущей цели отрисовки с субпиксельной точностью.
+- `image\gpu\SDL_RenderPresent` — Показать на экране результат рендеринга, выполненного с предыдущего вызова.
+- `image\gpu\SDL_RenderReadPixels` — Прочитать пиксели из текущей цели рендеринга.
+- `image\gpu\SDL_RenderRect` — Нарисовать прямоугольник на текущей цели отрисовки с субпиксельной точностью.
+- `image\gpu\SDL_RenderRects` — Нарисовать несколько прямоугольников на текущей цели отрисовки с субпиксельной точностью.
+- `image\gpu\SDL_RenderViewportSet`
+- `image\gpu\SDL_SetGPUBlendConstants` — Задать текущие константы смешивания в буфере команд.
+- `image\gpu\SDL_SetRenderClipRect` — Задать прямоугольник отсечения для рендеринга в указанную цель.
+- `image\gpu\SDL_SetRenderColorScale` — Задать цветовой масштаб рендеринга.
+- `image\gpu\SDL_SetRenderDrawColor` — Задать цвет рисования.
+- `image\gpu\SDL_SetRenderDrawColorFloat` — Задать цвет рисования прямоугольников, линий и очистки.
+- `image\gpu\SDL_SetRenderLogicalPresentation` — Задать независимое от устройства разрешение и режим показа рендеринга.
+- `image\gpu\SDL_SetRenderScale` — Задать масштаб рисования в текущей цели рендеринга.
+- `image\gpu\SDL_SetRenderViewport` — Задать область рисования в текущей цели рендеринга.
+- `image\gpu\glBlendColor`
+- `image\gpu\glBlendColorEXT`
+- `image\gpu\glBlendColorxOES`
+- `image\gpu\glBlendEquation`
+- `image\gpu\glBlendEquationEXT`
+- `image\gpu\glBlendEquationIndexedAMD`
+- `image\gpu\glBlendEquationSeparate`
+- `image\gpu\glBlendEquationSeparateEXT`
+- `image\gpu\glBlendEquationSeparateIndexedAMD`
+- `image\gpu\glBlendEquationSeparatei`
+- `image\gpu\glBlendEquationSeparateiARB`
+- `image\gpu\glBlendEquationSeparateiEXT`
+- `image\gpu\glBlendEquationSeparateiOES`
+- `image\gpu\glBlendEquationi`
+- `image\gpu\glBlendEquationiARB`
+- `image\gpu\glBlendEquationiEXT`
+- `image\gpu\glBlendEquationiOES`
+- `image\gpu\glBlendFunc`
+- `image\gpu\glBlendFuncIndexedAMD`
+- `image\gpu\glBlendFuncSeparate`
+- `image\gpu\glBlendFuncSeparateEXT`
+- `image\gpu\glBlendFuncSeparateINGR`
+- `image\gpu\glBlendFuncSeparateIndexedAMD`
+- `image\gpu\glBlendFuncSeparatei`
+- `image\gpu\glBlendFuncSeparateiARB`
+- `image\gpu\glBlendFuncSeparateiEXT`
+- `image\gpu\glBlendFuncSeparateiOES`
+- `image\gpu\glBlendFunci`
+- `image\gpu\glBlendFunciARB`
+- `image\gpu\glBlendFunciEXT`
+- `image\gpu\glBlendFunciOES`
+- `image\gpu\glBlendParameteriNV`
+- `image\gpu\glDrawArrays`
+- `image\gpu\glDrawArraysEXT`
+- `image\gpu\glDrawArraysInstanced`
+- `image\gpu\glDrawArraysInstancedANGLE`
+- `image\gpu\glDrawArraysInstancedARB`
+- `image\gpu\glDrawArraysInstancedBaseInstance`
+- `image\gpu\glDrawArraysInstancedBaseInstanceEXT`
+- `image\gpu\glDrawArraysInstancedEXT`
+- `image\gpu\glDrawArraysInstancedNV`
+- `image\gpu\glDrawCommandsAddressNV`
+- `image\gpu\glDrawCommandsNV`
+- `image\gpu\glDrawCommandsStatesAddressNV`
+- `image\gpu\glDrawCommandsStatesNV`
+- `image\gpu\glDrawElementArrayAPPLE`
+- `image\gpu\glDrawElementArrayATI`
+- `image\gpu\glDrawElements`
+- `image\gpu\glDrawElementsInstanced`
+- `image\gpu\glDrawElementsInstancedANGLE`
+- `image\gpu\glDrawElementsInstancedARB`
+- `image\gpu\glDrawElementsInstancedBaseInstance`
+- `image\gpu\glDrawElementsInstancedBaseInstanceEXT`
+- `image\gpu\glDrawElementsInstancedEXT`
+- `image\gpu\glDrawElementsInstancedNV`
+- `image\gpu\glDrawMeshArraysSUN`
+- `image\gpu\glDrawMeshTasksNV`
+- `image\gpu\glDrawPixels`
+- `image\gpu\glDrawRangeElementArrayAPPLE`
+- `image\gpu\glDrawRangeElementArrayATI`
+- `image\gpu\glDrawRangeElements`
+- `image\gpu\glDrawRangeElementsEXT`
+- `image\gpu\glEndList`
+- `image\gpu\glEndTilingQCOM`
+- `image\gpu\glListDrawCommandsStatesClientNV`
+- `image\gpu\glMultiDrawArrays`
+- `image\gpu\glMultiDrawArraysEXT`
+- `image\gpu\glMultiDrawElementArrayAPPLE`
+- `image\gpu\glMultiDrawElements`
+- `image\gpu\glMultiDrawElementsEXT`
+- `image\gpu\glMultiDrawRangeElementArrayAPPLE`
+- `image\gpu\glMultiModeDrawArraysIBM`
+- `image\gpu\glMultiModeDrawElementsIBM`
+- `image\gpu\glPointSize`
+- `image\gpu\glPointSizexOES`
+- `image\gpu\glRenderGpuMaskNV`
+- `image\gpu\scb_draw`
+- `image\gpu\scb_draw_ex`
+- `image\gpu\glEnd`
+
+<a id="family-drawing-state"></a>
+### Параметры команды
+
+- `image\gpu\glCallCommandListNV`
+- `image\gpu\glCallList`
+- `image\gpu\glCallLists`
+- `image\gpu\glCommandListSegmentsNV`
+- `image\gpu\glCompileCommandListNV`
+- `image\gpu\glCreateCommandListsNV`
+- `image\gpu\glDeleteCommandListsNV`
+- `image\gpu\glDeleteLists`
+- `image\gpu\glGenLists`
+- `image\gpu\glGetListParameterfvSGIX`
+- `image\gpu\glGetListParameterivSGIX`
+- `image\gpu\glGetMapControlPointsNV`
+- `image\gpu\glGetPathColorGenfvNV`
+- `image\gpu\glGetPathColorGenivNV`
+- `image\gpu\glGetPathCommandsNV`
+- `image\gpu\glGetPathCoordsNV`
+- `image\gpu\glGetPathDashArrayNV`
+- `image\gpu\glGetPathLengthNV`
+- `image\gpu\glGetPathMetricRangeNV`
+- `image\gpu\glGetPathMetricsNV`
+- `image\gpu\glGetPathParameterfvNV`
+- `image\gpu\glGetPathParameterivNV`
+- `image\gpu\glGetPathSpacingNV`
+- `image\gpu\glIsCommandListNV`
+- `image\gpu\glIsList`
+- `image\gpu\glIsPathNV`
+- `image\gpu\glIsPointInFillPathNV`
+- `image\gpu\glIsPointInStrokePathNV`
+- `image\gpu\glListBase`
+- `image\gpu\glListParameterfSGIX`
+- `image\gpu\glListParameterfvSGIX`
+- `image\gpu\glListParameteriSGIX`
+- `image\gpu\glListParameterivSGIX`
+- `image\gpu\glNewList`
+- `image\gpu\glPathStencilDepthOffsetNV`
+- `image\gpu\glRectd`
+- `image\gpu\glRectdv`
+- `image\gpu\glRectf`
+- `image\gpu\glRectfv`
+- `image\gpu\glRecti`
+- `image\gpu\glRectiv`
+- `image\gpu\glRects`
+- `image\gpu\glRectsv`
+- `image\gpu\glRectxOES`
+- `image\gpu\glRectxvOES`
+- `image\gpu\scb_apply_scissor_rect`
+- `image\gpu\scb_apply_scissor_rectf`
+- `image\gpu\sg_add_commit_listener`
+
+<a id="family-drawing-paths"></a>
+### Векторные пути, заливка и обводка
+
+- `image\gpu\glCopyPathNV`
+- `image\gpu\glCoverFillPathInstancedNV`
+- `image\gpu\glCoverFillPathNV`
+- `image\gpu\glCoverStrokePathInstancedNV`
+- `image\gpu\glCoverStrokePathNV`
+- `image\gpu\glDeletePathsNV`
+- `image\gpu\glGenPathsNV`
+- `image\gpu\glInterpolatePathsNV`
+- `image\gpu\glPathColorGenNV`
+- `image\gpu\glPathCommandsNV`
+- `image\gpu\glPathCoordsNV`
+- `image\gpu\glPathCoverDepthFuncNV`
+- `image\gpu\glPathDashArrayNV`
+- `image\gpu\glPathFogGenNV`
+- `image\gpu\glPathGlyphIndexArrayNV`
+- `image\gpu\glPathGlyphIndexRangeNV`
+- `image\gpu\glPathGlyphRangeNV`
+- `image\gpu\glPathGlyphsNV`
+- `image\gpu\glPathParameterfNV`
+- `image\gpu\glPathParameterfvNV`
+- `image\gpu\glPathParameteriNV`
+- `image\gpu\glPathParameterivNV`
+- `image\gpu\glPathStencilFuncNV`
+- `image\gpu\glPathStringNV`
+- `image\gpu\glPathSubCommandsNV`
+- `image\gpu\glPathSubCoordsNV`
+- `image\gpu\glPointAlongPathNV`
+- `image\gpu\glStencilFillPathInstancedNV`
+- `image\gpu\glStencilFillPathNV`
+- `image\gpu\glStencilStrokePathInstancedNV`
+- `image\gpu\glStencilStrokePathNV`
+- `image\gpu\glStencilThenCoverFillPathInstancedNV`
+- `image\gpu\glStencilThenCoverFillPathNV`
+- `image\gpu\glStencilThenCoverStrokePathInstancedNV`
+- `image\gpu\glStencilThenCoverStrokePathNV`
+- `image\gpu\glTransformPathNV`
+- `image\gpu\glWeightPathsNV`
+
+<a id="family-drawing-bitmap"></a>
+### Монохромные растры
+
+- `image\gpu\glBitmap`
+- `image\gpu\glBitmapxOES`
+
+<a id="family-drawing-begin"></a>
+### Начало записи примитива
+
+- `image\gpu\glBegin`
 
 [Все группы операторов](../operators.ru.md) · [Графика и GPU](image-gpu.ru.md)

@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_bundles_extra_gb:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_bundles_extra_gb:
         []char: version "gb.h 0.33 + gb_ini.h 0.93"
         []char: license "Public domain"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "gb — утилиты"
+            []char: summary "C-утилиты памяти, строк, контейнеров и платформенных служб. Учитываются точный профиль платформы и владелец каждой выделенной области."
+            []char: operation "Преобразование ASCII-буквы A в код строчной буквы."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

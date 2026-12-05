@@ -4,6 +4,8 @@
 
 The `sys\` group contains methods for inspecting, changing, checking and executing the graph. Below, S denotes a supplied Array or Structure reference; a whole named Structure is passed as `@S`.
 
+System methods access LMX’s own representation: types, headers, storage and the recorded graph. Some return information or addresses of existing fields; others resize data, check code or convert a graph to text.
+
 ## 1. Values, types and headers
 
 | Method | Result |

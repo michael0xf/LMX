@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_numeric_extra_pffft:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_numeric_extra_pffft:
         []char: version "snapshot bffd965c3b07"
         []char: license "BSD-like NCAR/UCAR (3 conditions)"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "PFFFT — длина, равная степени двух"
+            []char: summary "FFT одинарной и двойной точности с выровненными буферами и ограничениями размера для конкретного преобразования."
+            []char: operation "Округление требуемой рабочей длины 17 вверх до следующей степени двух."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

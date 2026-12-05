@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_systems_lz4:
     int: formatVersion 1
@@ -23,6 +23,14 @@ C99Help_systems_lz4:
         []char: nativeAvailability "declared_source_profile_not_link_checked"
         []char: upstreamNote00 "The destination capacity and exact compressed size are separate arguments."
         []char: upstreamNote01 "Use LZ4_decompress_safe with the complete compressed block size and a known output capacity."
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "LZ4 — ёмкость для сжатия"
+            []char: summary "Быстрое сжатие блоков без потерь. Для распаковки отдельно учитываются исходный размер или граница выходного буфера."
+            []char: operation "Расчёт выходного буфера перед сжатием блока из десяти байтов."
+            []char: upstreamNote00 "Ёмкость выходного буфера и точный размер сжатых данных передаются разными аргументами."
+            []char: upstreamNote01 "В LZ4_decompress_safe передавайте полный размер сжатого блока и известную ёмкость выходного буфера."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

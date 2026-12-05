@@ -6,230 +6,289 @@ Symmetric ciphers — the libsodium, Mbed TLS and Monocypher libraries.
 
 Group: `crypto`.
 
-| Library | Help | Adapters | Catalog |
+Symmetric encryption uses a shared secret key. Select an algorithm and mode, prepare the key and IV or nonce, then process data. Streaming variants accept chunks; finalization completes the selected mode’s state.
+
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libsodium | [Help](../../docs/core_catalog/bindings/base_libsodium.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_libsodium.lm3) | [Catalog](../../docs/core_catalog/catalog/base_libsodium.lmx) |
-| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_mbedtls.lm3) | [Catalog](../../docs/core_catalog/catalog/base_mbedtls.lmx) |
-| Monocypher | [Help](../../docs/core_catalog/bindings/systems_monocypher.help.lmx) | [Adapters](../../docs/core_catalog/bindings/systems_monocypher.lm3) | [Catalog](../../docs/core_catalog/catalog/systems_monocypher.lmx) |
+| libsodium | [Help](../../docs/core_catalog/bindings/base_libsodium.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_libsodium.lm3) | Authenticated encryption, hashing and secure-memory utilities. |
+| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_mbedtls.lm3) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
+| Monocypher | [Help](../../docs/core_catalog/bindings/systems_monocypher.help.lmx) | [Adapters](../../docs/core_catalog/bindings/systems_monocypher.lm3) | Encryption, hashing, key exchange and digital signatures. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | Additional APR services: encoding, containers, XML and data access. |
 
 <a id="purpose-symmetric"></a>
 ## Symmetric ciphers
 
-- [`crypto\crypto_chacha20_djb`](../../docs/core_catalog/catalog/systems_monocypher.lmx#L58)
-- [`crypto\crypto_chacha20_h`](../../docs/core_catalog/catalog/systems_monocypher.lmx#L59)
-- [`crypto\crypto_chacha20_ietf`](../../docs/core_catalog/catalog/systems_monocypher.lmx#L60)
-- [`crypto\crypto_chacha20_x`](../../docs/core_catalog/catalog/systems_monocypher.lmx#L61)
-- [`crypto\crypto_core_hchacha20`](../../docs/core_catalog/catalog/base_libsodium.lmx#L287)
-- [`crypto\crypto_core_hchacha20_constbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L288)
-- [`crypto\crypto_core_hchacha20_inputbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L289)
-- [`crypto\crypto_core_hchacha20_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L290)
-- [`crypto\crypto_core_hchacha20_outputbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L291)
-- [`crypto\crypto_core_hsalsa20`](../../docs/core_catalog/catalog/base_libsodium.lmx#L292)
-- [`crypto\crypto_core_hsalsa20_constbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L293)
-- [`crypto\crypto_core_hsalsa20_inputbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L294)
-- [`crypto\crypto_core_hsalsa20_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L295)
-- [`crypto\crypto_core_hsalsa20_outputbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L296)
-- [`crypto\crypto_core_salsa20`](../../docs/core_catalog/catalog/base_libsodium.lmx#L320)
-- [`crypto\crypto_core_salsa2012`](../../docs/core_catalog/catalog/base_libsodium.lmx#L321)
-- [`crypto\crypto_core_salsa2012_constbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L322)
-- [`crypto\crypto_core_salsa2012_inputbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L323)
-- [`crypto\crypto_core_salsa2012_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L324)
-- [`crypto\crypto_core_salsa2012_outputbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L325)
-- [`crypto\crypto_core_salsa208`](../../docs/core_catalog/catalog/base_libsodium.lmx#L326)
-- [`crypto\crypto_core_salsa208_constbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L327)
-- [`crypto\crypto_core_salsa208_inputbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L328)
-- [`crypto\crypto_core_salsa208_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L329)
-- [`crypto\crypto_core_salsa208_outputbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L330)
-- [`crypto\crypto_core_salsa20_constbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L331)
-- [`crypto\crypto_core_salsa20_inputbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L332)
-- [`crypto\crypto_core_salsa20_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L333)
-- [`crypto\crypto_core_salsa20_outputbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L334)
-- [`crypto\crypto_ipcrypt_bytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L391)
-- [`crypto\crypto_ipcrypt_decrypt`](../../docs/core_catalog/catalog/base_libsodium.lmx#L392)
-- [`crypto\crypto_ipcrypt_encrypt`](../../docs/core_catalog/catalog/base_libsodium.lmx#L393)
-- [`crypto\crypto_ipcrypt_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L394)
-- [`crypto\crypto_ipcrypt_keygen`](../../docs/core_catalog/catalog/base_libsodium.lmx#L395)
-- [`crypto\crypto_ipcrypt_nd_decrypt`](../../docs/core_catalog/catalog/base_libsodium.lmx#L396)
-- [`crypto\crypto_ipcrypt_nd_encrypt`](../../docs/core_catalog/catalog/base_libsodium.lmx#L397)
-- [`crypto\crypto_ipcrypt_nd_inputbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L398)
-- [`crypto\crypto_ipcrypt_nd_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L399)
-- [`crypto\crypto_ipcrypt_nd_keygen`](../../docs/core_catalog/catalog/base_libsodium.lmx#L400)
-- [`crypto\crypto_ipcrypt_nd_outputbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L401)
-- [`crypto\crypto_ipcrypt_nd_tweakbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L402)
-- [`crypto\crypto_ipcrypt_ndx_decrypt`](../../docs/core_catalog/catalog/base_libsodium.lmx#L403)
-- [`crypto\crypto_ipcrypt_ndx_encrypt`](../../docs/core_catalog/catalog/base_libsodium.lmx#L404)
-- [`crypto\crypto_ipcrypt_ndx_inputbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L405)
-- [`crypto\crypto_ipcrypt_ndx_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L406)
-- [`crypto\crypto_ipcrypt_ndx_keygen`](../../docs/core_catalog/catalog/base_libsodium.lmx#L407)
-- [`crypto\crypto_ipcrypt_ndx_outputbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L408)
-- [`crypto\crypto_ipcrypt_ndx_tweakbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L409)
-- [`crypto\crypto_ipcrypt_pfx_bytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L410)
-- [`crypto\crypto_ipcrypt_pfx_decrypt`](../../docs/core_catalog/catalog/base_libsodium.lmx#L411)
-- [`crypto\crypto_ipcrypt_pfx_encrypt`](../../docs/core_catalog/catalog/base_libsodium.lmx#L412)
-- [`crypto\crypto_ipcrypt_pfx_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L413)
-- [`crypto\crypto_ipcrypt_pfx_keygen`](../../docs/core_catalog/catalog/base_libsodium.lmx#L414)
-- [`crypto\crypto_stream`](../../docs/core_catalog/catalog/base_libsodium.lmx#L711)
-- [`crypto\crypto_stream_chacha20`](../../docs/core_catalog/catalog/base_libsodium.lmx#L712)
-- [`crypto\crypto_stream_chacha20_ietf`](../../docs/core_catalog/catalog/base_libsodium.lmx#L713)
-- [`crypto\crypto_stream_chacha20_ietf_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L714)
-- [`crypto\crypto_stream_chacha20_ietf_keygen`](../../docs/core_catalog/catalog/base_libsodium.lmx#L715)
-- [`crypto\crypto_stream_chacha20_ietf_messagebytes_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L716)
-- [`crypto\crypto_stream_chacha20_ietf_noncebytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L717)
-- [`crypto\crypto_stream_chacha20_ietf_xor`](../../docs/core_catalog/catalog/base_libsodium.lmx#L718)
-- [`crypto\crypto_stream_chacha20_ietf_xor_ic`](../../docs/core_catalog/catalog/base_libsodium.lmx#L719)
-- [`crypto\crypto_stream_chacha20_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L720)
-- [`crypto\crypto_stream_chacha20_keygen`](../../docs/core_catalog/catalog/base_libsodium.lmx#L721)
-- [`crypto\crypto_stream_chacha20_messagebytes_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L722)
-- [`crypto\crypto_stream_chacha20_noncebytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L723)
-- [`crypto\crypto_stream_chacha20_xor`](../../docs/core_catalog/catalog/base_libsodium.lmx#L724)
-- [`crypto\crypto_stream_chacha20_xor_ic`](../../docs/core_catalog/catalog/base_libsodium.lmx#L725)
-- [`crypto\crypto_stream_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L726)
-- [`crypto\crypto_stream_keygen`](../../docs/core_catalog/catalog/base_libsodium.lmx#L727)
-- [`crypto\crypto_stream_messagebytes_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L728)
-- [`crypto\crypto_stream_noncebytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L729)
-- [`crypto\crypto_stream_primitive`](../../docs/core_catalog/catalog/base_libsodium.lmx#L730)
-- [`crypto\crypto_stream_salsa20`](../../docs/core_catalog/catalog/base_libsodium.lmx#L731)
-- [`crypto\crypto_stream_salsa2012`](../../docs/core_catalog/catalog/base_libsodium.lmx#L732)
-- [`crypto\crypto_stream_salsa2012_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L733)
-- [`crypto\crypto_stream_salsa2012_keygen`](../../docs/core_catalog/catalog/base_libsodium.lmx#L734)
-- [`crypto\crypto_stream_salsa2012_messagebytes_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L735)
-- [`crypto\crypto_stream_salsa2012_noncebytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L736)
-- [`crypto\crypto_stream_salsa2012_xor`](../../docs/core_catalog/catalog/base_libsodium.lmx#L737)
-- [`crypto\crypto_stream_salsa208`](../../docs/core_catalog/catalog/base_libsodium.lmx#L738)
-- [`crypto\crypto_stream_salsa208_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L739)
-- [`crypto\crypto_stream_salsa208_keygen`](../../docs/core_catalog/catalog/base_libsodium.lmx#L740)
-- [`crypto\crypto_stream_salsa208_messagebytes_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L741)
-- [`crypto\crypto_stream_salsa208_noncebytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L742)
-- [`crypto\crypto_stream_salsa208_xor`](../../docs/core_catalog/catalog/base_libsodium.lmx#L743)
-- [`crypto\crypto_stream_salsa20_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L744)
-- [`crypto\crypto_stream_salsa20_keygen`](../../docs/core_catalog/catalog/base_libsodium.lmx#L745)
-- [`crypto\crypto_stream_salsa20_messagebytes_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L746)
-- [`crypto\crypto_stream_salsa20_noncebytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L747)
-- [`crypto\crypto_stream_salsa20_xor`](../../docs/core_catalog/catalog/base_libsodium.lmx#L748)
-- [`crypto\crypto_stream_salsa20_xor_ic`](../../docs/core_catalog/catalog/base_libsodium.lmx#L749)
-- [`crypto\crypto_stream_xchacha20`](../../docs/core_catalog/catalog/base_libsodium.lmx#L750)
-- [`crypto\crypto_stream_xchacha20_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L751)
-- [`crypto\crypto_stream_xchacha20_keygen`](../../docs/core_catalog/catalog/base_libsodium.lmx#L752)
-- [`crypto\crypto_stream_xchacha20_messagebytes_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L753)
-- [`crypto\crypto_stream_xchacha20_noncebytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L754)
-- [`crypto\crypto_stream_xchacha20_xor`](../../docs/core_catalog/catalog/base_libsodium.lmx#L755)
-- [`crypto\crypto_stream_xchacha20_xor_ic`](../../docs/core_catalog/catalog/base_libsodium.lmx#L756)
-- [`crypto\crypto_stream_xor`](../../docs/core_catalog/catalog/base_libsodium.lmx#L757)
-- [`crypto\crypto_stream_xsalsa20`](../../docs/core_catalog/catalog/base_libsodium.lmx#L758)
-- [`crypto\crypto_stream_xsalsa20_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L759)
-- [`crypto\crypto_stream_xsalsa20_keygen`](../../docs/core_catalog/catalog/base_libsodium.lmx#L760)
-- [`crypto\crypto_stream_xsalsa20_messagebytes_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L761)
-- [`crypto\crypto_stream_xsalsa20_noncebytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L762)
-- [`crypto\crypto_stream_xsalsa20_xor`](../../docs/core_catalog/catalog/base_libsodium.lmx#L763)
-- [`crypto\crypto_stream_xsalsa20_xor_ic`](../../docs/core_catalog/catalog/base_libsodium.lmx#L764)
-- [`crypto\mbedtls_aes_crypt_cbc`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L370) — This function performs an AES-CBC encryption or decryption operation on full blocks.
-- [`crypto\mbedtls_aes_crypt_cfb128`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L371) — This function performs an AES-CFB128 encryption or decryption operation.
-- [`crypto\mbedtls_aes_crypt_cfb8`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L372) — This function performs an AES-CFB8 encryption or decryption operation.
-- [`crypto\mbedtls_aes_crypt_ctr`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L373) — This function performs an AES-CTR encryption or decryption operation.
-- [`crypto\mbedtls_aes_crypt_ecb`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L374) — This function performs an AES single-block encryption or decryption operation.
-- [`crypto\mbedtls_aes_crypt_ofb`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L375) — This function performs an AES-OFB (Output Feedback Mode) encryption or decryption operation.
-- [`crypto\mbedtls_aes_crypt_xts`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L376) — This function performs an AES-XTS encryption or decryption operation for an entire XTS data unit.
-- [`crypto\mbedtls_aes_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L377) — This function releases and clears the specified AES context.
-- [`crypto\mbedtls_aes_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L378) — This function initializes the specified AES context.
-- [`crypto\mbedtls_aes_self_test`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L379)
-- [`crypto\mbedtls_aes_setkey_dec`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L380) — This function sets the decryption key.
-- [`crypto\mbedtls_aes_setkey_enc`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L381) — This function sets the encryption key.
-- [`crypto\mbedtls_aes_xts_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L382) — This function releases and clears the specified AES XTS context.
-- [`crypto\mbedtls_aes_xts_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L383) — This function initializes the specified AES XTS context.
-- [`crypto\mbedtls_aes_xts_setkey_dec`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L384) — This function prepares an XTS context for decryption and sets the decryption key.
-- [`crypto\mbedtls_aes_xts_setkey_enc`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L385) — This function prepares an XTS context for encryption and sets the encryption key.
-- [`crypto\mbedtls_aria_crypt_cbc`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L386) — This function performs an ARIA-CBC encryption or decryption operation on full blocks.
-- [`crypto\mbedtls_aria_crypt_cfb128`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L387) — This function performs an ARIA-CFB128 encryption or decryption operation.
-- [`crypto\mbedtls_aria_crypt_ctr`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L388) — This function performs an ARIA-CTR encryption or decryption operation.
-- [`crypto\mbedtls_aria_crypt_ecb`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L389) — This function performs an ARIA single-block encryption or decryption operation.
-- [`crypto\mbedtls_aria_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L390) — This function releases and clears the specified ARIA context.
-- [`crypto\mbedtls_aria_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L391) — This function initializes the specified ARIA context.
-- [`crypto\mbedtls_aria_self_test`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L392)
-- [`crypto\mbedtls_aria_setkey_dec`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L393) — This function sets the decryption key.
-- [`crypto\mbedtls_aria_setkey_enc`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L394) — This function sets the encryption key.
-- [`crypto\mbedtls_camellia_crypt_cbc`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L435) — Perform a CAMELLIA-CBC buffer encryption/decryption operation.
-- [`crypto\mbedtls_camellia_crypt_cfb128`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L436) — Perform a CAMELLIA-CFB128 buffer encryption/decryption operation.
-- [`crypto\mbedtls_camellia_crypt_ctr`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L437) — Perform a CAMELLIA-CTR buffer encryption/decryption operation.
-- [`crypto\mbedtls_camellia_crypt_ecb`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L438) — Perform a CAMELLIA-ECB block encryption/decryption operation.
-- [`crypto\mbedtls_camellia_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L439) — Clear a CAMELLIA context.
-- [`crypto\mbedtls_camellia_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L440) — Initialize a CAMELLIA context.
-- [`crypto\mbedtls_camellia_self_test`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L441)
-- [`crypto\mbedtls_camellia_setkey_dec`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L442) — Perform a CAMELLIA key schedule operation for decryption.
-- [`crypto\mbedtls_camellia_setkey_enc`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L443) — Perform a CAMELLIA key schedule operation for encryption.
-- [`crypto\mbedtls_chacha20_crypt`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L457) — This function encrypts or decrypts data with ChaCha20 and the given key and nonce.
-- [`crypto\mbedtls_chacha20_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L458) — This function releases and clears the specified ChaCha20 context.
-- [`crypto\mbedtls_chacha20_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L459) — This function initializes the specified ChaCha20 context.
-- [`crypto\mbedtls_chacha20_self_test`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L460) — The ChaCha20 checkup routine.
-- [`crypto\mbedtls_chacha20_setkey`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L461) — This function sets the encryption/decryption key.
-- [`crypto\mbedtls_chacha20_starts`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L462) — This function sets the nonce and initial counter value.
-- [`crypto\mbedtls_chacha20_update`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L463) — This function encrypts or decrypts data.
-- [`crypto\mbedtls_cipher_check_tag`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L476) — This function checks the tag for AEAD ciphers.
-- [`crypto\mbedtls_cipher_crypt`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L482) — The generic all-in-one encryption/decryption function, for all ciphers except AEAD constructs.
-- [`crypto\mbedtls_cipher_finish`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L483) — The generic cipher finalization function.
-- [`crypto\mbedtls_cipher_finish_padded`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L484) — The generic cipher finalization function.
-- [`crypto\mbedtls_cipher_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L485) — This function frees and clears the cipher-specific context of ctx.
-- [`crypto\mbedtls_cipher_get_block_size`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L486) — This function returns the block size of the given cipher in bytes.
-- [`crypto\mbedtls_cipher_get_cipher_mode`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L487) — This function returns the mode of operation for the cipher.
-- [`crypto\mbedtls_cipher_get_iv_size`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L488) — This function returns the size of the IV or nonce of the cipher, in Bytes.
-- [`crypto\mbedtls_cipher_get_key_bitlen`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L489) — This function returns the key length of the cipher.
-- [`crypto\mbedtls_cipher_get_name`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L490) — This function returns the name of the given cipher as a string.
-- [`crypto\mbedtls_cipher_get_operation`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L491) — This function returns the operation of the given cipher.
-- [`crypto\mbedtls_cipher_get_type`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L492) — This function returns the type of the given cipher.
-- [`crypto\mbedtls_cipher_info_from_string`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L493) — This function retrieves the cipher-information structure associated with the given cipher name.
-- [`crypto\mbedtls_cipher_info_from_type`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L494) — This function retrieves the cipher-information structure associated with the given cipher type.
-- [`crypto\mbedtls_cipher_info_from_values`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L495) — This function retrieves the cipher-information structure associated with the given cipher ID, key size and mode.
-- [`crypto\mbedtls_cipher_info_get_block_size`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L496) — This function returns the block size of the given cipher info structure in bytes.
-- [`crypto\mbedtls_cipher_info_get_iv_size`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L497) — This function returns the size of the IV or nonce for the cipher info structure, in bytes.
-- [`crypto\mbedtls_cipher_info_get_key_bitlen`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L498) — Retrieve the key size for a cipher info structure.
-- [`crypto\mbedtls_cipher_info_get_mode`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L499) — Retrieve the operation mode for a cipher info structure.
-- [`crypto\mbedtls_cipher_info_get_name`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L500) — Retrieve the human-readable name for a cipher info structure.
-- [`crypto\mbedtls_cipher_info_get_type`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L501) — Retrieve the identifier for a cipher info structure.
-- [`crypto\mbedtls_cipher_info_has_variable_iv_size`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L502) — This function returns a non-zero value if the IV size for the given cipher is variable.
-- [`crypto\mbedtls_cipher_info_has_variable_key_bitlen`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L503) — This function returns a non-zero value if the key length for the given cipher is variable.
-- [`crypto\mbedtls_cipher_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L504) — This function initializes a ctx as NONE.
-- [`crypto\mbedtls_cipher_list`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L505) — This function retrieves the list of ciphers supported by the generic cipher module.
-- [`crypto\mbedtls_cipher_reset`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L506) — This function resets the cipher state.
-- [`crypto\mbedtls_cipher_set_iv`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L507)
-- [`crypto\mbedtls_cipher_set_padding_mode`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L508) — This function sets the padding mode, for cipher modes that use padding.
-- [`crypto\mbedtls_cipher_setkey`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L509) — This function sets the key to use with the given context.
-- [`crypto\mbedtls_cipher_setup`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L510) — This function prepares a cipher context for use with the given cipher primitive.
-- [`crypto\mbedtls_cipher_setup_psa`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L511)
-- [`crypto\mbedtls_cipher_update`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L512) — The generic cipher update function.
-- [`crypto\mbedtls_cipher_update_ad`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L513) — This function adds additional data for AEAD ciphers.
-- [`crypto\mbedtls_cipher_write_tag`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L514) — This function writes a tag for AEAD ciphers.
-- [`crypto\mbedtls_des3_crypt_cbc`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L533) — 3DES-CBC buffer encryption/decryption
-- [`crypto\mbedtls_des3_crypt_ecb`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L534) — 3DES-ECB block encryption/decryption
-- [`crypto\mbedtls_des3_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L535)
-- [`crypto\mbedtls_des3_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L536)
-- [`crypto\mbedtls_des3_set2key_dec`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L537) — Triple-DES key schedule (112-bit, decryption)
-- [`crypto\mbedtls_des3_set2key_enc`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L538) — Triple-DES key schedule (112-bit, encryption)
-- [`crypto\mbedtls_des3_set3key_dec`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L539) — Triple-DES key schedule (168-bit, decryption)
-- [`crypto\mbedtls_des3_set3key_enc`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L540) — Triple-DES key schedule (168-bit, encryption)
-- [`crypto\mbedtls_des_crypt_cbc`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L541) — DES-CBC buffer encryption/decryption
-- [`crypto\mbedtls_des_crypt_ecb`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L542) — DES-ECB block encryption/decryption
-- [`crypto\mbedtls_des_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L543)
-- [`crypto\mbedtls_des_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L544)
-- [`crypto\mbedtls_des_key_check_key_parity`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L545) — Check that key parity on the given key is odd.
-- [`crypto\mbedtls_des_key_check_weak`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L546) — Check that key is not a weak or semi-weak DES key
-- [`crypto\mbedtls_des_key_set_parity`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L547) — Set key parity on the given key to odd.
-- [`crypto\mbedtls_des_self_test`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L548)
-- [`crypto\mbedtls_des_setkey`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L549)
-- [`crypto\mbedtls_des_setkey_dec`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L550) — DES key schedule (56-bit, decryption)
-- [`crypto\mbedtls_des_setkey_enc`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L551) — DES key schedule (56-bit, encryption)
-- [`crypto\mbedtls_internal_aes_decrypt`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L711) — Internal AES block decryption function.
-- [`crypto\mbedtls_internal_aes_encrypt`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L712) — Internal AES block encryption function.
-- [`crypto\mbedtls_oid_get_cipher_alg`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L855) — Translate encryption algorithm OID into cipher_type
-- [`crypto\psa_can_do_cipher`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1351) — Tell if PSA is ready for this cipher.
-- [`crypto\psa_cipher_abort`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1353) — Abort a cipher operation.
-- [`crypto\psa_cipher_decrypt`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1354) — Decrypt a message using a symmetric cipher.
-- [`crypto\psa_cipher_decrypt_setup`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1355) — Set the key for a multipart symmetric decryption operation.
-- [`crypto\psa_cipher_encrypt`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1356) — Encrypt a message using a symmetric cipher.
-- [`crypto\psa_cipher_encrypt_setup`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1357) — Set the key for a multipart symmetric encryption operation.
-- [`crypto\psa_cipher_finish`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1358) — Finish encrypting or decrypting a message in a cipher operation.
-- [`crypto\psa_cipher_generate_iv`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1359) — Generate an IV for a symmetric encryption operation.
-- [`crypto\psa_cipher_operation_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1360)
-- [`crypto\psa_cipher_set_iv`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1361) — Set the IV for a symmetric encryption or decryption operation.
-- [`crypto\psa_cipher_update`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1362) — Encrypt or decrypt a message fragment in an active cipher operation.
-- [`crypto\sodium_runtime_has_aesni`](../../docs/core_catalog/catalog/base_libsodium.lmx#L840)
+### ChaCha20 and key derivation
+
+Variants differ in nonce and counter representation; HChaCha20 derives a subkey.
+
+- `crypto\crypto_chacha20_djb`
+- `crypto\crypto_chacha20_h`
+- `crypto\crypto_chacha20_ietf`
+- `crypto\crypto_chacha20_x`
+- `crypto\crypto_core_hchacha20`
+- `crypto\crypto_core_hchacha20_constbytes`
+- `crypto\crypto_core_hchacha20_inputbytes`
+- `crypto\crypto_core_hchacha20_keybytes`
+- `crypto\crypto_core_hchacha20_outputbytes`
+- `crypto\crypto_stream_chacha20`
+- `crypto\crypto_stream_chacha20_ietf`
+- `crypto\crypto_stream_chacha20_ietf_keybytes`
+- `crypto\crypto_stream_chacha20_ietf_keygen`
+- `crypto\crypto_stream_chacha20_ietf_messagebytes_max`
+- `crypto\crypto_stream_chacha20_ietf_noncebytes`
+- `crypto\crypto_stream_chacha20_ietf_xor`
+- `crypto\crypto_stream_chacha20_ietf_xor_ic`
+- `crypto\crypto_stream_chacha20_keybytes`
+- `crypto\crypto_stream_chacha20_keygen`
+- `crypto\crypto_stream_chacha20_messagebytes_max`
+- `crypto\crypto_stream_chacha20_noncebytes`
+- `crypto\crypto_stream_chacha20_xor`
+- `crypto\crypto_stream_chacha20_xor_ic`
+- `crypto\crypto_stream_xchacha20`
+- `crypto\crypto_stream_xchacha20_keybytes`
+- `crypto\crypto_stream_xchacha20_keygen`
+- `crypto\crypto_stream_xchacha20_messagebytes_max`
+- `crypto\crypto_stream_xchacha20_noncebytes`
+- `crypto\crypto_stream_xchacha20_xor`
+- `crypto\crypto_stream_xchacha20_xor_ic`
+- `crypto\mbedtls_chacha20_crypt` — This function encrypts or decrypts data with ChaCha20 and the given key and nonce.
+- `crypto\mbedtls_chacha20_free` — This function releases and clears the specified ChaCha20 context.
+- `crypto\mbedtls_chacha20_init` — This function initializes the specified ChaCha20 context.
+- `crypto\mbedtls_chacha20_self_test` — The ChaCha20 checkup routine.
+- `crypto\mbedtls_chacha20_setkey` — This function sets the encryption/decryption key.
+- `crypto\mbedtls_chacha20_starts` — This function sets the nonce and initial counter value.
+- `crypto\mbedtls_chacha20_update` — This function encrypts or decrypts data.
+
+### Salsa20 and XSalsa20
+
+Stream operations produce keystream bytes or apply them to data with XOR.
+
+- `crypto\crypto_core_hsalsa20`
+- `crypto\crypto_core_hsalsa20_constbytes`
+- `crypto\crypto_core_hsalsa20_inputbytes`
+- `crypto\crypto_core_hsalsa20_keybytes`
+- `crypto\crypto_core_hsalsa20_outputbytes`
+- `crypto\crypto_core_salsa20`
+- `crypto\crypto_core_salsa2012`
+- `crypto\crypto_core_salsa2012_constbytes`
+- `crypto\crypto_core_salsa2012_inputbytes`
+- `crypto\crypto_core_salsa2012_keybytes`
+- `crypto\crypto_core_salsa2012_outputbytes`
+- `crypto\crypto_core_salsa208`
+- `crypto\crypto_core_salsa208_constbytes`
+- `crypto\crypto_core_salsa208_inputbytes`
+- `crypto\crypto_core_salsa208_keybytes`
+- `crypto\crypto_core_salsa208_outputbytes`
+- `crypto\crypto_core_salsa20_constbytes`
+- `crypto\crypto_core_salsa20_inputbytes`
+- `crypto\crypto_core_salsa20_keybytes`
+- `crypto\crypto_core_salsa20_outputbytes`
+- `crypto\crypto_stream_salsa20`
+- `crypto\crypto_stream_salsa2012`
+- `crypto\crypto_stream_salsa2012_keybytes`
+- `crypto\crypto_stream_salsa2012_keygen`
+- `crypto\crypto_stream_salsa2012_messagebytes_max`
+- `crypto\crypto_stream_salsa2012_noncebytes`
+- `crypto\crypto_stream_salsa2012_xor`
+- `crypto\crypto_stream_salsa208`
+- `crypto\crypto_stream_salsa208_keybytes`
+- `crypto\crypto_stream_salsa208_keygen`
+- `crypto\crypto_stream_salsa208_messagebytes_max`
+- `crypto\crypto_stream_salsa208_noncebytes`
+- `crypto\crypto_stream_salsa208_xor`
+- `crypto\crypto_stream_salsa20_keybytes`
+- `crypto\crypto_stream_salsa20_keygen`
+- `crypto\crypto_stream_salsa20_messagebytes_max`
+- `crypto\crypto_stream_salsa20_noncebytes`
+- `crypto\crypto_stream_salsa20_xor`
+- `crypto\crypto_stream_salsa20_xor_ic`
+- `crypto\crypto_stream_xsalsa20`
+- `crypto\crypto_stream_xsalsa20_keybytes`
+- `crypto\crypto_stream_xsalsa20_keygen`
+- `crypto\crypto_stream_xsalsa20_messagebytes_max`
+- `crypto\crypto_stream_xsalsa20_noncebytes`
+- `crypto\crypto_stream_xsalsa20_xor`
+- `crypto\crypto_stream_xsalsa20_xor_ic`
+
+### IP-address encryption
+
+This family transforms addresses with a selected key; variants differ in input format and additional parameters.
+
+- `crypto\crypto_ipcrypt_bytes`
+- `crypto\crypto_ipcrypt_decrypt`
+- `crypto\crypto_ipcrypt_encrypt`
+- `crypto\crypto_ipcrypt_keybytes`
+- `crypto\crypto_ipcrypt_keygen`
+- `crypto\crypto_ipcrypt_nd_decrypt`
+- `crypto\crypto_ipcrypt_nd_encrypt`
+- `crypto\crypto_ipcrypt_nd_inputbytes`
+- `crypto\crypto_ipcrypt_nd_keybytes`
+- `crypto\crypto_ipcrypt_nd_keygen`
+- `crypto\crypto_ipcrypt_nd_outputbytes`
+- `crypto\crypto_ipcrypt_nd_tweakbytes`
+- `crypto\crypto_ipcrypt_ndx_decrypt`
+- `crypto\crypto_ipcrypt_ndx_encrypt`
+- `crypto\crypto_ipcrypt_ndx_inputbytes`
+- `crypto\crypto_ipcrypt_ndx_keybytes`
+- `crypto\crypto_ipcrypt_ndx_keygen`
+- `crypto\crypto_ipcrypt_ndx_outputbytes`
+- `crypto\crypto_ipcrypt_ndx_tweakbytes`
+- `crypto\crypto_ipcrypt_pfx_bytes`
+- `crypto\crypto_ipcrypt_pfx_decrypt`
+- `crypto\crypto_ipcrypt_pfx_encrypt`
+- `crypto\crypto_ipcrypt_pfx_keybytes`
+- `crypto\crypto_ipcrypt_pfx_keygen`
+
+### Keystream generation
+
+Functions produce a byte stream or combine it with a message using XOR.
+
+- `crypto\crypto_stream`
+- `crypto\crypto_stream_keybytes`
+- `crypto\crypto_stream_keygen`
+- `crypto\crypto_stream_messagebytes_max`
+- `crypto\crypto_stream_noncebytes`
+- `crypto\crypto_stream_primitive`
+- `crypto\crypto_stream_xor`
+
+### AES and block-cipher modes
+
+The mode defines block processing, the IV and state between message chunks.
+
+- `crypto\mbedtls_aes_crypt_cbc` — This function performs an AES-CBC encryption or decryption operation on full blocks.
+- `crypto\mbedtls_aes_crypt_cfb128` — This function performs an AES-CFB128 encryption or decryption operation.
+- `crypto\mbedtls_aes_crypt_cfb8` — This function performs an AES-CFB8 encryption or decryption operation.
+- `crypto\mbedtls_aes_crypt_ctr` — This function performs an AES-CTR encryption or decryption operation.
+- `crypto\mbedtls_aes_crypt_ecb` — This function performs an AES single-block encryption or decryption operation.
+- `crypto\mbedtls_aes_crypt_ofb` — This function performs an AES-OFB (Output Feedback Mode) encryption or decryption operation.
+- `crypto\mbedtls_aes_crypt_xts` — This function performs an AES-XTS encryption or decryption operation for an entire XTS data unit.
+- `crypto\mbedtls_aes_free` — This function releases and clears the specified AES context.
+- `crypto\mbedtls_aes_init` — This function initializes the specified AES context.
+- `crypto\mbedtls_aes_self_test`
+- `crypto\mbedtls_aes_setkey_dec` — This function sets the decryption key.
+- `crypto\mbedtls_aes_setkey_enc` — This function sets the encryption key.
+- `crypto\mbedtls_aes_xts_free` — This function releases and clears the specified AES XTS context.
+- `crypto\mbedtls_aes_xts_init` — This function initializes the specified AES XTS context.
+- `crypto\mbedtls_aes_xts_setkey_dec` — This function prepares an XTS context for decryption and sets the decryption key.
+- `crypto\mbedtls_aes_xts_setkey_enc` — This function prepares an XTS context for encryption and sets the encryption key.
+- `crypto\mbedtls_internal_aes_decrypt` — Internal AES block decryption function.
+- `crypto\mbedtls_internal_aes_encrypt` — Internal AES block encryption function.
+- `crypto\sodium_runtime_has_aesni`
+
+### ARIA
+
+The context retains an ARIA key; the mode chooses how blocks and an IV are processed.
+
+- `crypto\mbedtls_aria_crypt_cbc` — This function performs an ARIA-CBC encryption or decryption operation on full blocks.
+- `crypto\mbedtls_aria_crypt_cfb128` — This function performs an ARIA-CFB128 encryption or decryption operation.
+- `crypto\mbedtls_aria_crypt_ctr` — This function performs an ARIA-CTR encryption or decryption operation.
+- `crypto\mbedtls_aria_crypt_ecb` — This function performs an ARIA single-block encryption or decryption operation.
+- `crypto\mbedtls_aria_free` — This function releases and clears the specified ARIA context.
+- `crypto\mbedtls_aria_init` — This function initializes the specified ARIA context.
+- `crypto\mbedtls_aria_self_test`
+- `crypto\mbedtls_aria_setkey_dec` — This function sets the decryption key.
+- `crypto\mbedtls_aria_setkey_enc` — This function sets the encryption key.
+- `crypto\mbedtls_cipher_info_has_variable_iv_size` — This function returns a non-zero value if the IV size for the given cipher is variable.
+- `crypto\mbedtls_cipher_info_has_variable_key_bitlen` — This function returns a non-zero value if the key length for the given cipher is variable.
+
+### Camellia
+
+After key setup, the selected mode processes message blocks.
+
+- `crypto\mbedtls_camellia_crypt_cbc` — Perform a CAMELLIA-CBC buffer encryption/decryption operation.
+- `crypto\mbedtls_camellia_crypt_cfb128` — Perform a CAMELLIA-CFB128 buffer encryption/decryption operation.
+- `crypto\mbedtls_camellia_crypt_ctr` — Perform a CAMELLIA-CTR buffer encryption/decryption operation.
+- `crypto\mbedtls_camellia_crypt_ecb` — Perform a CAMELLIA-ECB block encryption/decryption operation.
+- `crypto\mbedtls_camellia_free` — Clear a CAMELLIA context.
+- `crypto\mbedtls_camellia_init` — Initialize a CAMELLIA context.
+- `crypto\mbedtls_camellia_self_test`
+- `crypto\mbedtls_camellia_setkey_dec` — Perform a CAMELLIA key schedule operation for decryption.
+- `crypto\mbedtls_camellia_setkey_enc` — Perform a CAMELLIA key schedule operation for encryption.
+
+### Block ciphers and shared cipher contexts
+
+A shared context selects a cipher and its parameters, then accepts data and completes processing.
+
+- `crypto\mbedtls_cipher_check_tag` — This function checks the tag for AEAD ciphers.
+- `crypto\mbedtls_cipher_crypt` — The generic all-in-one encryption/decryption function, for all ciphers except AEAD constructs.
+- `crypto\mbedtls_cipher_finish` — The generic cipher finalization function.
+- `crypto\mbedtls_cipher_finish_padded` — The generic cipher finalization function.
+- `crypto\mbedtls_cipher_free` — This function frees and clears the cipher-specific context of ctx.
+- `crypto\mbedtls_cipher_get_block_size` — This function returns the block size of the given cipher in bytes.
+- `crypto\mbedtls_cipher_get_cipher_mode` — This function returns the mode of operation for the cipher.
+- `crypto\mbedtls_cipher_get_iv_size` — This function returns the size of the IV or nonce of the cipher, in Bytes.
+- `crypto\mbedtls_cipher_get_key_bitlen` — This function returns the key length of the cipher.
+- `crypto\mbedtls_cipher_get_name` — This function returns the name of the given cipher as a string.
+- `crypto\mbedtls_cipher_get_operation` — This function returns the operation of the given cipher.
+- `crypto\mbedtls_cipher_get_type` — This function returns the type of the given cipher.
+- `crypto\mbedtls_cipher_info_from_string` — This function retrieves the cipher-information structure associated with the given cipher name.
+- `crypto\mbedtls_cipher_info_from_type` — This function retrieves the cipher-information structure associated with the given cipher type.
+- `crypto\mbedtls_cipher_info_from_values` — This function retrieves the cipher-information structure associated with the given cipher ID, key size and mode.
+- `crypto\mbedtls_cipher_info_get_block_size` — This function returns the block size of the given cipher info structure in bytes.
+- `crypto\mbedtls_cipher_info_get_iv_size` — This function returns the size of the IV or nonce for the cipher info structure, in bytes.
+- `crypto\mbedtls_cipher_info_get_key_bitlen` — Retrieve the key size for a cipher info structure.
+- `crypto\mbedtls_cipher_info_get_mode` — Retrieve the operation mode for a cipher info structure.
+- `crypto\mbedtls_cipher_info_get_name` — Retrieve the human-readable name for a cipher info structure.
+- `crypto\mbedtls_cipher_info_get_type` — Retrieve the identifier for a cipher info structure.
+- `crypto\mbedtls_cipher_init` — This function initializes a ctx as NONE.
+- `crypto\mbedtls_cipher_list` — This function retrieves the list of ciphers supported by the generic cipher module.
+- `crypto\mbedtls_cipher_reset` — This function resets the cipher state.
+- `crypto\mbedtls_cipher_set_iv`
+- `crypto\mbedtls_cipher_set_padding_mode` — This function sets the padding mode, for cipher modes that use padding.
+- `crypto\mbedtls_cipher_setkey` — This function sets the key to use with the given context.
+- `crypto\mbedtls_cipher_setup` — This function prepares a cipher context for use with the given cipher primitive.
+- `crypto\mbedtls_cipher_setup_psa`
+- `crypto\mbedtls_cipher_update` — The generic cipher update function.
+- `crypto\mbedtls_cipher_update_ad` — This function adds additional data for AEAD ciphers.
+- `crypto\mbedtls_cipher_write_tag` — This function writes a tag for AEAD ciphers.
+- `crypto\psa_can_do_cipher` — Tell if PSA is ready for this cipher.
+- `crypto\psa_cipher_abort` — Abort a cipher operation.
+- `crypto\psa_cipher_decrypt` — Decrypt a message using a symmetric cipher.
+- `crypto\psa_cipher_decrypt_setup` — Set the key for a multipart symmetric decryption operation.
+- `crypto\psa_cipher_encrypt` — Encrypt a message using a symmetric cipher.
+- `crypto\psa_cipher_encrypt_setup` — Set the key for a multipart symmetric encryption operation.
+- `crypto\psa_cipher_finish` — Finish encrypting or decrypting a message in a cipher operation.
+- `crypto\psa_cipher_generate_iv` — Generate an IV for a symmetric encryption operation.
+- `crypto\psa_cipher_operation_init`
+- `crypto\psa_cipher_set_iv` — Set the IV for a symmetric encryption or decryption operation.
+- `crypto\psa_cipher_update` — Encrypt or decrypt a message fragment in an active cipher operation.
+- `crypto\apr_crypto_block_cleanup` — Clean encryption / decryption context.
+- `crypto\apr_crypto_block_decrypt` — Decrypt data provided by in, write it to out.
+- `crypto\apr_crypto_block_decrypt_finish` — Decrypt final data block, write it to out.
+- `crypto\apr_crypto_block_decrypt_init` — Initialise a context for decrypting arbitrary data using the given key.
+- `crypto\apr_crypto_block_encrypt` — Encrypt data provided by in, write it to out.
+- `crypto\apr_crypto_block_encrypt_finish` — Encrypt final data block, write it to out.
+- `crypto\apr_crypto_block_encrypt_init` — Initialise a context for encrypting arbitrary data using the given key.
+
+### DES and Triple DES
+
+This family contains key setup, key-property checks and block processing.
+
+- `crypto\mbedtls_des3_crypt_cbc` — 3DES-CBC buffer encryption/decryption
+- `crypto\mbedtls_des3_crypt_ecb` — 3DES-ECB block encryption/decryption
+- `crypto\mbedtls_des3_free`
+- `crypto\mbedtls_des3_init`
+- `crypto\mbedtls_des3_set2key_dec` — Triple-DES key schedule (112-bit, decryption)
+- `crypto\mbedtls_des3_set2key_enc` — Triple-DES key schedule (112-bit, encryption)
+- `crypto\mbedtls_des3_set3key_dec` — Triple-DES key schedule (168-bit, decryption)
+- `crypto\mbedtls_des3_set3key_enc` — Triple-DES key schedule (168-bit, encryption)
+- `crypto\mbedtls_des_crypt_cbc` — DES-CBC buffer encryption/decryption
+- `crypto\mbedtls_des_crypt_ecb` — DES-ECB block encryption/decryption
+- `crypto\mbedtls_des_free`
+- `crypto\mbedtls_des_init`
+- `crypto\mbedtls_des_key_check_key_parity` — Check that key parity on the given key is odd.
+- `crypto\mbedtls_des_key_check_weak` — Check that key is not a weak or semi-weak DES key
+- `crypto\mbedtls_des_key_set_parity` — Set key parity on the given key to odd.
+- `crypto\mbedtls_des_self_test`
+- `crypto\mbedtls_des_setkey`
+- `crypto\mbedtls_des_setkey_dec` — DES key schedule (56-bit, decryption)
+- `crypto\mbedtls_des_setkey_enc` — DES key schedule (56-bit, encryption)
+
+### State and parameter queries
+
+Queries return properties of an existing object, sizes and results of earlier work.
+
+- `crypto\mbedtls_oid_get_cipher_alg` — Translate encryption algorithm OID into cipher_type
 
 [All operator groups](../operators.en.md) · [Cryptography](crypto.en.md)

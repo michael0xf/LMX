@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_systems_tinycthread:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_systems_tinycthread:
         []char: version "v1.1"
         []char: license "Zlib"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "TinyCThread — идентификаторы потоков"
+            []char: summary "C11-подобный слой системных потоков для низкоуровневой совместимости. Координация Message в LMX имеет собственную модель."
+            []char: operation "Сравнение идентификаторов двух разных нативных потоков, которые ещё выполняются или допускают join."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

@@ -6,126 +6,142 @@
 
 Группа: `db\document`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| MongoDB C Driver | [Справка](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/databases_mongo_c_driver.lm3) | [Каталог](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx) |
+| MongoDB C Driver | [Справка](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/databases_mongo_c_driver.lm3) | Построение BSON-документов и клиентский API MongoDB. |
 
 <a id="purpose-bulk"></a>
 ## Пакетные изменения
 
-- [`db\document\mongoc_bulk_operation_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1664)
-- [`db\document\mongoc_bulk_operation_execute`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1665)
-- [`db\document\mongoc_bulk_operation_get_bypass_document_validation`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1666)
-- [`db\document\mongoc_bulk_operation_get_collection`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1667)
-- [`db\document\mongoc_bulk_operation_get_comment`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1668)
-- [`db\document\mongoc_bulk_operation_get_database`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1669)
-- [`db\document\mongoc_bulk_operation_get_let`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1670)
-- [`db\document\mongoc_bulk_operation_get_server_id`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1671)
-- [`db\document\mongoc_bulk_operation_get_write_concern`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1672)
-- [`db\document\mongoc_bulk_operation_insert`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1673)
-- [`db\document\mongoc_bulk_operation_insert_with_opts`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1674)
-- [`db\document\mongoc_bulk_operation_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1675)
-- [`db\document\mongoc_bulk_operation_remove`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1676)
-- [`db\document\mongoc_bulk_operation_remove_many_with_opts`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1677)
-- [`db\document\mongoc_bulk_operation_remove_one`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1678)
-- [`db\document\mongoc_bulk_operation_remove_one_with_opts`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1679)
-- [`db\document\mongoc_bulk_operation_replace_one`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1680)
-- [`db\document\mongoc_bulk_operation_replace_one_with_opts`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1681)
-- [`db\document\mongoc_bulk_operation_set_bypass_document_validation`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1682)
-- [`db\document\mongoc_bulk_operation_set_client`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1683)
-- [`db\document\mongoc_bulk_operation_set_client_session`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1684)
-- [`db\document\mongoc_bulk_operation_set_collection`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1685)
-- [`db\document\mongoc_bulk_operation_set_comment`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1686)
-- [`db\document\mongoc_bulk_operation_set_database`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1687)
-- [`db\document\mongoc_bulk_operation_set_let`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1688)
-- [`db\document\mongoc_bulk_operation_set_server_id`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1689)
-- [`db\document\mongoc_bulk_operation_set_write_concern`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1690)
-- [`db\document\mongoc_bulk_operation_update`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1691)
-- [`db\document\mongoc_bulk_operation_update_many_with_opts`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1692)
-- [`db\document\mongoc_bulk_operation_update_one`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1693)
-- [`db\document\mongoc_bulk_operation_update_one_with_opts`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1694)
-- [`db\document\mongoc_bulkwrite_append_deletemany`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1695)
-- [`db\document\mongoc_bulkwrite_append_deleteone`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1696)
-- [`db\document\mongoc_bulkwrite_append_insertone`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1697)
-- [`db\document\mongoc_bulkwrite_append_replaceone`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1698)
-- [`db\document\mongoc_bulkwrite_append_updatemany`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1699)
-- [`db\document\mongoc_bulkwrite_append_updateone`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1700)
-- [`db\document\mongoc_bulkwrite_check_acknowledged`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1701)
-- [`db\document\mongoc_bulkwrite_deletemanyopts_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1702)
-- [`db\document\mongoc_bulkwrite_deletemanyopts_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1703)
-- [`db\document\mongoc_bulkwrite_deletemanyopts_set_collation`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1704)
-- [`db\document\mongoc_bulkwrite_deletemanyopts_set_hint`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1705)
-- [`db\document\mongoc_bulkwrite_deleteoneopts_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1706)
-- [`db\document\mongoc_bulkwrite_deleteoneopts_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1707)
-- [`db\document\mongoc_bulkwrite_deleteoneopts_set_collation`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1708)
-- [`db\document\mongoc_bulkwrite_deleteoneopts_set_hint`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1709)
-- [`db\document\mongoc_bulkwrite_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1710)
-- [`db\document\mongoc_bulkwrite_execute`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1711)
-- [`db\document\mongoc_bulkwrite_insertoneopts_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1712)
-- [`db\document\mongoc_bulkwrite_insertoneopts_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1713)
-- [`db\document\mongoc_bulkwrite_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1714)
-- [`db\document\mongoc_bulkwrite_replaceoneopts_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1715)
-- [`db\document\mongoc_bulkwrite_replaceoneopts_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1716)
-- [`db\document\mongoc_bulkwrite_replaceoneopts_set_collation`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1717)
-- [`db\document\mongoc_bulkwrite_replaceoneopts_set_hint`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1718)
-- [`db\document\mongoc_bulkwrite_replaceoneopts_set_sort`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1719)
-- [`db\document\mongoc_bulkwrite_replaceoneopts_set_upsert`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1720)
-- [`db\document\mongoc_bulkwrite_serverid`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1721)
-- [`db\document\mongoc_bulkwrite_set_client`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1722)
-- [`db\document\mongoc_bulkwrite_set_session`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1723)
-- [`db\document\mongoc_bulkwrite_updatemanyopts_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1724)
-- [`db\document\mongoc_bulkwrite_updatemanyopts_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1725)
-- [`db\document\mongoc_bulkwrite_updatemanyopts_set_arrayfilters`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1726)
-- [`db\document\mongoc_bulkwrite_updatemanyopts_set_collation`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1727)
-- [`db\document\mongoc_bulkwrite_updatemanyopts_set_hint`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1728)
-- [`db\document\mongoc_bulkwrite_updatemanyopts_set_upsert`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1729)
-- [`db\document\mongoc_bulkwrite_updateoneopts_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1730)
-- [`db\document\mongoc_bulkwrite_updateoneopts_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1731)
-- [`db\document\mongoc_bulkwrite_updateoneopts_set_arrayfilters`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1732)
-- [`db\document\mongoc_bulkwrite_updateoneopts_set_collation`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1733)
-- [`db\document\mongoc_bulkwrite_updateoneopts_set_hint`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1734)
-- [`db\document\mongoc_bulkwrite_updateoneopts_set_sort`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1735)
-- [`db\document\mongoc_bulkwrite_updateoneopts_set_upsert`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1736)
-- [`db\document\mongoc_bulkwriteexception_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1737)
-- [`db\document\mongoc_bulkwriteopts_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1742)
-- [`db\document\mongoc_bulkwriteopts_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1743)
-- [`db\document\mongoc_bulkwriteopts_set_bypassdocumentvalidation`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1744)
-- [`db\document\mongoc_bulkwriteopts_set_comment`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1745)
-- [`db\document\mongoc_bulkwriteopts_set_extra`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1746)
-- [`db\document\mongoc_bulkwriteopts_set_let`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1747)
-- [`db\document\mongoc_bulkwriteopts_set_ordered`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1748)
-- [`db\document\mongoc_bulkwriteopts_set_serverid`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1749)
-- [`db\document\mongoc_bulkwriteopts_set_verboseresults`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1750)
-- [`db\document\mongoc_bulkwriteopts_set_writeconcern`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1751)
-- [`db\document\mongoc_bulkwriteresult_deletedcount`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1752)
-- [`db\document\mongoc_bulkwriteresult_deleteresults`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1753)
-- [`db\document\mongoc_bulkwriteresult_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1754)
-- [`db\document\mongoc_bulkwriteresult_insertedcount`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1755)
-- [`db\document\mongoc_bulkwriteresult_insertresults`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1756)
-- [`db\document\mongoc_bulkwriteresult_matchedcount`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1757)
-- [`db\document\mongoc_bulkwriteresult_modifiedcount`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1758)
-- [`db\document\mongoc_bulkwriteresult_serverid`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1759)
-- [`db\document\mongoc_bulkwriteresult_updateresults`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1760)
-- [`db\document\mongoc_bulkwriteresult_upsertedcount`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1761)
-- [`db\document\mongoc_client_bulkwrite_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1769)
-- [`db\document\mongoc_collection_create_bulk_operation_with_opts`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1978)
-- [`db\document\mongoc_collection_find_and_modify`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1988)
-- [`db\document\mongoc_collection_find_and_modify_with_opts`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1989)
-- [`db\document\mongoc_find_and_modify_opts_append`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2100)
-- [`db\document\mongoc_find_and_modify_opts_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2101)
-- [`db\document\mongoc_find_and_modify_opts_get_bypass_document_validation`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2102)
-- [`db\document\mongoc_find_and_modify_opts_get_extra`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2103)
-- [`db\document\mongoc_find_and_modify_opts_get_fields`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2104)
-- [`db\document\mongoc_find_and_modify_opts_get_flags`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2105)
-- [`db\document\mongoc_find_and_modify_opts_get_max_time_ms`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2106)
-- [`db\document\mongoc_find_and_modify_opts_get_sort`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2107)
-- [`db\document\mongoc_find_and_modify_opts_get_update`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2108)
-- [`db\document\mongoc_find_and_modify_opts_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2109)
-- [`db\document\mongoc_find_and_modify_opts_set_bypass_document_validation`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2110)
-- [`db\document\mongoc_find_and_modify_opts_set_fields`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2111)
-- [`db\document\mongoc_find_and_modify_opts_set_flags`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2112)
-- [`db\document\mongoc_find_and_modify_opts_set_max_time_ms`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2113)
-- [`db\document\mongoc_find_and_modify_opts_set_sort`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2114)
-- [`db\document\mongoc_find_and_modify_opts_set_update`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2115)
+Пакет сначала наполняют моделями вставки, обновления или удаления, затем выполняют. Параметры пакета задают порядок обработки, а результат хранит счётчики и ошибки отдельных действий.
+
+### Модели вставки
+
+- `db\document\mongoc_bulk_operation_insert`
+- `db\document\mongoc_bulk_operation_insert_with_opts`
+- `db\document\mongoc_bulkwrite_append_insertone`
+- `db\document\mongoc_bulkwrite_insertoneopts_destroy`
+- `db\document\mongoc_bulkwrite_insertoneopts_new`
+- `db\document\mongoc_bulkwriteresult_insertedcount`
+- `db\document\mongoc_bulkwriteresult_insertresults`
+
+### Модели обновления и замены
+
+- `db\document\mongoc_bulk_operation_replace_one`
+- `db\document\mongoc_bulk_operation_replace_one_with_opts`
+- `db\document\mongoc_bulk_operation_update`
+- `db\document\mongoc_bulk_operation_update_many_with_opts`
+- `db\document\mongoc_bulk_operation_update_one`
+- `db\document\mongoc_bulk_operation_update_one_with_opts`
+- `db\document\mongoc_bulkwrite_append_replaceone`
+- `db\document\mongoc_bulkwrite_append_updatemany`
+- `db\document\mongoc_bulkwrite_append_updateone`
+- `db\document\mongoc_bulkwrite_replaceoneopts_destroy`
+- `db\document\mongoc_bulkwrite_replaceoneopts_new`
+- `db\document\mongoc_bulkwrite_replaceoneopts_set_collation`
+- `db\document\mongoc_bulkwrite_replaceoneopts_set_hint`
+- `db\document\mongoc_bulkwrite_replaceoneopts_set_sort`
+- `db\document\mongoc_bulkwrite_replaceoneopts_set_upsert`
+- `db\document\mongoc_bulkwrite_updatemanyopts_destroy`
+- `db\document\mongoc_bulkwrite_updatemanyopts_new`
+- `db\document\mongoc_bulkwrite_updatemanyopts_set_arrayfilters`
+- `db\document\mongoc_bulkwrite_updatemanyopts_set_collation`
+- `db\document\mongoc_bulkwrite_updatemanyopts_set_hint`
+- `db\document\mongoc_bulkwrite_updatemanyopts_set_upsert`
+- `db\document\mongoc_bulkwrite_updateoneopts_destroy`
+- `db\document\mongoc_bulkwrite_updateoneopts_new`
+- `db\document\mongoc_bulkwrite_updateoneopts_set_arrayfilters`
+- `db\document\mongoc_bulkwrite_updateoneopts_set_collation`
+- `db\document\mongoc_bulkwrite_updateoneopts_set_hint`
+- `db\document\mongoc_bulkwrite_updateoneopts_set_sort`
+- `db\document\mongoc_bulkwrite_updateoneopts_set_upsert`
+- `db\document\mongoc_bulkwriteresult_updateresults`
+- `db\document\mongoc_collection_find_and_modify`
+- `db\document\mongoc_collection_find_and_modify_with_opts`
+- `db\document\mongoc_find_and_modify_opts_append`
+- `db\document\mongoc_find_and_modify_opts_destroy`
+- `db\document\mongoc_find_and_modify_opts_get_bypass_document_validation`
+- `db\document\mongoc_find_and_modify_opts_get_extra`
+- `db\document\mongoc_find_and_modify_opts_get_fields`
+- `db\document\mongoc_find_and_modify_opts_get_flags`
+- `db\document\mongoc_find_and_modify_opts_get_max_time_ms`
+- `db\document\mongoc_find_and_modify_opts_get_sort`
+- `db\document\mongoc_find_and_modify_opts_get_update`
+- `db\document\mongoc_find_and_modify_opts_new`
+- `db\document\mongoc_find_and_modify_opts_set_bypass_document_validation`
+- `db\document\mongoc_find_and_modify_opts_set_fields`
+- `db\document\mongoc_find_and_modify_opts_set_flags`
+- `db\document\mongoc_find_and_modify_opts_set_max_time_ms`
+- `db\document\mongoc_find_and_modify_opts_set_sort`
+- `db\document\mongoc_find_and_modify_opts_set_update`
+
+### Модели удаления
+
+- `db\document\mongoc_bulk_operation_remove`
+- `db\document\mongoc_bulk_operation_remove_many_with_opts`
+- `db\document\mongoc_bulk_operation_remove_one`
+- `db\document\mongoc_bulk_operation_remove_one_with_opts`
+- `db\document\mongoc_bulkwrite_append_deletemany`
+- `db\document\mongoc_bulkwrite_append_deleteone`
+- `db\document\mongoc_bulkwrite_deletemanyopts_destroy`
+- `db\document\mongoc_bulkwrite_deletemanyopts_new`
+- `db\document\mongoc_bulkwrite_deletemanyopts_set_collation`
+- `db\document\mongoc_bulkwrite_deletemanyopts_set_hint`
+- `db\document\mongoc_bulkwrite_deleteoneopts_destroy`
+- `db\document\mongoc_bulkwrite_deleteoneopts_new`
+- `db\document\mongoc_bulkwrite_deleteoneopts_set_collation`
+- `db\document\mongoc_bulkwrite_deleteoneopts_set_hint`
+- `db\document\mongoc_bulkwriteresult_deletedcount`
+- `db\document\mongoc_bulkwriteresult_deleteresults`
+
+### Выполнение и результат пакета
+
+- `db\document\mongoc_bulk_operation_execute`
+- `db\document\mongoc_bulkwrite_execute`
+- `db\document\mongoc_bulkwriteexception_destroy`
+- `db\document\mongoc_bulkwriteopts_set_verboseresults`
+- `db\document\mongoc_bulkwriteresult_destroy`
+- `db\document\mongoc_bulkwriteresult_matchedcount`
+- `db\document\mongoc_bulkwriteresult_modifiedcount`
+- `db\document\mongoc_bulkwriteresult_serverid`
+- `db\document\mongoc_bulkwriteresult_upsertedcount`
+
+### Настройки и время жизни пакета
+
+- `db\document\mongoc_bulk_operation_destroy`
+- `db\document\mongoc_bulk_operation_get_bypass_document_validation`
+- `db\document\mongoc_bulk_operation_get_collection`
+- `db\document\mongoc_bulk_operation_get_comment`
+- `db\document\mongoc_bulk_operation_get_database`
+- `db\document\mongoc_bulk_operation_get_let`
+- `db\document\mongoc_bulk_operation_get_server_id`
+- `db\document\mongoc_bulk_operation_get_write_concern`
+- `db\document\mongoc_bulk_operation_new`
+- `db\document\mongoc_bulk_operation_set_bypass_document_validation`
+- `db\document\mongoc_bulk_operation_set_client`
+- `db\document\mongoc_bulk_operation_set_client_session`
+- `db\document\mongoc_bulk_operation_set_collection`
+- `db\document\mongoc_bulk_operation_set_comment`
+- `db\document\mongoc_bulk_operation_set_database`
+- `db\document\mongoc_bulk_operation_set_let`
+- `db\document\mongoc_bulk_operation_set_server_id`
+- `db\document\mongoc_bulk_operation_set_write_concern`
+- `db\document\mongoc_bulkwrite_check_acknowledged`
+- `db\document\mongoc_bulkwrite_destroy`
+- `db\document\mongoc_bulkwrite_new`
+- `db\document\mongoc_bulkwrite_serverid`
+- `db\document\mongoc_bulkwrite_set_client`
+- `db\document\mongoc_bulkwrite_set_session`
+- `db\document\mongoc_bulkwriteopts_destroy`
+- `db\document\mongoc_bulkwriteopts_new`
+- `db\document\mongoc_bulkwriteopts_set_bypassdocumentvalidation`
+- `db\document\mongoc_bulkwriteopts_set_comment`
+- `db\document\mongoc_bulkwriteopts_set_extra`
+- `db\document\mongoc_bulkwriteopts_set_let`
+- `db\document\mongoc_bulkwriteopts_set_ordered`
+- `db\document\mongoc_bulkwriteopts_set_serverid`
+- `db\document\mongoc_bulkwriteopts_set_writeconcern`
+- `db\document\mongoc_client_bulkwrite_new`
+- `db\document\mongoc_collection_create_bulk_operation_with_opts`
 
 [Все группы операторов](../operators.ru.md) · [Документные базы данных](db-document.ru.md)

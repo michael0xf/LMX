@@ -6,209 +6,228 @@
 
 Группа: `document\hdf5`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/scientific_formats_hdf5.lm3) | [Каталог](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx) |
+| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/scientific_formats_hdf5.lm3) | Чтение и запись иерархических наборов данных, многомерных массивов и метаданных. |
 
 <a id="purpose-groups-links"></a>
 ## Группы, ссылки и объекты
 
-- [`document\hdf5\H5Gclose`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L733) — Освободить ресурсы группы, открытой через H5Gcreate или H5Gopen.
-- [`document\hdf5\H5Gclose_async`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L734)
-- [`document\hdf5\H5Gcreate1`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L737)
-- [`document\hdf5\H5Gcreate2`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L738) — Создать группу в файле.
-- [`document\hdf5\H5Gcreate_anon`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L739)
-- [`document\hdf5\H5Gcreate_async`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L740)
-- [`document\hdf5\H5Gflush`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L742) — Немедленно записать буферы группы на диск, сохранив данные в cache.
-- [`document\hdf5\H5Gget_comment`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L743)
-- [`document\hdf5\H5Gget_create_plist`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L744) — Получить список свойств создания группы group_id.
-- [`document\hdf5\H5Gget_info`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L745) — Получить сведения о группе в области loc_id.
-- [`document\hdf5\H5Gget_info_async`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L746)
-- [`document\hdf5\H5Gget_info_by_idx`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L748) — Получить сведения о группе, выбранной по позиции в индексе.
-- [`document\hdf5\H5Gget_info_by_idx_async`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L749)
-- [`document\hdf5\H5Gget_info_by_name`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L751) — Получить сведения о группе name в области loc_id.
-- [`document\hdf5\H5Gget_info_by_name_async`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L752)
-- [`document\hdf5\H5Gget_linkval`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L754)
-- [`document\hdf5\H5Gget_num_objs`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L755)
-- [`document\hdf5\H5Gget_objinfo`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L756)
-- [`document\hdf5\H5Gget_objname_by_idx`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L757)
-- [`document\hdf5\H5Gget_objtype_by_idx`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L758)
-- [`document\hdf5\H5Giterate`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L759)
-- [`document\hdf5\H5Glink`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L760)
-- [`document\hdf5\H5Glink2`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L761)
-- [`document\hdf5\H5Gmove`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L762)
-- [`document\hdf5\H5Gmove2`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L763)
-- [`document\hdf5\H5Gopen1`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L765)
-- [`document\hdf5\H5Gopen2`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L766) — Открыть существующую группу name в области loc_id.
-- [`document\hdf5\H5Gopen_async`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L767)
-- [`document\hdf5\H5Grefresh`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L769) — Очистить буферы группы и сразу загрузить обновлённые данные с диска.
-- [`document\hdf5\H5Gset_comment`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L770)
-- [`document\hdf5\H5Gunlink`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L771)
-- [`document\hdf5\H5LDget_dset_dims`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L812) — Получить текущие размеры набора did в cur_dims.
-- [`document\hdf5\H5LDget_dset_elmts`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L813) — Получить выбранные данные из набора.
-- [`document\hdf5\H5LDget_dset_type_size`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L814) — Получить размер типа данных набора did.
-- [`document\hdf5\H5LTdtype_to_text`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L815) — Создать текстовое описание типа данных HDF5.
-- [`document\hdf5\H5LTfind_attribute`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L816) — Проверить наличие атрибута name у объекта loc_id.
-- [`document\hdf5\H5LTfind_dataset`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L817) — Проверить наличие набора name в группе loc_id.
-- [`document\hdf5\H5LTget_attribute`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L818) — Прочитать атрибут attr_name в представлении типа mem_type_id.
-- [`document\hdf5\H5LTget_attribute_char`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L819) — Прочитать атрибут attr_name объекта obj_name как char.
-- [`document\hdf5\H5LTget_attribute_double`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L820) — Прочитать атрибут attr_name объекта obj_name как double.
-- [`document\hdf5\H5LTget_attribute_float`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L821) — Прочитать атрибут attr_name объекта obj_name как float.
-- [`document\hdf5\H5LTget_attribute_info`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L822) — Получить сведения об атрибуте attr_name объекта obj_name.
-- [`document\hdf5\H5LTget_attribute_int`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L823) — Прочитать атрибут attr_name объекта obj_name как int.
-- [`document\hdf5\H5LTget_attribute_long`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L824) — Прочитать атрибут attr_name объекта obj_name как long.
-- [`document\hdf5\H5LTget_attribute_long_long`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L825) — Прочитать атрибут объекта, заданного loc_id и obj_name, как long long.
-- [`document\hdf5\H5LTget_attribute_ndims`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L826) — Получить число измерений атрибута attr_name объекта obj_name.
-- [`document\hdf5\H5LTget_attribute_short`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L827) — Прочитать атрибут attr_name объекта obj_name как short.
-- [`document\hdf5\H5LTget_attribute_string`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L828) — Прочитать строковый атрибут attr_name объекта obj_name.
-- [`document\hdf5\H5LTget_attribute_uchar`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L829) — Прочитать атрибут attr_name объекта obj_name как unsigned char.
-- [`document\hdf5\H5LTget_attribute_uint`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L830) — Прочитать атрибут attr_name объекта obj_name как unsigned int.
-- [`document\hdf5\H5LTget_attribute_ullong`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L831) — Прочитать атрибут attr_name объекта obj_name как `unsigned long long`.
-- [`document\hdf5\H5LTget_attribute_ulong`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L832) — Прочитать атрибут attr_name объекта obj_name как unsigned long.
-- [`document\hdf5\H5LTget_attribute_ushort`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L833) — Прочитать атрибут attr_name объекта obj_name как unsigned short.
-- [`document\hdf5\H5LTget_dataset_info`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L834) — Получить сведения о наборе dset_name объекта loc_id.
-- [`document\hdf5\H5LTget_dataset_ndims`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L835) — Получить число измерений набора dset_name объекта loc_id.
-- [`document\hdf5\H5LTmake_dataset`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L836) — Создать и записать набор dset_name у объекта loc_id.
-- [`document\hdf5\H5LTmake_dataset_char`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L837) — Создать и записать набор char с именем dset_name у объекта loc_id.
-- [`document\hdf5\H5LTmake_dataset_double`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L838) — Создать и записать набор double с именем dset_name у объекта loc_id.
-- [`document\hdf5\H5LTmake_dataset_float`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L839) — Создать и записать набор float с именем dset_name у объекта loc_id.
-- [`document\hdf5\H5LTmake_dataset_int`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L840) — Создать и записать набор int с именем dset_name у объекта loc_id.
-- [`document\hdf5\H5LTmake_dataset_long`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L841) — Создать и записать набор long с именем dset_name у объекта loc_id.
-- [`document\hdf5\H5LTmake_dataset_short`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L842) — Создать и записать набор short с именем dset_name у объекта loc_id.
-- [`document\hdf5\H5LTmake_dataset_string`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L843) — Создать и записать строковый набор dset_name у объекта loc_id.
-- [`document\hdf5\H5LTopen_file_image`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L844) — Открыть образ файла HDF5 в памяти по адресу buf_ptr размером buf_size.
-- [`document\hdf5\H5LTpath_valid`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L845) — Проверить действительность пути path относительно объекта loc_id.
-- [`document\hdf5\H5LTread_dataset`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L846) — Прочитать набор dset_name объекта loc_id.
-- [`document\hdf5\H5LTread_dataset_char`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L847) — Прочитать набор dset_name объекта loc_id как char.
-- [`document\hdf5\H5LTread_dataset_double`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L848) — Прочитать набор dset_name объекта loc_id как double.
-- [`document\hdf5\H5LTread_dataset_float`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L849) — Прочитать набор dset_name объекта loc_id как float.
-- [`document\hdf5\H5LTread_dataset_int`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L850) — Прочитать набор dset_name объекта loc_id как int.
-- [`document\hdf5\H5LTread_dataset_long`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L851) — Прочитать набор dset_name объекта loc_id как long.
-- [`document\hdf5\H5LTread_dataset_short`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L852) — Прочитать набор dset_name объекта loc_id как short.
-- [`document\hdf5\H5LTread_dataset_string`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L853) — Прочитать строковый набор dset_name объекта loc_id.
-- [`document\hdf5\H5LTset_attribute_char`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L854) — Создать и записать атрибут char с именем attr_name у объекта obj_name.
-- [`document\hdf5\H5LTset_attribute_double`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L855) — Создать и записать атрибут double с именем attr_name у объекта obj_name.
-- [`document\hdf5\H5LTset_attribute_float`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L856) — Создать и записать атрибут float с именем attr_name у объекта obj_name.
-- [`document\hdf5\H5LTset_attribute_int`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L857) — Создать и записать атрибут int с именем attr_name у объекта obj_name.
-- [`document\hdf5\H5LTset_attribute_long`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L858) — Создать и записать атрибут long с именем attr_name у объекта obj_name.
-- [`document\hdf5\H5LTset_attribute_long_long`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L859) — Создать и записать атрибут long long с именем attr_name у объекта obj_name.
-- [`document\hdf5\H5LTset_attribute_short`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L860) — Создать и записать атрибут short с именем attr_name у объекта obj_name.
-- [`document\hdf5\H5LTset_attribute_string`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L861) — Создать и записать строковый атрибут attr_name у объекта obj_name.
-- [`document\hdf5\H5LTset_attribute_uchar`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L862) — Создать и записать атрибут unsigned char с именем attr_name у объекта obj_name.
-- [`document\hdf5\H5LTset_attribute_uint`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L863) — Создать и записать атрибут unsigned int с именем attr_name у объекта obj_name.
-- [`document\hdf5\H5LTset_attribute_ullong`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L864) — Создать и записать атрибут `unsigned long long` с именем attr_name у объекта obj_name.
-- [`document\hdf5\H5LTset_attribute_ulong`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L865) — Создать и записать атрибут unsigned long с именем attr_name у объекта obj_name.
-- [`document\hdf5\H5LTset_attribute_ushort`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L866) — Создать и записать атрибут unsigned short с именем attr_name у объекта obj_name.
-- [`document\hdf5\H5LTtext_to_dtype`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L867) — Создать тип данных HDF5 по текстовому описанию.
-- [`document\hdf5\H5Lcopy`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L878) — Скопировать ссылку src_name из области src_loc_id в dst_loc_id.
-- [`document\hdf5\H5Lcreate_external`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L879) — Создать внешнюю ссылку.
-- [`document\hdf5\H5Lcreate_hard`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L880) — Создать жёсткую ссылку на существующий объект файла HDF5.
-- [`document\hdf5\H5Lcreate_hard_async`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L881)
-- [`document\hdf5\H5Lcreate_soft`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L883) — Создать мягкую ссылку на объект файла HDF5.
-- [`document\hdf5\H5Lcreate_soft_async`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L884)
-- [`document\hdf5\H5Lcreate_ud`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L886) — Создать в link_loc_id ссылку link_name пользовательского типа link_type с данными udata.
-- [`document\hdf5\H5Ldelete`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L887) — Удалить ссылку name из области loc_id.
-- [`document\hdf5\H5Ldelete_async`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L888)
-- [`document\hdf5\H5Ldelete_by_idx`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L890) — Удалить n-ю ссылку группы согласно индексу index и порядку order.
-- [`document\hdf5\H5Ldelete_by_idx_async`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L891)
-- [`document\hdf5\H5Lexists`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L893) — Проверить наличие ссылки name в области loc_id.
-- [`document\hdf5\H5Lexists_async`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L894)
-- [`document\hdf5\H5Lget_info1`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L897)
-- [`document\hdf5\H5Lget_info2`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L898) — Получить сведения о ссылке в linfo.
-- [`document\hdf5\H5Lget_info_by_idx1`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L900)
-- [`document\hdf5\H5Lget_info_by_idx2`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L901) — Получить метаданные ссылки группы, выбранной по индексу и порядку обхода.
-- [`document\hdf5\H5Lget_name_by_idx`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L902) — Получить имя n-й ссылки группы по индексу idx_type и порядку order.
-- [`document\hdf5\H5Lget_val`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L903) — Получить значение ссылки name.
-- [`document\hdf5\H5Lget_val_by_idx`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L904) — Получить значение n-й ссылки группы по индексу index и порядку order.
-- [`document\hdf5\H5Lis_registered`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L905) — Проверить, зарегистрирован ли пользовательский класс ссылок.
-- [`document\hdf5\H5Literate1`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L907)
-- [`document\hdf5\H5Literate2`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L908) — Обойти ссылки файла или группы group_id по индексу idx_type, вызывая op для каждой ссылки.
-- [`document\hdf5\H5Literate_async`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L909)
-- [`document\hdf5\H5Literate_by_name1`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L912)
-- [`document\hdf5\H5Literate_by_name2`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L913) — Обойти ссылки группы loc_id и group_name по индексу idx_type, вызывая op для каждой ссылки.
-- [`document\hdf5\H5Lmove`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L914) — Переместить ссылку внутри файла HDF5.
-- [`document\hdf5\H5Lregister`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L915)
-- [`document\hdf5\H5Lunpack_elink_val`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L916) — Декодировать сведения о внешней ссылке из буфера ext_linkval, полученного через H5Lget_val.
-- [`document\hdf5\H5Lunregister`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L917) — Отменить регистрацию пользовательского класса ссылок, запрещая их обход, запросы и перемещение.
-- [`document\hdf5\H5Lvisit1`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L919)
-- [`document\hdf5\H5Lvisit2`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L920)
-- [`document\hdf5\H5Lvisit_by_name1`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L922)
-- [`document\hdf5\H5Lvisit_by_name2`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L923)
-- [`document\hdf5\H5Oare_mdc_flushes_disabled`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L956) — Проверить, запрещена ли запись метаданных объекта из cache в файл.
-- [`document\hdf5\H5Oclose`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L957) — Закрыть группу, набор или именованный тип object_id.
-- [`document\hdf5\H5Oclose_async`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L958)
-- [`document\hdf5\H5Ocopy`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L960) — Скопировать группу, набор или сохранённый тип src_name из src_loc_id в dst_loc_id.
-- [`document\hdf5\H5Ocopy_async`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L961)
-- [`document\hdf5\H5Odecr_refcount`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L963) — Уменьшить счётчик жёстких ссылок на объект.
-- [`document\hdf5\H5Odisable_mdc_flushes`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L964) — Запретить запись метаданных объекта из cache в файл.
-- [`document\hdf5\H5Oenable_mdc_flushes`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L965) — Разрешить запись метаданных объекта из cache в файл.
-- [`document\hdf5\H5Oexists_by_name`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L966) — Проверить, указывает ли ссылка name в loc_id на существующий объект HDF5.
-- [`document\hdf5\H5Oflush`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L967) — Немедленно записать буферы объекта на диск, сохранив данные в cache.
-- [`document\hdf5\H5Oflush_async`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L968)
-- [`document\hdf5\H5Oget_comment`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L970) — Получить комментарий объекта в буфер comment.
-- [`document\hdf5\H5Oget_comment_by_name`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L971) — Получить комментарий именованного объекта в буфер comment.
-- [`document\hdf5\H5Oget_info1`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L973)
-- [`document\hdf5\H5Oget_info2`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L974)
-- [`document\hdf5\H5Oget_info3`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L975) — Получить метаданные объекта loc_id в oinfo.
-- [`document\hdf5\H5Oget_info_by_idx1`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L977)
-- [`document\hdf5\H5Oget_info_by_idx2`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L978)
-- [`document\hdf5\H5Oget_info_by_idx3`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L979) — Получить метаданные объекта, выбранного в группе loc_id и group_name по индексу idx_type, порядку order и позиции n.
-- [`document\hdf5\H5Oget_info_by_name1`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L981)
-- [`document\hdf5\H5Oget_info_by_name2`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L982)
-- [`document\hdf5\H5Oget_info_by_name3`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L983) — Получить метаданные объекта loc_id и name в структуру oinfo типа H5O_info2_t.
-- [`document\hdf5\H5Oget_info_by_name_async`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L984)
-- [`document\hdf5\H5Oget_native_info`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L986) — Получить сведения о файловом представлении объекта loc_id.
-- [`document\hdf5\H5Oget_native_info_by_idx`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L987) — Получить сведения о файловом представлении объекта, выбранного в группе по индексу, порядку и позиции n.
-- [`document\hdf5\H5Oget_native_info_by_name`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L988) — Получить сведения о файловом представлении объекта loc_id и name.
-- [`document\hdf5\H5Oincr_refcount`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L989) — Увеличить счётчик жёстких ссылок на объект.
-- [`document\hdf5\H5Olink`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L990) — Создать жёсткую ссылку new_link_name в new_loc_id на объект object_id.
-- [`document\hdf5\H5Oopen`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L991) — Открыть группу, набор или именованный тип по области loc_id и пути name.
-- [`document\hdf5\H5Oopen_async`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L992)
-- [`document\hdf5\H5Oopen_by_addr`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L994)
-- [`document\hdf5\H5Oopen_by_idx`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L995) — Открыть n-й объект группы loc_id и group_name.
-- [`document\hdf5\H5Oopen_by_idx_async`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L996)
-- [`document\hdf5\H5Oopen_by_token`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L998) — Открыть объект по loc_id и токену token.
-- [`document\hdf5\H5Orefresh`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L999) — Очистить буферы объекта и сразу загрузить обновлённые данные с диска.
-- [`document\hdf5\H5Orefresh_async`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1000)
-- [`document\hdf5\H5Oset_comment`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1002) — Задать комментарий объекта из строки comment.
-- [`document\hdf5\H5Oset_comment_by_name`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1003) — Задать комментарий именованного объекта из строки comment.
-- [`document\hdf5\H5Otoken_cmp`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1004) — Сравнить токены объектов token1 и token2 для файла или группы loc_id.
-- [`document\hdf5\H5Otoken_from_str`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1005) — Восстановить токен объекта из строки token_str для области loc_id.
-- [`document\hdf5\H5Otoken_to_str`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1006) — Сериализовать токен объекта token области loc_id в строку token_str.
-- [`document\hdf5\H5Ovisit1`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1008)
-- [`document\hdf5\H5Ovisit2`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1009)
-- [`document\hdf5\H5Ovisit3`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1010)
-- [`document\hdf5\H5Ovisit_by_name1`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1012)
-- [`document\hdf5\H5Ovisit_by_name2`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1013)
-- [`document\hdf5\H5Ovisit_by_name3`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1014)
-- [`document\hdf5\H5Rcopy`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1324) — Скопировать ссылку из src_ref_ptr в dst_ref_ptr.
-- [`document\hdf5\H5Rcreate`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1325)
-- [`document\hdf5\H5Rcreate_attr`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1326) — Создать ссылку на атрибут attr_name объекта name в области loc_id.
-- [`document\hdf5\H5Rcreate_object`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1327) — Создать ссылку на объект name в области loc_id.
-- [`document\hdf5\H5Rcreate_region`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1328) — Создать ссылку на область space_id внутри объекта name в loc_id.
-- [`document\hdf5\H5Rdereference1`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1330)
-- [`document\hdf5\H5Rdereference2`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1331)
-- [`document\hdf5\H5Rdestroy`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1332)
-- [`document\hdf5\H5Requal`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1333) — Проверить, указывают ли две ссылки на один объект, область или атрибут.
-- [`document\hdf5\H5Rget_attr_name`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1334) — Получить имя атрибута по ссылке ref_ptr.
-- [`document\hdf5\H5Rget_file_name`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1335) — Получить имя файла по ссылке ref_ptr на объект, область или атрибут.
-- [`document\hdf5\H5Rget_name`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1336) — Получить имя объекта по ссылке ref; loc_id задаёт содержащий ссылку файл.
-- [`document\hdf5\H5Rget_obj_name`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1337) — Получить имя объекта по ссылке ref_ptr на объект, область или атрибут.
-- [`document\hdf5\H5Rget_obj_type1`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1339)
-- [`document\hdf5\H5Rget_obj_type2`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1340) — Получить тип объекта, на который указывает ссылка.
-- [`document\hdf5\H5Rget_obj_type3`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1341) — Получить тип объекта, на который указывает ссылка.
-- [`document\hdf5\H5Rget_region`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1342) — Скопировать область данных набора по ссылке ref и восстановить в копии указанную ссылкой выборку.
-- [`document\hdf5\H5Rget_type`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1343) — Получить тип ссылки.
-- [`document\hdf5\H5Ropen_attr`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1344) — Открыть атрибут HDF5 по ссылке.
-- [`document\hdf5\H5Ropen_attr_async`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1345)
-- [`document\hdf5\H5Ropen_object`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1347) — Открыть объект HDF5 по ссылке.
-- [`document\hdf5\H5Ropen_object_async`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1348)
-- [`document\hdf5\H5Ropen_region`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1350) — Скопировать область данных набора по ссылке ref_ptr и восстановить в копии указанную ссылкой выборку.
-- [`document\hdf5\H5Ropen_region_async`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1351)
-- [`document\hdf5\H5garbage_collect`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1649) — Освободить неиспользуемую память средствами сборки мусора HDF5.
-- [`document\hdf5\H5get_free_list_sizes`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1650) — Получить текущие размеры списков свободной памяти разных видов.
-- [`document\hdf5\H5get_libversion`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1651) — Получить основной, дополнительный и выпускной номера версии подключённой HDF5.
-- [`document\hdf5\H5open`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1654) — Инициализировать HDF5.
-- [`document\hdf5\H5resize_memory`](../../docs/core_catalog/catalog/scientific_formats_hdf5.lmx#L1655) — Изменить размер существующего буфера.
+Группы образуют иерархию имён. Link связывает имя с объектом или внешней целью; object-методы получают сведения об общей цели, независимо от конкретного пути к ней.
+
+### Создание и обход групп
+
+- `document\hdf5\H5Gclose` — Освободить ресурсы группы, открытой через H5Gcreate или H5Gopen.
+- `document\hdf5\H5Gclose_async`
+- `document\hdf5\H5Gcreate1`
+- `document\hdf5\H5Gcreate2` — Создать группу в файле.
+- `document\hdf5\H5Gcreate_anon`
+- `document\hdf5\H5Gcreate_async`
+- `document\hdf5\H5Gflush` — Немедленно записать буферы группы на диск, сохранив данные в cache.
+- `document\hdf5\H5Gget_comment`
+- `document\hdf5\H5Gget_create_plist` — Получить список свойств создания группы group_id.
+- `document\hdf5\H5Gget_info` — Получить сведения о группе в области loc_id.
+- `document\hdf5\H5Gget_info_async`
+- `document\hdf5\H5Gget_info_by_idx` — Получить сведения о группе, выбранной по позиции в индексе.
+- `document\hdf5\H5Gget_info_by_idx_async`
+- `document\hdf5\H5Gget_info_by_name` — Получить сведения о группе name в области loc_id.
+- `document\hdf5\H5Gget_info_by_name_async`
+- `document\hdf5\H5Gget_linkval`
+- `document\hdf5\H5Gget_num_objs`
+- `document\hdf5\H5Gget_objinfo`
+- `document\hdf5\H5Gget_objname_by_idx`
+- `document\hdf5\H5Gget_objtype_by_idx`
+- `document\hdf5\H5Giterate`
+- `document\hdf5\H5Glink`
+- `document\hdf5\H5Glink2`
+- `document\hdf5\H5Gmove`
+- `document\hdf5\H5Gmove2`
+- `document\hdf5\H5Gopen1`
+- `document\hdf5\H5Gopen2` — Открыть существующую группу name в области loc_id.
+- `document\hdf5\H5Gopen_async`
+- `document\hdf5\H5Grefresh` — Очистить буферы группы и сразу загрузить обновлённые данные с диска.
+- `document\hdf5\H5Gset_comment`
+- `document\hdf5\H5Gunlink`
+- `document\hdf5\H5garbage_collect` — Освободить неиспользуемую память средствами сборки мусора HDF5.
+- `document\hdf5\H5get_free_list_sizes` — Получить текущие размеры списков свободной памяти разных видов.
+- `document\hdf5\H5get_libversion` — Получить основной, дополнительный и выпускной номера версии подключённой HDF5.
+
+### Имена и связи
+
+- `document\hdf5\H5LDget_dset_dims` — Получить текущие размеры набора did в cur_dims.
+- `document\hdf5\H5LDget_dset_elmts` — Получить выбранные данные из набора.
+- `document\hdf5\H5LDget_dset_type_size` — Получить размер типа данных набора did.
+- `document\hdf5\H5Lcopy` — Скопировать ссылку src_name из области src_loc_id в dst_loc_id.
+- `document\hdf5\H5Lcreate_external` — Создать внешнюю ссылку.
+- `document\hdf5\H5Lcreate_hard` — Создать жёсткую ссылку на существующий объект файла HDF5.
+- `document\hdf5\H5Lcreate_hard_async`
+- `document\hdf5\H5Lcreate_soft` — Создать мягкую ссылку на объект файла HDF5.
+- `document\hdf5\H5Lcreate_soft_async`
+- `document\hdf5\H5Lcreate_ud` — Создать в link_loc_id ссылку link_name пользовательского типа link_type с данными udata.
+- `document\hdf5\H5Ldelete` — Удалить ссылку name из области loc_id.
+- `document\hdf5\H5Ldelete_async`
+- `document\hdf5\H5Ldelete_by_idx` — Удалить n-ю ссылку группы согласно индексу index и порядку order.
+- `document\hdf5\H5Ldelete_by_idx_async`
+- `document\hdf5\H5Lexists` — Проверить наличие ссылки name в области loc_id.
+- `document\hdf5\H5Lexists_async`
+- `document\hdf5\H5Lget_info1`
+- `document\hdf5\H5Lget_info2` — Получить сведения о ссылке в linfo.
+- `document\hdf5\H5Lget_info_by_idx1`
+- `document\hdf5\H5Lget_info_by_idx2` — Получить метаданные ссылки группы, выбранной по индексу и порядку обхода.
+- `document\hdf5\H5Lget_name_by_idx` — Получить имя n-й ссылки группы по индексу idx_type и порядку order.
+- `document\hdf5\H5Lget_val` — Получить значение ссылки name.
+- `document\hdf5\H5Lget_val_by_idx` — Получить значение n-й ссылки группы по индексу index и порядку order.
+- `document\hdf5\H5Lis_registered` — Проверить, зарегистрирован ли пользовательский класс ссылок.
+- `document\hdf5\H5Literate1`
+- `document\hdf5\H5Literate2` — Обойти ссылки файла или группы group_id по индексу idx_type, вызывая op для каждой ссылки.
+- `document\hdf5\H5Literate_async`
+- `document\hdf5\H5Literate_by_name1`
+- `document\hdf5\H5Literate_by_name2` — Обойти ссылки группы loc_id и group_name по индексу idx_type, вызывая op для каждой ссылки.
+- `document\hdf5\H5Lmove` — Переместить ссылку внутри файла HDF5.
+- `document\hdf5\H5Lregister`
+- `document\hdf5\H5Lunpack_elink_val` — Декодировать сведения о внешней ссылке из буфера ext_linkval, полученного через H5Lget_val.
+- `document\hdf5\H5Lunregister` — Отменить регистрацию пользовательского класса ссылок, запрещая их обход, запросы и перемещение.
+- `document\hdf5\H5Lvisit1`
+- `document\hdf5\H5Lvisit2`
+- `document\hdf5\H5Lvisit_by_name1`
+- `document\hdf5\H5Lvisit_by_name2`
+
+### Сведения и операции над объектами
+
+- `document\hdf5\H5Oare_mdc_flushes_disabled` — Проверить, запрещена ли запись метаданных объекта из cache в файл.
+- `document\hdf5\H5Oclose` — Закрыть группу, набор или именованный тип object_id.
+- `document\hdf5\H5Oclose_async`
+- `document\hdf5\H5Ocopy` — Скопировать группу, набор или сохранённый тип src_name из src_loc_id в dst_loc_id.
+- `document\hdf5\H5Ocopy_async`
+- `document\hdf5\H5Odecr_refcount` — Уменьшить счётчик жёстких ссылок на объект.
+- `document\hdf5\H5Odisable_mdc_flushes` — Запретить запись метаданных объекта из cache в файл.
+- `document\hdf5\H5Oenable_mdc_flushes` — Разрешить запись метаданных объекта из cache в файл.
+- `document\hdf5\H5Oexists_by_name` — Проверить, указывает ли ссылка name в loc_id на существующий объект HDF5.
+- `document\hdf5\H5Oflush` — Немедленно записать буферы объекта на диск, сохранив данные в cache.
+- `document\hdf5\H5Oflush_async`
+- `document\hdf5\H5Oget_comment` — Получить комментарий объекта в буфер comment.
+- `document\hdf5\H5Oget_comment_by_name` — Получить комментарий именованного объекта в буфер comment.
+- `document\hdf5\H5Oget_info1`
+- `document\hdf5\H5Oget_info2`
+- `document\hdf5\H5Oget_info3` — Получить метаданные объекта loc_id в oinfo.
+- `document\hdf5\H5Oget_info_by_idx1`
+- `document\hdf5\H5Oget_info_by_idx2`
+- `document\hdf5\H5Oget_info_by_idx3` — Получить метаданные объекта, выбранного в группе loc_id и group_name по индексу idx_type, порядку order и позиции n.
+- `document\hdf5\H5Oget_info_by_name1`
+- `document\hdf5\H5Oget_info_by_name2`
+- `document\hdf5\H5Oget_info_by_name3` — Получить метаданные объекта loc_id и name в структуру oinfo типа H5O_info2_t.
+- `document\hdf5\H5Oget_info_by_name_async`
+- `document\hdf5\H5Oget_native_info` — Получить сведения о файловом представлении объекта loc_id.
+- `document\hdf5\H5Oget_native_info_by_idx` — Получить сведения о файловом представлении объекта, выбранного в группе по индексу, порядку и позиции n.
+- `document\hdf5\H5Oget_native_info_by_name` — Получить сведения о файловом представлении объекта loc_id и name.
+- `document\hdf5\H5Oincr_refcount` — Увеличить счётчик жёстких ссылок на объект.
+- `document\hdf5\H5Olink` — Создать жёсткую ссылку new_link_name в new_loc_id на объект object_id.
+- `document\hdf5\H5Oopen` — Открыть группу, набор или именованный тип по области loc_id и пути name.
+- `document\hdf5\H5Oopen_async`
+- `document\hdf5\H5Oopen_by_addr`
+- `document\hdf5\H5Oopen_by_idx` — Открыть n-й объект группы loc_id и group_name.
+- `document\hdf5\H5Oopen_by_idx_async`
+- `document\hdf5\H5Oopen_by_token` — Открыть объект по loc_id и токену token.
+- `document\hdf5\H5Orefresh` — Очистить буферы объекта и сразу загрузить обновлённые данные с диска.
+- `document\hdf5\H5Orefresh_async`
+- `document\hdf5\H5Oset_comment` — Задать комментарий объекта из строки comment.
+- `document\hdf5\H5Oset_comment_by_name` — Задать комментарий именованного объекта из строки comment.
+- `document\hdf5\H5Otoken_cmp` — Сравнить токены объектов token1 и token2 для файла или группы loc_id.
+- `document\hdf5\H5Otoken_from_str` — Восстановить токен объекта из строки token_str для области loc_id.
+- `document\hdf5\H5Otoken_to_str` — Сериализовать токен объекта token области loc_id в строку token_str.
+- `document\hdf5\H5Ovisit1`
+- `document\hdf5\H5Ovisit2`
+- `document\hdf5\H5Ovisit3`
+- `document\hdf5\H5Ovisit_by_name1`
+- `document\hdf5\H5Ovisit_by_name2`
+- `document\hdf5\H5Ovisit_by_name3`
+- `document\hdf5\H5open` — Инициализировать HDF5.
+
+### Короткие операции с атрибутами
+
+- `document\hdf5\H5LTfind_attribute` — Проверить наличие атрибута name у объекта loc_id.
+- `document\hdf5\H5LTget_attribute` — Прочитать атрибут attr_name в представлении типа mem_type_id.
+- `document\hdf5\H5LTget_attribute_char` — Прочитать атрибут attr_name объекта obj_name как char.
+- `document\hdf5\H5LTget_attribute_double` — Прочитать атрибут attr_name объекта obj_name как double.
+- `document\hdf5\H5LTget_attribute_float` — Прочитать атрибут attr_name объекта obj_name как float.
+- `document\hdf5\H5LTget_attribute_info` — Получить сведения об атрибуте attr_name объекта obj_name.
+- `document\hdf5\H5LTget_attribute_int` — Прочитать атрибут attr_name объекта obj_name как int.
+- `document\hdf5\H5LTget_attribute_long` — Прочитать атрибут attr_name объекта obj_name как long.
+- `document\hdf5\H5LTget_attribute_long_long` — Прочитать атрибут объекта, заданного loc_id и obj_name, как long long.
+- `document\hdf5\H5LTget_attribute_ndims` — Получить число измерений атрибута attr_name объекта obj_name.
+- `document\hdf5\H5LTget_attribute_short` — Прочитать атрибут attr_name объекта obj_name как short.
+- `document\hdf5\H5LTget_attribute_string` — Прочитать строковый атрибут attr_name объекта obj_name.
+- `document\hdf5\H5LTget_attribute_uchar` — Прочитать атрибут attr_name объекта obj_name как unsigned char.
+- `document\hdf5\H5LTget_attribute_uint` — Прочитать атрибут attr_name объекта obj_name как unsigned int.
+- `document\hdf5\H5LTget_attribute_ullong` — Прочитать атрибут attr_name объекта obj_name как `unsigned long long`.
+- `document\hdf5\H5LTget_attribute_ulong` — Прочитать атрибут attr_name объекта obj_name как unsigned long.
+- `document\hdf5\H5LTget_attribute_ushort` — Прочитать атрибут attr_name объекта obj_name как unsigned short.
+- `document\hdf5\H5LTset_attribute_char` — Создать и записать атрибут char с именем attr_name у объекта obj_name.
+- `document\hdf5\H5LTset_attribute_double` — Создать и записать атрибут double с именем attr_name у объекта obj_name.
+- `document\hdf5\H5LTset_attribute_float` — Создать и записать атрибут float с именем attr_name у объекта obj_name.
+- `document\hdf5\H5LTset_attribute_int` — Создать и записать атрибут int с именем attr_name у объекта obj_name.
+- `document\hdf5\H5LTset_attribute_long` — Создать и записать атрибут long с именем attr_name у объекта obj_name.
+- `document\hdf5\H5LTset_attribute_long_long` — Создать и записать атрибут long long с именем attr_name у объекта obj_name.
+- `document\hdf5\H5LTset_attribute_short` — Создать и записать атрибут short с именем attr_name у объекта obj_name.
+- `document\hdf5\H5LTset_attribute_string` — Создать и записать строковый атрибут attr_name у объекта obj_name.
+- `document\hdf5\H5LTset_attribute_uchar` — Создать и записать атрибут unsigned char с именем attr_name у объекта obj_name.
+- `document\hdf5\H5LTset_attribute_uint` — Создать и записать атрибут unsigned int с именем attr_name у объекта obj_name.
+- `document\hdf5\H5LTset_attribute_ullong` — Создать и записать атрибут `unsigned long long` с именем attr_name у объекта obj_name.
+- `document\hdf5\H5LTset_attribute_ulong` — Создать и записать атрибут unsigned long с именем attr_name у объекта obj_name.
+- `document\hdf5\H5LTset_attribute_ushort` — Создать и записать атрибут unsigned short с именем attr_name у объекта obj_name.
+
+### Ссылки на объекты и области
+
+- `document\hdf5\H5Rcopy` — Скопировать ссылку из src_ref_ptr в dst_ref_ptr.
+- `document\hdf5\H5Rcreate`
+- `document\hdf5\H5Rcreate_attr` — Создать ссылку на атрибут attr_name объекта name в области loc_id.
+- `document\hdf5\H5Rcreate_object` — Создать ссылку на объект name в области loc_id.
+- `document\hdf5\H5Rcreate_region` — Создать ссылку на область space_id внутри объекта name в loc_id.
+- `document\hdf5\H5Rdereference1`
+- `document\hdf5\H5Rdereference2`
+- `document\hdf5\H5Rdestroy`
+- `document\hdf5\H5Requal` — Проверить, указывают ли две ссылки на один объект, область или атрибут.
+- `document\hdf5\H5Rget_attr_name` — Получить имя атрибута по ссылке ref_ptr.
+- `document\hdf5\H5Rget_file_name` — Получить имя файла по ссылке ref_ptr на объект, область или атрибут.
+- `document\hdf5\H5Rget_name` — Получить имя объекта по ссылке ref; loc_id задаёт содержащий ссылку файл.
+- `document\hdf5\H5Rget_obj_name` — Получить имя объекта по ссылке ref_ptr на объект, область или атрибут.
+- `document\hdf5\H5Rget_obj_type1`
+- `document\hdf5\H5Rget_obj_type2` — Получить тип объекта, на который указывает ссылка.
+- `document\hdf5\H5Rget_obj_type3` — Получить тип объекта, на который указывает ссылка.
+- `document\hdf5\H5Rget_region` — Скопировать область данных набора по ссылке ref и восстановить в копии указанную ссылкой выборку.
+- `document\hdf5\H5Rget_type` — Получить тип ссылки.
+- `document\hdf5\H5Ropen_attr` — Открыть атрибут HDF5 по ссылке.
+- `document\hdf5\H5Ropen_attr_async`
+- `document\hdf5\H5Ropen_object` — Открыть объект HDF5 по ссылке.
+- `document\hdf5\H5Ropen_object_async`
+- `document\hdf5\H5Ropen_region` — Скопировать область данных набора по ссылке ref_ptr и восстановить в копии указанную ссылкой выборку.
+- `document\hdf5\H5Ropen_region_async`
+- `document\hdf5\H5resize_memory` — Изменить размер существующего буфера.
+
+### Короткие операции с данными и типами
+
+- `document\hdf5\H5LTdtype_to_text` — Создать текстовое описание типа данных HDF5.
+- `document\hdf5\H5LTfind_dataset` — Проверить наличие набора name в группе loc_id.
+- `document\hdf5\H5LTget_dataset_info` — Получить сведения о наборе dset_name объекта loc_id.
+- `document\hdf5\H5LTget_dataset_ndims` — Получить число измерений набора dset_name объекта loc_id.
+- `document\hdf5\H5LTmake_dataset` — Создать и записать набор dset_name у объекта loc_id.
+- `document\hdf5\H5LTmake_dataset_char` — Создать и записать набор char с именем dset_name у объекта loc_id.
+- `document\hdf5\H5LTmake_dataset_double` — Создать и записать набор double с именем dset_name у объекта loc_id.
+- `document\hdf5\H5LTmake_dataset_float` — Создать и записать набор float с именем dset_name у объекта loc_id.
+- `document\hdf5\H5LTmake_dataset_int` — Создать и записать набор int с именем dset_name у объекта loc_id.
+- `document\hdf5\H5LTmake_dataset_long` — Создать и записать набор long с именем dset_name у объекта loc_id.
+- `document\hdf5\H5LTmake_dataset_short` — Создать и записать набор short с именем dset_name у объекта loc_id.
+- `document\hdf5\H5LTmake_dataset_string` — Создать и записать строковый набор dset_name у объекта loc_id.
+- `document\hdf5\H5LTopen_file_image` — Открыть образ файла HDF5 в памяти по адресу buf_ptr размером buf_size.
+- `document\hdf5\H5LTpath_valid` — Проверить действительность пути path относительно объекта loc_id.
+- `document\hdf5\H5LTread_dataset` — Прочитать набор dset_name объекта loc_id.
+- `document\hdf5\H5LTread_dataset_char` — Прочитать набор dset_name объекта loc_id как char.
+- `document\hdf5\H5LTread_dataset_double` — Прочитать набор dset_name объекта loc_id как double.
+- `document\hdf5\H5LTread_dataset_float` — Прочитать набор dset_name объекта loc_id как float.
+- `document\hdf5\H5LTread_dataset_int` — Прочитать набор dset_name объекта loc_id как int.
+- `document\hdf5\H5LTread_dataset_long` — Прочитать набор dset_name объекта loc_id как long.
+- `document\hdf5\H5LTread_dataset_short` — Прочитать набор dset_name объекта loc_id как short.
+- `document\hdf5\H5LTread_dataset_string` — Прочитать строковый набор dset_name объекта loc_id.
+- `document\hdf5\H5LTtext_to_dtype` — Создать тип данных HDF5 по текстовому описанию.
 
 [Все группы операторов](../operators.ru.md) · [Иерархические научные данные](document-hdf5.ru.md)

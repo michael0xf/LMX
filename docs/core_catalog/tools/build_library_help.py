@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build source-grounded English LMX help, examples and behavioral checks.
+"""Build source-grounded multilingual LMX help, examples and behavioral checks.
 
 This generator does not execute LMX, create native resources, infer an ABI, or
 turn historical C test results into LMX execution evidence.
@@ -19,10 +19,61 @@ REVISION = '2026-11-30'
 PRIMITIVES = {'int', 'unsigned', 'long', 'ulong', 'llong', 'ullong', 'size_t',
               'i8', 'u8', 'i16', 'u16', 'i32', 'u32', 'i64', 'u64',
               'float', 'double', 'short', 'ushort', 'char', 'uchar', 'bool', '_Bool', 'ptrdiff_t'}
+LANGUAGE_TAG = re.compile(r'[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*')
+BRIEF_TEXT_FIELDS = (('title', 'title'), ('summary', 'brief'), ('operation', 'operation'))
 
 
 def quote(value):
     return json.dumps(str(value), ensure_ascii=False)
+
+
+def language_key(language):
+    """A language tag is an LMX key; tags with '-' need an exact identifier."""
+    if not isinstance(language, str) or not LANGUAGE_TAG.fullmatch(language):
+        raise ValueError(f'Invalid help language tag: {language!r}')
+    return '`' + language + '`' if '-' in language else language
+
+
+def translated_brief_fields(topic, language):
+    """Validate a complete translation of the human-readable Brief fields."""
+    translation = topic['brief_translations'][language]
+    expected = {source for _, source in BRIEF_TEXT_FIELDS}
+    if topic.get('upstream_notes'):
+        expected.add('upstream_notes')
+    if topic.get('native_result_note'):
+        expected.add('native_result_note')
+    scope = f'{topic["component"]}: {language}'
+    if not isinstance(translation, dict) or set(translation) != expected:
+        raise ValueError(f'Brief translation fields differ from the source: {scope}')
+    fields = [(name, translation[source]) for name, source in BRIEF_TEXT_FIELDS]
+    if 'upstream_notes' in expected:
+        notes = translation['upstream_notes']
+        if not isinstance(notes, list) or len(notes) != len(topic['upstream_notes']):
+            raise ValueError(f'Brief translation note count differs from the source: {scope}')
+        fields.extend((f'upstreamNote{index:02}', note) for index, note in enumerate(notes))
+    if 'native_result_note' in expected:
+        fields.append(('resultNote', translation['native_result_note']))
+    if any(not isinstance(value, str) or not value.strip() for _, value in fields):
+        raise ValueError(f'Brief translation contains empty or non-text fields: {scope}')
+    return fields
+
+
+def validate_brief_languages(document):
+    default = document['language']
+    languages = document.get('brief_languages', [default])
+    if not isinstance(languages, list) or not languages:
+        raise ValueError('brief_languages must be a nonempty list of language tags')
+    for language in languages:
+        language_key(language)
+    if len({language.casefold() for language in languages}) != len(languages) or default not in languages:
+        raise ValueError('brief_languages must be unique and include the default language')
+    expected = set(languages) - {default}
+    for topic in document['topics']:
+        translations = topic.get('brief_translations', {})
+        if not isinstance(translations, dict) or set(translations) != expected:
+            raise ValueError(f'Brief language coverage differs from brief_languages: {topic["component"]}')
+        for language in translations:
+            translated_brief_fields(topic, language)
 
 
 def slug(value):
@@ -143,7 +194,7 @@ def source_section(topic):
     return lines
 
 
-def help_source(topic):
+def help_source(topic, language='en'):
     component = topic['component']
     key = slug(component)
     root = 'C99Help_' + key
@@ -160,10 +211,10 @@ def help_source(topic):
         raise ValueError(f'Missing independent fixture expectation: {component}')
     examples_path = root + '\\Examples\\usage\\run'
     test_path = root + '\\Tests\\behavior\\check'
-    lines = ['# English help DATA with actual LMX example and test bodies.',
+    lines = ['# LMX help DATA with adjacent Brief translations, examples and test bodies.',
              '# Production P0, translator and LMX runtime: NOT_RUN.', root + ':',
              '    int: formatVersion 1']
-    for name, value in [('language', 'en'), ('component', component), ('revision', REVISION),
+    for name, value in [('language', language), ('component', component), ('revision', REVISION),
                         ('adapterFile', key + '.lm3'), ('catalogFile', '../catalog/' + key + '.lmx'),
                         ('plansFile', '../adapter_plans/' + key + '.lmx'),
                         ('signaturesFile', '../signatures/components/' + key + '.lmx')]:
@@ -181,6 +232,12 @@ def help_source(topic):
         text_field(lines, 2, f'upstreamNote{index:02}', note)
     if topic.get('native_result_note'):
         text_field(lines, 2, 'resultNote', topic['native_result_note'])
+    if topic.get('brief_translations'):
+        lines.extend(['    ---', '    BriefTranslations:'])
+        for tag in sorted(topic['brief_translations'], key=str.casefold):
+            lines.append('        ' + language_key(tag) + ':')
+            for name, value in translated_brief_fields(topic, tag):
+                text_field(lines, 3, name, value)
     lines.append('    ---')
     lines.append('    Requirements:')
     text_field(lines, 2, 'load', 'Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile.')
@@ -327,9 +384,9 @@ def help_source(topic):
     return outputs
 
 
-def index_source(topics):
-    lines = ['# English LMX library help index; load topic source as ordinary graph data.',
-             'C99LibraryHelpIndex:', '    int: formatVersion 1', '    []char: language "en"',
+def index_source(topics, language='en'):
+    lines = ['# LMX library help index; load topic source as ordinary graph data.',
+             'C99LibraryHelpIndex:', '    int: formatVersion 1', '    []char: language ' + quote(language),
              f'    int: libraries {len(topics)}', '    Entries:']
     for index, topic in enumerate(topics):
         lines.append(f'        item{index:03}:')
@@ -343,6 +400,7 @@ def index_source(topics):
 def expected_files(catalog_root):
     input_path = catalog_root / 'help/library_topics.json'
     document = json.loads(input_path.read_text(encoding='utf-8'))
+    validate_brief_languages(document)
     topics = document['topics']
     project = catalog_root.parents[1]
     sources = json.loads((project / 'third_party/lmx_c99_compact/SOURCES.json').read_text())
@@ -362,9 +420,9 @@ def expected_files(catalog_root):
             raise ValueError(f'Adapter changed; review help call before regeneration: {binding}')
         if selected.get('excluded_reason'):
             raise ValueError(f'Unavailable native operation selected: {topic["component"]}')
-        for name, text in help_source(topic).items():
+        for name, text in help_source(topic, document['language']).items():
             outputs[catalog_root / 'bindings' / name] = text
-    outputs[catalog_root / 'bindings/_help_index.lmx'] = index_source(topics)
+    outputs[catalog_root / 'bindings/_help_index.lmx'] = index_source(topics, document['language'])
     return outputs, topics
 
 
@@ -386,6 +444,8 @@ def main():
                 path.write_bytes(data)
     report = {'mode': 'LMX_HELP_SOURCE_GENERATION_NOT_EXECUTION',
               'libraries': len(topics), 'files': len(outputs), 'changed': changed,
+              'brief_translations': {language: sum(language in t.get('brief_translations', {}) for t in topics)
+                                     for language in sorted({language for t in topics for language in t.get('brief_translations', {})})},
               'direct_examples': sum(t['selected_candidate']['adapter_mode'] == 'direct_scalar' for t in topics),
               'prepared_examples': sum(t['selected_candidate']['adapter_mode'] != 'direct_scalar' for t in topics),
               'tests_with_typed_observers': sum(bool(observations(t)) for t in topics),

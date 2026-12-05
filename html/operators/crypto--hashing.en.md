@@ -6,211 +6,255 @@ Cryptographic hashes — the libsodium, Mbed TLS and Monocypher libraries.
 
 Group: `crypto`.
 
-| Library | Help | Adapters | Catalog |
+A hash maps an arbitrary-length message to a result of a defined size. A one-shot operation accepts the entire input; a streaming operation uses state and successive chunks. Output size and keyed operation depend on the selected family.
+
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libsodium | [Help](../../docs/core_catalog/bindings/base_libsodium.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_libsodium.lm3) | [Catalog](../../docs/core_catalog/catalog/base_libsodium.lmx) |
-| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_mbedtls.lm3) | [Catalog](../../docs/core_catalog/catalog/base_mbedtls.lmx) |
-| Monocypher | [Help](../../docs/core_catalog/bindings/systems_monocypher.help.lmx) | [Adapters](../../docs/core_catalog/bindings/systems_monocypher.lm3) | [Catalog](../../docs/core_catalog/catalog/systems_monocypher.lmx) |
+| libsodium | [Help](../../docs/core_catalog/bindings/base_libsodium.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_libsodium.lm3) | Authenticated encryption, hashing and secure-memory utilities. |
+| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_mbedtls.lm3) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
+| Monocypher | [Help](../../docs/core_catalog/bindings/systems_monocypher.help.lmx) | [Adapters](../../docs/core_catalog/bindings/systems_monocypher.lm3) | Encryption, hashing, key exchange and digital signatures. |
 
 <a id="purpose-hashing"></a>
 ## Cryptographic hashes
 
-- [`crypto\crypto_blake2b`](../../docs/core_catalog/catalog/systems_monocypher.lmx#L52)
-- [`crypto\crypto_blake2b_final`](../../docs/core_catalog/catalog/systems_monocypher.lmx#L53)
-- [`crypto\crypto_blake2b_init`](../../docs/core_catalog/catalog/systems_monocypher.lmx#L54)
-- [`crypto\crypto_blake2b_keyed`](../../docs/core_catalog/catalog/systems_monocypher.lmx#L55)
-- [`crypto\crypto_blake2b_keyed_init`](../../docs/core_catalog/catalog/systems_monocypher.lmx#L56)
-- [`crypto\crypto_blake2b_update`](../../docs/core_catalog/catalog/systems_monocypher.lmx#L57)
-- [`crypto\crypto_core_ristretto255_from_hash`](../../docs/core_catalog/catalog/base_libsodium.lmx#L305)
-- [`crypto\crypto_core_ristretto255_hashbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L306)
-- [`crypto\crypto_generichash`](../../docs/core_catalog/catalog/base_libsodium.lmx#L335)
-- [`crypto\crypto_generichash_blake2b`](../../docs/core_catalog/catalog/base_libsodium.lmx#L336)
-- [`crypto\crypto_generichash_blake2b_bytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L337)
-- [`crypto\crypto_generichash_blake2b_bytes_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L338)
-- [`crypto\crypto_generichash_blake2b_bytes_min`](../../docs/core_catalog/catalog/base_libsodium.lmx#L339)
-- [`crypto\crypto_generichash_blake2b_final`](../../docs/core_catalog/catalog/base_libsodium.lmx#L340)
-- [`crypto\crypto_generichash_blake2b_init`](../../docs/core_catalog/catalog/base_libsodium.lmx#L341)
-- [`crypto\crypto_generichash_blake2b_init_salt_personal`](../../docs/core_catalog/catalog/base_libsodium.lmx#L342)
-- [`crypto\crypto_generichash_blake2b_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L343)
-- [`crypto\crypto_generichash_blake2b_keybytes_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L344)
-- [`crypto\crypto_generichash_blake2b_keybytes_min`](../../docs/core_catalog/catalog/base_libsodium.lmx#L345)
-- [`crypto\crypto_generichash_blake2b_keygen`](../../docs/core_catalog/catalog/base_libsodium.lmx#L346)
-- [`crypto\crypto_generichash_blake2b_personalbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L347)
-- [`crypto\crypto_generichash_blake2b_salt_personal`](../../docs/core_catalog/catalog/base_libsodium.lmx#L348)
-- [`crypto\crypto_generichash_blake2b_saltbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L349)
-- [`crypto\crypto_generichash_blake2b_statebytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L350)
-- [`crypto\crypto_generichash_blake2b_update`](../../docs/core_catalog/catalog/base_libsodium.lmx#L351)
-- [`crypto\crypto_generichash_bytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L352)
-- [`crypto\crypto_generichash_bytes_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L353)
-- [`crypto\crypto_generichash_bytes_min`](../../docs/core_catalog/catalog/base_libsodium.lmx#L354)
-- [`crypto\crypto_generichash_final`](../../docs/core_catalog/catalog/base_libsodium.lmx#L355)
-- [`crypto\crypto_generichash_init`](../../docs/core_catalog/catalog/base_libsodium.lmx#L356)
-- [`crypto\crypto_generichash_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L357)
-- [`crypto\crypto_generichash_keybytes_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L358)
-- [`crypto\crypto_generichash_keybytes_min`](../../docs/core_catalog/catalog/base_libsodium.lmx#L359)
-- [`crypto\crypto_generichash_keygen`](../../docs/core_catalog/catalog/base_libsodium.lmx#L360)
-- [`crypto\crypto_generichash_primitive`](../../docs/core_catalog/catalog/base_libsodium.lmx#L361)
-- [`crypto\crypto_generichash_statebytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L362)
-- [`crypto\crypto_generichash_update`](../../docs/core_catalog/catalog/base_libsodium.lmx#L363)
-- [`crypto\crypto_hash`](../../docs/core_catalog/catalog/base_libsodium.lmx#L364)
-- [`crypto\crypto_hash_bytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L365)
-- [`crypto\crypto_hash_primitive`](../../docs/core_catalog/catalog/base_libsodium.lmx#L366)
-- [`crypto\crypto_hash_sha256`](../../docs/core_catalog/catalog/base_libsodium.lmx#L367)
-- [`crypto\crypto_hash_sha256_bytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L368)
-- [`crypto\crypto_hash_sha256_final`](../../docs/core_catalog/catalog/base_libsodium.lmx#L369)
-- [`crypto\crypto_hash_sha256_init`](../../docs/core_catalog/catalog/base_libsodium.lmx#L370)
-- [`crypto\crypto_hash_sha256_statebytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L371)
-- [`crypto\crypto_hash_sha256_update`](../../docs/core_catalog/catalog/base_libsodium.lmx#L372)
-- [`crypto\crypto_hash_sha3256`](../../docs/core_catalog/catalog/base_libsodium.lmx#L373)
-- [`crypto\crypto_hash_sha3256_bytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L374)
-- [`crypto\crypto_hash_sha3256_final`](../../docs/core_catalog/catalog/base_libsodium.lmx#L375)
-- [`crypto\crypto_hash_sha3256_init`](../../docs/core_catalog/catalog/base_libsodium.lmx#L376)
-- [`crypto\crypto_hash_sha3256_statebytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L377)
-- [`crypto\crypto_hash_sha3256_update`](../../docs/core_catalog/catalog/base_libsodium.lmx#L378)
-- [`crypto\crypto_hash_sha3512`](../../docs/core_catalog/catalog/base_libsodium.lmx#L379)
-- [`crypto\crypto_hash_sha3512_bytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L380)
-- [`crypto\crypto_hash_sha3512_final`](../../docs/core_catalog/catalog/base_libsodium.lmx#L381)
-- [`crypto\crypto_hash_sha3512_init`](../../docs/core_catalog/catalog/base_libsodium.lmx#L382)
-- [`crypto\crypto_hash_sha3512_statebytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L383)
-- [`crypto\crypto_hash_sha3512_update`](../../docs/core_catalog/catalog/base_libsodium.lmx#L384)
-- [`crypto\crypto_hash_sha512`](../../docs/core_catalog/catalog/base_libsodium.lmx#L385)
-- [`crypto\crypto_hash_sha512_bytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L386)
-- [`crypto\crypto_hash_sha512_final`](../../docs/core_catalog/catalog/base_libsodium.lmx#L387)
-- [`crypto\crypto_hash_sha512_init`](../../docs/core_catalog/catalog/base_libsodium.lmx#L388)
-- [`crypto\crypto_hash_sha512_statebytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L389)
-- [`crypto\crypto_hash_sha512_update`](../../docs/core_catalog/catalog/base_libsodium.lmx#L390)
-- [`crypto\crypto_shorthash`](../../docs/core_catalog/catalog/base_libsodium.lmx#L660)
-- [`crypto\crypto_shorthash_bytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L661)
-- [`crypto\crypto_shorthash_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L662)
-- [`crypto\crypto_shorthash_keygen`](../../docs/core_catalog/catalog/base_libsodium.lmx#L663)
-- [`crypto\crypto_shorthash_primitive`](../../docs/core_catalog/catalog/base_libsodium.lmx#L664)
-- [`crypto\crypto_shorthash_siphash24`](../../docs/core_catalog/catalog/base_libsodium.lmx#L665)
-- [`crypto\crypto_shorthash_siphash24_bytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L666)
-- [`crypto\crypto_shorthash_siphash24_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L667)
-- [`crypto\crypto_shorthash_siphashx24`](../../docs/core_catalog/catalog/base_libsodium.lmx#L668)
-- [`crypto\crypto_shorthash_siphashx24_bytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L669)
-- [`crypto\crypto_shorthash_siphashx24_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L670)
-- [`crypto\crypto_xof_shake128`](../../docs/core_catalog/catalog/base_libsodium.lmx#L771)
-- [`crypto\crypto_xof_shake128_blockbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L772)
-- [`crypto\crypto_xof_shake128_domain_standard`](../../docs/core_catalog/catalog/base_libsodium.lmx#L773)
-- [`crypto\crypto_xof_shake128_init`](../../docs/core_catalog/catalog/base_libsodium.lmx#L774)
-- [`crypto\crypto_xof_shake128_init_with_domain`](../../docs/core_catalog/catalog/base_libsodium.lmx#L775)
-- [`crypto\crypto_xof_shake128_squeeze`](../../docs/core_catalog/catalog/base_libsodium.lmx#L776)
-- [`crypto\crypto_xof_shake128_statebytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L777)
-- [`crypto\crypto_xof_shake128_update`](../../docs/core_catalog/catalog/base_libsodium.lmx#L778)
-- [`crypto\crypto_xof_shake256`](../../docs/core_catalog/catalog/base_libsodium.lmx#L779)
-- [`crypto\crypto_xof_shake256_blockbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L780)
-- [`crypto\crypto_xof_shake256_domain_standard`](../../docs/core_catalog/catalog/base_libsodium.lmx#L781)
-- [`crypto\crypto_xof_shake256_init`](../../docs/core_catalog/catalog/base_libsodium.lmx#L782)
-- [`crypto\crypto_xof_shake256_init_with_domain`](../../docs/core_catalog/catalog/base_libsodium.lmx#L783)
-- [`crypto\crypto_xof_shake256_squeeze`](../../docs/core_catalog/catalog/base_libsodium.lmx#L784)
-- [`crypto\crypto_xof_shake256_statebytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L785)
-- [`crypto\crypto_xof_shake256_update`](../../docs/core_catalog/catalog/base_libsodium.lmx#L786)
-- [`crypto\crypto_xof_turboshake128`](../../docs/core_catalog/catalog/base_libsodium.lmx#L787)
-- [`crypto\crypto_xof_turboshake128_blockbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L788)
-- [`crypto\crypto_xof_turboshake128_domain_standard`](../../docs/core_catalog/catalog/base_libsodium.lmx#L789)
-- [`crypto\crypto_xof_turboshake128_init`](../../docs/core_catalog/catalog/base_libsodium.lmx#L790)
-- [`crypto\crypto_xof_turboshake128_init_with_domain`](../../docs/core_catalog/catalog/base_libsodium.lmx#L791)
-- [`crypto\crypto_xof_turboshake128_squeeze`](../../docs/core_catalog/catalog/base_libsodium.lmx#L792)
-- [`crypto\crypto_xof_turboshake128_statebytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L793)
-- [`crypto\crypto_xof_turboshake128_update`](../../docs/core_catalog/catalog/base_libsodium.lmx#L794)
-- [`crypto\crypto_xof_turboshake256`](../../docs/core_catalog/catalog/base_libsodium.lmx#L795)
-- [`crypto\crypto_xof_turboshake256_blockbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L796)
-- [`crypto\crypto_xof_turboshake256_domain_standard`](../../docs/core_catalog/catalog/base_libsodium.lmx#L797)
-- [`crypto\crypto_xof_turboshake256_init`](../../docs/core_catalog/catalog/base_libsodium.lmx#L798)
-- [`crypto\crypto_xof_turboshake256_init_with_domain`](../../docs/core_catalog/catalog/base_libsodium.lmx#L799)
-- [`crypto\crypto_xof_turboshake256_squeeze`](../../docs/core_catalog/catalog/base_libsodium.lmx#L800)
-- [`crypto\crypto_xof_turboshake256_statebytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L801)
-- [`crypto\crypto_xof_turboshake256_update`](../../docs/core_catalog/catalog/base_libsodium.lmx#L802)
-- [`crypto\mbedtls_internal_md5_process`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L713) — MD5 process data block (internal use only)
-- [`crypto\mbedtls_internal_ripemd160_process`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L714) — RIPEMD-160 process data block (internal use only)
-- [`crypto\mbedtls_internal_sha1_process`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L715) — SHA-1 process data block (internal use only).
-- [`crypto\mbedtls_internal_sha256_process`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L716) — This function processes a single data block within the ongoing SHA-256 computation.
-- [`crypto\mbedtls_internal_sha512_process`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L717) — This function processes a single data block within the ongoing SHA-512 computation.
-- [`crypto\mbedtls_md`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L730) — This function calculates the message-digest of a buffer, with respect to a configurable message-digest algorithm in a single call.
-- [`crypto\mbedtls_md5`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L731) — Output = MD5( input buffer )
-- [`crypto\mbedtls_md5_clone`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L732) — Clone (the state of) an MD5 context
-- [`crypto\mbedtls_md5_finish`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L733)
-- [`crypto\mbedtls_md5_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L735)
-- [`crypto\mbedtls_md5_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L736)
-- [`crypto\mbedtls_md5_self_test`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L738)
-- [`crypto\mbedtls_md5_starts`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L739)
-- [`crypto\mbedtls_md5_update`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L741)
-- [`crypto\mbedtls_md_clone`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L743) — This function clones the state of a message-digest context.
-- [`crypto\mbedtls_md_file`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L744) — This function calculates the message-digest checksum result of the contents of the provided file.
-- [`crypto\mbedtls_md_finish`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L745) — This function finishes the digest operation, and writes the result to the output buffer.
-- [`crypto\mbedtls_md_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L746) — This function clears the internal structure of ctx and frees any embedded internal structure, but does not free ctx itself.
-- [`crypto\mbedtls_md_get_name`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L747) — This function returns the name of the message digest for the message-digest information structure given.
-- [`crypto\mbedtls_md_get_size`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L748) — This function extracts the message-digest size from the message-digest information structure.
-- [`crypto\mbedtls_md_get_size_from_type`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L749) — This function gives the message-digest size associated to message-digest type.
-- [`crypto\mbedtls_md_get_type`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L750) — This function extracts the message-digest type from the message-digest information structure.
-- [`crypto\mbedtls_md_info_from_ctx`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L756) — This function returns the message-digest information from the given context.
-- [`crypto\mbedtls_md_info_from_string`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L757) — This function returns the message-digest information associated with the given digest name.
-- [`crypto\mbedtls_md_info_from_type`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L758) — This function returns the message-digest information associated with the given digest type.
-- [`crypto\mbedtls_md_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L759) — This function initializes a message-digest context without binding it to a particular message-digest algorithm.
-- [`crypto\mbedtls_md_list`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L760) — This function returns the list of digests supported by the generic digest module.
-- [`crypto\mbedtls_md_psa_alg_from_type`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L761) — This function returns the PSA algorithm identifier associated with the given digest type.
-- [`crypto\mbedtls_md_setup`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L762) — This function selects the message digest algorithm to use, and allocates internal structures.
-- [`crypto\mbedtls_md_starts`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L763) — This function starts a message-digest computation.
-- [`crypto\mbedtls_md_type_from_psa_alg`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L764) — This function returns the given digest type associated with the PSA algorithm identifier.
-- [`crypto\mbedtls_md_update`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L765) — This function feeds an input buffer into an ongoing message-digest computation.
-- [`crypto\mbedtls_ripemd160`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L966) — Output = RIPEMD-160( input buffer )
-- [`crypto\mbedtls_ripemd160_clone`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L967) — Clone (the state of) a RIPEMD-160 context
-- [`crypto\mbedtls_ripemd160_finish`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L968)
-- [`crypto\mbedtls_ripemd160_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L970)
-- [`crypto\mbedtls_ripemd160_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L971)
-- [`crypto\mbedtls_ripemd160_self_test`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L973)
-- [`crypto\mbedtls_ripemd160_starts`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L974)
-- [`crypto\mbedtls_ripemd160_update`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L976)
-- [`crypto\mbedtls_sha1`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1015) — This function calculates the SHA-1 checksum of a buffer.
-- [`crypto\mbedtls_sha1_clone`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1016) — This function clones the state of a SHA-1 context.
-- [`crypto\mbedtls_sha1_finish`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1017) — This function finishes the SHA-1 operation, and writes the result to the output buffer.
-- [`crypto\mbedtls_sha1_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1019) — This function clears a SHA-1 context.
-- [`crypto\mbedtls_sha1_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1020) — This function initializes a SHA-1 context.
-- [`crypto\mbedtls_sha1_self_test`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1022) — The SHA-1 checkup routine.
-- [`crypto\mbedtls_sha1_starts`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1023) — This function starts a SHA-1 checksum calculation.
-- [`crypto\mbedtls_sha1_update`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1025) — This function feeds an input buffer into an ongoing SHA-1 checksum calculation.
-- [`crypto\mbedtls_sha224_self_test`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1027) — The SHA-224 checkup routine.
-- [`crypto\mbedtls_sha256`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1028) — This function calculates the SHA-224 or SHA-256 checksum of a buffer.
-- [`crypto\mbedtls_sha256_clone`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1029) — This function clones the state of a SHA-256 context.
-- [`crypto\mbedtls_sha256_finish`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1030) — This function finishes the SHA-256 operation, and writes the result to the output buffer.
-- [`crypto\mbedtls_sha256_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1032) — This function clears a SHA-256 context.
-- [`crypto\mbedtls_sha256_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1033) — This function initializes a SHA-256 context.
-- [`crypto\mbedtls_sha256_self_test`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1035) — The SHA-256 checkup routine.
-- [`crypto\mbedtls_sha256_starts`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1036) — This function starts a SHA-224 or SHA-256 checksum calculation.
-- [`crypto\mbedtls_sha256_update`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1038) — This function feeds an input buffer into an ongoing SHA-256 checksum calculation.
-- [`crypto\mbedtls_sha3`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1040) — This function calculates the SHA-3 checksum of a buffer.
-- [`crypto\mbedtls_sha384_self_test`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1041) — The SHA-384 checkup routine.
-- [`crypto\mbedtls_sha3_clone`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1042) — This function clones the state of a SHA-3 context.
-- [`crypto\mbedtls_sha3_finish`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1043) — This function finishes the SHA-3 operation, and writes the result to the output buffer.
-- [`crypto\mbedtls_sha3_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1044) — This function clears a SHA-3 context.
-- [`crypto\mbedtls_sha3_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1045) — This function initializes a SHA-3 context.
-- [`crypto\mbedtls_sha3_self_test`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1046) — Checkup routine for the algorithms implemented by this module: SHA3-224, SHA3-256, SHA3-384, SHA3-512.
-- [`crypto\mbedtls_sha3_starts`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1047) — This function starts a SHA-3 checksum calculation.
-- [`crypto\mbedtls_sha3_update`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1048) — This function feeds an input buffer into an ongoing SHA-3 checksum calculation.
-- [`crypto\mbedtls_sha512`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1049) — This function calculates the SHA-512 or SHA-384 checksum of a buffer.
-- [`crypto\mbedtls_sha512_clone`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1050) — This function clones the state of a SHA-512 context.
-- [`crypto\mbedtls_sha512_finish`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1051) — This function finishes the SHA-512 operation, and writes the result to the output buffer.
-- [`crypto\mbedtls_sha512_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1053) — This function clears a SHA-512 context.
-- [`crypto\mbedtls_sha512_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1054) — This function initializes a SHA-512 context.
-- [`crypto\mbedtls_sha512_self_test`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1056) — The SHA-512 checkup routine.
-- [`crypto\mbedtls_sha512_starts`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1057) — This function starts a SHA-384 or SHA-512 checksum calculation.
-- [`crypto\mbedtls_sha512_update`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1059) — This function feeds an input buffer into an ongoing SHA-512 checksum calculation.
-- [`crypto\psa_can_do_hash`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1352) — Check if PSA is capable of handling the specified hash algorithm.
-- [`crypto\psa_hash_abort`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1422) — Abort a hash operation.
-- [`crypto\psa_hash_clone`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1423) — Clone a hash operation.
-- [`crypto\psa_hash_compare`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1424) — Calculate the hash (digest) of a message and compare it with a reference value.
-- [`crypto\psa_hash_compute`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1425) — Calculate the hash (digest) of a message.
-- [`crypto\psa_hash_finish`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1426) — Finish the calculation of the hash of a message.
-- [`crypto\psa_hash_operation_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1427)
-- [`crypto\psa_hash_setup`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1428) — Set up a multipart hash operation.
-- [`crypto\psa_hash_update`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1429) — Add a message fragment to a multipart hash operation.
-- [`crypto\psa_hash_verify`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1430) — Finish the calculation of the hash of a message and compare it with an expected value.
-- [`crypto\psa_verify_hash`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1505) — Verify the signature of a hash or short message using a public key.
-- [`crypto\psa_verify_hash_abort`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1506) — Abort a verify hash operation.
-- [`crypto\psa_verify_hash_complete`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1507)
-- [`crypto\psa_verify_hash_get_num_ops`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1508) — Get the number of ops that a hash verification operation has taken so far.
-- [`crypto\psa_verify_hash_interruptible_operation_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1509)
-- [`crypto\psa_verify_hash_start`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1510) — Start reading and verifying a hash or short message, in an interruptible manner.
+### BLAKE2 and configurable hashing
+
+Family parameters select the output size; keyed forms also accept a key.
+
+- `crypto\crypto_blake2b`
+- `crypto\crypto_blake2b_final`
+- `crypto\crypto_blake2b_init`
+- `crypto\crypto_blake2b_keyed`
+- `crypto\crypto_blake2b_keyed_init`
+- `crypto\crypto_blake2b_update`
+- `crypto\crypto_generichash`
+- `crypto\crypto_generichash_blake2b`
+- `crypto\crypto_generichash_blake2b_bytes`
+- `crypto\crypto_generichash_blake2b_bytes_max`
+- `crypto\crypto_generichash_blake2b_bytes_min`
+- `crypto\crypto_generichash_blake2b_final`
+- `crypto\crypto_generichash_blake2b_init`
+- `crypto\crypto_generichash_blake2b_init_salt_personal`
+- `crypto\crypto_generichash_blake2b_keybytes`
+- `crypto\crypto_generichash_blake2b_keybytes_max`
+- `crypto\crypto_generichash_blake2b_keybytes_min`
+- `crypto\crypto_generichash_blake2b_keygen`
+- `crypto\crypto_generichash_blake2b_personalbytes`
+- `crypto\crypto_generichash_blake2b_salt_personal`
+- `crypto\crypto_generichash_blake2b_saltbytes`
+- `crypto\crypto_generichash_blake2b_statebytes`
+- `crypto\crypto_generichash_blake2b_update`
+- `crypto\crypto_generichash_bytes`
+- `crypto\crypto_generichash_bytes_max`
+- `crypto\crypto_generichash_bytes_min`
+- `crypto\crypto_generichash_final`
+- `crypto\crypto_generichash_init`
+- `crypto\crypto_generichash_keybytes`
+- `crypto\crypto_generichash_keybytes_max`
+- `crypto\crypto_generichash_keybytes_min`
+- `crypto\crypto_generichash_keygen`
+- `crypto\crypto_generichash_primitive`
+- `crypto\crypto_generichash_statebytes`
+- `crypto\crypto_generichash_update`
+
+### Hash contexts and hash verification
+
+Shared operations select an algorithm, accumulate input and obtain or compare the result.
+
+- `crypto\crypto_hash`
+- `crypto\crypto_hash_bytes`
+- `crypto\crypto_hash_primitive`
+- `crypto\mbedtls_internal_ripemd160_process` — RIPEMD-160 process data block (internal use only)
+- `crypto\mbedtls_md` — This function calculates the message-digest of a buffer, with respect to a configurable message-digest algorithm in a single call.
+- `crypto\mbedtls_md_clone` — This function clones the state of a message-digest context.
+- `crypto\mbedtls_md_file` — This function calculates the message-digest checksum result of the contents of the provided file.
+- `crypto\mbedtls_md_finish` — This function finishes the digest operation, and writes the result to the output buffer.
+- `crypto\mbedtls_md_free` — This function clears the internal structure of ctx and frees any embedded internal structure, but does not free ctx itself.
+- `crypto\mbedtls_md_get_name` — This function returns the name of the message digest for the message-digest information structure given.
+- `crypto\mbedtls_md_get_size` — This function extracts the message-digest size from the message-digest information structure.
+- `crypto\mbedtls_md_get_size_from_type` — This function gives the message-digest size associated to message-digest type.
+- `crypto\mbedtls_md_get_type` — This function extracts the message-digest type from the message-digest information structure.
+- `crypto\mbedtls_md_info_from_ctx` — This function returns the message-digest information from the given context.
+- `crypto\mbedtls_md_info_from_string` — This function returns the message-digest information associated with the given digest name.
+- `crypto\mbedtls_md_info_from_type` — This function returns the message-digest information associated with the given digest type.
+- `crypto\mbedtls_md_init` — This function initializes a message-digest context without binding it to a particular message-digest algorithm.
+- `crypto\mbedtls_md_list` — This function returns the list of digests supported by the generic digest module.
+- `crypto\mbedtls_md_psa_alg_from_type` — This function returns the PSA algorithm identifier associated with the given digest type.
+- `crypto\mbedtls_md_setup` — This function selects the message digest algorithm to use, and allocates internal structures.
+- `crypto\mbedtls_md_starts` — This function starts a message-digest computation.
+- `crypto\mbedtls_md_type_from_psa_alg` — This function returns the given digest type associated with the PSA algorithm identifier.
+- `crypto\mbedtls_md_update` — This function feeds an input buffer into an ongoing message-digest computation.
+- `crypto\mbedtls_ripemd160` — Output = RIPEMD-160( input buffer )
+- `crypto\mbedtls_ripemd160_clone` — Clone (the state of) a RIPEMD-160 context
+- `crypto\mbedtls_ripemd160_finish`
+- `crypto\mbedtls_ripemd160_free`
+- `crypto\mbedtls_ripemd160_init`
+- `crypto\mbedtls_ripemd160_self_test`
+- `crypto\mbedtls_ripemd160_starts`
+- `crypto\mbedtls_ripemd160_update`
+- `crypto\psa_can_do_hash` — Check if PSA is capable of handling the specified hash algorithm.
+- `crypto\psa_hash_abort` — Abort a hash operation.
+- `crypto\psa_hash_clone` — Clone a hash operation.
+- `crypto\psa_hash_compare` — Calculate the hash (digest) of a message and compare it with a reference value.
+- `crypto\psa_hash_compute` — Calculate the hash (digest) of a message.
+- `crypto\psa_hash_finish` — Finish the calculation of the hash of a message.
+- `crypto\psa_hash_operation_init`
+- `crypto\psa_hash_setup` — Set up a multipart hash operation.
+- `crypto\psa_hash_update` — Add a message fragment to a multipart hash operation.
+- `crypto\psa_hash_verify` — Finish the calculation of the hash of a message and compare it with an expected value.
+
+### SHA-2
+
+SHA-256 and SHA-512 have separate state and output sizes; update accepts the next input chunk.
+
+- `crypto\crypto_hash_sha256`
+- `crypto\crypto_hash_sha256_bytes`
+- `crypto\crypto_hash_sha256_final`
+- `crypto\crypto_hash_sha256_init`
+- `crypto\crypto_hash_sha256_statebytes`
+- `crypto\crypto_hash_sha256_update`
+- `crypto\crypto_hash_sha512`
+- `crypto\crypto_hash_sha512_bytes`
+- `crypto\crypto_hash_sha512_final`
+- `crypto\crypto_hash_sha512_init`
+- `crypto\crypto_hash_sha512_statebytes`
+- `crypto\crypto_hash_sha512_update`
+- `crypto\mbedtls_internal_sha256_process` — This function processes a single data block within the ongoing SHA-256 computation.
+- `crypto\mbedtls_internal_sha512_process` — This function processes a single data block within the ongoing SHA-512 computation.
+- `crypto\mbedtls_sha224_self_test` — The SHA-224 checkup routine.
+- `crypto\mbedtls_sha256` — This function calculates the SHA-224 or SHA-256 checksum of a buffer.
+- `crypto\mbedtls_sha256_clone` — This function clones the state of a SHA-256 context.
+- `crypto\mbedtls_sha256_finish` — This function finishes the SHA-256 operation, and writes the result to the output buffer.
+- `crypto\mbedtls_sha256_free` — This function clears a SHA-256 context.
+- `crypto\mbedtls_sha256_init` — This function initializes a SHA-256 context.
+- `crypto\mbedtls_sha256_self_test` — The SHA-256 checkup routine.
+- `crypto\mbedtls_sha256_starts` — This function starts a SHA-224 or SHA-256 checksum calculation.
+- `crypto\mbedtls_sha256_update` — This function feeds an input buffer into an ongoing SHA-256 checksum calculation.
+- `crypto\mbedtls_sha384_self_test` — The SHA-384 checkup routine.
+- `crypto\mbedtls_sha512` — This function calculates the SHA-512 or SHA-384 checksum of a buffer.
+- `crypto\mbedtls_sha512_clone` — This function clones the state of a SHA-512 context.
+- `crypto\mbedtls_sha512_finish` — This function finishes the SHA-512 operation, and writes the result to the output buffer.
+- `crypto\mbedtls_sha512_free` — This function clears a SHA-512 context.
+- `crypto\mbedtls_sha512_init` — This function initializes a SHA-512 context.
+- `crypto\mbedtls_sha512_self_test` — The SHA-512 checkup routine.
+- `crypto\mbedtls_sha512_starts` — This function starts a SHA-384 or SHA-512 checksum calculation.
+- `crypto\mbedtls_sha512_update` — This function feeds an input buffer into an ongoing SHA-512 checksum calculation.
+
+### SHA-3 and Keccak
+
+This family includes operations on Keccak state and result-producing functions built on it.
+
+- `crypto\crypto_hash_sha3256`
+- `crypto\crypto_hash_sha3256_bytes`
+- `crypto\crypto_hash_sha3256_final`
+- `crypto\crypto_hash_sha3256_init`
+- `crypto\crypto_hash_sha3256_statebytes`
+- `crypto\crypto_hash_sha3256_update`
+- `crypto\crypto_hash_sha3512`
+- `crypto\crypto_hash_sha3512_bytes`
+- `crypto\crypto_hash_sha3512_final`
+- `crypto\crypto_hash_sha3512_init`
+- `crypto\crypto_hash_sha3512_statebytes`
+- `crypto\crypto_hash_sha3512_update`
+- `crypto\mbedtls_sha3` — This function calculates the SHA-3 checksum of a buffer.
+- `crypto\mbedtls_sha3_clone` — This function clones the state of a SHA-3 context.
+- `crypto\mbedtls_sha3_finish` — This function finishes the SHA-3 operation, and writes the result to the output buffer.
+- `crypto\mbedtls_sha3_free` — This function clears a SHA-3 context.
+- `crypto\mbedtls_sha3_init` — This function initializes a SHA-3 context.
+- `crypto\mbedtls_sha3_self_test` — Checkup routine for the algorithms implemented by this module: SHA3-224, SHA3-256, SHA3-384, SHA3-512.
+- `crypto\mbedtls_sha3_starts` — This function starts a SHA-3 checksum calculation.
+- `crypto\mbedtls_sha3_update` — This function feeds an input buffer into an ongoing SHA-3 checksum calculation.
+
+### Short keyed hashes
+
+These functions compute a short result using a supplied key.
+
+- `crypto\crypto_shorthash`
+- `crypto\crypto_shorthash_bytes`
+- `crypto\crypto_shorthash_keybytes`
+- `crypto\crypto_shorthash_keygen`
+- `crypto\crypto_shorthash_primitive`
+- `crypto\crypto_shorthash_siphash24`
+- `crypto\crypto_shorthash_siphash24_bytes`
+- `crypto\crypto_shorthash_siphash24_keybytes`
+- `crypto\crypto_shorthash_siphashx24`
+- `crypto\crypto_shorthash_siphashx24_bytes`
+- `crypto\crypto_shorthash_siphashx24_keybytes`
+
+### SHAKE and extendable output
+
+The caller specifies the output length for functions supporting extendable output.
+
+- `crypto\crypto_xof_shake128`
+- `crypto\crypto_xof_shake128_blockbytes`
+- `crypto\crypto_xof_shake128_domain_standard`
+- `crypto\crypto_xof_shake128_init`
+- `crypto\crypto_xof_shake128_init_with_domain`
+- `crypto\crypto_xof_shake128_squeeze`
+- `crypto\crypto_xof_shake128_statebytes`
+- `crypto\crypto_xof_shake128_update`
+- `crypto\crypto_xof_shake256`
+- `crypto\crypto_xof_shake256_blockbytes`
+- `crypto\crypto_xof_shake256_domain_standard`
+- `crypto\crypto_xof_shake256_init`
+- `crypto\crypto_xof_shake256_init_with_domain`
+- `crypto\crypto_xof_shake256_squeeze`
+- `crypto\crypto_xof_shake256_statebytes`
+- `crypto\crypto_xof_shake256_update`
+- `crypto\crypto_xof_turboshake128`
+- `crypto\crypto_xof_turboshake128_blockbytes`
+- `crypto\crypto_xof_turboshake128_domain_standard`
+- `crypto\crypto_xof_turboshake128_init`
+- `crypto\crypto_xof_turboshake128_init_with_domain`
+- `crypto\crypto_xof_turboshake128_squeeze`
+- `crypto\crypto_xof_turboshake128_statebytes`
+- `crypto\crypto_xof_turboshake128_update`
+- `crypto\crypto_xof_turboshake256`
+- `crypto\crypto_xof_turboshake256_blockbytes`
+- `crypto\crypto_xof_turboshake256_domain_standard`
+- `crypto\crypto_xof_turboshake256_init`
+- `crypto\crypto_xof_turboshake256_init_with_domain`
+- `crypto\crypto_xof_turboshake256_squeeze`
+- `crypto\crypto_xof_turboshake256_statebytes`
+- `crypto\crypto_xof_turboshake256_update`
+
+### MD2, MD4 and MD5
+
+Each algorithm has its own state, chunk processing and final result.
+
+- `crypto\mbedtls_internal_md5_process` — MD5 process data block (internal use only)
+- `crypto\mbedtls_md5` — Output = MD5( input buffer )
+- `crypto\mbedtls_md5_clone` — Clone (the state of) an MD5 context
+- `crypto\mbedtls_md5_finish`
+- `crypto\mbedtls_md5_free`
+- `crypto\mbedtls_md5_init`
+- `crypto\mbedtls_md5_self_test`
+- `crypto\mbedtls_md5_starts`
+- `crypto\mbedtls_md5_update`
+
+### SHA-1
+
+One-shot and streaming forms produce the result of the same selected algorithm.
+
+- `crypto\mbedtls_internal_sha1_process` — SHA-1 process data block (internal use only).
+- `crypto\mbedtls_sha1` — This function calculates the SHA-1 checksum of a buffer.
+- `crypto\mbedtls_sha1_clone` — This function clones the state of a SHA-1 context.
+- `crypto\mbedtls_sha1_finish` — This function finishes the SHA-1 operation, and writes the result to the output buffer.
+- `crypto\mbedtls_sha1_free` — This function clears a SHA-1 context.
+- `crypto\mbedtls_sha1_init` — This function initializes a SHA-1 context.
+- `crypto\mbedtls_sha1_self_test` — The SHA-1 checkup routine.
+- `crypto\mbedtls_sha1_starts` — This function starts a SHA-1 checksum calculation.
+- `crypto\mbedtls_sha1_update` — This function feeds an input buffer into an ongoing SHA-1 checksum calculation.
+
+### Keccak permutation
+
+Operations initialize state, apply the permutation, and read or change its bytes.
+
+- `crypto\crypto_core_keccak1600_extract_bytes`
+- `crypto\crypto_core_keccak1600_init`
+- `crypto\crypto_core_keccak1600_permute_12`
+- `crypto\crypto_core_keccak1600_permute_24`
+- `crypto\crypto_core_keccak1600_statebytes`
+- `crypto\crypto_core_keccak1600_xor_bytes`
 
 [All operator groups](../operators.en.md) · [Cryptography](crypto.en.md)

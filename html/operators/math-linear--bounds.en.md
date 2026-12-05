@@ -6,116 +6,138 @@ Bounds, intersections and visibility — the cglm and libfixmatrix libraries.
 
 Group: `math\linear`.
 
-| Library | Help | Adapters | Catalog |
+Bounding volumes simplify object selection: an AABB specifies axis intervals, a sphere a center and radius, and a frustum the camera's visible region. Choose intersection or full containment according to the task.
+
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| cglm | [Help](../../docs/core_catalog/bindings/extras_cglm.help.lmx) | [Adapters](../../docs/core_catalog/bindings/extras_cglm.lm3) | [Catalog](../../docs/core_catalog/catalog/extras_cglm.lmx) |
-| libfixmatrix | [Help](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.help.lmx) | [Adapters](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.lm3) | [Catalog](../../docs/core_catalog/catalog/numeric_extra_libfixmatrix.lmx) |
+| cglm | [Help](../../docs/core_catalog/bindings/extras_cglm.help.lmx) | [Adapters](../../docs/core_catalog/bindings/extras_cglm.lm3) | Vectors, matrices, quaternions and graphics transforms. |
+| libfixmatrix | [Help](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.help.lmx) | [Adapters](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.lm3) | Small matrices, vectors and quaternions built on libfixmath Q16.16 values. |
 
 <a id="purpose-bounds"></a>
 ## Bounds, intersections and visibility
 
-- [`math\linear\fa16_dot`](../../docs/core_catalog/catalog/numeric_extra_libfixmatrix.lmx#L43)
-- [`math\linear\fa16_norm`](../../docs/core_catalog/catalog/numeric_extra_libfixmatrix.lmx#L44)
-- [`math\linear\fa16_unalias`](../../docs/core_catalog/catalog/numeric_extra_libfixmatrix.lmx#L45)
-- [`math\linear\glm_aabb2d_aabb`](../../docs/core_catalog/catalog/extras_cglm.lmx#L304) — check if two AABB intersects
-- [`math\linear\glm_aabb2d_center`](../../docs/core_catalog/catalog/extras_cglm.lmx#L305) — computes center point of AABB
-- [`math\linear\glm_aabb2d_circle`](../../docs/core_catalog/catalog/extras_cglm.lmx#L306) — check if AABB intersects with a circle
-- [`math\linear\glm_aabb2d_contains`](../../docs/core_catalog/catalog/extras_cglm.lmx#L307) — check if AABB contains other AABB
-- [`math\linear\glm_aabb2d_copy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L308) — copy all members of [aabb] to [dest]
-- [`math\linear\glm_aabb2d_crop`](../../docs/core_catalog/catalog/extras_cglm.lmx#L309) — crops a bounding aabb with another one.
-- [`math\linear\glm_aabb2d_crop_until`](../../docs/core_catalog/catalog/extras_cglm.lmx#L310) — crops a bounding aabb with another one.
-- [`math\linear\glm_aabb2d_diag`](../../docs/core_catalog/catalog/extras_cglm.lmx#L311) — distance between of min and max
-- [`math\linear\glm_aabb2d_invalidate`](../../docs/core_catalog/catalog/extras_cglm.lmx#L312) — invalidate AABB min and max values
-- [`math\linear\glm_aabb2d_isvalid`](../../docs/core_catalog/catalog/extras_cglm.lmx#L313) — check if AABB is valid or not
-- [`math\linear\glm_aabb2d_merge`](../../docs/core_catalog/catalog/extras_cglm.lmx#L314) — merges two AABB bounding aabb and creates new one
-- [`math\linear\glm_aabb2d_point`](../../docs/core_catalog/catalog/extras_cglm.lmx#L315) — check if point is inside of AABB
-- [`math\linear\glm_aabb2d_radius`](../../docs/core_catalog/catalog/extras_cglm.lmx#L316) — radius of sphere which surrounds AABB
-- [`math\linear\glm_aabb2d_sizev`](../../docs/core_catalog/catalog/extras_cglm.lmx#L318)
-- [`math\linear\glm_aabb2d_transform`](../../docs/core_catalog/catalog/extras_cglm.lmx#L319) — apply transform to Axis-Aligned Bounding aabb
-- [`math\linear\glm_aabb2d_zero`](../../docs/core_catalog/catalog/extras_cglm.lmx#L320) — make [aabb] zero
-- [`math\linear\glm_aabb_aabb`](../../docs/core_catalog/catalog/extras_cglm.lmx#L321) — check if two AABB intersects
-- [`math\linear\glm_aabb_center`](../../docs/core_catalog/catalog/extras_cglm.lmx#L322) — computes center point of AABB
-- [`math\linear\glm_aabb_contains`](../../docs/core_catalog/catalog/extras_cglm.lmx#L323) — check if AABB contains other AABB
-- [`math\linear\glm_aabb_crop`](../../docs/core_catalog/catalog/extras_cglm.lmx#L324) — crops a bounding box with another one.
-- [`math\linear\glm_aabb_crop_until`](../../docs/core_catalog/catalog/extras_cglm.lmx#L325) — crops a bounding box with another one.
-- [`math\linear\glm_aabb_invalidate`](../../docs/core_catalog/catalog/extras_cglm.lmx#L327) — invalidate AABB min and max values
-- [`math\linear\glm_aabb_isvalid`](../../docs/core_catalog/catalog/extras_cglm.lmx#L328) — check if AABB is valid or not
-- [`math\linear\glm_aabb_merge`](../../docs/core_catalog/catalog/extras_cglm.lmx#L329) — merges two AABB bounding box and creates new one
-- [`math\linear\glm_aabb_point`](../../docs/core_catalog/catalog/extras_cglm.lmx#L330) — check if point is inside of AABB
-- [`math\linear\glm_aabb_print`](../../docs/core_catalog/catalog/extras_cglm.lmx#L332)
-- [`math\linear\glm_aabb_radius`](../../docs/core_catalog/catalog/extras_cglm.lmx#L333) — radius of sphere which surrounds AABB
-- [`math\linear\glm_aabb_size`](../../docs/core_catalog/catalog/extras_cglm.lmx#L334) — distance between of min and max
-- [`math\linear\glm_aabb_sphere`](../../docs/core_catalog/catalog/extras_cglm.lmx#L335) — check if AABB intersects with sphere
-- [`math\linear\glm_aabb_transform`](../../docs/core_catalog/catalog/extras_cglm.lmx#L336) — apply transform to Axis-Aligned Bounding Box
-- [`math\linear\glm_ray_at`](../../docs/core_catalog/catalog/extras_cglm.lmx#L900) — point using t by 𝐏(𝑡)=𝐀+𝑡𝐛
-- [`math\linear\glm_ray_sphere`](../../docs/core_catalog/catalog/extras_cglm.lmx#L901)
-- [`math\linear\glm_ray_triangle`](../../docs/core_catalog/catalog/extras_cglm.lmx#L902) — Möller–Trumbore ray-triangle intersection algorithm
-- [`math\linear\glm_sphere_merge`](../../docs/core_catalog/catalog/extras_cglm.lmx#L936) — merges two spheres and creates a new one
-- [`math\linear\glm_sphere_point`](../../docs/core_catalog/catalog/extras_cglm.lmx#L937) — check if sphere intersects with point
-- [`math\linear\glm_sphere_radii`](../../docs/core_catalog/catalog/extras_cglm.lmx#L938) — helper for getting sphere radius
-- [`math\linear\glm_sphere_sphere`](../../docs/core_catalog/catalog/extras_cglm.lmx#L939) — check if two sphere intersects
-- [`math\linear\glm_sphere_transform`](../../docs/core_catalog/catalog/extras_cglm.lmx#L940) — apply transform to sphere, it is just wrapper for glm_mat4_mulv3
-- [`math\linear\glmc_aabb2d_aabb`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1224)
-- [`math\linear\glmc_aabb2d_center`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1225)
-- [`math\linear\glmc_aabb2d_circle`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1226)
-- [`math\linear\glmc_aabb2d_contains`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1227)
-- [`math\linear\glmc_aabb2d_copy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1228)
-- [`math\linear\glmc_aabb2d_crop`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1229)
-- [`math\linear\glmc_aabb2d_crop_until`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1230)
-- [`math\linear\glmc_aabb2d_diag`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1231)
-- [`math\linear\glmc_aabb2d_invalidate`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1232)
-- [`math\linear\glmc_aabb2d_isvalid`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1233)
-- [`math\linear\glmc_aabb2d_merge`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1234)
-- [`math\linear\glmc_aabb2d_point`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1235)
-- [`math\linear\glmc_aabb2d_radius`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1236)
-- [`math\linear\glmc_aabb2d_sizev`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1238)
-- [`math\linear\glmc_aabb2d_transform`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1239)
-- [`math\linear\glmc_aabb2d_zero`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1240)
-- [`math\linear\glmc_aabb_aabb`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1241)
-- [`math\linear\glmc_aabb_center`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1242)
-- [`math\linear\glmc_aabb_contains`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1243)
-- [`math\linear\glmc_aabb_crop`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1244)
-- [`math\linear\glmc_aabb_crop_until`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1245)
-- [`math\linear\glmc_aabb_invalidate`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1247)
-- [`math\linear\glmc_aabb_isvalid`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1248)
-- [`math\linear\glmc_aabb_merge`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1249)
-- [`math\linear\glmc_aabb_point`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1250)
-- [`math\linear\glmc_aabb_radius`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1251)
-- [`math\linear\glmc_aabb_size`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1252)
-- [`math\linear\glmc_aabb_sphere`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1253)
-- [`math\linear\glmc_aabb_transform`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1254)
-- [`math\linear\glmc_ray_at`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1705)
-- [`math\linear\glmc_ray_sphere`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1706)
-- [`math\linear\glmc_ray_triangle`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1707)
-- [`math\linear\glmc_sphere_merge`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1732)
-- [`math\linear\glmc_sphere_point`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1733)
-- [`math\linear\glmc_sphere_radii`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1734)
-- [`math\linear\glmc_sphere_sphere`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1735)
-- [`math\linear\glmc_sphere_transform`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1736)
-- [`math\linear\glms_aabb2d_`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2050)
-- [`math\linear\glms_aabb_`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2052)
-- [`math\linear\glms_aabb_aabb`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2053)
-- [`math\linear\glms_aabb_center`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2054)
-- [`math\linear\glms_aabb_contains`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2055)
-- [`math\linear\glms_aabb_crop`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2056)
-- [`math\linear\glms_aabb_crop_until`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2057)
-- [`math\linear\glms_aabb_invalidate`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2059)
-- [`math\linear\glms_aabb_isvalid`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2060)
-- [`math\linear\glms_aabb_merge`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2061)
-- [`math\linear\glms_aabb_point`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2062)
-- [`math\linear\glms_aabb_print`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2063)
-- [`math\linear\glms_aabb_radius`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2064)
-- [`math\linear\glms_aabb_size`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2065)
-- [`math\linear\glms_aabb_sphere`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2066)
-- [`math\linear\glms_aabb_transform`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2067)
-- [`math\linear\glms_ray_`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2516)
-- [`math\linear\glms_ray_at`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2517)
-- [`math\linear\glms_ray_sphere`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2518)
-- [`math\linear\glms_ray_triangle`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2519)
-- [`math\linear\glms_sphere_merge`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2542) — merges two spheres and creates a new one
-- [`math\linear\glms_sphere_point`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2543) — check if sphere intersects with point
-- [`math\linear\glms_sphere_radii`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2544) — helper for getting sphere radius
-- [`math\linear\glms_sphere_sphere`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2545) — check if two sphere intersects
-- [`math\linear\glms_sphere_transform`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2546) — apply transform to sphere, it is just wrapper for glm_mat4_mulv3
+
+<a id="family-fixed"></a>
+### Q16.16 calculations
+
+- `math\linear\fa16_dot`
+- `math\linear\fa16_norm`
+- `math\linear\fa16_unalias`
+
+
+<a id="family-boxes"></a>
+### Axis-aligned bounds
+
+- `math\linear\glm_aabb2d_aabb` — check if two AABB intersects
+- `math\linear\glm_aabb2d_center` — computes center point of AABB
+- `math\linear\glm_aabb2d_circle` — check if AABB intersects with a circle
+- `math\linear\glm_aabb2d_contains` — check if AABB contains other AABB
+- `math\linear\glm_aabb2d_copy` — copy all members of [aabb] to [dest]
+- `math\linear\glm_aabb2d_crop` — crops a bounding aabb with another one.
+- `math\linear\glm_aabb2d_crop_until` — crops a bounding aabb with another one.
+- `math\linear\glm_aabb2d_diag` — distance between of min and max
+- `math\linear\glm_aabb2d_invalidate` — invalidate AABB min and max values
+- `math\linear\glm_aabb2d_isvalid` — check if AABB is valid or not
+- `math\linear\glm_aabb2d_merge` — merges two AABB bounding aabb and creates new one
+- `math\linear\glm_aabb2d_point` — check if point is inside of AABB
+- `math\linear\glm_aabb2d_radius` — radius of sphere which surrounds AABB
+- `math\linear\glm_aabb2d_sizev`
+- `math\linear\glm_aabb2d_transform` — apply transform to Axis-Aligned Bounding aabb
+- `math\linear\glm_aabb2d_zero` — make [aabb] zero
+- `math\linear\glm_aabb_aabb` — check if two AABB intersects
+- `math\linear\glm_aabb_center` — computes center point of AABB
+- `math\linear\glm_aabb_contains` — check if AABB contains other AABB
+- `math\linear\glm_aabb_crop` — crops a bounding box with another one.
+- `math\linear\glm_aabb_crop_until` — crops a bounding box with another one.
+- `math\linear\glm_aabb_invalidate` — invalidate AABB min and max values
+- `math\linear\glm_aabb_isvalid` — check if AABB is valid or not
+- `math\linear\glm_aabb_merge` — merges two AABB bounding box and creates new one
+- `math\linear\glm_aabb_point` — check if point is inside of AABB
+- `math\linear\glm_aabb_print`
+- `math\linear\glm_aabb_radius` — radius of sphere which surrounds AABB
+- `math\linear\glm_aabb_size` — distance between of min and max
+- `math\linear\glm_aabb_sphere` — check if AABB intersects with sphere
+- `math\linear\glm_aabb_transform` — apply transform to Axis-Aligned Bounding Box
+- `math\linear\glmc_aabb2d_aabb`
+- `math\linear\glmc_aabb2d_center`
+- `math\linear\glmc_aabb2d_circle`
+- `math\linear\glmc_aabb2d_contains`
+- `math\linear\glmc_aabb2d_copy`
+- `math\linear\glmc_aabb2d_crop`
+- `math\linear\glmc_aabb2d_crop_until`
+- `math\linear\glmc_aabb2d_diag`
+- `math\linear\glmc_aabb2d_invalidate`
+- `math\linear\glmc_aabb2d_isvalid`
+- `math\linear\glmc_aabb2d_merge`
+- `math\linear\glmc_aabb2d_point`
+- `math\linear\glmc_aabb2d_radius`
+- `math\linear\glmc_aabb2d_sizev`
+- `math\linear\glmc_aabb2d_transform`
+- `math\linear\glmc_aabb2d_zero`
+- `math\linear\glmc_aabb_aabb`
+- `math\linear\glmc_aabb_center`
+- `math\linear\glmc_aabb_contains`
+- `math\linear\glmc_aabb_crop`
+- `math\linear\glmc_aabb_crop_until`
+- `math\linear\glmc_aabb_invalidate`
+- `math\linear\glmc_aabb_isvalid`
+- `math\linear\glmc_aabb_merge`
+- `math\linear\glmc_aabb_point`
+- `math\linear\glmc_aabb_radius`
+- `math\linear\glmc_aabb_size`
+- `math\linear\glmc_aabb_sphere`
+- `math\linear\glmc_aabb_transform`
+- `math\linear\glms_aabb2d_`
+- `math\linear\glms_aabb_`
+- `math\linear\glms_aabb_aabb`
+- `math\linear\glms_aabb_center`
+- `math\linear\glms_aabb_contains`
+- `math\linear\glms_aabb_crop`
+- `math\linear\glms_aabb_crop_until`
+- `math\linear\glms_aabb_invalidate`
+- `math\linear\glms_aabb_isvalid`
+- `math\linear\glms_aabb_merge`
+- `math\linear\glms_aabb_point`
+- `math\linear\glms_aabb_print`
+- `math\linear\glms_aabb_radius`
+- `math\linear\glms_aabb_size`
+- `math\linear\glms_aabb_sphere`
+- `math\linear\glms_aabb_transform`
+
+
+<a id="family-ray"></a>
+### Rays and intersections
+
+- `math\linear\glm_ray_at` — point using t by 𝐏(𝑡)=𝐀+𝑡𝐛
+- `math\linear\glm_ray_triangle` — Möller–Trumbore ray-triangle intersection algorithm
+- `math\linear\glmc_ray_at`
+- `math\linear\glmc_ray_triangle`
+- `math\linear\glms_ray_`
+- `math\linear\glms_ray_at`
+- `math\linear\glms_ray_triangle`
+
+
+<a id="family-spheres"></a>
+### Spheres and circles
+
+- `math\linear\glm_ray_sphere`
+- `math\linear\glm_sphere_merge` — merges two spheres and creates a new one
+- `math\linear\glm_sphere_point` — check if sphere intersects with point
+- `math\linear\glm_sphere_radii` — helper for getting sphere radius
+- `math\linear\glm_sphere_sphere` — check if two sphere intersects
+- `math\linear\glm_sphere_transform` — apply transform to sphere, it is just wrapper for glm_mat4_mulv3
+- `math\linear\glmc_ray_sphere`
+- `math\linear\glmc_sphere_merge`
+- `math\linear\glmc_sphere_point`
+- `math\linear\glmc_sphere_radii`
+- `math\linear\glmc_sphere_sphere`
+- `math\linear\glmc_sphere_transform`
+- `math\linear\glms_ray_sphere`
+- `math\linear\glms_sphere_merge` — merges two spheres and creates a new one
+- `math\linear\glms_sphere_point` — check if sphere intersects with point
+- `math\linear\glms_sphere_radii` — helper for getting sphere radius
+- `math\linear\glms_sphere_sphere` — check if two sphere intersects
+- `math\linear\glms_sphere_transform` — apply transform to sphere, it is just wrapper for glm_mat4_mulv3
+
 
 [All operator groups](../operators.en.md) · [Linear algebra](math-linear.en.md)

@@ -6,16 +6,18 @@ Vector search in SQL — the sqlite-vec library.
 
 Group: `db\sql\vector`.
 
-| Library | Help | Adapters | Catalog |
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| sqlite-vec | [Help](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lmx) | [Adapters](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.lm3) | [Catalog](../../docs/core_catalog/catalog/sqlite_vec_sqlite_vec.lmx) |
+| sqlite-vec | [Help](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lmx) | [Adapters](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.lm3) | Adds vector functions and the vec0/vec_each virtual-table modules to an SQLite connection. |
 
 <a id="purpose-operations"></a>
 ## Vector search in SQL
 
-- [`db\sql\vector\sqlite3_vec_init`](../../docs/core_catalog/catalog/sqlite_vec_sqlite_vec.lmx#L42)
-- [`db\sql\vector\sqlite3_vec_numpy_init`](../../docs/core_catalog/catalog/sqlite_vec_sqlite_vec.lmx#L43)
-- [`db\sql\vector\sqlite3_vec_static_blobs_init`](../../docs/core_catalog/catalog/sqlite_vec_sqlite_vec.lmx#L44)
+Initializing sqlite-vec adds vector functions and virtual tables to an SQLite connection. NumPy and static-blob variants register their respective ways of supplying data.
+
+- `db\sql\vector\sqlite3_vec_init`
+- `db\sql\vector\sqlite3_vec_numpy_init`
+- `db\sql\vector\sqlite3_vec_static_blobs_init`
 
 <a id="example-capi_ed587c8c4b279f1f"></a>
 ### Example: `db\sql\vector\sqlite3_vec_init`
@@ -50,6 +52,6 @@ Conditions of this example:
 
 The example check expects: `0`.
 
-[Example and result check](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lmx)
+[LMX example](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lmx#L57) · [LMX test](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lmx#L79)
 
 [All operator groups](../operators.en.md)

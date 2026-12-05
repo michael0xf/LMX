@@ -6,274 +6,329 @@ Vector and matrix calculations — the liquid-dsp library.
 
 Group: `audio\dsp`.
 
-| Library | Help | Adapters | Catalog |
+A dot product reduces a pair of vectors to one value; vector arithmetic retains a set of elements; matrix multiplication sums products over the shared dimension. The selected family specifies dimensions and real or complex types.
+
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lmx) | [Adapters](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3) | [Catalog](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx) |
+| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lmx) | [Adapters](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3) | Streaming filters, modulation, resampling and signal-processing primitives. |
+
+<a id="adapter-examples"></a>
+## Adapter examples in LMX
+
+- [Matrix multiplication through `MatrixNativePrepared\liquidFloatMul`](../../docs/core_catalog/signatures/examples/usage.lm3#L46)
+
+### A shared signature for a prepared matrix call
+
+The `request` argument holds the prepared native arguments for matrix multiplication. The `Prepared` signature describes the call, while `@MatrixNativePrepared\liquidFloatMul` selects its method.
+
+```lmx
+PreparedSignatureExample:
+    @BridgeData\CallRequest: request
+    required: request
+    return: @BridgeData\CallResult
+    run:
+        throws: BridgeLowerError
+        @C99MatrixSignatures\Prepared: multiply @MatrixNativePrepared\liquidFloatMul
+        return: multiply(request := request)
+```
 
 <a id="purpose-vector-math"></a>
 ## Vector and matrix calculations
 
-- [`audio\dsp\dotprod_cccf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L732) — Copy object including all internal objects and state
-- [`audio\dsp\dotprod_cccf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L733) — Create vector dot product object
-- [`audio\dsp\dotprod_cccf_create_rev`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L734) — Create vector dot product object with time-reversed coefficients
-- [`audio\dsp\dotprod_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L735) — Destroy dotprod object, freeing all internal memory
-- [`audio\dsp\dotprod_cccf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L736) — Execute dot product on an input array
-- [`audio\dsp\dotprod_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L737) — Print dotprod object internals to standard output
-- [`audio\dsp\dotprod_cccf_recreate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L738)
-- [`audio\dsp\dotprod_cccf_recreate_rev`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L739)
-- [`audio\dsp\dotprod_cccf_run`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L740) — Run dot product without creating object.
-- [`audio\dsp\dotprod_cccf_run4`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L741)
-- [`audio\dsp\dotprod_cccf_runtime_select`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L742) — Select runtime execution method.
-- [`audio\dsp\dotprod_crcf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L743) — Copy object including all internal objects and state
-- [`audio\dsp\dotprod_crcf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L744) — Create vector dot product object
-- [`audio\dsp\dotprod_crcf_create_rev`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L745) — Create vector dot product object with time-reversed coefficients
-- [`audio\dsp\dotprod_crcf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L746) — Destroy dotprod object, freeing all internal memory
-- [`audio\dsp\dotprod_crcf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L747) — Execute dot product on an input array
-- [`audio\dsp\dotprod_crcf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L748) — Print dotprod object internals to standard output
-- [`audio\dsp\dotprod_crcf_recreate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L749)
-- [`audio\dsp\dotprod_crcf_recreate_rev`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L750)
-- [`audio\dsp\dotprod_crcf_run`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L751) — Run dot product without creating object.
-- [`audio\dsp\dotprod_crcf_run4`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L752)
-- [`audio\dsp\dotprod_crcf_runtime_select`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L753) — Select runtime execution method.
-- [`audio\dsp\dotprod_rrrf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L754) — Copy object including all internal objects and state
-- [`audio\dsp\dotprod_rrrf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L755) — Create vector dot product object
-- [`audio\dsp\dotprod_rrrf_create_rev`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L756) — Create vector dot product object with time-reversed coefficients
-- [`audio\dsp\dotprod_rrrf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L757) — Destroy dotprod object, freeing all internal memory
-- [`audio\dsp\dotprod_rrrf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L758) — Execute dot product on an input array
-- [`audio\dsp\dotprod_rrrf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L759) — Print dotprod object internals to standard output
-- [`audio\dsp\dotprod_rrrf_recreate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L760)
-- [`audio\dsp\dotprod_rrrf_recreate_rev`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L761)
-- [`audio\dsp\dotprod_rrrf_run`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L762) — Run dot product without creating object.
-- [`audio\dsp\dotprod_rrrf_run4`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L763)
-- [`audio\dsp\dotprod_rrrf_runtime_select`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L764) — Select runtime execution method.
-- [`audio\dsp\liquid_bdotprod`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1608) — compute binary dot-product between two integers
-- [`audio\dsp\liquid_bdotprod_uint16`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1609) — compute binary dot products on 16-bit words
-- [`audio\dsp\liquid_bdotprod_uint32`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1610) — compute binary dot products on 32-bit words
-- [`audio\dsp\liquid_bdotprod_uint8`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1611) — compute binary dot products on 8-bit words
-- [`audio\dsp\liquid_compare_float`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1619) — compare two values (e.g. qsort), single-precision float
-- [`audio\dsp\liquid_sumsqcf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1762)
-- [`audio\dsp\liquid_sumsqf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1763)
-- [`audio\dsp\liquid_vectorcf_abs`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1780) — Compute absolute value of each element: y[i] = \|x[i]\|
-- [`audio\dsp\liquid_vectorcf_add`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1781) — Add each element pointwise: z[i] = x[i] + y[i]
-- [`audio\dsp\liquid_vectorcf_addscalar`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1782) — Add scalar to each element: y[i] = x[i] + c
-- [`audio\dsp\liquid_vectorcf_carg`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1783) — Compute angle of each element: theta[i] = arg{ x[i] }
-- [`audio\dsp\liquid_vectorcf_cexpj`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1784) — Compute complex phase rotation: x[i] = exp{j theta[i]}
-- [`audio\dsp\liquid_vectorcf_init`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1785) — Initialize vector with scalar: x[i] = c (scalar)
-- [`audio\dsp\liquid_vectorcf_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1786) — Multiply each element pointwise: z[i] = x[i] * y[i]
-- [`audio\dsp\liquid_vectorcf_mulscalar`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1787) — Multiply each element with scalar: y[i] = x[i] * c
-- [`audio\dsp\liquid_vectorcf_norm`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1788) — Compute l-2 norm: sqrt{ sum{ \|x\|^2 } }
-- [`audio\dsp\liquid_vectorcf_normalize`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1789) — Scale vector elements by l-2 norm: y[i] = x[i]/norm(x)
-- [`audio\dsp\liquid_vectorcf_pnorm`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1790) — Compute l-p norm: { sum{ \|x\|^p } }^(1/p)
-- [`audio\dsp\liquid_vectorcf_sumsq`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1791) — Compute sum of squares: sum{ \|x\|^2 }
-- [`audio\dsp\liquid_vectorf_abs`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1792) — Compute absolute value of each element: y[i] = \|x[i]\|
-- [`audio\dsp\liquid_vectorf_add`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1793) — Add each element pointwise: z[i] = x[i] + y[i]
-- [`audio\dsp\liquid_vectorf_addscalar`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1794) — Add scalar to each element: y[i] = x[i] + c
-- [`audio\dsp\liquid_vectorf_carg`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1795) — Compute angle of each element: theta[i] = arg{ x[i] }
-- [`audio\dsp\liquid_vectorf_cexpj`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1796) — Compute complex phase rotation: x[i] = exp{j theta[i]}
-- [`audio\dsp\liquid_vectorf_init`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1797) — Initialize vector with scalar: x[i] = c (scalar)
-- [`audio\dsp\liquid_vectorf_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1798) — Multiply each element pointwise: z[i] = x[i] * y[i]
-- [`audio\dsp\liquid_vectorf_mulscalar`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1799) — Multiply each element with scalar: y[i] = x[i] * c
-- [`audio\dsp\liquid_vectorf_norm`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1800) — Compute l-2 norm: sqrt{ sum{ \|x\|^2 } }
-- [`audio\dsp\liquid_vectorf_normalize`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1801) — Scale vector elements by l-2 norm: y[i] = x[i]/norm(x)
-- [`audio\dsp\liquid_vectorf_pnorm`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1802) — Compute l-p norm: { sum{ \|x\|^p } }^(1/p)
-- [`audio\dsp\liquid_vectorf_sumsq`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1803) — Compute sum of squares: sum{ \|x\|^2 }
-- [`audio\dsp\liquid_vlog`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1804) — append a log message to the logger with variable arguments
-- [`audio\dsp\matrix_add`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1807) — Perform point-wise addition between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\).
-- [`audio\dsp\matrix_aug`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1808) — Augment two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\)
-- [`audio\dsp\matrix_cgsolve`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1809) — Solve linear system of equations using conjugate gradient method.
-- [`audio\dsp\matrix_chol`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1810) — Compute Cholesky decomposition of a symmetric/Hermitian positive-definite matrix as \( \vec{A} = \vec{L}\vec{L}^T \)
-- [`audio\dsp\matrix_det`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1811) — Compute the determinant of a square matrix \(\vec{X}\)
-- [`audio\dsp\matrix_div`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1812) — Solve \(\vec{X} = \vec{Y} \vec{Z}\) for \(\vec{Z}\) for square matrices of size \(n\)
-- [`audio\dsp\matrix_eye`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1813) — Generate the identity square matrix of size \(n\)
-- [`audio\dsp\matrix_gjelim`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1814) — Perform Gauss-Jordan elimination on matrix \(\vec{X}\)
-- [`audio\dsp\matrix_gramschmidt`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1815) — Perform orthonormalization using the Gram-Schmidt algorithm
-- [`audio\dsp\matrix_hermitian`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1816) — Compute the in-place Hermitian transpose of the matrix \(\vec{X}\)
-- [`audio\dsp\matrix_hermitian_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1817) — Compute \(\vec{X}^H\vec{X}\) on a \(m \times n\) matrix.
-- [`audio\dsp\matrix_inv`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1818) — Compute the inverse of a square matrix \(\vec{X}\)
-- [`audio\dsp\matrix_linsolve`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1819) — Solve linear system of \(n\) equations: \(\vec{A}\vec{x} = \vec{b}\)
-- [`audio\dsp\matrix_ludecomp_crout`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1820) — Perform L/U/P decomposition using Crout's method
-- [`audio\dsp\matrix_ludecomp_doolittle`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1821) — Perform L/U/P decomposition, Doolittle's method
-- [`audio\dsp\matrix_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1822) — Multiply two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\).
-- [`audio\dsp\matrix_mul_hermitian`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1823) — Compute \(\vec{X}\vec{X}^H\) on a \(m \times n\) matrix.
-- [`audio\dsp\matrix_mul_transpose`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1824) — Compute \(\vec{X}\vec{X}^T\) on a \(m \times n\) matrix.
-- [`audio\dsp\matrix_ones`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1825) — Generate the all-ones matrix of size \(n\)
-- [`audio\dsp\matrix_pdiv`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1826) — Perform point-wise division between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}/\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
-- [`audio\dsp\matrix_pivot`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1827) — Pivot on element \(\vec{X}_{i,j}\)
-- [`audio\dsp\matrix_pmul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1828) — Perform point-wise multiplication between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j} \vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
-- [`audio\dsp\matrix_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1829) — Print array as matrix to stdout
-- [`audio\dsp\matrix_qrdecomp_gramschmidt`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1830) — Compute QR decomposition using the Gram–Schmidt algorithm: `A = Q R`.
-- [`audio\dsp\matrix_sub`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1831) — Perform point-wise subtraction between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}-\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
-- [`audio\dsp\matrix_swaprows`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1832) — Swap rows _r1 and _r2 of matrix \(\vec{X}\)
-- [`audio\dsp\matrix_trans`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1833) — Compute the in-place transpose of the matrix \(\vec{X}\)
-- [`audio\dsp\matrix_transpose_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1834) — Compute \(\vec{X}^T\vec{X}\) on a \(m \times n\) matrix.
-- [`audio\dsp\matrix_zeros`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1835) — Generate the all-zeros matrix of size \(n\)
-- [`audio\dsp\matrixc_add`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1837) — Perform point-wise addition between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\).
-- [`audio\dsp\matrixc_aug`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1838) — Augment two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\)
-- [`audio\dsp\matrixc_cgsolve`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1839) — Solve linear system of equations using conjugate gradient method.
-- [`audio\dsp\matrixc_chol`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1840) — Compute Cholesky decomposition of a symmetric/Hermitian positive-definite matrix as \( \vec{A} = \vec{L}\vec{L}^T \)
-- [`audio\dsp\matrixc_det`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1841) — Compute the determinant of a square matrix \(\vec{X}\)
-- [`audio\dsp\matrixc_div`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1842) — Solve \(\vec{X} = \vec{Y} \vec{Z}\) for \(\vec{Z}\) for square matrices of size \(n\)
-- [`audio\dsp\matrixc_eye`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1843) — Generate the identity square matrix of size \(n\)
-- [`audio\dsp\matrixc_gjelim`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1844) — Perform Gauss-Jordan elimination on matrix \(\vec{X}\)
-- [`audio\dsp\matrixc_gramschmidt`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1845) — Perform orthonormalization using the Gram-Schmidt algorithm
-- [`audio\dsp\matrixc_hermitian`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1846) — Compute the in-place Hermitian transpose of the matrix \(\vec{X}\)
-- [`audio\dsp\matrixc_hermitian_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1847) — Compute \(\vec{X}^H\vec{X}\) on a \(m \times n\) matrix.
-- [`audio\dsp\matrixc_inv`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1848) — Compute the inverse of a square matrix \(\vec{X}\)
-- [`audio\dsp\matrixc_linsolve`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1849) — Solve linear system of \(n\) equations: \(\vec{A}\vec{x} = \vec{b}\)
-- [`audio\dsp\matrixc_ludecomp_crout`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1850) — Perform L/U/P decomposition using Crout's method
-- [`audio\dsp\matrixc_ludecomp_doolittle`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1851) — Perform L/U/P decomposition, Doolittle's method
-- [`audio\dsp\matrixc_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1852) — Multiply two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\).
-- [`audio\dsp\matrixc_mul_hermitian`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1853) — Compute \(\vec{X}\vec{X}^H\) on a \(m \times n\) matrix.
-- [`audio\dsp\matrixc_mul_transpose`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1854) — Compute \(\vec{X}\vec{X}^T\) on a \(m \times n\) matrix.
-- [`audio\dsp\matrixc_ones`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1855) — Generate the all-ones matrix of size \(n\)
-- [`audio\dsp\matrixc_pdiv`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1856) — Perform point-wise division between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}/\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
-- [`audio\dsp\matrixc_pivot`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1857) — Pivot on element \(\vec{X}_{i,j}\)
-- [`audio\dsp\matrixc_pmul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1858) — Perform point-wise multiplication between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j} \vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
-- [`audio\dsp\matrixc_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1859) — Print array as matrix to stdout
-- [`audio\dsp\matrixc_qrdecomp_gramschmidt`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1860) — Compute QR decomposition using the Gram–Schmidt algorithm: `A = Q R`.
-- [`audio\dsp\matrixc_sub`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1861) — Perform point-wise subtraction between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}-\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
-- [`audio\dsp\matrixc_swaprows`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1862) — Swap rows _r1 and _r2 of matrix \(\vec{X}\)
-- [`audio\dsp\matrixc_trans`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1863) — Compute the in-place transpose of the matrix \(\vec{X}\)
-- [`audio\dsp\matrixc_transpose_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1864) — Compute \(\vec{X}^T\vec{X}\) on a \(m \times n\) matrix.
-- [`audio\dsp\matrixc_zeros`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1865) — Generate the all-zeros matrix of size \(n\)
-- [`audio\dsp\matrixcf_add`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1867) — Perform point-wise addition between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\).
-- [`audio\dsp\matrixcf_aug`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1868) — Augment two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\)
-- [`audio\dsp\matrixcf_cgsolve`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1869) — Solve linear system of equations using conjugate gradient method.
-- [`audio\dsp\matrixcf_chol`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1870) — Compute Cholesky decomposition of a symmetric/Hermitian positive-definite matrix as \( \vec{A} = \vec{L}\vec{L}^T \)
-- [`audio\dsp\matrixcf_det`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1871) — Compute the determinant of a square matrix \(\vec{X}\)
-- [`audio\dsp\matrixcf_div`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1872) — Solve \(\vec{X} = \vec{Y} \vec{Z}\) for \(\vec{Z}\) for square matrices of size \(n\)
-- [`audio\dsp\matrixcf_eye`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1873) — Generate the identity square matrix of size \(n\)
-- [`audio\dsp\matrixcf_gjelim`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1874) — Perform Gauss-Jordan elimination on matrix \(\vec{X}\)
-- [`audio\dsp\matrixcf_gramschmidt`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1875) — Perform orthonormalization using the Gram-Schmidt algorithm
-- [`audio\dsp\matrixcf_hermitian`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1876) — Compute the in-place Hermitian transpose of the matrix \(\vec{X}\)
-- [`audio\dsp\matrixcf_hermitian_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1877) — Compute \(\vec{X}^H\vec{X}\) on a \(m \times n\) matrix.
-- [`audio\dsp\matrixcf_inv`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1878) — Compute the inverse of a square matrix \(\vec{X}\)
-- [`audio\dsp\matrixcf_linsolve`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1879) — Solve linear system of \(n\) equations: \(\vec{A}\vec{x} = \vec{b}\)
-- [`audio\dsp\matrixcf_ludecomp_crout`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1880) — Perform L/U/P decomposition using Crout's method
-- [`audio\dsp\matrixcf_ludecomp_doolittle`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1881) — Perform L/U/P decomposition, Doolittle's method
-- [`audio\dsp\matrixcf_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1882) — Multiply two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\).
-- [`audio\dsp\matrixcf_mul_hermitian`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1883) — Compute \(\vec{X}\vec{X}^H\) on a \(m \times n\) matrix.
-- [`audio\dsp\matrixcf_mul_transpose`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1884) — Compute \(\vec{X}\vec{X}^T\) on a \(m \times n\) matrix.
-- [`audio\dsp\matrixcf_ones`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1885) — Generate the all-ones matrix of size \(n\)
-- [`audio\dsp\matrixcf_pdiv`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1886) — Perform point-wise division between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}/\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
-- [`audio\dsp\matrixcf_pivot`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1887) — Pivot on element \(\vec{X}_{i,j}\)
-- [`audio\dsp\matrixcf_pmul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1888) — Perform point-wise multiplication between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j} \vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
-- [`audio\dsp\matrixcf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1889) — Print array as matrix to stdout
-- [`audio\dsp\matrixcf_qrdecomp_gramschmidt`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1890) — Compute QR decomposition using the Gram–Schmidt algorithm: `A = Q R`.
-- [`audio\dsp\matrixcf_sub`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1891) — Perform point-wise subtraction between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}-\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
-- [`audio\dsp\matrixcf_swaprows`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1892) — Swap rows _r1 and _r2 of matrix \(\vec{X}\)
-- [`audio\dsp\matrixcf_trans`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1893) — Compute the in-place transpose of the matrix \(\vec{X}\)
-- [`audio\dsp\matrixcf_transpose_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1894) — Compute \(\vec{X}^T\vec{X}\) on a \(m \times n\) matrix.
-- [`audio\dsp\matrixcf_zeros`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1895) — Generate the all-zeros matrix of size \(n\)
-- [`audio\dsp\matrixf_add`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1897) — Perform point-wise addition between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\).
-- [`audio\dsp\matrixf_aug`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1898) — Augment two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\)
-- [`audio\dsp\matrixf_cgsolve`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1899) — Solve linear system of equations using conjugate gradient method.
-- [`audio\dsp\matrixf_chol`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1900) — Compute Cholesky decomposition of a symmetric/Hermitian positive-definite matrix as \( \vec{A} = \vec{L}\vec{L}^T \)
-- [`audio\dsp\matrixf_det`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1901) — Compute the determinant of a square matrix \(\vec{X}\)
-- [`audio\dsp\matrixf_div`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1902) — Solve \(\vec{X} = \vec{Y} \vec{Z}\) for \(\vec{Z}\) for square matrices of size \(n\)
-- [`audio\dsp\matrixf_eye`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1903) — Generate the identity square matrix of size \(n\)
-- [`audio\dsp\matrixf_gjelim`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1904) — Perform Gauss-Jordan elimination on matrix \(\vec{X}\)
-- [`audio\dsp\matrixf_gramschmidt`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1905) — Perform orthonormalization using the Gram-Schmidt algorithm
-- [`audio\dsp\matrixf_hermitian`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1906) — Compute the in-place Hermitian transpose of the matrix \(\vec{X}\)
-- [`audio\dsp\matrixf_hermitian_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1907) — Compute \(\vec{X}^H\vec{X}\) on a \(m \times n\) matrix.
-- [`audio\dsp\matrixf_inv`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1908) — Compute the inverse of a square matrix \(\vec{X}\)
-- [`audio\dsp\matrixf_linsolve`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1909) — Solve linear system of \(n\) equations: \(\vec{A}\vec{x} = \vec{b}\)
-- [`audio\dsp\matrixf_ludecomp_crout`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1910) — Perform L/U/P decomposition using Crout's method
-- [`audio\dsp\matrixf_ludecomp_doolittle`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1911) — Perform L/U/P decomposition, Doolittle's method
-- [`audio\dsp\matrixf_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1912) — Multiply two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\).
-- [`audio\dsp\matrixf_mul_hermitian`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1913) — Compute \(\vec{X}\vec{X}^H\) on a \(m \times n\) matrix.
-- [`audio\dsp\matrixf_mul_transpose`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1914) — Compute \(\vec{X}\vec{X}^T\) on a \(m \times n\) matrix.
-- [`audio\dsp\matrixf_ones`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1915) — Generate the all-ones matrix of size \(n\)
-- [`audio\dsp\matrixf_pdiv`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1916) — Perform point-wise division between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}/\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
-- [`audio\dsp\matrixf_pivot`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1917) — Pivot on element \(\vec{X}_{i,j}\)
-- [`audio\dsp\matrixf_pmul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1918) — Perform point-wise multiplication between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j} \vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
-- [`audio\dsp\matrixf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1919) — Print array as matrix to stdout
-- [`audio\dsp\matrixf_qrdecomp_gramschmidt`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1920) — Compute QR decomposition using the Gram–Schmidt algorithm: `A = Q R`.
-- [`audio\dsp\matrixf_sub`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1921) — Perform point-wise subtraction between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}-\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
-- [`audio\dsp\matrixf_swaprows`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1922) — Swap rows _r1 and _r2 of matrix \(\vec{X}\)
-- [`audio\dsp\matrixf_trans`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1923) — Compute the in-place transpose of the matrix \(\vec{X}\)
-- [`audio\dsp\matrixf_transpose_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1924) — Compute \(\vec{X}^T\vec{X}\) on a \(m \times n\) matrix.
-- [`audio\dsp\matrixf_zeros`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1925) — Generate the all-zeros matrix of size \(n\)
-- [`audio\dsp\optim_sort`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2138) — sort candidate values by index
-- [`audio\dsp\optim_threshold_switch`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2139)
-- [`audio\dsp\poly_findroots`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2172) — Find the complex roots of a polynomial.
-- [`audio\dsp\poly_findroots_bairstow`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2173) — Find the complex roots of the polynomial using Bairstow's method.
-- [`audio\dsp\poly_fit`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2175) — Perform least-squares polynomial fit on data set
-- [`audio\dsp\poly_fit_lagrange`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2176) — Perform Lagrange polynomial exact fit on data set
-- [`audio\dsp\poly_fit_lagrange_barycentric`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2177) — Compute Lagrange polynomial fit in the barycentric form.
-- [`audio\dsp\poly_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2179) — Multiply polynomials `a` and `b`; the result has `length(a) + length(b) - 1` coefficients.
-- [`audio\dsp\poly_val`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2180) — Evaluate polynomial _p at value _x
-- [`audio\dsp\poly_val_lagrange_barycentric`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2181) — Perform Lagrange polynomial interpolation using the barycentric form of the weights.
-- [`audio\dsp\polyc_findroots`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2186) — Find the complex roots of a polynomial.
-- [`audio\dsp\polyc_findroots_bairstow`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2187) — Find the complex roots of the polynomial using Bairstow's method.
-- [`audio\dsp\polyc_fit`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2189) — Perform least-squares polynomial fit on data set
-- [`audio\dsp\polyc_fit_lagrange`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2190) — Perform Lagrange polynomial exact fit on data set
-- [`audio\dsp\polyc_fit_lagrange_barycentric`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2191) — Compute Lagrange polynomial fit in the barycentric form.
-- [`audio\dsp\polyc_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2193) — Multiply polynomials `a` and `b`; the result has `length(a) + length(b) - 1` coefficients.
-- [`audio\dsp\polyc_val`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2194) — Evaluate polynomial _p at value _x
-- [`audio\dsp\polyc_val_lagrange_barycentric`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2195) — Perform Lagrange polynomial interpolation using the barycentric form of the weights.
-- [`audio\dsp\polycf_findroots`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2200) — Find the complex roots of a polynomial.
-- [`audio\dsp\polycf_findroots_bairstow`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2201) — Find the complex roots of the polynomial using Bairstow's method.
-- [`audio\dsp\polycf_fit`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2203) — Perform least-squares polynomial fit on data set
-- [`audio\dsp\polycf_fit_lagrange`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2204) — Perform Lagrange polynomial exact fit on data set
-- [`audio\dsp\polycf_fit_lagrange_barycentric`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2205) — Compute Lagrange polynomial fit in the barycentric form.
-- [`audio\dsp\polycf_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2207) — Multiply polynomials `a` and `b`; the result has `length(a) + length(b) - 1` coefficients.
-- [`audio\dsp\polycf_val`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2208) — Evaluate polynomial _p at value _x
-- [`audio\dsp\polycf_val_lagrange_barycentric`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2209) — Perform Lagrange polynomial interpolation using the barycentric form of the weights.
-- [`audio\dsp\polyf_findroots`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2214) — Find the complex roots of a polynomial.
-- [`audio\dsp\polyf_findroots_bairstow`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2215) — Find the complex roots of the polynomial using Bairstow's method.
-- [`audio\dsp\polyf_fit`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2217) — Perform least-squares polynomial fit on data set
-- [`audio\dsp\polyf_fit_lagrange`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2218) — Perform Lagrange polynomial exact fit on data set
-- [`audio\dsp\polyf_fit_lagrange_barycentric`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2219) — Compute Lagrange polynomial fit in the barycentric form.
-- [`audio\dsp\polyf_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2221) — Multiply polynomials `a` and `b`; the result has `length(a) + length(b) - 1` coefficients.
-- [`audio\dsp\polyf_val`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2222) — Evaluate polynomial _p at value _x
-- [`audio\dsp\polyf_val_lagrange_barycentric`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2223) — Perform Lagrange polynomial interpolation using the barycentric form of the weights.
-- [`audio\dsp\smatrixb_clear`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2530) — Zero all elements and retain allocated memory
-- [`audio\dsp\smatrixb_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2531) — Create \(M \times N\) sparse matrix, initialized with zeros
-- [`audio\dsp\smatrixb_create_array`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2532) — Create \(M \times N\) sparse matrix, initialized on array
-- [`audio\dsp\smatrixb_delete`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2533) — Delete an element at index, freeing memory
-- [`audio\dsp\smatrixb_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2534) — Destroy object, freeing all internal memory
-- [`audio\dsp\smatrixb_eye`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2535) — Initialize to identity matrix; set all diagonal elements to 1, all others to 0.
-- [`audio\dsp\smatrixb_get`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2536) — Get the value from matrix at specified row and column
-- [`audio\dsp\smatrixb_insert`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2537) — Insert an element at index, allocating memory as necessary
-- [`audio\dsp\smatrixb_isset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2538) — Determine if value has been set (allocated memory)
-- [`audio\dsp\smatrixb_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2539) — Multiply two sparse matrices, \( \vec{Z} = \vec{X} \vec{Y} \)
-- [`audio\dsp\smatrixb_mulf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2540) — multiply sparse binary matrix by floating-point matrix
-- [`audio\dsp\smatrixb_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2541) — Print sparse matrix in compact form to stdout
-- [`audio\dsp\smatrixb_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2543) — Zero all elements and clear memory
-- [`audio\dsp\smatrixb_set`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2544) — Set the value in matrix at specified row and column, allocating memory if needed
-- [`audio\dsp\smatrixb_size`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2545) — Get size of sparse matrix (number of rows and columns)
-- [`audio\dsp\smatrixb_vmul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2546) — Multiply sparse matrix by vector
-- [`audio\dsp\smatrixb_vmulf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2547) — multiply sparse binary matrix by floating-point vector
-- [`audio\dsp\smatrixf_clear`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2548) — Zero all elements and retain allocated memory
-- [`audio\dsp\smatrixf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2549) — Create \(M \times N\) sparse matrix, initialized with zeros
-- [`audio\dsp\smatrixf_create_array`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2550) — Create \(M \times N\) sparse matrix, initialized on array
-- [`audio\dsp\smatrixf_delete`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2551) — Delete an element at index, freeing memory
-- [`audio\dsp\smatrixf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2552) — Destroy object, freeing all internal memory
-- [`audio\dsp\smatrixf_eye`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2553) — Initialize to identity matrix; set all diagonal elements to 1, all others to 0.
-- [`audio\dsp\smatrixf_get`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2554) — Get the value from matrix at specified row and column
-- [`audio\dsp\smatrixf_insert`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2555) — Insert an element at index, allocating memory as necessary
-- [`audio\dsp\smatrixf_isset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2556) — Determine if value has been set (allocated memory)
-- [`audio\dsp\smatrixf_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2557) — Multiply two sparse matrices, \( \vec{Z} = \vec{X} \vec{Y} \)
-- [`audio\dsp\smatrixf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2558) — Print sparse matrix in compact form to stdout
-- [`audio\dsp\smatrixf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2560) — Zero all elements and clear memory
-- [`audio\dsp\smatrixf_set`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2561) — Set the value in matrix at specified row and column, allocating memory if needed
-- [`audio\dsp\smatrixf_size`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2562) — Get size of sparse matrix (number of rows and columns)
-- [`audio\dsp\smatrixf_vmul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2563) — Multiply sparse matrix by vector
-- [`audio\dsp\smatrixi_clear`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2564) — Zero all elements and retain allocated memory
-- [`audio\dsp\smatrixi_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2565) — Create \(M \times N\) sparse matrix, initialized with zeros
-- [`audio\dsp\smatrixi_create_array`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2566) — Create \(M \times N\) sparse matrix, initialized on array
-- [`audio\dsp\smatrixi_delete`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2567) — Delete an element at index, freeing memory
-- [`audio\dsp\smatrixi_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2568) — Destroy object, freeing all internal memory
-- [`audio\dsp\smatrixi_eye`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2569) — Initialize to identity matrix; set all diagonal elements to 1, all others to 0.
-- [`audio\dsp\smatrixi_get`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2570) — Get the value from matrix at specified row and column
-- [`audio\dsp\smatrixi_insert`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2571) — Insert an element at index, allocating memory as necessary
-- [`audio\dsp\smatrixi_isset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2572) — Determine if value has been set (allocated memory)
-- [`audio\dsp\smatrixi_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2573) — Multiply two sparse matrices, \( \vec{Z} = \vec{X} \vec{Y} \)
-- [`audio\dsp\smatrixi_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2574) — Print sparse matrix in compact form to stdout
-- [`audio\dsp\smatrixi_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2576) — Zero all elements and clear memory
-- [`audio\dsp\smatrixi_set`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2577) — Set the value in matrix at specified row and column, allocating memory if needed
-- [`audio\dsp\smatrixi_size`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2578) — Get size of sparse matrix (number of rows and columns)
-- [`audio\dsp\smatrixi_vmul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2579) — Multiply sparse matrix by vector
+
+<a id="family-dsp-dotprod"></a>
+### Dot products
+
+- `audio\dsp\dotprod_cccf_copy` — Copy object including all internal objects and state
+- `audio\dsp\dotprod_cccf_create` — Create vector dot product object
+- `audio\dsp\dotprod_cccf_create_rev` — Create vector dot product object with time-reversed coefficients
+- `audio\dsp\dotprod_cccf_destroy` — Destroy dotprod object, freeing all internal memory
+- `audio\dsp\dotprod_cccf_execute` — Execute dot product on an input array
+- `audio\dsp\dotprod_cccf_print` — Print dotprod object internals to standard output
+- `audio\dsp\dotprod_cccf_recreate`
+- `audio\dsp\dotprod_cccf_recreate_rev`
+- `audio\dsp\dotprod_cccf_run` — Run dot product without creating object.
+- `audio\dsp\dotprod_cccf_run4`
+- `audio\dsp\dotprod_cccf_runtime_select` — Select runtime execution method.
+- `audio\dsp\dotprod_crcf_copy` — Copy object including all internal objects and state
+- `audio\dsp\dotprod_crcf_create` — Create vector dot product object
+- `audio\dsp\dotprod_crcf_create_rev` — Create vector dot product object with time-reversed coefficients
+- `audio\dsp\dotprod_crcf_destroy` — Destroy dotprod object, freeing all internal memory
+- `audio\dsp\dotprod_crcf_execute` — Execute dot product on an input array
+- `audio\dsp\dotprod_crcf_print` — Print dotprod object internals to standard output
+- `audio\dsp\dotprod_crcf_recreate`
+- `audio\dsp\dotprod_crcf_recreate_rev`
+- `audio\dsp\dotprod_crcf_run` — Run dot product without creating object.
+- `audio\dsp\dotprod_crcf_run4`
+- `audio\dsp\dotprod_crcf_runtime_select` — Select runtime execution method.
+- `audio\dsp\dotprod_rrrf_copy` — Copy object including all internal objects and state
+- `audio\dsp\dotprod_rrrf_create` — Create vector dot product object
+- `audio\dsp\dotprod_rrrf_create_rev` — Create vector dot product object with time-reversed coefficients
+- `audio\dsp\dotprod_rrrf_destroy` — Destroy dotprod object, freeing all internal memory
+- `audio\dsp\dotprod_rrrf_execute` — Execute dot product on an input array
+- `audio\dsp\dotprod_rrrf_print` — Print dotprod object internals to standard output
+- `audio\dsp\dotprod_rrrf_recreate`
+- `audio\dsp\dotprod_rrrf_recreate_rev`
+- `audio\dsp\dotprod_rrrf_run` — Run dot product without creating object.
+- `audio\dsp\dotprod_rrrf_run4`
+- `audio\dsp\dotprod_rrrf_runtime_select` — Select runtime execution method.
+- `audio\dsp\liquid_bdotprod` — compute binary dot-product between two integers
+- `audio\dsp\liquid_bdotprod_uint16` — compute binary dot products on 16-bit words
+- `audio\dsp\liquid_bdotprod_uint32` — compute binary dot products on 32-bit words
+- `audio\dsp\liquid_bdotprod_uint8` — compute binary dot products on 8-bit words
+- `audio\dsp\liquid_sumsqcf`
+- `audio\dsp\liquid_sumsqf`
+
+
+<a id="family-dsp-vector"></a>
+### Vector operations
+
+- `audio\dsp\liquid_compare_float` — compare two values (e.g. qsort), single-precision float
+- `audio\dsp\liquid_vectorcf_abs` — Compute absolute value of each element: y[i] = \|x[i]\|
+- `audio\dsp\liquid_vectorcf_add` — Add each element pointwise: z[i] = x[i] + y[i]
+- `audio\dsp\liquid_vectorcf_addscalar` — Add scalar to each element: y[i] = x[i] + c
+- `audio\dsp\liquid_vectorcf_carg` — Compute angle of each element: theta[i] = arg{ x[i] }
+- `audio\dsp\liquid_vectorcf_cexpj` — Compute complex phase rotation: x[i] = exp{j theta[i]}
+- `audio\dsp\liquid_vectorcf_init` — Initialize vector with scalar: x[i] = c (scalar)
+- `audio\dsp\liquid_vectorcf_mul` — Multiply each element pointwise: z[i] = x[i] * y[i]
+- `audio\dsp\liquid_vectorcf_mulscalar` — Multiply each element with scalar: y[i] = x[i] * c
+- `audio\dsp\liquid_vectorcf_norm` — Compute l-2 norm: sqrt{ sum{ \|x\|^2 } }
+- `audio\dsp\liquid_vectorcf_normalize` — Scale vector elements by l-2 norm: y[i] = x[i]/norm(x)
+- `audio\dsp\liquid_vectorcf_pnorm` — Compute l-p norm: { sum{ \|x\|^p } }^(1/p)
+- `audio\dsp\liquid_vectorcf_sumsq` — Compute sum of squares: sum{ \|x\|^2 }
+- `audio\dsp\liquid_vectorf_abs` — Compute absolute value of each element: y[i] = \|x[i]\|
+- `audio\dsp\liquid_vectorf_add` — Add each element pointwise: z[i] = x[i] + y[i]
+- `audio\dsp\liquid_vectorf_addscalar` — Add scalar to each element: y[i] = x[i] + c
+- `audio\dsp\liquid_vectorf_carg` — Compute angle of each element: theta[i] = arg{ x[i] }
+- `audio\dsp\liquid_vectorf_cexpj` — Compute complex phase rotation: x[i] = exp{j theta[i]}
+- `audio\dsp\liquid_vectorf_init` — Initialize vector with scalar: x[i] = c (scalar)
+- `audio\dsp\liquid_vectorf_mul` — Multiply each element pointwise: z[i] = x[i] * y[i]
+- `audio\dsp\liquid_vectorf_mulscalar` — Multiply each element with scalar: y[i] = x[i] * c
+- `audio\dsp\liquid_vectorf_norm` — Compute l-2 norm: sqrt{ sum{ \|x\|^2 } }
+- `audio\dsp\liquid_vectorf_normalize` — Scale vector elements by l-2 norm: y[i] = x[i]/norm(x)
+- `audio\dsp\liquid_vectorf_pnorm` — Compute l-p norm: { sum{ \|x\|^p } }^(1/p)
+- `audio\dsp\liquid_vectorf_sumsq` — Compute sum of squares: sum{ \|x\|^2 }
+
+
+<a id="family-audio-log"></a>
+### Diagnostics
+
+- `audio\dsp\liquid_vlog` — append a log message to the logger with variable arguments
+
+
+<a id="family-dsp-matrix-real"></a>
+### Dense real matrices
+
+- `audio\dsp\matrix_add` — Perform point-wise addition between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\).
+- `audio\dsp\matrix_aug` — Augment two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\)
+- `audio\dsp\matrix_cgsolve` — Solve linear system of equations using conjugate gradient method.
+- `audio\dsp\matrix_chol` — Compute Cholesky decomposition of a symmetric/Hermitian positive-definite matrix as \( \vec{A} = \vec{L}\vec{L}^T \)
+- `audio\dsp\matrix_det` — Compute the determinant of a square matrix \(\vec{X}\)
+- `audio\dsp\matrix_div` — Solve \(\vec{X} = \vec{Y} \vec{Z}\) for \(\vec{Z}\) for square matrices of size \(n\)
+- `audio\dsp\matrix_eye` — Generate the identity square matrix of size \(n\)
+- `audio\dsp\matrix_gjelim` — Perform Gauss-Jordan elimination on matrix \(\vec{X}\)
+- `audio\dsp\matrix_gramschmidt` — Perform orthonormalization using the Gram-Schmidt algorithm
+- `audio\dsp\matrix_hermitian` — Compute the in-place Hermitian transpose of the matrix \(\vec{X}\)
+- `audio\dsp\matrix_hermitian_mul` — Compute \(\vec{X}^H\vec{X}\) on a \(m \times n\) matrix.
+- `audio\dsp\matrix_inv` — Compute the inverse of a square matrix \(\vec{X}\)
+- `audio\dsp\matrix_linsolve` — Solve linear system of \(n\) equations: \(\vec{A}\vec{x} = \vec{b}\)
+- `audio\dsp\matrix_ludecomp_crout` — Perform L/U/P decomposition using Crout's method
+- `audio\dsp\matrix_ludecomp_doolittle` — Perform L/U/P decomposition, Doolittle's method
+- `audio\dsp\matrix_mul` — Multiply two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\).
+- `audio\dsp\matrix_mul_hermitian` — Compute \(\vec{X}\vec{X}^H\) on a \(m \times n\) matrix.
+- `audio\dsp\matrix_mul_transpose` — Compute \(\vec{X}\vec{X}^T\) on a \(m \times n\) matrix.
+- `audio\dsp\matrix_ones` — Generate the all-ones matrix of size \(n\)
+- `audio\dsp\matrix_pdiv` — Perform point-wise division between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}/\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
+- `audio\dsp\matrix_pivot` — Pivot on element \(\vec{X}_{i,j}\)
+- `audio\dsp\matrix_pmul` — Perform point-wise multiplication between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j} \vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
+- `audio\dsp\matrix_print` — Print array as matrix to stdout
+- `audio\dsp\matrix_qrdecomp_gramschmidt` — Compute QR decomposition using the Gram–Schmidt algorithm: `A = Q R`.
+- `audio\dsp\matrix_sub` — Perform point-wise subtraction between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}-\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
+- `audio\dsp\matrix_swaprows` — Swap rows _r1 and _r2 of matrix \(\vec{X}\)
+- `audio\dsp\matrix_trans` — Compute the in-place transpose of the matrix \(\vec{X}\)
+- `audio\dsp\matrix_transpose_mul` — Compute \(\vec{X}^T\vec{X}\) on a \(m \times n\) matrix.
+- `audio\dsp\matrix_zeros` — Generate the all-zeros matrix of size \(n\)
+- `audio\dsp\matrixc_add` — Perform point-wise addition between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\).
+- `audio\dsp\matrixc_aug` — Augment two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\)
+- `audio\dsp\matrixc_cgsolve` — Solve linear system of equations using conjugate gradient method.
+- `audio\dsp\matrixc_chol` — Compute Cholesky decomposition of a symmetric/Hermitian positive-definite matrix as \( \vec{A} = \vec{L}\vec{L}^T \)
+- `audio\dsp\matrixc_det` — Compute the determinant of a square matrix \(\vec{X}\)
+- `audio\dsp\matrixc_div` — Solve \(\vec{X} = \vec{Y} \vec{Z}\) for \(\vec{Z}\) for square matrices of size \(n\)
+- `audio\dsp\matrixc_eye` — Generate the identity square matrix of size \(n\)
+- `audio\dsp\matrixc_gjelim` — Perform Gauss-Jordan elimination on matrix \(\vec{X}\)
+- `audio\dsp\matrixc_gramschmidt` — Perform orthonormalization using the Gram-Schmidt algorithm
+- `audio\dsp\matrixc_hermitian` — Compute the in-place Hermitian transpose of the matrix \(\vec{X}\)
+- `audio\dsp\matrixc_hermitian_mul` — Compute \(\vec{X}^H\vec{X}\) on a \(m \times n\) matrix.
+- `audio\dsp\matrixc_inv` — Compute the inverse of a square matrix \(\vec{X}\)
+- `audio\dsp\matrixc_linsolve` — Solve linear system of \(n\) equations: \(\vec{A}\vec{x} = \vec{b}\)
+- `audio\dsp\matrixc_ludecomp_crout` — Perform L/U/P decomposition using Crout's method
+- `audio\dsp\matrixc_ludecomp_doolittle` — Perform L/U/P decomposition, Doolittle's method
+- `audio\dsp\matrixc_mul` — Multiply two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\).
+- `audio\dsp\matrixc_mul_hermitian` — Compute \(\vec{X}\vec{X}^H\) on a \(m \times n\) matrix.
+- `audio\dsp\matrixc_mul_transpose` — Compute \(\vec{X}\vec{X}^T\) on a \(m \times n\) matrix.
+- `audio\dsp\matrixc_ones` — Generate the all-ones matrix of size \(n\)
+- `audio\dsp\matrixc_pdiv` — Perform point-wise division between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}/\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
+- `audio\dsp\matrixc_pivot` — Pivot on element \(\vec{X}_{i,j}\)
+- `audio\dsp\matrixc_pmul` — Perform point-wise multiplication between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j} \vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
+- `audio\dsp\matrixc_print` — Print array as matrix to stdout
+- `audio\dsp\matrixc_qrdecomp_gramschmidt` — Compute QR decomposition using the Gram–Schmidt algorithm: `A = Q R`.
+- `audio\dsp\matrixc_sub` — Perform point-wise subtraction between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}-\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
+- `audio\dsp\matrixc_swaprows` — Swap rows _r1 and _r2 of matrix \(\vec{X}\)
+- `audio\dsp\matrixc_trans` — Compute the in-place transpose of the matrix \(\vec{X}\)
+- `audio\dsp\matrixc_transpose_mul` — Compute \(\vec{X}^T\vec{X}\) on a \(m \times n\) matrix.
+- `audio\dsp\matrixc_zeros` — Generate the all-zeros matrix of size \(n\)
+- `audio\dsp\matrixf_add` — Perform point-wise addition between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\).
+- `audio\dsp\matrixf_aug` — Augment two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\)
+- `audio\dsp\matrixf_cgsolve` — Solve linear system of equations using conjugate gradient method.
+- `audio\dsp\matrixf_chol` — Compute Cholesky decomposition of a symmetric/Hermitian positive-definite matrix as \( \vec{A} = \vec{L}\vec{L}^T \)
+- `audio\dsp\matrixf_det` — Compute the determinant of a square matrix \(\vec{X}\)
+- `audio\dsp\matrixf_div` — Solve \(\vec{X} = \vec{Y} \vec{Z}\) for \(\vec{Z}\) for square matrices of size \(n\)
+- `audio\dsp\matrixf_eye` — Generate the identity square matrix of size \(n\)
+- `audio\dsp\matrixf_gjelim` — Perform Gauss-Jordan elimination on matrix \(\vec{X}\)
+- `audio\dsp\matrixf_gramschmidt` — Perform orthonormalization using the Gram-Schmidt algorithm
+- `audio\dsp\matrixf_hermitian` — Compute the in-place Hermitian transpose of the matrix \(\vec{X}\)
+- `audio\dsp\matrixf_hermitian_mul` — Compute \(\vec{X}^H\vec{X}\) on a \(m \times n\) matrix.
+- `audio\dsp\matrixf_inv` — Compute the inverse of a square matrix \(\vec{X}\)
+- `audio\dsp\matrixf_linsolve` — Solve linear system of \(n\) equations: \(\vec{A}\vec{x} = \vec{b}\)
+- `audio\dsp\matrixf_ludecomp_crout` — Perform L/U/P decomposition using Crout's method
+- `audio\dsp\matrixf_ludecomp_doolittle` — Perform L/U/P decomposition, Doolittle's method
+- `audio\dsp\matrixf_mul` — Multiply two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\).
+- `audio\dsp\matrixf_mul_hermitian` — Compute \(\vec{X}\vec{X}^H\) on a \(m \times n\) matrix.
+- `audio\dsp\matrixf_mul_transpose` — Compute \(\vec{X}\vec{X}^T\) on a \(m \times n\) matrix.
+- `audio\dsp\matrixf_ones` — Generate the all-ones matrix of size \(n\)
+- `audio\dsp\matrixf_pdiv` — Perform point-wise division between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}/\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
+- `audio\dsp\matrixf_pivot` — Pivot on element \(\vec{X}_{i,j}\)
+- `audio\dsp\matrixf_pmul` — Perform point-wise multiplication between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j} \vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
+- `audio\dsp\matrixf_print` — Print array as matrix to stdout
+- `audio\dsp\matrixf_qrdecomp_gramschmidt` — Compute QR decomposition using the Gram–Schmidt algorithm: `A = Q R`.
+- `audio\dsp\matrixf_sub` — Perform point-wise subtraction between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}-\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
+- `audio\dsp\matrixf_swaprows` — Swap rows _r1 and _r2 of matrix \(\vec{X}\)
+- `audio\dsp\matrixf_trans` — Compute the in-place transpose of the matrix \(\vec{X}\)
+- `audio\dsp\matrixf_transpose_mul` — Compute \(\vec{X}^T\vec{X}\) on a \(m \times n\) matrix.
+- `audio\dsp\matrixf_zeros` — Generate the all-zeros matrix of size \(n\)
+
+
+<a id="family-dsp-matrix-complex"></a>
+### Dense complex matrices
+
+- `audio\dsp\matrixcf_add` — Perform point-wise addition between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\).
+- `audio\dsp\matrixcf_aug` — Augment two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\)
+- `audio\dsp\matrixcf_cgsolve` — Solve linear system of equations using conjugate gradient method.
+- `audio\dsp\matrixcf_chol` — Compute Cholesky decomposition of a symmetric/Hermitian positive-definite matrix as \( \vec{A} = \vec{L}\vec{L}^T \)
+- `audio\dsp\matrixcf_det` — Compute the determinant of a square matrix \(\vec{X}\)
+- `audio\dsp\matrixcf_div` — Solve \(\vec{X} = \vec{Y} \vec{Z}\) for \(\vec{Z}\) for square matrices of size \(n\)
+- `audio\dsp\matrixcf_eye` — Generate the identity square matrix of size \(n\)
+- `audio\dsp\matrixcf_gjelim` — Perform Gauss-Jordan elimination on matrix \(\vec{X}\)
+- `audio\dsp\matrixcf_gramschmidt` — Perform orthonormalization using the Gram-Schmidt algorithm
+- `audio\dsp\matrixcf_hermitian` — Compute the in-place Hermitian transpose of the matrix \(\vec{X}\)
+- `audio\dsp\matrixcf_hermitian_mul` — Compute \(\vec{X}^H\vec{X}\) on a \(m \times n\) matrix.
+- `audio\dsp\matrixcf_inv` — Compute the inverse of a square matrix \(\vec{X}\)
+- `audio\dsp\matrixcf_linsolve` — Solve linear system of \(n\) equations: \(\vec{A}\vec{x} = \vec{b}\)
+- `audio\dsp\matrixcf_ludecomp_crout` — Perform L/U/P decomposition using Crout's method
+- `audio\dsp\matrixcf_ludecomp_doolittle` — Perform L/U/P decomposition, Doolittle's method
+- `audio\dsp\matrixcf_mul` — Multiply two matrices \(\vec{X}\) and \(\vec{Y}\), storing the result in \(\vec{Z}\).
+- `audio\dsp\matrixcf_mul_hermitian` — Compute \(\vec{X}\vec{X}^H\) on a \(m \times n\) matrix.
+- `audio\dsp\matrixcf_mul_transpose` — Compute \(\vec{X}\vec{X}^T\) on a \(m \times n\) matrix.
+- `audio\dsp\matrixcf_ones` — Generate the all-ones matrix of size \(n\)
+- `audio\dsp\matrixcf_pdiv` — Perform point-wise division between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}/\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
+- `audio\dsp\matrixcf_pivot` — Pivot on element \(\vec{X}_{i,j}\)
+- `audio\dsp\matrixcf_pmul` — Perform point-wise multiplication between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j} \vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
+- `audio\dsp\matrixcf_print` — Print array as matrix to stdout
+- `audio\dsp\matrixcf_qrdecomp_gramschmidt` — Compute QR decomposition using the Gram–Schmidt algorithm: `A = Q R`.
+- `audio\dsp\matrixcf_sub` — Perform point-wise subtraction between two matrices \(\vec{X}\) and \(\vec{Y}\), saving the result in the output matrix \(\vec{Z}\) That is, \(\vec{Z}_{i,j}=\vec{X}_{i,j}-\vec{Y}_{i,j} \), \( \forall_{i \in r} \) and \( \forall_{j \in c} \)
+- `audio\dsp\matrixcf_swaprows` — Swap rows _r1 and _r2 of matrix \(\vec{X}\)
+- `audio\dsp\matrixcf_trans` — Compute the in-place transpose of the matrix \(\vec{X}\)
+- `audio\dsp\matrixcf_transpose_mul` — Compute \(\vec{X}^T\vec{X}\) on a \(m \times n\) matrix.
+- `audio\dsp\matrixcf_zeros` — Generate the all-zeros matrix of size \(n\)
+
+
+<a id="family-dsp-polynomial"></a>
+### Polynomials
+
+- `audio\dsp\poly_findroots` — Find the complex roots of a polynomial.
+- `audio\dsp\poly_findroots_bairstow` — Find the complex roots of the polynomial using Bairstow's method.
+- `audio\dsp\poly_fit` — Perform least-squares polynomial fit on data set
+- `audio\dsp\poly_fit_lagrange` — Perform Lagrange polynomial exact fit on data set
+- `audio\dsp\poly_fit_lagrange_barycentric` — Compute Lagrange polynomial fit in the barycentric form.
+- `audio\dsp\poly_mul` — Multiply polynomials `a` and `b`; the result has `length(a) + length(b) - 1` coefficients.
+- `audio\dsp\poly_val` — Evaluate polynomial _p at value _x
+- `audio\dsp\poly_val_lagrange_barycentric` — Perform Lagrange polynomial interpolation using the barycentric form of the weights.
+- `audio\dsp\polyc_findroots` — Find the complex roots of a polynomial.
+- `audio\dsp\polyc_findroots_bairstow` — Find the complex roots of the polynomial using Bairstow's method.
+- `audio\dsp\polyc_fit` — Perform least-squares polynomial fit on data set
+- `audio\dsp\polyc_fit_lagrange` — Perform Lagrange polynomial exact fit on data set
+- `audio\dsp\polyc_fit_lagrange_barycentric` — Compute Lagrange polynomial fit in the barycentric form.
+- `audio\dsp\polyc_mul` — Multiply polynomials `a` and `b`; the result has `length(a) + length(b) - 1` coefficients.
+- `audio\dsp\polyc_val` — Evaluate polynomial _p at value _x
+- `audio\dsp\polyc_val_lagrange_barycentric` — Perform Lagrange polynomial interpolation using the barycentric form of the weights.
+- `audio\dsp\polycf_findroots` — Find the complex roots of a polynomial.
+- `audio\dsp\polycf_findroots_bairstow` — Find the complex roots of the polynomial using Bairstow's method.
+- `audio\dsp\polycf_fit` — Perform least-squares polynomial fit on data set
+- `audio\dsp\polycf_fit_lagrange` — Perform Lagrange polynomial exact fit on data set
+- `audio\dsp\polycf_fit_lagrange_barycentric` — Compute Lagrange polynomial fit in the barycentric form.
+- `audio\dsp\polycf_mul` — Multiply polynomials `a` and `b`; the result has `length(a) + length(b) - 1` coefficients.
+- `audio\dsp\polycf_val` — Evaluate polynomial _p at value _x
+- `audio\dsp\polycf_val_lagrange_barycentric` — Perform Lagrange polynomial interpolation using the barycentric form of the weights.
+- `audio\dsp\polyf_findroots` — Find the complex roots of a polynomial.
+- `audio\dsp\polyf_findroots_bairstow` — Find the complex roots of the polynomial using Bairstow's method.
+- `audio\dsp\polyf_fit` — Perform least-squares polynomial fit on data set
+- `audio\dsp\polyf_fit_lagrange` — Perform Lagrange polynomial exact fit on data set
+- `audio\dsp\polyf_fit_lagrange_barycentric` — Compute Lagrange polynomial fit in the barycentric form.
+- `audio\dsp\polyf_mul` — Multiply polynomials `a` and `b`; the result has `length(a) + length(b) - 1` coefficients.
+- `audio\dsp\polyf_val` — Evaluate polynomial _p at value _x
+- `audio\dsp\polyf_val_lagrange_barycentric` — Perform Lagrange polynomial interpolation using the barycentric form of the weights.
+
+
+<a id="family-dsp-smatrix"></a>
+### Sparse matrices
+
+- `audio\dsp\smatrixb_clear` — Zero all elements and retain allocated memory
+- `audio\dsp\smatrixb_create` — Create \(M \times N\) sparse matrix, initialized with zeros
+- `audio\dsp\smatrixb_create_array` — Create \(M \times N\) sparse matrix, initialized on array
+- `audio\dsp\smatrixb_delete` — Delete an element at index, freeing memory
+- `audio\dsp\smatrixb_destroy` — Destroy object, freeing all internal memory
+- `audio\dsp\smatrixb_eye` — Initialize to identity matrix; set all diagonal elements to 1, all others to 0.
+- `audio\dsp\smatrixb_get` — Get the value from matrix at specified row and column
+- `audio\dsp\smatrixb_insert` — Insert an element at index, allocating memory as necessary
+- `audio\dsp\smatrixb_isset` — Determine if value has been set (allocated memory)
+- `audio\dsp\smatrixb_mul` — Multiply two sparse matrices, \( \vec{Z} = \vec{X} \vec{Y} \)
+- `audio\dsp\smatrixb_mulf` — multiply sparse binary matrix by floating-point matrix
+- `audio\dsp\smatrixb_print` — Print sparse matrix in compact form to stdout
+- `audio\dsp\smatrixb_reset` — Zero all elements and clear memory
+- `audio\dsp\smatrixb_set` — Set the value in matrix at specified row and column, allocating memory if needed
+- `audio\dsp\smatrixb_size` — Get size of sparse matrix (number of rows and columns)
+- `audio\dsp\smatrixb_vmul` — Multiply sparse matrix by vector
+- `audio\dsp\smatrixb_vmulf` — multiply sparse binary matrix by floating-point vector
+- `audio\dsp\smatrixf_clear` — Zero all elements and retain allocated memory
+- `audio\dsp\smatrixf_create` — Create \(M \times N\) sparse matrix, initialized with zeros
+- `audio\dsp\smatrixf_create_array` — Create \(M \times N\) sparse matrix, initialized on array
+- `audio\dsp\smatrixf_delete` — Delete an element at index, freeing memory
+- `audio\dsp\smatrixf_destroy` — Destroy object, freeing all internal memory
+- `audio\dsp\smatrixf_eye` — Initialize to identity matrix; set all diagonal elements to 1, all others to 0.
+- `audio\dsp\smatrixf_get` — Get the value from matrix at specified row and column
+- `audio\dsp\smatrixf_insert` — Insert an element at index, allocating memory as necessary
+- `audio\dsp\smatrixf_isset` — Determine if value has been set (allocated memory)
+- `audio\dsp\smatrixf_mul` — Multiply two sparse matrices, \( \vec{Z} = \vec{X} \vec{Y} \)
+- `audio\dsp\smatrixf_print` — Print sparse matrix in compact form to stdout
+- `audio\dsp\smatrixf_reset` — Zero all elements and clear memory
+- `audio\dsp\smatrixf_set` — Set the value in matrix at specified row and column, allocating memory if needed
+- `audio\dsp\smatrixf_size` — Get size of sparse matrix (number of rows and columns)
+- `audio\dsp\smatrixf_vmul` — Multiply sparse matrix by vector
+- `audio\dsp\smatrixi_clear` — Zero all elements and retain allocated memory
+- `audio\dsp\smatrixi_create` — Create \(M \times N\) sparse matrix, initialized with zeros
+- `audio\dsp\smatrixi_create_array` — Create \(M \times N\) sparse matrix, initialized on array
+- `audio\dsp\smatrixi_delete` — Delete an element at index, freeing memory
+- `audio\dsp\smatrixi_destroy` — Destroy object, freeing all internal memory
+- `audio\dsp\smatrixi_eye` — Initialize to identity matrix; set all diagonal elements to 1, all others to 0.
+- `audio\dsp\smatrixi_get` — Get the value from matrix at specified row and column
+- `audio\dsp\smatrixi_insert` — Insert an element at index, allocating memory as necessary
+- `audio\dsp\smatrixi_isset` — Determine if value has been set (allocated memory)
+- `audio\dsp\smatrixi_mul` — Multiply two sparse matrices, \( \vec{Z} = \vec{X} \vec{Y} \)
+- `audio\dsp\smatrixi_print` — Print sparse matrix in compact form to stdout
+- `audio\dsp\smatrixi_reset` — Zero all elements and clear memory
+- `audio\dsp\smatrixi_set` — Set the value in matrix at specified row and column, allocating memory if needed
+- `audio\dsp\smatrixi_size` — Get size of sparse matrix (number of rows and columns)
+- `audio\dsp\smatrixi_vmul` — Multiply sparse matrix by vector
+
 
 [All operator groups](../operators.en.md) · [Signal processing](audio-dsp.en.md)

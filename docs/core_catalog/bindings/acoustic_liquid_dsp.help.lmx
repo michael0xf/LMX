@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_acoustic_liquid_dsp:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_acoustic_liquid_dsp:
         []char: version "1.8.3"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "liquid-dsp — обработка сигналов"
+            []char: summary "Потоковые фильтры, модуляция, ресемплинг и базовые операции DSP. Объекты сохраняют историю отсчётов между вызовами и имеют парные операции create/destroy."
+            []char: operation "Чтение номера версии в формате major<<16 | minor<<8 | patch."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

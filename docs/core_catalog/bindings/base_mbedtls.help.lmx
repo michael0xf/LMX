@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_base_mbedtls:
     int: formatVersion 1
@@ -23,6 +23,14 @@ C99Help_base_mbedtls:
         []char: nativeAvailability "declared_source_profile_not_link_checked"
         []char: upstreamNote00 "Initialize a SHA-256 context before starts/update/finish; release it with the matching free function."
         []char: upstreamNote01 "Use a writable 32-byte result for SHA-256 and inspect every operation result; input lengths are byte counts."
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Mbed TLS — TLS и криптография"
+            []char: summary "TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. Запрос версии не требует сети или ключей."
+            []char: operation "Чтение номера версии Mbed TLS в числовом формате."
+            []char: upstreamNote00 "Перед starts/update/finish инициализируйте контекст SHA-256; после работы освободите его соответствующей функцией free."
+            []char: upstreamNote01 "Для результата SHA-256 нужен доступный для записи буфер на 32 байта. Проверяйте результат каждой операции; длины входных данных задаются в байтах."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

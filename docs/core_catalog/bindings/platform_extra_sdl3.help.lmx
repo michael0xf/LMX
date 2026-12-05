@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_platform_extra_sdl3:
     int: formatVersion 1
@@ -23,6 +23,14 @@ C99Help_platform_extra_sdl3:
         []char: nativeAvailability "declared_source_profile_not_link_checked"
         []char: upstreamNote00 "SDL3 SDL_Init returns a boolean: true means success and false means failure; this differs from common SDL2 checks."
         []char: upstreamNote01 "Subsystem initialization is reference-counted. Respect main-thread requirements and pair acquired subsystem references with shutdown."
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "SDL3 — математическая операция"
+            []char: summary "Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки."
+            []char: operation "Вычисление квадратного корня из 81 без инициализации экрана или аудиоустройства."
+            []char: upstreamNote00 "В SDL3 SDL_Init возвращает логическое значение: true означает успех, false — ошибку. Это отличается от обычных проверок SDL2."
+            []char: upstreamNote01 "Инициализация подсистем учитывает число ссылок. Соблюдайте требования к главному потоку и освобождайте каждую полученную ссылку соответствующим вызовом завершения работы подсистемы."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

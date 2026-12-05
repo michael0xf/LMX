@@ -6,10 +6,10 @@ HTML documents — the Hubbub and libxml2 libraries.
 
 Group: `document\html`.
 
-| Library | Help | Adapters | Catalog |
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Hubbub | [Help](../../docs/core_catalog/bindings/netsurf_extra_libhubbub.help.lmx) | [Adapters](../../docs/core_catalog/bindings/netsurf_extra_libhubbub.lm3) | [Catalog](../../docs/core_catalog/catalog/netsurf_extra_libhubbub.lmx) |
-| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lmx) | [Adapters](../../docs/core_catalog/bindings/scientific_formats_libxml2.lm3) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx) |
+| Hubbub | [Help](../../docs/core_catalog/bindings/netsurf_extra_libhubbub.help.lmx) | [Adapters](../../docs/core_catalog/bindings/netsurf_extra_libhubbub.lm3) | Tokenize and build HTML trees incrementally, using parser options and synchronous callbacks. |
+| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lmx) | [Adapters](../../docs/core_catalog/bindings/scientific_formats_libxml2.lm3) | XML parsing, creation and editing, XPath queries and document validation. |
 
 ## Contents
 
@@ -20,59 +20,50 @@ Group: `document\html`.
 <a id="purpose-parsing"></a>
 ## HTML parsing
 
-- [`document\html\htmlAttrAllowed`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L219)
-- [`document\html\htmlAutoCloseTag`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L220)
-- [`document\html\htmlCreateFileParserCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L221)
-- [`document\html\htmlCreateMemoryParserCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L222)
-- [`document\html\htmlCreatePushParserCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L223)
-- [`document\html\htmlCtxtParseDocument`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L224)
-- [`document\html\htmlCtxtReadDoc`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L225)
-- [`document\html\htmlCtxtReadFd`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L226)
-- [`document\html\htmlCtxtReadFile`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L227)
-- [`document\html\htmlCtxtReadIO`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L228)
-- [`document\html\htmlCtxtReadMemory`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L229)
-- [`document\html\htmlCtxtReset`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L230)
-- [`document\html\htmlCtxtSetOptions`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L231)
-- [`document\html\htmlCtxtUseOptions`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L232)
-- [`document\html\htmlElementAllowedHere`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L240)
-- [`document\html\htmlElementStatusHere`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L242)
-- [`document\html\htmlEncodeEntities`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L243)
-- [`document\html\htmlEntityLookup`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L244)
-- [`document\html\htmlEntityValueLookup`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L245)
-- [`document\html\htmlFreeParserCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L246)
-- [`document\html\htmlHandleOmittedElem`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L248)
-- [`document\html\htmlInitAutoClose`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L249)
-- [`document\html\htmlIsAutoClosed`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L250)
-- [`document\html\htmlIsScriptAttribute`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L252)
-- [`document\html\htmlNewParserCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L255)
-- [`document\html\htmlNewSAXParserCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L256)
-- [`document\html\htmlNodeStatus`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L262)
-- [`document\html\htmlParseCharRef`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L263)
-- [`document\html\htmlParseChunk`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L264)
-- [`document\html\htmlParseDoc`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L265)
-- [`document\html\htmlParseDocument`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L266)
-- [`document\html\htmlParseElement`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L267)
-- [`document\html\htmlParseEntityRef`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L268)
-- [`document\html\htmlParseFile`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L269)
-- [`document\html\htmlReadDoc`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L270)
-- [`document\html\htmlReadFd`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L271)
-- [`document\html\htmlReadFile`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L272)
-- [`document\html\htmlReadIO`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L273)
-- [`document\html\htmlReadMemory`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L274)
-- [`document\html\htmlSAXParseDoc`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L276)
-- [`document\html\htmlSAXParseFile`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L277)
-- [`document\html\htmlTagLookup`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L282)
-- [`document\html\htmlUTF8ToHtml`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L283)
-- [`document\html\hubbub_parser_completed`](../../docs/core_catalog/catalog/netsurf_extra_libhubbub.lmx#L44)
-- [`document\html\hubbub_parser_create`](../../docs/core_catalog/catalog/netsurf_extra_libhubbub.lmx#L45)
-- [`document\html\hubbub_parser_destroy`](../../docs/core_catalog/catalog/netsurf_extra_libhubbub.lmx#L46)
-- [`document\html\hubbub_parser_insert_chunk`](../../docs/core_catalog/catalog/netsurf_extra_libhubbub.lmx#L47) — Insert a chunk of data into a hubbub parser input stream
-- [`document\html\hubbub_parser_parse_chunk`](../../docs/core_catalog/catalog/netsurf_extra_libhubbub.lmx#L48)
-- [`document\html\hubbub_parser_read_charset`](../../docs/core_catalog/catalog/netsurf_extra_libhubbub.lmx#L49)
-- [`document\html\hubbub_parser_setopt`](../../docs/core_catalog/catalog/netsurf_extra_libhubbub.lmx#L50)
+Parse HTML as a complete input or through a chunked context. libxml2 builds a tree or invokes SAX handlers; Hubbub exposes its own HTML event stream.
+
+### Creating and configuring parsers
+
+- `document\html\htmlCreateFileParserCtxt`
+- `document\html\htmlCreateMemoryParserCtxt`
+- `document\html\htmlCreatePushParserCtxt`
+- `document\html\htmlCtxtReset`
+- `document\html\htmlCtxtSetOptions`
+- `document\html\htmlCtxtUseOptions`
+- `document\html\htmlFreeParserCtxt`
+- `document\html\htmlNewParserCtxt`
+- `document\html\htmlNewSAXParserCtxt`
+- `document\html\hubbub_parser_create`
+- `document\html\hubbub_parser_destroy`
+- `document\html\hubbub_parser_read_charset`
+- `document\html\hubbub_parser_setopt`
+
+### Parsing documents and chunks
+
+- `document\html\htmlCtxtParseDocument`
+- `document\html\htmlCtxtReadDoc`
+- `document\html\htmlCtxtReadFd`
+- `document\html\htmlCtxtReadFile`
+- `document\html\htmlCtxtReadIO`
+- `document\html\htmlCtxtReadMemory`
+- `document\html\htmlParseChunk`
+- `document\html\htmlParseDoc`
+- `document\html\htmlParseDocument`
+- `document\html\htmlParseElement`
+- `document\html\htmlParseFile`
+- `document\html\htmlReadDoc`
+- `document\html\htmlReadFd`
+- `document\html\htmlReadFile`
+- `document\html\htmlReadIO`
+- `document\html\htmlReadMemory`
+- `document\html\htmlSAXParseDoc`
+- `document\html\htmlSAXParseFile`
+- `document\html\hubbub_parser_completed`
+- `document\html\hubbub_parser_insert_chunk` — Insert a chunk of data into a hubbub parser input stream
+- `document\html\hubbub_parser_parse_chunk`
 
 <a id="example-capi_4cd886a8d69706ad"></a>
-### Example: `document\html\hubbub_parser_completed`
+#### Example: `document\html\hubbub_parser_completed`
 
 Complete parsing <p>LMX</p> and receive exactly one EOF token.
 
@@ -101,34 +92,57 @@ Conditions of this example:
 
 The example check expects: `0`.
 
-[Example and result check](../../docs/core_catalog/bindings/netsurf_extra_libhubbub.help.lmx)
+[LMX example](../../docs/core_catalog/bindings/netsurf_extra_libhubbub.help.lmx#L52) · [LMX test](../../docs/core_catalog/bindings/netsurf_extra_libhubbub.help.lmx#L84)
+
+### Elements, attributes and character references
+
+- `document\html\htmlAttrAllowed`
+- `document\html\htmlAutoCloseTag`
+- `document\html\htmlElementAllowedHere`
+- `document\html\htmlElementStatusHere`
+- `document\html\htmlEncodeEntities`
+- `document\html\htmlEntityLookup`
+- `document\html\htmlEntityValueLookup`
+- `document\html\htmlHandleOmittedElem`
+- `document\html\htmlInitAutoClose`
+- `document\html\htmlIsAutoClosed`
+- `document\html\htmlIsScriptAttribute`
+- `document\html\htmlNodeStatus`
+- `document\html\htmlParseCharRef`
+- `document\html\htmlParseEntityRef`
+- `document\html\htmlTagLookup`
+- `document\html\htmlUTF8ToHtml`
 
 <a id="purpose-serialization"></a>
 ## HTML output
 
-- [`document\html\htmlDocContentDumpFormatOutput`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L235)
-- [`document\html\htmlDocContentDumpOutput`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L236)
-- [`document\html\htmlDocDump`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L237)
-- [`document\html\htmlDocDumpMemory`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L238)
-- [`document\html\htmlDocDumpMemoryFormat`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L239)
-- [`document\html\htmlNodeDump`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L257)
-- [`document\html\htmlNodeDumpFile`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L258)
-- [`document\html\htmlNodeDumpFileFormat`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L259)
-- [`document\html\htmlNodeDumpFormatOutput`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L260)
-- [`document\html\htmlNodeDumpOutput`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L261)
-- [`document\html\htmlSaveFile`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L278)
-- [`document\html\htmlSaveFileEnc`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L279)
-- [`document\html\htmlSaveFileFormat`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L280)
+Serialization writes a document or node to memory, a file or an output stream. Formatting and encoding are selected separately from tree content.
+
+- `document\html\htmlDocContentDumpFormatOutput`
+- `document\html\htmlDocContentDumpOutput`
+- `document\html\htmlDocDump`
+- `document\html\htmlDocDumpMemory`
+- `document\html\htmlDocDumpMemoryFormat`
+- `document\html\htmlNodeDump`
+- `document\html\htmlNodeDumpFile`
+- `document\html\htmlNodeDumpFileFormat`
+- `document\html\htmlNodeDumpFormatOutput`
+- `document\html\htmlNodeDumpOutput`
+- `document\html\htmlSaveFile`
+- `document\html\htmlSaveFileEnc`
+- `document\html\htmlSaveFileFormat`
 
 <a id="purpose-tree"></a>
 ## Tree, elements and properties
 
-- [`document\html\htmlDefaultSAXHandlerInit`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L233)
-- [`document\html\htmlGetMetaEncoding`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L247)
-- [`document\html\htmlIsBooleanAttr`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L251)
-- [`document\html\htmlNewDoc`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L253)
-- [`document\html\htmlNewDocNoDtD`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L254)
-- [`document\html\htmlSetMetaEncoding`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L281)
-- [`document\html\hubbub_error_to_string`](../../docs/core_catalog/catalog/netsurf_extra_libhubbub.lmx#L43)
+A document holds HTML structure and encoding information. Helpers identify tag and attribute properties; error facilities report parsing outcomes.
+
+- `document\html\htmlDefaultSAXHandlerInit`
+- `document\html\htmlGetMetaEncoding`
+- `document\html\htmlIsBooleanAttr`
+- `document\html\htmlNewDoc`
+- `document\html\htmlNewDocNoDtD`
+- `document\html\htmlSetMetaEncoding`
+- `document\html\hubbub_error_to_string`
 
 [All operator groups](../operators.en.md)

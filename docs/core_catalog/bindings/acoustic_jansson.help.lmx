@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_acoustic_jansson:
     int: formatVersion 1
@@ -23,6 +23,14 @@ C99Help_acoustic_jansson:
         []char: nativeAvailability "declared_source_profile_not_link_checked"
         []char: upstreamNote00 "A lookup commonly returns a borrowed reference; retain it explicitly if it must outlive its owner."
         []char: upstreamNote01 "Functions with _new in their names consume a reference; do not release that same reference twice."
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Jansson — JSON"
+            []char: summary "Разбор, построение и сериализация JSON со счётчиком ссылок. Новые ссылки освобождаются через json_decref; заимствованными ссылками владеет родитель."
+            []char: operation "Сравнение версии Jansson с 2.15.1."
+            []char: upstreamNote00 "Поиск обычно возвращает заимствованную ссылку. Чтобы использовать объект после уничтожения владельца, явно увеличьте счётчик ссылок."
+            []char: upstreamNote01 "Функции с _new в имени принимают владение ссылкой; повторно освобождать эту ссылку нельзя."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

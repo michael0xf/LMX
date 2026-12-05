@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_base_stb:
     int: formatVersion 1
@@ -23,6 +23,14 @@ C99Help_base_stb:
         []char: nativeAvailability "declared_source_profile_not_link_checked"
         []char: upstreamNote00 "Decoded image memory must be released with stbi_image_free."
         []char: upstreamNote01 "A requested channel count describes the returned pixel layout; channels_in_file still reports the source format."
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "stb — однофайловые утилиты"
+            []char: summary "Утилиты для изображений, текста, геометрии и вспомогательных задач с отдельными макросами реализации. Адаптер следует правилам реализации и владения своего заголовка."
+            []char: operation "Евклидово целочисленное деление с неотрицательным остатком."
+            []char: upstreamNote00 "Память декодированного изображения освобождается через stbi_image_free."
+            []char: upstreamNote01 "Запрошенное число каналов задаёт формат возвращаемых пикселей; channels_in_file по-прежнему сообщает число каналов исходного изображения."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

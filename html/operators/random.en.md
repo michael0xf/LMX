@@ -6,18 +6,37 @@ Random numbers — the Apache APR, Apache APR-util, Embedded Artistry libc, gb, 
 
 Group: `random`.
 
-| Library | Help | Adapters | Catalog |
+Prepare generator state and an initial value for a reproducible sequence. Each step advances the state; jump operations move it forward by a specified large interval. Cryptographic bytes and Sobol sequences use separate interfaces.
+
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libsodium | [Help](../../docs/core_catalog/bindings/base_libsodium.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_libsodium.lm3) | [Catalog](../../docs/core_catalog/catalog/base_libsodium.lmx) |
-| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_mbedtls.lm3) | [Catalog](../../docs/core_catalog/catalog/base_mbedtls.lmx) |
-| Sobol | [Help](../../docs/core_catalog/bindings/base_sobol.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_sobol.lm3) | [Catalog](../../docs/core_catalog/catalog/base_sobol.lmx) |
-| xoshiro / xoroshiro | [Help](../../docs/core_catalog/bindings/base_xoshiro.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_xoshiro.lm3) | [Catalog](../../docs/core_catalog/catalog/base_xoshiro.lmx) |
-| Embedded Artistry libc | [Help](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx) |
-| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_gb.lmx) |
-| PCG | [Help](../../docs/core_catalog/bindings/numeric_extra_pcg_c.help.lmx) | [Adapters](../../docs/core_catalog/bindings/numeric_extra_pcg_c.lm3) | [Catalog](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx) |
-| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr.lmx) |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| libsodium | [Help](../../docs/core_catalog/bindings/base_libsodium.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_libsodium.lm3) | Authenticated encryption, hashing and secure-memory utilities. |
+| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_mbedtls.lm3) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
+| Sobol | [Help](../../docs/core_catalog/bindings/base_sobol.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_sobol.lm3) | Sobol sequence generation and integer helpers under the collection namespace. |
+| xoshiro / xoroshiro | [Help](../../docs/core_catalog/bindings/base_xoshiro.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_xoshiro.lm3) | Caller-owned pseudorandom state with deterministic stepping and jump operations. |
+| Embedded Artistry libc | [Help](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3) | Strings, memory and portable standard-library operations. |
+| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) | Memory, strings, containers, files and system services. |
+| PCG | [Help](../../docs/core_catalog/bindings/numeric_extra_pcg_c.help.lmx) | [Adapters](../../docs/core_catalog/bindings/numeric_extra_pcg_c.lm3) | PCG provides reproducible state-based generators and explicit output permutations; deterministic test inputs do not depend on a clock or global seed. |
+| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | Apache Portable Runtime provides pools, collections and operating-system abstractions. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | Additional APR services: encoding, containers, XML and data access. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+
+<a id="adapter-examples"></a>
+## Adapter examples in LMX
+
+- [Calling `lmx_sobol_i4_bit_hi1` through a named signature](../../docs/core_catalog/signatures/examples/usage.lm3#L6)
+
+### A named signature for a scalar call
+
+`highest` is a pointer to the adapter method with the named signature `lmx_sobol_i4_bit_hi1`. For `n = 7`, the highest set bit has one-based position `3`.
+
+```lmx
+DirectSignatureExample:
+    return: int
+    run:
+        @C99Signatures_base_sobol\Facades\lmx_sobol_i4_bit_hi1: highest @C99Direct_capi_e2f2b23ce8df5e52\invoke
+        return: highest(n := 7)
+```
 
 ## Contents
 
@@ -32,131 +51,57 @@ Group: `random`.
 <a id="purpose-seed"></a>
 ## Initial state and seed
 
-- [`random\SDL_srand`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6342) — Seeds the pseudo-random number generator.
-- [`random\gb_random_init`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L591)
-- [`random\lmx_ea_srand`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L97)
-- [`random\lmx_rng_seed`](../../docs/core_catalog/catalog/base_xoshiro.lmx#L47)
-- [`random\pcg32_srandom`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L88)
-- [`random\pcg64_srandom`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L116)
-- [`random\pcg_mcg_128_srandom_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L154)
-- [`random\pcg_mcg_16_srandom_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L165)
-- [`random\pcg_mcg_32_srandom_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L174)
-- [`random\pcg_mcg_64_srandom_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L183)
-- [`random\pcg_mcg_8_srandom_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L192)
-- [`random\pcg_oneseq_128_srandom_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L199)
-- [`random\pcg_oneseq_16_srandom_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L214)
-- [`random\pcg_oneseq_32_srandom_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L225)
-- [`random\pcg_oneseq_64_srandom_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L236)
-- [`random\pcg_oneseq_8_srandom_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L249)
-- [`random\pcg_setseq_128_srandom_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L282)
-- [`random\pcg_setseq_16_srandom_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L297)
-- [`random\pcg_setseq_32_srandom_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L308)
-- [`random\pcg_setseq_64_srandom_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L319)
-- [`random\pcg_setseq_8_srandom_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L332)
-- [`random\pcg_unique_128_srandom_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L339)
-- [`random\pcg_unique_16_srandom_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L354)
-- [`random\pcg_unique_32_srandom_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L365)
-- [`random\pcg_unique_64_srandom_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L376)
-- [`random\pcg_unique_8_srandom_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L387)
+- `random\SDL_srand` — Seeds the pseudo-random number generator.
+- `random\gb_random_init`
+- `random\lmx_ea_srand`
+- `random\lmx_rng_seed`
+- `random\pcg32_srandom`
+- `random\pcg64_srandom`
+- `random\pcg_mcg_128_srandom_r`
+- `random\pcg_mcg_16_srandom_r`
+- `random\pcg_mcg_32_srandom_r`
+- `random\pcg_mcg_64_srandom_r`
+- `random\pcg_mcg_8_srandom_r`
+- `random\pcg_oneseq_128_srandom_r`
+- `random\pcg_oneseq_16_srandom_r`
+- `random\pcg_oneseq_32_srandom_r`
+- `random\pcg_oneseq_64_srandom_r`
+- `random\pcg_oneseq_8_srandom_r`
+- `random\pcg_setseq_128_srandom_r`
+- `random\pcg_setseq_16_srandom_r`
+- `random\pcg_setseq_32_srandom_r`
+- `random\pcg_setseq_64_srandom_r`
+- `random\pcg_setseq_8_srandom_r`
+- `random\pcg_unique_128_srandom_r`
+- `random\pcg_unique_16_srandom_r`
+- `random\pcg_unique_32_srandom_r`
+- `random\pcg_unique_64_srandom_r`
+- `random\pcg_unique_8_srandom_r`
 
 <a id="purpose-generation"></a>
 ## Value generation
 
-- [`random\SDL_rand`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6315) — Generate a pseudo-random number less than n for positive n
-- [`random\SDL_rand_bits`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6316) — Generate 32 pseudo-random bits.
-- [`random\SDL_rand_bits_r`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6317) — Generate 32 pseudo-random bits.
-- [`random\SDL_rand_r`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6318) — Generate a pseudo-random number less than n for positive n
-- [`random\apr_uuid_format`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L454) — Format a UUID into a string, following the standard format
-- [`random\apr_uuid_get`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L455) — Generate and return a (new) UUID
-- [`random\apr_uuid_parse`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L456) — Parse a standard-format string into a UUID
-- [`random\gb_random_gen_isize`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L587)
-- [`random\gb_random_gen_u32`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L588)
-- [`random\gb_random_gen_u32_unique`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L589)
-- [`random\gb_random_gen_u64`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L590)
-- [`random\lmx_ea_rand`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L95)
-- [`random\lmx_ea_rand_r`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L96)
-- [`random\lmx_rng_next`](../../docs/core_catalog/catalog/base_xoshiro.lmx#L46)
-- [`random\pcg32_random`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L86)
-- [`random\pcg64_random`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L114)
-- [`random\pcg_mcg_128_rxs_m_64_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L153)
-- [`random\pcg_mcg_128_xsh_rr_64_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L157)
-- [`random\pcg_mcg_128_xsh_rs_64_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L159)
-- [`random\pcg_mcg_128_xsl_rr_64_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L161)
-- [`random\pcg_mcg_16_rxs_m_8_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L164)
-- [`random\pcg_mcg_16_xsh_rr_8_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L168)
-- [`random\pcg_mcg_16_xsh_rs_8_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L170)
-- [`random\pcg_mcg_32_rxs_m_16_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L173)
-- [`random\pcg_mcg_32_xsh_rr_16_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L177)
-- [`random\pcg_mcg_32_xsh_rs_16_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L179)
-- [`random\pcg_mcg_64_rxs_m_32_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L182)
-- [`random\pcg_mcg_64_xsh_rr_32_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L186)
-- [`random\pcg_mcg_64_xsh_rs_32_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L188)
-- [`random\pcg_mcg_64_xsl_rr_32_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L190)
-- [`random\pcg_oneseq_128_rxs_m_64_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L196)
-- [`random\pcg_oneseq_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L198)
-- [`random\pcg_oneseq_128_xsh_rr_64_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L202)
-- [`random\pcg_oneseq_128_xsh_rs_64_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L204)
-- [`random\pcg_oneseq_128_xsl_rr_64_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L206)
-- [`random\pcg_oneseq_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L208)
-- [`random\pcg_oneseq_16_rxs_m_8_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L211)
-- [`random\pcg_oneseq_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L213)
-- [`random\pcg_oneseq_16_xsh_rr_8_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L217)
-- [`random\pcg_oneseq_16_xsh_rs_8_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L219)
-- [`random\pcg_oneseq_32_rxs_m_16_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L222)
-- [`random\pcg_oneseq_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L224)
-- [`random\pcg_oneseq_32_xsh_rr_16_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L228)
-- [`random\pcg_oneseq_32_xsh_rs_16_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L230)
-- [`random\pcg_oneseq_64_rxs_m_32_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L233)
-- [`random\pcg_oneseq_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L235)
-- [`random\pcg_oneseq_64_xsh_rr_32_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L239)
-- [`random\pcg_oneseq_64_xsh_rs_32_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L241)
-- [`random\pcg_oneseq_64_xsl_rr_32_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L243)
-- [`random\pcg_oneseq_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L245)
-- [`random\pcg_oneseq_8_rxs_m_xs_8_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L248)
-- [`random\pcg_setseq_128_rxs_m_64_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L279)
-- [`random\pcg_setseq_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L281)
-- [`random\pcg_setseq_128_xsh_rr_64_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L285)
-- [`random\pcg_setseq_128_xsh_rs_64_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L287)
-- [`random\pcg_setseq_128_xsl_rr_64_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L289)
-- [`random\pcg_setseq_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L291)
-- [`random\pcg_setseq_16_rxs_m_8_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L294)
-- [`random\pcg_setseq_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L296)
-- [`random\pcg_setseq_16_xsh_rr_8_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L300)
-- [`random\pcg_setseq_16_xsh_rs_8_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L302)
-- [`random\pcg_setseq_32_rxs_m_16_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L305)
-- [`random\pcg_setseq_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L307)
-- [`random\pcg_setseq_32_xsh_rr_16_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L311)
-- [`random\pcg_setseq_32_xsh_rs_16_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L313)
-- [`random\pcg_setseq_64_rxs_m_32_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L316)
-- [`random\pcg_setseq_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L318)
-- [`random\pcg_setseq_64_xsh_rr_32_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L322)
-- [`random\pcg_setseq_64_xsh_rs_32_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L324)
-- [`random\pcg_setseq_64_xsl_rr_32_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L326)
-- [`random\pcg_setseq_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L328)
-- [`random\pcg_setseq_8_rxs_m_xs_8_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L331)
-- [`random\pcg_unique_128_rxs_m_64_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L336)
-- [`random\pcg_unique_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L338)
-- [`random\pcg_unique_128_xsh_rr_64_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L342)
-- [`random\pcg_unique_128_xsh_rs_64_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L344)
-- [`random\pcg_unique_128_xsl_rr_64_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L346)
-- [`random\pcg_unique_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L348)
-- [`random\pcg_unique_16_rxs_m_8_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L351)
-- [`random\pcg_unique_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L353)
-- [`random\pcg_unique_16_xsh_rr_8_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L357)
-- [`random\pcg_unique_16_xsh_rs_8_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L359)
-- [`random\pcg_unique_32_rxs_m_16_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L362)
-- [`random\pcg_unique_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L364)
-- [`random\pcg_unique_32_xsh_rr_16_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L368)
-- [`random\pcg_unique_32_xsh_rs_16_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L370)
-- [`random\pcg_unique_64_rxs_m_32_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L373)
-- [`random\pcg_unique_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L375)
-- [`random\pcg_unique_64_xsh_rr_32_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L379)
-- [`random\pcg_unique_64_xsh_rs_32_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L381)
-- [`random\pcg_unique_64_xsl_rr_32_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L383)
-- [`random\pcg_unique_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L385)
+
+<a id="family-random-common"></a>
+### Generating numbers and identifiers
+
+- `random\SDL_rand` — Generate a pseudo-random number less than n for positive n
+- `random\SDL_rand_bits` — Generate 32 pseudo-random bits.
+- `random\SDL_rand_bits_r` — Generate 32 pseudo-random bits.
+- `random\SDL_rand_r` — Generate a pseudo-random number less than n for positive n
+- `random\apr_uuid_format` — Format a UUID into a string, following the standard format
+- `random\apr_uuid_get` — Generate and return a (new) UUID
+- `random\apr_uuid_parse` — Parse a standard-format string into a UUID
+- `random\gb_random_gen_isize`
+- `random\gb_random_gen_u32`
+- `random\gb_random_gen_u32_unique`
+- `random\gb_random_gen_u64`
+- `random\lmx_ea_rand`
+- `random\lmx_ea_rand_r`
+- `random\lmx_rng_next`
 
 <a id="example-capi_7976a554554eb93e"></a>
-### Example: `random\lmx_rng_next`
+#### Example: `random\lmx_rng_next`
 
 Advance the fixed state [1, 2, 3, 4] once and verify its first output.
 
@@ -184,153 +129,291 @@ Conditions of this example:
 
 The example check expects: `11520`.
 
-[Example and result check](../../docs/core_catalog/bindings/base_xoshiro.help.lmx)
+[LMX example](../../docs/core_catalog/bindings/base_xoshiro.help.lmx#L44) · [LMX test](../../docs/core_catalog/bindings/base_xoshiro.help.lmx#L61)
+
+
+<a id="family-pcg-common"></a>
+### PCG: shared transformations
+
+- `random\pcg32_random`
+- `random\pcg64_random`
+
+
+<a id="family-pcg-mcg"></a>
+### PCG: multiplicative generator
+
+- `random\pcg_mcg_128_rxs_m_64_random_r`
+- `random\pcg_mcg_128_xsh_rr_64_random_r`
+- `random\pcg_mcg_128_xsh_rs_64_random_r`
+- `random\pcg_mcg_128_xsl_rr_64_random_r`
+- `random\pcg_mcg_16_rxs_m_8_random_r`
+- `random\pcg_mcg_16_xsh_rr_8_random_r`
+- `random\pcg_mcg_16_xsh_rs_8_random_r`
+- `random\pcg_mcg_32_rxs_m_16_random_r`
+- `random\pcg_mcg_32_xsh_rr_16_random_r`
+- `random\pcg_mcg_32_xsh_rs_16_random_r`
+- `random\pcg_mcg_64_rxs_m_32_random_r`
+- `random\pcg_mcg_64_xsh_rr_32_random_r`
+- `random\pcg_mcg_64_xsh_rs_32_random_r`
+- `random\pcg_mcg_64_xsl_rr_32_random_r`
+
+
+<a id="family-pcg-single"></a>
+### PCG: shared stream parameter
+
+- `random\pcg_oneseq_128_rxs_m_64_random_r`
+- `random\pcg_oneseq_128_rxs_m_xs_128_random_r`
+- `random\pcg_oneseq_128_xsh_rr_64_random_r`
+- `random\pcg_oneseq_128_xsh_rs_64_random_r`
+- `random\pcg_oneseq_128_xsl_rr_64_random_r`
+- `random\pcg_oneseq_128_xsl_rr_rr_128_random_r`
+- `random\pcg_oneseq_16_rxs_m_8_random_r`
+- `random\pcg_oneseq_16_rxs_m_xs_16_random_r`
+- `random\pcg_oneseq_16_xsh_rr_8_random_r`
+- `random\pcg_oneseq_16_xsh_rs_8_random_r`
+- `random\pcg_oneseq_32_rxs_m_16_random_r`
+- `random\pcg_oneseq_32_rxs_m_xs_32_random_r`
+- `random\pcg_oneseq_32_xsh_rr_16_random_r`
+- `random\pcg_oneseq_32_xsh_rs_16_random_r`
+- `random\pcg_oneseq_64_rxs_m_32_random_r`
+- `random\pcg_oneseq_64_rxs_m_xs_64_random_r`
+- `random\pcg_oneseq_64_xsh_rr_32_random_r`
+- `random\pcg_oneseq_64_xsh_rs_32_random_r`
+- `random\pcg_oneseq_64_xsl_rr_32_random_r`
+- `random\pcg_oneseq_64_xsl_rr_rr_64_random_r`
+- `random\pcg_oneseq_8_rxs_m_xs_8_random_r`
+
+
+<a id="family-pcg-selected"></a>
+### PCG: selected stream
+
+- `random\pcg_setseq_128_rxs_m_64_random_r`
+- `random\pcg_setseq_128_rxs_m_xs_128_random_r`
+- `random\pcg_setseq_128_xsh_rr_64_random_r`
+- `random\pcg_setseq_128_xsh_rs_64_random_r`
+- `random\pcg_setseq_128_xsl_rr_64_random_r`
+- `random\pcg_setseq_128_xsl_rr_rr_128_random_r`
+- `random\pcg_setseq_16_rxs_m_8_random_r`
+- `random\pcg_setseq_16_rxs_m_xs_16_random_r`
+- `random\pcg_setseq_16_xsh_rr_8_random_r`
+- `random\pcg_setseq_16_xsh_rs_8_random_r`
+- `random\pcg_setseq_32_rxs_m_16_random_r`
+- `random\pcg_setseq_32_rxs_m_xs_32_random_r`
+- `random\pcg_setseq_32_xsh_rr_16_random_r`
+- `random\pcg_setseq_32_xsh_rs_16_random_r`
+- `random\pcg_setseq_64_rxs_m_32_random_r`
+- `random\pcg_setseq_64_rxs_m_xs_64_random_r`
+- `random\pcg_setseq_64_xsh_rr_32_random_r`
+- `random\pcg_setseq_64_xsh_rs_32_random_r`
+- `random\pcg_setseq_64_xsl_rr_32_random_r`
+- `random\pcg_setseq_64_xsl_rr_rr_64_random_r`
+- `random\pcg_setseq_8_rxs_m_xs_8_random_r`
+
+
+<a id="family-pcg-unique"></a>
+### PCG: per-instance stream
+
+- `random\pcg_unique_128_rxs_m_64_random_r`
+- `random\pcg_unique_128_rxs_m_xs_128_random_r`
+- `random\pcg_unique_128_xsh_rr_64_random_r`
+- `random\pcg_unique_128_xsh_rs_64_random_r`
+- `random\pcg_unique_128_xsl_rr_64_random_r`
+- `random\pcg_unique_128_xsl_rr_rr_128_random_r`
+- `random\pcg_unique_16_rxs_m_8_random_r`
+- `random\pcg_unique_16_rxs_m_xs_16_random_r`
+- `random\pcg_unique_16_xsh_rr_8_random_r`
+- `random\pcg_unique_16_xsh_rs_8_random_r`
+- `random\pcg_unique_32_rxs_m_16_random_r`
+- `random\pcg_unique_32_rxs_m_xs_32_random_r`
+- `random\pcg_unique_32_xsh_rr_16_random_r`
+- `random\pcg_unique_32_xsh_rs_16_random_r`
+- `random\pcg_unique_64_rxs_m_32_random_r`
+- `random\pcg_unique_64_rxs_m_xs_64_random_r`
+- `random\pcg_unique_64_xsh_rr_32_random_r`
+- `random\pcg_unique_64_xsh_rs_32_random_r`
+- `random\pcg_unique_64_xsl_rr_32_random_r`
+- `random\pcg_unique_64_xsl_rr_rr_64_random_r`
+
 
 <a id="purpose-bounded"></a>
 ## Bounded ranges and distributions
 
-- [`random\SDL_randf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6319) — Generate a uniform pseudo-random floating point number less than 1.0
-- [`random\SDL_randf_r`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6320) — Generate a uniform pseudo-random floating point number less than 1.0
-- [`random\c99_gsl_rng_uniform`](../../docs/core_catalog/catalog/base_xoshiro.lmx#L41)
-- [`random\gb_random_range_f64`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L592)
-- [`random\gb_random_range_i64`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L593)
-- [`random\gb_random_range_isize`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L594)
-- [`random\lmx_rng_uniform`](../../docs/core_catalog/catalog/base_xoshiro.lmx#L48)
-- [`random\pcg32_boundedrand`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L84)
-- [`random\pcg64_boundedrand`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L112)
-- [`random\pcg_mcg_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L152)
-- [`random\pcg_mcg_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L156)
-- [`random\pcg_mcg_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L158)
-- [`random\pcg_mcg_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L160)
-- [`random\pcg_mcg_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L163)
-- [`random\pcg_mcg_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L167)
-- [`random\pcg_mcg_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L169)
-- [`random\pcg_mcg_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L172)
-- [`random\pcg_mcg_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L176)
-- [`random\pcg_mcg_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L178)
-- [`random\pcg_mcg_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L181)
-- [`random\pcg_mcg_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L185)
-- [`random\pcg_mcg_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L187)
-- [`random\pcg_mcg_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L189)
-- [`random\pcg_oneseq_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L195)
-- [`random\pcg_oneseq_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L197)
-- [`random\pcg_oneseq_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L201)
-- [`random\pcg_oneseq_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L203)
-- [`random\pcg_oneseq_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L205)
-- [`random\pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L207)
-- [`random\pcg_oneseq_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L210)
-- [`random\pcg_oneseq_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L212)
-- [`random\pcg_oneseq_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L216)
-- [`random\pcg_oneseq_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L218)
-- [`random\pcg_oneseq_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L221)
-- [`random\pcg_oneseq_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L223)
-- [`random\pcg_oneseq_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L227)
-- [`random\pcg_oneseq_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L229)
-- [`random\pcg_oneseq_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L232)
-- [`random\pcg_oneseq_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L234)
-- [`random\pcg_oneseq_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L238)
-- [`random\pcg_oneseq_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L240)
-- [`random\pcg_oneseq_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L242)
-- [`random\pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L244)
-- [`random\pcg_oneseq_8_rxs_m_xs_8_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L247)
-- [`random\pcg_setseq_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L278)
-- [`random\pcg_setseq_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L280)
-- [`random\pcg_setseq_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L284)
-- [`random\pcg_setseq_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L286)
-- [`random\pcg_setseq_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L288)
-- [`random\pcg_setseq_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L290)
-- [`random\pcg_setseq_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L293)
-- [`random\pcg_setseq_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L295)
-- [`random\pcg_setseq_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L299)
-- [`random\pcg_setseq_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L301)
-- [`random\pcg_setseq_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L304)
-- [`random\pcg_setseq_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L306)
-- [`random\pcg_setseq_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L310)
-- [`random\pcg_setseq_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L312)
-- [`random\pcg_setseq_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L315)
-- [`random\pcg_setseq_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L317)
-- [`random\pcg_setseq_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L321)
-- [`random\pcg_setseq_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L323)
-- [`random\pcg_setseq_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L325)
-- [`random\pcg_setseq_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L327)
-- [`random\pcg_setseq_8_rxs_m_xs_8_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L330)
-- [`random\pcg_unique_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L335)
-- [`random\pcg_unique_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L337)
-- [`random\pcg_unique_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L341)
-- [`random\pcg_unique_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L343)
-- [`random\pcg_unique_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L345)
-- [`random\pcg_unique_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L347)
-- [`random\pcg_unique_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L350)
-- [`random\pcg_unique_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L352)
-- [`random\pcg_unique_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L356)
-- [`random\pcg_unique_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L358)
-- [`random\pcg_unique_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L361)
-- [`random\pcg_unique_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L363)
-- [`random\pcg_unique_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L367)
-- [`random\pcg_unique_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L369)
-- [`random\pcg_unique_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L372)
-- [`random\pcg_unique_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L374)
-- [`random\pcg_unique_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L378)
-- [`random\pcg_unique_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L380)
-- [`random\pcg_unique_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L382)
-- [`random\pcg_unique_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L384)
+A bounded generator accepts a bound or distribution parameters. Use that interface when the result must follow a specified range.
+
+
+<a id="family-random-bounded"></a>
+### Values in a specified range
+
+- `random\SDL_randf` — Generate a uniform pseudo-random floating point number less than 1.0
+- `random\SDL_randf_r` — Generate a uniform pseudo-random floating point number less than 1.0
+- `random\c99_gsl_rng_uniform`
+- `random\gb_random_range_f64`
+- `random\gb_random_range_i64`
+- `random\gb_random_range_isize`
+- `random\lmx_rng_uniform`
+
+
+<a id="family-pcg-common-2"></a>
+### PCG: shared transformations
+
+- `random\pcg32_boundedrand`
+- `random\pcg64_boundedrand`
+
+
+<a id="family-pcg-mcg-2"></a>
+### PCG: multiplicative generator
+
+- `random\pcg_mcg_128_rxs_m_64_boundedrand_r`
+- `random\pcg_mcg_128_xsh_rr_64_boundedrand_r`
+- `random\pcg_mcg_128_xsh_rs_64_boundedrand_r`
+- `random\pcg_mcg_128_xsl_rr_64_boundedrand_r`
+- `random\pcg_mcg_16_rxs_m_8_boundedrand_r`
+- `random\pcg_mcg_16_xsh_rr_8_boundedrand_r`
+- `random\pcg_mcg_16_xsh_rs_8_boundedrand_r`
+- `random\pcg_mcg_32_rxs_m_16_boundedrand_r`
+- `random\pcg_mcg_32_xsh_rr_16_boundedrand_r`
+- `random\pcg_mcg_32_xsh_rs_16_boundedrand_r`
+- `random\pcg_mcg_64_rxs_m_32_boundedrand_r`
+- `random\pcg_mcg_64_xsh_rr_32_boundedrand_r`
+- `random\pcg_mcg_64_xsh_rs_32_boundedrand_r`
+- `random\pcg_mcg_64_xsl_rr_32_boundedrand_r`
+
+
+<a id="family-pcg-single-2"></a>
+### PCG: shared stream parameter
+
+- `random\pcg_oneseq_128_rxs_m_64_boundedrand_r`
+- `random\pcg_oneseq_128_rxs_m_xs_128_boundedrand_r`
+- `random\pcg_oneseq_128_xsh_rr_64_boundedrand_r`
+- `random\pcg_oneseq_128_xsh_rs_64_boundedrand_r`
+- `random\pcg_oneseq_128_xsl_rr_64_boundedrand_r`
+- `random\pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r`
+- `random\pcg_oneseq_16_rxs_m_8_boundedrand_r`
+- `random\pcg_oneseq_16_rxs_m_xs_16_boundedrand_r`
+- `random\pcg_oneseq_16_xsh_rr_8_boundedrand_r`
+- `random\pcg_oneseq_16_xsh_rs_8_boundedrand_r`
+- `random\pcg_oneseq_32_rxs_m_16_boundedrand_r`
+- `random\pcg_oneseq_32_rxs_m_xs_32_boundedrand_r`
+- `random\pcg_oneseq_32_xsh_rr_16_boundedrand_r`
+- `random\pcg_oneseq_32_xsh_rs_16_boundedrand_r`
+- `random\pcg_oneseq_64_rxs_m_32_boundedrand_r`
+- `random\pcg_oneseq_64_rxs_m_xs_64_boundedrand_r`
+- `random\pcg_oneseq_64_xsh_rr_32_boundedrand_r`
+- `random\pcg_oneseq_64_xsh_rs_32_boundedrand_r`
+- `random\pcg_oneseq_64_xsl_rr_32_boundedrand_r`
+- `random\pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r`
+- `random\pcg_oneseq_8_rxs_m_xs_8_boundedrand_r`
+
+
+<a id="family-pcg-selected-2"></a>
+### PCG: selected stream
+
+- `random\pcg_setseq_128_rxs_m_64_boundedrand_r`
+- `random\pcg_setseq_128_rxs_m_xs_128_boundedrand_r`
+- `random\pcg_setseq_128_xsh_rr_64_boundedrand_r`
+- `random\pcg_setseq_128_xsh_rs_64_boundedrand_r`
+- `random\pcg_setseq_128_xsl_rr_64_boundedrand_r`
+- `random\pcg_setseq_128_xsl_rr_rr_128_boundedrand_r`
+- `random\pcg_setseq_16_rxs_m_8_boundedrand_r`
+- `random\pcg_setseq_16_rxs_m_xs_16_boundedrand_r`
+- `random\pcg_setseq_16_xsh_rr_8_boundedrand_r`
+- `random\pcg_setseq_16_xsh_rs_8_boundedrand_r`
+- `random\pcg_setseq_32_rxs_m_16_boundedrand_r`
+- `random\pcg_setseq_32_rxs_m_xs_32_boundedrand_r`
+- `random\pcg_setseq_32_xsh_rr_16_boundedrand_r`
+- `random\pcg_setseq_32_xsh_rs_16_boundedrand_r`
+- `random\pcg_setseq_64_rxs_m_32_boundedrand_r`
+- `random\pcg_setseq_64_rxs_m_xs_64_boundedrand_r`
+- `random\pcg_setseq_64_xsh_rr_32_boundedrand_r`
+- `random\pcg_setseq_64_xsh_rs_32_boundedrand_r`
+- `random\pcg_setseq_64_xsl_rr_32_boundedrand_r`
+- `random\pcg_setseq_64_xsl_rr_rr_64_boundedrand_r`
+- `random\pcg_setseq_8_rxs_m_xs_8_boundedrand_r`
+
+
+<a id="family-pcg-unique-2"></a>
+### PCG: per-instance stream
+
+- `random\pcg_unique_128_rxs_m_64_boundedrand_r`
+- `random\pcg_unique_128_rxs_m_xs_128_boundedrand_r`
+- `random\pcg_unique_128_xsh_rr_64_boundedrand_r`
+- `random\pcg_unique_128_xsh_rs_64_boundedrand_r`
+- `random\pcg_unique_128_xsl_rr_64_boundedrand_r`
+- `random\pcg_unique_128_xsl_rr_rr_128_boundedrand_r`
+- `random\pcg_unique_16_rxs_m_8_boundedrand_r`
+- `random\pcg_unique_16_rxs_m_xs_16_boundedrand_r`
+- `random\pcg_unique_16_xsh_rr_8_boundedrand_r`
+- `random\pcg_unique_16_xsh_rs_8_boundedrand_r`
+- `random\pcg_unique_32_rxs_m_16_boundedrand_r`
+- `random\pcg_unique_32_rxs_m_xs_32_boundedrand_r`
+- `random\pcg_unique_32_xsh_rr_16_boundedrand_r`
+- `random\pcg_unique_32_xsh_rs_16_boundedrand_r`
+- `random\pcg_unique_64_rxs_m_32_boundedrand_r`
+- `random\pcg_unique_64_rxs_m_xs_64_boundedrand_r`
+- `random\pcg_unique_64_xsh_rr_32_boundedrand_r`
+- `random\pcg_unique_64_xsh_rs_32_boundedrand_r`
+- `random\pcg_unique_64_xsl_rr_32_boundedrand_r`
+- `random\pcg_unique_64_xsl_rr_rr_64_boundedrand_r`
+
 
 <a id="purpose-jump"></a>
 ## Jumps and independent streams
 
-- [`random\lmx_rng_jump`](../../docs/core_catalog/catalog/base_xoshiro.lmx#L42)
-- [`random\lmx_rng_jump_ce`](../../docs/core_catalog/catalog/base_xoshiro.lmx#L43)
-- [`random\lmx_rng_jump_n`](../../docs/core_catalog/catalog/base_xoshiro.lmx#L44)
-- [`random\lmx_rng_long_jump`](../../docs/core_catalog/catalog/base_xoshiro.lmx#L45)
-- [`random\pcg32_advance`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L82)
-- [`random\pcg64_advance`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L110)
-- [`random\pcg_advance_lcg_128`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L146)
-- [`random\pcg_advance_lcg_16`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L147)
-- [`random\pcg_advance_lcg_32`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L148)
-- [`random\pcg_advance_lcg_64`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L149)
-- [`random\pcg_advance_lcg_8`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L150)
-- [`random\pcg_mcg_128_advance_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L151)
-- [`random\pcg_mcg_16_advance_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L162)
-- [`random\pcg_mcg_32_advance_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L171)
-- [`random\pcg_mcg_64_advance_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L180)
-- [`random\pcg_mcg_8_advance_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L191)
-- [`random\pcg_oneseq_128_advance_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L194)
-- [`random\pcg_oneseq_16_advance_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L209)
-- [`random\pcg_oneseq_32_advance_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L220)
-- [`random\pcg_oneseq_64_advance_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L231)
-- [`random\pcg_oneseq_8_advance_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L246)
-- [`random\pcg_setseq_128_advance_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L277)
-- [`random\pcg_setseq_16_advance_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L292)
-- [`random\pcg_setseq_32_advance_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L303)
-- [`random\pcg_setseq_64_advance_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L314)
-- [`random\pcg_setseq_8_advance_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L329)
-- [`random\pcg_unique_128_advance_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L334)
-- [`random\pcg_unique_16_advance_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L349)
-- [`random\pcg_unique_32_advance_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L360)
-- [`random\pcg_unique_64_advance_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L371)
-- [`random\pcg_unique_8_advance_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L386)
+- `random\lmx_rng_jump`
+- `random\lmx_rng_jump_ce`
+- `random\lmx_rng_jump_n`
+- `random\lmx_rng_long_jump`
+- `random\pcg32_advance`
+- `random\pcg64_advance`
+- `random\pcg_advance_lcg_128`
+- `random\pcg_advance_lcg_16`
+- `random\pcg_advance_lcg_32`
+- `random\pcg_advance_lcg_64`
+- `random\pcg_advance_lcg_8`
+- `random\pcg_mcg_128_advance_r`
+- `random\pcg_mcg_16_advance_r`
+- `random\pcg_mcg_32_advance_r`
+- `random\pcg_mcg_64_advance_r`
+- `random\pcg_mcg_8_advance_r`
+- `random\pcg_oneseq_128_advance_r`
+- `random\pcg_oneseq_16_advance_r`
+- `random\pcg_oneseq_32_advance_r`
+- `random\pcg_oneseq_64_advance_r`
+- `random\pcg_oneseq_8_advance_r`
+- `random\pcg_setseq_128_advance_r`
+- `random\pcg_setseq_16_advance_r`
+- `random\pcg_setseq_32_advance_r`
+- `random\pcg_setseq_64_advance_r`
+- `random\pcg_setseq_8_advance_r`
+- `random\pcg_unique_128_advance_r`
+- `random\pcg_unique_16_advance_r`
+- `random\pcg_unique_32_advance_r`
+- `random\pcg_unique_64_advance_r`
+- `random\pcg_unique_8_advance_r`
 
 <a id="purpose-low-discrepancy"></a>
 ## Low-discrepancy sequences
 
-- [`random\lmx_sobol_i4_bit_hi1`](../../docs/core_catalog/catalog/base_sobol.lmx#L41)
-- [`random\lmx_sobol_i4_bit_lo0`](../../docs/core_catalog/catalog/base_sobol.lmx#L42)
-- [`random\lmx_sobol_i4_sobol`](../../docs/core_catalog/catalog/base_sobol.lmx#L43)
-- [`random\lmx_sobol_i4_sobol_generate`](../../docs/core_catalog/catalog/base_sobol.lmx#L44)
-- [`random\lmx_sobol_i4_uniform`](../../docs/core_catalog/catalog/base_sobol.lmx#L45)
-- [`random\lmx_sobol_i8_bit_hi1`](../../docs/core_catalog/catalog/base_sobol.lmx#L46)
-- [`random\lmx_sobol_i8_bit_lo0`](../../docs/core_catalog/catalog/base_sobol.lmx#L47)
-- [`random\lmx_sobol_i8_max`](../../docs/core_catalog/catalog/base_sobol.lmx#L48)
-- [`random\lmx_sobol_i8_min`](../../docs/core_catalog/catalog/base_sobol.lmx#L49)
-- [`random\lmx_sobol_i8_sobol`](../../docs/core_catalog/catalog/base_sobol.lmx#L50)
-- [`random\lmx_sobol_i8_sobol_generate`](../../docs/core_catalog/catalog/base_sobol.lmx#L51)
-- [`random\lmx_sobol_i8_uniform`](../../docs/core_catalog/catalog/base_sobol.lmx#L52)
-- [`random\lmx_sobol_r4_nint`](../../docs/core_catalog/catalog/base_sobol.lmx#L53)
-- [`random\lmx_sobol_r4_uniform_01`](../../docs/core_catalog/catalog/base_sobol.lmx#L54)
-- [`random\lmx_sobol_r8_nint`](../../docs/core_catalog/catalog/base_sobol.lmx#L55)
-- [`random\lmx_sobol_r8_uniform_01`](../../docs/core_catalog/catalog/base_sobol.lmx#L56)
-- [`random\lmx_sobol_r8mat_write`](../../docs/core_catalog/catalog/base_sobol.lmx#L57)
-- [`random\lmx_sobol_tau_sobol`](../../docs/core_catalog/catalog/base_sobol.lmx#L58)
+A Sobol sequence provides low-discrepancy coverage of a multidimensional region. Dimension and sequence state are explicit; related integer helpers appear alongside it.
+
+- `random\lmx_sobol_i4_bit_hi1`
+- `random\lmx_sobol_i4_bit_lo0`
+- `random\lmx_sobol_i4_sobol`
+- `random\lmx_sobol_i4_sobol_generate`
+- `random\lmx_sobol_i4_uniform`
+- `random\lmx_sobol_i8_bit_hi1`
+- `random\lmx_sobol_i8_bit_lo0`
+- `random\lmx_sobol_i8_max`
+- `random\lmx_sobol_i8_min`
+- `random\lmx_sobol_i8_sobol`
+- `random\lmx_sobol_i8_sobol_generate`
+- `random\lmx_sobol_i8_uniform`
+- `random\lmx_sobol_r4_nint`
+- `random\lmx_sobol_r4_uniform_01`
+- `random\lmx_sobol_r8_nint`
+- `random\lmx_sobol_r8_uniform_01`
+- `random\lmx_sobol_r8mat_write`
+- `random\lmx_sobol_tau_sobol`
 
 <a id="example-capi_e2f2b23ce8df5e52"></a>
 ### Example: `random\lmx_sobol_i4_bit_hi1`
@@ -346,97 +429,114 @@ Examples:
             return: C99Direct_capi_e2f2b23ce8df5e52\invoke(n := n)
 ```
 
+In CODE, call this example with concrete arguments:
+
+```lmx
+C99Help_base_sobol\Examples\usage\run(1024)
+C99Help_base_sobol\Examples\usage\run(0)
+```
+
+Results in order: `11`, `0`.
+
+
 The example check expects: `11`.
 
-[Example and result check](../../docs/core_catalog/bindings/base_sobol.help.lmx)
+[LMX example](../../docs/core_catalog/bindings/base_sobol.help.lmx#L39) · [LMX test](../../docs/core_catalog/bindings/base_sobol.help.lmx#L53)
+
 
 <a id="purpose-entropy"></a>
 ## Entropy and secure random bytes
 
-- [`random\apr_crypto_sha256_new`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L290) — Allocate and initialize the SHA-256 context
-- [`random\apr_random_add_entropy`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L662) — Mix the randomness pools.
-- [`random\apr_random_after_fork`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L663) — Mix the randomness pools after forking.
-- [`random\apr_random_barrier`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L664) — Ensures that E bits of conditional entropy are mixed into the PRNG before any further randomness is extracted.
-- [`random\apr_random_init`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L665) — Initialize a PRNG state
-- [`random\apr_random_insecure_bytes`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L666) — Generate cryptographically insecure random bytes.
-- [`random\apr_random_insecure_ready`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L667)
-- [`random\apr_random_secure_bytes`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L668) — Generate cryptographically secure random bytes.
-- [`random\apr_random_secure_ready`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L669)
-- [`random\apr_random_standard_new`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L670) — Allocate and initialize (apr_crypto_sha256_new) a new PRNG state.
-- [`random\mbedtls_entropy_add_source`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L665) — Adds an entropy source to poll (Thread-safe if MBEDTLS_THREADING_C is enabled)
-- [`random\mbedtls_entropy_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L667) — Free the data in the context
-- [`random\mbedtls_entropy_func`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L668) — Retrieve entropy from the accumulator (Maximum length: MBEDTLS_ENTROPY_BLOCK_SIZE) (Thread-safe if MBEDTLS_THREADING_C is enabled)
-- [`random\mbedtls_entropy_gather`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L669) — Trigger an extra gather poll for the accumulator (Thread-safe if MBEDTLS_THREADING_C is enabled)
-- [`random\mbedtls_entropy_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L670)
-- [`random\mbedtls_entropy_self_test`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L671)
-- [`random\mbedtls_entropy_source_self_test`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L672)
-- [`random\mbedtls_entropy_update_manual`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L673) — Add data to the accumulator manually (Thread-safe if MBEDTLS_THREADING_C is enabled)
-- [`random\mbedtls_entropy_update_nv_seed`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L674) — Trigger an update of the seed file in NV by using the current entropy pool.
-- [`random\mbedtls_entropy_update_seed_file`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L675) — Read and update a seed file.
-- [`random\mbedtls_entropy_write_seed_file`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L676) — Write a seed file
-- [`random\randombytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L805)
-- [`random\randombytes_buf`](../../docs/core_catalog/catalog/base_libsodium.lmx#L806)
-- [`random\randombytes_buf_deterministic`](../../docs/core_catalog/catalog/base_libsodium.lmx#L807)
-- [`random\randombytes_close`](../../docs/core_catalog/catalog/base_libsodium.lmx#L808)
-- [`random\randombytes_implementation_name`](../../docs/core_catalog/catalog/base_libsodium.lmx#L809)
-- [`random\randombytes_random`](../../docs/core_catalog/catalog/base_libsodium.lmx#L810)
-- [`random\randombytes_seedbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L811)
-- [`random\randombytes_set_implementation`](../../docs/core_catalog/catalog/base_libsodium.lmx#L812)
-- [`random\randombytes_stir`](../../docs/core_catalog/catalog/base_libsodium.lmx#L813)
-- [`random\randombytes_uniform`](../../docs/core_catalog/catalog/base_libsodium.lmx#L814)
+- `random\apr_crypto_sha256_new` — Allocate and initialize the SHA-256 context
+- `random\apr_random_add_entropy` — Mix the randomness pools.
+- `random\apr_random_after_fork` — Mix the randomness pools after forking.
+- `random\apr_random_barrier` — Ensures that E bits of conditional entropy are mixed into the PRNG before any further randomness is extracted.
+- `random\apr_random_init` — Initialize a PRNG state
+- `random\apr_random_insecure_bytes` — Generate cryptographically insecure random bytes.
+- `random\apr_random_insecure_ready`
+- `random\apr_random_secure_bytes` — Generate cryptographically secure random bytes.
+- `random\apr_random_secure_ready`
+- `random\apr_random_standard_new` — Allocate and initialize (apr_crypto_sha256_new) a new PRNG state.
+- `random\mbedtls_entropy_add_source` — Adds an entropy source to poll (Thread-safe if MBEDTLS_THREADING_C is enabled)
+- `random\mbedtls_entropy_free` — Free the data in the context
+- `random\mbedtls_entropy_func` — Retrieve entropy from the accumulator (Maximum length: MBEDTLS_ENTROPY_BLOCK_SIZE) (Thread-safe if MBEDTLS_THREADING_C is enabled)
+- `random\mbedtls_entropy_gather` — Trigger an extra gather poll for the accumulator (Thread-safe if MBEDTLS_THREADING_C is enabled)
+- `random\mbedtls_entropy_init`
+- `random\mbedtls_entropy_self_test`
+- `random\mbedtls_entropy_source_self_test`
+- `random\mbedtls_entropy_update_manual` — Add data to the accumulator manually (Thread-safe if MBEDTLS_THREADING_C is enabled)
+- `random\mbedtls_entropy_update_nv_seed` — Trigger an update of the seed file in NV by using the current entropy pool.
+- `random\mbedtls_entropy_update_seed_file` — Read and update a seed file.
+- `random\mbedtls_entropy_write_seed_file` — Write a seed file
+- `random\randombytes`
+- `random\randombytes_buf`
+- `random\randombytes_buf_deterministic`
+- `random\randombytes_close`
+- `random\randombytes_implementation_name`
+- `random\randombytes_random`
+- `random\randombytes_seedbytes`
+- `random\randombytes_set_implementation`
+- `random\randombytes_stir`
+- `random\randombytes_uniform`
 
 <a id="purpose-state"></a>
 ## State transformations
 
-- [`random\pcg_mcg_128_step_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L155)
-- [`random\pcg_mcg_16_step_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L166)
-- [`random\pcg_mcg_32_step_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L175)
-- [`random\pcg_mcg_64_step_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L184)
-- [`random\pcg_mcg_8_step_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L193)
-- [`random\pcg_oneseq_128_step_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L200)
-- [`random\pcg_oneseq_16_step_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L215)
-- [`random\pcg_oneseq_32_step_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L226)
-- [`random\pcg_oneseq_64_step_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L237)
-- [`random\pcg_oneseq_8_step_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L250)
-- [`random\pcg_output_rxs_m_128_64`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L251)
-- [`random\pcg_output_rxs_m_16_8`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L252)
-- [`random\pcg_output_rxs_m_32_16`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L253)
-- [`random\pcg_output_rxs_m_64_32`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L254)
-- [`random\pcg_output_rxs_m_xs_128_128`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L255)
-- [`random\pcg_output_rxs_m_xs_16_16`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L256)
-- [`random\pcg_output_rxs_m_xs_32_32`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L257)
-- [`random\pcg_output_rxs_m_xs_64_64`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L258)
-- [`random\pcg_output_rxs_m_xs_8_8`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L259)
-- [`random\pcg_output_xsh_rr_128_64`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L260)
-- [`random\pcg_output_xsh_rr_16_8`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L261)
-- [`random\pcg_output_xsh_rr_32_16`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L262)
-- [`random\pcg_output_xsh_rr_64_32`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L263)
-- [`random\pcg_output_xsh_rs_128_64`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L264)
-- [`random\pcg_output_xsh_rs_16_8`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L265)
-- [`random\pcg_output_xsh_rs_32_16`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L266)
-- [`random\pcg_output_xsh_rs_64_32`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L267)
-- [`random\pcg_output_xsl_rr_128_64`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L268)
-- [`random\pcg_output_xsl_rr_64_32`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L269)
-- [`random\pcg_output_xsl_rr_rr_128_128`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L270)
-- [`random\pcg_output_xsl_rr_rr_64_64`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L271)
-- [`random\pcg_rotr_128`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L272)
-- [`random\pcg_rotr_16`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L273)
-- [`random\pcg_rotr_32`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L274)
-- [`random\pcg_rotr_64`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L275)
-- [`random\pcg_rotr_8`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L276)
-- [`random\pcg_setseq_128_step_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L283)
-- [`random\pcg_setseq_16_step_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L298)
-- [`random\pcg_setseq_32_step_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L309)
-- [`random\pcg_setseq_64_step_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L320)
-- [`random\pcg_setseq_8_step_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L333)
-- [`random\pcg_unique_128_step_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L340)
-- [`random\pcg_unique_16_step_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L355)
-- [`random\pcg_unique_32_step_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L366)
-- [`random\pcg_unique_64_step_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L377)
-- [`random\pcg_unique_8_step_r`](../../docs/core_catalog/catalog/numeric_extra_pcg_c.lmx#L388)
+These operations transform a generator's state encoding or output word. A pure output transformation takes a state value and returns a number; separate step operations advance the generator.
+
+
+<a id="family-pcg-mcg-3"></a>
+### PCG: multiplicative generator
+
+- `random\pcg_mcg_128_step_r`
+- `random\pcg_mcg_16_step_r`
+- `random\pcg_mcg_32_step_r`
+- `random\pcg_mcg_64_step_r`
+- `random\pcg_mcg_8_step_r`
+
+
+<a id="family-pcg-single-3"></a>
+### PCG: shared stream parameter
+
+- `random\pcg_oneseq_128_step_r`
+- `random\pcg_oneseq_16_step_r`
+- `random\pcg_oneseq_32_step_r`
+- `random\pcg_oneseq_64_step_r`
+- `random\pcg_oneseq_8_step_r`
+
+
+<a id="family-pcg-common-3"></a>
+### PCG: shared transformations
+
+- `random\pcg_output_rxs_m_128_64`
+- `random\pcg_output_rxs_m_16_8`
+- `random\pcg_output_rxs_m_32_16`
+- `random\pcg_output_rxs_m_64_32`
+- `random\pcg_output_rxs_m_xs_128_128`
+- `random\pcg_output_rxs_m_xs_16_16`
+- `random\pcg_output_rxs_m_xs_32_32`
+- `random\pcg_output_rxs_m_xs_64_64`
+- `random\pcg_output_rxs_m_xs_8_8`
+- `random\pcg_output_xsh_rr_128_64`
+- `random\pcg_output_xsh_rr_16_8`
+- `random\pcg_output_xsh_rr_32_16`
+- `random\pcg_output_xsh_rr_64_32`
+- `random\pcg_output_xsh_rs_128_64`
+- `random\pcg_output_xsh_rs_16_8`
+- `random\pcg_output_xsh_rs_32_16`
+- `random\pcg_output_xsh_rs_64_32`
+- `random\pcg_output_xsl_rr_128_64`
+- `random\pcg_output_xsl_rr_64_32`
+- `random\pcg_output_xsl_rr_rr_128_128`
+- `random\pcg_output_xsl_rr_rr_64_64`
+- `random\pcg_rotr_128`
+- `random\pcg_rotr_16`
+- `random\pcg_rotr_32`
+- `random\pcg_rotr_64`
+- `random\pcg_rotr_8`
 
 <a id="example-capi_29228789d5154372"></a>
-### Example: `random\pcg_output_rxs_m_xs_32_32`
+#### Example: `random\pcg_output_rxs_m_xs_32_32`
 
 Apply the pinned 32-bit RXS-M-XS output permutation to the fixed state 42.
 
@@ -460,6 +560,27 @@ The prepared request contains these native arguments:
 
 The example check expects: `2522215345`.
 
-[Example and result check](../../docs/core_catalog/bindings/numeric_extra_pcg_c.help.lmx)
+[LMX example](../../docs/core_catalog/bindings/numeric_extra_pcg_c.help.lmx#L44) · [LMX test](../../docs/core_catalog/bindings/numeric_extra_pcg_c.help.lmx#L61)
+
+
+<a id="family-pcg-selected-3"></a>
+### PCG: selected stream
+
+- `random\pcg_setseq_128_step_r`
+- `random\pcg_setseq_16_step_r`
+- `random\pcg_setseq_32_step_r`
+- `random\pcg_setseq_64_step_r`
+- `random\pcg_setseq_8_step_r`
+
+
+<a id="family-pcg-unique-3"></a>
+### PCG: per-instance stream
+
+- `random\pcg_unique_128_step_r`
+- `random\pcg_unique_16_step_r`
+- `random\pcg_unique_32_step_r`
+- `random\pcg_unique_64_step_r`
+- `random\pcg_unique_8_step_r`
+
 
 [All operator groups](../operators.en.md)

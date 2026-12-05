@@ -6,73 +6,100 @@
 
 Группа: `image\gpu`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| Sokol | [Справка](../../docs/core_catalog/bindings/graphics_sokol.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_sokol.lm3) | [Каталог](../../docs/core_catalog/catalog/graphics_sokol.lmx) |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| Sokol | [Справка](../../docs/core_catalog/bindings/graphics_sokol.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_sokol.lm3) | Окно приложения, ввод, графика и загрузка ресурсов. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 <a id="purpose-raster-state"></a>
 ## Цвет, глубина и raster state
 
-- [`image\gpu\glSecondaryColor3dEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8838)
-- [`image\gpu\glSecondaryColor3dv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8839)
-- [`image\gpu\glSecondaryColor3dvEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8840)
-- [`image\gpu\glSecondaryColor3f`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8841)
-- [`image\gpu\glSecondaryColor3fEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8842)
-- [`image\gpu\glSecondaryColor3fv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8843)
-- [`image\gpu\glSecondaryColor3fvEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8844)
-- [`image\gpu\glSecondaryColor3hNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8845)
-- [`image\gpu\glSecondaryColor3hvNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8846)
-- [`image\gpu\glSecondaryColor3i`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8847)
-- [`image\gpu\glSecondaryColor3iEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8848)
-- [`image\gpu\glSecondaryColor3iv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8849)
-- [`image\gpu\glSecondaryColor3ivEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8850)
-- [`image\gpu\glSecondaryColor3s`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8851)
-- [`image\gpu\glSecondaryColor3sEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8852)
-- [`image\gpu\glSecondaryColor3sv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8853)
-- [`image\gpu\glSecondaryColor3svEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8854)
-- [`image\gpu\glSecondaryColor3ub`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8855)
-- [`image\gpu\glSecondaryColor3ubEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8856)
-- [`image\gpu\glSecondaryColor3ubv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8857)
-- [`image\gpu\glSecondaryColor3ubvEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8858)
-- [`image\gpu\glSecondaryColor3ui`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8859)
-- [`image\gpu\glSecondaryColor3uiEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8860)
-- [`image\gpu\glSecondaryColor3uiv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8861)
-- [`image\gpu\glSecondaryColor3uivEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8862)
-- [`image\gpu\glSecondaryColor3us`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8863)
-- [`image\gpu\glSecondaryColor3usEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8864)
-- [`image\gpu\glSecondaryColor3usv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8865)
-- [`image\gpu\glSecondaryColor3usvEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8866)
-- [`image\gpu\glSecondaryColorFormatNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8867)
-- [`image\gpu\glSecondaryColorP3ui`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8868)
-- [`image\gpu\glSecondaryColorP3uiv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8869)
-- [`image\gpu\glSetMultisamplefvAMD`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8884)
-- [`image\gpu\glShadeModel`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8885)
-- [`image\gpu\glSpriteParameterfSGIX`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8907)
-- [`image\gpu\glSpriteParameterfvSGIX`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8908)
-- [`image\gpu\glSpriteParameteriSGIX`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8909)
-- [`image\gpu\glSpriteParameterivSGIX`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8910)
-- [`image\gpu\glStartTilingQCOM`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8912)
-- [`image\gpu\glStencilClearTagEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8914)
-- [`image\gpu\glStencilFunc`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8917)
-- [`image\gpu\glStencilFuncSeparate`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8918)
-- [`image\gpu\glStencilFuncSeparateATI`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8919)
-- [`image\gpu\glStencilMask`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8920)
-- [`image\gpu\glStencilMaskSeparate`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8921)
-- [`image\gpu\glStencilOp`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8922)
-- [`image\gpu\glStencilOpSeparate`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8923)
-- [`image\gpu\glStencilOpSeparateATI`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8924)
-- [`image\gpu\glStencilOpValueAMD`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8925)
-- [`image\gpu\glSubpixelPrecisionBiasNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8934)
-- [`image\gpu\glWriteMaskEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9792)
-- [`image\gpu\sg_color_lerp`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2233)
-- [`image\gpu\sg_color_lerp_precise`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2234)
-- [`image\gpu\sg_color_multiply`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2235)
-- [`image\gpu\sg_disable_stats`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2260)
-- [`image\gpu\sg_enable_stats`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2266)
-- [`image\gpu\sg_make_color`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2288)
-- [`image\gpu\sg_make_color_1i`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2289)
-- [`image\gpu\sg_make_color_4b`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2290)
-- [`image\gpu\sg_stats_enabled`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2359)
+Состояние растеризации определяет, какие фрагменты проходят проверки и как их цвет записывается в результат. Настройки цвета, смешивания, глубины и stencil действуют вместе с выбранной геометрией и целью рисования.
+
+<a id="family-raster-state-depth"></a>
+### Глубина и stencil
+
+- `image\gpu\glStencilClearTagEXT`
+- `image\gpu\glStencilFunc`
+- `image\gpu\glStencilFuncSeparate`
+- `image\gpu\glStencilFuncSeparateATI`
+- `image\gpu\glStencilMask`
+- `image\gpu\glStencilMaskSeparate`
+- `image\gpu\glStencilOp`
+- `image\gpu\glStencilOpSeparate`
+- `image\gpu\glStencilOpSeparateATI`
+- `image\gpu\glStencilOpValueAMD`
+
+<a id="family-raster-state-lighting"></a>
+### Освещение и материалы
+
+- `image\gpu\glShadeModel`
+
+<a id="family-raster-state-raster"></a>
+### Растеризация и multisampling
+
+- `image\gpu\glSetMultisamplefvAMD`
+
+<a id="family-raster-state-color"></a>
+### Цвета и маски записи
+
+- `image\gpu\glSecondaryColor3dEXT`
+- `image\gpu\glSecondaryColor3dv`
+- `image\gpu\glSecondaryColor3dvEXT`
+- `image\gpu\glSecondaryColor3f`
+- `image\gpu\glSecondaryColor3fEXT`
+- `image\gpu\glSecondaryColor3fv`
+- `image\gpu\glSecondaryColor3fvEXT`
+- `image\gpu\glSecondaryColor3hNV`
+- `image\gpu\glSecondaryColor3hvNV`
+- `image\gpu\glSecondaryColor3i`
+- `image\gpu\glSecondaryColor3iEXT`
+- `image\gpu\glSecondaryColor3iv`
+- `image\gpu\glSecondaryColor3ivEXT`
+- `image\gpu\glSecondaryColor3s`
+- `image\gpu\glSecondaryColor3sEXT`
+- `image\gpu\glSecondaryColor3sv`
+- `image\gpu\glSecondaryColor3svEXT`
+- `image\gpu\glSecondaryColor3ub`
+- `image\gpu\glSecondaryColor3ubEXT`
+- `image\gpu\glSecondaryColor3ubv`
+- `image\gpu\glSecondaryColor3ubvEXT`
+- `image\gpu\glSecondaryColor3ui`
+- `image\gpu\glSecondaryColor3uiEXT`
+- `image\gpu\glSecondaryColor3uiv`
+- `image\gpu\glSecondaryColor3uivEXT`
+- `image\gpu\glSecondaryColor3us`
+- `image\gpu\glSecondaryColor3usEXT`
+- `image\gpu\glSecondaryColor3usv`
+- `image\gpu\glSecondaryColor3usvEXT`
+- `image\gpu\glSecondaryColorFormatNV`
+- `image\gpu\glSecondaryColorP3ui`
+- `image\gpu\glSecondaryColorP3uiv`
+- `image\gpu\sg_color_lerp`
+- `image\gpu\sg_color_lerp_precise`
+- `image\gpu\sg_color_multiply`
+- `image\gpu\sg_make_color`
+- `image\gpu\sg_make_color_1i`
+- `image\gpu\sg_make_color_4b`
+- `image\gpu\sgl_c3b`
+- `image\gpu\sgl_c3f`
+- `image\gpu\sgl_c4b`
+- `image\gpu\sgl_c4f`
+
+<a id="family-raster-state-extra-color"></a>
+### Цвет и маски записи
+
+- `image\gpu\glWriteMaskEXT`
+- `image\gpu\sgl_c1i`
+
+<a id="family-raster-state-precision"></a>
+### Плитки, спрайты и субпиксельная точность
+
+- `image\gpu\glSpriteParameterfSGIX`
+- `image\gpu\glSpriteParameterfvSGIX`
+- `image\gpu\glSpriteParameteriSGIX`
+- `image\gpu\glSpriteParameterivSGIX`
+- `image\gpu\glStartTilingQCOM`
+- `image\gpu\glSubpixelPrecisionBiasNV`
 
 [Все группы операторов](../operators.ru.md) · [Графика и GPU](image-gpu.ru.md)

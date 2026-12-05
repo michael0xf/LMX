@@ -6,157 +6,204 @@ Oscillators and signal generation — the liquid-dsp library.
 
 Group: `audio\dsp`.
 
-| Library | Help | Adapters | Catalog |
+An oscillator stores phase and frequency and produces the next sample or block. An NCO also mixes an input signal with its phase; stream generators assemble symbol sequences and multiple sources.
+
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lmx) | [Adapters](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3) | [Catalog](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx) |
+| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lmx) | [Adapters](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3) | Streaming filters, modulation, resampling and signal-processing primitives. |
 
 <a id="purpose-oscillators"></a>
 ## Oscillators and signal generation
 
-- [`audio\dsp\awgn`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L548)
-- [`audio\dsp\cawgn`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L606)
-- [`audio\dsp\channel_cccf_add_awgn`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L641) — Include additive white Gaussian noise impairment
-- [`audio\dsp\crandnf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L701)
-- [`audio\dsp\dds_cccf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L715) — Copy object including all internal objects and state
-- [`audio\dsp\dds_cccf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L716) — Create digital synthesizer object
-- [`audio\dsp\dds_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L718) — Destroy digital synthesizer object
-- [`audio\dsp\dds_cccf_get_num_stages`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L721) — Get number of half-band states in DDS object
-- [`audio\dsp\dds_cccf_get_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L722) — Get output scaling for synthesizer
-- [`audio\dsp\dds_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L724) — Print synthesizer object internals
-- [`audio\dsp\dds_cccf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L725) — Reset synthesizer object internals
-- [`audio\dsp\dds_cccf_set_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L726) — Set output scaling for synthesizer
-- [`audio\dsp\modem_gen_rand_sym`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1932) — Generate random symbol for modulation
-- [`audio\dsp\modemcf_gen_rand_sym`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1948) — Generate random symbol for modulation
-- [`audio\dsp\msourcecf_add_chirp`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1974) — Add chirp to signal generator, returning id of signal
-- [`audio\dsp\msourcecf_add_fsk`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1975) — Add frequency-shift keying modem signal source, returning id of signal
-- [`audio\dsp\msourcecf_add_gmsk`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1976) — Add GMSK modem signal source, returning id of signal
-- [`audio\dsp\msourcecf_add_modem`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1977) — Add modem signal source, returning id of signal
-- [`audio\dsp\msourcecf_add_noise`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1978) — Add noise source to signal generator, returning id of signal
-- [`audio\dsp\msourcecf_add_tone`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1979) — Add tone to signal generator, returning id of signal
-- [`audio\dsp\msourcecf_add_user`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1980) — Add user-defined signal generator
-- [`audio\dsp\msourcecf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1982) — Copy object recursively, including all internal objects and state
-- [`audio\dsp\msourcecf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1983) — Create msource object by specifying channelizer parameters
-- [`audio\dsp\msourcecf_create_default`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1984) — Create default msource object with default parameters: M = 1200, m = 4, as = 60
-- [`audio\dsp\msourcecf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1985)
-- [`audio\dsp\msourcecf_disable`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1986) — Disable signal source with a particular id
-- [`audio\dsp\msourcecf_enable`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1987) — Enable signal source with a particular id
-- [`audio\dsp\msourcecf_get_frequency`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1988) — Get carrier offset to signal
-- [`audio\dsp\msourcecf_get_gain`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1989) — Get gain in decibels on signal
-- [`audio\dsp\msourcecf_get_num_samples`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1990) — Get number of samples generated by the object so far
-- [`audio\dsp\msourcecf_get_num_samples_source`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1991) — Get number of samples generated by specific source so far
-- [`audio\dsp\msourcecf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1992)
-- [`audio\dsp\msourcecf_remove`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1993) — Remove signal with a particular id, returning 0 upon success
-- [`audio\dsp\msourcecf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1994)
-- [`audio\dsp\msourcecf_set_frequency`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1995) — Set carrier offset to signal
-- [`audio\dsp\msourcecf_set_gain`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1996) — Set gain in decibels on signal
-- [`audio\dsp\msourcecf_write_samples`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1997) — Write block of samples to output buffer
-- [`audio\dsp\nco_crcf_adjust_frequency`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2055) — Adjust frequency of nco object by a step size in radians per sample
-- [`audio\dsp\nco_crcf_adjust_phase`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2056) — Adjust phase of nco object by a step of \(\Delta \phi\) radians
-- [`audio\dsp\nco_crcf_cexpf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2057) — Compute complex exponential output given internal phase
-- [`audio\dsp\nco_crcf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2058) — Copy object including all internal objects and state
-- [`audio\dsp\nco_crcf_cos`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2059) — Compute cosine output given internal phase
-- [`audio\dsp\nco_crcf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2060) — Create nco object with either fixed-point or floating-point phase
-- [`audio\dsp\nco_crcf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2061) — Destroy nco object, freeing all internally allocated memory
-- [`audio\dsp\nco_crcf_get_frequency`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2062) — Get frequency of nco object in radians per sample
-- [`audio\dsp\nco_crcf_get_phase`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2063) — Get phase of nco object in radians
-- [`audio\dsp\nco_crcf_get_vcodirect_frequency`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2064) — Get frequency of nco object as fraction of sample rate (n/m)
-- [`audio\dsp\nco_crcf_mix_block_down`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2065) — Rotate input vector down by NCO angle (stepping) Note that this *does* adjust the internal phase as the signal steps through each input sample.
-- [`audio\dsp\nco_crcf_mix_block_up`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2066) — Rotate input vector up by NCO angle (stepping) Note that this *does* adjust the internal phase as the signal steps through each input sample.
-- [`audio\dsp\nco_crcf_mix_down`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2067) — Rotate input sample down by nco angle.
-- [`audio\dsp\nco_crcf_mix_up`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2068) — Rotate input sample up by nco angle.
-- [`audio\dsp\nco_crcf_pll_set_bandwidth`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2069) — Set bandwidth of internal phase-locked loop
-- [`audio\dsp\nco_crcf_pll_step`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2070) — Step internal phase-locked loop given input phase error, adjusting internal phase and frequency proportional to coefficients defined by internal PLL bandwidth
-- [`audio\dsp\nco_crcf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2071) — Print nco object internals to stdout
-- [`audio\dsp\nco_crcf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2072) — Set phase/frequency to zero and reset the phase-locked loop filter state
-- [`audio\dsp\nco_crcf_set_frequency`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2073) — Set frequency of nco object in radians per sample
-- [`audio\dsp\nco_crcf_set_phase`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2074) — Set phase of nco object in radians
-- [`audio\dsp\nco_crcf_set_vcodirect_frequency`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2075) — Set frequency of nco object as fraction of sample rate (n/m)
-- [`audio\dsp\nco_crcf_sin`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2076) — Compute sine output given internal phase
-- [`audio\dsp\nco_crcf_sincos`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2077) — Compute sine and cosine outputs given internal phase
-- [`audio\dsp\nco_crcf_step`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2078) — Increment phase by internal phase step (frequency)
-- [`audio\dsp\poly_findroots_durandkerner`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2174) — Find the complex roots of the polynomial using the Durand-Kerner method
-- [`audio\dsp\polyc_findroots_durandkerner`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2188) — Find the complex roots of the polynomial using the Durand-Kerner method
-- [`audio\dsp\polycf_findroots_durandkerner`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2202) — Find the complex roots of the polynomial using the Durand-Kerner method
-- [`audio\dsp\polyf_findroots_durandkerner`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2216) — Find the complex roots of the polynomial using the Durand-Kerner method
-- [`audio\dsp\randexpf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2351) — Exponential f(x) = lambda exp{ -lambda x } where lambda = spread parameter, lambda > 0 x >= 0
-- [`audio\dsp\randexpf_cdf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2352)
-- [`audio\dsp\randexpf_pdf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2353)
-- [`audio\dsp\randf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2354) — Uniform random number generator, [0,1)
-- [`audio\dsp\randf_cdf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2355)
-- [`audio\dsp\randf_pdf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2356)
-- [`audio\dsp\randgammaf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2357)
-- [`audio\dsp\randgammaf_cdf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2358)
-- [`audio\dsp\randgammaf_pdf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2359)
-- [`audio\dsp\randnakmf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2360) — Nakagami-m f(x) = (2/Gamma(m)) (m/omega)^m x^(2m-1) exp{-(m/omega)x^2} where
-- [`audio\dsp\randnakmf_cdf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2361)
-- [`audio\dsp\randnakmf_pdf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2362)
-- [`audio\dsp\randnf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2363) — Gauss random number generator, N(0,1) f(x) = 1/sqrt(2*pi*sigma^2) * exp{-(x-eta)^2/(2*sigma^2)}
-- [`audio\dsp\randnf_cdf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2364)
-- [`audio\dsp\randnf_pdf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2365)
-- [`audio\dsp\randricekf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2366) — Rice-K f(x) = (x/sigma^2) exp{ -(x^2+s^2)/(2sigma^2) } I0( x s / sigma^2 ) where s = sqrt( omega*K/(K+1) ) sigma = sqrt(0.5 omega/(K+1)) and K = shape parameter omega = spread parameter I0 = modified Bessel function of the first kind x >= 0
-- [`audio\dsp\randricekf_cdf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2367)
-- [`audio\dsp\randricekf_pdf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2368)
-- [`audio\dsp\randuf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2369) — Uniform random number generator with arbitrary bounds, [a,b)
-- [`audio\dsp\randuf_cdf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2370)
-- [`audio\dsp\randuf_pdf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2371)
-- [`audio\dsp\randweibf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2372) — Weibull f(x) = (a/b) (x/b)^(a-1) exp{ -(x/b)^a } where a = alpha : shape parameter b = beta : scaling parameter g = gamma : location (threshold) parameter
-- [`audio\dsp\randweibf_cdf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2373)
-- [`audio\dsp\randweibf_pdf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2374)
-- [`audio\dsp\symstreamcf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2672) — Copy object recursively including all internal objects and state
-- [`audio\dsp\symstreamcf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2673) — Create symstream object with default parameters.
-- [`audio\dsp\symstreamcf_create_linear`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2674) — Create symstream object with linear modulation
-- [`audio\dsp\symstreamcf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2675) — Destroy symstream object, freeing all internal memory
-- [`audio\dsp\symstreamcf_get_beta`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2676) — Get internal filter excess bandwidth factor
-- [`audio\dsp\symstreamcf_get_delay`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2677) — Get delay in samples
-- [`audio\dsp\symstreamcf_get_ftype`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2678) — Get internal filter type
-- [`audio\dsp\symstreamcf_get_gain`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2679) — Get internal linear gain (before interpolation)
-- [`audio\dsp\symstreamcf_get_k`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2680) — Get internal samples per symbol
-- [`audio\dsp\symstreamcf_get_m`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2681) — Get internal filter semi-length
-- [`audio\dsp\symstreamcf_get_num_samples_total`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2682) — Get number of samples generated by the object so far
-- [`audio\dsp\symstreamcf_get_scheme`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2683) — Get internal linear modulation scheme
-- [`audio\dsp\symstreamcf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2684) — Print symstream object's parameters
-- [`audio\dsp\symstreamcf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2685) — Reset symstream internal state
-- [`audio\dsp\symstreamcf_set_gain`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2686) — Set internal linear gain (before interpolation)
-- [`audio\dsp\symstreamcf_set_scheme`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2687) — Set internal linear modulation scheme, leaving the filter parameters (interpolator) unmodified
-- [`audio\dsp\symstreamcf_write_samples`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2688) — Write block of samples to output buffer
-- [`audio\dsp\symstreamrcf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2689) — Copy object recursively including all internal objects and state
-- [`audio\dsp\symstreamrcf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2690) — Create symstream object with default parameters.
-- [`audio\dsp\symstreamrcf_create_linear`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2691) — Create symstream object with linear modulation
-- [`audio\dsp\symstreamrcf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2692) — Destroy symstream object, freeing all internal memory
-- [`audio\dsp\symstreamrcf_get_beta`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2693) — Get internal filter excess bandwidth factor
-- [`audio\dsp\symstreamrcf_get_bw`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2694) — Get internal signal bandwidth (symbol rate)
-- [`audio\dsp\symstreamrcf_get_delay`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2695) — Get delay in samples
-- [`audio\dsp\symstreamrcf_get_ftype`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2696) — Get internal filter type
-- [`audio\dsp\symstreamrcf_get_gain`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2697) — Get internal linear gain (before interpolation)
-- [`audio\dsp\symstreamrcf_get_m`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2698) — Get internal filter semi-length
-- [`audio\dsp\symstreamrcf_get_scheme`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2699) — Get internal linear modulation scheme
-- [`audio\dsp\symstreamrcf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2700) — Print symstream object's parameters
-- [`audio\dsp\symstreamrcf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2701) — Reset symstream internal state
-- [`audio\dsp\symstreamrcf_set_gain`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2702) — Set internal linear gain (before interpolation)
-- [`audio\dsp\symstreamrcf_set_scheme`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2703) — Set internal linear modulation scheme, leaving the filter parameters (interpolator) unmodified
-- [`audio\dsp\symstreamrcf_write_samples`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2704) — Write block of samples to output buffer
-- [`audio\dsp\synth_crcf_adjust_frequency`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2781)
-- [`audio\dsp\synth_crcf_adjust_phase`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2782)
-- [`audio\dsp\synth_crcf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2783)
-- [`audio\dsp\synth_crcf_despread`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2784)
-- [`audio\dsp\synth_crcf_despread_triple`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2785)
-- [`audio\dsp\synth_crcf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2786)
-- [`audio\dsp\synth_crcf_get_current`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2787)
-- [`audio\dsp\synth_crcf_get_frequency`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2788) — get/set/adjust internal frequency/phase
-- [`audio\dsp\synth_crcf_get_half_next`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2789)
-- [`audio\dsp\synth_crcf_get_half_previous`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2790)
-- [`audio\dsp\synth_crcf_get_length`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2791)
-- [`audio\dsp\synth_crcf_get_phase`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2792)
-- [`audio\dsp\synth_crcf_mix_block_down`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2793) — Rotate input vector down by SYNTH angle (stepping)
-- [`audio\dsp\synth_crcf_mix_block_up`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2794) — Rotate input vector up by SYNTH angle (stepping)
-- [`audio\dsp\synth_crcf_mix_down`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2795) — Rotate input sample down by SYNTH angle (no stepping)
-- [`audio\dsp\synth_crcf_mix_up`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2796) — Rotate input sample up by SYNTH angle (no stepping)
-- [`audio\dsp\synth_crcf_pll_set_bandwidth`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2797)
-- [`audio\dsp\synth_crcf_pll_step`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2798)
-- [`audio\dsp\synth_crcf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2799)
-- [`audio\dsp\synth_crcf_set_frequency`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2800)
-- [`audio\dsp\synth_crcf_set_phase`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2801)
-- [`audio\dsp\synth_crcf_spread`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2802)
-- [`audio\dsp\synth_crcf_step`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2803)
+
+<a id="family-dsp-noise"></a>
+### Random samples and distributions
+
+- `audio\dsp\awgn`
+- `audio\dsp\cawgn`
+- `audio\dsp\crandnf`
+- `audio\dsp\randexpf` — Exponential f(x) = lambda exp{ -lambda x } where lambda = spread parameter, lambda > 0 x >= 0
+- `audio\dsp\randexpf_cdf`
+- `audio\dsp\randexpf_pdf`
+- `audio\dsp\randf` — Uniform random number generator, [0,1)
+- `audio\dsp\randf_cdf`
+- `audio\dsp\randf_pdf`
+- `audio\dsp\randgammaf`
+- `audio\dsp\randgammaf_cdf`
+- `audio\dsp\randgammaf_pdf`
+- `audio\dsp\randnakmf` — Nakagami-m f(x) = (2/Gamma(m)) (m/omega)^m x^(2m-1) exp{-(m/omega)x^2} where
+- `audio\dsp\randnakmf_cdf`
+- `audio\dsp\randnakmf_pdf`
+- `audio\dsp\randnf` — Gauss random number generator, N(0,1) f(x) = 1/sqrt(2*pi*sigma^2) * exp{-(x-eta)^2/(2*sigma^2)}
+- `audio\dsp\randnf_cdf`
+- `audio\dsp\randnf_pdf`
+- `audio\dsp\randricekf` — Rice-K f(x) = (x/sigma^2) exp{ -(x^2+s^2)/(2sigma^2) } I0( x s / sigma^2 ) where s = sqrt( omega*K/(K+1) ) sigma = sqrt(0.5 omega/(K+1)) and K = shape parameter omega = spread parameter I0 = modified Bessel function of the first kind x >= 0
+- `audio\dsp\randricekf_cdf`
+- `audio\dsp\randricekf_pdf`
+- `audio\dsp\randuf` — Uniform random number generator with arbitrary bounds, [a,b)
+- `audio\dsp\randuf_cdf`
+- `audio\dsp\randuf_pdf`
+- `audio\dsp\randweibf` — Weibull f(x) = (a/b) (x/b)^(a-1) exp{ -(x/b)^a } where a = alpha : shape parameter b = beta : scaling parameter g = gamma : location (threshold) parameter
+- `audio\dsp\randweibf_cdf`
+- `audio\dsp\randweibf_pdf`
+
+
+<a id="family-dsp-channel"></a>
+### Channel models
+
+- `audio\dsp\channel_cccf_add_awgn` — Include additive white Gaussian noise impairment
+
+
+<a id="family-dsp-dds"></a>
+### DDS synthesis and frequency translation
+
+- `audio\dsp\dds_cccf_copy` — Copy object including all internal objects and state
+- `audio\dsp\dds_cccf_create` — Create digital synthesizer object
+- `audio\dsp\dds_cccf_destroy` — Destroy digital synthesizer object
+- `audio\dsp\dds_cccf_get_num_stages` — Get number of half-band states in DDS object
+- `audio\dsp\dds_cccf_get_scale` — Get output scaling for synthesizer
+- `audio\dsp\dds_cccf_print` — Print synthesizer object internals
+- `audio\dsp\dds_cccf_reset` — Reset synthesizer object internals
+- `audio\dsp\dds_cccf_set_scale` — Set output scaling for synthesizer
+
+
+<a id="family-dsp-modem"></a>
+### Symbol modulation
+
+- `audio\dsp\modem_gen_rand_sym` — Generate random symbol for modulation
+- `audio\dsp\modemcf_gen_rand_sym` — Generate random symbol for modulation
+
+
+<a id="family-dsp-msource"></a>
+### Multiple signal sources
+
+- `audio\dsp\msourcecf_add_chirp` — Add chirp to signal generator, returning id of signal
+- `audio\dsp\msourcecf_add_fsk` — Add frequency-shift keying modem signal source, returning id of signal
+- `audio\dsp\msourcecf_add_gmsk` — Add GMSK modem signal source, returning id of signal
+- `audio\dsp\msourcecf_add_modem` — Add modem signal source, returning id of signal
+- `audio\dsp\msourcecf_add_noise` — Add noise source to signal generator, returning id of signal
+- `audio\dsp\msourcecf_add_tone` — Add tone to signal generator, returning id of signal
+- `audio\dsp\msourcecf_add_user` — Add user-defined signal generator
+- `audio\dsp\msourcecf_copy` — Copy object recursively, including all internal objects and state
+- `audio\dsp\msourcecf_create` — Create msource object by specifying channelizer parameters
+- `audio\dsp\msourcecf_create_default` — Create default msource object with default parameters: M = 1200, m = 4, as = 60
+- `audio\dsp\msourcecf_destroy`
+- `audio\dsp\msourcecf_disable` — Disable signal source with a particular id
+- `audio\dsp\msourcecf_enable` — Enable signal source with a particular id
+- `audio\dsp\msourcecf_get_frequency` — Get carrier offset to signal
+- `audio\dsp\msourcecf_get_gain` — Get gain in decibels on signal
+- `audio\dsp\msourcecf_get_num_samples` — Get number of samples generated by the object so far
+- `audio\dsp\msourcecf_get_num_samples_source` — Get number of samples generated by specific source so far
+- `audio\dsp\msourcecf_print`
+- `audio\dsp\msourcecf_remove` — Remove signal with a particular id, returning 0 upon success
+- `audio\dsp\msourcecf_reset`
+- `audio\dsp\msourcecf_set_frequency` — Set carrier offset to signal
+- `audio\dsp\msourcecf_set_gain` — Set gain in decibels on signal
+- `audio\dsp\msourcecf_write_samples` — Write block of samples to output buffer
+
+
+<a id="family-dsp-nco"></a>
+### Phase, frequency and mixing
+
+- `audio\dsp\nco_crcf_adjust_frequency` — Adjust frequency of nco object by a step size in radians per sample
+- `audio\dsp\nco_crcf_adjust_phase` — Adjust phase of nco object by a step of \(\Delta \phi\) radians
+- `audio\dsp\nco_crcf_cexpf` — Compute complex exponential output given internal phase
+- `audio\dsp\nco_crcf_copy` — Copy object including all internal objects and state
+- `audio\dsp\nco_crcf_cos` — Compute cosine output given internal phase
+- `audio\dsp\nco_crcf_create` — Create nco object with either fixed-point or floating-point phase
+- `audio\dsp\nco_crcf_destroy` — Destroy nco object, freeing all internally allocated memory
+- `audio\dsp\nco_crcf_get_frequency` — Get frequency of nco object in radians per sample
+- `audio\dsp\nco_crcf_get_phase` — Get phase of nco object in radians
+- `audio\dsp\nco_crcf_get_vcodirect_frequency` — Get frequency of nco object as fraction of sample rate (n/m)
+- `audio\dsp\nco_crcf_mix_block_down` — Rotate input vector down by NCO angle (stepping) Note that this *does* adjust the internal phase as the signal steps through each input sample.
+- `audio\dsp\nco_crcf_mix_block_up` — Rotate input vector up by NCO angle (stepping) Note that this *does* adjust the internal phase as the signal steps through each input sample.
+- `audio\dsp\nco_crcf_mix_down` — Rotate input sample down by nco angle.
+- `audio\dsp\nco_crcf_mix_up` — Rotate input sample up by nco angle.
+- `audio\dsp\nco_crcf_pll_set_bandwidth` — Set bandwidth of internal phase-locked loop
+- `audio\dsp\nco_crcf_pll_step` — Step internal phase-locked loop given input phase error, adjusting internal phase and frequency proportional to coefficients defined by internal PLL bandwidth
+- `audio\dsp\nco_crcf_print` — Print nco object internals to stdout
+- `audio\dsp\nco_crcf_reset` — Set phase/frequency to zero and reset the phase-locked loop filter state
+- `audio\dsp\nco_crcf_set_frequency` — Set frequency of nco object in radians per sample
+- `audio\dsp\nco_crcf_set_phase` — Set phase of nco object in radians
+- `audio\dsp\nco_crcf_set_vcodirect_frequency` — Set frequency of nco object as fraction of sample rate (n/m)
+- `audio\dsp\nco_crcf_sin` — Compute sine output given internal phase
+- `audio\dsp\nco_crcf_sincos` — Compute sine and cosine outputs given internal phase
+- `audio\dsp\nco_crcf_step` — Increment phase by internal phase step (frequency)
+
+
+<a id="family-dsp-polynomial"></a>
+### Polynomials
+
+- `audio\dsp\poly_findroots_durandkerner` — Find the complex roots of the polynomial using the Durand-Kerner method
+- `audio\dsp\polyc_findroots_durandkerner` — Find the complex roots of the polynomial using the Durand-Kerner method
+- `audio\dsp\polycf_findroots_durandkerner` — Find the complex roots of the polynomial using the Durand-Kerner method
+- `audio\dsp\polyf_findroots_durandkerner` — Find the complex roots of the polynomial using the Durand-Kerner method
+
+
+<a id="family-dsp-symstream"></a>
+### Modulated symbol streams
+
+- `audio\dsp\symstreamcf_copy` — Copy object recursively including all internal objects and state
+- `audio\dsp\symstreamcf_create` — Create symstream object with default parameters.
+- `audio\dsp\symstreamcf_create_linear` — Create symstream object with linear modulation
+- `audio\dsp\symstreamcf_destroy` — Destroy symstream object, freeing all internal memory
+- `audio\dsp\symstreamcf_get_beta` — Get internal filter excess bandwidth factor
+- `audio\dsp\symstreamcf_get_delay` — Get delay in samples
+- `audio\dsp\symstreamcf_get_ftype` — Get internal filter type
+- `audio\dsp\symstreamcf_get_gain` — Get internal linear gain (before interpolation)
+- `audio\dsp\symstreamcf_get_k` — Get internal samples per symbol
+- `audio\dsp\symstreamcf_get_m` — Get internal filter semi-length
+- `audio\dsp\symstreamcf_get_num_samples_total` — Get number of samples generated by the object so far
+- `audio\dsp\symstreamcf_get_scheme` — Get internal linear modulation scheme
+- `audio\dsp\symstreamcf_print` — Print symstream object's parameters
+- `audio\dsp\symstreamcf_reset` — Reset symstream internal state
+- `audio\dsp\symstreamcf_set_gain` — Set internal linear gain (before interpolation)
+- `audio\dsp\symstreamcf_set_scheme` — Set internal linear modulation scheme, leaving the filter parameters (interpolator) unmodified
+- `audio\dsp\symstreamcf_write_samples` — Write block of samples to output buffer
+- `audio\dsp\symstreamrcf_copy` — Copy object recursively including all internal objects and state
+- `audio\dsp\symstreamrcf_create` — Create symstream object with default parameters.
+- `audio\dsp\symstreamrcf_create_linear` — Create symstream object with linear modulation
+- `audio\dsp\symstreamrcf_destroy` — Destroy symstream object, freeing all internal memory
+- `audio\dsp\symstreamrcf_get_beta` — Get internal filter excess bandwidth factor
+- `audio\dsp\symstreamrcf_get_bw` — Get internal signal bandwidth (symbol rate)
+- `audio\dsp\symstreamrcf_get_delay` — Get delay in samples
+- `audio\dsp\symstreamrcf_get_ftype` — Get internal filter type
+- `audio\dsp\symstreamrcf_get_gain` — Get internal linear gain (before interpolation)
+- `audio\dsp\symstreamrcf_get_m` — Get internal filter semi-length
+- `audio\dsp\symstreamrcf_get_scheme` — Get internal linear modulation scheme
+- `audio\dsp\symstreamrcf_print` — Print symstream object's parameters
+- `audio\dsp\symstreamrcf_reset` — Reset symstream internal state
+- `audio\dsp\symstreamrcf_set_gain` — Set internal linear gain (before interpolation)
+- `audio\dsp\symstreamrcf_set_scheme` — Set internal linear modulation scheme, leaving the filter parameters (interpolator) unmodified
+- `audio\dsp\symstreamrcf_write_samples` — Write block of samples to output buffer
+
+
+<a id="family-dsp-synth"></a>
+### Frequency synthesis
+
+- `audio\dsp\synth_crcf_adjust_frequency`
+- `audio\dsp\synth_crcf_adjust_phase`
+- `audio\dsp\synth_crcf_create`
+- `audio\dsp\synth_crcf_despread`
+- `audio\dsp\synth_crcf_despread_triple`
+- `audio\dsp\synth_crcf_destroy`
+- `audio\dsp\synth_crcf_get_current`
+- `audio\dsp\synth_crcf_get_frequency` — get/set/adjust internal frequency/phase
+- `audio\dsp\synth_crcf_get_half_next`
+- `audio\dsp\synth_crcf_get_half_previous`
+- `audio\dsp\synth_crcf_get_length`
+- `audio\dsp\synth_crcf_get_phase`
+- `audio\dsp\synth_crcf_mix_block_down` — Rotate input vector down by SYNTH angle (stepping)
+- `audio\dsp\synth_crcf_mix_block_up` — Rotate input vector up by SYNTH angle (stepping)
+- `audio\dsp\synth_crcf_mix_down` — Rotate input sample down by SYNTH angle (no stepping)
+- `audio\dsp\synth_crcf_mix_up` — Rotate input sample up by SYNTH angle (no stepping)
+- `audio\dsp\synth_crcf_pll_set_bandwidth`
+- `audio\dsp\synth_crcf_pll_step`
+- `audio\dsp\synth_crcf_reset`
+- `audio\dsp\synth_crcf_set_frequency`
+- `audio\dsp\synth_crcf_set_phase`
+- `audio\dsp\synth_crcf_spread`
+- `audio\dsp\synth_crcf_step`
+
 
 [All operator groups](../operators.en.md) · [Signal processing](audio-dsp.en.md)

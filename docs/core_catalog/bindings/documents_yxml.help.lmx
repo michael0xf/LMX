@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_documents_yxml:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_documents_yxml:
         []char: version "66507906673b"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Имена в потоковом XML"
+            []char: summary "Побайтовый разбор XML с парсером и стеком в памяти вызывающего. Имена ссылаются на данные этого стека."
+            []char: operation "Измерение длины имени корневого элемента сразу после разбора <root>."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

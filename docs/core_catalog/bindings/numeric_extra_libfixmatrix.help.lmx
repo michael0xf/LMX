@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_numeric_extra_libfixmatrix:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_numeric_extra_libfixmatrix:
         []char: version "snapshot a8d583e4fe1f"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "libfixmatrix — скалярное произведение"
+            []char: summary "Небольшие матрицы, векторы и кватернионы на значениях libfixmath Q16.16."
+            []char: operation "Скалярное произведение векторов (1,2) и (3,4) даёт 11 в формате Q16.16."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

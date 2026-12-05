@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_nnabla_c_runtime_nnabla_c_runtime:
     int: formatVersion 1
@@ -24,6 +24,15 @@ C99Help_nnabla_c_runtime_nnabla_c_runtime:
         []char: upstreamNote00 "Use only selected-profile implemented operations for executable tests; a documented signature is not proof of an implemented native operation."
         []char: upstreamNote01 "The retained usage document swaps its NNB/C-source conversion headings. The command output.nnb is NNB; -O CSRC selects generated C source."
         []char: upstreamNote02 "Forced FLOAT/FIXED16/FIXED8 implementation selectors are marked unimplemented in the retained usage document."
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "NNabla C Runtime — совместимость NNB"
+            []char: summary "Исполнение сетей NNabla с явными тензорами и контекстами функций. Номер формата NNB, текстовая версия runtime и уровень API операторов — отдельные величины."
+            []char: operation "Чтение ожидаемой версии бинарного формата перед приёмом сериализованной сети."
+            []char: upstreamNote00 "Включайте в исполняемые тесты только операции, реализованные в выбранном профиле. Наличие сигнатуры в документации не подтверждает реализацию нативной операции."
+            []char: upstreamNote01 "В имеющемся руководстве переставлены заголовки преобразований в NNB и исходный код C. Команда с output.nnb создаёт NNB; -O CSRC выбирает генерацию исходного кода C."
+            []char: upstreamNote02 "Принудительный выбор реализаций FLOAT/FIXED16/FIXED8 отмечен в имеющемся руководстве как нереализованный."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_media_h264bsd:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_media_h264bsd:
         []char: version "42bcb5d753ad86d84903354bf3c68423c28adb7b"
         []char: license "Apache-2.0 AND MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Ведущие нули кодов H.264"
+            []char: summary "Декодирование H.264 и скалярные операции кодовых слов в профиле без NEON."
+            []char: operation "Восьмибитное кодовое слово 00000001, выровненное вправо, содержит семь ведущих нулей."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

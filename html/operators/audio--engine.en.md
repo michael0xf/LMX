@@ -6,96 +6,113 @@ Audio engine and processing graph — the cute_sound and miniaudio libraries.
 
 Group: `audio`.
 
-| Library | Help | Adapters | Catalog |
+An audio engine combines sources, a processing graph and output. Nodes connect through output and input buses; reading the output node pulls processing through the graph. Engine and node settings are supplied through their configurations.
+
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| cute_sound | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_sound.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_cute_sound.lm3) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_cute_sound.lmx) |
-| miniaudio | [Help](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Adapters](../../docs/core_catalog/bindings/media_miniaudio.lm3) | [Catalog](../../docs/core_catalog/catalog/media_miniaudio.lmx) |
+| cute_sound | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_sound.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_cute_sound.lm3) | Load audio sources and schedule playback/mixing through owned engine objects. |
+| miniaudio | [Help](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Adapters](../../docs/core_catalog/bindings/media_miniaudio.lm3) | Create audio devices and process PCM with explicit ownership; scalar gain conversion needs no audio device. |
 
 <a id="purpose-engine"></a>
 ## Audio engine and processing graph
 
-- [`audio\cs_update`](../../docs/core_catalog/catalog/bundles_extra_cute_sound.lmx#L186) — Call this function once per game-tick.
-- [`audio\ma_engine_config_init`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2556)
-- [`audio\ma_engine_get_channels`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2559)
-- [`audio\ma_engine_get_device`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2560)
-- [`audio\ma_engine_get_endpoint`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2561)
-- [`audio\ma_engine_get_gain_db`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2562)
-- [`audio\ma_engine_get_log`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2564)
-- [`audio\ma_engine_get_node_graph`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2565)
-- [`audio\ma_engine_get_resource_manager`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2566)
-- [`audio\ma_engine_get_sample_rate`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2567)
-- [`audio\ma_engine_get_time`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2568)
-- [`audio\ma_engine_get_time_in_milliseconds`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2569)
-- [`audio\ma_engine_get_time_in_pcm_frames`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2570)
-- [`audio\ma_engine_get_volume`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2571)
-- [`audio\ma_engine_init`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2572)
-- [`audio\ma_engine_node_config_init`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2586)
-- [`audio\ma_engine_node_get_heap_size`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2588)
-- [`audio\ma_engine_node_init`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2590)
-- [`audio\ma_engine_node_init_preallocated`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2591)
-- [`audio\ma_engine_node_uninit`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2599)
-- [`audio\ma_engine_play_sound`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2601)
-- [`audio\ma_engine_play_sound_ex`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2602)
-- [`audio\ma_engine_read_pcm_frames`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2604)
-- [`audio\ma_engine_set_gain_db`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2605)
-- [`audio\ma_engine_set_time`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2606)
-- [`audio\ma_engine_set_time_in_milliseconds`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2607)
-- [`audio\ma_engine_set_time_in_pcm_frames`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2608)
-- [`audio\ma_engine_set_volume`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2609)
-- [`audio\ma_engine_start`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2610)
-- [`audio\ma_engine_stop`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2611)
-- [`audio\ma_engine_uninit`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2612)
-- [`audio\ma_fader_config_init`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2630)
-- [`audio\ma_fader_get_current_volume`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2631)
-- [`audio\ma_fader_get_data_format`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2632)
-- [`audio\ma_fader_init`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2633)
-- [`audio\ma_fader_process_pcm_frames`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2634)
-- [`audio\ma_fader_set_fade`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2635)
-- [`audio\ma_fader_set_fade_ex`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2636)
-- [`audio\ma_gainer_config_init`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2687)
-- [`audio\ma_gainer_get_heap_size`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2689)
-- [`audio\ma_gainer_get_master_volume`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2690)
-- [`audio\ma_gainer_init`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2691)
-- [`audio\ma_gainer_init_preallocated`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2692)
-- [`audio\ma_gainer_process_pcm_frames`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2693)
-- [`audio\ma_gainer_set_gain`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2696)
-- [`audio\ma_gainer_set_gains`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2698)
-- [`audio\ma_gainer_set_master_volume`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2699)
-- [`audio\ma_gainer_uninit`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2700)
-- [`audio\ma_node_attach_output_bus`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3012)
-- [`audio\ma_node_config_init`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3014)
-- [`audio\ma_node_detach_all_output_buses`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3015)
-- [`audio\ma_node_detach_output_bus`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3017)
-- [`audio\ma_node_get_heap_size`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3021)
-- [`audio\ma_node_get_input_bus_count`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3022)
-- [`audio\ma_node_get_input_channels`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3023)
-- [`audio\ma_node_get_node_graph`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3024)
-- [`audio\ma_node_get_output_bus_count`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3025)
-- [`audio\ma_node_get_output_bus_volume`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3026)
-- [`audio\ma_node_get_output_channels`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3027)
-- [`audio\ma_node_get_state`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3028)
-- [`audio\ma_node_get_state_by_time`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3029)
-- [`audio\ma_node_get_state_by_time_range`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3030)
-- [`audio\ma_node_get_state_time`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3031)
-- [`audio\ma_node_get_time`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3032)
-- [`audio\ma_node_graph_config_init`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3033)
-- [`audio\ma_node_graph_get_channels`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3035)
-- [`audio\ma_node_graph_get_endpoint`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3036)
-- [`audio\ma_node_graph_get_processing_size_in_frames`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3037)
-- [`audio\ma_node_graph_get_time`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3038)
-- [`audio\ma_node_graph_init`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3039)
-- [`audio\ma_node_graph_read_pcm_frames`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3042)
-- [`audio\ma_node_graph_set_time`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3044)
-- [`audio\ma_node_graph_uninit`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3045)
-- [`audio\ma_node_init`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3046)
-- [`audio\ma_node_init_preallocated`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3047)
-- [`audio\ma_node_set_output_bus_volume`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3073)
-- [`audio\ma_node_set_state`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3074)
-- [`audio\ma_node_set_state_time`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3075)
-- [`audio\ma_node_set_time`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3076)
-- [`audio\ma_node_uninit`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3078)
-- [`audio\ma_splitter_node_config_init`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3960)
-- [`audio\ma_splitter_node_init`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3961)
-- [`audio\ma_splitter_node_uninit`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3963)
+
+<a id="family-audio-engine"></a>
+### Engine
+
+- `audio\cs_update` — Call this function once per game-tick.
+- `audio\ma_engine_config_init`
+- `audio\ma_engine_get_channels`
+- `audio\ma_engine_get_device`
+- `audio\ma_engine_get_endpoint`
+- `audio\ma_engine_get_gain_db`
+- `audio\ma_engine_get_log`
+- `audio\ma_engine_get_node_graph`
+- `audio\ma_engine_get_resource_manager`
+- `audio\ma_engine_get_sample_rate`
+- `audio\ma_engine_get_time`
+- `audio\ma_engine_get_time_in_milliseconds`
+- `audio\ma_engine_get_time_in_pcm_frames`
+- `audio\ma_engine_get_volume`
+- `audio\ma_engine_init`
+- `audio\ma_engine_node_config_init`
+- `audio\ma_engine_node_get_heap_size`
+- `audio\ma_engine_node_init`
+- `audio\ma_engine_node_init_preallocated`
+- `audio\ma_engine_node_uninit`
+- `audio\ma_engine_play_sound`
+- `audio\ma_engine_play_sound_ex`
+- `audio\ma_engine_read_pcm_frames`
+- `audio\ma_engine_set_gain_db`
+- `audio\ma_engine_set_time`
+- `audio\ma_engine_set_time_in_milliseconds`
+- `audio\ma_engine_set_time_in_pcm_frames`
+- `audio\ma_engine_set_volume`
+- `audio\ma_engine_start`
+- `audio\ma_engine_stop`
+- `audio\ma_engine_uninit`
+
+
+<a id="family-audio-gain"></a>
+### Gain and panning
+
+- `audio\ma_fader_config_init`
+- `audio\ma_fader_get_current_volume`
+- `audio\ma_fader_get_data_format`
+- `audio\ma_fader_init`
+- `audio\ma_fader_process_pcm_frames`
+- `audio\ma_fader_set_fade`
+- `audio\ma_fader_set_fade_ex`
+- `audio\ma_gainer_config_init`
+- `audio\ma_gainer_get_heap_size`
+- `audio\ma_gainer_get_master_volume`
+- `audio\ma_gainer_init`
+- `audio\ma_gainer_init_preallocated`
+- `audio\ma_gainer_process_pcm_frames`
+- `audio\ma_gainer_set_gain`
+- `audio\ma_gainer_set_gains`
+- `audio\ma_gainer_set_master_volume`
+- `audio\ma_gainer_uninit`
+
+
+<a id="family-audio-graph"></a>
+### Processing graph and nodes
+
+- `audio\ma_node_attach_output_bus`
+- `audio\ma_node_config_init`
+- `audio\ma_node_detach_all_output_buses`
+- `audio\ma_node_detach_output_bus`
+- `audio\ma_node_get_heap_size`
+- `audio\ma_node_get_input_bus_count`
+- `audio\ma_node_get_input_channels`
+- `audio\ma_node_get_node_graph`
+- `audio\ma_node_get_output_bus_count`
+- `audio\ma_node_get_output_bus_volume`
+- `audio\ma_node_get_output_channels`
+- `audio\ma_node_get_state`
+- `audio\ma_node_get_state_by_time`
+- `audio\ma_node_get_state_by_time_range`
+- `audio\ma_node_get_state_time`
+- `audio\ma_node_get_time`
+- `audio\ma_node_graph_config_init`
+- `audio\ma_node_graph_get_channels`
+- `audio\ma_node_graph_get_endpoint`
+- `audio\ma_node_graph_get_processing_size_in_frames`
+- `audio\ma_node_graph_get_time`
+- `audio\ma_node_graph_init`
+- `audio\ma_node_graph_read_pcm_frames`
+- `audio\ma_node_graph_set_time`
+- `audio\ma_node_graph_uninit`
+- `audio\ma_node_init`
+- `audio\ma_node_init_preallocated`
+- `audio\ma_node_set_output_bus_volume`
+- `audio\ma_node_set_state`
+- `audio\ma_node_set_state_time`
+- `audio\ma_node_set_time`
+- `audio\ma_node_uninit`
+- `audio\ma_splitter_node_config_init`
+- `audio\ma_splitter_node_init`
+- `audio\ma_splitter_node_uninit`
+
 
 [All operator groups](../operators.en.md) · [Audio](audio.en.md)

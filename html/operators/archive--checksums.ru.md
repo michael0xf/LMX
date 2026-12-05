@@ -6,76 +6,42 @@
 
 Группа: `archive`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| zip | [Справка](../../docs/core_catalog/bindings/archives_kuba_zip.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/archives_kuba_zip.lm3) | [Каталог](../../docs/core_catalog/catalog/archives_kuba_zip.lmx) |
-| LZMA SDK | [Справка](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3) | [Каталог](../../docs/core_catalog/catalog/archives_lzma_sdk.lmx) |
-| zlib | [Справка](../../docs/core_catalog/bindings/base_zlib.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_zlib.lm3) | [Каталог](../../docs/core_catalog/catalog/base_zlib.lmx) |
-| xxHash | [Справка](../../docs/core_catalog/bindings/systems_lz4.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/systems_lz4.lm3) | [Каталог](../../docs/core_catalog/catalog/systems_lz4.lmx) |
-| miniz | [Справка](../../docs/core_catalog/bindings/systems_miniz.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/systems_miniz.lm3) | [Каталог](../../docs/core_catalog/catalog/systems_miniz.lmx) |
+| zip | [Справка](../../docs/core_catalog/bindings/archives_kuba_zip.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/archives_kuba_zip.lm3) | Создание, чтение и дополнение ZIP-архивов через дескриптор архива и явно открытую текущую запись. |
+| LZMA SDK | [Справка](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/archives_lzma_sdk.lm3) | Кодирование LZMA/LZMA2, архивные операции и контрольные суммы. |
+| zlib | [Справка](../../docs/core_catalog/bindings/base_zlib.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_zlib.lm3) | Сжатие DEFLATE/zlib, контрольные суммы и потоковое состояние. |
+| xxHash | [Справка](../../docs/core_catalog/bindings/systems_lz4.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/systems_lz4.lm3) | Быстрое сжатие блоков без потерь. |
+| miniz | [Справка](../../docs/core_catalog/bindings/systems_miniz.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/systems_miniz.lm3) | Deflate, zlib-совместимое сжатие, ZIP и самостоятельные операции контрольных сумм. |
 
 <a id="purpose-checksums"></a>
 ## Контрольные суммы
 
-- [`archive\CPU_IsSupported_CRC32`](../../docs/core_catalog/catalog/archives_lzma_sdk.lmx#L136)
-- [`archive\CPU_IsSupported_SHA`](../../docs/core_catalog/catalog/archives_lzma_sdk.lmx#L140)
-- [`archive\CPU_IsSupported_SHA1`](../../docs/core_catalog/catalog/archives_lzma_sdk.lmx#L142)
-- [`archive\CPU_IsSupported_SHA2`](../../docs/core_catalog/catalog/archives_lzma_sdk.lmx#L144)
-- [`archive\CPU_IsSupported_SHA512`](../../docs/core_catalog/catalog/archives_lzma_sdk.lmx#L145)
-- [`archive\Crc64GenerateTable`](../../docs/core_catalog/catalog/archives_lzma_sdk.lmx#L160)
-- [`archive\Crc64Update`](../../docs/core_catalog/catalog/archives_lzma_sdk.lmx#L161)
-- [`archive\CrcCalc`](../../docs/core_catalog/catalog/archives_lzma_sdk.lmx#L162)
-- [`archive\CrcGenerateTable`](../../docs/core_catalog/catalog/archives_lzma_sdk.lmx#L163)
-- [`archive\CrcUpdate`](../../docs/core_catalog/catalog/archives_lzma_sdk.lmx#L164)
-- [`archive\MatchFinder_Init_HighHash`](../../docs/core_catalog/catalog/archives_lzma_sdk.lmx#L324)
-- [`archive\MatchFinder_Init_LowHash`](../../docs/core_catalog/catalog/archives_lzma_sdk.lmx#L325)
-- [`archive\Sha256Prepare`](../../docs/core_catalog/catalog/archives_lzma_sdk.lmx#L439)
-- [`archive\Sha256_Final`](../../docs/core_catalog/catalog/archives_lzma_sdk.lmx#L440)
-- [`archive\Sha256_Init`](../../docs/core_catalog/catalog/archives_lzma_sdk.lmx#L441)
-- [`archive\Sha256_InitState`](../../docs/core_catalog/catalog/archives_lzma_sdk.lmx#L442)
-- [`archive\Sha256_SetFunction`](../../docs/core_catalog/catalog/archives_lzma_sdk.lmx#L443)
-- [`archive\Sha256_Update`](../../docs/core_catalog/catalog/archives_lzma_sdk.lmx#L444)
-- [`archive\XXH32`](../../docs/core_catalog/catalog/systems_lz4.lmx#L167) — Вычислить 32-битный хеш `length` байтов по адресу `input`.
-- [`archive\XXH32_canonicalFromHash`](../../docs/core_catalog/catalog/systems_lz4.lmx#L168)
-- [`archive\XXH32_copyState`](../../docs/core_catalog/catalog/systems_lz4.lmx#L169)
-- [`archive\XXH32_createState`](../../docs/core_catalog/catalog/systems_lz4.lmx#L170)
-- [`archive\XXH32_digest`](../../docs/core_catalog/catalog/systems_lz4.lmx#L171)
-- [`archive\XXH32_freeState`](../../docs/core_catalog/catalog/systems_lz4.lmx#L172)
-- [`archive\XXH32_hashFromCanonical`](../../docs/core_catalog/catalog/systems_lz4.lmx#L173)
-- [`archive\XXH32_reset`](../../docs/core_catalog/catalog/systems_lz4.lmx#L174)
-- [`archive\XXH32_update`](../../docs/core_catalog/catalog/systems_lz4.lmx#L175)
-- [`archive\XXH64`](../../docs/core_catalog/catalog/systems_lz4.lmx#L176) — Вычислить 64-битный хеш `len` байтов по адресу `input`; `seed` предсказуемо изменяет результат.
-- [`archive\XXH64_canonicalFromHash`](../../docs/core_catalog/catalog/systems_lz4.lmx#L177)
-- [`archive\XXH64_copyState`](../../docs/core_catalog/catalog/systems_lz4.lmx#L178)
-- [`archive\XXH64_createState`](../../docs/core_catalog/catalog/systems_lz4.lmx#L179)
-- [`archive\XXH64_digest`](../../docs/core_catalog/catalog/systems_lz4.lmx#L180)
-- [`archive\XXH64_freeState`](../../docs/core_catalog/catalog/systems_lz4.lmx#L181)
-- [`archive\XXH64_hashFromCanonical`](../../docs/core_catalog/catalog/systems_lz4.lmx#L182)
-- [`archive\XXH64_reset`](../../docs/core_catalog/catalog/systems_lz4.lmx#L183)
-- [`archive\XXH64_update`](../../docs/core_catalog/catalog/systems_lz4.lmx#L184)
-- [`archive\XXH_versionNumber`](../../docs/core_catalog/catalog/systems_lz4.lmx#L187)
-- [`archive\adler32_combine`](../../docs/core_catalog/catalog/base_zlib.lmx#L53)
-- [`archive\adler32_combine64`](../../docs/core_catalog/catalog/base_zlib.lmx#L54)
-- [`archive\adler32_z`](../../docs/core_catalog/catalog/base_zlib.lmx#L55) — Вычислить Adler-32 как `adler32()`, передав длину типа `size_t`.
-- [`archive\crc32_combine`](../../docs/core_catalog/catalog/base_zlib.lmx#L65)
-- [`archive\crc32_combine64`](../../docs/core_catalog/catalog/base_zlib.lmx#L66)
-- [`archive\crc32_combine_gen`](../../docs/core_catalog/catalog/base_zlib.lmx#L68)
-- [`archive\crc32_combine_gen64`](../../docs/core_catalog/catalog/base_zlib.lmx#L69)
-- [`archive\crc32_combine_op`](../../docs/core_catalog/catalog/base_zlib.lmx#L70) — Объединить CRC как `crc32_combine()`, используя `op`, полученный из `len2` через `crc32_combine_gen()`.
-- [`archive\crc32_z`](../../docs/core_catalog/catalog/base_zlib.lmx#L71) — Вычислить CRC-32 как `crc32()`, передав длину типа `size_t`.
-- [`archive\get_crc_table`](../../docs/core_catalog/catalog/base_zlib.lmx#L92)
-- [`archive\miniz__adler32`](../../docs/core_catalog/catalog/systems_miniz.lmx#L65)
-- [`archive\miniz__crc32`](../../docs/core_catalog/catalog/systems_miniz.lmx#L70)
-- [`archive\mz_adler32`](../../docs/core_catalog/catalog/systems_miniz.lmx#L86) — Получить начальное значение Adler-32 при `ptr = NULL`.
-- [`archive\mz_crc32`](../../docs/core_catalog/catalog/systems_miniz.lmx#L91) — Получить начальное значение CRC-32 при `ptr = NULL`.
-- [`archive\tdefl_get_adler32`](../../docs/core_catalog/catalog/systems_miniz.lmx#L199)
-- [`archive\z7_GetFunc_CrcUpdate`](../../docs/core_catalog/catalog/archives_lzma_sdk.lmx#L602)
-- [`archive\zip_entry_crc32`](../../docs/core_catalog/catalog/archives_kuba_zip.lmx#L52)
-- [`archive\zlib__adler32`](../../docs/core_catalog/catalog/base_zlib.lmx#L51) — Обновить и вернуть контрольную сумму Adler-32 по байтам `buf[0..len-1]`.
-- [`archive\zlib__crc32`](../../docs/core_catalog/catalog/base_zlib.lmx#L63) — Обновить и вернуть контрольную сумму CRC-32 по байтам `buf[0..len-1]`.
+Однократная функция считает сумму всего буфера. Потоковые варианты обновляют состояние по частям; начальное значение и завершающее преобразование зависят от алгоритма. CRC, Adler, xxHash и SHA используют разные состояния и результаты.
+
+### CRC и объединение контрольных сумм
+
+- `archive\CPU_IsSupported_CRC32`
+- `archive\Crc64GenerateTable`
+- `archive\Crc64Update`
+- `archive\CrcCalc`
+- `archive\CrcGenerateTable`
+- `archive\CrcUpdate`
+- `archive\crc32_combine`
+- `archive\crc32_combine64`
+- `archive\crc32_combine_gen`
+- `archive\crc32_combine_gen64`
+- `archive\crc32_combine_op` — Объединить CRC как `crc32_combine()`, используя `op`, полученный из `len2` через `crc32_combine_gen()`.
+- `archive\crc32_z` — Вычислить CRC-32 как `crc32()`, передав длину типа `size_t`.
+- `archive\get_crc_table`
+- `archive\miniz__crc32`
+- `archive\mz_crc32` — Получить начальное значение CRC-32 при `ptr = NULL`.
+- `archive\z7_GetFunc_CrcUpdate`
+- `archive\zip_entry_crc32`
+- `archive\zlib__crc32` — Обновить и вернуть контрольную сумму CRC-32 по байтам `buf[0..len-1]`.
 
 <a id="example-capi_bbee104113a18a45"></a>
-### Пример: `archive\CrcCalc`
+#### Пример: `archive\CrcCalc`
 
 Вычисление стандартной CRC-32 для девяти ASCII-байтов 123456789.
 
@@ -105,10 +71,10 @@ Examples:
 
 В проверке примера ожидается: `3421780262`.
 
-[Пример и проверка результата](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lmx)
+[Пример на LMX](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lmx#L55) · [Тест на LMX](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lmx#L77)
 
 <a id="example-capi_21c948acc80dbbdd"></a>
-### Пример: `archive\mz_crc32`
+#### Пример: `archive\mz_crc32`
 
 Вычисление окончательного CRC-32 для ASCII-строки 123456789.
 
@@ -138,6 +104,51 @@ Examples:
 
 В проверке примера ожидается: `3421780262`.
 
-[Пример и проверка результата](../../docs/core_catalog/bindings/systems_miniz.help.lmx)
+[Пример на LMX](../../docs/core_catalog/bindings/systems_miniz.help.lmx#L52) · [Тест на LMX](../../docs/core_catalog/bindings/systems_miniz.help.lmx#L69)
+
+### Adler-32
+
+- `archive\adler32_combine`
+- `archive\adler32_combine64`
+- `archive\adler32_z` — Вычислить Adler-32 как `adler32()`, передав длину типа `size_t`.
+- `archive\miniz__adler32`
+- `archive\mz_adler32` — Получить начальное значение Adler-32 при `ptr = NULL`.
+- `archive\tdefl_get_adler32`
+- `archive\zlib__adler32` — Обновить и вернуть контрольную сумму Adler-32 по байтам `buf[0..len-1]`.
+
+### Хеширование xxHash
+
+- `archive\XXH32` — Вычислить 32-битный хеш `length` байтов по адресу `input`.
+- `archive\XXH32_canonicalFromHash`
+- `archive\XXH32_copyState`
+- `archive\XXH32_createState`
+- `archive\XXH32_digest`
+- `archive\XXH32_freeState`
+- `archive\XXH32_hashFromCanonical`
+- `archive\XXH32_reset`
+- `archive\XXH32_update`
+- `archive\XXH64` — Вычислить 64-битный хеш `len` байтов по адресу `input`; `seed` предсказуемо изменяет результат.
+- `archive\XXH64_canonicalFromHash`
+- `archive\XXH64_copyState`
+- `archive\XXH64_createState`
+- `archive\XXH64_digest`
+- `archive\XXH64_freeState`
+- `archive\XXH64_hashFromCanonical`
+- `archive\XXH64_reset`
+- `archive\XXH64_update`
+- `archive\XXH_versionNumber`
+
+### Хеширование SHA
+
+- `archive\CPU_IsSupported_SHA`
+- `archive\CPU_IsSupported_SHA1`
+- `archive\CPU_IsSupported_SHA2`
+- `archive\CPU_IsSupported_SHA512`
+- `archive\Sha256Prepare`
+- `archive\Sha256_Final`
+- `archive\Sha256_Init`
+- `archive\Sha256_InitState`
+- `archive\Sha256_SetFunction`
+- `archive\Sha256_Update`
 
 [Все группы операторов](../operators.ru.md) · [Архивы и сжатие](archive.ru.md)

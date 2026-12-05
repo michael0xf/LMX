@@ -6,9 +6,11 @@ Network service discovery — the mdns library.
 
 Group: `net\discovery`.
 
-| Library | Help | Adapters | Catalog |
+Service discovery uses DNS records in local communication. An application builds a query or announcement, sends it through a socket and parses the records it receives; service name, address and port describe different parts of the result.
+
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| mdns | [Help](../../docs/core_catalog/bindings/network_extra_mdns.help.lmx) | [Adapters](../../docs/core_catalog/bindings/network_extra_mdns.lm3) | [Catalog](../../docs/core_catalog/catalog/network_extra_mdns.lmx) |
+| mdns | [Help](../../docs/core_catalog/bindings/network_extra_mdns.help.lmx) | [Adapters](../../docs/core_catalog/bindings/network_extra_mdns.lm3) | Local-network service discovery and Multicast DNS packet processing. |
 
 ## Contents
 
@@ -18,57 +20,69 @@ Group: `net\discovery`.
 <a id="purpose-records"></a>
 ## Records and packets
 
-- [`net\discovery\mdns_answer_add_question_unicast`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L53)
-- [`net\discovery\mdns_answer_add_record`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L54)
-- [`net\discovery\mdns_answer_add_record_header`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L55)
-- [`net\discovery\mdns_answer_add_txt_record`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L56)
-- [`net\discovery\mdns_answer_get_record_count`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L57)
-- [`net\discovery\mdns_answer_multicast_rclass_ttl`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L58)
-- [`net\discovery\mdns_multiquery_send`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L67)
-- [`net\discovery\mdns_query_answer_multicast`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L70)
-- [`net\discovery\mdns_query_answer_unicast`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L71)
-- [`net\discovery\mdns_query_recv`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L72)
-- [`net\discovery\mdns_query_send`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L73)
-- [`net\discovery\mdns_record_parse_a`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L75)
-- [`net\discovery\mdns_record_parse_aaaa`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L76)
-- [`net\discovery\mdns_record_parse_ptr`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L77)
-- [`net\discovery\mdns_record_parse_srv`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L78)
-- [`net\discovery\mdns_record_parse_txt`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L79)
-- [`net\discovery\mdns_record_update_rclass_ttl`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L80)
-- [`net\discovery\mdns_records_parse`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L81)
+A packet contains typed DNS records; reading and writing preserve their fields and lengths.
+
+### Operations on working state
+
+The following methods operate on the selected family’s state and data.
+
+- `net\discovery\mdns_answer_add_question_unicast`
+- `net\discovery\mdns_answer_add_record`
+- `net\discovery\mdns_answer_add_record_header`
+- `net\discovery\mdns_answer_add_txt_record`
+- `net\discovery\mdns_answer_multicast_rclass_ttl`
+- `net\discovery\mdns_multiquery_send`
+- `net\discovery\mdns_query_answer_multicast`
+- `net\discovery\mdns_query_answer_unicast`
+- `net\discovery\mdns_query_recv`
+- `net\discovery\mdns_query_send`
+- `net\discovery\mdns_record_parse_a`
+- `net\discovery\mdns_record_parse_aaaa`
+- `net\discovery\mdns_record_parse_ptr`
+- `net\discovery\mdns_record_parse_srv`
+- `net\discovery\mdns_record_parse_txt`
+- `net\discovery\mdns_record_update_rclass_ttl`
+- `net\discovery\mdns_records_parse`
+
+### State and parameter queries
+
+Queries return properties of an existing object, sizes and results of earlier work.
+
+- `net\discovery\mdns_answer_get_record_count`
 
 <a id="purpose-events"></a>
 ## Connections, events and options
 
-- [`net\discovery\mdns_announce_multicast`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L52)
-- [`net\discovery\mdns_discovery_recv`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L59)
-- [`net\discovery\mdns_discovery_send`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L60)
-- [`net\discovery\mdns_get_next_substring`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L61)
-- [`net\discovery\mdns_goodbye_multicast`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L62)
-- [`net\discovery\mdns_htonl`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L63)
-- [`net\discovery\mdns_htons`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L64)
-- [`net\discovery\mdns_is_string_ref`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L65)
-- [`net\discovery\mdns_multicast_send`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L66)
-- [`net\discovery\mdns_ntohl`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L68)
-- [`net\discovery\mdns_ntohs`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L69)
-- [`net\discovery\mdns_socket_close`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L82)
-- [`net\discovery\mdns_socket_listen`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L83)
-- [`net\discovery\mdns_socket_open_ipv4`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L84)
-- [`net\discovery\mdns_socket_open_ipv6`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L85)
-- [`net\discovery\mdns_socket_setup_ipv4`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L86)
-- [`net\discovery\mdns_socket_setup_ipv6`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L87)
-- [`net\discovery\mdns_string_equal`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L88)
-- [`net\discovery\mdns_string_extract`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L89)
-- [`net\discovery\mdns_string_find`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L90)
-- [`net\discovery\mdns_string_make`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L91)
-- [`net\discovery\mdns_string_make_ref`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L92)
-- [`net\discovery\mdns_string_skip`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L93)
-- [`net\discovery\mdns_string_table_add`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L94)
-- [`net\discovery\mdns_string_table_find`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L95)
-- [`net\discovery\mdns_unicast_send`](../../docs/core_catalog/catalog/network_extra_mdns.lmx#L96)
+A socket and event loop deliver queries and discovered records.
+
+### Operations on working state
+
+The following methods operate on the selected family’s state and data.
+
+- `net\discovery\mdns_announce_multicast`
+- `net\discovery\mdns_discovery_recv`
+- `net\discovery\mdns_discovery_send`
+- `net\discovery\mdns_goodbye_multicast`
+- `net\discovery\mdns_htonl`
+- `net\discovery\mdns_htons`
+- `net\discovery\mdns_multicast_send`
+- `net\discovery\mdns_ntohl`
+- `net\discovery\mdns_ntohs`
+- `net\discovery\mdns_socket_listen`
+- `net\discovery\mdns_socket_open_ipv4`
+- `net\discovery\mdns_socket_open_ipv6`
+- `net\discovery\mdns_string_equal`
+- `net\discovery\mdns_string_extract`
+- `net\discovery\mdns_string_find`
+- `net\discovery\mdns_string_make`
+- `net\discovery\mdns_string_make_ref`
+- `net\discovery\mdns_string_skip`
+- `net\discovery\mdns_string_table_add`
+- `net\discovery\mdns_string_table_find`
+- `net\discovery\mdns_unicast_send`
 
 <a id="example-capi_37a84d2fbf02d1ca"></a>
-### Example: `net\discovery\mdns_ntohs`
+#### Example: `net\discovery\mdns_ntohs`
 
 Decode the two DNS wire bytes 0x12, 0x34 as the integer 4660.
 
@@ -96,6 +110,27 @@ Conditions of this example:
 
 The example check expects: `4660`.
 
-[Example and result check](../../docs/core_catalog/bindings/network_extra_mdns.help.lmx)
+[LMX example](../../docs/core_catalog/bindings/network_extra_mdns.help.lmx#L44) · [LMX test](../../docs/core_catalog/bindings/network_extra_mdns.help.lmx#L61)
+
+
+### State and parameter queries
+
+Queries return properties of an existing object, sizes and results of earlier work.
+
+- `net\discovery\mdns_get_next_substring`
+- `net\discovery\mdns_is_string_ref`
+
+### Completion and release
+
+Completion operations close an exchange or release resources owned by an object.
+
+- `net\discovery\mdns_socket_close`
+
+### Settings and callbacks
+
+Settings control subsequent work; a callback connects an event to an application handler.
+
+- `net\discovery\mdns_socket_setup_ipv4`
+- `net\discovery\mdns_socket_setup_ipv6`
 
 [All operator groups](../operators.en.md)

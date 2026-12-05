@@ -6,106 +6,116 @@
 
 Группа: `document\xml`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/scientific_formats_libxml2.lm3) | [Каталог](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx) |
+| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/scientific_formats_libxml2.lm3) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
 
 <a id="purpose-catalogs"></a>
 ## Каталоги и внешние ресурсы
 
-- [`document\xml\xlinkGetDefaultDetect`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L305)
-- [`document\xml\xlinkGetDefaultHandler`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L306)
-- [`document\xml\xlinkIsLink`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L307)
-- [`document\xml\xlinkSetDefaultDetect`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L309)
-- [`document\xml\xlinkSetDefaultHandler`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L310)
-- [`document\xml\xmlACatalogAdd`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L312)
-- [`document\xml\xmlACatalogDump`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L313)
-- [`document\xml\xmlACatalogRemove`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L314)
-- [`document\xml\xmlACatalogResolve`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L315)
-- [`document\xml\xmlACatalogResolvePublic`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L316)
-- [`document\xml\xmlACatalogResolveSystem`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L317)
-- [`document\xml\xmlACatalogResolveURI`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L318)
-- [`document\xml\xmlAddDocEntity`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L322)
-- [`document\xml\xmlAddEntity`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L326)
-- [`document\xml\xmlCatalogAdd`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L392)
-- [`document\xml\xmlCatalogAddLocal`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L393)
-- [`document\xml\xmlCatalogCleanup`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L394)
-- [`document\xml\xmlCatalogConvert`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L395)
-- [`document\xml\xmlCatalogDump`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L396)
-- [`document\xml\xmlCatalogDumpDoc`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L397)
-- [`document\xml\xmlCatalogFreeLocal`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L398)
-- [`document\xml\xmlCatalogGetDefaults`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L399)
-- [`document\xml\xmlCatalogGetPublic`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L400)
-- [`document\xml\xmlCatalogGetSystem`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L401)
-- [`document\xml\xmlCatalogIsEmpty`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L402)
-- [`document\xml\xmlCatalogLocalResolve`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L403)
-- [`document\xml\xmlCatalogLocalResolveURI`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L404)
-- [`document\xml\xmlCatalogRemove`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L405)
-- [`document\xml\xmlCatalogResolve`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L406)
-- [`document\xml\xmlCatalogResolvePublic`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L407)
-- [`document\xml\xmlCatalogResolveSystem`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L408)
-- [`document\xml\xmlCatalogResolveURI`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L409)
-- [`document\xml\xmlCatalogSetDebug`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L410)
-- [`document\xml\xmlCatalogSetDefaultPrefer`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L411)
-- [`document\xml\xmlCatalogSetDefaults`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L412)
-- [`document\xml\xmlConvertSGMLCatalog`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L443)
-- [`document\xml\xmlCopyEntitiesTable`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L452)
-- [`document\xml\xmlCreateEntitiesTable`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L464)
-- [`document\xml\xmlCreateEntityParserCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L465)
-- [`document\xml\xmlCtxtGetCatalogs`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L475)
-- [`document\xml\xmlCtxtSetCatalogs`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L508)
-- [`document\xml\xmlDebugDumpEntities`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L534)
-- [`document\xml\xmlDumpEntitiesTable`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L571)
-- [`document\xml\xmlDumpEntityDecl`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L572)
-- [`document\xml\xmlEncodeEntitiesReentrant`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L576)
-- [`document\xml\xmlEncodeSpecialChars`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L577)
-- [`document\xml\xmlFreeCatalog`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L588)
-- [`document\xml\xmlFreeEntitiesTable`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L594)
-- [`document\xml\xmlFreeEntity`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L595)
-- [`document\xml\xmlGetDocEntity`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L627)
-- [`document\xml\xmlGetExternalEntityLoader`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L635)
-- [`document\xml\xmlGetParameterEntity`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L646)
-- [`document\xml\xmlGetPredefinedEntity`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L647)
-- [`document\xml\xmlInitializeCatalog`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L700)
-- [`document\xml\xmlLoadACatalog`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L768)
-- [`document\xml\xmlLoadCatalog`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L769)
-- [`document\xml\xmlLoadCatalogs`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L770)
-- [`document\xml\xmlLoadExternalEntity`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L771)
-- [`document\xml\xmlLoadSGMLSuperCatalog`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L772)
-- [`document\xml\xmlNewCatalog`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L817)
-- [`document\xml\xmlNewEntity`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L835)
-- [`document\xml\xmlNewEntityInputStream`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L836)
-- [`document\xml\xmlNoNetExternalEntityLoader`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L872)
-- [`document\xml\xmlParseCatalogFile`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L921)
-- [`document\xml\xmlParseCtxtExternalEntity`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L928)
-- [`document\xml\xmlParseEntity`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L942)
-- [`document\xml\xmlParseEntityDecl`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L943)
-- [`document\xml\xmlParseEntityRef`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L944)
-- [`document\xml\xmlParseEntityValue`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L945)
-- [`document\xml\xmlParseExternalEntity`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L949)
-- [`document\xml\xmlSAX2EntityDecl`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1108)
-- [`document\xml\xmlSAX2GetEntity`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1111)
-- [`document\xml\xmlSAX2GetParameterEntity`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1113)
-- [`document\xml\xmlSAX2ResolveEntity`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1126)
-- [`document\xml\xmlSAX2UnparsedEntityDecl`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1131)
-- [`document\xml\xmlSAXParseEntity`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1135)
-- [`document\xml\xmlSetExternalEntityLoader`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1246)
-- [`document\xml\xmlStringDecodeEntities`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1279)
-- [`document\xml\xmlStringLenDecodeEntities`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1281)
-- [`document\xml\xmlSubstituteEntitiesDefault`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1292)
-- [`document\xml\xmlThrDefSubstituteEntitiesDefaultValue`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1464)
-- [`document\xml\xmlXIncludeFreeContext`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1514)
-- [`document\xml\xmlXIncludeGetLastError`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1515)
-- [`document\xml\xmlXIncludeNewContext`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1516)
-- [`document\xml\xmlXIncludeProcess`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1517)
-- [`document\xml\xmlXIncludeProcessFlags`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1518)
-- [`document\xml\xmlXIncludeProcessFlagsData`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1519)
-- [`document\xml\xmlXIncludeProcessNode`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1520)
-- [`document\xml\xmlXIncludeProcessTree`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1521)
-- [`document\xml\xmlXIncludeProcessTreeFlags`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1522)
-- [`document\xml\xmlXIncludeProcessTreeFlagsData`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1523)
-- [`document\xml\xmlXIncludeSetErrorHandler`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1524)
-- [`document\xml\xmlXIncludeSetFlags`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1525)
-- [`document\xml\xmlXIncludeSetResourceLoader`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1526)
+XML Catalog сопоставляет публичные или системные идентификаторы с ресурсами. Сущности и XInclude используют внешние документы через выбранные загрузчики и правила разрешения имён.
+
+### Записи и поиск в XML Catalog
+
+- `document\xml\xmlACatalogAdd`
+- `document\xml\xmlACatalogDump`
+- `document\xml\xmlACatalogRemove`
+- `document\xml\xmlACatalogResolve`
+- `document\xml\xmlACatalogResolvePublic`
+- `document\xml\xmlACatalogResolveSystem`
+- `document\xml\xmlACatalogResolveURI`
+- `document\xml\xmlCatalogAdd`
+- `document\xml\xmlCatalogAddLocal`
+- `document\xml\xmlCatalogCleanup`
+- `document\xml\xmlCatalogConvert`
+- `document\xml\xmlCatalogDump`
+- `document\xml\xmlCatalogDumpDoc`
+- `document\xml\xmlCatalogFreeLocal`
+- `document\xml\xmlCatalogGetDefaults`
+- `document\xml\xmlCatalogGetPublic`
+- `document\xml\xmlCatalogGetSystem`
+- `document\xml\xmlCatalogIsEmpty`
+- `document\xml\xmlCatalogLocalResolve`
+- `document\xml\xmlCatalogLocalResolveURI`
+- `document\xml\xmlCatalogRemove`
+- `document\xml\xmlCatalogResolve`
+- `document\xml\xmlCatalogResolvePublic`
+- `document\xml\xmlCatalogResolveSystem`
+- `document\xml\xmlCatalogResolveURI`
+- `document\xml\xmlCatalogSetDebug`
+- `document\xml\xmlCatalogSetDefaultPrefer`
+- `document\xml\xmlCatalogSetDefaults`
+- `document\xml\xmlConvertSGMLCatalog`
+- `document\xml\xmlCtxtGetCatalogs`
+- `document\xml\xmlCtxtSetCatalogs`
+- `document\xml\xmlFreeCatalog`
+- `document\xml\xmlInitializeCatalog`
+- `document\xml\xmlLoadACatalog`
+- `document\xml\xmlLoadCatalog`
+- `document\xml\xmlLoadCatalogs`
+- `document\xml\xmlLoadSGMLSuperCatalog`
+- `document\xml\xmlNewCatalog`
+- `document\xml\xmlParseCatalogFile`
+
+### Сущности и внешние объявления
+
+- `document\xml\xmlAddDocEntity`
+- `document\xml\xmlAddEntity`
+- `document\xml\xmlCopyEntitiesTable`
+- `document\xml\xmlCreateEntitiesTable`
+- `document\xml\xmlCreateEntityParserCtxt`
+- `document\xml\xmlDebugDumpEntities`
+- `document\xml\xmlDumpEntitiesTable`
+- `document\xml\xmlDumpEntityDecl`
+- `document\xml\xmlEncodeEntitiesReentrant`
+- `document\xml\xmlFreeEntitiesTable`
+- `document\xml\xmlFreeEntity`
+- `document\xml\xmlGetDocEntity`
+- `document\xml\xmlGetExternalEntityLoader`
+- `document\xml\xmlGetParameterEntity`
+- `document\xml\xmlGetPredefinedEntity`
+- `document\xml\xmlLoadExternalEntity`
+- `document\xml\xmlNewEntity`
+- `document\xml\xmlNewEntityInputStream`
+- `document\xml\xmlNoNetExternalEntityLoader`
+- `document\xml\xmlParseCtxtExternalEntity`
+- `document\xml\xmlParseEntity`
+- `document\xml\xmlParseEntityDecl`
+- `document\xml\xmlParseEntityRef`
+- `document\xml\xmlParseEntityValue`
+- `document\xml\xmlParseExternalEntity`
+- `document\xml\xmlSAX2EntityDecl`
+- `document\xml\xmlSAX2GetEntity`
+- `document\xml\xmlSAX2GetParameterEntity`
+- `document\xml\xmlSAX2ResolveEntity`
+- `document\xml\xmlSAX2UnparsedEntityDecl`
+- `document\xml\xmlSAXParseEntity`
+- `document\xml\xmlSetExternalEntityLoader`
+- `document\xml\xmlStringDecodeEntities`
+- `document\xml\xmlStringLenDecodeEntities`
+- `document\xml\xmlSubstituteEntitiesDefault`
+- `document\xml\xmlThrDefSubstituteEntitiesDefaultValue`
+
+### XInclude и ссылки
+
+- `document\xml\xlinkGetDefaultDetect`
+- `document\xml\xlinkGetDefaultHandler`
+- `document\xml\xlinkIsLink`
+- `document\xml\xlinkSetDefaultDetect`
+- `document\xml\xlinkSetDefaultHandler`
+- `document\xml\xmlEncodeSpecialChars`
+- `document\xml\xmlXIncludeFreeContext`
+- `document\xml\xmlXIncludeGetLastError`
+- `document\xml\xmlXIncludeNewContext`
+- `document\xml\xmlXIncludeProcess`
+- `document\xml\xmlXIncludeProcessFlags`
+- `document\xml\xmlXIncludeProcessFlagsData`
+- `document\xml\xmlXIncludeProcessNode`
+- `document\xml\xmlXIncludeProcessTree`
+- `document\xml\xmlXIncludeProcessTreeFlags`
+- `document\xml\xmlXIncludeProcessTreeFlagsData`
+- `document\xml\xmlXIncludeSetErrorHandler`
+- `document\xml\xmlXIncludeSetFlags`
+- `document\xml\xmlXIncludeSetResourceLoader`
 
 [Все группы операторов](../operators.ru.md) · [Документы XML](document-xml.ru.md)

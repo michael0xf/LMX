@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_knowledge_extra_libxls:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_knowledge_extra_libxls:
         []char: version "1.6.4"
         []char: license "BSD-2-Clause"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Палитра XLS"
+            []char: summary "Чтение книг XLS и интерпретация их форматирования и ячеек."
+            []char: operation "Преобразование индекса палитры 8 в чёрный RGB со значением 0."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

@@ -6,192 +6,234 @@ Modulation and demodulation — the liquid-dsp library.
 
 Group: `audio\dsp`.
 
-| Library | Help | Adapters | Catalog |
+A modulator turns symbols into signal samples; a demodulator estimates symbols from received samples. Select a scheme and its parameters when creating the object; separate methods return hard decisions or soft information for a decoder.
+
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lmx) | [Adapters](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3) | [Catalog](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx) |
+| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lmx) | [Adapters](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3) | Streaming filters, modulation, resampling and signal-processing primitives. |
 
 <a id="purpose-modulation"></a>
 ## Modulation and demodulation
 
 Convert symbols to signals and recover symbols from received signals.
 
-- [`audio\dsp\ampmodem_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L496)
-- [`audio\dsp\ampmodem_demodulate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L497) — demodulate a single sample
-- [`audio\dsp\ampmodem_demodulate_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L498) — demodulate a block of samples
-- [`audio\dsp\ampmodem_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L499)
-- [`audio\dsp\ampmodem_get_delay_demod`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L500) — get delay from demodulation operation
-- [`audio\dsp\ampmodem_get_delay_mod`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L501) — get delay from modulation operation
-- [`audio\dsp\ampmodem_modulate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L502) — modulate a single sample
-- [`audio\dsp\ampmodem_modulate_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L503) — modulate block of samples
-- [`audio\dsp\ampmodem_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L504) — print ampmodem object internals
-- [`audio\dsp\ampmodem_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L505) — reset ampmodem object state
-- [`audio\dsp\cpfskdem_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L673) — Copy object including all internal objects and state
-- [`audio\dsp\cpfskdem_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L674)
-- [`audio\dsp\cpfskdem_create_gmsk`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L675) — create demodulator object for Gauss minimum-shift keying
-- [`audio\dsp\cpfskdem_create_msk`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L676) — create demodulator object for minimum-shift keying
-- [`audio\dsp\cpfskdem_demodulate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L677) — demodulate array of samples, assuming perfect timing
-- [`audio\dsp\cpfskdem_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L678) — Destroy demodulator object, freeing all internal memory
-- [`audio\dsp\cpfskdem_get_beta`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L679) — Get demodulator's bandwidth parameter
-- [`audio\dsp\cpfskdem_get_bits_per_symbol`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L680) — Get demodulator's number of bits per symbol
-- [`audio\dsp\cpfskdem_get_delay`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L681) — Get demodulator's transmit delay [symbols]
-- [`audio\dsp\cpfskdem_get_modulation_index`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L682) — Get demodulator's modulation index
-- [`audio\dsp\cpfskdem_get_samples_per_symbol`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L683) — Get demodulator's number of samples per symbol
-- [`audio\dsp\cpfskdem_get_type`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L684) — Get demodulator's filter type
-- [`audio\dsp\cpfskdem_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L685) — Print demodulator object internals
-- [`audio\dsp\cpfskdem_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L686) — Reset object's internal state
-- [`audio\dsp\cpfskmod_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L687) — Copy object including all internal objects and state
-- [`audio\dsp\cpfskmod_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L688) — create cpfskmod object (frequency modulator)
-- [`audio\dsp\cpfskmod_create_gmsk`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L689) — create modulator object for Gauss minimum-shift keying
-- [`audio\dsp\cpfskmod_create_msk`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L690) — create modulator object for minimum-shift keying
-- [`audio\dsp\cpfskmod_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L691) — Destroy modulator object, freeing all allocate memory
-- [`audio\dsp\cpfskmod_get_beta`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L692) — Get modulator's bandwidth parameter
-- [`audio\dsp\cpfskmod_get_bits_per_symbol`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L693) — Get modulator's number of bits per symbol
-- [`audio\dsp\cpfskmod_get_delay`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L694) — Get modulator's filter delay [symbols]
-- [`audio\dsp\cpfskmod_get_modulation_index`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L695) — Get modulator's modulation index
-- [`audio\dsp\cpfskmod_get_samples_per_symbol`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L696) — Get modulator's number of samples per symbol
-- [`audio\dsp\cpfskmod_get_type`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L697) — Get modulator's filter type
-- [`audio\dsp\cpfskmod_modulate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L698) — Modulate an input symbol into a series of output samples, taking into account the current state of the modulator's internal filter
-- [`audio\dsp\cpfskmod_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L699) — Print modulator status to stdout
-- [`audio\dsp\cpfskmod_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L700) — Reset internal state of modulator object
-- [`audio\dsp\freqdem_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1318) — Create freqdem object (frequency demodulator)
-- [`audio\dsp\freqdem_demodulate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1319) — Demodulate complex input sample and resulting real-valued
-- [`audio\dsp\freqdem_demodulate_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1320) — Demodulate block of samples
-- [`audio\dsp\freqdem_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1321)
-- [`audio\dsp\freqdem_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1322) — Print freqdem object internals
-- [`audio\dsp\freqdem_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1323) — Reset object's internal state
-- [`audio\dsp\freqmod_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1324) — Create freqmod object with a particular modulation factor
-- [`audio\dsp\freqmod_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1325) — Destroy freqmod object, freeing all internal memory
-- [`audio\dsp\freqmod_modulate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1326) — Modulate single sample, producing single output sample at complex baseband.
-- [`audio\dsp\freqmod_modulate_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1327) — Modulate block of samples
-- [`audio\dsp\freqmod_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1328) — Print freqmod object internals to stdout
-- [`audio\dsp\freqmod_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1329) — Reset object's internal state
-- [`audio\dsp\fskdem_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1330) — Copy object recursively including all internal objects and state
-- [`audio\dsp\fskdem_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1331) — create fskdem object (frequency demodulator)
-- [`audio\dsp\fskdem_demodulate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1332) — demodulate symbol, assuming perfect symbol timing
-- [`audio\dsp\fskdem_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1333)
-- [`audio\dsp\fskdem_get_frequency_error`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1334) — get demodulator frequency error
-- [`audio\dsp\fskdem_get_symbol_energy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1335) — get energy for a particular symbol within a certain range
-- [`audio\dsp\fskdem_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1336) — print fskdem object internals
-- [`audio\dsp\fskdem_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1337) — Reset object's internal state
-- [`audio\dsp\fskframegen_assemble`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1338) — Assemble payload for FSK frame
-- [`audio\dsp\fskframegen_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1339) — Create M-FSK frame generator
-- [`audio\dsp\fskframegen_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1340) — Destroy FSK frame generator, freeing all internal memory
-- [`audio\dsp\fskframegen_getframelen`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1341) — Get length of assembled frame (number of samples)
-- [`audio\dsp\fskframegen_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1342) — Print FSK frame generator internals to stdout
-- [`audio\dsp\fskframegen_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1343) — Reset FSK frame generator
-- [`audio\dsp\fskframegen_write_samples`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1344) — Write a block of samples to an output buffer
-- [`audio\dsp\fskframesync_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1345) — Create M-FSK frame synchronizer
-- [`audio\dsp\fskframesync_debug_disable`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1346) — Disable debugging for frame synchronizer object
-- [`audio\dsp\fskframesync_debug_enable`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1347) — Enable debugging for frame synchronizer object
-- [`audio\dsp\fskframesync_debug_export`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1348) — Export debugging info for frame synchronizer object to file
-- [`audio\dsp\fskframesync_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1349) — Destroy frame synchronizer object, freeing all internal memory
-- [`audio\dsp\fskframesync_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1350) — Run frame synchronizer on single input sample
-- [`audio\dsp\fskframesync_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1351) — Run frame synchronizer on a block of samples
-- [`audio\dsp\fskframesync_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1352) — Print frame synchronizer to stdout
-- [`audio\dsp\fskframesync_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1353) — Reset FSK frame synchronizer
-- [`audio\dsp\fskmod_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1354) — Copy object recursively including all internal objects and state
-- [`audio\dsp\fskmod_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1355) — Create fskmod object (frequency modulator)
-- [`audio\dsp\fskmod_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1356)
-- [`audio\dsp\fskmod_modulate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1357) — Modulate a single input sample to an output buffer
-- [`audio\dsp\fskmod_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1358) — Print fskmod object internals to stdout
-- [`audio\dsp\fskmod_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1359) — Reset object's internal state
-- [`audio\dsp\gmskdem_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1370) — Copy object recursively including all internal objects and state
-- [`audio\dsp\gmskdem_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1371)
-- [`audio\dsp\gmskdem_demodulate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1372) — demodulate symbol, assuming perfect symbol timing
-- [`audio\dsp\gmskdem_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1373) — Destroy demodulator, freeing all internal memory
-- [`audio\dsp\gmskdem_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1374) — Print demodulator object to stdout
-- [`audio\dsp\gmskdem_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1375) — Reset demodulator object's internal state
-- [`audio\dsp\gmskdem_set_eq_bw`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1376) — Set demodulator equalization bandwidth
-- [`audio\dsp\gmskframegen_assemble`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1377)
-- [`audio\dsp\gmskframegen_assemble_default`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1378) — assemble default frame with a particular size payload
-- [`audio\dsp\gmskframegen_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1379) — create default GMSK frame generator (k=2, m=3, BT=0.5)
-- [`audio\dsp\gmskframegen_create_set`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1380) — create GMSK frame generator with specific parameters
-- [`audio\dsp\gmskframegen_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1381)
-- [`audio\dsp\gmskframegen_getframelen`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1382)
-- [`audio\dsp\gmskframegen_is_assembled`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1383)
-- [`audio\dsp\gmskframegen_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1384)
-- [`audio\dsp\gmskframegen_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1385)
-- [`audio\dsp\gmskframegen_set_header_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1386)
-- [`audio\dsp\gmskframegen_write`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1387) — write samples of assembled frame
-- [`audio\dsp\gmskframegen_write_samples`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1388)
-- [`audio\dsp\gmskframesync_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1389) — create GMSK frame synchronizer with default parameters (k=2, m=3, BT=0.5)
-- [`audio\dsp\gmskframesync_create_set`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1390) — create GMSK frame synchronizer
-- [`audio\dsp\gmskframesync_debug_disable`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1391)
-- [`audio\dsp\gmskframesync_debug_enable`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1392)
-- [`audio\dsp\gmskframesync_debug_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1393)
-- [`audio\dsp\gmskframesync_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1394)
-- [`audio\dsp\gmskframesync_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1395)
-- [`audio\dsp\gmskframesync_get_framedatastats`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1396)
-- [`audio\dsp\gmskframesync_is_frame_open`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1397)
-- [`audio\dsp\gmskframesync_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1398)
-- [`audio\dsp\gmskframesync_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1399)
-- [`audio\dsp\gmskframesync_reset_framedatastats`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1400)
-- [`audio\dsp\gmskframesync_set_header_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1401)
-- [`audio\dsp\gmskmod_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1402) — Copy object recursively including all internal objects and state
-- [`audio\dsp\gmskmod_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1403)
-- [`audio\dsp\gmskmod_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1404) — Destroy modulator, freeing all internal memory
-- [`audio\dsp\gmskmod_modulate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1405) — Modulate a single sample to an output buffer
-- [`audio\dsp\gmskmod_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1406) — Print modulator object to stdout
-- [`audio\dsp\gmskmod_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1407) — Reset modulator object's internal state
-- [`audio\dsp\liquid_modem_is_apsk`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1726)
-- [`audio\dsp\liquid_modem_is_ask`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1727)
-- [`audio\dsp\liquid_modem_is_dpsk`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1728)
-- [`audio\dsp\liquid_modem_is_psk`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1729) — query basic modulation types
-- [`audio\dsp\liquid_modem_is_qam`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1730)
-- [`audio\dsp\modem_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1926) — Copy object including all internal objects and state
-- [`audio\dsp\modem_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1927) — Linear modulator/demodulator (modem) object
-- [`audio\dsp\modem_create_arbitrary`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1928) — Create linear digital modem object with arbitrary constellation points defined by an external table of symbols.
-- [`audio\dsp\modem_demodulate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1929) — Demodulate input sample and provide maximum-likelihood estimate of symbol that would have generated it.
-- [`audio\dsp\modem_demodulate_soft`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1930) — Demodulate input sample and provide (approximate) log-likelihood ratio (LLR, soft bits) as an output.
-- [`audio\dsp\modem_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1931) — Destroy modem object, freeing all allocated memory
-- [`audio\dsp\modem_get_bps`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1933) — Get number of bits per symbol (bps) of modem object
-- [`audio\dsp\modem_get_demodulator_evm`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1934) — Get demodulator error vector magnitude
-- [`audio\dsp\modem_get_demodulator_phase_error`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1935) — Get demodulator phase error
-- [`audio\dsp\modem_get_demodulator_sample`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1936) — Get demodulator's estimated transmit sample
-- [`audio\dsp\modem_get_scheme`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1937) — Get modulation scheme of modem object
-- [`audio\dsp\modem_modulate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1938) — Modulate input symbol (bits) and generate output complex sample
-- [`audio\dsp\modem_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1939) — Print modem status to stdout
-- [`audio\dsp\modem_recreate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1940) — Recreate modulation scheme, re-allocating memory as necessary
-- [`audio\dsp\modem_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1941) — Reset internal state of modem object; note that this is only relevant for modulation types that retain an internal state such as LIQUID_MODEM_DPSK4 as most linear modulation types are stateless
-- [`audio\dsp\modemcf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1942) — Copy object including all internal objects and state
-- [`audio\dsp\modemcf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1943) — Linear modulator/demodulator (modem) object
-- [`audio\dsp\modemcf_create_arbitrary`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1944) — Create linear digital modem object with arbitrary constellation points defined by an external table of symbols.
-- [`audio\dsp\modemcf_demodulate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1945) — Demodulate input sample and provide maximum-likelihood estimate of symbol that would have generated it.
-- [`audio\dsp\modemcf_demodulate_soft`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1946) — Demodulate input sample and provide (approximate) log-likelihood ratio (LLR, soft bits) as an output.
-- [`audio\dsp\modemcf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1947) — Destroy modem object, freeing all allocated memory
-- [`audio\dsp\modemcf_get_bps`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1949) — Get number of bits per symbol (bps) of modem object
-- [`audio\dsp\modemcf_get_demodulator_evm`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1950) — Get demodulator error vector magnitude
-- [`audio\dsp\modemcf_get_demodulator_phase_error`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1951) — Get demodulator phase error
-- [`audio\dsp\modemcf_get_demodulator_sample`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1952) — Get demodulator's estimated transmit sample
-- [`audio\dsp\modemcf_get_scheme`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1953) — Get modulation scheme of modem object
-- [`audio\dsp\modemcf_modulate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1954) — Modulate input symbol (bits) and generate output complex sample
-- [`audio\dsp\modemcf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1955) — Print modem status to stdout
-- [`audio\dsp\modemcf_recreate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1956) — Recreate modulation scheme, re-allocating memory as necessary
-- [`audio\dsp\modemcf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1957) — Reset internal state of modem object; note that this is only relevant for modulation types that retain an internal state such as LIQUID_MODEM_DPSK4 as most linear modulation types are stateless
-- [`audio\dsp\qdetector_cccf_create_cpfsk`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2232) — create detector from sequence of CP-FSK symbols (assuming one bit/symbol)
-- [`audio\dsp\qdetector_cccf_create_gmsk`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2233) — create detector from sequence of GMSK symbols
-- [`audio\dsp\qdsync_cccf_create_cpfsk`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2254) — create detector with sequence of CP-FSK symbols
-- [`audio\dsp\qpacketmodem_configure`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2282) — Configure object with particular parameters
-- [`audio\dsp\qpacketmodem_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2283) — Copy object including all internal objects and state
-- [`audio\dsp\qpacketmodem_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2284)
-- [`audio\dsp\qpacketmodem_decode`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2285)
-- [`audio\dsp\qpacketmodem_decode_bits`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2286) — decode packet from demodulated frame bits (soft-decision decoding)
-- [`audio\dsp\qpacketmodem_decode_soft`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2287)
-- [`audio\dsp\qpacketmodem_decode_soft_payload`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2288) — Decode entire packet, assuming that entire frame has been received.
-- [`audio\dsp\qpacketmodem_decode_soft_sym`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2289) — decode symbol from modulated frame samples, returning flag if all symbols received
-- [`audio\dsp\qpacketmodem_decode_syms`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2290) — decode packet from demodulated frame symbol indices (hard-decision decoding)
-- [`audio\dsp\qpacketmodem_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2291) — Destroy object, freeing all allocated memory
-- [`audio\dsp\qpacketmodem_encode`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2292) — encode and modulate packet into modulated frame samples
-- [`audio\dsp\qpacketmodem_encode_syms`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2293) — encode packet into un-modulated frame symbol indices
-- [`audio\dsp\qpacketmodem_get_crc`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2294) — Get data integrity check, e.g. LIQUID_CRC_32
-- [`audio\dsp\qpacketmodem_get_demodulator_evm`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2295) — Get demodulator error-vector magnitude after frame was received
-- [`audio\dsp\qpacketmodem_get_demodulator_phase_error`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2296) — Get demodulator phase error (instantaneous) [radians]
-- [`audio\dsp\qpacketmodem_get_fec0`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2297) — Get inner forward error-correction scheme, e.g. LIQUID_GOLAY_2412
-- [`audio\dsp\qpacketmodem_get_fec1`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2298) — Get outer forward error-correction scheme, e.g. LIQUID_GOLAY_2412
-- [`audio\dsp\qpacketmodem_get_frame_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2299) — Get length of encoded frame in symbols
-- [`audio\dsp\qpacketmodem_get_modscheme`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2300) — Get modulation scheme, e.g. LIQUID_MODEM_QPSK
-- [`audio\dsp\qpacketmodem_get_payload_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2301) — Get unencoded/decoded payload length (bytes)
-- [`audio\dsp\qpacketmodem_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2302) — Print modem status to stdout
-- [`audio\dsp\qpacketmodem_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2303) — Reset internal state of modem object
+
+<a id="family-dsp-amp"></a>
+### Amplitude modulation
+
+- `audio\dsp\ampmodem_create`
+- `audio\dsp\ampmodem_demodulate` — demodulate a single sample
+- `audio\dsp\ampmodem_demodulate_block` — demodulate a block of samples
+- `audio\dsp\ampmodem_destroy`
+- `audio\dsp\ampmodem_get_delay_demod` — get delay from demodulation operation
+- `audio\dsp\ampmodem_get_delay_mod` — get delay from modulation operation
+- `audio\dsp\ampmodem_modulate` — modulate a single sample
+- `audio\dsp\ampmodem_modulate_block` — modulate block of samples
+- `audio\dsp\ampmodem_print` — print ampmodem object internals
+- `audio\dsp\ampmodem_reset` — reset ampmodem object state
+
+
+<a id="family-dsp-cpfsk"></a>
+### Continuous-phase frequency modulation
+
+- `audio\dsp\cpfskdem_copy` — Copy object including all internal objects and state
+- `audio\dsp\cpfskdem_create`
+- `audio\dsp\cpfskdem_create_gmsk` — create demodulator object for Gauss minimum-shift keying
+- `audio\dsp\cpfskdem_create_msk` — create demodulator object for minimum-shift keying
+- `audio\dsp\cpfskdem_demodulate` — demodulate array of samples, assuming perfect timing
+- `audio\dsp\cpfskdem_destroy` — Destroy demodulator object, freeing all internal memory
+- `audio\dsp\cpfskdem_get_beta` — Get demodulator's bandwidth parameter
+- `audio\dsp\cpfskdem_get_bits_per_symbol` — Get demodulator's number of bits per symbol
+- `audio\dsp\cpfskdem_get_delay` — Get demodulator's transmit delay [symbols]
+- `audio\dsp\cpfskdem_get_modulation_index` — Get demodulator's modulation index
+- `audio\dsp\cpfskdem_get_samples_per_symbol` — Get demodulator's number of samples per symbol
+- `audio\dsp\cpfskdem_get_type` — Get demodulator's filter type
+- `audio\dsp\cpfskdem_print` — Print demodulator object internals
+- `audio\dsp\cpfskdem_reset` — Reset object's internal state
+- `audio\dsp\cpfskmod_copy` — Copy object including all internal objects and state
+- `audio\dsp\cpfskmod_create` — create cpfskmod object (frequency modulator)
+- `audio\dsp\cpfskmod_create_gmsk` — create modulator object for Gauss minimum-shift keying
+- `audio\dsp\cpfskmod_create_msk` — create modulator object for minimum-shift keying
+- `audio\dsp\cpfskmod_destroy` — Destroy modulator object, freeing all allocate memory
+- `audio\dsp\cpfskmod_get_beta` — Get modulator's bandwidth parameter
+- `audio\dsp\cpfskmod_get_bits_per_symbol` — Get modulator's number of bits per symbol
+- `audio\dsp\cpfskmod_get_delay` — Get modulator's filter delay [symbols]
+- `audio\dsp\cpfskmod_get_modulation_index` — Get modulator's modulation index
+- `audio\dsp\cpfskmod_get_samples_per_symbol` — Get modulator's number of samples per symbol
+- `audio\dsp\cpfskmod_get_type` — Get modulator's filter type
+- `audio\dsp\cpfskmod_modulate` — Modulate an input symbol into a series of output samples, taking into account the current state of the modulator's internal filter
+- `audio\dsp\cpfskmod_print` — Print modulator status to stdout
+- `audio\dsp\cpfskmod_reset` — Reset internal state of modulator object
+
+
+<a id="family-dsp-freq"></a>
+### Frequency modulation
+
+- `audio\dsp\freqdem_create` — Create freqdem object (frequency demodulator)
+- `audio\dsp\freqdem_demodulate` — Demodulate complex input sample and resulting real-valued
+- `audio\dsp\freqdem_demodulate_block` — Demodulate block of samples
+- `audio\dsp\freqdem_destroy`
+- `audio\dsp\freqdem_print` — Print freqdem object internals
+- `audio\dsp\freqdem_reset` — Reset object's internal state
+- `audio\dsp\freqmod_create` — Create freqmod object with a particular modulation factor
+- `audio\dsp\freqmod_destroy` — Destroy freqmod object, freeing all internal memory
+- `audio\dsp\freqmod_modulate` — Modulate single sample, producing single output sample at complex baseband.
+- `audio\dsp\freqmod_modulate_block` — Modulate block of samples
+- `audio\dsp\freqmod_print` — Print freqmod object internals to stdout
+- `audio\dsp\freqmod_reset` — Reset object's internal state
+
+
+<a id="family-dsp-fsk"></a>
+### FSK modulation
+
+- `audio\dsp\fskdem_copy` — Copy object recursively including all internal objects and state
+- `audio\dsp\fskdem_create` — create fskdem object (frequency demodulator)
+- `audio\dsp\fskdem_demodulate` — demodulate symbol, assuming perfect symbol timing
+- `audio\dsp\fskdem_destroy`
+- `audio\dsp\fskdem_get_frequency_error` — get demodulator frequency error
+- `audio\dsp\fskdem_get_symbol_energy` — get energy for a particular symbol within a certain range
+- `audio\dsp\fskdem_print` — print fskdem object internals
+- `audio\dsp\fskdem_reset` — Reset object's internal state
+- `audio\dsp\fskframegen_assemble` — Assemble payload for FSK frame
+- `audio\dsp\fskframegen_create` — Create M-FSK frame generator
+- `audio\dsp\fskframegen_destroy` — Destroy FSK frame generator, freeing all internal memory
+- `audio\dsp\fskframegen_getframelen` — Get length of assembled frame (number of samples)
+- `audio\dsp\fskframegen_print` — Print FSK frame generator internals to stdout
+- `audio\dsp\fskframegen_reset` — Reset FSK frame generator
+- `audio\dsp\fskframegen_write_samples` — Write a block of samples to an output buffer
+- `audio\dsp\fskframesync_create` — Create M-FSK frame synchronizer
+- `audio\dsp\fskframesync_debug_disable` — Disable debugging for frame synchronizer object
+- `audio\dsp\fskframesync_debug_enable` — Enable debugging for frame synchronizer object
+- `audio\dsp\fskframesync_debug_export` — Export debugging info for frame synchronizer object to file
+- `audio\dsp\fskframesync_destroy` — Destroy frame synchronizer object, freeing all internal memory
+- `audio\dsp\fskframesync_execute` — Run frame synchronizer on single input sample
+- `audio\dsp\fskframesync_execute_block` — Run frame synchronizer on a block of samples
+- `audio\dsp\fskframesync_print` — Print frame synchronizer to stdout
+- `audio\dsp\fskframesync_reset` — Reset FSK frame synchronizer
+- `audio\dsp\fskmod_copy` — Copy object recursively including all internal objects and state
+- `audio\dsp\fskmod_create` — Create fskmod object (frequency modulator)
+- `audio\dsp\fskmod_destroy`
+- `audio\dsp\fskmod_modulate` — Modulate a single input sample to an output buffer
+- `audio\dsp\fskmod_print` — Print fskmod object internals to stdout
+- `audio\dsp\fskmod_reset` — Reset object's internal state
+
+
+<a id="family-dsp-gmsk"></a>
+### GMSK modulation
+
+- `audio\dsp\gmskdem_copy` — Copy object recursively including all internal objects and state
+- `audio\dsp\gmskdem_create`
+- `audio\dsp\gmskdem_demodulate` — demodulate symbol, assuming perfect symbol timing
+- `audio\dsp\gmskdem_destroy` — Destroy demodulator, freeing all internal memory
+- `audio\dsp\gmskdem_print` — Print demodulator object to stdout
+- `audio\dsp\gmskdem_reset` — Reset demodulator object's internal state
+- `audio\dsp\gmskdem_set_eq_bw` — Set demodulator equalization bandwidth
+- `audio\dsp\gmskframegen_assemble`
+- `audio\dsp\gmskframegen_assemble_default` — assemble default frame with a particular size payload
+- `audio\dsp\gmskframegen_create` — create default GMSK frame generator (k=2, m=3, BT=0.5)
+- `audio\dsp\gmskframegen_create_set` — create GMSK frame generator with specific parameters
+- `audio\dsp\gmskframegen_destroy`
+- `audio\dsp\gmskframegen_getframelen`
+- `audio\dsp\gmskframegen_is_assembled`
+- `audio\dsp\gmskframegen_print`
+- `audio\dsp\gmskframegen_reset`
+- `audio\dsp\gmskframegen_set_header_len`
+- `audio\dsp\gmskframegen_write` — write samples of assembled frame
+- `audio\dsp\gmskframegen_write_samples`
+- `audio\dsp\gmskframesync_create` — create GMSK frame synchronizer with default parameters (k=2, m=3, BT=0.5)
+- `audio\dsp\gmskframesync_create_set` — create GMSK frame synchronizer
+- `audio\dsp\gmskframesync_debug_disable`
+- `audio\dsp\gmskframesync_debug_enable`
+- `audio\dsp\gmskframesync_debug_print`
+- `audio\dsp\gmskframesync_destroy`
+- `audio\dsp\gmskframesync_execute`
+- `audio\dsp\gmskframesync_get_framedatastats`
+- `audio\dsp\gmskframesync_is_frame_open`
+- `audio\dsp\gmskframesync_print`
+- `audio\dsp\gmskframesync_reset`
+- `audio\dsp\gmskframesync_reset_framedatastats`
+- `audio\dsp\gmskframesync_set_header_len`
+- `audio\dsp\gmskmod_copy` — Copy object recursively including all internal objects and state
+- `audio\dsp\gmskmod_create`
+- `audio\dsp\gmskmod_destroy` — Destroy modulator, freeing all internal memory
+- `audio\dsp\gmskmod_modulate` — Modulate a single sample to an output buffer
+- `audio\dsp\gmskmod_print` — Print modulator object to stdout
+- `audio\dsp\gmskmod_reset` — Reset modulator object's internal state
+
+
+<a id="family-dsp-modem"></a>
+### Symbol modulation
+
+- `audio\dsp\liquid_modem_is_apsk`
+- `audio\dsp\liquid_modem_is_ask`
+- `audio\dsp\liquid_modem_is_dpsk`
+- `audio\dsp\liquid_modem_is_psk` — query basic modulation types
+- `audio\dsp\liquid_modem_is_qam`
+- `audio\dsp\modem_copy` — Copy object including all internal objects and state
+- `audio\dsp\modem_create` — Linear modulator/demodulator (modem) object
+- `audio\dsp\modem_create_arbitrary` — Create linear digital modem object with arbitrary constellation points defined by an external table of symbols.
+- `audio\dsp\modem_demodulate` — Demodulate input sample and provide maximum-likelihood estimate of symbol that would have generated it.
+- `audio\dsp\modem_demodulate_soft` — Demodulate input sample and provide (approximate) log-likelihood ratio (LLR, soft bits) as an output.
+- `audio\dsp\modem_destroy` — Destroy modem object, freeing all allocated memory
+- `audio\dsp\modem_get_bps` — Get number of bits per symbol (bps) of modem object
+- `audio\dsp\modem_get_demodulator_evm` — Get demodulator error vector magnitude
+- `audio\dsp\modem_get_demodulator_phase_error` — Get demodulator phase error
+- `audio\dsp\modem_get_demodulator_sample` — Get demodulator's estimated transmit sample
+- `audio\dsp\modem_get_scheme` — Get modulation scheme of modem object
+- `audio\dsp\modem_modulate` — Modulate input symbol (bits) and generate output complex sample
+- `audio\dsp\modem_print` — Print modem status to stdout
+- `audio\dsp\modem_recreate` — Recreate modulation scheme, re-allocating memory as necessary
+- `audio\dsp\modem_reset` — Reset internal state of modem object; note that this is only relevant for modulation types that retain an internal state such as LIQUID_MODEM_DPSK4 as most linear modulation types are stateless
+- `audio\dsp\modemcf_copy` — Copy object including all internal objects and state
+- `audio\dsp\modemcf_create` — Linear modulator/demodulator (modem) object
+- `audio\dsp\modemcf_create_arbitrary` — Create linear digital modem object with arbitrary constellation points defined by an external table of symbols.
+- `audio\dsp\modemcf_demodulate` — Demodulate input sample and provide maximum-likelihood estimate of symbol that would have generated it.
+- `audio\dsp\modemcf_demodulate_soft` — Demodulate input sample and provide (approximate) log-likelihood ratio (LLR, soft bits) as an output.
+- `audio\dsp\modemcf_destroy` — Destroy modem object, freeing all allocated memory
+- `audio\dsp\modemcf_get_bps` — Get number of bits per symbol (bps) of modem object
+- `audio\dsp\modemcf_get_demodulator_evm` — Get demodulator error vector magnitude
+- `audio\dsp\modemcf_get_demodulator_phase_error` — Get demodulator phase error
+- `audio\dsp\modemcf_get_demodulator_sample` — Get demodulator's estimated transmit sample
+- `audio\dsp\modemcf_get_scheme` — Get modulation scheme of modem object
+- `audio\dsp\modemcf_modulate` — Modulate input symbol (bits) and generate output complex sample
+- `audio\dsp\modemcf_print` — Print modem status to stdout
+- `audio\dsp\modemcf_recreate` — Recreate modulation scheme, re-allocating memory as necessary
+- `audio\dsp\modemcf_reset` — Reset internal state of modem object; note that this is only relevant for modulation types that retain an internal state such as LIQUID_MODEM_DPSK4 as most linear modulation types are stateless
+
+
+<a id="family-dsp-detector"></a>
+### Sequence detection and synchronization
+
+- `audio\dsp\qdetector_cccf_create_cpfsk` — create detector from sequence of CP-FSK symbols (assuming one bit/symbol)
+- `audio\dsp\qdetector_cccf_create_gmsk` — create detector from sequence of GMSK symbols
+- `audio\dsp\qdsync_cccf_create_cpfsk` — create detector with sequence of CP-FSK symbols
+
+
+<a id="family-dsp-packet"></a>
+### Packets and payload coding
+
+- `audio\dsp\qpacketmodem_configure` — Configure object with particular parameters
+- `audio\dsp\qpacketmodem_copy` — Copy object including all internal objects and state
+- `audio\dsp\qpacketmodem_create`
+- `audio\dsp\qpacketmodem_decode`
+- `audio\dsp\qpacketmodem_decode_bits` — decode packet from demodulated frame bits (soft-decision decoding)
+- `audio\dsp\qpacketmodem_decode_soft`
+- `audio\dsp\qpacketmodem_decode_soft_payload` — Decode entire packet, assuming that entire frame has been received.
+- `audio\dsp\qpacketmodem_decode_soft_sym` — decode symbol from modulated frame samples, returning flag if all symbols received
+- `audio\dsp\qpacketmodem_decode_syms` — decode packet from demodulated frame symbol indices (hard-decision decoding)
+- `audio\dsp\qpacketmodem_destroy` — Destroy object, freeing all allocated memory
+- `audio\dsp\qpacketmodem_encode` — encode and modulate packet into modulated frame samples
+- `audio\dsp\qpacketmodem_encode_syms` — encode packet into un-modulated frame symbol indices
+- `audio\dsp\qpacketmodem_get_crc` — Get data integrity check, e.g. LIQUID_CRC_32
+- `audio\dsp\qpacketmodem_get_demodulator_evm` — Get demodulator error-vector magnitude after frame was received
+- `audio\dsp\qpacketmodem_get_demodulator_phase_error` — Get demodulator phase error (instantaneous) [radians]
+- `audio\dsp\qpacketmodem_get_fec0` — Get inner forward error-correction scheme, e.g. LIQUID_GOLAY_2412
+- `audio\dsp\qpacketmodem_get_fec1` — Get outer forward error-correction scheme, e.g. LIQUID_GOLAY_2412
+- `audio\dsp\qpacketmodem_get_frame_len` — Get length of encoded frame in symbols
+- `audio\dsp\qpacketmodem_get_modscheme` — Get modulation scheme, e.g. LIQUID_MODEM_QPSK
+- `audio\dsp\qpacketmodem_get_payload_len` — Get unencoded/decoded payload length (bytes)
+- `audio\dsp\qpacketmodem_print` — Print modem status to stdout
+- `audio\dsp\qpacketmodem_reset` — Reset internal state of modem object
+
 
 [All operator groups](../operators.en.md) · [Signal processing](audio-dsp.en.md)

@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_databases_mongo_c_driver:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_databases_mongo_c_driver:
         []char: version "2.5.9"
         []char: license "Apache-2.0 plus bundled third-party notices"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "MongoDB C Driver — BSON и MongoDB"
+            []char: summary "Построение BSON-документов и клиентский API MongoDB. BSON-значения и клиентские дескрипторы имеют явных владельцев и требования инициализации."
+            []char: operation "Чтение старшей части версии библиотеки BSON."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

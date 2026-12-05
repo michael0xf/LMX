@@ -6,15 +6,19 @@ Control systems — the PID library.
 
 Group: `control`.
 
-| Library | Help | Adapters | Catalog |
+A PID controller retains state between measurements. Set its gains, sample period `T` and limits, call `PIDController_Init`, then pass the setpoint and measurement to `PIDController_Update` at each step.
+
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| PID | [Help](../../docs/core_catalog/bindings/control_extra_pid.help.lmx) | [Adapters](../../docs/core_catalog/bindings/control_extra_pid.lm3) | [Catalog](../../docs/core_catalog/catalog/control_extra_pid.lmx) |
+| PID | [Help](../../docs/core_catalog/bindings/control_extra_pid.help.lmx) | [Adapters](../../docs/core_catalog/bindings/control_extra_pid.lm3) | Discrete PID control with derivative filtering, integration limits and output clamps. |
 
 <a id="purpose-operations"></a>
 ## Feedback control
 
-- [`control\PIDController_Init`](../../docs/core_catalog/catalog/control_extra_pid.lmx#L41)
-- [`control\PIDController_Update`](../../docs/core_catalog/catalog/control_extra_pid.lmx#L42)
+`Init` clears the accumulated integral, measurement history and output. `Update` computes `setpoint − measurement`, updates the state and returns the control output.
+
+- `control\PIDController_Init`
+- `control\PIDController_Update`
 
 <a id="example-capi_939f3e869425716a"></a>
 ### Example: `control\PIDController_Update`
@@ -47,6 +51,7 @@ Conditions of this example:
 
 The example check expects: `4.0`.
 
-[Example and result check](../../docs/core_catalog/bindings/control_extra_pid.help.lmx)
+[LMX example](../../docs/core_catalog/bindings/control_extra_pid.help.lmx#L52) · [LMX test](../../docs/core_catalog/bindings/control_extra_pid.help.lmx#L69)
+
 
 [All operator groups](../operators.en.md)

@@ -6,128 +6,149 @@
 
 Группа: `number\decimal`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+Арифметика использует выбранную точность и режим округления. Обычное деление, целочисленное деление и остаток имеют разные результаты; FMA объединяет умножение и сложение с одним итоговым округлением.
+
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| decNumber | [Справка](../../docs/core_catalog/bindings/base_decnumber.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_decnumber.lm3) | [Каталог](../../docs/core_catalog/catalog/base_decnumber.lmx) |
-| mpdecimal | [Справка](../../docs/core_catalog/bindings/base_mpdecimal.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_mpdecimal.lm3) | [Каталог](../../docs/core_catalog/catalog/base_mpdecimal.lmx) |
+| decNumber | [Справка](../../docs/core_catalog/bindings/base_decnumber.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_decnumber.lm3) | Десятичная арифметика с явными контекстами точности, округления и состояния. |
+| mpdecimal | [Справка](../../docs/core_catalog/bindings/base_mpdecimal.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_mpdecimal.lm3) | Десятичная арифметика произвольной точности с явными контекстами округления и состояния. |
 
 <a id="purpose-arithmetic"></a>
 ## Арифметика
 
-- [`number\decimal\decContextZeroStatus`](../../docs/core_catalog/catalog/base_decnumber.lmx#L126)
-- [`number\decimal\decDoubleAbs`](../../docs/core_catalog/catalog/base_decnumber.lmx#L127)
-- [`number\decimal\decDoubleAdd`](../../docs/core_catalog/catalog/base_decnumber.lmx#L128)
-- [`number\decimal\decDoubleDivide`](../../docs/core_catalog/catalog/base_decnumber.lmx#L142)
-- [`number\decimal\decDoubleDivideInteger`](../../docs/core_catalog/catalog/base_decnumber.lmx#L143)
-- [`number\decimal\decDoubleFMA`](../../docs/core_catalog/catalog/base_decnumber.lmx#L144)
-- [`number\decimal\decDoubleInvert`](../../docs/core_catalog/catalog/base_decnumber.lmx#L155)
-- [`number\decimal\decDoubleMultiply`](../../docs/core_catalog/catalog/base_decnumber.lmx#L176)
-- [`number\decimal\decDoublePlus`](../../docs/core_catalog/catalog/base_decnumber.lmx#L181)
-- [`number\decimal\decDoubleRemainder`](../../docs/core_catalog/catalog/base_decnumber.lmx#L185)
-- [`number\decimal\decDoubleRemainderNear`](../../docs/core_catalog/catalog/base_decnumber.lmx#L186)
-- [`number\decimal\decDoubleSubtract`](../../docs/core_catalog/catalog/base_decnumber.lmx#L194)
-- [`number\decimal\decDoubleZero`](../../docs/core_catalog/catalog/base_decnumber.lmx#L209)
-- [`number\decimal\decNumberAbs`](../../docs/core_catalog/catalog/base_decnumber.lmx#L210)
-- [`number\decimal\decNumberAdd`](../../docs/core_catalog/catalog/base_decnumber.lmx#L211)
-- [`number\decimal\decNumberDivide`](../../docs/core_catalog/catalog/base_decnumber.lmx#L223)
-- [`number\decimal\decNumberDivideInteger`](../../docs/core_catalog/catalog/base_decnumber.lmx#L224)
-- [`number\decimal\decNumberFMA`](../../docs/core_catalog/catalog/base_decnumber.lmx#L226)
-- [`number\decimal\decNumberInvert`](../../docs/core_catalog/catalog/base_decnumber.lmx#L231)
-- [`number\decimal\decNumberMultiply`](../../docs/core_catalog/catalog/base_decnumber.lmx#L251)
-- [`number\decimal\decNumberPlus`](../../docs/core_catalog/catalog/base_decnumber.lmx#L257)
-- [`number\decimal\decNumberRemainder`](../../docs/core_catalog/catalog/base_decnumber.lmx#L262)
-- [`number\decimal\decNumberRemainderNear`](../../docs/core_catalog/catalog/base_decnumber.lmx#L263)
-- [`number\decimal\decNumberSubtract`](../../docs/core_catalog/catalog/base_decnumber.lmx#L271)
-- [`number\decimal\decNumberZero`](../../docs/core_catalog/catalog/base_decnumber.lmx#L281)
-- [`number\decimal\decQuadAbs`](../../docs/core_catalog/catalog/base_decnumber.lmx#L284)
-- [`number\decimal\decQuadAdd`](../../docs/core_catalog/catalog/base_decnumber.lmx#L285)
-- [`number\decimal\decQuadDivide`](../../docs/core_catalog/catalog/base_decnumber.lmx#L299)
-- [`number\decimal\decQuadDivideInteger`](../../docs/core_catalog/catalog/base_decnumber.lmx#L300)
-- [`number\decimal\decQuadFMA`](../../docs/core_catalog/catalog/base_decnumber.lmx#L301)
-- [`number\decimal\decQuadInvert`](../../docs/core_catalog/catalog/base_decnumber.lmx#L311)
-- [`number\decimal\decQuadMultiply`](../../docs/core_catalog/catalog/base_decnumber.lmx#L332)
-- [`number\decimal\decQuadPlus`](../../docs/core_catalog/catalog/base_decnumber.lmx#L337)
-- [`number\decimal\decQuadRemainder`](../../docs/core_catalog/catalog/base_decnumber.lmx#L341)
-- [`number\decimal\decQuadRemainderNear`](../../docs/core_catalog/catalog/base_decnumber.lmx#L342)
-- [`number\decimal\decQuadSubtract`](../../docs/core_catalog/catalog/base_decnumber.lmx#L350)
-- [`number\decimal\decQuadZero`](../../docs/core_catalog/catalog/base_decnumber.lmx#L364)
-- [`number\decimal\decSingleZero`](../../docs/core_catalog/catalog/base_decnumber.lmx#L385)
-- [`number\decimal\mpd_abs`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L57)
-- [`number\decimal\mpd_abs_uint`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L58)
-- [`number\decimal\mpd_add`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L59)
-- [`number\decimal\mpd_add_i32`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L60)
-- [`number\decimal\mpd_add_i64`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L61)
-- [`number\decimal\mpd_add_ssize`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L62)
-- [`number\decimal\mpd_add_u32`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L63)
-- [`number\decimal\mpd_add_u64`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L64)
-- [`number\decimal\mpd_add_uint`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L65)
-- [`number\decimal\mpd_addstatus_raise`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L66)
-- [`number\decimal\mpd_arith_sign`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L70)
-- [`number\decimal\mpd_div`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L98)
-- [`number\decimal\mpd_div_i32`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L99)
-- [`number\decimal\mpd_div_i64`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L100)
-- [`number\decimal\mpd_div_ssize`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L101)
-- [`number\decimal\mpd_div_u32`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L102)
-- [`number\decimal\mpd_div_u64`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L103)
-- [`number\decimal\mpd_div_uint`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L104)
-- [`number\decimal\mpd_divint`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L105)
-- [`number\decimal\mpd_divmod`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L106)
-- [`number\decimal\mpd_fma`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L117)
-- [`number\decimal\mpd_invert`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L140)
-- [`number\decimal\mpd_mul`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L184)
-- [`number\decimal\mpd_mul_i32`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L185)
-- [`number\decimal\mpd_mul_i64`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L186)
-- [`number\decimal\mpd_mul_ssize`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L187)
-- [`number\decimal\mpd_mul_u32`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L188)
-- [`number\decimal\mpd_mul_u64`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L189)
-- [`number\decimal\mpd_mul_uint`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L190)
-- [`number\decimal\mpd_plus`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L197)
-- [`number\decimal\mpd_qabs`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L201)
-- [`number\decimal\mpd_qabs_uint`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L202)
-- [`number\decimal\mpd_qadd`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L203)
-- [`number\decimal\mpd_qadd_i32`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L204)
-- [`number\decimal\mpd_qadd_i64`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L205)
-- [`number\decimal\mpd_qadd_ssize`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L206)
-- [`number\decimal\mpd_qadd_u32`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L207)
-- [`number\decimal\mpd_qadd_u64`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L208)
-- [`number\decimal\mpd_qadd_uint`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L209)
-- [`number\decimal\mpd_qdiv`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L222)
-- [`number\decimal\mpd_qdiv_i32`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L223)
-- [`number\decimal\mpd_qdiv_i64`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L224)
-- [`number\decimal\mpd_qdiv_ssize`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L225)
-- [`number\decimal\mpd_qdiv_u32`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L226)
-- [`number\decimal\mpd_qdiv_u64`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L227)
-- [`number\decimal\mpd_qdiv_uint`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L228)
-- [`number\decimal\mpd_qdivint`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L229)
-- [`number\decimal\mpd_qdivmod`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L230)
-- [`number\decimal\mpd_qfma`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L236)
-- [`number\decimal\mpd_qmul`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L259)
-- [`number\decimal\mpd_qmul_i32`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L260)
-- [`number\decimal\mpd_qmul_i64`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L261)
-- [`number\decimal\mpd_qmul_ssize`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L262)
-- [`number\decimal\mpd_qmul_u32`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L263)
-- [`number\decimal\mpd_qmul_u64`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L264)
-- [`number\decimal\mpd_qmul_uint`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L265)
-- [`number\decimal\mpd_qplus`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L273)
-- [`number\decimal\mpd_qrem`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L278)
-- [`number\decimal\mpd_qrem_near`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L279)
-- [`number\decimal\mpd_qsub`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L318)
-- [`number\decimal\mpd_qsub_i32`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L319)
-- [`number\decimal\mpd_qsub_i64`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L320)
-- [`number\decimal\mpd_qsub_ssize`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L321)
-- [`number\decimal\mpd_qsub_u32`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L322)
-- [`number\decimal\mpd_qsub_u64`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L323)
-- [`number\decimal\mpd_qsub_uint`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L324)
-- [`number\decimal\mpd_rem`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L332)
-- [`number\decimal\mpd_rem_near`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L333)
-- [`number\decimal\mpd_sub`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L382)
-- [`number\decimal\mpd_sub_i32`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L383)
-- [`number\decimal\mpd_sub_i64`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L384)
-- [`number\decimal\mpd_sub_ssize`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L385)
-- [`number\decimal\mpd_sub_u32`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L386)
-- [`number\decimal\mpd_sub_u64`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L387)
-- [`number\decimal\mpd_sub_uint`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L388)
-- [`number\decimal\mpd_uint_zero`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L396)
-- [`number\decimal\mpd_zerocoeff`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L401)
+
+<a id="family-decimal64"></a>
+### Формат decimal64
+
+- `number\decimal\decDoubleAbs`
+- `number\decimal\decDoubleAdd`
+- `number\decimal\decDoubleDivide`
+- `number\decimal\decDoubleDivideInteger`
+- `number\decimal\decDoubleFMA`
+- `number\decimal\decDoubleInvert`
+- `number\decimal\decDoubleMultiply`
+- `number\decimal\decDoublePlus`
+- `number\decimal\decDoubleRemainder`
+- `number\decimal\decDoubleRemainderNear`
+- `number\decimal\decDoubleSubtract`
+- `number\decimal\decDoubleZero`
+
+
+<a id="family-precision"></a>
+### Управляемая точность
+
+- `number\decimal\decNumberAbs`
+- `number\decimal\decNumberAdd`
+- `number\decimal\decNumberDivide`
+- `number\decimal\decNumberDivideInteger`
+- `number\decimal\decNumberFMA`
+- `number\decimal\decNumberInvert`
+- `number\decimal\decNumberMultiply`
+- `number\decimal\decNumberPlus`
+- `number\decimal\decNumberRemainder`
+- `number\decimal\decNumberRemainderNear`
+- `number\decimal\decNumberSubtract`
+- `number\decimal\decNumberZero`
+- `number\decimal\mpd_abs`
+- `number\decimal\mpd_abs_uint`
+- `number\decimal\mpd_add`
+- `number\decimal\mpd_add_i32`
+- `number\decimal\mpd_add_i64`
+- `number\decimal\mpd_add_ssize`
+- `number\decimal\mpd_add_u32`
+- `number\decimal\mpd_add_u64`
+- `number\decimal\mpd_add_uint`
+- `number\decimal\mpd_addstatus_raise`
+- `number\decimal\mpd_arith_sign`
+- `number\decimal\mpd_div`
+- `number\decimal\mpd_div_i32`
+- `number\decimal\mpd_div_i64`
+- `number\decimal\mpd_div_ssize`
+- `number\decimal\mpd_div_u32`
+- `number\decimal\mpd_div_u64`
+- `number\decimal\mpd_div_uint`
+- `number\decimal\mpd_divint`
+- `number\decimal\mpd_divmod`
+- `number\decimal\mpd_fma`
+- `number\decimal\mpd_invert`
+- `number\decimal\mpd_mul`
+- `number\decimal\mpd_mul_i32`
+- `number\decimal\mpd_mul_i64`
+- `number\decimal\mpd_mul_ssize`
+- `number\decimal\mpd_mul_u32`
+- `number\decimal\mpd_mul_u64`
+- `number\decimal\mpd_mul_uint`
+- `number\decimal\mpd_plus`
+- `number\decimal\mpd_qabs`
+- `number\decimal\mpd_qabs_uint`
+- `number\decimal\mpd_qadd`
+- `number\decimal\mpd_qadd_i32`
+- `number\decimal\mpd_qadd_i64`
+- `number\decimal\mpd_qadd_ssize`
+- `number\decimal\mpd_qadd_u32`
+- `number\decimal\mpd_qadd_u64`
+- `number\decimal\mpd_qadd_uint`
+- `number\decimal\mpd_qdiv`
+- `number\decimal\mpd_qdiv_i32`
+- `number\decimal\mpd_qdiv_i64`
+- `number\decimal\mpd_qdiv_ssize`
+- `number\decimal\mpd_qdiv_u32`
+- `number\decimal\mpd_qdiv_u64`
+- `number\decimal\mpd_qdiv_uint`
+- `number\decimal\mpd_qdivint`
+- `number\decimal\mpd_qdivmod`
+- `number\decimal\mpd_qfma`
+- `number\decimal\mpd_qmul`
+- `number\decimal\mpd_qmul_i32`
+- `number\decimal\mpd_qmul_i64`
+- `number\decimal\mpd_qmul_ssize`
+- `number\decimal\mpd_qmul_u32`
+- `number\decimal\mpd_qmul_u64`
+- `number\decimal\mpd_qmul_uint`
+- `number\decimal\mpd_qplus`
+- `number\decimal\mpd_qrem`
+- `number\decimal\mpd_qrem_near`
+- `number\decimal\mpd_qsub`
+- `number\decimal\mpd_qsub_i32`
+- `number\decimal\mpd_qsub_i64`
+- `number\decimal\mpd_qsub_ssize`
+- `number\decimal\mpd_qsub_u32`
+- `number\decimal\mpd_qsub_u64`
+- `number\decimal\mpd_qsub_uint`
+- `number\decimal\mpd_rem`
+- `number\decimal\mpd_rem_near`
+- `number\decimal\mpd_sub`
+- `number\decimal\mpd_sub_i32`
+- `number\decimal\mpd_sub_i64`
+- `number\decimal\mpd_sub_ssize`
+- `number\decimal\mpd_sub_u32`
+- `number\decimal\mpd_sub_u64`
+- `number\decimal\mpd_sub_uint`
+- `number\decimal\mpd_uint_zero`
+- `number\decimal\mpd_zerocoeff`
+
+
+<a id="family-decimal128"></a>
+### Формат decimal128
+
+- `number\decimal\decQuadAbs`
+- `number\decimal\decQuadAdd`
+- `number\decimal\decQuadDivide`
+- `number\decimal\decQuadDivideInteger`
+- `number\decimal\decQuadFMA`
+- `number\decimal\decQuadInvert`
+- `number\decimal\decQuadMultiply`
+- `number\decimal\decQuadPlus`
+- `number\decimal\decQuadRemainder`
+- `number\decimal\decQuadRemainderNear`
+- `number\decimal\decQuadSubtract`
+- `number\decimal\decQuadZero`
+
+
+<a id="family-decimal32"></a>
+### Формат decimal32
+
+- `number\decimal\decSingleZero`
+
 
 [Все группы операторов](../operators.ru.md) · [Десятичная арифметика](number-decimal.ru.md)

@@ -6,10 +6,10 @@ Sprites — the cute_aseprite and cute_spritebatch libraries.
 
 Group: `image\sprite`.
 
-| Library | Help | Adapters | Catalog |
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| cute_aseprite | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.lm3) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_cute_aseprite.lmx) |
-| cute_spritebatch | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_cute_spritebatch.lmx) |
+| cute_aseprite | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.lm3) | Load Aseprite animation documents into an owned ase_t containing frames, layers and pixel data. |
+| cute_spritebatch | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3) | Texture atlas bookkeeping and sprite batching through host-supplied texture and submission callbacks. |
 
 ## Contents
 
@@ -19,26 +19,30 @@ Group: `image\sprite`.
 <a id="purpose-packing"></a>
 ## Rectangle packing
 
-- [`image\sprite\spritebatch_register_premade_atlas`](../../docs/core_catalog/catalog/bundles_extra_cute_spritebatch.lmx#L110)
+An atlas packs several images into one texture. Register a premade atlas when available; each fragment’s coordinates are then used to build sprite batches.
+
+- `image\sprite\spritebatch_register_premade_atlas`
 
 <a id="purpose-sprites"></a>
 ## Sprites and animation
 
-- [`image\sprite\cute_aseprite_free`](../../docs/core_catalog/catalog/bundles_extra_cute_aseprite.lmx#L51)
-- [`image\sprite\cute_aseprite_load_from_file`](../../docs/core_catalog/catalog/bundles_extra_cute_aseprite.lmx#L52)
-- [`image\sprite\cute_aseprite_load_from_memory`](../../docs/core_catalog/catalog/bundles_extra_cute_aseprite.lmx#L53)
-- [`image\sprite\spritebatch_clear`](../../docs/core_catalog/catalog/bundles_extra_cute_spritebatch.lmx#L63)
-- [`image\sprite\spritebatch_defrag`](../../docs/core_catalog/catalog/bundles_extra_cute_spritebatch.lmx#L64)
-- [`image\sprite\spritebatch_fetch`](../../docs/core_catalog/catalog/bundles_extra_cute_spritebatch.lmx#L65)
-- [`image\sprite\spritebatch_flush`](../../docs/core_catalog/catalog/bundles_extra_cute_spritebatch.lmx#L66)
-- [`image\sprite\spritebatch_init`](../../docs/core_catalog/catalog/bundles_extra_cute_spritebatch.lmx#L67)
-- [`image\sprite\spritebatch_invalidate`](../../docs/core_catalog/catalog/bundles_extra_cute_spritebatch.lmx#L92)
-- [`image\sprite\spritebatch_prefetch`](../../docs/core_catalog/catalog/bundles_extra_cute_spritebatch.lmx#L108)
-- [`image\sprite\spritebatch_push`](../../docs/core_catalog/catalog/bundles_extra_cute_spritebatch.lmx#L109)
-- [`image\sprite\spritebatch_reset_function_ptrs`](../../docs/core_catalog/catalog/bundles_extra_cute_spritebatch.lmx#L111)
-- [`image\sprite\spritebatch_set_default_config`](../../docs/core_catalog/catalog/bundles_extra_cute_spritebatch.lmx#L112)
-- [`image\sprite\spritebatch_term`](../../docs/core_catalog/catalog/bundles_extra_cute_spritebatch.lmx#L114)
-- [`image\sprite\spritebatch_tick`](../../docs/core_catalog/catalog/bundles_extra_cute_spritebatch.lmx#L115)
+Sprites are queued, then flush submits the assembled batches for drawing. Aseprite data describes source-animation frames and layers; their lifetime follows the loaded document.
+
+- `image\sprite\cute_aseprite_free`
+- `image\sprite\cute_aseprite_load_from_file`
+- `image\sprite\cute_aseprite_load_from_memory`
+- `image\sprite\spritebatch_clear`
+- `image\sprite\spritebatch_defrag`
+- `image\sprite\spritebatch_fetch`
+- `image\sprite\spritebatch_flush`
+- `image\sprite\spritebatch_init`
+- `image\sprite\spritebatch_invalidate`
+- `image\sprite\spritebatch_prefetch`
+- `image\sprite\spritebatch_push`
+- `image\sprite\spritebatch_reset_function_ptrs`
+- `image\sprite\spritebatch_set_default_config`
+- `image\sprite\spritebatch_term`
+- `image\sprite\spritebatch_tick`
 
 <a id="example-capi_b2567857a78fadec"></a>
 ### Example: `image\sprite\cute_aseprite_load_from_file`
@@ -70,7 +74,7 @@ Conditions of this example:
 
 The example check expects: `1`.
 
-[Example and result check](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lmx)
+[LMX example](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lmx#L53) · [LMX test](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.help.lmx#L75)
 
 <a id="example-capi_edf027e54d5ea7ce"></a>
 ### Example: `image\sprite\spritebatch_flush`
@@ -101,6 +105,6 @@ Conditions of this example:
 
 The example check expects: `0`.
 
-[Example and result check](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lmx)
+[LMX example](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lmx#L49) · [LMX test](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.help.lmx#L71)
 
 [All operator groups](../operators.en.md)

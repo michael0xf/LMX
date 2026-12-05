@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_media_nestegg:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_media_nestegg:
         []char: version "767aab25013acefbdcc6d68a2a7a2c9081303e3f"
         []char: license "ISC"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Распознавание заголовка WebM"
+            []char: summary "Демультиплексирование WebM/Matroska и проверка заголовков контейнера без сетевого соединения."
+            []char: operation "Четыре нулевых байта не являются началом EBML-заголовка WebM."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

@@ -6,95 +6,62 @@
 
 Группа: `audio`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+Генераторы волн и шума создают PCM по параметрам сигнала. SoundFont-синтезатор дополнительно использует банк инструментов и события нот: выбор программы, начало ноты, изменение параметров и завершение ноты предшествуют получению блока звука.
+
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| TinySoundFont | [Справка](../../docs/core_catalog/bindings/media_TinySoundFont.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/media_TinySoundFont.lm3) | [Каталог](../../docs/core_catalog/catalog/media_TinySoundFont.lmx) |
-| miniaudio | [Справка](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/media_miniaudio.lm3) | [Каталог](../../docs/core_catalog/catalog/media_miniaudio.lmx) |
+| TinySoundFont | [Справка](../../docs/core_catalog/bindings/media_TinySoundFont.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/media_TinySoundFont.lm3) | TinySoundFont синтезирует звук SoundFont; сопутствующий TinyMidiLoader разбирает MIDI-сообщения из памяти или потоков. |
+| miniaudio | [Справка](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/media_miniaudio.lm3) | Создание аудиоустройств и обработка PCM с явным владением. |
 
 <a id="purpose-synthesis"></a>
 ## Синтез и музыкальные инструменты
 
-- [`audio\ma_noise_config_init`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3082)
-- [`audio\ma_noise_get_heap_size`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3087)
-- [`audio\ma_noise_init`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3088)
-- [`audio\ma_noise_init_preallocated`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3089)
-- [`audio\ma_noise_read_pcm_frames`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3090)
-- [`audio\ma_noise_set_amplitude`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3097)
-- [`audio\ma_noise_set_seed`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3098)
-- [`audio\ma_noise_set_type`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3099)
-- [`audio\ma_noise_uninit`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3100)
-- [`audio\ma_pulsewave_config_init`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3415)
-- [`audio\ma_pulsewave_init`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3416)
-- [`audio\ma_pulsewave_read_pcm_frames`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3417)
-- [`audio\ma_pulsewave_seek_to_pcm_frame`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3418)
-- [`audio\ma_pulsewave_set_amplitude`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3419)
-- [`audio\ma_pulsewave_set_duty_cycle`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3420)
-- [`audio\ma_pulsewave_set_frequency`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3421)
-- [`audio\ma_pulsewave_set_sample_rate`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3422)
-- [`audio\ma_pulsewave_uninit`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3423)
-- [`audio\ma_waveform_config_init`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L4090)
-- [`audio\ma_waveform_init`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L4091)
-- [`audio\ma_waveform_read_pcm_frames`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L4092)
-- [`audio\ma_waveform_seek_to_pcm_frame`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L4099)
-- [`audio\ma_waveform_set_amplitude`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L4100)
-- [`audio\ma_waveform_set_frequency`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L4101)
-- [`audio\ma_waveform_set_sample_rate`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L4102)
-- [`audio\ma_waveform_set_type`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L4103)
-- [`audio\ma_waveform_uninit`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L4110)
-- [`audio\tml_free`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L61)
-- [`audio\tml_get_info`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L62)
-- [`audio\tml_get_tempo_value`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L63)
-- [`audio\tml_load`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L64)
-- [`audio\tml_load_filename`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L65)
-- [`audio\tml_load_memory`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L66)
-- [`audio\tml_load_tsf_stream`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L67)
-- [`audio\tsf_active_voice_count`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L73)
-- [`audio\tsf_bank_get_presetname`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L74)
-- [`audio\tsf_bank_note_off`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L75)
-- [`audio\tsf_bank_note_on`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L76)
-- [`audio\tsf_channel_get_pan`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L79)
-- [`audio\tsf_channel_get_pitchrange`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L80)
-- [`audio\tsf_channel_get_pitchwheel`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L81)
-- [`audio\tsf_channel_get_preset_bank`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L82)
-- [`audio\tsf_channel_get_preset_index`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L83)
-- [`audio\tsf_channel_get_preset_number`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L84)
-- [`audio\tsf_channel_get_tuning`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L85)
-- [`audio\tsf_channel_get_volume`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L86)
-- [`audio\tsf_channel_midi_control`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L88)
-- [`audio\tsf_channel_note_off`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L89)
-- [`audio\tsf_channel_note_off_all`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L90)
-- [`audio\tsf_channel_note_on`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L91)
-- [`audio\tsf_channel_set_bank`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L92)
-- [`audio\tsf_channel_set_bank_preset`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L93)
-- [`audio\tsf_channel_set_pan`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L94)
-- [`audio\tsf_channel_set_pitchrange`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L95)
-- [`audio\tsf_channel_set_pitchwheel`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L96)
-- [`audio\tsf_channel_set_presetindex`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L97)
-- [`audio\tsf_channel_set_presetnumber`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L98)
-- [`audio\tsf_channel_set_sustain`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L99)
-- [`audio\tsf_channel_set_tuning`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L100)
-- [`audio\tsf_channel_set_volume`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L101)
-- [`audio\tsf_channel_sounds_off_all`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L103)
-- [`audio\tsf_close`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L104)
-- [`audio\tsf_copy`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L105)
-- [`audio\tsf_get_presetcount`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L110)
-- [`audio\tsf_get_presetindex`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L111)
-- [`audio\tsf_get_presetname`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L112)
-- [`audio\tsf_load`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L122)
-- [`audio\tsf_load_filename`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L123)
-- [`audio\tsf_load_memory`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L124)
-- [`audio\tsf_note_off`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L127)
-- [`audio\tsf_note_off_all`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L128)
-- [`audio\tsf_note_on`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L129)
-- [`audio\tsf_render_float`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L133)
-- [`audio\tsf_render_short`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L134)
-- [`audio\tsf_reset`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L135)
-- [`audio\tsf_set_max_voices`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L137)
-- [`audio\tsf_set_output`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L138)
-- [`audio\tsf_set_volume`](../../docs/core_catalog/catalog/media_TinySoundFont.lmx#L139)
+
+<a id="family-audio-waveform"></a>
+### Волны и шум
+
+- `audio\ma_noise_config_init`
+- `audio\ma_noise_get_heap_size`
+- `audio\ma_noise_init`
+- `audio\ma_noise_init_preallocated`
+- `audio\ma_noise_read_pcm_frames`
+- `audio\ma_noise_set_amplitude`
+- `audio\ma_noise_set_seed`
+- `audio\ma_noise_set_type`
+- `audio\ma_noise_uninit`
+- `audio\ma_pulsewave_config_init`
+- `audio\ma_pulsewave_init`
+- `audio\ma_pulsewave_read_pcm_frames`
+- `audio\ma_pulsewave_seek_to_pcm_frame`
+- `audio\ma_pulsewave_set_amplitude`
+- `audio\ma_pulsewave_set_duty_cycle`
+- `audio\ma_pulsewave_set_frequency`
+- `audio\ma_pulsewave_set_sample_rate`
+- `audio\ma_pulsewave_uninit`
+- `audio\ma_waveform_config_init`
+- `audio\ma_waveform_init`
+- `audio\ma_waveform_read_pcm_frames`
+- `audio\ma_waveform_seek_to_pcm_frame`
+- `audio\ma_waveform_set_amplitude`
+- `audio\ma_waveform_set_frequency`
+- `audio\ma_waveform_set_sample_rate`
+- `audio\ma_waveform_set_type`
+- `audio\ma_waveform_uninit`
+
+
+<a id="family-audio-midi"></a>
+### Сообщения MIDI
+
+- `audio\tml_free`
+- `audio\tml_get_info`
+- `audio\tml_get_tempo_value`
+- `audio\tml_load`
+- `audio\tml_load_filename`
+- `audio\tml_load_memory`
+- `audio\tml_load_tsf_stream`
 
 <a id="example-capi_8f224458342e90f4"></a>
-### Пример: `audio\tml_load_memory`
+#### Пример: `audio\tml_load_memory`
 
 Отклонение 14 нулевых байтов как неверного заголовка MThd.
 
@@ -123,6 +90,56 @@ Examples:
 
 В проверке примера ожидается: `1`.
 
-[Пример и проверка результата](../../docs/core_catalog/bindings/media_TinySoundFont.help.lmx)
+[Пример на LMX](../../docs/core_catalog/bindings/media_TinySoundFont.help.lmx#L53) · [Тест на LMX](../../docs/core_catalog/bindings/media_TinySoundFont.help.lmx#L75)
+
+
+<a id="family-audio-soundfont"></a>
+### Инструменты SoundFont
+
+- `audio\tsf_active_voice_count`
+- `audio\tsf_bank_get_presetname`
+- `audio\tsf_bank_note_off`
+- `audio\tsf_bank_note_on`
+- `audio\tsf_channel_get_pan`
+- `audio\tsf_channel_get_pitchrange`
+- `audio\tsf_channel_get_pitchwheel`
+- `audio\tsf_channel_get_preset_bank`
+- `audio\tsf_channel_get_preset_index`
+- `audio\tsf_channel_get_preset_number`
+- `audio\tsf_channel_get_tuning`
+- `audio\tsf_channel_get_volume`
+- `audio\tsf_channel_midi_control`
+- `audio\tsf_channel_note_off`
+- `audio\tsf_channel_note_off_all`
+- `audio\tsf_channel_note_on`
+- `audio\tsf_channel_set_bank`
+- `audio\tsf_channel_set_bank_preset`
+- `audio\tsf_channel_set_pan`
+- `audio\tsf_channel_set_pitchrange`
+- `audio\tsf_channel_set_pitchwheel`
+- `audio\tsf_channel_set_presetindex`
+- `audio\tsf_channel_set_presetnumber`
+- `audio\tsf_channel_set_sustain`
+- `audio\tsf_channel_set_tuning`
+- `audio\tsf_channel_set_volume`
+- `audio\tsf_channel_sounds_off_all`
+- `audio\tsf_close`
+- `audio\tsf_copy`
+- `audio\tsf_get_presetcount`
+- `audio\tsf_get_presetindex`
+- `audio\tsf_get_presetname`
+- `audio\tsf_load`
+- `audio\tsf_load_filename`
+- `audio\tsf_load_memory`
+- `audio\tsf_note_off`
+- `audio\tsf_note_off_all`
+- `audio\tsf_note_on`
+- `audio\tsf_render_float`
+- `audio\tsf_render_short`
+- `audio\tsf_reset`
+- `audio\tsf_set_max_voices`
+- `audio\tsf_set_output`
+- `audio\tsf_set_volume`
+
 
 [Все группы операторов](../operators.ru.md) · [Звук](audio.ru.md)

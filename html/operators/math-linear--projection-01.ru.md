@@ -6,314 +6,341 @@
 
 Группа: `math\linear`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+Матрица вида задаёт положение камеры, матрица проекции — преобразование её пространства в clip space. Суффиксы `lh` и `rh` выбирают левую и правую системы координат; `zo` и `no` — диапазон глубины `[0, 1]` или `[-1, 1]`.
+
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| cglm | [Справка](../../docs/core_catalog/bindings/extras_cglm.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/extras_cglm.lm3) | [Каталог](../../docs/core_catalog/catalog/extras_cglm.lmx) |
+| cglm | [Справка](../../docs/core_catalog/bindings/extras_cglm.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/extras_cglm.lm3) | Векторы, матрицы, кватернионы и преобразования для графики. |
 
 <a id="purpose-projection"></a>
 ## Камеры и проекции
 
 Матрицы вида и проекции, преобразование между экранными и пространственными координатами.
 
-- [`math\linear\glm_aabb_frustum`](../../docs/core_catalog/catalog/extras_cglm.lmx#L326) — Проверить пересечение AABB с плоскостями усечённой пирамиды видимости.
-- [`math\linear\glm_frustum`](../../docs/core_catalog/catalog/extras_cglm.lmx#L411) — Построить матрицу перспективной проекции.
-- [`math\linear\glm_frustum_box`](../../docs/core_catalog/catalog/extras_cglm.lmx#L412) — Найти ограничивающий параллелепипед объёма видимости относительно заданной матрицы, например матрицы вида.
-- [`math\linear\glm_frustum_center`](../../docs/core_catalog/catalog/extras_cglm.lmx#L413) — Найти центр объёма видимости.
-- [`math\linear\glm_frustum_corners`](../../docs/core_catalog/catalog/extras_cglm.lmx#L414) — Извлечь углы объёма видимости по координатам пространства отсечения.
-- [`math\linear\glm_frustum_corners_at`](../../docs/core_catalog/catalog/extras_cglm.lmx#L415) — Найти углы плоскости между ближней и дальней плоскостями, параллельной им.
-- [`math\linear\glm_frustum_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L416) — Построить матрицу перспективной проекции: левая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_frustum_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L417) — Построить матрицу перспективной проекции: левая система координат, пространство отсечения [0, 1].
-- [`math\linear\glm_frustum_planes`](../../docs/core_catalog/catalog/extras_cglm.lmx#L418) — Извлечь плоскости объёма видимости.
-- [`math\linear\glm_frustum_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L419) — Построить матрицу перспективной проекции: правая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_frustum_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L420) — Построить матрицу перспективной проекции: правая система координат, пространство отсечения [0, 1].
-- [`math\linear\glm_look`](../../docs/core_catalog/catalog/extras_cglm.lmx#L549) — Построить матрицу вида.
-- [`math\linear\glm_look_anyup`](../../docs/core_catalog/catalog/extras_cglm.lmx#L550) — Построить матрицу вида.
-- [`math\linear\glm_look_anyup_lh`](../../docs/core_catalog/catalog/extras_cglm.lmx#L551) — Построить матрицу вида в левой системе координат.
-- [`math\linear\glm_look_anyup_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L552) — Построить матрицу вида в левой системе координат.
-- [`math\linear\glm_look_anyup_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L553) — Построить матрицу вида в левой системе координат.
-- [`math\linear\glm_look_anyup_rh`](../../docs/core_catalog/catalog/extras_cglm.lmx#L554) — Построить матрицу вида в правой системе координат.
-- [`math\linear\glm_look_anyup_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L555) — Построить матрицу вида в правой системе координат.
-- [`math\linear\glm_look_anyup_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L556) — Построить матрицу вида в правой системе координат.
-- [`math\linear\glm_look_lh`](../../docs/core_catalog/catalog/extras_cglm.lmx#L557) — Построить матрицу вида в левой системе координат.
-- [`math\linear\glm_look_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L558) — Построить матрицу вида в левой системе координат.
-- [`math\linear\glm_look_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L559) — Построить матрицу вида в левой системе координат.
-- [`math\linear\glm_look_rh`](../../docs/core_catalog/catalog/extras_cglm.lmx#L560) — Построить матрицу вида в правой системе координат.
-- [`math\linear\glm_look_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L561) — Построить матрицу вида в правой системе координат.
-- [`math\linear\glm_look_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L562) — Построить матрицу вида в правой системе координат.
-- [`math\linear\glm_lookat`](../../docs/core_catalog/catalog/extras_cglm.lmx#L563) — Построить матрицу вида.
-- [`math\linear\glm_lookat_lh`](../../docs/core_catalog/catalog/extras_cglm.lmx#L564) — Построить матрицу вида в левой системе координат.
-- [`math\linear\glm_lookat_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L565) — Построить матрицу вида в левой системе координат.
-- [`math\linear\glm_lookat_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L566) — Построить матрицу вида в левой системе координат.
-- [`math\linear\glm_lookat_rh`](../../docs/core_catalog/catalog/extras_cglm.lmx#L567) — Построить матрицу вида в правой системе координат.
-- [`math\linear\glm_lookat_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L568) — Построить матрицу вида в правой системе координат.
-- [`math\linear\glm_lookat_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L569) — Построить матрицу вида в правой системе координат.
-- [`math\linear\glm_ortho`](../../docs/core_catalog/catalog/extras_cglm.lmx#L733) — Построить матрицу ортографической проекции.
-- [`math\linear\glm_ortho_aabb`](../../docs/core_catalog/catalog/extras_cglm.lmx#L734) — Построить матрицу ортографической проекции по ограничивающему параллелепипеду.
-- [`math\linear\glm_ortho_aabb_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L735) — Построить матрицу ортографической проекции по ограничивающему параллелепипеду: левая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_ortho_aabb_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L736) — Построить матрицу ортографической проекции по ограничивающему параллелепипеду: левая система координат, пространство отсечения [0, 1].
-- [`math\linear\glm_ortho_aabb_p`](../../docs/core_catalog/catalog/extras_cglm.lmx#L737) — Построить матрицу ортографической проекции по ограничивающему параллелепипеду.
-- [`math\linear\glm_ortho_aabb_p_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L738) — Построить матрицу ортографической проекции по ограничивающему параллелепипеду: левая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_ortho_aabb_p_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L739) — Построить матрицу ортографической проекции по ограничивающему параллелепипеду: левая система координат, пространство отсечения [0, 1].
-- [`math\linear\glm_ortho_aabb_p_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L740) — Построить матрицу ортографической проекции по ограничивающему параллелепипеду: правая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_ortho_aabb_p_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L741) — Построить матрицу ортографической проекции по ограничивающему параллелепипеду: правая система координат, глубина пространства отсечения от 0 до 1.
-- [`math\linear\glm_ortho_aabb_pz`](../../docs/core_catalog/catalog/extras_cglm.lmx#L742) — Построить матрицу ортографической проекции по ограничивающему параллелепипеду.
-- [`math\linear\glm_ortho_aabb_pz_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L743) — Построить матрицу ортографической проекции по ограничивающему параллелепипеду: левая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_ortho_aabb_pz_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L744) — Построить матрицу ортографической проекции по ограничивающему параллелепипеду: левая система координат, пространство отсечения [0, 1].
-- [`math\linear\glm_ortho_aabb_pz_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L745) — Построить матрицу ортографической проекции по ограничивающему параллелепипеду: правая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_ortho_aabb_pz_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L746) — Построить матрицу ортографической проекции по ограничивающему параллелепипеду: правая система координат, глубина пространства отсечения от 0 до 1.
-- [`math\linear\glm_ortho_aabb_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L747) — Построить матрицу ортографической проекции по ограничивающему параллелепипеду: правая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_ortho_aabb_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L748) — Построить матрицу ортографической проекции по ограничивающему параллелепипеду: правая система координат, глубина пространства отсечения от 0 до 1.
-- [`math\linear\glm_ortho_default`](../../docs/core_catalog/catalog/extras_cglm.lmx#L749) — Построить единичную матрицу ортографической проекции.
-- [`math\linear\glm_ortho_default_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L750) — Построить единичную матрицу ортографической проекции: левая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_ortho_default_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L751) — Построить единичную матрицу ортографической проекции: левая система координат, пространство отсечения [0, 1].
-- [`math\linear\glm_ortho_default_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L752) — Построить единичную матрицу ортографической проекции: правая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_ortho_default_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L753) — Построить единичную матрицу ортографической проекции: правая система координат, пространство отсечения [0, 1].
-- [`math\linear\glm_ortho_default_s`](../../docs/core_catalog/catalog/extras_cglm.lmx#L754) — Построить матрицу ортографической проекции по заданному размеру куба.
-- [`math\linear\glm_ortho_default_s_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L755) — Построить матрицу ортографической проекции по заданному размеру куба: левая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_ortho_default_s_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L756) — Построить матрицу ортографической проекции по заданному размеру куба: левая система координат, пространство отсечения [0, 1].
-- [`math\linear\glm_ortho_default_s_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L757) — Построить матрицу ортографической проекции по заданному размеру куба: правая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_ortho_default_s_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L758) — Построить матрицу ортографической проекции по заданному размеру куба: правая система координат, глубина пространства отсечения от 0 до 1.
-- [`math\linear\glm_ortho_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L759) — Построить матрицу ортографической проекции: левая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_ortho_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L760) — Построить матрицу ортографической проекции: левая система координат, пространство отсечения [0, 1].
-- [`math\linear\glm_ortho_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L761) — Построить матрицу ортографической проекции: правая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_ortho_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L762) — Построить матрицу ортографической проекции: правая система координат, пространство отсечения [0, 1].
-- [`math\linear\glm_persp_aspect`](../../docs/core_catalog/catalog/extras_cglm.lmx#L768) — Получить соотношение сторон перспективной проекции.
-- [`math\linear\glm_persp_aspect_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L769) — Получить соотношение сторон перспективной проекции: левая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_persp_aspect_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L770) — Получить соотношение сторон перспективной проекции: левая система координат, пространство отсечения [0, 1].
-- [`math\linear\glm_persp_aspect_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L771) — Получить соотношение сторон перспективной проекции: правая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_persp_aspect_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L772) — Получить соотношение сторон перспективной проекции: правая система координат, пространство отсечения [0, 1].
-- [`math\linear\glm_persp_decomp`](../../docs/core_catalog/catalog/extras_cglm.lmx#L773) — Получить параметры усечённой пирамиды перспективной проекции.
-- [`math\linear\glm_persp_decomp_far`](../../docs/core_catalog/catalog/extras_cglm.lmx#L774) — Получить дальнюю границу перспективной проекции.
-- [`math\linear\glm_persp_decomp_far_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L775) — Получить дальнюю границу перспективной проекции в левой системе координат с диапазоном отсечения `[-1, 1]`.
-- [`math\linear\glm_persp_decomp_far_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L776) — Получить дальнюю границу перспективной проекции в левой системе координат с диапазоном отсечения `[0, 1]`.
-- [`math\linear\glm_persp_decomp_far_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L777) — Получить дальнюю границу перспективной проекции в правой системе координат с диапазоном отсечения `[-1, 1]`.
-- [`math\linear\glm_persp_decomp_far_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L778) — Получить дальнюю границу перспективной проекции в правой системе координат с диапазоном отсечения `[0, 1]`.
-- [`math\linear\glm_persp_decomp_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L779) — Получить параметры усечённой пирамиды перспективной проекции в левой системе координат с диапазоном отсечения `[-1, 1]`.
-- [`math\linear\glm_persp_decomp_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L780) — Получить параметры усечённой пирамиды перспективной проекции в левой системе координат с диапазоном отсечения `[0, 1]`.
-- [`math\linear\glm_persp_decomp_near`](../../docs/core_catalog/catalog/extras_cglm.lmx#L781) — Извлечь ближнюю границу перспективной проекции.
-- [`math\linear\glm_persp_decomp_near_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L782) — Извлечь ближнюю границу перспективной проекции: левая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_persp_decomp_near_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L783) — Извлечь ближнюю границу перспективной проекции с угловыми значениями: левая система координат, пространство отсечения [0, 1].
-- [`math\linear\glm_persp_decomp_near_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L784) — Извлечь ближнюю границу перспективной проекции: правая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_persp_decomp_near_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L785) — Извлечь ближнюю границу перспективной проекции с угловыми значениями: правая система координат, пространство отсечения [0, 1].
-- [`math\linear\glm_persp_decomp_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L786) — Получить параметры усечённой пирамиды перспективной проекции в правой системе координат с диапазоном отсечения `[-1, 1]`.
-- [`math\linear\glm_persp_decomp_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L787) — Получить параметры усечённой пирамиды перспективной проекции в правой системе координат с диапазоном отсечения `[0, 1]`.
-- [`math\linear\glm_persp_decomp_x`](../../docs/core_catalog/catalog/extras_cglm.lmx#L788) — Извлечь левую и правую границы перспективной проекции по оси x.
-- [`math\linear\glm_persp_decomp_x_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L789) — Получить левую и правую границы перспективной проекции вдоль оси X в левой системе координат с диапазоном отсечения `[-1, 1]`.
-- [`math\linear\glm_persp_decomp_x_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L790) — Получить левую и правую границы перспективной проекции вдоль оси X в режиме ZO.
-- [`math\linear\glm_persp_decomp_x_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L791) — Извлечь левую и правую границы перспективной проекции по оси x: правая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_persp_decomp_x_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L792) — Получить левую и правую границы перспективной проекции вдоль оси X в режиме ZO.
-- [`math\linear\glm_persp_decomp_y`](../../docs/core_catalog/catalog/extras_cglm.lmx#L793) — Извлечь верхнюю и нижнюю границы перспективной проекции по оси y.
-- [`math\linear\glm_persp_decomp_y_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L794) — Извлечь верхнюю и нижнюю границы перспективной проекции по оси y: левая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_persp_decomp_y_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L795) — Извлечь верхнюю и нижнюю границы перспективной проекции по оси y с угловыми значениями: левая система координат, пространство отсечения [0, 1].
-- [`math\linear\glm_persp_decomp_y_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L796) — Извлечь верхнюю и нижнюю границы перспективной проекции по оси y: правая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_persp_decomp_y_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L797) — Извлечь верхнюю и нижнюю границы перспективной проекции по оси y с угловыми значениями: правая система координат, пространство отсечения [0, 1].
-- [`math\linear\glm_persp_decomp_z`](../../docs/core_catalog/catalog/extras_cglm.lmx#L798) — Извлечь ближнюю и дальнюю границы перспективной проекции по оси z.
-- [`math\linear\glm_persp_decomp_z_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L799) — Извлечь ближнюю и дальнюю границы перспективной проекции по оси z: левая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_persp_decomp_z_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L800) — Извлечь ближнюю и дальнюю границы перспективной проекции по оси z с угловыми значениями: левая система координат, пространство отсечения [0, 1].
-- [`math\linear\glm_persp_decomp_z_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L801) — Извлечь ближнюю и дальнюю границы перспективной проекции по оси z: правая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_persp_decomp_z_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L802) — Извлечь ближнюю и дальнюю границы перспективной проекции по оси z с угловыми значениями: правая система координат, пространство отсечения [0, 1].
-- [`math\linear\glm_persp_decompv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L803) — Получить сразу все параметры усечённой пирамиды перспективной проекции.
-- [`math\linear\glm_persp_decompv_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L804) — Получить сразу все параметры усечённой пирамиды перспективной проекции в левой системе координат с диапазоном отсечения `[-1, 1]`.
-- [`math\linear\glm_persp_decompv_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L805) — Получить сразу все параметры усечённой пирамиды перспективной проекции в левой системе координат с диапазоном отсечения `[0, 1]`.
-- [`math\linear\glm_persp_decompv_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L806) — Получить сразу все параметры усечённой пирамиды перспективной проекции в правой системе координат с диапазоном отсечения `[-1, 1]`.
-- [`math\linear\glm_persp_decompv_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L807) — Получить сразу все параметры усечённой пирамиды перспективной проекции в правой системе координат с диапазоном отсечения `[0, 1]`.
-- [`math\linear\glm_persp_fovy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L808) — Получить угол обзора по оси Y в радианах.
-- [`math\linear\glm_persp_fovy_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L809) — Получить угол обзора по оси Y в радианах: левая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_persp_fovy_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L810) — Получить угол обзора по оси Y в радианах: левая система координат, пространство отсечения [0, 1].
-- [`math\linear\glm_persp_fovy_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L811) — Получить угол обзора по оси Y в радианах: правая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_persp_fovy_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L812) — Получить угол обзора по оси Y в радианах: правая система координат, пространство отсечения [0, 1].
-- [`math\linear\glm_persp_move_far`](../../docs/core_catalog/catalog/extras_cglm.lmx#L813) — Увеличить дальнюю границу матрицы перспективной проекции.
-- [`math\linear\glm_persp_move_far_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L814) — Увеличить дальнюю границу матрицы перспективной проекции: левая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_persp_move_far_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L815) — Увеличить дальнюю границу матрицы перспективной проекции: левая система координат, глубина пространства отсечения от 0 до 1.
-- [`math\linear\glm_persp_move_far_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L816) — Увеличить дальнюю границу матрицы перспективной проекции: правая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_persp_move_far_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L817) — Увеличить дальнюю границу матрицы перспективной проекции: правая система координат, пространство отсечения [0, 1].
-- [`math\linear\glm_persp_sizes`](../../docs/core_catalog/catalog/extras_cglm.lmx#L818) — Получить размеры ближней и дальней плоскостей перспективной проекции.
-- [`math\linear\glm_persp_sizes_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L819) — Получить размеры ближней и дальней плоскостей перспективной проекции: левая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_persp_sizes_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L820) — Получить размеры ближней и дальней плоскостей перспективной проекции: левая система координат, пространство отсечения [0, 1].
-- [`math\linear\glm_persp_sizes_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L821) — Получить размеры ближней и дальней плоскостей перспективной проекции: правая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_persp_sizes_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L822) — Получить размеры ближней и дальней плоскостей перспективной проекции: правая система координат, пространство отсечения [0, 1].
-- [`math\linear\glm_perspective`](../../docs/core_catalog/catalog/extras_cglm.lmx#L823) — Построить матрицу перспективной проекции.
-- [`math\linear\glm_perspective_default`](../../docs/core_catalog/catalog/extras_cglm.lmx#L824) — Построить матрицу перспективной проекции с ближней и дальней границами и углом по умолчанию.
-- [`math\linear\glm_perspective_default_infinite`](../../docs/core_catalog/catalog/extras_cglm.lmx#L825) — Построить матрицу перспективной проекции с бесконечной дальней границей и ближней границей и углом по умолчанию.
-- [`math\linear\glm_perspective_default_infinite_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L826) — Построить матрицу перспективной проекции с бесконечной дальней границей и ближней границей и углом по умолчанию: левая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_perspective_default_infinite_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L827) — Построить матрицу перспективной проекции с бесконечной дальней границей и ближней границей и углом по умолчанию: левая система координат, пространство отсечения [0, 1].
-- [`math\linear\glm_perspective_default_infinite_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L828) — Построить матрицу перспективной проекции с бесконечной дальней границей и ближней границей и углом по умолчанию: правая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_perspective_default_infinite_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L829) — Построить матрицу перспективной проекции с бесконечной дальней границей и ближней границей и углом по умолчанию: правая система координат, пространство отсечения [0, 1].
-- [`math\linear\glm_perspective_default_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L830) — Построить матрицу перспективной проекции с ближней и дальней границами и углом по умолчанию: левая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_perspective_default_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L831) — Построить матрицу перспективной проекции с ближней и дальней границами и углом по умолчанию: левая система координат, пространство отсечения [0, 1].
-- [`math\linear\glm_perspective_default_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L832) — Построить матрицу перспективной проекции с ближней и дальней границами и углом по умолчанию: правая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_perspective_default_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L833) — Построить матрицу перспективной проекции с ближней и дальней границами и углом по умолчанию: правая система координат, пространство отсечения [0, 1].
-- [`math\linear\glm_perspective_infinite`](../../docs/core_catalog/catalog/extras_cglm.lmx#L834) — Построить матрицу перспективной проекции с бесконечной дальней границей.
-- [`math\linear\glm_perspective_infinite_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L835) — Построить матрицу перспективной проекции с бесконечной дальней границей: левая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_perspective_infinite_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L836) — Построить матрицу перспективной проекции с бесконечной дальней границей: левая система координат, пространство отсечения [0, 1].
-- [`math\linear\glm_perspective_infinite_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L837) — Построить матрицу перспективной проекции с бесконечной дальней границей: правая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_perspective_infinite_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L838) — Построить матрицу перспективной проекции с бесконечной дальней границей: правая система координат, пространство отсечения [0, 1].
-- [`math\linear\glm_perspective_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L839) — Построить матрицу перспективной проекции: левая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_perspective_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L840) — Построить матрицу перспективной проекции: левая система координат, пространство отсечения [0, 1].
-- [`math\linear\glm_perspective_resize`](../../docs/core_catalog/catalog/extras_cglm.lmx#L841) — Изменить матрицу перспективной проекции по соотношению сторон `width / height`, например при изменении размера окна или области просмотра.
-- [`math\linear\glm_perspective_resize_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L842) — Изменить матрицу перспективной проекции по `width / height`: левая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_perspective_resize_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L843) — Изменить матрицу перспективной проекции по соотношению сторон `width / height`, например при изменении размера окна или области просмотра.
-- [`math\linear\glm_perspective_resize_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L844) — Изменить матрицу перспективной проекции по `width / height`: правая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_perspective_resize_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L845) — Изменить матрицу перспективной проекции по `width / height`: правая система координат, пространство отсечения [0, 1].
-- [`math\linear\glm_perspective_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L846) — Построить матрицу перспективной проекции: правая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glm_perspective_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L847) — Построить матрицу перспективной проекции: правая система координат, пространство отсечения [0, 1].
-- [`math\linear\glm_project`](../../docs/core_catalog/catalog/extras_cglm.lmx#L851) — Преобразовать координаты объекта в оконные координаты.
-- [`math\linear\glm_project_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L852) — Преобразовать координаты объекта в оконные координаты.
-- [`math\linear\glm_project_z`](../../docs/core_catalog/catalog/extras_cglm.lmx#L853) — Преобразовать координату z объекта в оконные координаты.
-- [`math\linear\glm_project_z_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L854) — Преобразовать координату z объекта в оконные координаты.
-- [`math\linear\glm_project_z_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L855) — Преобразовать координату z объекта в оконные координаты.
-- [`math\linear\glm_project_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L856) — Преобразовать координаты объекта в оконные координаты.
-- [`math\linear\glm_unproject`](../../docs/core_catalog/catalog/extras_cglm.lmx#L965) — Преобразовать заданные координаты области просмотра в указанное пространство. Матрица должна содержать матрицу проекции.
-- [`math\linear\glm_unprojecti`](../../docs/core_catalog/catalog/extras_cglm.lmx#L966) — Преобразовать заданные координаты области просмотра в указанное пространство. Матрица должна содержать матрицу проекции.
-- [`math\linear\glm_unprojecti_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L967) — Преобразовать заданные координаты области просмотра в указанное пространство. Матрица должна содержать матрицу проекции.
-- [`math\linear\glm_unprojecti_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L968) — Преобразовать заданные координаты области просмотра в указанное пространство. Матрица должна содержать матрицу проекции.
-- [`math\linear\glmc_aabb_frustum`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1246)
-- [`math\linear\glmc_frustum`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1306)
-- [`math\linear\glmc_frustum_box`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1307)
-- [`math\linear\glmc_frustum_center`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1308)
-- [`math\linear\glmc_frustum_corners`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1309)
-- [`math\linear\glmc_frustum_corners_at`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1310)
-- [`math\linear\glmc_frustum_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1311)
-- [`math\linear\glmc_frustum_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1312)
-- [`math\linear\glmc_frustum_planes`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1313)
-- [`math\linear\glmc_frustum_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1314)
-- [`math\linear\glmc_frustum_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1315)
-- [`math\linear\glmc_look`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1431)
-- [`math\linear\glmc_look_anyup`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1432)
-- [`math\linear\glmc_look_anyup_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1433)
-- [`math\linear\glmc_look_anyup_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1434)
-- [`math\linear\glmc_look_anyup_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1435)
-- [`math\linear\glmc_look_anyup_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1436)
-- [`math\linear\glmc_look_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1437)
-- [`math\linear\glmc_look_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1438)
-- [`math\linear\glmc_look_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1439)
-- [`math\linear\glmc_look_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1440)
-- [`math\linear\glmc_lookat`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1441)
-- [`math\linear\glmc_lookat_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1442)
-- [`math\linear\glmc_lookat_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1443)
-- [`math\linear\glmc_lookat_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1444)
-- [`math\linear\glmc_lookat_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1445)
-- [`math\linear\glmc_ortho`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1557)
-- [`math\linear\glmc_ortho_aabb`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1558)
-- [`math\linear\glmc_ortho_aabb_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1559)
-- [`math\linear\glmc_ortho_aabb_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1560)
-- [`math\linear\glmc_ortho_aabb_p`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1561)
-- [`math\linear\glmc_ortho_aabb_p_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1562)
-- [`math\linear\glmc_ortho_aabb_p_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1563)
-- [`math\linear\glmc_ortho_aabb_p_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1564)
-- [`math\linear\glmc_ortho_aabb_p_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1565)
-- [`math\linear\glmc_ortho_aabb_pz`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1566)
-- [`math\linear\glmc_ortho_aabb_pz_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1567)
-- [`math\linear\glmc_ortho_aabb_pz_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1568)
-- [`math\linear\glmc_ortho_aabb_pz_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1569)
-- [`math\linear\glmc_ortho_aabb_pz_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1570)
-- [`math\linear\glmc_ortho_aabb_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1571)
-- [`math\linear\glmc_ortho_aabb_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1572)
-- [`math\linear\glmc_ortho_default`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1573)
-- [`math\linear\glmc_ortho_default_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1574)
-- [`math\linear\glmc_ortho_default_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1575)
-- [`math\linear\glmc_ortho_default_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1576)
-- [`math\linear\glmc_ortho_default_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1577)
-- [`math\linear\glmc_ortho_default_s`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1578)
-- [`math\linear\glmc_ortho_default_s_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1579)
-- [`math\linear\glmc_ortho_default_s_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1580)
-- [`math\linear\glmc_ortho_default_s_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1581)
-- [`math\linear\glmc_ortho_default_s_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1582)
-- [`math\linear\glmc_ortho_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1583)
-- [`math\linear\glmc_ortho_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1584)
-- [`math\linear\glmc_ortho_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1585)
-- [`math\linear\glmc_ortho_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1586)
-- [`math\linear\glmc_persp_aspect`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1590)
-- [`math\linear\glmc_persp_aspect_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1591)
-- [`math\linear\glmc_persp_aspect_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1592)
-- [`math\linear\glmc_persp_aspect_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1593)
-- [`math\linear\glmc_persp_aspect_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1594)
-- [`math\linear\glmc_persp_decomp`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1595)
-- [`math\linear\glmc_persp_decomp_far`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1596)
-- [`math\linear\glmc_persp_decomp_far_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1597)
-- [`math\linear\glmc_persp_decomp_far_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1598)
-- [`math\linear\glmc_persp_decomp_far_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1599)
-- [`math\linear\glmc_persp_decomp_far_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1600)
-- [`math\linear\glmc_persp_decomp_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1601)
-- [`math\linear\glmc_persp_decomp_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1602)
-- [`math\linear\glmc_persp_decomp_near`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1603)
-- [`math\linear\glmc_persp_decomp_near_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1604)
-- [`math\linear\glmc_persp_decomp_near_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1605)
-- [`math\linear\glmc_persp_decomp_near_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1606)
-- [`math\linear\glmc_persp_decomp_near_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1607)
-- [`math\linear\glmc_persp_decomp_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1608)
-- [`math\linear\glmc_persp_decomp_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1609)
-- [`math\linear\glmc_persp_decomp_x`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1610)
-- [`math\linear\glmc_persp_decomp_x_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1611)
-- [`math\linear\glmc_persp_decomp_x_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1612)
-- [`math\linear\glmc_persp_decomp_x_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1613)
-- [`math\linear\glmc_persp_decomp_x_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1614)
-- [`math\linear\glmc_persp_decomp_y`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1615)
-- [`math\linear\glmc_persp_decomp_y_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1616)
-- [`math\linear\glmc_persp_decomp_y_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1617)
-- [`math\linear\glmc_persp_decomp_y_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1618)
-- [`math\linear\glmc_persp_decomp_y_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1619)
-- [`math\linear\glmc_persp_decomp_z`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1620)
-- [`math\linear\glmc_persp_decomp_z_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1621)
-- [`math\linear\glmc_persp_decomp_z_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1622)
-- [`math\linear\glmc_persp_decomp_z_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1623)
-- [`math\linear\glmc_persp_decomp_z_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1624)
-- [`math\linear\glmc_persp_decompv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1625)
-- [`math\linear\glmc_persp_decompv_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1626)
-- [`math\linear\glmc_persp_decompv_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1627)
-- [`math\linear\glmc_persp_decompv_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1628)
-- [`math\linear\glmc_persp_decompv_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1629)
-- [`math\linear\glmc_persp_fovy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1630)
-- [`math\linear\glmc_persp_fovy_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1631)
-- [`math\linear\glmc_persp_fovy_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1632)
-- [`math\linear\glmc_persp_fovy_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1633)
-- [`math\linear\glmc_persp_fovy_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1634)
-- [`math\linear\glmc_persp_move_far`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1635)
-- [`math\linear\glmc_persp_move_far_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1636)
-- [`math\linear\glmc_persp_move_far_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1637)
-- [`math\linear\glmc_persp_move_far_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1638)
-- [`math\linear\glmc_persp_move_far_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1639)
-- [`math\linear\glmc_persp_sizes`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1640)
-- [`math\linear\glmc_persp_sizes_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1641)
-- [`math\linear\glmc_persp_sizes_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1642)
-- [`math\linear\glmc_persp_sizes_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1643)
-- [`math\linear\glmc_persp_sizes_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1644)
-- [`math\linear\glmc_perspective`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1645)
-- [`math\linear\glmc_perspective_default`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1646)
-- [`math\linear\glmc_perspective_default_infinite`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1647)
-- [`math\linear\glmc_perspective_infinite`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1648)
-- [`math\linear\glmc_perspective_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1649)
-- [`math\linear\glmc_perspective_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1650)
-- [`math\linear\glmc_perspective_resize`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1651)
-- [`math\linear\glmc_perspective_resize_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1652)
-- [`math\linear\glmc_perspective_resize_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1653)
-- [`math\linear\glmc_perspective_resize_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1654)
-- [`math\linear\glmc_perspective_resize_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1655)
-- [`math\linear\glmc_perspective_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1656)
-- [`math\linear\glmc_perspective_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1657)
-- [`math\linear\glmc_project`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1660)
-- [`math\linear\glmc_project_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1661)
-- [`math\linear\glmc_project_z`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1662)
-- [`math\linear\glmc_project_z_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1663)
-- [`math\linear\glmc_project_z_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1664)
-- [`math\linear\glmc_project_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1665)
-- [`math\linear\glmc_unproject`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1756)
-- [`math\linear\glmc_unprojecti`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1757)
-- [`math\linear\glmc_unprojecti_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1758)
-- [`math\linear\glmc_unprojecti_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1759)
-- [`math\linear\glms_aabb_frustum`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2058)
-- [`math\linear\glms_frustum`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2099) — Построить матрицу перспективной проекции.
-- [`math\linear\glms_frustum_box`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2100) — Найти ограничивающий параллелепипед объёма видимости относительно заданной матрицы, например матрицы вида.
-- [`math\linear\glms_frustum_center`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2101) — Найти центр объёма видимости.
-- [`math\linear\glms_frustum_corners`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2102) — Извлечь углы объёма видимости по координатам пространства отсечения.
-- [`math\linear\glms_frustum_corners_at`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2103) — Найти углы плоскости между ближней и дальней плоскостями, параллельной им.
-- [`math\linear\glms_frustum_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2104) — Построить матрицу перспективной проекции: левая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glms_frustum_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2105) — Построить матрицу перспективной проекции: левая система координат, пространство отсечения [0, 1].
-- [`math\linear\glms_frustum_planes`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2106) — Извлечь плоскости объёма видимости.
-- [`math\linear\glms_frustum_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2107) — Построить матрицу перспективной проекции: правая система координат, пространство отсечения [-1, 1].
-- [`math\linear\glms_frustum_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2108) — Построить матрицу перспективной проекции: правая система координат, пространство отсечения [0, 1].
-- [`math\linear\glms_look`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2235) — Построить матрицу вида.
-- [`math\linear\glms_look_anyup`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2236) — Построить матрицу вида.
-- [`math\linear\glms_look_anyup_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2237) — Построить матрицу вида: левая система координат, пространство отсечения [-1, 1].
+
+<a id="family-perspective"></a>
+### Перспективная проекция
+
+- `math\linear\glm_aabb_frustum` — Проверить пересечение AABB с плоскостями усечённой пирамиды видимости.
+- `math\linear\glm_frustum` — Построить матрицу перспективной проекции.
+- `math\linear\glm_frustum_box` — Найти ограничивающий параллелепипед объёма видимости относительно заданной матрицы, например матрицы вида.
+- `math\linear\glm_frustum_center` — Найти центр объёма видимости.
+- `math\linear\glm_frustum_corners` — Извлечь углы объёма видимости по координатам пространства отсечения.
+- `math\linear\glm_frustum_corners_at` — Найти углы плоскости между ближней и дальней плоскостями, параллельной им.
+- `math\linear\glm_frustum_lh_no` — Построить матрицу перспективной проекции: левая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_frustum_lh_zo` — Построить матрицу перспективной проекции: левая система координат, пространство отсечения [0, 1].
+- `math\linear\glm_frustum_planes` — Извлечь плоскости объёма видимости.
+- `math\linear\glm_frustum_rh_no` — Построить матрицу перспективной проекции: правая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_frustum_rh_zo` — Построить матрицу перспективной проекции: правая система координат, пространство отсечения [0, 1].
+- `math\linear\glm_persp_move_far` — Увеличить дальнюю границу матрицы перспективной проекции.
+- `math\linear\glm_persp_move_far_lh_no` — Увеличить дальнюю границу матрицы перспективной проекции: левая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_persp_move_far_lh_zo` — Увеличить дальнюю границу матрицы перспективной проекции: левая система координат, глубина пространства отсечения от 0 до 1.
+- `math\linear\glm_persp_move_far_rh_no` — Увеличить дальнюю границу матрицы перспективной проекции: правая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_persp_move_far_rh_zo` — Увеличить дальнюю границу матрицы перспективной проекции: правая система координат, пространство отсечения [0, 1].
+- `math\linear\glm_perspective` — Построить матрицу перспективной проекции.
+- `math\linear\glm_perspective_default` — Построить матрицу перспективной проекции с ближней и дальней границами и углом по умолчанию.
+- `math\linear\glm_perspective_default_infinite` — Построить матрицу перспективной проекции с бесконечной дальней границей и ближней границей и углом по умолчанию.
+- `math\linear\glm_perspective_default_infinite_lh_no` — Построить матрицу перспективной проекции с бесконечной дальней границей и ближней границей и углом по умолчанию: левая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_perspective_default_infinite_lh_zo` — Построить матрицу перспективной проекции с бесконечной дальней границей и ближней границей и углом по умолчанию: левая система координат, пространство отсечения [0, 1].
+- `math\linear\glm_perspective_default_infinite_rh_no` — Построить матрицу перспективной проекции с бесконечной дальней границей и ближней границей и углом по умолчанию: правая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_perspective_default_infinite_rh_zo` — Построить матрицу перспективной проекции с бесконечной дальней границей и ближней границей и углом по умолчанию: правая система координат, пространство отсечения [0, 1].
+- `math\linear\glm_perspective_default_lh_no` — Построить матрицу перспективной проекции с ближней и дальней границами и углом по умолчанию: левая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_perspective_default_lh_zo` — Построить матрицу перспективной проекции с ближней и дальней границами и углом по умолчанию: левая система координат, пространство отсечения [0, 1].
+- `math\linear\glm_perspective_default_rh_no` — Построить матрицу перспективной проекции с ближней и дальней границами и углом по умолчанию: правая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_perspective_default_rh_zo` — Построить матрицу перспективной проекции с ближней и дальней границами и углом по умолчанию: правая система координат, пространство отсечения [0, 1].
+- `math\linear\glm_perspective_infinite` — Построить матрицу перспективной проекции с бесконечной дальней границей.
+- `math\linear\glm_perspective_infinite_lh_no` — Построить матрицу перспективной проекции с бесконечной дальней границей: левая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_perspective_infinite_lh_zo` — Построить матрицу перспективной проекции с бесконечной дальней границей: левая система координат, пространство отсечения [0, 1].
+- `math\linear\glm_perspective_infinite_rh_no` — Построить матрицу перспективной проекции с бесконечной дальней границей: правая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_perspective_infinite_rh_zo` — Построить матрицу перспективной проекции с бесконечной дальней границей: правая система координат, пространство отсечения [0, 1].
+- `math\linear\glm_perspective_lh_no` — Построить матрицу перспективной проекции: левая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_perspective_lh_zo` — Построить матрицу перспективной проекции: левая система координат, пространство отсечения [0, 1].
+- `math\linear\glm_perspective_resize` — Изменить матрицу перспективной проекции по соотношению сторон `width / height`, например при изменении размера окна или области просмотра.
+- `math\linear\glm_perspective_resize_lh_no` — Изменить матрицу перспективной проекции по `width / height`: левая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_perspective_resize_lh_zo` — Изменить матрицу перспективной проекции по соотношению сторон `width / height`, например при изменении размера окна или области просмотра.
+- `math\linear\glm_perspective_resize_rh_no` — Изменить матрицу перспективной проекции по `width / height`: правая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_perspective_resize_rh_zo` — Изменить матрицу перспективной проекции по `width / height`: правая система координат, пространство отсечения [0, 1].
+- `math\linear\glm_perspective_rh_no` — Построить матрицу перспективной проекции: правая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_perspective_rh_zo` — Построить матрицу перспективной проекции: правая система координат, пространство отсечения [0, 1].
+- `math\linear\glmc_aabb_frustum`
+- `math\linear\glmc_frustum`
+- `math\linear\glmc_frustum_box`
+- `math\linear\glmc_frustum_center`
+- `math\linear\glmc_frustum_corners`
+- `math\linear\glmc_frustum_corners_at`
+- `math\linear\glmc_frustum_lh_no`
+- `math\linear\glmc_frustum_lh_zo`
+- `math\linear\glmc_frustum_planes`
+- `math\linear\glmc_frustum_rh_no`
+- `math\linear\glmc_frustum_rh_zo`
+- `math\linear\glmc_persp_move_far`
+- `math\linear\glmc_persp_move_far_lh_no`
+- `math\linear\glmc_persp_move_far_lh_zo`
+- `math\linear\glmc_persp_move_far_rh_no`
+- `math\linear\glmc_persp_move_far_rh_zo`
+- `math\linear\glmc_perspective`
+- `math\linear\glmc_perspective_default`
+- `math\linear\glmc_perspective_default_infinite`
+- `math\linear\glmc_perspective_infinite`
+- `math\linear\glmc_perspective_lh_no`
+- `math\linear\glmc_perspective_lh_zo`
+- `math\linear\glmc_perspective_resize`
+- `math\linear\glmc_perspective_resize_lh_no`
+- `math\linear\glmc_perspective_resize_lh_zo`
+- `math\linear\glmc_perspective_resize_rh_no`
+- `math\linear\glmc_perspective_resize_rh_zo`
+- `math\linear\glmc_perspective_rh_no`
+- `math\linear\glmc_perspective_rh_zo`
+- `math\linear\glms_aabb_frustum`
+- `math\linear\glms_frustum` — Построить матрицу перспективной проекции.
+- `math\linear\glms_frustum_box` — Найти ограничивающий параллелепипед объёма видимости относительно заданной матрицы, например матрицы вида.
+- `math\linear\glms_frustum_center` — Найти центр объёма видимости.
+- `math\linear\glms_frustum_corners` — Извлечь углы объёма видимости по координатам пространства отсечения.
+- `math\linear\glms_frustum_corners_at` — Найти углы плоскости между ближней и дальней плоскостями, параллельной им.
+- `math\linear\glms_frustum_lh_no` — Построить матрицу перспективной проекции: левая система координат, пространство отсечения [-1, 1].
+- `math\linear\glms_frustum_lh_zo` — Построить матрицу перспективной проекции: левая система координат, пространство отсечения [0, 1].
+- `math\linear\glms_frustum_planes` — Извлечь плоскости объёма видимости.
+- `math\linear\glms_frustum_rh_no` — Построить матрицу перспективной проекции: правая система координат, пространство отсечения [-1, 1].
+- `math\linear\glms_frustum_rh_zo` — Построить матрицу перспективной проекции: правая система координат, пространство отсечения [0, 1].
+
+
+<a id="family-view"></a>
+### Положение камеры и матрица вида
+
+- `math\linear\glm_look` — Построить матрицу вида.
+- `math\linear\glm_look_anyup` — Построить матрицу вида.
+- `math\linear\glm_look_anyup_lh` — Построить матрицу вида в левой системе координат.
+- `math\linear\glm_look_anyup_lh_no` — Построить матрицу вида в левой системе координат.
+- `math\linear\glm_look_anyup_lh_zo` — Построить матрицу вида в левой системе координат.
+- `math\linear\glm_look_anyup_rh` — Построить матрицу вида в правой системе координат.
+- `math\linear\glm_look_anyup_rh_no` — Построить матрицу вида в правой системе координат.
+- `math\linear\glm_look_anyup_rh_zo` — Построить матрицу вида в правой системе координат.
+- `math\linear\glm_look_lh` — Построить матрицу вида в левой системе координат.
+- `math\linear\glm_look_lh_no` — Построить матрицу вида в левой системе координат.
+- `math\linear\glm_look_lh_zo` — Построить матрицу вида в левой системе координат.
+- `math\linear\glm_look_rh` — Построить матрицу вида в правой системе координат.
+- `math\linear\glm_look_rh_no` — Построить матрицу вида в правой системе координат.
+- `math\linear\glm_look_rh_zo` — Построить матрицу вида в правой системе координат.
+- `math\linear\glm_lookat` — Построить матрицу вида.
+- `math\linear\glm_lookat_lh` — Построить матрицу вида в левой системе координат.
+- `math\linear\glm_lookat_lh_no` — Построить матрицу вида в левой системе координат.
+- `math\linear\glm_lookat_lh_zo` — Построить матрицу вида в левой системе координат.
+- `math\linear\glm_lookat_rh` — Построить матрицу вида в правой системе координат.
+- `math\linear\glm_lookat_rh_no` — Построить матрицу вида в правой системе координат.
+- `math\linear\glm_lookat_rh_zo` — Построить матрицу вида в правой системе координат.
+- `math\linear\glmc_look`
+- `math\linear\glmc_look_anyup`
+- `math\linear\glmc_look_anyup_lh_no`
+- `math\linear\glmc_look_anyup_lh_zo`
+- `math\linear\glmc_look_anyup_rh_no`
+- `math\linear\glmc_look_anyup_rh_zo`
+- `math\linear\glmc_look_lh_no`
+- `math\linear\glmc_look_lh_zo`
+- `math\linear\glmc_look_rh_no`
+- `math\linear\glmc_look_rh_zo`
+- `math\linear\glmc_lookat`
+- `math\linear\glmc_lookat_lh_no`
+- `math\linear\glmc_lookat_lh_zo`
+- `math\linear\glmc_lookat_rh_no`
+- `math\linear\glmc_lookat_rh_zo`
+- `math\linear\glms_look` — Построить матрицу вида.
+- `math\linear\glms_look_anyup` — Построить матрицу вида.
+- `math\linear\glms_look_anyup_lh_no` — Построить матрицу вида: левая система координат, пространство отсечения [-1, 1].
+
+
+<a id="family-ortho"></a>
+### Ортографическая проекция
+
+- `math\linear\glm_ortho` — Построить матрицу ортографической проекции.
+- `math\linear\glm_ortho_aabb` — Построить матрицу ортографической проекции по ограничивающему параллелепипеду.
+- `math\linear\glm_ortho_aabb_lh_no` — Построить матрицу ортографической проекции по ограничивающему параллелепипеду: левая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_ortho_aabb_lh_zo` — Построить матрицу ортографической проекции по ограничивающему параллелепипеду: левая система координат, пространство отсечения [0, 1].
+- `math\linear\glm_ortho_aabb_p` — Построить матрицу ортографической проекции по ограничивающему параллелепипеду.
+- `math\linear\glm_ortho_aabb_p_lh_no` — Построить матрицу ортографической проекции по ограничивающему параллелепипеду: левая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_ortho_aabb_p_lh_zo` — Построить матрицу ортографической проекции по ограничивающему параллелепипеду: левая система координат, пространство отсечения [0, 1].
+- `math\linear\glm_ortho_aabb_p_rh_no` — Построить матрицу ортографической проекции по ограничивающему параллелепипеду: правая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_ortho_aabb_p_rh_zo` — Построить матрицу ортографической проекции по ограничивающему параллелепипеду: правая система координат, глубина пространства отсечения от 0 до 1.
+- `math\linear\glm_ortho_aabb_pz` — Построить матрицу ортографической проекции по ограничивающему параллелепипеду.
+- `math\linear\glm_ortho_aabb_pz_lh_no` — Построить матрицу ортографической проекции по ограничивающему параллелепипеду: левая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_ortho_aabb_pz_lh_zo` — Построить матрицу ортографической проекции по ограничивающему параллелепипеду: левая система координат, пространство отсечения [0, 1].
+- `math\linear\glm_ortho_aabb_pz_rh_no` — Построить матрицу ортографической проекции по ограничивающему параллелепипеду: правая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_ortho_aabb_pz_rh_zo` — Построить матрицу ортографической проекции по ограничивающему параллелепипеду: правая система координат, глубина пространства отсечения от 0 до 1.
+- `math\linear\glm_ortho_aabb_rh_no` — Построить матрицу ортографической проекции по ограничивающему параллелепипеду: правая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_ortho_aabb_rh_zo` — Построить матрицу ортографической проекции по ограничивающему параллелепипеду: правая система координат, глубина пространства отсечения от 0 до 1.
+- `math\linear\glm_ortho_default` — Построить единичную матрицу ортографической проекции.
+- `math\linear\glm_ortho_default_lh_no` — Построить единичную матрицу ортографической проекции: левая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_ortho_default_lh_zo` — Построить единичную матрицу ортографической проекции: левая система координат, пространство отсечения [0, 1].
+- `math\linear\glm_ortho_default_rh_no` — Построить единичную матрицу ортографической проекции: правая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_ortho_default_rh_zo` — Построить единичную матрицу ортографической проекции: правая система координат, пространство отсечения [0, 1].
+- `math\linear\glm_ortho_default_s` — Построить матрицу ортографической проекции по заданному размеру куба.
+- `math\linear\glm_ortho_default_s_lh_no` — Построить матрицу ортографической проекции по заданному размеру куба: левая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_ortho_default_s_lh_zo` — Построить матрицу ортографической проекции по заданному размеру куба: левая система координат, пространство отсечения [0, 1].
+- `math\linear\glm_ortho_default_s_rh_no` — Построить матрицу ортографической проекции по заданному размеру куба: правая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_ortho_default_s_rh_zo` — Построить матрицу ортографической проекции по заданному размеру куба: правая система координат, глубина пространства отсечения от 0 до 1.
+- `math\linear\glm_ortho_lh_no` — Построить матрицу ортографической проекции: левая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_ortho_lh_zo` — Построить матрицу ортографической проекции: левая система координат, пространство отсечения [0, 1].
+- `math\linear\glm_ortho_rh_no` — Построить матрицу ортографической проекции: правая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_ortho_rh_zo` — Построить матрицу ортографической проекции: правая система координат, пространство отсечения [0, 1].
+- `math\linear\glmc_ortho`
+- `math\linear\glmc_ortho_aabb`
+- `math\linear\glmc_ortho_aabb_lh_no`
+- `math\linear\glmc_ortho_aabb_lh_zo`
+- `math\linear\glmc_ortho_aabb_p`
+- `math\linear\glmc_ortho_aabb_p_lh_no`
+- `math\linear\glmc_ortho_aabb_p_lh_zo`
+- `math\linear\glmc_ortho_aabb_p_rh_no`
+- `math\linear\glmc_ortho_aabb_p_rh_zo`
+- `math\linear\glmc_ortho_aabb_pz`
+- `math\linear\glmc_ortho_aabb_pz_lh_no`
+- `math\linear\glmc_ortho_aabb_pz_lh_zo`
+- `math\linear\glmc_ortho_aabb_pz_rh_no`
+- `math\linear\glmc_ortho_aabb_pz_rh_zo`
+- `math\linear\glmc_ortho_aabb_rh_no`
+- `math\linear\glmc_ortho_aabb_rh_zo`
+- `math\linear\glmc_ortho_default`
+- `math\linear\glmc_ortho_default_lh_no`
+- `math\linear\glmc_ortho_default_lh_zo`
+- `math\linear\glmc_ortho_default_rh_no`
+- `math\linear\glmc_ortho_default_rh_zo`
+- `math\linear\glmc_ortho_default_s`
+- `math\linear\glmc_ortho_default_s_lh_no`
+- `math\linear\glmc_ortho_default_s_lh_zo`
+- `math\linear\glmc_ortho_default_s_rh_no`
+- `math\linear\glmc_ortho_default_s_rh_zo`
+- `math\linear\glmc_ortho_lh_no`
+- `math\linear\glmc_ortho_lh_zo`
+- `math\linear\glmc_ortho_rh_no`
+- `math\linear\glmc_ortho_rh_zo`
+
+
+<a id="family-decompose"></a>
+### Параметры готового преобразования
+
+- `math\linear\glm_persp_aspect` — Получить соотношение сторон перспективной проекции.
+- `math\linear\glm_persp_aspect_lh_no` — Получить соотношение сторон перспективной проекции: левая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_persp_aspect_lh_zo` — Получить соотношение сторон перспективной проекции: левая система координат, пространство отсечения [0, 1].
+- `math\linear\glm_persp_aspect_rh_no` — Получить соотношение сторон перспективной проекции: правая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_persp_aspect_rh_zo` — Получить соотношение сторон перспективной проекции: правая система координат, пространство отсечения [0, 1].
+- `math\linear\glm_persp_decomp` — Получить параметры усечённой пирамиды перспективной проекции.
+- `math\linear\glm_persp_decomp_far` — Получить дальнюю границу перспективной проекции.
+- `math\linear\glm_persp_decomp_far_lh_no` — Получить дальнюю границу перспективной проекции в левой системе координат с диапазоном отсечения `[-1, 1]`.
+- `math\linear\glm_persp_decomp_far_lh_zo` — Получить дальнюю границу перспективной проекции в левой системе координат с диапазоном отсечения `[0, 1]`.
+- `math\linear\glm_persp_decomp_far_rh_no` — Получить дальнюю границу перспективной проекции в правой системе координат с диапазоном отсечения `[-1, 1]`.
+- `math\linear\glm_persp_decomp_far_rh_zo` — Получить дальнюю границу перспективной проекции в правой системе координат с диапазоном отсечения `[0, 1]`.
+- `math\linear\glm_persp_decomp_lh_no` — Получить параметры усечённой пирамиды перспективной проекции в левой системе координат с диапазоном отсечения `[-1, 1]`.
+- `math\linear\glm_persp_decomp_lh_zo` — Получить параметры усечённой пирамиды перспективной проекции в левой системе координат с диапазоном отсечения `[0, 1]`.
+- `math\linear\glm_persp_decomp_near` — Извлечь ближнюю границу перспективной проекции.
+- `math\linear\glm_persp_decomp_near_lh_no` — Извлечь ближнюю границу перспективной проекции: левая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_persp_decomp_near_lh_zo` — Извлечь ближнюю границу перспективной проекции с угловыми значениями: левая система координат, пространство отсечения [0, 1].
+- `math\linear\glm_persp_decomp_near_rh_no` — Извлечь ближнюю границу перспективной проекции: правая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_persp_decomp_near_rh_zo` — Извлечь ближнюю границу перспективной проекции с угловыми значениями: правая система координат, пространство отсечения [0, 1].
+- `math\linear\glm_persp_decomp_rh_no` — Получить параметры усечённой пирамиды перспективной проекции в правой системе координат с диапазоном отсечения `[-1, 1]`.
+- `math\linear\glm_persp_decomp_rh_zo` — Получить параметры усечённой пирамиды перспективной проекции в правой системе координат с диапазоном отсечения `[0, 1]`.
+- `math\linear\glm_persp_decomp_x` — Извлечь левую и правую границы перспективной проекции по оси x.
+- `math\linear\glm_persp_decomp_x_lh_no` — Получить левую и правую границы перспективной проекции вдоль оси X в левой системе координат с диапазоном отсечения `[-1, 1]`.
+- `math\linear\glm_persp_decomp_x_lh_zo` — Получить левую и правую границы перспективной проекции вдоль оси X в режиме ZO.
+- `math\linear\glm_persp_decomp_x_rh_no` — Извлечь левую и правую границы перспективной проекции по оси x: правая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_persp_decomp_x_rh_zo` — Получить левую и правую границы перспективной проекции вдоль оси X в режиме ZO.
+- `math\linear\glm_persp_decomp_y` — Извлечь верхнюю и нижнюю границы перспективной проекции по оси y.
+- `math\linear\glm_persp_decomp_y_lh_no` — Извлечь верхнюю и нижнюю границы перспективной проекции по оси y: левая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_persp_decomp_y_lh_zo` — Извлечь верхнюю и нижнюю границы перспективной проекции по оси y с угловыми значениями: левая система координат, пространство отсечения [0, 1].
+- `math\linear\glm_persp_decomp_y_rh_no` — Извлечь верхнюю и нижнюю границы перспективной проекции по оси y: правая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_persp_decomp_y_rh_zo` — Извлечь верхнюю и нижнюю границы перспективной проекции по оси y с угловыми значениями: правая система координат, пространство отсечения [0, 1].
+- `math\linear\glm_persp_decomp_z` — Извлечь ближнюю и дальнюю границы перспективной проекции по оси z.
+- `math\linear\glm_persp_decomp_z_lh_no` — Извлечь ближнюю и дальнюю границы перспективной проекции по оси z: левая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_persp_decomp_z_lh_zo` — Извлечь ближнюю и дальнюю границы перспективной проекции по оси z с угловыми значениями: левая система координат, пространство отсечения [0, 1].
+- `math\linear\glm_persp_decomp_z_rh_no` — Извлечь ближнюю и дальнюю границы перспективной проекции по оси z: правая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_persp_decomp_z_rh_zo` — Извлечь ближнюю и дальнюю границы перспективной проекции по оси z с угловыми значениями: правая система координат, пространство отсечения [0, 1].
+- `math\linear\glm_persp_decompv` — Получить сразу все параметры усечённой пирамиды перспективной проекции.
+- `math\linear\glm_persp_decompv_lh_no` — Получить сразу все параметры усечённой пирамиды перспективной проекции в левой системе координат с диапазоном отсечения `[-1, 1]`.
+- `math\linear\glm_persp_decompv_lh_zo` — Получить сразу все параметры усечённой пирамиды перспективной проекции в левой системе координат с диапазоном отсечения `[0, 1]`.
+- `math\linear\glm_persp_decompv_rh_no` — Получить сразу все параметры усечённой пирамиды перспективной проекции в правой системе координат с диапазоном отсечения `[-1, 1]`.
+- `math\linear\glm_persp_decompv_rh_zo` — Получить сразу все параметры усечённой пирамиды перспективной проекции в правой системе координат с диапазоном отсечения `[0, 1]`.
+- `math\linear\glm_persp_fovy` — Получить угол обзора по оси Y в радианах.
+- `math\linear\glm_persp_fovy_lh_no` — Получить угол обзора по оси Y в радианах: левая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_persp_fovy_lh_zo` — Получить угол обзора по оси Y в радианах: левая система координат, пространство отсечения [0, 1].
+- `math\linear\glm_persp_fovy_rh_no` — Получить угол обзора по оси Y в радианах: правая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_persp_fovy_rh_zo` — Получить угол обзора по оси Y в радианах: правая система координат, пространство отсечения [0, 1].
+- `math\linear\glm_persp_sizes` — Получить размеры ближней и дальней плоскостей перспективной проекции.
+- `math\linear\glm_persp_sizes_lh_no` — Получить размеры ближней и дальней плоскостей перспективной проекции: левая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_persp_sizes_lh_zo` — Получить размеры ближней и дальней плоскостей перспективной проекции: левая система координат, пространство отсечения [0, 1].
+- `math\linear\glm_persp_sizes_rh_no` — Получить размеры ближней и дальней плоскостей перспективной проекции: правая система координат, пространство отсечения [-1, 1].
+- `math\linear\glm_persp_sizes_rh_zo` — Получить размеры ближней и дальней плоскостей перспективной проекции: правая система координат, пространство отсечения [0, 1].
+- `math\linear\glmc_persp_aspect`
+- `math\linear\glmc_persp_aspect_lh_no`
+- `math\linear\glmc_persp_aspect_lh_zo`
+- `math\linear\glmc_persp_aspect_rh_no`
+- `math\linear\glmc_persp_aspect_rh_zo`
+- `math\linear\glmc_persp_decomp`
+- `math\linear\glmc_persp_decomp_far`
+- `math\linear\glmc_persp_decomp_far_lh_no`
+- `math\linear\glmc_persp_decomp_far_lh_zo`
+- `math\linear\glmc_persp_decomp_far_rh_no`
+- `math\linear\glmc_persp_decomp_far_rh_zo`
+- `math\linear\glmc_persp_decomp_lh_no`
+- `math\linear\glmc_persp_decomp_lh_zo`
+- `math\linear\glmc_persp_decomp_near`
+- `math\linear\glmc_persp_decomp_near_lh_no`
+- `math\linear\glmc_persp_decomp_near_lh_zo`
+- `math\linear\glmc_persp_decomp_near_rh_no`
+- `math\linear\glmc_persp_decomp_near_rh_zo`
+- `math\linear\glmc_persp_decomp_rh_no`
+- `math\linear\glmc_persp_decomp_rh_zo`
+- `math\linear\glmc_persp_decomp_x`
+- `math\linear\glmc_persp_decomp_x_lh_no`
+- `math\linear\glmc_persp_decomp_x_lh_zo`
+- `math\linear\glmc_persp_decomp_x_rh_no`
+- `math\linear\glmc_persp_decomp_x_rh_zo`
+- `math\linear\glmc_persp_decomp_y`
+- `math\linear\glmc_persp_decomp_y_lh_no`
+- `math\linear\glmc_persp_decomp_y_lh_zo`
+- `math\linear\glmc_persp_decomp_y_rh_no`
+- `math\linear\glmc_persp_decomp_y_rh_zo`
+- `math\linear\glmc_persp_decomp_z`
+- `math\linear\glmc_persp_decomp_z_lh_no`
+- `math\linear\glmc_persp_decomp_z_lh_zo`
+- `math\linear\glmc_persp_decomp_z_rh_no`
+- `math\linear\glmc_persp_decomp_z_rh_zo`
+- `math\linear\glmc_persp_decompv`
+- `math\linear\glmc_persp_decompv_lh_no`
+- `math\linear\glmc_persp_decompv_lh_zo`
+- `math\linear\glmc_persp_decompv_rh_no`
+- `math\linear\glmc_persp_decompv_rh_zo`
+- `math\linear\glmc_persp_fovy`
+- `math\linear\glmc_persp_fovy_lh_no`
+- `math\linear\glmc_persp_fovy_lh_zo`
+- `math\linear\glmc_persp_fovy_rh_no`
+- `math\linear\glmc_persp_fovy_rh_zo`
+- `math\linear\glmc_persp_sizes`
+- `math\linear\glmc_persp_sizes_lh_no`
+- `math\linear\glmc_persp_sizes_lh_zo`
+- `math\linear\glmc_persp_sizes_rh_no`
+- `math\linear\glmc_persp_sizes_rh_zo`
+
+
+<a id="family-project"></a>
+### Переход между координатами
+
+- `math\linear\glm_project` — Преобразовать координаты объекта в оконные координаты.
+- `math\linear\glm_project_no` — Преобразовать координаты объекта в оконные координаты.
+- `math\linear\glm_project_z` — Преобразовать координату z объекта в оконные координаты.
+- `math\linear\glm_project_z_no` — Преобразовать координату z объекта в оконные координаты.
+- `math\linear\glm_project_z_zo` — Преобразовать координату z объекта в оконные координаты.
+- `math\linear\glm_project_zo` — Преобразовать координаты объекта в оконные координаты.
+- `math\linear\glm_unproject` — Преобразовать заданные координаты области просмотра в указанное пространство. Матрица должна содержать матрицу проекции.
+- `math\linear\glm_unprojecti` — Преобразовать заданные координаты области просмотра в указанное пространство. Матрица должна содержать матрицу проекции.
+- `math\linear\glm_unprojecti_no` — Преобразовать заданные координаты области просмотра в указанное пространство. Матрица должна содержать матрицу проекции.
+- `math\linear\glm_unprojecti_zo` — Преобразовать заданные координаты области просмотра в указанное пространство. Матрица должна содержать матрицу проекции.
+- `math\linear\glmc_project`
+- `math\linear\glmc_project_no`
+- `math\linear\glmc_project_z`
+- `math\linear\glmc_project_z_no`
+- `math\linear\glmc_project_z_zo`
+- `math\linear\glmc_project_zo`
+- `math\linear\glmc_unproject`
+- `math\linear\glmc_unprojecti`
+- `math\linear\glmc_unprojecti_no`
+- `math\linear\glmc_unprojecti_zo`
+
 
 [Все группы операторов](../operators.ru.md) · [Линейная алгебра](math-linear.ru.md)

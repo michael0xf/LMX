@@ -6,91 +6,107 @@ IP, ICMP и пакеты — библиотеки cute_net, ENet и lwIP.
 
 Группа: `net`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+IP передаёт отдельные пакеты; ICMP сообщает о сетевых ошибках и служебных событиях. Буферы pbuf удерживают содержимое пакета, в том числе цепочкой частей. При передаче между обработчиками сохраняют правила владения буфером.
+
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| cute_net | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_cute_net.lm3) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_cute_net.lmx) |
-| lwIP | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/control_extra_lwip.lm3) | [Каталог](../../docs/core_catalog/catalog/control_extra_lwip.lmx) |
-| ENet | [Справка](../../docs/core_catalog/bindings/systems_enet.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/systems_enet.lm3) | [Каталог](../../docs/core_catalog/catalog/systems_enet.lmx) |
+| cute_net | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_cute_net.lm3) | Клиент-серверная передача пакетов, адреса соединений и токены подключения. |
+| lwIP | [Справка](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/control_extra_lwip.lm3) | Компактный стек IP/TCP/UDP с явной настройкой платформенного слоя и аллокатора. |
+| ENet | [Справка](../../docs/core_catalog/bindings/systems_enet.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/systems_enet.lm3) | Надёжная передача пакетов по UDP и управление соединениями. |
 
 <a id="purpose-ip"></a>
 ## IP, ICMP и пакеты
 
-- [`net\altcp_new_ip_type`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L447)
-- [`net\altcp_tcp_new_ip_type`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L473)
-- [`net\cn_client_free_packet`](../../docs/core_catalog/catalog/bundles_extra_cute_net.lmx#L163)
-- [`net\cn_client_get_packet_loss_estimate`](../../docs/core_catalog/catalog/bundles_extra_cute_net.lmx#L166)
-- [`net\cn_client_pop_packet`](../../docs/core_catalog/catalog/bundles_extra_cute_net.lmx#L168)
-- [`net\cn_server_free_packet`](../../docs/core_catalog/catalog/bundles_extra_cute_net.lmx#L352)
-- [`net\cn_server_get_packet_loss_estimate`](../../docs/core_catalog/catalog/bundles_extra_cute_net.lmx#L355)
-- [`net\enet_packet_create`](../../docs/core_catalog/catalog/systems_enet.lmx#L113)
-- [`net\enet_packet_destroy`](../../docs/core_catalog/catalog/systems_enet.lmx#L114)
-- [`net\enet_packet_resize`](../../docs/core_catalog/catalog/systems_enet.lmx#L115)
-- [`net\icmp6_dest_unreach`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L566)
-- [`net\icmp6_input`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L567)
-- [`net\icmp6_packet_too_big`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L568)
-- [`net\icmp6_param_problem`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L569)
-- [`net\icmp6_time_exceeded`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L570)
-- [`net\icmp_dest_unreach`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L572)
-- [`net\icmp_input`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L573)
-- [`net\icmp_time_exceeded`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L575)
-- [`net\ip4_debug_print`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L654)
-- [`net\ip4_frag`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L656)
-- [`net\ip4_input`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L657)
-- [`net\ip4_output`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L659)
-- [`net\ip4_output_hinted`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L660)
-- [`net\ip4_output_if`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L661)
-- [`net\ip4_output_if_opt`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L662)
-- [`net\ip4_output_if_opt_src`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L663)
-- [`net\ip4_output_if_src`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L664)
-- [`net\ip4_reass`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L665)
-- [`net\ip6_debug_print`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L751)
-- [`net\ip6_frag`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L753)
-- [`net\ip6_input`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L755)
-- [`net\ip6_options_add_hbh_ra`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L757)
-- [`net\ip6_output`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L758)
-- [`net\ip6_output_hinted`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L759)
-- [`net\ip6_output_if`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L760)
-- [`net\ip6_output_if_src`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L761)
-- [`net\ip6_reass`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L762)
-- [`net\ip6_reass_tmr`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L764)
-- [`net\ip_input`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L819)
-- [`net\ip_reass_init`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L828)
-- [`net\ip_reass_tmr`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L829)
-- [`net\lwip_stricmp`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L897)
-- [`net\lwip_strnicmp`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L898)
-- [`net\netconn_recv_tcp_pbuf`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1011)
-- [`net\netconn_recv_tcp_pbuf_flags`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1012)
-- [`net\pbuf_alloc`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1142)
-- [`net\pbuf_alloc_reference`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1143)
-- [`net\pbuf_alloced_custom`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1144)
-- [`net\pbuf_cat`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1145)
-- [`net\pbuf_chain`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1146)
-- [`net\pbuf_clen`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1147)
-- [`net\pbuf_clone`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1148)
-- [`net\pbuf_coalesce`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1149)
-- [`net\pbuf_copy`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1150)
-- [`net\pbuf_copy_partial`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1151)
-- [`net\pbuf_copy_partial_pbuf`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1152)
-- [`net\pbuf_dechain`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1153)
-- [`net\pbuf_fill_chksum`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1154)
-- [`net\pbuf_free`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1155)
-- [`net\pbuf_free_callback`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1156)
-- [`net\pbuf_free_ooseq`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1159)
-- [`net\pbuf_get_at`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1161)
-- [`net\pbuf_get_contiguous`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1162)
-- [`net\pbuf_memcmp`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1168)
-- [`net\pbuf_memfind`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1169)
-- [`net\pbuf_put_at`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1170)
-- [`net\pbuf_realloc`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1171)
-- [`net\pbuf_ref`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1172)
-- [`net\pbuf_skip`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1174)
-- [`net\pbuf_split_64k`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1175)
-- [`net\pbuf_strstr`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1176)
-- [`net\pbuf_take`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1177)
-- [`net\pbuf_take_at`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1178)
-- [`net\pbuf_try_get_at`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1179)
-- [`net\raw_new_ip_type`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1199)
-- [`net\tcp_new_ip_type`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1355)
-- [`net\udp_new_ip_type`](../../docs/core_catalog/catalog/control_extra_lwip.lmx#L1404)
+### Обработка IP-пакетов
+
+Входная обработка, выбор маршрута и выход связывают пакет с подходящим интерфейсом.
+
+- `net\altcp_new_ip_type`
+- `net\altcp_tcp_new_ip_type`
+- `net\ip4_debug_print`
+- `net\ip4_frag`
+- `net\ip4_input`
+- `net\ip4_output`
+- `net\ip4_output_hinted`
+- `net\ip4_output_if`
+- `net\ip4_output_if_opt`
+- `net\ip4_output_if_opt_src`
+- `net\ip4_output_if_src`
+- `net\ip4_reass`
+- `net\ip6_debug_print`
+- `net\ip6_frag`
+- `net\ip6_input`
+- `net\ip6_options_add_hbh_ra`
+- `net\ip6_output`
+- `net\ip6_output_hinted`
+- `net\ip6_output_if`
+- `net\ip6_output_if_src`
+- `net\ip6_reass`
+- `net\ip6_reass_tmr`
+- `net\ip_input`
+- `net\ip_reass_init`
+- `net\ip_reass_tmr`
+- `net\raw_new_ip_type`
+- `net\tcp_new_ip_type`
+- `net\udp_new_ip_type`
+
+### Буферы пакетов
+
+Буфер может содержать один блок или цепочку частей; операции меняют длину, заголовок и владение этими частями.
+
+- `net\cn_client_free_packet`
+- `net\cn_client_get_packet_loss_estimate`
+- `net\cn_client_pop_packet`
+- `net\cn_server_free_packet`
+- `net\cn_server_get_packet_loss_estimate`
+- `net\enet_packet_create`
+- `net\enet_packet_destroy`
+- `net\enet_packet_resize`
+- `net\icmp6_packet_too_big`
+- `net\netconn_recv_tcp_pbuf`
+- `net\netconn_recv_tcp_pbuf_flags`
+- `net\pbuf_alloc`
+- `net\pbuf_alloc_reference`
+- `net\pbuf_alloced_custom`
+- `net\pbuf_cat`
+- `net\pbuf_chain`
+- `net\pbuf_clen`
+- `net\pbuf_clone`
+- `net\pbuf_coalesce`
+- `net\pbuf_copy`
+- `net\pbuf_copy_partial`
+- `net\pbuf_copy_partial_pbuf`
+- `net\pbuf_dechain`
+- `net\pbuf_fill_chksum`
+- `net\pbuf_free`
+- `net\pbuf_free_callback`
+- `net\pbuf_free_ooseq`
+- `net\pbuf_get_at`
+- `net\pbuf_get_contiguous`
+- `net\pbuf_memcmp`
+- `net\pbuf_memfind`
+- `net\pbuf_put_at`
+- `net\pbuf_realloc`
+- `net\pbuf_ref`
+- `net\pbuf_skip`
+- `net\pbuf_split_64k`
+- `net\pbuf_strstr`
+- `net\pbuf_take`
+- `net\pbuf_take_at`
+- `net\pbuf_try_get_at`
+
+### Служебные сообщения ICMP
+
+ICMP обрабатывает служебные ответы и сообщения о невозможности доставки IP-пакета.
+
+- `net\icmp6_dest_unreach`
+- `net\icmp6_input`
+- `net\icmp6_param_problem`
+- `net\icmp6_time_exceeded`
+- `net\icmp_dest_unreach`
+- `net\icmp_input`
+- `net\icmp_time_exceeded`
+- `net\lwip_stricmp`
+- `net\lwip_strnicmp`
 
 [Все группы операторов](../operators.ru.md) · [Сетевые операции](net.ru.md)

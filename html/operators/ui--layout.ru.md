@@ -6,74 +6,85 @@
 
 Группа: `ui`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+Размещение делит доступную область на строки, столбцы и вложенные контейнеры. Перед добавлением элементов задают размеры и правила строки; clip ограничивает видимую часть, а прокрутка смещает содержимое внутри области.
+
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| microui | [Справка](../../docs/core_catalog/bindings/graphics_microui.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_microui.lm3) | [Каталог](../../docs/core_catalog/catalog/graphics_microui.lmx) |
-| Nuklear | [Справка](../../docs/core_catalog/bindings/graphics_nuklear.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_nuklear.lm3) | [Каталог](../../docs/core_catalog/catalog/graphics_nuklear.lmx) |
+| microui | [Справка](../../docs/core_catalog/bindings/graphics_microui.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_microui.lm3) | Построение списков UI-команд с явным контекстом и состоянием прямоугольников. |
+| Nuklear | [Справка](../../docs/core_catalog/bindings/graphics_nuklear.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_nuklear.lm3) | Построение immediate-mode интерфейсов с явными контекстами, состоянием ввода и командами рисования. |
 
 <a id="purpose-layout"></a>
 ## Размещение и размеры
 
-- [`ui\mu_begin_panel_ex`](../../docs/core_catalog/catalog/graphics_microui.lmx#L47)
-- [`ui\mu_check_clip`](../../docs/core_catalog/catalog/graphics_microui.lmx#L56)
-- [`ui\mu_end_panel`](../../docs/core_catalog/catalog/graphics_microui.lmx#L67)
-- [`ui\mu_input_scroll`](../../docs/core_catalog/catalog/graphics_microui.lmx#L83)
-- [`ui\mu_layout_begin_column`](../../docs/core_catalog/catalog/graphics_microui.lmx#L86)
-- [`ui\mu_layout_end_column`](../../docs/core_catalog/catalog/graphics_microui.lmx#L87)
-- [`ui\mu_layout_height`](../../docs/core_catalog/catalog/graphics_microui.lmx#L88)
-- [`ui\mu_layout_next`](../../docs/core_catalog/catalog/graphics_microui.lmx#L89)
-- [`ui\mu_layout_row`](../../docs/core_catalog/catalog/graphics_microui.lmx#L90)
-- [`ui\mu_layout_set_next`](../../docs/core_catalog/catalog/graphics_microui.lmx#L91)
-- [`ui\mu_layout_width`](../../docs/core_catalog/catalog/graphics_microui.lmx#L92)
-- [`ui\mu_set_clip`](../../docs/core_catalog/catalog/graphics_microui.lmx#L109)
-- [`ui\nk_group_get_scroll`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L554)
-- [`ui\nk_group_scrolled_begin`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L555)
-- [`ui\nk_group_scrolled_end`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L556)
-- [`ui\nk_group_scrolled_offset_begin`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L557)
-- [`ui\nk_group_set_scroll`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L558)
-- [`ui\nk_input_scroll`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L614) — Передать последнее значение прокрутки мыши.
-- [`ui\nk_layout_ratio_from_pixel`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L639) — Вычислить долю размера окна по размеру в пикселях.
-- [`ui\nk_layout_reset_min_row_height`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L640) — Сбросить минимальную высоту строки к `font_height + text_padding + padding`.
-- [`ui\nk_layout_row`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L641) — Задать столбцы строки массивом размеров или долей ширины окна.
-- [`ui\nk_layout_row_begin`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L642) — Начать динамическую или фиксированную строку с заданными высотой и столбцами.
-- [`ui\nk_layout_row_dynamic`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L644) — Равномерно распределить ширину строки между `cols` виджетами.
-- [`ui\nk_layout_row_end`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L645) — Завершить ранее начатую строку.
-- [`ui\nk_layout_row_push`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L646)
-- [`ui\nk_layout_row_static`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L647) — Разместить в строке `cols` виджетов одинаковой ширины `item_width`.
-- [`ui\nk_layout_row_template_begin`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L648)
-- [`ui\nk_layout_row_template_end`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L649)
-- [`ui\nk_layout_row_template_push_dynamic`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L650)
-- [`ui\nk_layout_row_template_push_static`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L651)
-- [`ui\nk_layout_row_template_push_variable`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L652)
-- [`ui\nk_layout_set_min_row_height`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L653) — Установить минимальную высоту строки.
-- [`ui\nk_layout_space_begin`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L654)
-- [`ui\nk_layout_space_bounds`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L655)
-- [`ui\nk_layout_space_end`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L656)
-- [`ui\nk_layout_space_push`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L657)
-- [`ui\nk_layout_space_to_local`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L660)
-- [`ui\nk_layout_space_to_screen`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L661)
-- [`ui\nk_layout_widget_bounds`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L662) — Получить ширину следующей строки, выделяемой функцией компоновки.
-- [`ui\nk_popup_get_scroll`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L741)
-- [`ui\nk_popup_set_scroll`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L742)
-- [`ui\nk_push_scissor`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L762)
-- [`ui\nk_spacer`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L822)
-- [`ui\nk_spacing`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L823)
-- [`ui\nk_widget_bounds`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L1013)
-- [`ui\nk_widget_position`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L1021)
-- [`ui\nk_widget_size`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L1022)
-- [`ui\nk_window_get_bounds`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L1031)
-- [`ui\nk_window_get_content_region_size`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L1036)
-- [`ui\nk_window_get_panel`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L1038)
-- [`ui\nk_window_get_position`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L1039)
-- [`ui\nk_window_get_scroll`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L1040)
-- [`ui\nk_window_get_size`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L1041)
-- [`ui\nk_window_set_bounds`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L1050)
-- [`ui\nk_window_set_position`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L1052)
-- [`ui\nk_window_set_scroll`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L1053)
-- [`ui\nk_window_set_size`](../../docs/core_catalog/catalog/graphics_nuklear.lmx#L1054)
+### Строки, столбцы и контейнеры
+
+Правила размещения распределяют доступную область между последующими элементами.
+
+- `ui\mu_begin_panel_ex`
+- `ui\mu_end_panel`
+- `ui\mu_layout_begin_column`
+- `ui\mu_layout_end_column`
+- `ui\mu_layout_height`
+- `ui\mu_layout_next`
+- `ui\mu_layout_row`
+- `ui\mu_layout_set_next`
+- `ui\mu_layout_width`
+- `ui\nk_layout_ratio_from_pixel` — Вычислить долю размера окна по размеру в пикселях.
+- `ui\nk_layout_reset_min_row_height` — Сбросить минимальную высоту строки к `font_height + text_padding + padding`.
+- `ui\nk_layout_row` — Задать столбцы строки массивом размеров или долей ширины окна.
+- `ui\nk_layout_row_begin` — Начать динамическую или фиксированную строку с заданными высотой и столбцами.
+- `ui\nk_layout_row_dynamic` — Равномерно распределить ширину строки между `cols` виджетами.
+- `ui\nk_layout_row_end` — Завершить ранее начатую строку.
+- `ui\nk_layout_row_push`
+- `ui\nk_layout_row_static` — Разместить в строке `cols` виджетов одинаковой ширины `item_width`.
+- `ui\nk_layout_row_template_begin`
+- `ui\nk_layout_row_template_end`
+- `ui\nk_layout_row_template_push_dynamic`
+- `ui\nk_layout_row_template_push_static`
+- `ui\nk_layout_row_template_push_variable`
+- `ui\nk_layout_set_min_row_height` — Установить минимальную высоту строки.
+- `ui\nk_layout_space_begin`
+- `ui\nk_layout_space_bounds`
+- `ui\nk_layout_space_end`
+- `ui\nk_layout_space_push`
+- `ui\nk_layout_space_to_local`
+- `ui\nk_layout_space_to_screen`
+- `ui\nk_layout_widget_bounds` — Получить ширину следующей строки, выделяемой функцией компоновки.
+- `ui\nk_push_scissor`
+- `ui\nk_spacer`
+- `ui\nk_spacing`
+- `ui\nk_widget_bounds`
+- `ui\nk_widget_position`
+- `ui\nk_widget_size`
+- `ui\nk_window_get_bounds`
+- `ui\nk_window_get_content_region_size`
+- `ui\nk_window_get_panel`
+- `ui\nk_window_get_position`
+- `ui\nk_window_get_size`
+- `ui\nk_window_set_bounds`
+- `ui\nk_window_set_position`
+- `ui\nk_window_set_size`
+
+### Видимая область и прокрутка
+
+Ограничение области и смещение прокрутки определяют видимую часть содержимого.
+
+- `ui\mu_check_clip`
+- `ui\mu_input_scroll`
+- `ui\mu_set_clip`
+- `ui\nk_group_get_scroll`
+- `ui\nk_group_scrolled_begin`
+- `ui\nk_group_scrolled_end`
+- `ui\nk_group_scrolled_offset_begin`
+- `ui\nk_group_set_scroll`
+- `ui\nk_input_scroll` — Передать последнее значение прокрутки мыши.
+- `ui\nk_popup_get_scroll`
+- `ui\nk_popup_set_scroll`
+- `ui\nk_window_get_scroll`
+- `ui\nk_window_set_scroll`
 
 <a id="example-capi_05763b940ffc14fe"></a>
-### Пример: `ui\mu_check_clip`
+#### Пример: `ui\mu_check_clip`
 
 Прямоугольник [20,20,2,2] полностью отсекается областью [0,0,10,10].
 
@@ -98,6 +109,7 @@ Examples:
 
 В проверке примера ожидается: `2`.
 
-[Пример и проверка результата](../../docs/core_catalog/bindings/graphics_microui.help.lmx)
+[Пример на LMX](../../docs/core_catalog/bindings/graphics_microui.help.lmx#L46) · [Тест на LMX](../../docs/core_catalog/bindings/graphics_microui.help.lmx#L63)
+
 
 [Все группы операторов](../operators.ru.md) · [Пользовательский интерфейс](ui.ru.md)

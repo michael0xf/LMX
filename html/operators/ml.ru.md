@@ -6,13 +6,79 @@
 
 Группа: `ml`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+Работа с моделью состоит из подготовки данных и структуры сети, прямого вычисления, а при обучении — вычисления ошибки и обновления параметров. Формы тензоров, типы значений и память промежуточных результатов задаются конкретной моделью.
+
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| Genann | [Справка](../../docs/core_catalog/bindings/genann_genann.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/genann_genann.lm3) | [Каталог](../../docs/core_catalog/catalog/genann_genann.lmx) |
-| KANN | [Справка](../../docs/core_catalog/bindings/kann_kann.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/kann_kann.lm3) | [Каталог](../../docs/core_catalog/catalog/kann_kann.lmx) |
-| Neural Network (afan0918) | [Справка](../../docs/core_catalog/bindings/micro_mlp_afan_neural_network.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/micro_mlp_afan_neural_network.lm3) | [Каталог](../../docs/core_catalog/catalog/micro_mlp_afan_neural_network.lmx) |
-| Tinn | [Справка](../../docs/core_catalog/bindings/micro_mlp_tinn.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/micro_mlp_tinn.lm3) | [Каталог](../../docs/core_catalog/catalog/micro_mlp_tinn.lmx) |
-| NNoM | [Справка](../../docs/core_catalog/bindings/nnom_nnom.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/nnom_nnom.lm3) | [Каталог](../../docs/core_catalog/catalog/nnom_nnom.lmx) |
+| Genann | [Справка](../../docs/core_catalog/bindings/genann_genann.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/genann_genann.lm3) | genann реализует небольшие полносвязные нейронные сети с выбираемыми функциями активации. |
+| KANN | [Справка](../../docs/core_catalog/bindings/kann_kann.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/kann_kann.lm3) | Построение вычислительных графов нейронных сетей и автоматического дифференцирования с явными размерностями узлов. |
+| Neural Network (afan0918) | [Справка](../../docs/core_catalog/bindings/micro_mlp_afan_neural_network.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/micro_mlp_afan_neural_network.lm3) | Построение и обучение полносвязных нейронных сетей. |
+| Tinn | [Справка](../../docs/core_catalog/bindings/micro_mlp_tinn.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/micro_mlp_tinn.lm3) | Обучение сети с одним скрытым слоем. |
+| NNoM | [Справка](../../docs/core_catalog/bindings/nnom_nnom.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/nnom_nnom.lm3) | Компактное исполнение нейронных сетей для встраиваемых систем. |
+
+<a id="adapter-examples"></a>
+## Примеры адаптеров на LMX
+
+- [Вызов `genann_act_linear` с результатом `BridgeData\CallResult`](../../docs/core_catalog/signatures/examples/usage.lm3#L13)
+- [Привязка `LinearActivation\apply` к сигнатуре `genann_actfun`](../../docs/core_catalog/signatures/examples/usage.lm3#L35)
+- [Создание адаптера callback для `genann_actfun`](../../docs/core_catalog/signatures/examples/usage.lm3#L58)
+
+### Вызов линейной активации
+
+Контекст и указатель `ann` передаются в подготовленном виде. Именованная сигнатура связывает аргументы с методом адаптера; результат возвращается как `BridgeData\CallResult`. Линейная активация сохраняет переданное значение: для `3.25` результат равен `3.25`.
+
+```lmx
+TypedSignatureExample:
+    @: context
+    @BridgeAbi\Pointer: ann
+    double: value
+    required: context ann value
+    return: @BridgeData\CallResult
+    run:
+        throws: BridgeLowerError
+        @C99Signatures_genann_genann\Facades\genann_act_linear: linear @C99Typed_capi_44616543c9845426\invoke
+        return: linear(context := context, arg_ann := ann, arg_a := value)
+```
+
+### LMX-метод с сигнатурой callback
+
+`LinearActivation\apply` — обычный метод LMX, возвращающий свой числовой аргумент. `CallbackSignatureExample` связывает его с `genann_actfun` и вызывает через это имя.
+
+```lmx
+LinearActivation:
+    @BridgeAbi\Pointer: arg_ann
+    double: arg_a
+    required: arg_ann arg_a
+    return: double
+    apply:
+        return: arg_a
+
+CallbackSignatureExample:
+    @BridgeAbi\Pointer: ann
+    double: value
+    required: ann value
+    return: double
+    run:
+        @C99Signatures_genann_genann\Callbacks\genann_actfun: activation @LinearActivation\apply
+        return: activation(arg_ann := ann, arg_a := value)
+```
+
+### Создание адаптера callback
+
+Тот же метод передаётся адаптеру по адресу. `nativeSignature` задаёт нативную сигнатуру, `owner` и `lifetime` — владение и время жизни callback.
+
+```lmx
+CallbackAdapterExample:
+    @BridgeAbi\Signature: nativeSignature
+    @: context
+    @: owner
+    []char: lifetime
+    required: nativeSignature context owner lifetime
+    return: @BridgeSignatureAdapters\Callback
+    make:
+        throws: BridgeLowerError
+        return: C99CallbackAdapter_capi_c92d533d3deca5f1\make(target := @LinearActivation\apply, nativeSignature := nativeSignature, context := context, owner := owner, lifetime := lifetime)
+```
 
 ## Связанные группы
 
@@ -34,172 +100,199 @@
 <a id="purpose-storage"></a>
 ## Тензоры, память и сериализация
 
-- [`ml\chw2hwc_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L125)
-- [`ml\delete_tensor`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L143)
-- [`ml\genann_copy`](../../docs/core_catalog/catalog/genann_genann.lmx#L49)
-- [`ml\genann_free`](../../docs/core_catalog/catalog/genann_genann.lmx#L50)
-- [`ml\genann_init`](../../docs/core_catalog/catalog/genann_genann.lmx#L51)
-- [`ml\genann_read`](../../docs/core_catalog/catalog/genann_genann.lmx#L54)
-- [`ml\genann_write`](../../docs/core_catalog/catalog/genann_genann.lmx#L57)
-- [`ml\hwc2chw_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L167)
-- [`ml\kann_clone`](../../docs/core_catalog/catalog/kann_kann.lmx#L130)
-- [`ml\kann_copy_mt`](../../docs/core_catalog/catalog/kann_kann.lmx#L131) — Скопировать внутренние значения обратно в узел.
-- [`ml\kann_data_free`](../../docs/core_catalog/catalog/kann_kann.lmx#L134)
-- [`ml\kann_data_read`](../../docs/core_catalog/catalog/kann_kann.lmx#L135)
-- [`ml\kann_delete`](../../docs/core_catalog/catalog/kann_kann.lmx#L136)
-- [`ml\kann_delete_unrolled`](../../docs/core_catalog/catalog/kann_kann.lmx#L137)
-- [`ml\kann_feed_bind`](../../docs/core_catalog/catalog/kann_kann.lmx#L143) — Связать массивы `float` с входными узлами.
-- [`ml\kann_load`](../../docs/core_catalog/catalog/kann_kann.lmx#L162)
-- [`ml\kann_load_fp`](../../docs/core_catalog/catalog/kann_kann.lmx#L163)
-- [`ml\kann_new`](../../docs/core_catalog/catalog/kann_kann.lmx#L165) — Создать сеть из вычислительного графа.
-- [`ml\kann_new_bias`](../../docs/core_catalog/catalog/kann_kann.lmx#L166)
-- [`ml\kann_new_leaf`](../../docs/core_catalog/catalog/kann_kann.lmx#L167)
-- [`ml\kann_new_leaf2`](../../docs/core_catalog/catalog/kann_kann.lmx#L168)
-- [`ml\kann_new_scalar`](../../docs/core_catalog/catalog/kann_kann.lmx#L169)
-- [`ml\kann_new_weight`](../../docs/core_catalog/catalog/kann_kann.lmx#L170)
-- [`ml\kann_save`](../../docs/core_catalog/catalog/kann_kann.lmx#L175)
-- [`ml\kann_save_fp`](../../docs/core_catalog/catalog/kann_kann.lmx#L176)
-- [`ml\new_tensor`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L268)
-- [`ml\nnom_free`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L270)
-- [`ml\nnom_malloc`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L273)
-- [`ml\nnom_mem`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L274)
-- [`ml\nnom_mem_stat`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L275)
-- [`ml\simple_cell_free`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L303)
-- [`ml\tensor_chw2hwc_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L315)
-- [`ml\tensor_cpy_attr`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L316)
-- [`ml\tensor_get_num_channel`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L317)
-- [`ml\tensor_hwc2chw_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L318)
-- [`ml\tensor_set_attr`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L319)
-- [`ml\tensor_set_attr_v`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L320)
-- [`ml\tensor_size`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L321)
-- [`ml\tensor_size_byte`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L322)
-- [`ml\xtfree`](../../docs/core_catalog/catalog/micro_mlp_tinn.lmx#L42)
-- [`ml\xtload`](../../docs/core_catalog/catalog/micro_mlp_tinn.lmx#L43)
-- [`ml\xtsave`](../../docs/core_catalog/catalog/micro_mlp_tinn.lmx#L46)
+
+<a id="family-nn-pointwise"></a>
+### Поэлементные операции
+
+- `ml\chw2hwc_q7`
+- `ml\genann_copy`
+- `ml\genann_init`
+- `ml\hwc2chw_q7`
+- `ml\kann_clone`
+- `ml\kann_copy_mt` — Скопировать внутренние значения обратно в узел.
+- `ml\kann_feed_bind` — Связать массивы `float` с входными узлами.
+- `ml\kann_new` — Создать сеть из вычислительного графа.
+- `ml\kann_new_bias`
+- `ml\kann_new_leaf`
+- `ml\kann_new_leaf2`
+- `ml\kann_new_scalar`
+- `ml\kann_new_weight`
+- `ml\new_tensor`
+- `ml\nnom_mem`
+- `ml\nnom_mem_stat`
+- `ml\tensor_chw2hwc_q7`
+- `ml\tensor_cpy_attr`
+- `ml\tensor_get_num_channel`
+- `ml\tensor_hwc2chw_q7`
+- `ml\tensor_set_attr`
+- `ml\tensor_set_attr_v`
+- `ml\tensor_size`
+- `ml\tensor_size_byte`
+
+
+<a id="family-allocate"></a>
+### Подготовка и освобождение памяти
+
+- `ml\delete_tensor`
+- `ml\genann_free`
+- `ml\kann_data_free`
+- `ml\kann_delete`
+- `ml\kann_delete_unrolled`
+- `ml\nnom_free`
+- `ml\nnom_malloc`
+- `ml\simple_cell_free`
+- `ml\xtfree`
+
+
+<a id="family-data"></a>
+### Данные и сериализация
+
+- `ml\genann_read`
+- `ml\genann_write`
+- `ml\kann_data_read`
+- `ml\kann_load`
+- `ml\kann_load_fp`
+- `ml\kann_save`
+- `ml\kann_save_fp`
+- `ml\xtload`
+- `ml\xtsave`
+
 
 <a id="purpose-shape"></a>
 ## Формы и перестановки осей
 
-- [`ml\Concat`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L67)
-- [`ml\Cropping`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L70)
-- [`ml\Flatten`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L73)
-- [`ml\ZeroPadding`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L95)
-- [`ml\concat_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L126)
-- [`ml\concat_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L127)
-- [`ml\concat_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L128)
-- [`ml\cropping_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L138)
-- [`ml\cropping_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L139)
-- [`ml\cropping_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L140)
-- [`ml\flatten_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L152)
-- [`ml\flatten_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L153)
-- [`ml\flatten_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L154)
-- [`ml\local_cropping_CHW_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L190)
-- [`ml\local_cropping_CHW_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L191)
-- [`ml\local_cropping_HWC_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L192)
-- [`ml\local_cropping_HWC_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L193)
-- [`ml\local_up_sampling_q15_CHW`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L241)
-- [`ml\local_up_sampling_q15_HWC`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L242)
-- [`ml\local_up_sampling_q7_CHW`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L243)
-- [`ml\local_up_sampling_q7_HWC`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L244)
-- [`ml\local_zero_padding_CHW_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L245)
-- [`ml\local_zero_padding_CHW_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L246)
-- [`ml\local_zero_padding_HWC_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L247)
-- [`ml\local_zero_padding_HWC_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L248)
-- [`ml\reshape_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L288)
-- [`ml\reshape_free`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L289)
-- [`ml\reshape_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L290)
-- [`ml\reshape_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L291)
-- [`ml\zero_padding_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L326)
-- [`ml\zero_padding_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L327)
-- [`ml\zeropadding_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L328)
+Форма задаёт размеры осей. Перестановка осей меняет их порядок; reshape задаёт другую форму с согласованным числом элементов. Конкатенация и выделение среза используют явно выбранную ось.
+
+
+<a id="family-nn-shape"></a>
+### Преобразования формы
+
+- `ml\Concat`
+- `ml\Cropping`
+- `ml\Flatten`
+- `ml\ZeroPadding`
+- `ml\concat_build`
+- `ml\concat_run`
+- `ml\concat_s`
+- `ml\cropping_build`
+- `ml\cropping_run`
+- `ml\cropping_s`
+- `ml\flatten_build`
+- `ml\flatten_run`
+- `ml\flatten_s`
+- `ml\local_cropping_CHW_q15`
+- `ml\local_cropping_CHW_q7`
+- `ml\local_cropping_HWC_q15`
+- `ml\local_cropping_HWC_q7`
+- `ml\local_zero_padding_CHW_q15`
+- `ml\local_zero_padding_CHW_q7`
+- `ml\local_zero_padding_HWC_q15`
+- `ml\local_zero_padding_HWC_q7`
+- `ml\reshape_build`
+- `ml\reshape_free`
+- `ml\reshape_run`
+- `ml\reshape_s`
+- `ml\zero_padding_build`
+- `ml\zero_padding_run`
+- `ml\zeropadding_s`
+
+
+<a id="family-nn-pointwise-2"></a>
+### Поэлементные операции
+
+- `ml\local_up_sampling_q15_CHW`
+- `ml\local_up_sampling_q15_HWC`
+- `ml\local_up_sampling_q7_CHW`
+- `ml\local_up_sampling_q7_HWC`
+
 
 <a id="purpose-arithmetic"></a>
 ## Поэлементные и матричные вычисления
 
-- [`ml\Add`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L63)
-- [`ml\Mult`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L83)
-- [`ml\Sub`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L91)
-- [`ml\add_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L113)
-- [`ml\add_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L114)
-- [`ml\io_add_aux`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L171)
-- [`ml\kann_layer_layernorm`](../../docs/core_catalog/catalog/kann_kann.lmx#L157)
-- [`ml\kann_layer_layernorm2`](../../docs/core_catalog/catalog/kann_kann.lmx#L158)
-- [`ml\local_1_minor_z_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L175)
-- [`ml\local_add_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L176)
-- [`ml\local_add_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L177)
-- [`ml\local_dot_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L198)
-- [`ml\local_dot_q15_opt`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L199)
-- [`ml\local_dot_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L200)
-- [`ml\local_dot_q7_opt`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L201)
-- [`ml\local_mult_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L216)
-- [`ml\local_mult_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L217)
-- [`ml\local_multiple_add_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L218)
-- [`ml\local_multiple_add_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L219)
-- [`ml\local_multiple_mult_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L220)
-- [`ml\local_multiple_mult_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L221)
-- [`ml\local_multiple_sub_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L222)
-- [`ml\local_multiple_sub_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L223)
-- [`ml\local_sub_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L233)
-- [`ml\local_sub_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L234)
-- [`ml\mult_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L265)
-- [`ml\mult_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L266)
-- [`ml\prediction_summary`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L286)
-- [`ml\sub_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L310)
-- [`ml\sub_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L311)
+Поэлементные операции сопоставляют значения по координатам. Матричное умножение суммирует произведения по внутренней оси; условия совместимости размеров определяются выбранной операцией.
+
+- `ml\Add`
+- `ml\Mult`
+- `ml\Sub`
+- `ml\add_run`
+- `ml\add_s`
+- `ml\io_add_aux`
+- `ml\kann_layer_layernorm`
+- `ml\kann_layer_layernorm2`
+- `ml\local_1_minor_z_q15`
+- `ml\local_add_q15`
+- `ml\local_add_q7`
+- `ml\local_dot_q15`
+- `ml\local_dot_q15_opt`
+- `ml\local_dot_q7`
+- `ml\local_dot_q7_opt`
+- `ml\local_mult_q15`
+- `ml\local_mult_q7`
+- `ml\local_multiple_add_q15`
+- `ml\local_multiple_add_q7`
+- `ml\local_multiple_mult_q15`
+- `ml\local_multiple_mult_q7`
+- `ml\local_multiple_sub_q15`
+- `ml\local_multiple_sub_q7`
+- `ml\local_sub_q15`
+- `ml\local_sub_q7`
+- `ml\mult_run`
+- `ml\mult_s`
+- `ml\prediction_summary`
+- `ml\sub_run`
+- `ml\sub_s`
 
 <a id="purpose-activation"></a>
 ## Активации
 
-- [`ml\Activation`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L62)
-- [`ml\AdvReLU`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L64)
-- [`ml\LeakyReLU`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L79)
-- [`ml\ReLU`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L88)
-- [`ml\Sigmoid`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L89)
-- [`ml\Softmax`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L90)
-- [`ml\TanH`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L93)
-- [`ml\act_adv_relu`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L99)
-- [`ml\act_delete`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L100)
-- [`ml\act_get_dec_bit`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L101)
-- [`ml\act_hard_sigmoid`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L102)
-- [`ml\act_hard_tanh`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L103)
-- [`ml\act_leaky_relu`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L104)
-- [`ml\act_relu`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L105)
-- [`ml\act_sigmoid`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L106)
-- [`ml\act_tanh`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L107)
-- [`ml\act_tensor_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L108)
-- [`ml\activation_free`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L109)
-- [`ml\activation_function`](../../docs/core_catalog/catalog/micro_mlp_afan_neural_network.lmx#L41)
-- [`ml\activation_function_derivative`](../../docs/core_catalog/catalog/micro_mlp_afan_neural_network.lmx#L42)
-- [`ml\activation_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L110)
-- [`ml\genann_act_linear`](../../docs/core_catalog/catalog/genann_genann.lmx#L42)
-- [`ml\genann_act_relu`](../../docs/core_catalog/catalog/genann_genann.lmx#L43)
-- [`ml\genann_act_sigmoid`](../../docs/core_catalog/catalog/genann_genann.lmx#L44)
-- [`ml\genann_act_sigmoid_cached`](../../docs/core_catalog/catalog/genann_genann.lmx#L45)
-- [`ml\genann_act_tanh`](../../docs/core_catalog/catalog/genann_genann.lmx#L46)
-- [`ml\genann_act_threshold`](../../docs/core_catalog/catalog/genann_genann.lmx#L47)
-- [`ml\genann_init_sigmoid_lookup`](../../docs/core_catalog/catalog/genann_genann.lmx#L52)
-- [`ml\local_adv_relu_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L178)
-- [`ml\local_adv_relu_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L179)
-- [`ml\local_hard_sigmoid_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L206)
-- [`ml\local_hard_sigmoid_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L207)
-- [`ml\local_hard_tanh_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L208)
-- [`ml\local_hard_tanh_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L209)
-- [`ml\local_leaky_relu_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L210)
-- [`ml\local_leaky_relu_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L211)
-- [`ml\local_relu_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L227)
-- [`ml\local_relu_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L228)
-- [`ml\local_sigmoid_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L229)
-- [`ml\local_sigmoid_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L230)
-- [`ml\local_softmax_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L231)
-- [`ml\local_softmax_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L232)
-- [`ml\local_tanh_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L239)
-- [`ml\local_tanh_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L240)
-- [`ml\softmax_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L306)
-- [`ml\softmax_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L307)
-- [`ml\softmax_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L308)
+Активация преобразует выход нейрона или слоя. Для обучения соответствующая производная участвует в распространении градиента.
+
+
+<a id="family-nn-pointwise-3"></a>
+### Поэлементные операции
+
+- `ml\Activation`
+- `ml\AdvReLU`
+- `ml\LeakyReLU`
+- `ml\ReLU`
+- `ml\Sigmoid`
+- `ml\TanH`
+- `ml\act_adv_relu`
+- `ml\act_get_dec_bit`
+- `ml\act_hard_sigmoid`
+- `ml\act_hard_tanh`
+- `ml\act_leaky_relu`
+- `ml\act_relu`
+- `ml\act_sigmoid`
+- `ml\act_tanh`
+- `ml\act_tensor_run`
+- `ml\activation_function`
+- `ml\activation_function_derivative`
+- `ml\activation_run`
+- `ml\genann_act_linear`
+- `ml\genann_act_relu`
+- `ml\genann_act_sigmoid`
+- `ml\genann_act_sigmoid_cached`
+- `ml\genann_act_tanh`
+- `ml\genann_act_threshold`
+- `ml\genann_init_sigmoid_lookup`
+- `ml\local_adv_relu_q15`
+- `ml\local_adv_relu_q7`
+- `ml\local_hard_sigmoid_q15`
+- `ml\local_hard_sigmoid_q7`
+- `ml\local_hard_tanh_q15`
+- `ml\local_hard_tanh_q7`
+- `ml\local_leaky_relu_q15`
+- `ml\local_leaky_relu_q7`
+- `ml\local_relu_q15`
+- `ml\local_relu_q7`
+- `ml\local_sigmoid_q15`
+- `ml\local_sigmoid_q7`
+- `ml\local_tanh_q15`
+- `ml\local_tanh_q7`
 
 <a id="example-capi_44616543c9845426"></a>
-### Пример: `ml\genann_act_linear`
+#### Пример: `ml\genann_act_linear`
 
 Линейная активация точно сохраняет значение 3.25.
 
@@ -224,166 +317,202 @@ Examples:
 
 В проверке примера ожидается: `3.25`.
 
-[Пример и проверка результата](../../docs/core_catalog/bindings/genann_genann.help.lmx)
+[Пример на LMX](../../docs/core_catalog/bindings/genann_genann.help.lmx#L51) · [Тест на LMX](../../docs/core_catalog/bindings/genann_genann.help.lmx#L68)
+
+
+<a id="family-nn-normalize"></a>
+### Нормализация
+
+- `ml\Softmax`
+- `ml\local_softmax_q15`
+- `ml\local_softmax_q7`
+- `ml\softmax_build`
+- `ml\softmax_run`
+- `ml\softmax_s`
+
+
+<a id="family-allocate-2"></a>
+### Подготовка и освобождение памяти
+
+- `ml\act_delete`
+- `ml\activation_free`
+
 
 <a id="purpose-convolution"></a>
 ## Свёртки и pooling
 
-- [`ml\AvgPool`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L65)
-- [`ml\Conv2D`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L68)
-- [`ml\Conv2DTrans`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L69)
-- [`ml\DW_Conv2D`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L71)
-- [`ml\GlobalAvgPool`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L74)
-- [`ml\GlobalMaxPool`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L75)
-- [`ml\GlobalSumPool`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L76)
-- [`ml\MaxPool`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L82)
-- [`ml\SumPool`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L92)
-- [`ml\avgpool_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L115)
-- [`ml\avgpool_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L116)
-- [`ml\avgpool_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L117)
-- [`ml\avgpooling_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L118)
-- [`ml\conv2d_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L129)
-- [`ml\conv2d_free`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L130)
-- [`ml\conv2d_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L131)
-- [`ml\conv2d_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L132)
-- [`ml\conv2d_trans_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L133)
-- [`ml\conv2d_trans_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L134)
-- [`ml\conv2d_trans_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L135)
-- [`ml\conv_output_length`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L136)
-- [`ml\conv_trans_output_length`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L137)
-- [`ml\dw_conv2d_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L149)
-- [`ml\dw_conv2d_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L150)
-- [`ml\dw_conv2d_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L151)
-- [`ml\global_avgpool_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L158)
-- [`ml\global_maxpool_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L159)
-- [`ml\global_pool_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L160)
-- [`ml\global_sumpool_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L161)
-- [`ml\kann_layer_conv1d`](../../docs/core_catalog/catalog/kann_kann.lmx#L147)
-- [`ml\kann_layer_conv2d`](../../docs/core_catalog/catalog/kann_kann.lmx#L148)
-- [`ml\kann_new_weight_conv1d`](../../docs/core_catalog/catalog/kann_kann.lmx#L171)
-- [`ml\kann_new_weight_conv2d`](../../docs/core_catalog/catalog/kann_kann.lmx#L172)
-- [`ml\local_avepool_q15_CHW`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L180)
-- [`ml\local_avepool_q15_HWC`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L181)
-- [`ml\local_avepool_q7_CHW`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L182)
-- [`ml\local_avepool_q7_HWC`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L183)
-- [`ml\local_conv_trans_HWC_q15_nonsquare`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L184)
-- [`ml\local_conv_trans_HWC_q7_nonsquare`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L185)
-- [`ml\local_convolve_CHW_q15_nonsquare`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L186)
-- [`ml\local_convolve_CHW_q7_nonsquare`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L187)
-- [`ml\local_convolve_HWC_q15_nonsquare`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L188)
-- [`ml\local_convolve_HWC_q7_nonsquare`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L189)
-- [`ml\local_depthwise_separable_conv_CHW_q15_nonsquare`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L194)
-- [`ml\local_depthwise_separable_conv_CHW_q7_nonsquare`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L195)
-- [`ml\local_depthwise_separable_conv_HWC_q15_nonsquare`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L196)
-- [`ml\local_depthwise_separable_conv_HWC_q7_nonsquare`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L197)
-- [`ml\local_maxpool_q15_CHW`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L212)
-- [`ml\local_maxpool_q15_HWC`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L213)
-- [`ml\local_maxpool_q7_CHW`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L214)
-- [`ml\local_maxpool_q7_HWC`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L215)
-- [`ml\local_sumpool_q15_CHW`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L235)
-- [`ml\local_sumpool_q15_HWC`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L236)
-- [`ml\local_sumpool_q7_CHW`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L237)
-- [`ml\local_sumpool_q7_HWC`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L238)
-- [`ml\maxpool_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L253)
-- [`ml\maxpool_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L254)
-- [`ml\maxpool_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L255)
-- [`ml\sumpool_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L312)
-- [`ml\sumpool_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L313)
-- [`ml\sumpool_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L314)
+Свёртка применяет обучаемое ядро, а pooling собирает значения внутри окна. Размер ядра, шаг и границы определяют форму выходного тензора.
+
+
+<a id="family-nn-pointwise-4"></a>
+### Поэлементные операции
+
+- `ml\AvgPool`
+- `ml\Conv2D`
+- `ml\Conv2DTrans`
+- `ml\DW_Conv2D`
+- `ml\GlobalAvgPool`
+- `ml\GlobalMaxPool`
+- `ml\GlobalSumPool`
+- `ml\MaxPool`
+- `ml\SumPool`
+- `ml\avgpool_run`
+- `ml\avgpool_s`
+- `ml\conv2d_run`
+- `ml\conv2d_s`
+- `ml\conv2d_trans_run`
+- `ml\conv2d_trans_s`
+- `ml\dw_conv2d_run`
+- `ml\dw_conv2d_s`
+- `ml\global_avgpool_s`
+- `ml\global_maxpool_s`
+- `ml\global_sumpool_s`
+- `ml\kann_new_weight_conv1d`
+- `ml\kann_new_weight_conv2d`
+- `ml\local_avepool_q15_CHW`
+- `ml\local_avepool_q15_HWC`
+- `ml\local_avepool_q7_CHW`
+- `ml\local_avepool_q7_HWC`
+- `ml\local_conv_trans_HWC_q15_nonsquare`
+- `ml\local_conv_trans_HWC_q7_nonsquare`
+- `ml\local_convolve_CHW_q15_nonsquare`
+- `ml\local_convolve_CHW_q7_nonsquare`
+- `ml\local_convolve_HWC_q15_nonsquare`
+- `ml\local_convolve_HWC_q7_nonsquare`
+- `ml\local_depthwise_separable_conv_CHW_q15_nonsquare`
+- `ml\local_depthwise_separable_conv_CHW_q7_nonsquare`
+- `ml\local_depthwise_separable_conv_HWC_q15_nonsquare`
+- `ml\local_depthwise_separable_conv_HWC_q7_nonsquare`
+- `ml\local_maxpool_q15_CHW`
+- `ml\local_maxpool_q15_HWC`
+- `ml\local_maxpool_q7_CHW`
+- `ml\local_maxpool_q7_HWC`
+- `ml\local_sumpool_q15_CHW`
+- `ml\local_sumpool_q15_HWC`
+- `ml\local_sumpool_q7_CHW`
+- `ml\local_sumpool_q7_HWC`
+- `ml\maxpool_run`
+- `ml\maxpool_s`
+- `ml\sumpool_run`
+- `ml\sumpool_s`
+
+
+<a id="family-layer"></a>
+### Слои и выполнение модели
+
+- `ml\avgpool_build`
+- `ml\avgpooling_build`
+- `ml\conv2d_build`
+- `ml\conv2d_trans_build`
+- `ml\conv_output_length`
+- `ml\conv_trans_output_length`
+- `ml\dw_conv2d_build`
+- `ml\global_pool_build`
+- `ml\kann_layer_conv1d`
+- `ml\kann_layer_conv2d`
+- `ml\maxpool_build`
+- `ml\sumpool_build`
+
+
+<a id="family-allocate-3"></a>
+### Подготовка и освобождение памяти
+
+- `ml\conv2d_free`
+
 
 <a id="purpose-recurrent"></a>
 ## Рекуррентные слои
 
-- [`ml\gru_cell_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L162)
-- [`ml\gru_cell_free`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L163)
-- [`ml\gru_cell_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L164)
-- [`ml\gru_cell_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L165)
-- [`ml\kann_layer_gru`](../../docs/core_catalog/catalog/kann_kann.lmx#L154)
-- [`ml\kann_layer_gru2`](../../docs/core_catalog/catalog/kann_kann.lmx#L155)
-- [`ml\kann_layer_lstm`](../../docs/core_catalog/catalog/kann_kann.lmx#L159)
-- [`ml\kann_layer_rnn`](../../docs/core_catalog/catalog/kann_kann.lmx#L160)
-- [`ml\kann_layer_rnn2`](../../docs/core_catalog/catalog/kann_kann.lmx#L161)
-- [`ml\kann_rnn_end`](../../docs/core_catalog/catalog/kann_kann.lmx#L173)
-- [`ml\kann_rnn_start`](../../docs/core_catalog/catalog/kann_kann.lmx#L174) — Подготовить RNN к непрерывной подаче данных.
-- [`ml\lstm_cell_free`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L249)
-- [`ml\lstm_cell_q7_q15_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L250)
-- [`ml\lstm_cell_q7_q15_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L251)
-- [`ml\lstm_cell_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L252)
-- [`ml\rnn_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L292)
-- [`ml\rnn_free`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L293)
-- [`ml\rnn_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L294)
-- [`ml\rnn_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L295)
+- `ml\gru_cell_build`
+- `ml\gru_cell_free`
+- `ml\gru_cell_run`
+- `ml\gru_cell_s`
+- `ml\kann_layer_gru`
+- `ml\kann_layer_gru2`
+- `ml\kann_layer_lstm`
+- `ml\kann_layer_rnn`
+- `ml\kann_layer_rnn2`
+- `ml\kann_rnn_end`
+- `ml\kann_rnn_start` — Подготовить RNN к непрерывной подаче данных.
+- `ml\lstm_cell_free`
+- `ml\lstm_cell_q7_q15_build`
+- `ml\lstm_cell_q7_q15_run`
+- `ml\lstm_cell_s`
+- `ml\rnn_build`
+- `ml\rnn_free`
+- `ml\rnn_run`
+- `ml\rnn_s`
 
 <a id="purpose-model"></a>
 ## Построение и выполнение модели
 
-- [`ml\BaseLayer`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L66)
-- [`ml\Dense`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L72)
-- [`ml\Input`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L77)
-- [`ml\Lambda`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L78)
-- [`ml\Output`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L87)
-- [`ml\baselayer_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L119)
-- [`ml\border`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L120)
-- [`ml\check_model_version`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L124)
-- [`ml\compute_error`](../../docs/core_catalog/catalog/micro_mlp_afan_neural_network.lmx#L44)
-- [`ml\create_network`](../../docs/core_catalog/catalog/micro_mlp_afan_neural_network.lmx#L47)
-- [`ml\default_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L141)
-- [`ml\default_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L142)
-- [`ml\dense_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L144)
-- [`ml\dense_free`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L145)
-- [`ml\dense_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L146)
-- [`ml\dense_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L147)
-- [`ml\dilation`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L148)
-- [`ml\forward_propagation`](../../docs/core_catalog/catalog/micro_mlp_afan_neural_network.lmx#L48)
-- [`ml\free_network`](../../docs/core_catalog/catalog/micro_mlp_afan_neural_network.lmx#L49)
-- [`ml\genann_run`](../../docs/core_catalog/catalog/genann_genann.lmx#L55)
-- [`ml\initialize_weights`](../../docs/core_catalog/catalog/micro_mlp_afan_neural_network.lmx#L50)
-- [`ml\input_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L168)
-- [`ml\input_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L169)
-- [`ml\input_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L170)
-- [`ml\io_init`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L172)
-- [`ml\kann_eval`](../../docs/core_catalog/catalog/kann_kann.lmx#L141)
-- [`ml\kann_eval_out`](../../docs/core_catalog/catalog/kann_kann.lmx#L142)
-- [`ml\kann_layer_dense`](../../docs/core_catalog/catalog/kann_kann.lmx#L150)
-- [`ml\kann_layer_dense2`](../../docs/core_catalog/catalog/kann_kann.lmx#L151)
-- [`ml\kann_layer_dropout`](../../docs/core_catalog/catalog/kann_kann.lmx#L152)
-- [`ml\kann_layer_dropout2`](../../docs/core_catalog/catalog/kann_kann.lmx#L153)
-- [`ml\kann_layer_input`](../../docs/core_catalog/catalog/kann_kann.lmx#L156)
-- [`ml\kernel`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L173)
-- [`ml\load_network`](../../docs/core_catalog/catalog/micro_mlp_afan_neural_network.lmx#L51)
-- [`ml\local_fully_connected_mat_q7_vec_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L202)
-- [`ml\local_fully_connected_mat_q7_vec_q15_opt`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L203)
-- [`ml\local_fully_connected_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L204)
-- [`ml\local_fully_connected_q7_opt`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L205)
-- [`ml\model_compile`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L258)
-- [`ml\model_delete`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L259)
-- [`ml\model_delete_callback`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L260)
-- [`ml\model_io_format`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L261)
-- [`ml\model_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L262)
-- [`ml\model_set_callback`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L263)
-- [`ml\model_stat`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L264)
-- [`ml\new_model`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L267)
-- [`ml\nnom_predict`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L276)
-- [`ml\output_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L278)
-- [`ml\output_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L279)
-- [`ml\output_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L280)
-- [`ml\prediction_create`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L281)
-- [`ml\prediction_delete`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L282)
-- [`ml\prediction_end`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L283)
-- [`ml\prediction_matrix`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L284)
-- [`ml\prediction_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L285)
-- [`ml\prediction_top_k`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L287)
-- [`ml\save_network`](../../docs/core_catalog/catalog/micro_mlp_afan_neural_network.lmx#L52)
-- [`ml\sequencial_compile`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L299)
-- [`ml\shape`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L300)
-- [`ml\shape_size`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L301)
-- [`ml\simple_cell_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L304)
-- [`ml\stride`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L309)
-- [`ml\upsample_run`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L324)
-- [`ml\xtpredict`](../../docs/core_catalog/catalog/micro_mlp_tinn.lmx#L44)
+
+<a id="family-layer-2"></a>
+### Слои и выполнение модели
+
+- `ml\BaseLayer`
+- `ml\Dense`
+- `ml\Input`
+- `ml\Output`
+- `ml\baselayer_s`
+- `ml\check_model_version`
+- `ml\default_build`
+- `ml\dense_build`
+- `ml\dense_run`
+- `ml\dense_s`
+- `ml\forward_propagation`
+- `ml\input_build`
+- `ml\input_run`
+- `ml\input_s`
+- `ml\kann_layer_dense`
+- `ml\kann_layer_dense2`
+- `ml\kann_layer_dropout`
+- `ml\kann_layer_dropout2`
+- `ml\kann_layer_input`
+- `ml\model_compile`
+- `ml\model_io_format`
+- `ml\model_run`
+- `ml\model_set_callback`
+- `ml\model_stat`
+- `ml\new_model`
+- `ml\nnom_predict`
+- `ml\output_build`
+- `ml\output_run`
+- `ml\output_s`
+- `ml\prediction_create`
+- `ml\prediction_end`
+- `ml\prediction_matrix`
+- `ml\prediction_run`
+- `ml\prediction_top_k`
+- `ml\xtpredict`
+
+
+<a id="family-nn-pointwise-5"></a>
+### Поэлементные операции
+
+- `ml\Lambda`
+- `ml\border`
+- `ml\compute_error`
+- `ml\create_network`
+- `ml\default_run`
+- `ml\dilation`
+- `ml\genann_run`
+- `ml\initialize_weights`
+- `ml\io_init`
+- `ml\kann_eval`
+- `ml\kann_eval_out`
+- `ml\kernel`
+- `ml\local_fully_connected_mat_q7_vec_q15`
+- `ml\local_fully_connected_mat_q7_vec_q15_opt`
+- `ml\local_fully_connected_q7`
+- `ml\local_fully_connected_q7_opt`
+- `ml\sequencial_compile`
+- `ml\simple_cell_run`
+- `ml\stride`
+- `ml\upsample_run`
 
 <a id="example-capi_c55981e6d1e00d43"></a>
-### Пример: `ml\compute_error`
+#### Пример: `ml\compute_error`
 
 Для выходов 3 и 1 ошибка равна 2; для одинаковых выходов — нулю.
 
@@ -397,6 +526,16 @@ Examples:
             return: C99Direct_capi_c55981e6d1e00d43\invoke(output := output; expected_output := expected_output)
 ```
 
+В CODE этот пример можно вызвать с конкретными аргументами:
+
+```lmx
+C99Help_micro_mlp_afan_neural_network\Examples\usage\run(3.0, 1.0)
+C99Help_micro_mlp_afan_neural_network\Examples\usage\run(0.5, 0.5)
+```
+
+Результаты по порядку: `2.0`, `0.0`.
+
+
 Подготовленный request содержит следующие нативные аргументы:
 
 | Аргумент | Значение и смысл |
@@ -406,10 +545,34 @@ Examples:
 
 В проверке примера ожидается: `2.0`.
 
-[Пример и проверка результата](../../docs/core_catalog/bindings/micro_mlp_afan_neural_network.help.lmx)
+[Пример на LMX](../../docs/core_catalog/bindings/micro_mlp_afan_neural_network.help.lmx#L46) · [Тест на LMX](../../docs/core_catalog/bindings/micro_mlp_afan_neural_network.help.lmx#L61)
+
+
+<a id="family-allocate-4"></a>
+### Подготовка и освобождение памяти
+
+- `ml\dense_free`
+- `ml\free_network`
+- `ml\model_delete`
+- `ml\model_delete_callback`
+- `ml\prediction_delete`
+
+
+<a id="family-data-2"></a>
+### Данные и сериализация
+
+- `ml\load_network`
+- `ml\save_network`
+
+
+<a id="family-nn-shape-2"></a>
+### Преобразования формы
+
+- `ml\shape`
+- `ml\shape_size`
 
 <a id="example-capi_dc6db9b05e593795"></a>
-### Пример: `ml\shape_size`
+#### Пример: `ml\shape_size`
 
 Вычисление числа скалярных элементов при высоте 2, ширине 3 и четырёх каналах.
 
@@ -438,118 +601,28 @@ Examples:
 
 В проверке примера ожидается: `24`.
 
-[Пример и проверка результата](../../docs/core_catalog/bindings/nnom_nnom.help.lmx)
+[Пример на LMX](../../docs/core_catalog/bindings/nnom_nnom.help.lmx#L45) · [Тест на LMX](../../docs/core_catalog/bindings/nnom_nnom.help.lmx#L62)
+
 
 <a id="purpose-training"></a>
 ## Обучение и градиенты
 
-- [`ml\backward_propagation`](../../docs/core_catalog/catalog/micro_mlp_afan_neural_network.lmx#L43)
-- [`ml\compute_loss`](../../docs/core_catalog/catalog/micro_mlp_afan_neural_network.lmx#L45)
-- [`ml\compute_loss_derivative`](../../docs/core_catalog/catalog/micro_mlp_afan_neural_network.lmx#L46)
-- [`ml\genann_train`](../../docs/core_catalog/catalog/genann_genann.lmx#L56)
-- [`ml\kad_1minus`](../../docs/core_catalog/catalog/kann_kann.lmx#L49)
-- [`ml\kad_add`](../../docs/core_catalog/catalog/kann_kann.lmx#L50)
-- [`ml\kad_avg`](../../docs/core_catalog/catalog/kann_kann.lmx#L51)
-- [`ml\kad_avg1d`](../../docs/core_catalog/catalog/kann_kann.lmx#L52)
-- [`ml\kad_ce_bin`](../../docs/core_catalog/catalog/kann_kann.lmx#L53)
-- [`ml\kad_ce_bin_neg`](../../docs/core_catalog/catalog/kann_kann.lmx#L54)
-- [`ml\kad_ce_multi`](../../docs/core_catalog/catalog/kann_kann.lmx#L55)
-- [`ml\kad_ce_multi_weighted`](../../docs/core_catalog/catalog/kann_kann.lmx#L56)
-- [`ml\kad_check_grad`](../../docs/core_catalog/catalog/kann_kann.lmx#L57)
-- [`ml\kad_clone`](../../docs/core_catalog/catalog/kann_kann.lmx#L58)
-- [`ml\kad_cmul`](../../docs/core_catalog/catalog/kann_kann.lmx#L59)
-- [`ml\kad_compile`](../../docs/core_catalog/catalog/kann_kann.lmx#L60)
-- [`ml\kad_compile_array`](../../docs/core_catalog/catalog/kann_kann.lmx#L61) — Скомпилировать и линеаризовать вычислительный граф.
-- [`ml\kad_concat`](../../docs/core_catalog/catalog/kann_kann.lmx#L62)
-- [`ml\kad_concat_array`](../../docs/core_catalog/catalog/kann_kann.lmx#L63)
-- [`ml\kad_const`](../../docs/core_catalog/catalog/kann_kann.lmx#L64)
-- [`ml\kad_conv1d`](../../docs/core_catalog/catalog/kann_kann.lmx#L65)
-- [`ml\kad_conv2d`](../../docs/core_catalog/catalog/kann_kann.lmx#L66)
-- [`ml\kad_delete`](../../docs/core_catalog/catalog/kann_kann.lmx#L67)
-- [`ml\kad_drand`](../../docs/core_catalog/catalog/kann_kann.lmx#L68)
-- [`ml\kad_drand_normal`](../../docs/core_catalog/catalog/kann_kann.lmx#L69)
-- [`ml\kad_dropout`](../../docs/core_catalog/catalog/kann_kann.lmx#L70)
-- [`ml\kad_eval_at`](../../docs/core_catalog/catalog/kann_kann.lmx#L71) — Вычислить значение узла.
-- [`ml\kad_eval_marked`](../../docs/core_catalog/catalog/kann_kann.lmx#L74)
-- [`ml\kad_exp`](../../docs/core_catalog/catalog/kann_kann.lmx#L75)
-- [`ml\kad_feed`](../../docs/core_catalog/catalog/kann_kann.lmx#L76)
-- [`ml\kad_grad`](../../docs/core_catalog/catalog/kann_kann.lmx#L77)
-- [`ml\kad_len`](../../docs/core_catalog/catalog/kann_kann.lmx#L85)
-- [`ml\kad_load`](../../docs/core_catalog/catalog/kann_kann.lmx#L86)
-- [`ml\kad_log`](../../docs/core_catalog/catalog/kann_kann.lmx#L87)
-- [`ml\kad_matmul`](../../docs/core_catalog/catalog/kann_kann.lmx#L88)
-- [`ml\kad_max`](../../docs/core_catalog/catalog/kann_kann.lmx#L89)
-- [`ml\kad_max1d`](../../docs/core_catalog/catalog/kann_kann.lmx#L90)
-- [`ml\kad_max2d`](../../docs/core_catalog/catalog/kann_kann.lmx#L91)
-- [`ml\kad_mse`](../../docs/core_catalog/catalog/kann_kann.lmx#L92)
-- [`ml\kad_mul`](../../docs/core_catalog/catalog/kann_kann.lmx#L93)
-- [`ml\kad_n_pivots`](../../docs/core_catalog/catalog/kann_kann.lmx#L94)
-- [`ml\kad_print_graph`](../../docs/core_catalog/catalog/kann_kann.lmx#L96)
-- [`ml\kad_rand`](../../docs/core_catalog/catalog/kann_kann.lmx#L97)
-- [`ml\kad_reduce_mean`](../../docs/core_catalog/catalog/kann_kann.lmx#L98)
-- [`ml\kad_reduce_sum`](../../docs/core_catalog/catalog/kann_kann.lmx#L99)
-- [`ml\kad_relu`](../../docs/core_catalog/catalog/kann_kann.lmx#L100)
-- [`ml\kad_reshape`](../../docs/core_catalog/catalog/kann_kann.lmx#L101)
-- [`ml\kad_reverse`](../../docs/core_catalog/catalog/kann_kann.lmx#L102)
-- [`ml\kad_rng`](../../docs/core_catalog/catalog/kann_kann.lmx#L103)
-- [`ml\kad_sample_normal`](../../docs/core_catalog/catalog/kann_kann.lmx#L104)
-- [`ml\kad_save`](../../docs/core_catalog/catalog/kann_kann.lmx#L105)
-- [`ml\kad_saxpy`](../../docs/core_catalog/catalog/kann_kann.lmx#L106)
-- [`ml\kad_select`](../../docs/core_catalog/catalog/kann_kann.lmx#L107)
-- [`ml\kad_sigm`](../../docs/core_catalog/catalog/kann_kann.lmx#L108)
-- [`ml\kad_sin`](../../docs/core_catalog/catalog/kann_kann.lmx#L109)
-- [`ml\kad_size_const`](../../docs/core_catalog/catalog/kann_kann.lmx#L110)
-- [`ml\kad_size_var`](../../docs/core_catalog/catalog/kann_kann.lmx#L111)
-- [`ml\kad_slice`](../../docs/core_catalog/catalog/kann_kann.lmx#L112)
-- [`ml\kad_softmax`](../../docs/core_catalog/catalog/kann_kann.lmx#L113)
-- [`ml\kad_square`](../../docs/core_catalog/catalog/kann_kann.lmx#L114)
-- [`ml\kad_srand`](../../docs/core_catalog/catalog/kann_kann.lmx#L115)
-- [`ml\kad_stack`](../../docs/core_catalog/catalog/kann_kann.lmx#L116)
-- [`ml\kad_stdnorm`](../../docs/core_catalog/catalog/kann_kann.lmx#L117)
-- [`ml\kad_sub`](../../docs/core_catalog/catalog/kann_kann.lmx#L118)
-- [`ml\kad_switch`](../../docs/core_catalog/catalog/kann_kann.lmx#L119)
-- [`ml\kad_sync_dim`](../../docs/core_catalog/catalog/kann_kann.lmx#L120)
-- [`ml\kad_tanh`](../../docs/core_catalog/catalog/kann_kann.lmx#L121)
-- [`ml\kad_trap_fe`](../../docs/core_catalog/catalog/kann_kann.lmx#L122)
-- [`ml\kad_unroll`](../../docs/core_catalog/catalog/kann_kann.lmx#L123) — Развернуть рекуррентный вычислительный граф.
-- [`ml\kad_var`](../../docs/core_catalog/catalog/kann_kann.lmx#L125)
-- [`ml\kann_cost`](../../docs/core_catalog/catalog/kann_kann.lmx#L132) — Вычислить функцию потерь и при необходимости градиенты.
-- [`ml\kann_cost_fnn1`](../../docs/core_catalog/catalog/kann_kann.lmx#L133)
-- [`ml\kann_grad_clip`](../../docs/core_catalog/catalog/kann_kann.lmx#L146)
-- [`ml\kann_layer_cost`](../../docs/core_catalog/catalog/kann_kann.lmx#L149)
-- [`ml\kann_train_fnn1`](../../docs/core_catalog/catalog/kann_kann.lmx#L183)
-- [`ml\kann_train_fnn1b`](../../docs/core_catalog/catalog/kann_kann.lmx#L184)
-- [`ml\xttrain`](../../docs/core_catalog/catalog/micro_mlp_tinn.lmx#L47)
+Прямой проход вычисляет результат модели, функция ошибки сравнивает его с целью, а обратный проход получает градиенты. Обновление параметров использует выбранный алгоритм и его состояние.
 
-<a id="example-capi_7ad113e4ebee4519"></a>
-### Пример: `ml\kad_len`
 
-Подсчёт шести элементов узла формы [2,3].
+<a id="family-train"></a>
+### Вычисление ошибки и обучение
 
-```lmx
-Examples:
-    usage:
-        @BridgeData\CallRequest: request
-        required: request
-        return: @BridgeData\CallResult
-        run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_kann_kann\capi_7ad113e4ebee4519(request := activeRequest)
-```
-
-Подготовленный request содержит следующие нативные аргументы:
-
-| Аргумент | Значение и смысл |
-| --- | --- |
-| `p` | Живой `kad_node_t` с `n_d = 2`, `d[0] = 2`, `d[1] = 3`, созданный через допустимый API узлов или проверенный нативный набор данных. |
-
-В проверке примера ожидается: `6`.
-
-[Пример и проверка результата](../../docs/core_catalog/bindings/kann_kann.help.lmx)
+- `ml\backward_propagation`
+- `ml\compute_loss`
+- `ml\compute_loss_derivative`
+- `ml\genann_train`
+- `ml\kann_train_fnn1`
+- `ml\kann_train_fnn1b`
+- `ml\xttrain`
 
 <a id="example-capi_4fb2d4d5251fa733"></a>
-### Пример: `ml\xttrain`
+#### Пример: `ml\xttrain`
 
 Сеть 1-1-1 с нулевыми весами и смещениями предсказывает 0.5; для цели 0.5 ошибка нулевая.
 
@@ -581,36 +654,169 @@ Examples:
 
 В проверке примера ожидается: `0.0`.
 
-[Пример и проверка результата](../../docs/core_catalog/bindings/micro_mlp_tinn.help.lmx)
+[Пример на LMX](../../docs/core_catalog/bindings/micro_mlp_tinn.help.lmx#L60) · [Тест на LMX](../../docs/core_catalog/bindings/micro_mlp_tinn.help.lmx#L82)
+
+
+<a id="family-graph"></a>
+### Построение графа вычислений
+
+- `ml\kad_1minus`
+- `ml\kad_add`
+- `ml\kad_avg`
+- `ml\kad_avg1d`
+- `ml\kad_ce_bin`
+- `ml\kad_ce_bin_neg`
+- `ml\kad_ce_multi`
+- `ml\kad_ce_multi_weighted`
+- `ml\kad_check_grad`
+- `ml\kad_clone`
+- `ml\kad_cmul`
+- `ml\kad_compile`
+- `ml\kad_compile_array` — Скомпилировать и линеаризовать вычислительный граф.
+- `ml\kad_const`
+- `ml\kad_conv1d`
+- `ml\kad_conv2d`
+- `ml\kad_delete`
+- `ml\kad_drand`
+- `ml\kad_drand_normal`
+- `ml\kad_dropout`
+- `ml\kad_eval_at` — Вычислить значение узла.
+- `ml\kad_eval_marked`
+- `ml\kad_exp`
+- `ml\kad_feed`
+- `ml\kad_grad`
+- `ml\kad_len`
+- `ml\kad_load`
+- `ml\kad_log`
+- `ml\kad_max1d`
+- `ml\kad_max2d`
+- `ml\kad_mse`
+- `ml\kad_mul`
+- `ml\kad_n_pivots`
+- `ml\kad_print_graph`
+- `ml\kad_rand`
+- `ml\kad_relu`
+- `ml\kad_reverse`
+- `ml\kad_rng`
+- `ml\kad_sample_normal`
+- `ml\kad_save`
+- `ml\kad_saxpy`
+- `ml\kad_select`
+- `ml\kad_sigm`
+- `ml\kad_sin`
+- `ml\kad_size_const`
+- `ml\kad_size_var`
+- `ml\kad_square`
+- `ml\kad_srand`
+- `ml\kad_stack`
+- `ml\kad_stdnorm`
+- `ml\kad_sub`
+- `ml\kad_switch`
+- `ml\kad_sync_dim`
+- `ml\kad_tanh`
+- `ml\kad_trap_fe`
+- `ml\kad_unroll` — Развернуть рекуррентный вычислительный граф.
+- `ml\kad_var`
+
+<a id="example-capi_7ad113e4ebee4519"></a>
+#### Пример: `ml\kad_len`
+
+Подсчёт шести элементов узла формы [2,3].
+
+```lmx
+Examples:
+    usage:
+        @BridgeData\CallRequest: request
+        required: request
+        return: @BridgeData\CallResult
+        run:
+            throws: BridgeLowerError
+            @BridgeData\CallRequest: activeRequest request
+            return: C99Calls_kann_kann\capi_7ad113e4ebee4519(request := activeRequest)
+```
+
+Подготовленный request содержит следующие нативные аргументы:
+
+| Аргумент | Значение и смысл |
+| --- | --- |
+| `p` | Живой `kad_node_t` с `n_d = 2`, `d[0] = 2`, `d[1] = 3`, созданный через допустимый API узлов или проверенный нативный набор данных. |
+
+В проверке примера ожидается: `6`.
+
+[Пример на LMX](../../docs/core_catalog/bindings/kann_kann.help.lmx#L47) · [Тест на LMX](../../docs/core_catalog/bindings/kann_kann.help.lmx#L64)
+
+
+<a id="family-nn-shape-3"></a>
+### Преобразования формы
+
+- `ml\kad_concat`
+- `ml\kad_concat_array`
+- `ml\kad_reshape`
+- `ml\kad_slice`
+
+
+<a id="family-nn-matrix"></a>
+### Матричные произведения
+
+- `ml\kad_matmul`
+
+
+<a id="family-nn-reduce"></a>
+### Сведение по осям
+
+- `ml\kad_max`
+- `ml\kad_reduce_mean`
+- `ml\kad_reduce_sum`
+
+
+<a id="family-nn-normalize-2"></a>
+### Нормализация
+
+- `ml\kad_softmax`
+
+
+<a id="family-nn-pointwise-6"></a>
+### Поэлементные операции
+
+- `ml\kann_cost` — Вычислить функцию потерь и при необходимости градиенты.
+- `ml\kann_cost_fnn1`
+- `ml\kann_grad_clip`
+
+
+<a id="family-layer-3"></a>
+### Слои и выполнение модели
+
+- `ml\kann_layer_cost`
+
 
 <a id="purpose-utilities"></a>
 ## Параметры и служебные операции
 
-- [`ml\UpSample`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L94)
-- [`ml\genann_randomize`](../../docs/core_catalog/catalog/genann_genann.lmx#L53)
-- [`ml\kann_RMSprop`](../../docs/core_catalog/catalog/kann_kann.lmx#L126)
-- [`ml\kann_apply1`](../../docs/core_catalog/catalog/kann_kann.lmx#L127)
-- [`ml\kann_apply1_to`](../../docs/core_catalog/catalog/kann_kann.lmx#L128)
-- [`ml\kann_class_error`](../../docs/core_catalog/catalog/kann_kann.lmx#L129)
-- [`ml\kann_feed_dim`](../../docs/core_catalog/catalog/kann_kann.lmx#L144) — Получить размер входного узла при размере мини-пакета 1.
-- [`ml\kann_find`](../../docs/core_catalog/catalog/kann_kann.lmx#L145)
-- [`ml\kann_mt`](../../docs/core_catalog/catalog/kann_kann.lmx#L164) — Включить или выключить многопоточность; требуется pthread.
-- [`ml\kann_shuffle`](../../docs/core_catalog/catalog/kann_kann.lmx#L178)
-- [`ml\kann_switch`](../../docs/core_catalog/catalog/kann_kann.lmx#L182) — Переключить сеть между обучением и предсказанием; действует при наличии узлов переключения.
-- [`ml\kann_unroll`](../../docs/core_catalog/catalog/kann_kann.lmx#L185)
-- [`ml\kann_unroll_array`](../../docs/core_catalog/catalog/kann_kann.lmx#L186)
-- [`ml\local_q15_to_q7`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L224)
-- [`ml\local_q7_to_q15`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L225)
-- [`ml\local_q7_to_q15_no_shift`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L226)
-- [`ml\nnom_alignto`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L269)
-- [`ml\nnom_hook_length`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L271)
-- [`ml\nnom_io_length`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L272)
-- [`ml\nnom_set_static_buf`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L277)
-- [`ml\simple_cell_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L302)
-- [`ml\simple_cell_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L305)
-- [`ml\upsample_build`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L323)
-- [`ml\upsample_s`](../../docs/core_catalog/catalog/nnom_nnom.lmx#L325)
-- [`ml\xtbuild`](../../docs/core_catalog/catalog/micro_mlp_tinn.lmx#L41)
-- [`ml\xtprint`](../../docs/core_catalog/catalog/micro_mlp_tinn.lmx#L45)
+- `ml\UpSample`
+- `ml\genann_randomize`
+- `ml\kann_RMSprop`
+- `ml\kann_apply1`
+- `ml\kann_apply1_to`
+- `ml\kann_class_error`
+- `ml\kann_feed_dim` — Получить размер входного узла при размере мини-пакета 1.
+- `ml\kann_find`
+- `ml\kann_mt` — Включить или выключить многопоточность; требуется pthread.
+- `ml\kann_shuffle`
+- `ml\kann_switch` — Переключить сеть между обучением и предсказанием; действует при наличии узлов переключения.
+- `ml\kann_unroll`
+- `ml\kann_unroll_array`
+- `ml\local_q15_to_q7`
+- `ml\local_q7_to_q15`
+- `ml\local_q7_to_q15_no_shift`
+- `ml\nnom_alignto`
+- `ml\nnom_hook_length`
+- `ml\nnom_io_length`
+- `ml\nnom_set_static_buf`
+- `ml\simple_cell_build`
+- `ml\simple_cell_s`
+- `ml\upsample_build`
+- `ml\upsample_s`
+- `ml\xtbuild`
+- `ml\xtprint`
 
 [Все группы операторов](../operators.ru.md)

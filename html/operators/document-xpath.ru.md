@@ -6,9 +6,9 @@
 
 Группа: `document\xpath`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/scientific_formats_libxml2.lm3) | [Каталог](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx) |
+| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/scientific_formats_libxml2.lm3) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
 
 ## Содержание
 
@@ -20,175 +20,191 @@
 <a id="purpose-expressions"></a>
 ## Компиляция и вычисление XPath
 
-- [`document\xpath\xmlXPathCompile`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1548) — Скомпилировать выражение XPath.
-- [`document\xpath\xmlXPathCompiledEval`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1549)
-- [`document\xpath\xmlXPathCompiledEvalToBoolean`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1550)
-- [`document\xpath\xmlXPathCtxtCompile`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1559)
-- [`document\xpath\xmlXPathEval`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1569)
-- [`document\xpath\xmlXPathEvalExpr`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1570)
-- [`document\xpath\xmlXPathEvalExpression`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1571)
-- [`document\xpath\xmlXPathEvalPredicate`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1573)
-- [`document\xpath\xmlXPathEvaluatePredicateResult`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1574)
-- [`document\xpath\xmlXPathFreeParserContext`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1582)
-- [`document\xpath\xmlXPathNewParserContext`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1611) — Создать контекст парсера для выражения в указанном контексте XPath.
-- [`document\xpath\xmlXPathNodeEval`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1627)
-- [`document\xpath\xmlXPathParseNCName`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1652)
-- [`document\xpath\xmlXPathParseName`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1653)
-- [`document\xpath\xmlXPathStringEvalNumber`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1690)
+XPath вычисляется относительно контекста документа и текущего узла. Выражение можно выполнить сразу либо скомпилировать для повторного использования; результат имеет собственный тип и время жизни.
+
+- `document\xpath\xmlXPathCompile` — Скомпилировать выражение XPath.
+- `document\xpath\xmlXPathCompiledEval`
+- `document\xpath\xmlXPathCompiledEvalToBoolean`
+- `document\xpath\xmlXPathCtxtCompile`
+- `document\xpath\xmlXPathEval`
+- `document\xpath\xmlXPathEvalExpr`
+- `document\xpath\xmlXPathEvalExpression`
+- `document\xpath\xmlXPathEvalPredicate`
+- `document\xpath\xmlXPathEvaluatePredicateResult`
+- `document\xpath\xmlXPathFreeParserContext`
+- `document\xpath\xmlXPathNewParserContext` — Создать контекст парсера для выражения в указанном контексте XPath.
+- `document\xpath\xmlXPathNodeEval`
+- `document\xpath\xmlXPathParseNCName`
+- `document\xpath\xmlXPathParseName`
+- `document\xpath\xmlXPathStringEvalNumber`
 
 <a id="purpose-nodes"></a>
 ## Наборы узлов и обход
 
-- [`document\xpath\xmlXPathCastNodeSetToBoolean`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1532)
-- [`document\xpath\xmlXPathCastNodeSetToNumber`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1533)
-- [`document\xpath\xmlXPathCastNodeSetToString`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1534)
-- [`document\xpath\xmlXPathCastNodeToNumber`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1535)
-- [`document\xpath\xmlXPathCastNodeToString`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1536)
-- [`document\xpath\xmlXPathCmpNodes`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1546)
-- [`document\xpath\xmlXPathFreeNodeSet`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1579)
-- [`document\xpath\xmlXPathFreeNodeSetList`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1580)
-- [`document\xpath\xmlXPathHasSameNodes`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1590)
-- [`document\xpath\xmlXPathIsNodeType`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1596)
-- [`document\xpath\xmlXPathNewNodeSet`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1609)
-- [`document\xpath\xmlXPathNewNodeSetList`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1610)
-- [`document\xpath\xmlXPathNextAncestor`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1614)
-- [`document\xpath\xmlXPathNextAncestorOrSelf`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1615)
-- [`document\xpath\xmlXPathNextAttribute`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1616)
-- [`document\xpath\xmlXPathNextChild`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1617)
-- [`document\xpath\xmlXPathNextDescendant`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1618)
-- [`document\xpath\xmlXPathNextDescendantOrSelf`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1619)
-- [`document\xpath\xmlXPathNextFollowing`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1620)
-- [`document\xpath\xmlXPathNextFollowingSibling`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1621)
-- [`document\xpath\xmlXPathNextNamespace`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1622)
-- [`document\xpath\xmlXPathNextParent`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1623)
-- [`document\xpath\xmlXPathNextPreceding`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1624)
-- [`document\xpath\xmlXPathNextPrecedingSibling`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1625)
-- [`document\xpath\xmlXPathNextSelf`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1626)
-- [`document\xpath\xmlXPathNodeLeading`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1628)
-- [`document\xpath\xmlXPathNodeLeadingSorted`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1629)
-- [`document\xpath\xmlXPathNodeSetAdd`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1630)
-- [`document\xpath\xmlXPathNodeSetAddNs`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1631)
-- [`document\xpath\xmlXPathNodeSetAddUnique`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1632)
-- [`document\xpath\xmlXPathNodeSetContains`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1633)
-- [`document\xpath\xmlXPathNodeSetCreate`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1634)
-- [`document\xpath\xmlXPathNodeSetDel`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1635)
-- [`document\xpath\xmlXPathNodeSetFreeNs`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1636)
-- [`document\xpath\xmlXPathNodeSetMerge`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1640)
-- [`document\xpath\xmlXPathNodeSetRemove`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1641)
-- [`document\xpath\xmlXPathNodeSetSort`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1642)
-- [`document\xpath\xmlXPathNodeTrailing`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1643)
-- [`document\xpath\xmlXPathNodeTrailingSorted`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1644)
-- [`document\xpath\xmlXPathPopNodeSet`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1656)
-- [`document\xpath\xmlXPathRoot`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1680)
-- [`document\xpath\xmlXPathSetContextNode`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1683)
-- [`document\xpath\xmlXPathWrapNodeSet`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1710)
+Набор узлов хранит результаты выбора и поддерживает объединение, сравнение и обход. Преобразование набора в строку, число или boolean следует правилам XPath.
+
+- `document\xpath\xmlXPathCastNodeSetToBoolean`
+- `document\xpath\xmlXPathCastNodeSetToNumber`
+- `document\xpath\xmlXPathCastNodeSetToString`
+- `document\xpath\xmlXPathCastNodeToNumber`
+- `document\xpath\xmlXPathCastNodeToString`
+- `document\xpath\xmlXPathCmpNodes`
+- `document\xpath\xmlXPathFreeNodeSet`
+- `document\xpath\xmlXPathFreeNodeSetList`
+- `document\xpath\xmlXPathHasSameNodes`
+- `document\xpath\xmlXPathIsNodeType`
+- `document\xpath\xmlXPathNewNodeSet`
+- `document\xpath\xmlXPathNewNodeSetList`
+- `document\xpath\xmlXPathNextAncestor`
+- `document\xpath\xmlXPathNextAncestorOrSelf`
+- `document\xpath\xmlXPathNextAttribute`
+- `document\xpath\xmlXPathNextChild`
+- `document\xpath\xmlXPathNextDescendant`
+- `document\xpath\xmlXPathNextDescendantOrSelf`
+- `document\xpath\xmlXPathNextFollowing`
+- `document\xpath\xmlXPathNextFollowingSibling`
+- `document\xpath\xmlXPathNextNamespace`
+- `document\xpath\xmlXPathNextParent`
+- `document\xpath\xmlXPathNextPreceding`
+- `document\xpath\xmlXPathNextPrecedingSibling`
+- `document\xpath\xmlXPathNextSelf`
+- `document\xpath\xmlXPathNodeLeading`
+- `document\xpath\xmlXPathNodeLeadingSorted`
+- `document\xpath\xmlXPathNodeSetAdd`
+- `document\xpath\xmlXPathNodeSetAddNs`
+- `document\xpath\xmlXPathNodeSetAddUnique`
+- `document\xpath\xmlXPathNodeSetContains`
+- `document\xpath\xmlXPathNodeSetCreate`
+- `document\xpath\xmlXPathNodeSetDel`
+- `document\xpath\xmlXPathNodeSetFreeNs`
+- `document\xpath\xmlXPathNodeSetMerge`
+- `document\xpath\xmlXPathNodeSetRemove`
+- `document\xpath\xmlXPathNodeSetSort`
+- `document\xpath\xmlXPathNodeTrailing`
+- `document\xpath\xmlXPathNodeTrailingSorted`
+- `document\xpath\xmlXPathPopNodeSet`
+- `document\xpath\xmlXPathRoot`
+- `document\xpath\xmlXPathSetContextNode`
+- `document\xpath\xmlXPathWrapNodeSet`
 
 <a id="purpose-values"></a>
 ## Значения, преобразования и функции
 
-- [`document\xpath\xmlXPathBooleanFunction`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1529)
-- [`document\xpath\xmlXPathCastBooleanToNumber`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1530)
-- [`document\xpath\xmlXPathCastBooleanToString`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1531)
-- [`document\xpath\xmlXPathCastNumberToBoolean`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1537) — Преобразование в базовые типы.
-- [`document\xpath\xmlXPathCastNumberToString`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1538)
-- [`document\xpath\xmlXPathCastStringToBoolean`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1539)
-- [`document\xpath\xmlXPathCastStringToNumber`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1540)
-- [`document\xpath\xmlXPathCastToBoolean`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1541)
-- [`document\xpath\xmlXPathCastToNumber`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1542)
-- [`document\xpath\xmlXPathCastToString`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1543)
-- [`document\xpath\xmlXPathCeilingFunction`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1544)
-- [`document\xpath\xmlXPathConcatFunction`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1551)
-- [`document\xpath\xmlXPathContainsFunction`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1552)
-- [`document\xpath\xmlXPathConvertBoolean`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1554)
-- [`document\xpath\xmlXPathConvertNumber`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1556)
-- [`document\xpath\xmlXPathConvertString`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1557)
-- [`document\xpath\xmlXPathCountFunction`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1558)
-- [`document\xpath\xmlXPathDebugDumpObject`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1561)
-- [`document\xpath\xmlXPathFalseFunction`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1575)
-- [`document\xpath\xmlXPathFloorFunction`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1576)
-- [`document\xpath\xmlXPathFreeObject`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1581)
-- [`document\xpath\xmlXPathFunctionLookup`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1585)
-- [`document\xpath\xmlXPathFunctionLookupNS`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1586)
-- [`document\xpath\xmlXPathIdFunction`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1591)
-- [`document\xpath\xmlXPathLangFunction`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1597)
-- [`document\xpath\xmlXPathLastFunction`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1598)
-- [`document\xpath\xmlXPathLocalNameFunction`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1601)
-- [`document\xpath\xmlXPathNamespaceURIFunction`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1604)
-- [`document\xpath\xmlXPathNewBoolean`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1605)
-- [`document\xpath\xmlXPathNewCString`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1606)
-- [`document\xpath\xmlXPathNewContext`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1607)
-- [`document\xpath\xmlXPathNewFloat`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1608)
-- [`document\xpath\xmlXPathNewString`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1612)
-- [`document\xpath\xmlXPathNewValueTree`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1613)
-- [`document\xpath\xmlXPathNormalizeFunction`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1645)
-- [`document\xpath\xmlXPathNotFunction`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1647)
-- [`document\xpath\xmlXPathNumberFunction`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1649)
-- [`document\xpath\xmlXPathObjectCopy`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1650)
-- [`document\xpath\xmlXPathPopBoolean`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1654)
-- [`document\xpath\xmlXPathPopExternal`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1655)
-- [`document\xpath\xmlXPathPopNumber`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1657)
-- [`document\xpath\xmlXPathPopString`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1658)
-- [`document\xpath\xmlXPathPositionFunction`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1659)
-- [`document\xpath\xmlXPathRegisterAllFunctions`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1660)
-- [`document\xpath\xmlXPathRegisterFunc`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1661)
-- [`document\xpath\xmlXPathRegisterFuncLookup`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1662)
-- [`document\xpath\xmlXPathRegisterFuncNS`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1663)
-- [`document\xpath\xmlXPathRegisteredFuncsCleanup`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1668)
-- [`document\xpath\xmlXPathRoundFunction`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1681)
-- [`document\xpath\xmlXPathStartsWithFunction`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1689)
-- [`document\xpath\xmlXPathStringFunction`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1691)
-- [`document\xpath\xmlXPathStringLengthFunction`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1692)
-- [`document\xpath\xmlXPathSubstringAfterFunction`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1694)
-- [`document\xpath\xmlXPathSubstringBeforeFunction`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1695)
-- [`document\xpath\xmlXPathSubstringFunction`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1696)
-- [`document\xpath\xmlXPathSumFunction`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1697)
-- [`document\xpath\xmlXPathTranslateFunction`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1700)
-- [`document\xpath\xmlXPathTrueFunction`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1701)
-- [`document\xpath\xmlXPathValuePop`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1703)
-- [`document\xpath\xmlXPathWrapCString`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1708)
-- [`document\xpath\xmlXPathWrapExternal`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1709)
-- [`document\xpath\xmlXPathWrapString`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1711)
+XPath работает с boolean, числами, строками и наборами узлов. Встроенные функции читают аргументы из контекста вычисления; функции Cast преобразуют уже полученные значения.
+
+### Создание и преобразование значений
+
+- `document\xpath\xmlXPathCastBooleanToNumber`
+- `document\xpath\xmlXPathCastBooleanToString`
+- `document\xpath\xmlXPathCastNumberToBoolean` — Преобразование в базовые типы.
+- `document\xpath\xmlXPathCastNumberToString`
+- `document\xpath\xmlXPathCastStringToBoolean`
+- `document\xpath\xmlXPathCastStringToNumber`
+- `document\xpath\xmlXPathCastToBoolean`
+- `document\xpath\xmlXPathCastToNumber`
+- `document\xpath\xmlXPathCastToString`
+- `document\xpath\xmlXPathConvertBoolean`
+- `document\xpath\xmlXPathConvertNumber`
+- `document\xpath\xmlXPathConvertString`
+- `document\xpath\xmlXPathFreeObject`
+- `document\xpath\xmlXPathNewBoolean`
+- `document\xpath\xmlXPathNewCString`
+- `document\xpath\xmlXPathNewContext`
+- `document\xpath\xmlXPathNewFloat`
+- `document\xpath\xmlXPathNewString`
+- `document\xpath\xmlXPathNewValueTree`
+- `document\xpath\xmlXPathObjectCopy`
+- `document\xpath\xmlXPathWrapCString`
+- `document\xpath\xmlXPathWrapExternal`
+- `document\xpath\xmlXPathWrapString`
+
+### Строковые функции
+
+- `document\xpath\xmlXPathConcatFunction`
+- `document\xpath\xmlXPathContainsFunction`
+- `document\xpath\xmlXPathNormalizeFunction`
+- `document\xpath\xmlXPathPopString`
+- `document\xpath\xmlXPathStartsWithFunction`
+- `document\xpath\xmlXPathStringFunction`
+- `document\xpath\xmlXPathStringLengthFunction`
+- `document\xpath\xmlXPathSubstringAfterFunction`
+- `document\xpath\xmlXPathSubstringBeforeFunction`
+- `document\xpath\xmlXPathSubstringFunction`
+- `document\xpath\xmlXPathTranslateFunction`
+
+### Числа и логические функции
+
+- `document\xpath\xmlXPathBooleanFunction`
+- `document\xpath\xmlXPathCeilingFunction`
+- `document\xpath\xmlXPathCountFunction`
+- `document\xpath\xmlXPathDebugDumpObject`
+- `document\xpath\xmlXPathFalseFunction`
+- `document\xpath\xmlXPathFloorFunction`
+- `document\xpath\xmlXPathFunctionLookup`
+- `document\xpath\xmlXPathFunctionLookupNS`
+- `document\xpath\xmlXPathIdFunction`
+- `document\xpath\xmlXPathLangFunction`
+- `document\xpath\xmlXPathLastFunction`
+- `document\xpath\xmlXPathLocalNameFunction`
+- `document\xpath\xmlXPathNamespaceURIFunction`
+- `document\xpath\xmlXPathNotFunction`
+- `document\xpath\xmlXPathNumberFunction`
+- `document\xpath\xmlXPathPopBoolean`
+- `document\xpath\xmlXPathPopExternal`
+- `document\xpath\xmlXPathPopNumber`
+- `document\xpath\xmlXPathPositionFunction`
+- `document\xpath\xmlXPathRegisterAllFunctions`
+- `document\xpath\xmlXPathRegisterFunc`
+- `document\xpath\xmlXPathRegisterFuncLookup`
+- `document\xpath\xmlXPathRegisterFuncNS`
+- `document\xpath\xmlXPathRegisteredFuncsCleanup`
+- `document\xpath\xmlXPathRoundFunction`
+- `document\xpath\xmlXPathSumFunction`
+- `document\xpath\xmlXPathTrueFunction`
+- `document\xpath\xmlXPathValuePop`
 
 <a id="purpose-context"></a>
 ## Контексты, пространства имён и переменные
 
-- [`document\xpath\xmlXPathAddValues`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1527)
-- [`document\xpath\xmlXPathCompareValues`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1547)
-- [`document\xpath\xmlXPathContextSetCache`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1553)
-- [`document\xpath\xmlXPathDebugDumpCompExpr`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1560)
-- [`document\xpath\xmlXPathDifference`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1562)
-- [`document\xpath\xmlXPathDistinct`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1563)
-- [`document\xpath\xmlXPathDistinctSorted`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1564)
-- [`document\xpath\xmlXPathDivValues`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1565)
-- [`document\xpath\xmlXPathEqualValues`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1567)
-- [`document\xpath\xmlXPathErr`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1568)
-- [`document\xpath\xmlXPathFreeCompExpr`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1577)
-- [`document\xpath\xmlXPathFreeContext`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1578)
-- [`document\xpath\xmlXPathInit`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1592)
-- [`document\xpath\xmlXPathIntersection`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1593)
-- [`document\xpath\xmlXPathIsInf`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1594)
-- [`document\xpath\xmlXPathIsNaN`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1595)
-- [`document\xpath\xmlXPathLeading`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1599)
-- [`document\xpath\xmlXPathLeadingSorted`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1600)
-- [`document\xpath\xmlXPathModValues`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1602)
-- [`document\xpath\xmlXPathMultValues`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1603)
-- [`document\xpath\xmlXPathNotEqualValues`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1646)
-- [`document\xpath\xmlXPathNsLookup`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1648)
-- [`document\xpath\xmlXPathOrderDocElems`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1651)
-- [`document\xpath\xmlXPathRegisterNs`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1664)
-- [`document\xpath\xmlXPathRegisterVariable`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1665)
-- [`document\xpath\xmlXPathRegisterVariableLookup`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1666)
-- [`document\xpath\xmlXPathRegisterVariableNS`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1667)
-- [`document\xpath\xmlXPathRegisteredNsCleanup`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1669)
-- [`document\xpath\xmlXPathRegisteredVariablesCleanup`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1670)
-- [`document\xpath\xmlXPathSetErrorHandler`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1685)
-- [`document\xpath\xmlXPathSubValues`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1693)
-- [`document\xpath\xmlXPathTrailing`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1698)
-- [`document\xpath\xmlXPathTrailingSorted`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1699)
-- [`document\xpath\xmlXPathValueFlipSign`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1702)
-- [`document\xpath\xmlXPathValuePush`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1704)
-- [`document\xpath\xmlXPathVariableLookup`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1705)
-- [`document\xpath\xmlXPathVariableLookupNS`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1707)
-- [`document\xpath\xmlXPatherror`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1712)
+Контекст хранит текущий узел, пространства имён, переменные и доступные функции. Внутренние операции со стеком обслуживают вычислитель; настройки контекста задают окружение пользовательского выражения.
+
+- `document\xpath\xmlXPathAddValues`
+- `document\xpath\xmlXPathCompareValues`
+- `document\xpath\xmlXPathContextSetCache`
+- `document\xpath\xmlXPathDebugDumpCompExpr`
+- `document\xpath\xmlXPathDifference`
+- `document\xpath\xmlXPathDistinct`
+- `document\xpath\xmlXPathDistinctSorted`
+- `document\xpath\xmlXPathDivValues`
+- `document\xpath\xmlXPathEqualValues`
+- `document\xpath\xmlXPathErr`
+- `document\xpath\xmlXPathFreeCompExpr`
+- `document\xpath\xmlXPathFreeContext`
+- `document\xpath\xmlXPathInit`
+- `document\xpath\xmlXPathIntersection`
+- `document\xpath\xmlXPathIsInf`
+- `document\xpath\xmlXPathIsNaN`
+- `document\xpath\xmlXPathLeading`
+- `document\xpath\xmlXPathLeadingSorted`
+- `document\xpath\xmlXPathModValues`
+- `document\xpath\xmlXPathMultValues`
+- `document\xpath\xmlXPathNotEqualValues`
+- `document\xpath\xmlXPathNsLookup`
+- `document\xpath\xmlXPathOrderDocElems`
+- `document\xpath\xmlXPathRegisterNs`
+- `document\xpath\xmlXPathRegisterVariable`
+- `document\xpath\xmlXPathRegisterVariableLookup`
+- `document\xpath\xmlXPathRegisterVariableNS`
+- `document\xpath\xmlXPathRegisteredNsCleanup`
+- `document\xpath\xmlXPathRegisteredVariablesCleanup`
+- `document\xpath\xmlXPathSetErrorHandler`
+- `document\xpath\xmlXPathSubValues`
+- `document\xpath\xmlXPathTrailing`
+- `document\xpath\xmlXPathTrailingSorted`
+- `document\xpath\xmlXPathValueFlipSign`
+- `document\xpath\xmlXPathValuePush`
+- `document\xpath\xmlXPathVariableLookup`
+- `document\xpath\xmlXPathVariableLookupNS`
+- `document\xpath\xmlXPatherror`
 
 [Все группы операторов](../operators.ru.md)

@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_knowledge_extra_matio:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_knowledge_extra_matio:
         []char: version "1.6.0"
         []char: license "BSD-2-Clause AND CC0-1.0 AND LicenseRef-snprintf-permissive"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Индексация массивов MAT"
+            []char: summary "Чтение и запись массивов MATLAB MAT с явными размерностями и типом элементов."
+            []char: operation "Преобразование индексов [2,3] с нумерацией от 1 в массиве размером 2 × 3 в линейное смещение 5 с нумерацией от 0."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

@@ -1,6 +1,10 @@
 {
   "schema": "lmx.library.help.topics.v1",
   "language": "en",
+  "brief_languages": [
+    "en",
+    "ru"
+  ],
   "revision": "2026-11-30",
   "source_archive": "LMX-30-Nov-2026-6.tar.gz",
   "source_archive_sha256": "4be8e7b77529df3569f5dc115308db91b4645a771b8d91d587ad1627d4cdbc51",
@@ -11,6 +15,17 @@
       "title": "Jansson JSON values",
       "brief": "Parse, build and serialize JSON with reference-counted values. New references must be released with json_decref; borrowed references remain owned by their parent.",
       "operation": "Compare the pinned Jansson version with 2.15.1.",
+      "brief_translations": {
+        "ru": {
+          "title": "Jansson — JSON",
+          "brief": "Разбор, построение и сериализация JSON со счётчиком ссылок. Новые ссылки освобождаются через json_decref; заимствованными ссылками владеет родитель.",
+          "operation": "Сравнение версии Jansson с 2.15.1.",
+          "upstream_notes": [
+            "Поиск обычно возвращает заимствованную ссылку. Чтобы использовать объект после уничтожения владельца, явно увеличьте счётчик ссылок.",
+            "Функции с _new в имени принимают владение ссылкой; повторно освобождать эту ссылку нельзя."
+          ]
+        }
+      },
       "call_id": "capi_49f65f3906c14e7d",
       "result_type": "int",
       "test_kind": "equal",
@@ -214,6 +229,13 @@
       "title": "liquid-dsp signal processing",
       "brief": "Streaming filters, modulation, resampling and signal-processing primitives. Stateful DSP objects have matching create/destroy operations and retain sample history between calls.",
       "operation": "Read the pinned runtime version number encoded as major<<16 | minor<<8 | patch.",
+      "brief_translations": {
+        "ru": {
+          "title": "liquid-dsp — обработка сигналов",
+          "brief": "Потоковые фильтры, модуляция, ресемплинг и базовые операции DSP. Объекты сохраняют историю отсчётов между вызовами и имеют парные операции create/destroy.",
+          "operation": "Чтение номера версии в формате major<<16 | minor<<8 | patch."
+        }
+      },
       "call_id": "capi_39a0f53f6dcd0327",
       "result_type": "int",
       "test_kind": "equal",
@@ -299,6 +321,13 @@
       "title": "Quiet data over audio",
       "brief": "Encode and decode data frames as audio samples using configurable modem profiles. Encoder and decoder resources own DSP state and must be destroyed after use.",
       "operation": "Inspect the configured payload length of a prepared encoder.",
+      "brief_translations": {
+        "ru": {
+          "title": "Quiet — передача данных через звук",
+          "brief": "Кодирование кадров данных в звуковые отсчёты и обратное декодирование по настраиваемым профилям модема. Кодер и декодер владеют состоянием DSP и уничтожаются после использования.",
+          "operation": "Чтение настроенной длины полезных данных подготовленного кодера."
+        }
+      },
       "call_id": "capi_c3ffab0581b752ae",
       "result_type": "size_t",
       "test_kind": "equal",
@@ -430,6 +459,13 @@
       "title": "CMP MessagePack",
       "brief": "Read and write MessagePack through caller-supplied I/O callbacks. The context borrows those callbacks and their storage.",
       "operation": "Read the MessagePack specification version supported by this CMP snapshot.",
+      "brief_translations": {
+        "ru": {
+          "title": "CMP — MessagePack",
+          "brief": "Чтение и запись MessagePack через функции ввода-вывода, переданные вызывающим кодом. Контекст заимствует эти функции и связанные с ними данные.",
+          "operation": "Чтение поддерживаемой версии спецификации MessagePack."
+        }
+      },
       "call_id": "capi_08f8746b69de6589",
       "result_type": "u32",
       "test_kind": "equal",
@@ -520,6 +556,13 @@
       "title": "Kuba ZIP archives",
       "brief": "Create, read and append ZIP archives through an archive handle and an explicitly opened current entry. Close the entry before closing the archive.",
       "operation": "Read the uncompressed size of an in-memory ZIP entry containing abc.",
+      "brief_translations": {
+        "ru": {
+          "title": "Kuba — ZIP-архивы",
+          "brief": "Создание, чтение и дополнение ZIP-архивов через дескриптор архива и явно открытую текущую запись. Запись закрывается перед архивом.",
+          "operation": "Чтение несжатого размера записи ZIP в памяти, содержащей abc."
+        }
+      },
       "call_id": "capi_f65ca532064869ff",
       "result_type": "ullong",
       "test_kind": "equal",
@@ -649,6 +692,13 @@
       "title": "LZMA SDK compression",
       "brief": "LZMA/LZMA2 coding, archive primitives and checksums. Codec objects use caller-selected allocators and explicit initialization.",
       "operation": "Compute the standard CRC-32 checksum of the nine ASCII bytes 123456789.",
+      "brief_translations": {
+        "ru": {
+          "title": "LZMA SDK — сжатие",
+          "brief": "Кодирование LZMA/LZMA2, архивные операции и контрольные суммы. Объекты кодека используют выбранные вызывающим аллокаторы и явную инициализацию.",
+          "operation": "Вычисление стандартной CRC-32 для девяти ASCII-байтов 123456789."
+        }
+      },
       "call_id": "capi_bbee104113a18a45",
       "result_type": "@BridgeAbi\\NativeValue",
       "test_kind": "equal",
@@ -831,6 +881,13 @@
       "title": "MPack MessagePack",
       "brief": "MessagePack readers, writers, tags and trees. Tags are value descriptors; reader/tree storage follows the corresponding destroy contract.",
       "operation": "Read the element count from a valid array tag.",
+      "brief_translations": {
+        "ru": {
+          "title": "MPack — MessagePack",
+          "brief": "Чтение и запись MessagePack, теги и деревья. Тег описывает значение; память объектов чтения и деревьев освобождается соответствующей операцией destroy.",
+          "operation": "Чтение числа элементов из корректного тега массива."
+        }
+      },
       "call_id": "capi_16462462601c975c",
       "result_type": "u32",
       "test_kind": "equal",
@@ -960,6 +1017,13 @@
       "title": "Nanopb Protocol Buffers",
       "brief": "Small Protocol Buffers encoder/decoder using generated message descriptors and bounded streams. Message fields and callback lifetimes must match the generated schema.",
       "operation": "Encode the unsigned integer 150 as a two-byte Protocol Buffers varint.",
+      "brief_translations": {
+        "ru": {
+          "title": "Nanopb — Protocol Buffers",
+          "brief": "Компактный кодер и декодер Protocol Buffers с генерируемыми описаниями сообщений и ограниченными потоками. Поля сообщения и время жизни callbacks должны соответствовать схеме.",
+          "operation": "Кодирование беззнакового числа 150 в двухбайтовый varint Protocol Buffers."
+        }
+      },
       "call_id": "capi_c147d1fb808842eb",
       "result_type": "_Bool",
       "test_kind": "equal",
@@ -1150,6 +1214,17 @@
       "title": "Zstandard compression",
       "brief": "Fast lossless compression with one-shot and streaming contexts. Result sizes may encode errors and must be checked with ZSTD_isError.",
       "operation": "Read the exact version of the pinned Zstandard snapshot.",
+      "brief_translations": {
+        "ru": {
+          "title": "Zstandard — сжатие",
+          "brief": "Быстрое сжатие без потерь с однократными и потоковыми операциями. Возвращаемый размер может кодировать ошибку; его проверяют через ZSTD_isError.",
+          "operation": "Чтение точного номера версии Zstandard.",
+          "upstream_notes": [
+            "Результат size_t может кодировать ошибку. Прежде чем считать его числом байтов, вызовите ZSTD_isError.",
+            "При декодировании передавайте точную длину сжатых данных; ёмкость буфера не равна длине закодированного кадра."
+          ]
+        }
+      },
       "call_id": "capi_4ff949c990ba23b6",
       "result_type": "unsigned",
       "test_kind": "equal",
@@ -1257,6 +1332,13 @@
       "title": "Cephes special functions",
       "brief": "Real-valued elementary, probability and special functions through the collection namespace. Respect each function domain and numerical error behavior.",
       "operation": "Evaluate the odd error function at zero.",
+      "brief_translations": {
+        "ru": {
+          "title": "Cephes — специальные функции",
+          "brief": "Вещественные элементарные, вероятностные и специальные функции в пространстве имён коллекции. Для каждой функции учитываются область определения и численные ошибки.",
+          "operation": "Вычисление нечётной функции ошибок в нуле."
+        }
+      },
       "call_id": "capi_24f08cafb8396540",
       "result_type": "double",
       "test_kind": "equal",
@@ -1390,6 +1472,13 @@
       "title": "CMPFIT least-squares fitting",
       "brief": "Levenberg-Marquardt fitting of residual functions with parameter bounds and fit diagnostics. The residual callback returns synchronously and must remain registered for the complete fit.",
       "operation": "Check the explicit missing-callback error before a fit can start.",
+      "brief_translations": {
+        "ru": {
+          "title": "CMPFIT — метод наименьших квадратов",
+          "brief": "Подгонка по Левенбергу — Марквардту с ограничениями параметров и диагностикой. Функция вычисления невязок возвращает результат синхронно и остаётся зарегистрированной до завершения подгонки.",
+          "operation": "Проверка ошибки отсутствующей функции вычисления невязок до начала подгонки."
+        }
+      },
       "call_id": "capi_093ab4309a828439",
       "result_type": "int",
       "test_kind": "equal",
@@ -1799,6 +1888,13 @@
       "title": "C QUADPACK integration",
       "brief": "Adaptive quadrature and weighting functions behind collection-prefixed entry points. Integrand callbacks return a scalar synchronously.",
       "operation": "Evaluate the Cauchy weight 1/(x-c) at x=3 and c=1.",
+      "brief_translations": {
+        "ru": {
+          "title": "C QUADPACK — интегрирование",
+          "brief": "Адаптивные квадратуры и весовые функции с префиксами коллекции. Подынтегральная функция синхронно возвращает скаляр.",
+          "operation": "Вычисление веса Коши 1/(x-c) при x=3 и c=1."
+        }
+      },
       "call_id": "capi_1ac1cfcc2ebda39f",
       "result_type": "double",
       "test_kind": "equal",
@@ -2077,6 +2173,17 @@
       "title": "libcurl transfers",
       "brief": "URL transfers, protocol helpers and easy/multi handles. Handles and returned allocations have matching cleanup functions; callbacks borrow user storage.",
       "operation": "Compare two ASCII protocol names without case sensitivity.",
+      "brief_translations": {
+        "ru": {
+          "title": "libcurl — передача данных",
+          "brief": "Передача по URL, вспомогательные операции протоколов и дескрипторы easy/multi. Дескрипторы и выделенная память имеют соответствующие функции освобождения; функции обратного вызова заимствуют данные пользователя.",
+          "operation": "Сравнение двух ASCII-имён протоколов без учёта регистра.",
+          "upstream_notes": [
+            "curl_easy_perform — блокирующая операция; её нельзя выполнять одновременно для одного и того же дескриптора easy.",
+            "Для воспроизводимых тестов используйте разбор URL без сети; HTTP-запрос к внешнему серверу зависит от окружения."
+          ]
+        }
+      },
       "call_id": "capi_24a6fc47304e058f",
       "result_type": "int",
       "test_kind": "equal",
@@ -2275,6 +2382,13 @@
       "title": "decNumber decimal arithmetic",
       "brief": "Decimal arithmetic with explicit precision, rounding and status contexts. Saved status words can be inspected without mutating a live context.",
       "operation": "Check whether a saved status word contains any bits selected by a mask.",
+      "brief_translations": {
+        "ru": {
+          "title": "decNumber — десятичная арифметика",
+          "brief": "Десятичная арифметика с явными контекстами точности, округления и состояния. Сохранённые флаги состояния можно проверять без изменения текущего контекста.",
+          "operation": "Проверка наличия в сохранённом состоянии хотя бы одного бита из маски."
+        }
+      },
       "call_id": "capi_29b390a260c00729",
       "result_type": "u32",
       "test_kind": "equal",
@@ -2433,6 +2547,13 @@
       "title": "Kiss FFT",
       "brief": "Small mixed-radix Fourier transforms. Allocate a transform configuration for the intended size, direction and scalar build profile.",
       "operation": "Round a transform length up to a number factorable by 2, 3 and 5.",
+      "brief_translations": {
+        "ru": {
+          "title": "Kiss FFT — преобразование Фурье",
+          "brief": "Компактное FFT со смешанными основаниями. Конфигурация создаётся для нужных размера, направления и скалярного типа сборки.",
+          "operation": "Округление длины преобразования вверх до ближайшего числа, которое раскладывается только на множители 2, 3 и 5."
+        }
+      },
       "call_id": "capi_4488a19c73e22051",
       "result_type": "int",
       "test_kind": "equal",
@@ -2556,6 +2677,13 @@
       "title": "klib algorithms and containers",
       "brief": "Small C utilities, containers and numerical helpers. Container macro instantiations are separate types; the illustrated math helper is a plain scalar function.",
       "operation": "Evaluate the complementary error function at zero.",
+      "brief_translations": {
+        "ru": {
+          "title": "klib — алгоритмы и контейнеры",
+          "brief": "Компактные C-утилиты, контейнеры и численные операции. Макросы контейнеров порождают отдельные типы; в примере используется обычная скалярная математическая функция.",
+          "operation": "Вычисление дополнительной функции ошибок в нуле."
+        }
+      },
       "call_id": "capi_1d8797c65cb29796",
       "result_type": "double",
       "test_kind": "approx",
@@ -2670,6 +2798,17 @@
       "title": "libsodium cryptography",
       "brief": "Authenticated encryption, hashing and secure-memory utilities. Cryptographic operations require algorithm-specific key/nonce sizes and successful initialization.",
       "operation": "Query the authentication-tag length of the pinned AEGIS-128L API.",
+      "brief_translations": {
+        "ru": {
+          "title": "libsodium — криптография",
+          "brief": "Аутентифицированное шифрование, хеширование и защищённая память. Требуются успешная инициализация и заданные алгоритмом размеры ключей и nonce.",
+          "operation": "Чтение длины тега аутентификации AEGIS-128L.",
+          "upstream_notes": [
+            "Перед другими функциями Sodium вызовите sodium_init: 0 и 1 означают успех, -1 — ошибку.",
+            "Инициализацию можно повторять; результат «уже инициализировано» не является ошибкой."
+          ]
+        }
+      },
       "call_id": "capi_4ef88f9e4de8749e",
       "result_type": "size_t",
       "test_kind": "equal",
@@ -2765,6 +2904,17 @@
       "title": "LibTomMath integers",
       "brief": "Arbitrary-precision signed integers with explicit initialization and cleanup. Conversion buffers and arithmetic result objects remain caller owned.",
       "operation": "Look up the recommended Miller-Rabin trial count for a 2048-bit input.",
+      "brief_translations": {
+        "ru": {
+          "title": "LibTomMath — целые произвольной точности",
+          "brief": "Знаковые целые произвольной точности с явной инициализацией и освобождением. Буферы преобразования и объекты результатов принадлежат вызывающему.",
+          "operation": "Чтение рекомендуемого числа проверок Миллера — Рабина для 2048-битного числа.",
+          "upstream_notes": [
+            "Инициализируйте каждый mp_int перед использованием и освобождайте каждый успешно инициализированный объект.",
+            "При преобразовании в текст выходной буфер должен вмещать результат и завершающий NUL; одной переменной char недостаточно."
+          ]
+        }
+      },
       "call_id": "capi_b86a2b9115a978ef",
       "result_type": "int",
       "test_kind": "equal",
@@ -2902,6 +3052,13 @@
       "title": "linmath vectors and matrices",
       "brief": "Small float vector, matrix and quaternion operations. Array lengths and row/column conventions belong to each function contract.",
       "operation": "Compute the Euclidean length of the two-vector (3,4).",
+      "brief_translations": {
+        "ru": {
+          "title": "linmath — векторы и матрицы",
+          "brief": "Компактные операции с векторами, матрицами и кватернионами типа float. Длины массивов и порядок строк и столбцов задаются контрактом каждой функции.",
+          "operation": "Вычисление евклидовой длины вектора (3,4)."
+        }
+      },
       "call_id": "capi_5c0df10b87cda4a9",
       "result_type": "float",
       "test_kind": "approx",
@@ -3027,6 +3184,17 @@
       "title": "Mbed TLS",
       "brief": "TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. Version queries require no network or key material.",
       "operation": "Read the pinned encoded Mbed TLS version.",
+      "brief_translations": {
+        "ru": {
+          "title": "Mbed TLS — TLS и криптография",
+          "brief": "TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. Запрос версии не требует сети или ключей.",
+          "operation": "Чтение номера версии Mbed TLS в числовом формате.",
+          "upstream_notes": [
+            "Перед starts/update/finish инициализируйте контекст SHA-256; после работы освободите его соответствующей функцией free.",
+            "Для результата SHA-256 нужен доступный для записи буфер на 32 байта. Проверяйте результат каждой операции; длины входных данных задаются в байтах."
+          ]
+        }
+      },
       "call_id": "capi_b30b8cb798a1ae9c",
       "result_type": "unsigned",
       "test_kind": "equal",
@@ -3123,6 +3291,17 @@
       "title": "mpdecimal arithmetic",
       "brief": "Arbitrary-precision decimal arithmetic controlled by explicit rounding and status contexts. Decimal values require the corresponding allocation/cleanup discipline.",
       "operation": "Query the arithmetic radix.",
+      "brief_translations": {
+        "ru": {
+          "title": "mpdecimal — десятичная арифметика",
+          "brief": "Десятичная арифметика произвольной точности с явными контекстами округления и состояния. Значения создаются и освобождаются соответствующими операциями библиотеки.",
+          "operation": "Чтение основания системы счисления.",
+          "upstream_notes": [
+            "Функции quiet записывают флаги состояния в переменную вызывающего кода. Для каждой независимой операции её нужно инициализировать и проверить.",
+            "Объекты десятичных чисел освобождайте через mpd_del, а строки, выделенные mpdecimal, — через mpd_free."
+          ]
+        }
+      },
       "call_id": "capi_f065b1982630f0cd",
       "result_type": "long",
       "test_kind": "equal",
@@ -3231,6 +3410,13 @@
       "title": "SLJIT code generation",
       "brief": "Portable low-level JIT code generation through an owned compiler object. Generated code and compiler construction storage have separate lifetimes.",
       "operation": "Inspect a freshly created compiler before emitting any instructions.",
+      "brief_translations": {
+        "ru": {
+          "title": "SLJIT — генерация кода",
+          "brief": "Переносимая низкоуровневая JIT-генерация через объект компилятора. Сгенерированный код и рабочая память компилятора имеют независимое время жизни.",
+          "operation": "Проверка нового компилятора до выдачи первой инструкции."
+        }
+      },
       "call_id": "capi_b9a63a4225f0c477",
       "result_type": "@BridgeAbi\\NativeValue",
       "test_kind": "equal",
@@ -3370,6 +3556,13 @@
       "title": "Sobol low-discrepancy sequences",
       "brief": "Sobol sequence generation and integer helpers under the collection namespace. Seed/state updates are explicit and sequence buffers are caller owned.",
       "operation": "Find the one-based position of the most significant set bit.",
+      "brief_translations": {
+        "ru": {
+          "title": "Sobol — квазислучайные последовательности",
+          "brief": "Последовательности Соболя и целочисленные операции в пространстве имён коллекции. Начальное значение и состояние обновляются явно; буферы последовательности принадлежат вызывающему.",
+          "operation": "Поиск позиции старшего установленного бита с нумерацией от единицы."
+        }
+      },
       "call_id": "capi_e2f2b23ce8df5e52",
       "result_type": "int",
       "test_kind": "equal",
@@ -3501,6 +3694,13 @@
       "title": "Sparse-grid quadrature",
       "brief": "Clenshaw-Curtis and other sparse-grid rules for multivariate quadrature. Rule levels and dimensionality must satisfy the published domain.",
       "operation": "Compute the Clenshaw-Curtis exponential rule order at level 3.",
+      "brief_translations": {
+        "ru": {
+          "title": "Квадратуры на разреженных сетках",
+          "brief": "Правила Кленшоу — Кёртиса и другие разреженные сетки для многомерного интегрирования. Уровень правила и размерность должны входить в допустимую область.",
+          "operation": "Вычисление порядка экспоненциального правила Кленшоу — Кёртиса для уровня 3."
+        }
+      },
       "call_id": "capi_3f328afa80aba66f",
       "result_type": "int",
       "test_kind": "equal",
@@ -3633,6 +3833,17 @@
       "title": "SQLite database engine",
       "brief": "Embedded SQL databases, statements, transactions and extension APIs. Finalize statements and close database handles after dependent resources are released.",
       "operation": "Read the exact version number of this SQLite snapshot.",
+      "brief_translations": {
+        "ru": {
+          "title": "SQLite — базы данных",
+          "brief": "Встраиваемые SQL-базы, подготовленные запросы, транзакции и расширения. Объекты подготовленных запросов освобождают, а дескрипторы баз закрывают после освобождения зависимых ресурсов.",
+          "operation": "Чтение точного номера версии SQLite.",
+          "upstream_notes": [
+            "Освобождайте каждый подготовленный запрос, в том числе при ошибках. Финализация может вернуть последнюю ошибку выполнения.",
+            "После финализации запрос использовать нельзя. Передать нулевой указатель запроса на финализацию допустимо."
+          ]
+        }
+      },
       "call_id": "capi_606884d65faa1050",
       "result_type": "int",
       "test_kind": "equal",
@@ -3734,6 +3945,17 @@
       "title": "stb single-file utilities",
       "brief": "A collection of image, text, geometry and support utilities with separate implementation macros. Each adapter must use the implementation and ownership rules of its particular header.",
       "operation": "Use Euclidean integer division so the remainder is nonnegative.",
+      "brief_translations": {
+        "ru": {
+          "title": "stb — однофайловые утилиты",
+          "brief": "Утилиты для изображений, текста, геометрии и вспомогательных задач с отдельными макросами реализации. Адаптер следует правилам реализации и владения своего заголовка.",
+          "operation": "Евклидово целочисленное деление с неотрицательным остатком.",
+          "upstream_notes": [
+            "Память декодированного изображения освобождается через stbi_image_free.",
+            "Запрошенное число каналов задаёт формат возвращаемых пикселей; channels_in_file по-прежнему сообщает число каналов исходного изображения."
+          ]
+        }
+      },
       "call_id": "capi_6da1feb467611d74",
       "result_type": "int",
       "test_kind": "equal",
@@ -3901,6 +4123,13 @@
       "title": "STC containers and regular expressions",
       "brief": "Typed C container templates, strings, views and regular expressions. Compiled regex programs are owned objects released with cregex_drop.",
       "operation": "Count the explicit capturing groups in (a)(b).",
+      "brief_translations": {
+        "ru": {
+          "title": "STC — контейнеры и регулярные выражения",
+          "brief": "Типизированные шаблоны C-контейнеров, строки, представления и регулярные выражения. Скомпилированное выражение освобождается через cregex_drop.",
+          "operation": "Подсчёт явных захватывающих групп в (a)(b)."
+        }
+      },
       "call_id": "capi_db858b3d4647e394",
       "result_type": "int",
       "test_kind": "equal",
@@ -4032,6 +4261,13 @@
       "title": "Stroud cubature rules",
       "brief": "Multidimensional integration rules and region-volume helpers under collection-prefixed names. Callback functions must honor the synchronous numeric contract.",
       "operation": "Compute the volume of the three-dimensional unit ball.",
+      "brief_translations": {
+        "ru": {
+          "title": "Stroud — кубатурные формулы",
+          "brief": "Правила многомерного интегрирования и вычисление объёмов областей под именами с префиксом коллекции. Функции обратного вызова соблюдают синхронный численный контракт.",
+          "operation": "Вычисление объёма трёхмерного единичного шара."
+        }
+      },
       "call_id": "capi_2b4c9c5c84be171a",
       "result_type": "double",
       "test_kind": "approx",
@@ -4123,6 +4359,13 @@
       "title": "TinySpline B-splines",
       "brief": "B-spline construction, evaluation and knot/control-point operations. Spline and evaluation result objects have explicit init/free lifetimes.",
       "operation": "Read the degree of a prepared cubic spline.",
+      "brief_translations": {
+        "ru": {
+          "title": "TinySpline — B-сплайны",
+          "brief": "Построение и вычисление B-сплайнов, операции с узлами и контрольными точками. Сплайны и результаты вычислений имеют явные операции init/free.",
+          "operation": "Чтение степени подготовленного кубического сплайна."
+        }
+      },
       "call_id": "capi_b9568333041150bd",
       "result_type": "size_t",
       "test_kind": "equal",
@@ -4254,6 +4497,13 @@
       "title": "wavelib wavelets",
       "brief": "Discrete, packet and continuous wavelet transforms. Transform objects retain their selected wavelet, size and output layout.",
       "operation": "Compute the default CWT scale count for eight input samples.",
+      "brief_translations": {
+        "ru": {
+          "title": "wavelib — вейвлеты",
+          "brief": "Дискретные, пакетные и непрерывные вейвлет-преобразования. Объект преобразования сохраняет выбранный вейвлет, размер и формат результата.",
+          "operation": "Вычисление стандартного числа масштабов CWT для восьми входных отсчётов."
+        }
+      },
       "call_id": "capi_083f8084ae837c48",
       "result_type": "int",
       "test_kind": "equal",
@@ -4371,6 +4621,13 @@
       "title": "xoshiro256** random state",
       "brief": "Caller-owned pseudorandom state with deterministic stepping and jump operations. State must not consist entirely of zeros; this is not a cryptographic generator.",
       "operation": "Advance the fixed state [1, 2, 3, 4] once and verify its first output.",
+      "brief_translations": {
+        "ru": {
+          "title": "xoshiro256** — генератор случайных чисел",
+          "brief": "Псевдослучайный генератор с состоянием вызывающего, детерминированным шагом и переходами jump. Состояние должно содержать ненулевой элемент; генератор не криптографический.",
+          "operation": "Один шаг из состояния [1, 2, 3, 4] и проверка первого результата."
+        }
+      },
       "call_id": "capi_7976a554554eb93e",
       "result_type": "u64",
       "test_kind": "equal",
@@ -4508,6 +4765,17 @@
       "title": "zlib DEFLATE",
       "brief": "DEFLATE/zlib compression with checksums and streaming state. Caller-provided output buffers must satisfy the documented bounds and final sizes.",
       "operation": "Compute the conservative output capacity for 100 source bytes.",
+      "brief_translations": {
+        "ru": {
+          "title": "zlib — DEFLATE",
+          "brief": "Сжатие DEFLATE/zlib, контрольные суммы и потоковое состояние. Размеры выходных буферов вызывающего должны учитывать документированные границы и итоговый объём данных.",
+          "operation": "Вычисление гарантированно достаточной выходной ёмкости для 100 исходных байтов.",
+          "upstream_notes": [
+            "Различайте ёмкости входного и выходного буферов и фактическое число полученных байтов.",
+            "Когда avail_out достигает нуля, потоковому кодеру нужно дополнительное место для вывода. Инициализированное состояние потока освобождается соответствующей функцией end."
+          ]
+        }
+      },
       "call_id": "capi_c96172ff21b7735e",
       "result_type": "ulong",
       "test_kind": "equal",
@@ -4635,6 +4903,13 @@
       "title": "cute_aseprite sprite assets",
       "brief": "Load Aseprite animation documents into an owned ase_t containing frames, layers and pixel data. Release successfully loaded documents with cute_aseprite_free.",
       "operation": "Verify that a guaranteed absent input file returns a native null document.",
+      "brief_translations": {
+        "ru": {
+          "title": "cute_aseprite — анимация спрайтов",
+          "brief": "Загрузка Aseprite в объект ase_t с кадрами, слоями и пикселями. Успешно загруженный документ освобождается через cute_aseprite_free.",
+          "operation": "Проверка, что загрузка заведомо отсутствующего файла возвращает нулевой нативный указатель на документ."
+        }
+      },
       "call_id": "capi_b2567857a78fadec",
       "result_type": "@BridgeAbi\\Pointer",
       "test_kind": "pointer_null",
@@ -4819,6 +5094,13 @@
       "title": "cute_c2 collision tests",
       "brief": "Two-dimensional collision tests, manifolds and distance queries for primitive convex shapes. Shape values are passed by value with the exact C layout.",
       "operation": "Test overlap of two unit circles whose centers are one unit apart.",
+      "brief_translations": {
+        "ru": {
+          "title": "cute_c2 — столкновения",
+          "brief": "Двумерные проверки столкновений, контактные данные и расстояния между простыми выпуклыми фигурами. Фигуры передаются по значению с точным размещением полей структур C.",
+          "operation": "Проверка пересечения двух единичных кругов с расстоянием между центрами 1."
+        }
+      },
       "call_id": "capi_c7c06695b6a0cf60",
       "result_type": "int",
       "test_kind": "equal",
@@ -4976,6 +5258,13 @@
       "title": "cute_net networking",
       "brief": "Client/server packet transport, endpoint values and connection tokens. Networking resources need explicit lifecycle management; endpoint comparisons are local pure operations.",
       "operation": "Compare two identical IPv4 loopback endpoints without opening a socket.",
+      "brief_translations": {
+        "ru": {
+          "title": "cute_net — сеть",
+          "brief": "Клиент-серверная передача пакетов, адреса соединений и токены подключения. Сетевые ресурсы требуют явного управления временем жизни; сравнение адресов выполняется локально.",
+          "operation": "Сравнение двух одинаковых IPv4 loopback-адресов без открытия сокета."
+        }
+      },
       "call_id": "capi_250538f5fde876c0",
       "result_type": "int",
       "test_kind": "equal",
@@ -5133,6 +5422,13 @@
       "title": "cute_png PNG images",
       "brief": "PNG image helpers and a raw DEFLATE decoder. The decoder borrows input/output buffers and reports success separately from the output contents.",
       "operation": "Inflate a single stored DEFLATE block containing the bytes abc.",
+      "brief_translations": {
+        "ru": {
+          "title": "cute_png — PNG",
+          "brief": "Операции с PNG и декодер DEFLATE без обёртки. Декодер заимствует входной и выходной буферы и отдельно сообщает об успешном завершении.",
+          "operation": "Распаковка одного несжатого блока DEFLATE с байтами abc."
+        }
+      },
       "call_id": "capi_aaeba1d4aaa853bc",
       "result_type": "int",
       "test_kind": "equal",
@@ -5394,6 +5690,13 @@
       "title": "cute_sound audio",
       "brief": "Load audio sources and schedule playback/mixing through owned engine objects. Source metadata can be queried without starting an audio output device.",
       "operation": "Inspect the channel count of a prepared mono PCM source.",
+      "brief_translations": {
+        "ru": {
+          "title": "cute_sound — звук",
+          "brief": "Загрузка звуковых источников, воспроизведение и микширование через объекты движка. Метаданные источника доступны без запуска устройства вывода.",
+          "operation": "Чтение числа каналов подготовленного монофонического PCM-источника."
+        }
+      },
       "call_id": "capi_148441c4effa8003",
       "result_type": "int",
       "test_kind": "equal",
@@ -5526,6 +5829,13 @@
       "title": "cute_spritebatch batching",
       "brief": "Texture atlas bookkeeping and sprite batching through host-supplied texture and submission callbacks. The host owns GPU resources represented by its callback handles.",
       "operation": "Flush an initialized batch with no submitted sprites and verify that it emits zero batches.",
+      "brief_translations": {
+        "ru": {
+          "title": "cute_spritebatch — пакетная отрисовка спрайтов",
+          "brief": "Учёт атласов текстур и пакетная отрисовка спрайтов через предоставленные приложением функции управления текстурами и отправки команд. Приложение владеет GPU-ресурсами, представленными дескрипторами этих функций.",
+          "operation": "Отправка пустого инициализированного набора и проверка отсутствия выданных пакетов."
+        }
+      },
       "call_id": "capi_edf027e54d5ea7ce",
       "result_type": "int",
       "test_kind": "equal",
@@ -5669,6 +5979,13 @@
       "title": "cute_sync native concurrency",
       "brief": "Native atomic, mutex, semaphore and thread-pool primitives for low-level integration. These C primitives are distinct from the LMX Message model.",
       "operation": "Read an isolated native atomic integer initialized to 42.",
+      "brief_translations": {
+        "ru": {
+          "title": "cute_sync — нативные примитивы многопоточности",
+          "brief": "Нативные атомарные операции, мьютексы, семафоры и пулы потоков для низкоуровневой интеграции. Эти примитивы C не относятся к модели Message в LMX.",
+          "operation": "Чтение изолированного атомарного целого, инициализированного значением 42."
+        }
+      },
       "call_id": "capi_1485a27592554898",
       "result_type": "int",
       "test_kind": "equal",
@@ -5811,6 +6128,14 @@
       "title": "cute_tiled map documents",
       "brief": "Read Tiled map/tileset documents and inspect layers, objects and tile identifiers. Loaded maps own their parsed allocations and must be released by their matching free operation.",
       "operation": "Remove the vertical-flip bit from tile GID 0x40000007.",
+      "brief_translations": {
+        "ru": {
+          "title": "cute_tiled — карты",
+          "brief": "Чтение карт и наборов тайлов Tiled, просмотр слоёв, объектов и идентификаторов тайлов. Загруженная карта владеет разобранными данными и освобождается своей операцией free.",
+          "operation": "Удаление бита вертикального отражения из GID тайла 0x40000007.",
+          "native_result_note": "Общий анализатор объявлений C указал NativeValue из-за CUTE_TILED_INLINE/FUSION_INLINE. Адаптер C99Direct явно возвращает приведённый здесь скалярный тип."
+        }
+      },
       "call_id": "capi_1ff8f679298e1845",
       "result_type": "int",
       "test_kind": "equal",
@@ -5948,6 +6273,13 @@
       "title": "EA libc collection namespace",
       "brief": "Portable libc-style helpers behind the lmx_ea_ namespace, avoiding collisions with host libc exports. Each allocation, stream and formatting helper retains its specific ownership contract.",
       "operation": "Compute the absolute value of -17.",
+      "brief_translations": {
+        "ru": {
+          "title": "EA libc — стандартные C-операции",
+          "brief": "Переносимые libc-подобные операции в пространстве имён lmx_ea_, без конфликтов с libc системы. Операции памяти, потоков и форматирования сохраняют собственные правила владения.",
+          "operation": "Вычисление абсолютного значения -17."
+        }
+      },
       "call_id": "capi_611d815c6d5a9e84",
       "result_type": "int",
       "test_kind": "equal",
@@ -6065,6 +6397,13 @@
       "title": "gb utility library",
       "brief": "C utilities covering memory, strings, containers and platform services. Use the exact platform profile and each returned allocation owner.",
       "operation": "Convert the ASCII letter A to its lowercase code point.",
+      "brief_translations": {
+        "ru": {
+          "title": "gb — утилиты",
+          "brief": "C-утилиты памяти, строк, контейнеров и платформенных служб. Учитываются точный профиль платформы и владелец каждой выделенной области.",
+          "operation": "Преобразование ASCII-буквы A в код строчной буквы."
+        }
+      },
       "call_id": "capi_c74dca6e262e96e0",
       "result_type": "char",
       "test_kind": "equal",
@@ -6190,6 +6529,13 @@
       "title": "libcorrect channel coding",
       "brief": "Convolutional and Reed-Solomon error-correcting codes plus compatibility helpers. Encoder/decoder handles retain code parameters and require matching destruction.",
       "operation": "Compute odd parity of the unsigned bit pattern 7.",
+      "brief_translations": {
+        "ru": {
+          "title": "libcorrect — помехоустойчивое кодирование",
+          "brief": "Свёрточные коды, коды Рида — Соломона и вспомогательные операции совместимости. Кодер и декодер сохраняют параметры кода и освобождаются соответствующей операцией.",
+          "operation": "Проверка нечётности числа единичных битов беззнакового значения 7."
+        }
+      },
       "call_id": "capi_3a3fdd65c233230c",
       "result_type": "int",
       "test_kind": "equal",
@@ -6314,6 +6660,13 @@
       "title": "coreMQTT protocol engine",
       "brief": "MQTT client protocol state with application-supplied transport, clock and event callbacks. The context belongs to the caller; transport activity is explicit.",
       "operation": "Read and advance the first packet identifier from a prepared context.",
+      "brief_translations": {
+        "ru": {
+          "title": "coreMQTT — протокол MQTT",
+          "brief": "Клиентское состояние MQTT с функциями транспорта, часов и обработки событий, предоставленными приложением. Контекст принадлежит вызывающему; транспортные операции выполняются явно.",
+          "operation": "Чтение первого идентификатора пакета подготовленного контекста с продвижением счётчика."
+        }
+      },
       "call_id": "capi_587391547ed397fb",
       "result_type": "u16",
       "test_kind": "equal",
@@ -6454,6 +6807,13 @@
       "title": "fixkalman fixed-point filtering",
       "brief": "Fixed-point Kalman filters with caller-owned matrices and explicit state dimensions. Getter pointers borrow matrix storage inside the filter and must not be freed independently.",
       "operation": "Obtain the borrowed two-by-one state-vector matrix of an initialized filter.",
+      "brief_translations": {
+        "ru": {
+          "title": "fixkalman — фильтр Калмана",
+          "brief": "Фильтр Калмана с фиксированной точкой, матрицами вызывающего и явными размерностями состояния. Полученные указатели ссылаются на матрицы внутри фильтра и отдельно не освобождаются.",
+          "operation": "Получение заимствованной матрицы вектора состояния 2 × 1 инициализированного фильтра."
+        }
+      },
       "call_id": "capi_a9346de9013bf90a",
       "result_type": "@BridgeAbi\\Pointer",
       "test_kind": "equal",
@@ -6635,6 +6995,14 @@
       "title": "Fusion sensor orientation",
       "brief": "Inertial-sensor orientation estimation and vector/quaternion math. State estimators retain their settings; angle helpers operate on plain floats.",
       "operation": "Convert 180 degrees to radians.",
+      "brief_translations": {
+        "ru": {
+          "title": "Fusion — ориентация по датчикам",
+          "brief": "Оценка ориентации по инерциальным датчикам, операции с векторами и кватернионами. Оцениватели сохраняют настройки; преобразования углов работают с float.",
+          "operation": "Перевод 180 градусов в радианы.",
+          "native_result_note": "Общий анализатор объявлений C указал NativeValue из-за CUTE_TILED_INLINE/FUSION_INLINE. Адаптер C99Direct явно возвращает приведённый здесь скалярный тип."
+        }
+      },
       "call_id": "capi_dfee8ba25a523c7d",
       "result_type": "float",
       "test_kind": "approx",
@@ -6767,6 +7135,13 @@
       "title": "libcanard Cyphal/CAN",
       "brief": "Cyphal/CAN transport and versioned data-type helpers with explicit subscriptions, transfer lifetimes and allocator hooks. Pure CRC helpers need no bus or transport instance.",
       "operation": "Compute the v0 CRC seed for an all-zero 64-bit data-type signature.",
+      "brief_translations": {
+        "ru": {
+          "title": "libcanard — Cyphal/CAN",
+          "brief": "Транспорт Cyphal/CAN и версионированные типы данных с явными подписками, временем жизни передач и аллокаторами. Вычисление CRC не требует шины или объекта транспорта.",
+          "operation": "Вычисление начального CRC v0 для нулевой 64-битной сигнатуры типа."
+        }
+      },
       "call_id": "capi_15f79afcd27ddaef",
       "result_type": "u16",
       "test_kind": "equal",
@@ -6907,6 +7282,13 @@
       "title": "lwIP IP networking",
       "brief": "Lightweight IP/TCP/UDP stack with explicit host port and allocator configuration. Pure address utilities do not require a running network interface.",
       "operation": "Check the full-width IPv4 subnet mask 255.255.255.255.",
+      "brief_translations": {
+        "ru": {
+          "title": "lwIP — IP-сеть",
+          "brief": "Компактный стек IP/TCP/UDP с явной настройкой платформенного слоя и аллокатора. Операции над адресами не требуют работающего сетевого интерфейса.",
+          "operation": "Проверка полной IPv4-маски подсети 255.255.255.255."
+        }
+      },
       "call_id": "capi_d07e10ad3700a329",
       "result_type": "u8",
       "test_kind": "equal",
@@ -7034,6 +7416,13 @@
       "title": "nanoMODBUS protocol",
       "brief": "Modbus RTU/TCP client and server operations with application-supplied transport callbacks. CRC calculation is local and needs no serial port or socket.",
       "operation": "Compute the library wire-order CRC of the ASCII bytes 123456789.",
+      "brief_translations": {
+        "ru": {
+          "title": "nanoMODBUS — протокол Modbus",
+          "brief": "Клиентские и серверные операции Modbus RTU/TCP с транспортными функциями приложения. CRC вычисляется локально без последовательного порта или сокета.",
+          "operation": "Вычисление CRC байтов 123456789 в порядке байтов, принятом библиотекой для передачи."
+        }
+      },
       "call_id": "capi_bce7824b23c58671",
       "result_type": "u16",
       "test_kind": "equal",
@@ -7246,6 +7635,13 @@
       "title": "PID controller",
       "brief": "Discrete PID control with derivative filtering, integration limits and output clamps. Each caller-owned controller retains prior error, measurement and integrator state.",
       "operation": "Update a proportional-only controller with gain 2, setpoint 3 and measurement 1.",
+      "brief_translations": {
+        "ru": {
+          "title": "PID — регулятор",
+          "brief": "Дискретное PID-регулирование с фильтрацией производной и ограничениями интегратора и выхода. Контроллер вызывающего сохраняет предыдущую ошибку, измерение и состояние интегратора.",
+          "operation": "Шаг пропорционального регулятора с коэффициентом 2, уставкой 3 и измерением 1."
+        }
+      },
       "call_id": "capi_939f3e869425716a",
       "result_type": "float",
       "test_kind": "approx",
@@ -7452,6 +7848,13 @@
       "title": "Ryu number formatting",
       "brief": "Shortest round-trip binary-floating-point conversion plus fixed/exponential formatting. Buffered functions write to caller-owned storage and return the length without a terminating zero.",
       "operation": "Format the double value 1 into scientific shortest-round-trip form.",
+      "brief_translations": {
+        "ru": {
+          "title": "Ryu — форматирование чисел",
+          "brief": "Кратчайшая запись числа с плавающей точкой, восстанавливающая исходное значение, а также фиксированный и экспоненциальный форматы. Буферные функции пишут в память вызывающего и возвращают длину без завершающего нуля.",
+          "operation": "Запись double со значением 1 в кратчайшем экспоненциальном формате с точным обратным преобразованием."
+        }
+      },
       "call_id": "capi_03546f11cfae0158",
       "result_type": "int",
       "test_kind": "equal",
@@ -7627,6 +8030,13 @@
       "title": "TLSF memory pools",
       "brief": "Two-level segregated-fit allocation within caller-provided pools. Pool memory outlives the allocator and every outstanding block.",
       "operation": "Query the pool alignment selected by the target word size.",
+      "brief_translations": {
+        "ru": {
+          "title": "TLSF — пулы памяти",
+          "brief": "Распределение памяти по двухуровневым спискам подходящих блоков внутри пулов вызывающего. Память пула должна существовать дольше аллокатора и всех выданных блоков.",
+          "operation": "Чтение выравнивания пула для размера машинного слова целевой платформы."
+        }
+      },
       "call_id": "capi_3fc7eeb5bb58776d",
       "result_type": "size_t",
       "test_kind": "one_of",
@@ -7720,6 +8130,13 @@
       "title": "hiredis RESP client",
       "brief": "Redis/RESP formatting, incremental parsing and connection helpers. Reply values, contexts and formatted command buffers use distinct free functions.",
       "operation": "Serialize a one-argument PING command and check the exact RESP byte length.",
+      "brief_translations": {
+        "ru": {
+          "title": "hiredis — клиент RESP",
+          "brief": "Форматирование Redis/RESP, пошаговый разбор и операции соединения. Значения ответов, контексты и буферы команд имеют разные функции освобождения.",
+          "operation": "Сериализация команды PING из одного аргумента и проверка точного числа байтов RESP."
+        }
+      },
       "call_id": "capi_4a84191e1a0e863d",
       "result_type": "llong",
       "test_kind": "equal",
@@ -8004,6 +8421,13 @@
       "title": "MongoDB C driver and BSON",
       "brief": "BSON document construction plus MongoDB client APIs. BSON values and client handles have explicit owners and initialization requirements.",
       "operation": "Read the major version of the pinned BSON library.",
+      "brief_translations": {
+        "ru": {
+          "title": "MongoDB C Driver — BSON и MongoDB",
+          "brief": "Построение BSON-документов и клиентский API MongoDB. BSON-значения и клиентские дескрипторы имеют явных владельцев и требования инициализации.",
+          "operation": "Чтение старшей части версии библиотеки BSON."
+        }
+      },
       "call_id": "capi_198a741c0cd2d423",
       "result_type": "int",
       "test_kind": "equal",
@@ -8096,6 +8520,13 @@
       "title": "cgltf glTF assets",
       "brief": "glTF 2 parsing, validation and accessor helpers. Parsed documents and externally loaded buffers follow the configured allocator/file-callback ownership.",
       "operation": "Read the number of scalar components in a vec3 accessor type.",
+      "brief_translations": {
+        "ru": {
+          "title": "cgltf — ресурсы glTF",
+          "brief": "Разбор и проверка glTF 2, операции доступа к данным. Владение документами и внешними буферами определяется настроенными аллокатором и файловыми обработчиками.",
+          "operation": "Чтение числа скалярных компонентов типа accessor vec3."
+        }
+      },
       "call_id": "capi_0e4d6da9bdb099c2",
       "result_type": "size_t",
       "test_kind": "equal",
@@ -8222,6 +8653,13 @@
       "title": "ezXML document trees",
       "brief": "Parse XML into trees with borrowed attribute/text strings. Parsed buffers and document ownership must be retained until dependent pointers are no longer used.",
       "operation": "Look up a missing id attribute on a root element with no attributes or DTD defaults.",
+      "brief_translations": {
+        "ru": {
+          "title": "ezXML — деревья XML",
+          "brief": "Разбор XML в деревья с заимствованными строками атрибутов и текста. Буфер разбора и документ сохраняются до завершения использования зависимых указателей.",
+          "operation": "Поиск отсутствующего атрибута id у корня без атрибутов и значений по умолчанию из DTD."
+        }
+      },
       "call_id": "capi_d40db43917262b03",
       "result_type": "@BridgeAbi\\Pointer",
       "test_kind": "pointer_null",
@@ -8393,6 +8831,13 @@
       "title": "fast_obj Wavefront OBJ",
       "brief": "Load Wavefront OBJ meshes and materials using default or host-provided file callbacks. A successful mesh owns its arrays and is released with fast_obj_destroy.",
       "operation": "Check the explicit rejection of an absent file-callback table before I/O.",
+      "brief_translations": {
+        "ru": {
+          "title": "fast_obj — Wavefront OBJ",
+          "brief": "Загрузка сеток и материалов Wavefront OBJ через стандартные или пользовательские файловые обработчики. Загруженная сетка владеет массивами и освобождается через fast_obj_destroy.",
+          "operation": "Проверка отказа при отсутствии таблицы файловых обработчиков до начала ввода-вывода."
+        }
+      },
       "call_id": "capi_5849ffce6b154bdf",
       "result_type": "@BridgeAbi\\Pointer",
       "test_kind": "pointer_null",
@@ -8624,6 +9069,13 @@
       "title": "Gumbo HTML parsing",
       "brief": "HTML5 document parsing and bounded string/vector helpers. GumboStringPiece borrows its byte range; parse trees are freed with the matching options allocator.",
       "operation": "Compare two separately owned three-byte slices containing abc.",
+      "brief_translations": {
+        "ru": {
+          "title": "Gumbo — разбор HTML",
+          "brief": "Разбор HTML5 и операции над ограниченными строками и векторами. GumboStringPiece заимствует диапазон байтов; дерево освобождается аллокатором из соответствующих настроек.",
+          "operation": "Сравнение двух независимых трёхбайтовых срезов с содержимым abc."
+        }
+      },
       "call_id": "capi_cafcbfab56552dae",
       "result_type": "_Bool",
       "test_kind": "equal",
@@ -8800,6 +9252,13 @@
       "title": "LibYAML events and documents",
       "brief": "YAML scanning, parsing and emitting with explicit parser/emitter and event lifetimes. Input/output callbacks and documents must remain valid for their operations.",
       "operation": "Read the default nesting limit of the pinned parser.",
+      "brief_translations": {
+        "ru": {
+          "title": "LibYAML — события и документы",
+          "brief": "Сканирование, разбор и вывод YAML с явным временем жизни парсера, средства вывода и событий. Обработчики ввода-вывода и документы должны оставаться доступными до завершения своих операций.",
+          "operation": "Чтение стандартного предела вложенности парсера."
+        }
+      },
       "call_id": "capi_1a91736824a0826b",
       "result_type": "@BridgeAbi\\NativeValue",
       "test_kind": "equal",
@@ -8908,6 +9367,13 @@
       "title": "MD4C Markdown",
       "brief": "Markdown parsing through synchronous block, span and text callbacks. Callbacks return status immediately; borrowed source slices are valid only under the parser contract.",
       "operation": "Parse the three-byte Markdown heading # H with callbacks that accept every event.",
+      "brief_translations": {
+        "ru": {
+          "title": "MD4C — Markdown",
+          "brief": "Разбор Markdown через синхронные обработчики блоков, фрагментов и текста. Обработчики сразу возвращают статус; время жизни заимствованных срезов исходника задаёт контракт парсера.",
+          "operation": "Разбор трёхбайтового заголовка Markdown # H с обработчиками, принимающими каждое событие."
+        }
+      },
       "call_id": "capi_30bf1b1fd3228f1f",
       "result_type": "int",
       "test_kind": "equal",
@@ -9199,6 +9665,13 @@
       "title": "PDFGen documents",
       "brief": "Create PDF documents, pages, text and vector graphics. The document owns its pages/resources until pdf_destroy; saving is a separate explicit operation.",
       "operation": "Read the configured width of an unsaved 300-by-200-point document.",
+      "brief_translations": {
+        "ru": {
+          "title": "PDFGen — PDF-документы",
+          "brief": "Создание PDF-документов, страниц, текста и векторной графики. Документ владеет страницами и ресурсами до pdf_destroy; сохранение выполняется отдельной операцией.",
+          "operation": "Чтение заданной ширины ещё не сохранённого документа размером 300 × 200 пунктов."
+        }
+      },
       "call_id": "capi_69504dbf1022ce9e",
       "result_type": "float",
       "test_kind": "equal",
@@ -9334,6 +9807,13 @@
       "title": "TOML arrays",
       "brief": "Parse TOML configuration tables and inspect their typed values; parsed arrays borrow their owning TOML table.",
       "operation": "Count the three elements in values = [1, 2, 3].",
+      "brief_translations": {
+        "ru": {
+          "title": "Массивы TOML",
+          "brief": "Разбор конфигурационных таблиц TOML и чтение типизированных значений. Разобранные массивы заимствуют данные владеющей ими TOML-таблицы.",
+          "operation": "Подсчёт трёх элементов в values = [1, 2, 3]."
+        }
+      },
       "call_id": "capi_f17a05b71ce615c8",
       "result_type": "int",
       "test_kind": "equal",
@@ -9465,6 +9945,13 @@
       "title": "Streaming XML names",
       "brief": "Parse XML one byte at a time with caller-owned parser and stack storage. Symbol names refer into that stack.",
       "operation": "Measure the root element name immediately after parsing <root>.",
+      "brief_translations": {
+        "ru": {
+          "title": "Имена в потоковом XML",
+          "brief": "Побайтовый разбор XML с парсером и стеком в памяти вызывающего. Имена ссылаются на данные этого стека.",
+          "operation": "Измерение длины имени корневого элемента сразу после разбора <root>."
+        }
+      },
       "call_id": "capi_0a12629201f8dfec",
       "result_type": "size_t",
       "test_kind": "equal",
@@ -9637,6 +10124,13 @@
       "title": "Token-ID mean pooling",
       "brief": "Pool rows from a caller-owned row-major float table, optionally normalizing the mean; this is neither a tokenizer nor a model downloader.",
       "operation": "Pool IDs [0, 1] from rows [1, 0] and [0, 1] without normalization, yielding [0.5, 0.5].",
+      "brief_translations": {
+        "ru": {
+          "title": "Усреднение строк по ID токенов",
+          "brief": "Усреднение строк таблицы float вызывающего с построчным хранением и необязательной нормализацией. Токенизация и загрузка модели выполняются отдельно.",
+          "operation": "Усреднение строк [1, 0] и [0, 1] по ID [0, 1] без нормализации даёт [0.5, 0.5]."
+        }
+      },
       "call_id": "capi_1366d11eaa6d7b12",
       "result_type": "@BridgeAbi\\NativeValue",
       "test_kind": "equal",
@@ -9978,6 +10472,13 @@
       "title": "Quadratic easing",
       "brief": "cglm provides C vector, matrix, quaternion and interpolation routines; this sample uses a pure scalar easing entry.",
       "operation": "Evaluate quadratic ease-in at 0, 0.5 and 1.",
+      "brief_translations": {
+        "ru": {
+          "title": "Квадратичное сглаживание",
+          "brief": "cglm содержит C-операции векторов, матриц, кватернионов и интерполяции. В примере используется чистая скалярная функция сглаживания.",
+          "operation": "Вычисление квадратичной функции ease-in в точках 0, 0.5 и 1."
+        }
+      },
       "call_id": "capi_849d06d403a165fa",
       "result_type": "float",
       "test_kind": "equal",
@@ -10122,6 +10623,13 @@
       "title": "QR numeric segments",
       "brief": "Generate QR symbols with caller-managed work buffers and select compact segment modes.",
       "operation": "Confirm that the text 123456 can use QR numeric mode.",
+      "brief_translations": {
+        "ru": {
+          "title": "Числовые сегменты QR",
+          "brief": "Генерация QR-кодов с рабочими буферами вызывающего и выбором компактного режима сегментов.",
+          "operation": "Проверка применимости числового режима QR к тексту 123456."
+        }
+      },
       "call_id": "capi_4768e115539dce6b",
       "result_type": "_Bool",
       "test_kind": "equal",
@@ -10249,6 +10757,13 @@
       "title": "QR image decoding",
       "brief": "Detect and decode QR symbols from grayscale image buffers owned by a quirc decoder.",
       "operation": "Detect no QR grids in a uniform white 32 by 32 image.",
+      "brief_translations": {
+        "ru": {
+          "title": "Декодирование QR-изображений",
+          "brief": "Обнаружение и декодирование QR-кодов в полутоновых изображениях из буферов декодера quirc.",
+          "operation": "Проверка отсутствия QR-сеток на однородном белом изображении 32 × 32."
+        }
+      },
       "call_id": "capi_ec93b02db9ed6c17",
       "result_type": "int",
       "test_kind": "equal",
@@ -10386,6 +10901,13 @@
       "title": "Small regular expressions",
       "brief": "Match a compact subset of regular expressions and report both the match position and length. Compilation uses shared static storage.",
       "operation": "Match a+ in caaab: the match begins at offset 1 and spans 3 bytes.",
+      "brief_translations": {
+        "ru": {
+          "title": "Компактные регулярные выражения",
+          "brief": "Сопоставление компактного подмножества регулярных выражений с возвратом позиции и длины совпадения. Компиляция использует общее статическое хранилище.",
+          "operation": "Поиск a+ в caaab: смещение 1, длина 3 байта."
+        }
+      },
       "call_id": "capi_25f09bf8f4ed9160",
       "result_type": "int",
       "test_kind": "equal",
@@ -10614,6 +11136,13 @@
       "title": "Dialog configuration lookup",
       "brief": "Tiny File Dialogs offers native or console dialogs plus a small configuration API. This example opens no dialog.",
       "operation": "Reject an unknown integer configuration key.",
+      "brief_translations": {
+        "ru": {
+          "title": "Настройки диалогов",
+          "brief": "Tiny File Dialogs предоставляет системные и консольные диалоги и небольшой API настроек. Пример выполняет запрос настройки без открытия диалога.",
+          "operation": "Отклонение неизвестного ключа целочисленной настройки."
+        }
+      },
       "call_id": "capi_5ac89950768b6cae",
       "result_type": "int",
       "test_kind": "equal",
@@ -10743,6 +11272,13 @@
       "title": "Executable path discovery",
       "brief": "Discover the current executable or module path using the selected host implementation. Returned path bytes are not automatically NUL-terminated.",
       "operation": "Probe the exact executable-path byte length without writing a destination buffer.",
+      "brief_translations": {
+        "ru": {
+          "title": "Путь исполняемого файла",
+          "brief": "Определение пути текущего исполняемого файла или модуля средствами выбранной платформы. Завершающий NUL к байтам пути автоматически не добавляется.",
+          "operation": "Чтение точной длины пути исполняемого файла в байтах без записи в выходной буфер."
+        }
+      },
       "call_id": "capi_5f8b741ff264264e",
       "result_type": "int",
       "test_kind": "fixture_equal",
@@ -10956,6 +11492,17 @@
       "title": "Neural-network activation",
       "brief": "genann implements small fully connected neural networks with selectable activation callbacks.",
       "operation": "The linear activation preserves 3.25 exactly.",
+      "brief_translations": {
+        "ru": {
+          "title": "Активация нейронной сети",
+          "brief": "genann реализует небольшие полносвязные нейронные сети с выбираемыми функциями активации.",
+          "operation": "Линейная активация точно сохраняет значение 3.25.",
+          "upstream_notes": [
+            "genann_run возвращает буфер результата, принадлежащий сети. Используйте результат до того, как другая операция перезапишет этот буфер.",
+            "В сохранённом примере сериализации после загрузки восстанавливается пользовательская линейная функция активации выхода."
+          ]
+        }
+      },
       "call_id": "capi_44616543c9845426",
       "result_type": "double",
       "test_kind": "equal",
@@ -11135,6 +11682,13 @@
       "title": "Ellipsoidal geodesics",
       "brief": "Solve direct and inverse geodesic problems on an initialized ellipsoid; distances are meters and angular inputs are degrees.",
       "operation": "The inverse arc and distance between identical equatorial coordinates are zero.",
+      "brief_translations": {
+        "ru": {
+          "title": "Геодезические линии эллипсоида",
+          "brief": "Прямая и обратная геодезические задачи на инициализированном эллипсоиде. Расстояния задаются в метрах, углы — в градусах.",
+          "operation": "Для совпадающих экваториальных координат обратная задача даёт нулевые дугу и расстояние."
+        }
+      },
       "call_id": "capi_526003efb9fc7595",
       "result_type": "@BridgeAbi\\NativeValue",
       "test_kind": "equal",
@@ -11717,6 +12271,13 @@
       "title": "H3 angular units",
       "brief": "H3 indexes locations on a hierarchical hexagonal grid; its coordinate API uses radians.",
       "operation": "Convert zero degrees to exactly zero radians.",
+      "brief_translations": {
+        "ru": {
+          "title": "Угловые единицы H3",
+          "brief": "H3 индексирует положения на иерархической шестиугольной сетке. API координат использует радианы.",
+          "operation": "Перевод нуля градусов точно в ноль радиан."
+        }
+      },
       "call_id": "capi_3932e2695b69a859",
       "result_type": "double",
       "test_kind": "equal",
@@ -11840,6 +12401,13 @@
       "title": "NMEA fixed-point values",
       "brief": "Parse NMEA navigation messages and convert the parser fixed-point values to native floating point.",
       "operation": "Convert value 25 with scale 10 to 2.5.",
+      "brief_translations": {
+        "ru": {
+          "title": "Значения NMEA с фиксированной точкой",
+          "brief": "Разбор навигационных сообщений NMEA и преобразование полученных значений с фиксированной точкой в числа с плавающей точкой.",
+          "operation": "Преобразование значения 25 с масштабом 10 в 2.5."
+        }
+      },
       "call_id": "capi_5c12e8e371fabc52",
       "result_type": "float",
       "test_kind": "equal",
@@ -11969,6 +12537,13 @@
       "title": "Spatial rectangle index",
       "brief": "Index axis-aligned rectangles and query their intersections; tree ownership is separate from application item ownership.",
       "operation": "Count two successfully inserted disjoint rectangles.",
+      "brief_translations": {
+        "ru": {
+          "title": "Пространственный индекс прямоугольников",
+          "brief": "Индексирование прямоугольников вдоль координатных осей и поиск их пересечений. Владение деревом и объектами приложения разделено.",
+          "operation": "Подсчёт двух успешно вставленных непересекающихся прямоугольников."
+        }
+      },
       "call_id": "capi_d9aef1298360f406",
       "result_type": "size_t",
       "test_kind": "equal",
@@ -12113,6 +12688,13 @@
       "title": "DBF table schema",
       "brief": "Read and write shapefiles and their DBF attribute tables through explicit handles.",
       "operation": "Inspect a DBF fixture whose schema has exactly two fields.",
+      "brief_translations": {
+        "ru": {
+          "title": "Схема таблицы DBF",
+          "brief": "Чтение и запись shapefile и их таблиц атрибутов DBF через явные дескрипторы.",
+          "operation": "Проверка DBF-таблицы со схемой ровно из двух полей."
+        }
+      },
       "call_id": "capi_cf7b23ed3f7790a9",
       "result_type": "int",
       "test_kind": "equal",
@@ -12238,6 +12820,13 @@
       "title": "GIF background colors",
       "brief": "Decode GIF frames and compose RGB canvases using a live GIF decoder and its active palette.",
       "operation": "Recognize the palette background color [10, 20, 30].",
+      "brief_translations": {
+        "ru": {
+          "title": "Фоновые цвета GIF",
+          "brief": "Декодирование кадров GIF и композиция RGB-изображений с использованием действующего декодера и его текущей палитры.",
+          "operation": "Распознавание фонового цвета палитры [10, 20, 30]."
+        }
+      },
       "call_id": "capi_f3edcc8f2606fd75",
       "result_type": "int",
       "test_kind": "equal",
@@ -12404,6 +12993,13 @@
       "title": "PNG decoded buffer sizing",
       "brief": "Decode and encode PNG data with explicit contexts and checked output sizes.",
       "operation": "Request the RGBA8 byte count of a valid 1 by 1 PNG: the buffer requires 4 bytes.",
+      "brief_translations": {
+        "ru": {
+          "title": "Размер буфера декодированного PNG",
+          "brief": "Декодирование и кодирование PNG с явными контекстами и проверкой выходных размеров.",
+          "operation": "Определение размера RGBA8 для корректного PNG 1 × 1: требуется 4 байта."
+        }
+      },
       "call_id": "capi_990f3d70ee3bd816",
       "result_type": "int",
       "test_kind": "equal",
@@ -12633,6 +13229,13 @@
       "title": "PNG color modes",
       "brief": "LodePNG handles PNG compression, decompression and explicit input/output color modes.",
       "operation": "Eight-bit RGBA has 32 bits per pixel.",
+      "brief_translations": {
+        "ru": {
+          "title": "Цветовые режимы PNG",
+          "brief": "Сжатие и распаковка PNG с явным выбором входного и выходного цветового режима.",
+          "operation": "RGBA с 8 битами на канал занимает 32 бита на пиксель."
+        }
+      },
       "call_id": "capi_40c443e47b01356f",
       "result_type": "unsigned",
       "test_kind": "equal",
@@ -12765,6 +13368,13 @@
       "title": "Immediate-mode UI clipping",
       "brief": "Build immediate-mode UI command lists with explicit context and rectangle state.",
       "operation": "Classify rectangle [20,20,2,2] against the current clip [0,0,10,10] as fully clipped.",
+      "brief_translations": {
+        "ru": {
+          "title": "Отсечение в immediate-mode UI",
+          "brief": "Построение списков UI-команд с явным контекстом и состоянием прямоугольников.",
+          "operation": "Прямоугольник [20,20,2,2] полностью отсекается областью [0,0,10,10]."
+        }
+      },
       "call_id": "capi_05763b940ffc14fe",
       "result_type": "int",
       "test_kind": "equal",
@@ -12933,6 +13543,13 @@
       "title": "In-memory GIF encoding",
       "brief": "Encode animated GIF frames into owned memory buffers, with explicit encoder and result cleanup.",
       "operation": "Start a 16 by 16 GIF and verify its generated GIF89a logical-screen header.",
+      "brief_translations": {
+        "ru": {
+          "title": "Кодирование GIF в памяти",
+          "brief": "Кодирование кадров анимированного GIF в буферы с явным освобождением кодера и результата.",
+          "operation": "Начало GIF 16 × 16 и проверка сформированного заголовка логического экрана GIF89a."
+        }
+      },
       "call_id": "capi_a98b7ab22c3a203c",
       "result_type": "int",
       "test_kind": "equal",
@@ -13173,6 +13790,13 @@
       "title": "Baseline JPEG dimensions",
       "brief": "Decode baseline JPEG images into library-owned buffers; the retained decoder keeps one global image state.",
       "operation": "Read width 16 after successfully decoding a valid 16 by 8 baseline JPEG fixture.",
+      "brief_translations": {
+        "ru": {
+          "title": "Размеры baseline JPEG",
+          "brief": "Декодирование baseline JPEG в буферы библиотеки. Декодер хранит одно глобальное состояние изображения.",
+          "operation": "Чтение ширины 16 после успешного декодирования baseline JPEG 16 × 8."
+        }
+      },
       "call_id": "capi_ce856e10ad48ded1",
       "result_type": "int",
       "test_kind": "equal",
@@ -13267,6 +13891,13 @@
       "title": "Nuklear text utilities",
       "brief": "Build immediate-mode interfaces with explicit contexts, input state and drawing commands; text helpers are also available.",
       "operation": "Measure the ASCII string LMX as 3 bytes.",
+      "brief_translations": {
+        "ru": {
+          "title": "Текстовые операции Nuklear",
+          "brief": "Построение immediate-mode интерфейсов с явными контекстами, состоянием ввода и командами рисования. Доступны также текстовые операции.",
+          "operation": "Измерение ASCII-строки LMX: 3 байта."
+        }
+      },
       "call_id": "capi_de420af4d5515780",
       "result_type": "int",
       "test_kind": "equal",
@@ -13401,6 +14032,13 @@
       "title": "Software canvas bounds",
       "brief": "Draw into caller-owned pixel canvases with explicit width, height and row stride.",
       "operation": "The last valid coordinate (1,2) is inside a 2 by 3 canvas.",
+      "brief_translations": {
+        "ru": {
+          "title": "Границы программного холста",
+          "brief": "Рисование в пиксельной памяти вызывающего с явными шириной, высотой и шагом строки.",
+          "operation": "Проверка, что последняя допустимая координата (1,2) находится внутри холста 2 × 3."
+        }
+      },
       "call_id": "capi_72a92ba9e6bc5650",
       "result_type": "_Bool",
       "test_kind": "equal",
@@ -13595,6 +14233,13 @@
       "title": "QOI image validation",
       "brief": "Encode and decode Quite OK Image data; successful decoding returns an owned pixel buffer.",
       "operation": "Reject a 22-byte all-zero input as an invalid QOI header before allocating pixels.",
+      "brief_translations": {
+        "ru": {
+          "title": "Проверка QOI-изображения",
+          "brief": "Кодирование и декодирование Quite OK Image. Успешное декодирование возвращает выделенный буфер пикселей.",
+          "operation": "Отклонение 22 нулевых байтов как неверного заголовка QOI до выделения памяти под пиксели."
+        }
+      },
       "call_id": "capi_3d56ff4bdb00c6eb",
       "result_type": "@BridgeAbi\\Pointer",
       "test_kind": "pointer_null",
@@ -13854,6 +14499,13 @@
       "title": "Sokol argument parsing",
       "brief": "Sokol is a collection of independent single-header utilities; this example selects sokol_args without creating a graphics context.",
       "operation": "Count the two supplied key/value arguments alpha=1 and beta=2.",
+      "brief_translations": {
+        "ru": {
+          "title": "Разбор аргументов Sokol",
+          "brief": "Sokol объединяет независимые однофайловые утилиты. Пример использует sokol_args без создания графического контекста.",
+          "operation": "Подсчёт двух переданных пар ключ/значение: alpha=1 и beta=2."
+        }
+      },
       "call_id": "capi_e48bd3f1f2923583",
       "result_type": "int",
       "test_kind": "equal",
@@ -13954,6 +14606,13 @@
       "title": "Tiny JPEG stream input",
       "brief": "Decode baseline JPEG through a synchronous stream callback and caller-provided work pool.",
       "operation": "A 16-byte zero stream reaches EOF before an SOI marker and returns JDR_INP.",
+      "brief_translations": {
+        "ru": {
+          "title": "Потоковый ввод Tiny JPEG",
+          "brief": "Декодирование baseline JPEG через синхронный обработчик потока и рабочий пул памяти вызывающего.",
+          "operation": "Поток из 16 нулевых байтов заканчивается до маркера SOI и возвращает JDR_INP."
+        }
+      },
       "call_id": "capi_2d369764c2d816c7",
       "result_type": "@BridgeAbi\\NativeValue",
       "test_kind": "equal",
@@ -14258,6 +14917,13 @@
       "title": "PNG signature validation",
       "brief": "Decode a PNG byte buffer into allocated RGBA pixels with explicit width and height outputs.",
       "operation": "Reject an 8-byte zero signature and reset both output dimensions to zero.",
+      "brief_translations": {
+        "ru": {
+          "title": "Проверка сигнатуры PNG",
+          "brief": "Декодирование PNG из буфера байтов в выделенную память RGBA с отдельными выходами ширины и высоты.",
+          "operation": "Отклонение восьмибайтовой нулевой сигнатуры со сбросом обеих выходных размерностей в ноль."
+        }
+      },
       "call_id": "capi_fccffc9fb2add23b",
       "result_type": "@BridgeAbi\\Pointer",
       "test_kind": "pointer_null",
@@ -14532,6 +15198,13 @@
       "title": "HTTP message versions",
       "brief": "Parse HTTP messages incrementally with explicit parser settings and optional synchronous callbacks.",
       "operation": "Read HTTP major version 1 after parsing a complete HTTP/1.1 GET request.",
+      "brief_translations": {
+        "ru": {
+          "title": "Версии сообщений HTTP",
+          "brief": "Пошаговый разбор HTTP-сообщений с явными настройками парсера и необязательными синхронными обработчиками.",
+          "operation": "Чтение старшего номера версии HTTP, равного 1, после разбора полного запроса GET HTTP/1.1."
+        }
+      },
       "call_id": "capi_1a66d89f3f5099e5",
       "result_type": "u8",
       "test_kind": "equal",
@@ -14662,6 +15335,17 @@
       "title": "Automatic-differentiation tensor shape",
       "brief": "Build computational graphs for neural networks and automatic differentiation with explicit node dimensions.",
       "operation": "Count 6 elements in a node with shape [2,3].",
+      "brief_translations": {
+        "ru": {
+          "title": "Форма тензора автоматического дифференцирования",
+          "brief": "Построение вычислительных графов нейронных сетей и автоматического дифференцирования с явными размерностями узлов.",
+          "operation": "Подсчёт шести элементов узла формы [2,3].",
+          "upstream_notes": [
+            "Создайте слои и функцию потерь, скомпилируйте сеть через kann_new, затем привяжите входы и ожидаемые результаты с нужными формами тензоров.",
+            "Для теста обучения фиксируйте начальное состояние генератора и проверяйте результат с допуском или снижение функции потерь. Точный вектор обученных весов не является переносимым ожидаемым результатом."
+          ]
+        }
+      },
       "call_id": "capi_7ad113e4ebee4519",
       "result_type": "int",
       "test_kind": "equal",
@@ -14814,6 +15498,13 @@
       "title": "Data Matrix geometry",
       "brief": "Encode and decode Data Matrix symbols and use the supporting two-dimensional geometry routines.",
       "operation": "The magnitude of vector (3,4) is 5.",
+      "brief_translations": {
+        "ru": {
+          "title": "Геометрия Data Matrix",
+          "brief": "Кодирование и декодирование Data Matrix и вспомогательные операции двумерной геометрии.",
+          "operation": "Длина вектора (3,4) равна 5."
+        }
+      },
       "call_id": "capi_8ce0865f63ab68ef",
       "result_type": "double",
       "test_kind": "equal",
@@ -14939,6 +15630,13 @@
       "title": "L-BFGS minimization",
       "brief": "Minimize differentiable objectives through a synchronous value-and-gradient callback and optional progress callback.",
       "operation": "Recognize the zero vector as the minimizer of sum(x[i]*x[i]) and return LBFGS_ALREADY_MINIMIZED.",
+      "brief_translations": {
+        "ru": {
+          "title": "Минимизация L-BFGS",
+          "brief": "Минимизация дифференцируемой функции через синхронную функцию вычисления значения и градиента. Дополнительно можно передать обработчик хода вычислений.",
+          "operation": "Распознавание нулевого вектора как минимума sum(x[i]*x[i]) с возвратом LBFGS_ALREADY_MINIMIZED."
+        }
+      },
       "call_id": "capi_3269b6dba5e31cab",
       "result_type": "int",
       "test_kind": "equal",
@@ -15312,6 +16010,13 @@
       "title": "LogL luminance decoding",
       "brief": "Read and write TIFF data and use its color-space conversion helpers.",
       "operation": "The reserved zero LogL10 sample converts to zero luminance.",
+      "brief_translations": {
+        "ru": {
+          "title": "Декодирование яркости LogL",
+          "brief": "Чтение и запись TIFF и вспомогательные преобразования цветовых пространств.",
+          "operation": "Зарезервированный нулевой отсчёт LogL10 преобразуется в нулевую яркость."
+        }
+      },
       "call_id": "capi_a5bc24f63861b7ce",
       "result_type": "double",
       "test_kind": "equal",
@@ -15434,6 +16139,13 @@
       "title": "Legacy spreadsheet palette",
       "brief": "Read legacy XLS workbooks and interpret their formatting and cell data.",
       "operation": "Map palette index 8 to black RGB value 0.",
+      "brief_translations": {
+        "ru": {
+          "title": "Палитра XLS",
+          "brief": "Чтение книг XLS и интерпретация их форматирования и ячеек.",
+          "operation": "Преобразование индекса палитры 8 в чёрный RGB со значением 0."
+        }
+      },
       "call_id": "capi_ae34785fdcd44863",
       "result_type": "u32",
       "test_kind": "equal",
@@ -15596,6 +16308,13 @@
       "title": "MAT-file array indexing",
       "brief": "Read and write MATLAB MAT arrays with explicit dimension and element-type information.",
       "operation": "Convert one-based subscripts [2,3] in dimensions [2,3] to zero-based linear offset 5.",
+      "brief_translations": {
+        "ru": {
+          "title": "Индексация массивов MAT",
+          "brief": "Чтение и запись массивов MATLAB MAT с явными размерностями и типом элементов.",
+          "operation": "Преобразование индексов [2,3] с нумерацией от 1 в массиве размером 2 × 3 в линейное смещение 5 с нумерацией от 0."
+        }
+      },
       "call_id": "capi_4b7870784a51d670",
       "result_type": "@BridgeAbi\\NativeValue",
       "test_kind": "equal",
@@ -15815,6 +16534,13 @@
       "title": "Regular-expression capture storage",
       "brief": "Compile and match regular expressions with explicit match contexts, match-data storage and code-unit width.",
       "operation": "Inspect match data with room for three capture-offset pairs.",
+      "brief_translations": {
+        "ru": {
+          "title": "Хранение смещений групп регулярного выражения",
+          "brief": "Компиляция и сопоставление регулярных выражений с явными контекстами, хранилищем результатов и шириной кодовой единицы.",
+          "operation": "Проверка хранилища результата, рассчитанного на три пары смещений захваченных групп."
+        }
+      },
       "call_id": "capi_0000e6895c02782f",
       "result_type": "u32",
       "test_kind": "equal",
@@ -15947,6 +16673,13 @@
       "title": "MIDI loader validation",
       "brief": "TinySoundFont synthesizes SoundFont audio and its companion TinyMidiLoader parses MIDI messages from memory or streams.",
       "operation": "Reject fourteen zero bytes as an invalid MThd header.",
+      "brief_translations": {
+        "ru": {
+          "title": "Проверка MIDI-загрузчика",
+          "brief": "TinySoundFont синтезирует звук SoundFont; сопутствующий TinyMidiLoader разбирает MIDI-сообщения из памяти или потоков.",
+          "operation": "Отклонение 14 нулевых байтов как неверного заголовка MThd."
+        }
+      },
       "call_id": "capi_8f224458342e90f4",
       "result_type": "@BridgeAbi\\Pointer",
       "test_kind": "pointer_null",
@@ -16133,6 +16866,13 @@
       "title": "FLAC sample seeking",
       "brief": "Decode FLAC from explicit streams or memory and seek in PCM frames rather than interleaved individual samples.",
       "operation": "Return to PCM frame zero after reading one frame from a valid in-memory FLAC fixture.",
+      "brief_translations": {
+        "ru": {
+          "title": "Позиционирование в FLAC",
+          "brief": "Декодирование FLAC из явных потоков или памяти. Позиционирование задаётся PCM-кадрами, а не отдельными чередующимися отсчётами.",
+          "operation": "Возврат к PCM-кадру 0 после чтения одного кадра из корректного FLAC в памяти."
+        }
+      },
       "call_id": "capi_f08afdc52770e901",
       "result_type": "unsigned",
       "test_kind": "equal",
@@ -16306,6 +17046,13 @@
       "title": "MPEG audio frame detection",
       "brief": "Decode MPEG audio frames using explicit decoder state and caller-owned PCM storage.",
       "operation": "A sixteen-byte zero buffer contains no MPEG audio frame and yields zero decoded PCM frames.",
+      "brief_translations": {
+        "ru": {
+          "title": "Обнаружение MPEG-аудиокадров",
+          "brief": "Декодирование MPEG-аудиокадров с явным состоянием декодера и PCM-буфером вызывающего.",
+          "operation": "Буфер из 16 нулевых байтов не содержит MPEG-аудиокадра и даёт ноль PCM-кадров."
+        }
+      },
       "call_id": "capi_decf731eafcbadf0",
       "result_type": "int",
       "test_kind": "equal",
@@ -16602,6 +17349,13 @@
       "title": "Little-endian WAV samples",
       "brief": "Read and write WAV audio and convert packed sample bytes independently of host byte order.",
       "operation": "Convert bytes [52,18] to signed sample 4660 (0x1234).",
+      "brief_translations": {
+        "ru": {
+          "title": "Отсчёты WAV little-endian",
+          "brief": "Чтение и запись WAV и преобразование упакованных отсчётов независимо от порядка байтов платформы.",
+          "operation": "Преобразование байтов [52,18] в знаковый отсчёт 4660 (0x1234)."
+        }
+      },
       "call_id": "capi_019ad58396e9b129",
       "result_type": "short",
       "test_kind": "equal",
@@ -16732,6 +17486,13 @@
       "title": "H.264 leading-zero codes",
       "brief": "Decode H.264 bitstreams and use the scalar code-word utilities in the retained non-NEON profile.",
       "operation": "The right-aligned eight-bit code word 00000001 has seven leading zeros.",
+      "brief_translations": {
+        "ru": {
+          "title": "Ведущие нули кодов H.264",
+          "brief": "Декодирование H.264 и скалярные операции кодовых слов в профиле без NEON.",
+          "operation": "Восьмибитное кодовое слово 00000001, выровненное вправо, содержит семь ведущих нулей."
+        }
+      },
       "call_id": "capi_d95083c99fbd0633",
       "result_type": "unsigned",
       "test_kind": "equal",
@@ -16894,6 +17655,13 @@
       "title": "Small GIF file encoder",
       "brief": "Write GIF frames through the retained C99 view of jo_gif; the returned struct owns an open FILE until finalization.",
       "operation": "Create a 16 by 16 GIF, append a frame, finalize it and check GIF89a header dimensions and trailer.",
+      "brief_translations": {
+        "ru": {
+          "title": "Компактный файловый кодер GIF",
+          "brief": "Запись кадров GIF через C99-интерфейс jo_gif. Возвращаемая структура владеет открытым FILE до завершения записи.",
+          "operation": "Создание GIF 16 × 16, добавление кадра, завершение и проверка размеров заголовка GIF89a и конечного маркера."
+        }
+      },
       "call_id": "capi_004a3b6330597532",
       "result_type": "@BridgeAbi\\NativeValue",
       "test_kind": "equal",
@@ -17219,6 +17987,13 @@
       "title": "MPEG Layer I validation",
       "brief": "Decode MPEG Layer I audio through the generated C99 pointer-based view of the upstream reference-parameter API.",
       "operation": "Reject the sync-like header FF F0 00 00 followed by four zero bytes because it is not a supported Layer I header.",
+      "brief_translations": {
+        "ru": {
+          "title": "Проверка MPEG Layer I",
+          "brief": "Декодирование MPEG Layer I через C99-интерфейс, представляющий исходные ссылочные параметры указателями.",
+          "operation": "Отклонение заголовка FF F0 00 00 с четырьмя нулевыми байтами: это неподдерживаемый заголовок Layer I."
+        }
+      },
       "call_id": "capi_dd7db9a5c2d6654c",
       "result_type": "_Bool",
       "test_kind": "equal",
@@ -17566,6 +18341,13 @@
       "title": "Small MPEG video encoder",
       "brief": "Write MPEG video frames to a caller-owned FILE through the retained C99 view; the encoder has a void return.",
       "operation": "Encode one black 16 by 16 RGBX frame at 30 fps and verify its MPEG sequence header.",
+      "brief_translations": {
+        "ru": {
+          "title": "Компактный видеокодер MPEG",
+          "brief": "Запись кадров MPEG в FILE вызывающего через C99-интерфейс. Кодер имеет тип результата void.",
+          "operation": "Кодирование чёрного кадра RGBX 16 × 16 при 30 fps и проверка заголовка последовательности MPEG."
+        }
+      },
       "call_id": "capi_4b1df25f0240a045",
       "result_type": "void",
       "test_kind": "equal",
@@ -17881,6 +18663,13 @@
       "title": "WebP decoder version",
       "brief": "Decode WebP images and inspect the version of the linked decoder.",
       "operation": "The pinned retained decoder reports version 1.6.0, encoded as 67072.",
+      "brief_translations": {
+        "ru": {
+          "title": "Версия декодера WebP",
+          "brief": "Декодирование WebP и чтение версии подключённого декодера.",
+          "operation": "Декодер версии 1.6.0 сообщает числовой код 67072."
+        }
+      },
       "call_id": "capi_b4fa37c89c11a23d",
       "result_type": "int",
       "test_kind": "equal",
@@ -17972,6 +18761,17 @@
       "title": "Audio gain conversion",
       "brief": "Create audio devices and process PCM with explicit ownership; scalar gain conversion needs no audio device.",
       "operation": "Zero decibels corresponds to linear amplitude gain 1.",
+      "brief_translations": {
+        "ru": {
+          "title": "Преобразование усиления звука",
+          "brief": "Создание аудиоустройств и обработка PCM с явным владением. Скалярное преобразование усиления не требует аудиоустройства.",
+          "operation": "Нулю децибел соответствует линейное усиление амплитуды 1.",
+          "upstream_notes": [
+            "Инициализированный объект должен оставаться по одному адресу до конца своего времени жизни; копирование нативной структуры не передаёт владение.",
+            "В обработчике аудиоданных нельзя инициализировать, запускать, останавливать или освобождать устройство. Обработчик должен синхронно предоставить запрошенный буфер."
+          ]
+        }
+      },
       "call_id": "capi_9a2f8cee60c4d8f0",
       "result_type": "float",
       "test_kind": "equal",
@@ -18113,6 +18913,13 @@
       "title": "H.264 creation parameter checks",
       "brief": "Encode H.264 with caller-allocated persistent and scratch storage after checking frame-creation parameters.",
       "operation": "Reject odd width 15 with H264E_STATUS_SIZE_NOT_MULTIPLE_2 before computing storage sizes.",
+      "brief_translations": {
+        "ru": {
+          "title": "Проверка параметров создания H.264",
+          "brief": "Кодирование H.264 с постоянной и временной памятью вызывающего после проверки параметров кадра.",
+          "operation": "Отклонение нечётной ширины 15 с H264E_STATUS_SIZE_NOT_MULTIPLE_2 до расчёта размеров памяти."
+        }
+      },
       "call_id": "capi_456860c95259f83f",
       "result_type": "int",
       "test_kind": "equal",
@@ -18350,6 +19157,13 @@
       "title": "MPEG audio detection",
       "brief": "Detect and decode MPEG audio from explicit memory buffers or streams.",
       "operation": "Sixteen zero bytes contain neither an ID3 tag nor a valid MPEG audio frame.",
+      "brief_translations": {
+        "ru": {
+          "title": "Обнаружение MPEG-аудио",
+          "brief": "Обнаружение и декодирование MPEG-аудио из явных буферов памяти или потоков.",
+          "operation": "Шестнадцать нулевых байтов не содержат ни ID3-тега, ни корректного MPEG-аудиокадра."
+        }
+      },
       "call_id": "capi_7e39e65659d399ff",
       "result_type": "int",
       "test_kind": "equal",
@@ -18528,6 +19342,13 @@
       "title": "WebM header sniffing",
       "brief": "Demultiplex WebM/Matroska and inspect container headers without opening a network connection.",
       "operation": "Four zero bytes do not begin a WebM EBML header.",
+      "brief_translations": {
+        "ru": {
+          "title": "Распознавание заголовка WebM",
+          "brief": "Демультиплексирование WebM/Matroska и проверка заголовков контейнера без сетевого соединения.",
+          "operation": "Четыре нулевых байта не являются началом EBML-заголовка WebM."
+        }
+      },
       "call_id": "capi_10edd758cdb5fa82",
       "result_type": "int",
       "test_kind": "equal",
@@ -18699,6 +19520,13 @@
       "title": "MPEG input buffer accounting",
       "brief": "Demultiplex and decode MPEG streams through explicit buffers and callbacks.",
       "operation": "A fresh fixed-memory buffer with four bytes has four bytes remaining.",
+      "brief_translations": {
+        "ru": {
+          "title": "Учёт входного буфера MPEG",
+          "brief": "Демультиплексирование и декодирование потоков MPEG через явно заданные буферы и обработчики.",
+          "operation": "В новом буфере фиксированной памяти из четырёх байтов остаются все четыре байта."
+        }
+      },
       "call_id": "capi_c159a44fbad96ea6",
       "result_type": "size_t",
       "test_kind": "equal",
@@ -18835,6 +19663,13 @@
       "title": "Neural-network squared error",
       "brief": "Build and train dense neural networks; the scalar error helper computes half the squared output difference.",
       "operation": "Outputs 3 and 1 have half-squared error 2; matching outputs have error zero.",
+      "brief_translations": {
+        "ru": {
+          "title": "Квадратичная ошибка нейронной сети",
+          "brief": "Построение и обучение полносвязных нейронных сетей. Скалярная функция ошибки вычисляет половину квадрата разности выходов.",
+          "operation": "Для выходов 3 и 1 ошибка равна 2; для одинаковых выходов — нулю."
+        }
+      },
       "call_id": "capi_c55981e6d1e00d43",
       "result_type": "double",
       "test_kind": "equal",
@@ -19002,6 +19837,13 @@
       "title": "Tiny neural-network training",
       "brief": "Train a one-hidden-layer neural network whose Tinn struct contains pointers to mutable weights and activation buffers.",
       "operation": "A 1-1-1 network with zero weights and biases predicts 0.5; target 0.5 has zero error.",
+      "brief_translations": {
+        "ru": {
+          "title": "Обучение компактной нейронной сети",
+          "brief": "Обучение сети с одним скрытым слоем. Структура Tinn содержит указатели на изменяемые веса и буферы активаций.",
+          "operation": "Сеть 1-1-1 с нулевыми весами и смещениями предсказывает 0.5; для цели 0.5 ошибка нулевая."
+        }
+      },
       "call_id": "capi_4fb2d4d5251fa733",
       "result_type": "float",
       "test_kind": "equal",
@@ -19271,6 +20113,13 @@
       "title": "CSS fixed-point values",
       "brief": "Parse and select CSS using fixed-point numeric representations for supported CSS values.",
       "operation": "Integer 2 becomes fixed-point payload 2048 with ten fractional bits.",
+      "brief_translations": {
+        "ru": {
+          "title": "Значения CSS с фиксированной точкой",
+          "brief": "Разбор CSS и подбор стилей с представлением поддерживаемых числовых значений в формате с фиксированной точкой.",
+          "operation": "Целое 2 преобразуется в значение 2048 с десятью дробными битами."
+        }
+      },
       "call_id": "capi_d727ee68b3b0352c",
       "result_type": "i32",
       "test_kind": "equal",
@@ -19397,6 +20246,13 @@
       "title": "DOM string byte length",
       "brief": "Build and inspect DOM objects with reference-counted strings and nodes.",
       "operation": "The DOM string containing ASCII LMX has byte length 3.",
+      "brief_translations": {
+        "ru": {
+          "title": "Байтовая длина строки DOM",
+          "brief": "Построение и просмотр DOM-объектов со счётчиками ссылок строк и узлов.",
+          "operation": "Строка DOM с ASCII-текстом LMX имеет длину 3 байта."
+        }
+      },
       "call_id": "capi_faf6f2a2f9a6c60e",
       "result_type": "size_t",
       "test_kind": "equal",
@@ -19524,6 +20380,13 @@
       "title": "HTML end-of-input handling",
       "brief": "Tokenize and build HTML trees incrementally, using parser options and synchronous callbacks.",
       "operation": "Complete parsing <p>LMX</p> and receive exactly one EOF token.",
+      "brief_translations": {
+        "ru": {
+          "title": "Завершение ввода HTML",
+          "brief": "Пошаговая токенизация и построение HTML-дерева с настройками парсера и синхронными обработчиками.",
+          "operation": "Завершение разбора <p>LMX</p> с получением ровно одного токена EOF."
+        }
+      },
       "call_id": "capi_4cd886a8d69706ad",
       "result_type": "@BridgeAbi\\NativeValue",
       "test_kind": "equal",
@@ -19687,6 +20550,13 @@
       "title": "ICO image selection",
       "brief": "Analyze BMP and ICO data, select the closest icon size and decode through caller-supplied bitmap callbacks.",
       "operation": "Select the exact 32 by 32 image from an analyzed ICO containing 16 by 16 and 32 by 32 images.",
+      "brief_translations": {
+        "ru": {
+          "title": "Выбор изображения ICO",
+          "brief": "Анализ BMP и ICO, выбор ближайшего размера значка и декодирование через предоставленные приложением обработчики растровых изображений.",
+          "operation": "Выбор точного размера 32 × 32 из разобранного ICO с изображениями 16 × 16 и 32 × 32."
+        }
+      },
       "call_id": "capi_f7586062245cbde5",
       "result_type": "@BridgeAbi\\Pointer",
       "test_kind": "pointer_nonnull",
@@ -19913,6 +20783,13 @@
       "title": "GIF local palettes",
       "brief": "Scan and decode animated GIF data, distinguishing global palettes from per-frame palettes.",
       "operation": "A valid frame that uses only the global palette reports no local palette.",
+      "brief_translations": {
+        "ru": {
+          "title": "Локальные палитры GIF",
+          "brief": "Сканирование и декодирование анимированного GIF с различением общей палитры и палитр отдельных кадров.",
+          "operation": "Корректный кадр с одной общей палитрой сообщает об отсутствии локальной."
+        }
+      },
       "call_id": "capi_7824027916fd19fc",
       "result_type": "_Bool",
       "test_kind": "equal",
@@ -20161,6 +21038,13 @@
       "title": "Character-encoding aliases",
       "brief": "Decode character streams and resolve encoding names to their IANA MIB enum identifiers.",
       "operation": "Resolve UTF-8 to MIB enum 106.",
+      "brief_translations": {
+        "ru": {
+          "title": "Псевдонимы кодировок",
+          "brief": "Декодирование потоков символов и преобразование имён кодировок в идентификаторы IANA MIB.",
+          "operation": "Определение идентификатора MIB 106 для UTF-8."
+        }
+      },
       "call_id": "capi_3cad491b1a01facf",
       "result_type": "u16",
       "test_kind": "equal",
@@ -20328,6 +21212,13 @@
       "title": "SVG shape parsing",
       "brief": "Parse a supported SVG subset into a diagram of paths, text and colors with explicit diagram ownership.",
       "operation": "Parse one rectangle in a 16 by 8 SVG and obtain one shape.",
+      "brief_translations": {
+        "ru": {
+          "title": "Разбор фигур SVG",
+          "brief": "Разбор поддерживаемого подмножества SVG в диаграмму путей, текста и цветов с явным владением диаграммой.",
+          "operation": "Разбор одного прямоугольника SVG 16 × 8 с получением одной фигуры."
+        }
+      },
       "call_id": "capi_58bd4a7e8160fa7a",
       "result_type": "@BridgeAbi\\NativeValue",
       "test_kind": "equal",
@@ -20691,6 +21582,13 @@
       "title": "Interned strings",
       "brief": "Intern byte strings in a shared reference-counted table so equal strings can share identity.",
       "operation": "Intern the three ASCII bytes LMX and verify the stored byte length and content.",
+      "brief_translations": {
+        "ru": {
+          "title": "Интернированные строки",
+          "brief": "Интернирование строк байтов в общей таблице со счётчиками ссылок: одинаковые строки используют одну запись.",
+          "operation": "Интернирование трёх ASCII-байтов LMX и проверка сохранённых длины и содержимого."
+        }
+      },
       "call_id": "capi_6ed903f5d6d05d4f",
       "result_type": "@BridgeAbi\\NativeValue",
       "test_kind": "equal",
@@ -20937,6 +21835,13 @@
       "title": "IP address text parsing",
       "brief": "Perform asynchronous DNS queries and related address conversions; this example only parses local text.",
       "operation": "Convert 127.0.0.1 to four network-order IPv4 bytes [127,0,0,1].",
+      "brief_translations": {
+        "ru": {
+          "title": "Разбор текстовых IP-адресов",
+          "brief": "Асинхронные DNS-запросы и преобразования адресов. Пример выполняет только локальный разбор текста.",
+          "operation": "Преобразование 127.0.0.1 в четыре IPv4-байта сетевого порядка [127,0,0,1]."
+        }
+      },
       "call_id": "capi_fff5ee4c01044ed1",
       "result_type": "int",
       "test_kind": "equal",
@@ -21175,6 +22080,13 @@
       "title": "libevent: buffered bytes",
       "brief": "Portable event dispatch and buffered I/O. An evbuffer owns queued bytes independently of a socket.",
       "operation": "Count three bytes queued in an evbuffer without opening a network connection.",
+      "brief_translations": {
+        "ru": {
+          "title": "libevent — байты в буфере",
+          "brief": "Переносимая обработка событий и буферный ввод-вывод. evbuffer владеет очередью байтов независимо от сокета.",
+          "operation": "Подсчёт трёх байтов в evbuffer без сетевого соединения."
+        }
+      },
       "call_id": "capi_72cf4e02aeee7df6",
       "result_type": "size_t",
       "test_kind": "equal",
@@ -21312,6 +22224,13 @@
       "title": "mdns: decode a wire integer",
       "brief": "Multicast DNS packet helpers use network byte order and provide unaligned-safe fixed-width reads.",
       "operation": "Decode the two DNS wire bytes 0x12, 0x34 as the integer 4660.",
+      "brief_translations": {
+        "ru": {
+          "title": "mdns — чтение целого из пакета",
+          "brief": "Операции пакетов Multicast DNS используют сетевой порядок байтов и безопасно читают значения фиксированной ширины без требования выравнивания.",
+          "operation": "Чтение DNS-байтов 0x12, 0x34 как целого 4660."
+        }
+      },
       "call_id": "capi_37a84d2fbf02d1ca",
       "result_type": "u16",
       "test_kind": "equal",
@@ -21446,6 +22365,18 @@
       "title": "NNabla C Runtime: NNB format compatibility",
       "brief": "Executes NNabla networks with explicit tensors and function contexts. The NNB format number is distinct from runtime version text and the operator API level.",
       "operation": "Read the binary-format version expected by the pinned runtime before admitting a serialized network.",
+      "brief_translations": {
+        "ru": {
+          "title": "NNabla C Runtime — совместимость NNB",
+          "brief": "Исполнение сетей NNabla с явными тензорами и контекстами функций. Номер формата NNB, текстовая версия runtime и уровень API операторов — отдельные величины.",
+          "operation": "Чтение ожидаемой версии бинарного формата перед приёмом сериализованной сети.",
+          "upstream_notes": [
+            "Включайте в исполняемые тесты только операции, реализованные в выбранном профиле. Наличие сигнатуры в документации не подтверждает реализацию нативной операции.",
+            "В имеющемся руководстве переставлены заголовки преобразований в NNB и исходный код C. Команда с output.nnb создаёт NNB; -O CSRC выбирает генерацию исходного кода C.",
+            "Принудительный выбор реализаций FLOAT/FIXED16/FIXED8 отмечен в имеющемся руководстве как нереализованный."
+          ]
+        }
+      },
       "call_id": "capi_ba13fbc7a4db6d45",
       "result_type": "int",
       "test_kind": "equal",
@@ -21572,6 +22503,13 @@
       "title": "NNoM: shape element count",
       "brief": "Small neural-network inference for embedded systems. A three-dimensional shape records height, width and channel count.",
       "operation": "Calculate the scalar element count for height 2, width 3, channels 4.",
+      "brief_translations": {
+        "ru": {
+          "title": "NNoM — число элементов формы",
+          "brief": "Компактное исполнение нейронных сетей для встраиваемых систем. Трёхмерная форма хранит высоту, ширину и число каналов.",
+          "operation": "Вычисление числа скалярных элементов при высоте 2, ширине 3 и четырёх каналах."
+        }
+      },
       "call_id": "capi_dc6db9b05e593795",
       "result_type": "size_t",
       "test_kind": "equal",
@@ -21707,6 +22645,13 @@
       "title": "CMINPACK: Euclidean residual norm",
       "brief": "MINPACK nonlinear least-squares and root-finding routines, including a scaled norm that avoids unnecessary floating-point overflow and underflow.",
       "operation": "Measure the Euclidean norm of the double-precision residual vector [3,4].",
+      "brief_translations": {
+        "ru": {
+          "title": "CMINPACK — евклидова норма невязки",
+          "brief": "Нелинейный метод наименьших квадратов и поиск корней из MINPACK. Расчёт нормы с масштабированием предотвращает промежуточное переполнение и потерю слишком малых значений.",
+          "operation": "Вычисление евклидовой нормы вектора невязки [3,4] с двойной точностью."
+        }
+      },
       "call_id": "capi_a3b86c2a6774e584",
       "result_type": "double",
       "test_kind": "equal",
@@ -21882,6 +22827,13 @@
       "title": "FP16: decode IEEE binary16",
       "brief": "IEEE and ARM alternative half-precision conversions. Encoded binary16 bits must not be confused with a native float value.",
       "operation": "Decode IEEE binary16 bit pattern 0x3e00 to the exactly representable float 1.5.",
+      "brief_translations": {
+        "ru": {
+          "title": "FP16 — декодирование IEEE binary16",
+          "brief": "Преобразования половинной точности IEEE и альтернативного формата ARM. Биты binary16 представляют код числа и обрабатываются отдельно от значения float.",
+          "operation": "Декодирование битов IEEE binary16 0x3e00 в точно представимое float 1.5."
+        }
+      },
       "call_id": "capi_e39a35e284e54833",
       "result_type": "float",
       "test_kind": "equal",
@@ -22011,6 +22963,13 @@
       "title": "imath: signed arbitrary-precision integer",
       "brief": "Arbitrary-precision integer and rational arithmetic with explicit native initialization and clearing.",
       "operation": "Compare an initialized arbitrary-precision integer containing 42 with zero.",
+      "brief_translations": {
+        "ru": {
+          "title": "imath — знаковое целое произвольной точности",
+          "brief": "Целая и рациональная арифметика произвольной точности с явной нативной инициализацией и освобождением.",
+          "operation": "Сравнение инициализированного целого произвольной точности со значением 42 с нулём."
+        }
+      },
       "call_id": "capi_c005a5e48cc4df6e",
       "result_type": "int",
       "test_kind": "equal",
@@ -22135,6 +23094,13 @@
       "title": "LibBF: finite-value comparison",
       "brief": "Arbitrary-precision binary floating-point arithmetic. Values belong to an initialized bf_context_t and use explicit lifetime management.",
       "operation": "Compare finite LibBF values 2 and 3.",
+      "brief_translations": {
+        "ru": {
+          "title": "LibBF — сравнение конечных значений",
+          "brief": "Двоичная арифметика с плавающей точкой произвольной точности. Значения принадлежат инициализированному bf_context_t и имеют явное время жизни.",
+          "operation": "Сравнение конечных значений LibBF 2 и 3."
+        }
+      },
       "call_id": "capi_da0b7b16007e4fd2",
       "result_type": "int",
       "test_kind": "equal",
@@ -22318,6 +23284,13 @@
       "title": "libfixmath: Q16.16 conversion",
       "brief": "Signed 16.16 fixed-point arithmetic. One numeric unit has the integer encoding 65536.",
       "operation": "Convert the fixed-point encoding 98304 to the exactly representable float 1.5.",
+      "brief_translations": {
+        "ru": {
+          "title": "libfixmath — преобразование Q16.16",
+          "brief": "Знаковая арифметика с фиксированной точкой 16.16. Единица кодируется целым 65536.",
+          "operation": "Преобразование кода 98304 в точно представимое float 1.5."
+        }
+      },
       "call_id": "capi_1dd2bf772f44f74d",
       "result_type": "float",
       "test_kind": "equal",
@@ -22449,6 +23422,13 @@
       "title": "libfixmatrix: fixed-point dot product",
       "brief": "Small matrices, vectors and quaternions built on libfixmath Q16.16 values.",
       "operation": "Take the dot product of vectors (1,2) and (3,4), obtaining 11 in Q16.16 encoding.",
+      "brief_translations": {
+        "ru": {
+          "title": "libfixmatrix — скалярное произведение",
+          "brief": "Небольшие матрицы, векторы и кватернионы на значениях libfixmath Q16.16.",
+          "operation": "Скалярное произведение векторов (1,2) и (3,4) даёт 11 в формате Q16.16."
+        }
+      },
       "call_id": "capi_0200870c1a405c7c",
       "result_type": "@BridgeAbi\\NativeValue",
       "test_kind": "equal",
@@ -22637,6 +23617,13 @@
       "title": "LibTomFloat: multiprecision ordering",
       "brief": "Multiprecision floating-point arithmetic backed by LibTomMath integer mantissas.",
       "operation": "Compare normalized finite mp_float values 1 and 2 at the same precision.",
+      "brief_translations": {
+        "ru": {
+          "title": "LibTomFloat — сравнение чисел",
+          "brief": "Арифметика с плавающей точкой произвольной точности на целочисленных мантиссах LibTomMath.",
+          "operation": "Сравнение нормализованных конечных mp_float 1 и 2 с одинаковой точностью."
+        }
+      },
       "call_id": "capi_48095c3c0ba9665c",
       "result_type": "int",
       "test_kind": "equal",
@@ -22815,6 +23802,13 @@
       "title": "PCG C: deterministic output permutation",
       "brief": "PCG provides reproducible state-based generators and explicit output permutations; deterministic test inputs do not depend on a clock or global seed.",
       "operation": "Apply the pinned 32-bit RXS-M-XS output permutation to the fixed state 42.",
+      "brief_translations": {
+        "ru": {
+          "title": "PCG C — детерминированное преобразование выхода",
+          "brief": "Воспроизводимые генераторы с явным состоянием и преобразованиями выходных значений. Заданные тестовые состояния не зависят от часов или глобального seed.",
+          "operation": "Применение 32-битного выходного преобразования RXS-M-XS к состоянию 42."
+        }
+      },
       "call_id": "capi_29228789d5154372",
       "result_type": "u32",
       "test_kind": "equal",
@@ -22938,6 +23932,13 @@
       "title": "PFFFT: choose a power-of-two length",
       "brief": "Single- and double-precision FFT support with aligned buffers and transform-specific size restrictions.",
       "operation": "Round a requested working length of 17 upward to the next power of two.",
+      "brief_translations": {
+        "ru": {
+          "title": "PFFFT — длина, равная степени двух",
+          "brief": "FFT одинарной и двойной точности с выровненными буферами и ограничениями размера для конкретного преобразования.",
+          "operation": "Округление требуемой рабочей длины 17 вверх до следующей степени двух."
+        }
+      },
       "call_id": "capi_59749e9a3e6b7a49",
       "result_type": "int",
       "test_kind": "equal",
@@ -23070,6 +24071,13 @@
       "title": "SoftFloat: IEEE signed-zero equality",
       "brief": "Software IEEE floating-point operations over explicit bit-pattern structs rather than host floating-point aliases.",
       "operation": "Compare binary32 +0 and -0; IEEE equality treats the two zeros as equal.",
+      "brief_translations": {
+        "ru": {
+          "title": "SoftFloat — равенство знаковых нулей IEEE",
+          "brief": "Программные операции IEEE над структурами с явными битовыми представлениями чисел.",
+          "operation": "Сравнение binary32 +0 и -0: по IEEE эти нули равны."
+        }
+      },
       "call_id": "capi_fd52152f1afd7d6e",
       "result_type": "_Bool",
       "test_kind": "equal",
@@ -23229,6 +24237,13 @@
       "title": "SGP4: Greenwich sidereal angle",
       "brief": "Satellite orbit propagation utilities include Greenwich sidereal time from a UT1 Julian date.",
       "operation": "Evaluate the Greenwich sidereal angle at Julian date 2451545.0, in radians.",
+      "brief_translations": {
+        "ru": {
+          "title": "SGP4 — гринвичский звёздный угол",
+          "brief": "Расчёт движения спутников и вспомогательные операции, включая гринвичское звёздное время по юлианской дате UT1.",
+          "operation": "Вычисление гринвичского звёздного угла в радианах для юлианской даты 2451545.0."
+        }
+      },
       "call_id": "capi_321d925afa0ec545",
       "result_type": "double",
       "test_kind": "approx",
@@ -23355,6 +24370,13 @@
       "title": "PDFio: PDF array length",
       "brief": "PDF reading and writing with file-owned dictionaries, arrays, objects and streams.",
       "operation": "Count two numeric values in a PDF array.",
+      "brief_translations": {
+        "ru": {
+          "title": "PDFio — длина PDF-массива",
+          "brief": "Чтение и запись PDF. Словари, массивы, объекты и потоки принадлежат файлу.",
+          "operation": "Подсчёт двух числовых значений в PDF-массиве."
+        }
+      },
       "call_id": "capi_98004f45defe6c26",
       "result_type": "size_t",
       "test_kind": "equal",
@@ -23498,6 +24520,13 @@
       "title": "APR: pool-owned hash entries",
       "brief": "Apache Portable Runtime provides pools, collections and operating-system abstractions. Hash tables belong to a pool.",
       "operation": "Count two distinct keys after inserting alpha and beta into a fresh APR hash.",
+      "brief_translations": {
+        "ru": {
+          "title": "APR — элементы хеш-таблицы в пуле",
+          "brief": "Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. Хеш-таблицы принадлежат пулу.",
+          "operation": "Подсчёт двух разных ключей после вставки alpha и beta в новую хеш-таблицу APR."
+        }
+      },
       "call_id": "capi_3abbbeae1e474cb4",
       "result_type": "unsigned",
       "test_kind": "equal",
@@ -23640,6 +24669,13 @@
       "title": "APR-util: Base64 buffer capacity",
       "brief": "Companion utilities for APR include Base64 encoding with explicit destination sizing.",
       "operation": "Calculate the destination capacity needed to Base64-encode three input bytes.",
+      "brief_translations": {
+        "ru": {
+          "title": "APR-util — ёмкость буфера Base64",
+          "brief": "Дополнительные утилиты APR, включая Base64 с явным расчётом выходного буфера.",
+          "operation": "Вычисление выходной ёмкости для кодирования трёх байтов в Base64."
+        }
+      },
       "call_id": "capi_4995926417c4fdcd",
       "result_type": "int",
       "test_kind": "equal",
@@ -23770,6 +24806,17 @@
       "title": "SDL3: offline math utility",
       "brief": "SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities.",
       "operation": "Compute the square root of 81 without initializing a display or an audio device.",
+      "brief_translations": {
+        "ru": {
+          "title": "SDL3 — математическая операция",
+          "brief": "Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки.",
+          "operation": "Вычисление квадратного корня из 81 без инициализации экрана или аудиоустройства.",
+          "upstream_notes": [
+            "В SDL3 SDL_Init возвращает логическое значение: true означает успех, false — ошибку. Это отличается от обычных проверок SDL2.",
+            "Инициализация подсистем учитывает число ссылок. Соблюдайте требования к главному потоку и освобождайте каждую полученную ссылку соответствующим вызовом завершения работы подсистемы."
+          ]
+        }
+      },
       "call_id": "capi_7cd9ed001749fd0e",
       "result_type": "double",
       "test_kind": "equal",
@@ -23904,6 +24951,13 @@
       "title": "libpq: UTF-8 character byte length",
       "brief": "PostgreSQL's C client includes encoding helpers usable without a database connection.",
       "operation": "Measure the UTF-8 byte length of the euro sign at the start of an admitted string.",
+      "brief_translations": {
+        "ru": {
+          "title": "libpq — длина символа UTF-8 в байтах",
+          "brief": "C-клиент PostgreSQL содержит операции кодировок, доступные без соединения с базой.",
+          "operation": "Измерение длины знака евро в байтах UTF-8 в начале корректной строки."
+        }
+      },
       "call_id": "capi_167abcbd36f69441",
       "result_type": "int",
       "test_kind": "equal",
@@ -24084,6 +25138,13 @@
       "title": "ERFA: normalize a radian angle",
       "brief": "Astronomical reference algorithms, including normalization of angles into standard ranges.",
       "operation": "Normalize -0.1 radians into the interval from zero inclusive to 2*pi exclusive.",
+      "brief_translations": {
+        "ru": {
+          "title": "ERFA — нормализация угла",
+          "brief": "Астрономические эталонные алгоритмы, включая приведение углов к стандартным диапазонам.",
+          "operation": "Приведение -0.1 радиана к диапазону [0, 2*pi)."
+        }
+      },
       "call_id": "capi_d75e5c4f7bf302fb",
       "result_type": "double",
       "test_kind": "approx",
@@ -24208,6 +25269,13 @@
       "title": "liblsoda: integrate exponential decay",
       "brief": "Adaptive integration of ordinary differential equations with automatic stiff/nonstiff method selection.",
       "operation": "Integrate y'=-y from y(0)=1 to t=1 with one equation; check the native completion state 2.",
+      "brief_translations": {
+        "ru": {
+          "title": "liblsoda — интегрирование экспоненциального спада",
+          "brief": "Адаптивное интегрирование обыкновенных дифференциальных уравнений с автоматическим выбором метода для жёстких и нежёстких задач.",
+          "operation": "Интегрирование y'=-y от y(0)=1 до t=1 для одного уравнения и проверка кода завершения 2."
+        }
+      },
       "call_id": "capi_beaed5e4b0c57a46",
       "result_type": "int",
       "test_kind": "equal",
@@ -24483,6 +25551,13 @@
       "title": "HDF5: dataspace element count",
       "brief": "Hierarchical scientific datasets distinguish dataspaces from stored arrays; a dataspace describes dimensional extents.",
       "operation": "Count all points in a simple two-dimensional dataspace with extents 2 by 3.",
+      "brief_translations": {
+        "ru": {
+          "title": "HDF5 — число элементов пространства данных",
+          "brief": "Иерархические научные наборы данных используют отдельное описание размерностей — dataspace.",
+          "operation": "Подсчёт всех точек простого двумерного dataspace размером 2 × 3."
+        }
+      },
       "call_id": "capi_ca1d117fae20616d",
       "result_type": "i64",
       "test_kind": "equal",
@@ -24613,6 +25688,13 @@
       "title": "libxml2: UTF-8 byte length",
       "brief": "XML parsing and tree manipulation use xmlChar strings, normally UTF-8 bytes.",
       "operation": "Count bytes in the NUL-terminated UTF-8 string cafe with e-acute: 63 61 66 C3 A9.",
+      "brief_translations": {
+        "ru": {
+          "title": "libxml2 — байтовая длина UTF-8",
+          "brief": "Разбор XML и изменение деревьев используют строки xmlChar, обычно с байтами UTF-8.",
+          "operation": "Подсчёт байтов NUL-терминированной строки café в UTF-8: 63 61 66 C3 A9."
+        }
+      },
       "call_id": "capi_de52a96810e94fae",
       "result_type": "int",
       "test_kind": "equal",
@@ -24749,6 +25831,17 @@
       "title": "NetCDF: missing-variable lookup",
       "brief": "Scientific array datasets use integer IDs for files, dimensions and named variables. Native errors are returned as signed status codes.",
       "operation": "Look up a name that is absent from a valid empty dataset and check NC_ENOTVAR.",
+      "brief_translations": {
+        "ru": {
+          "title": "NetCDF — поиск отсутствующей переменной",
+          "brief": "Научные наборы массивов используют целочисленные ID файлов, размерностей и именованных переменных. Нативные ошибки возвращаются знаковыми кодами состояния.",
+          "operation": "Поиск отсутствующего имени в корректном пустом наборе данных с проверкой NC_ENOTVAR.",
+          "upstream_notes": [
+            "Дескрипторы наборов данных освобождаются через nc_close, в том числе при ошибках после успешного открытия или создания.",
+            "Учитывайте формат и возможности профиля сборки: объявленный API может зависеть от поддержки дополнительных компонентов при компиляции."
+          ]
+        }
+      },
       "call_id": "capi_f5aee3a7923cf9c6",
       "result_type": "int",
       "test_kind": "equal",
@@ -24978,6 +26071,13 @@
       "title": "PnetCDF: missing-variable lookup",
       "brief": "Parallel NetCDF exposes scientific-array metadata and I/O through MPI-aware file handles.",
       "operation": "Query a missing variable in a valid empty PnetCDF dataset and check NC_ENOTVAR.",
+      "brief_translations": {
+        "ru": {
+          "title": "PnetCDF — поиск отсутствующей переменной",
+          "brief": "Параллельный NetCDF предоставляет метаданные научных массивов и ввод-вывод через файловые дескрипторы с поддержкой MPI.",
+          "operation": "Запрос отсутствующей переменной в корректном пустом наборе PnetCDF с проверкой NC_ENOTVAR."
+        }
+      },
       "call_id": "capi_8896a1fa5c62cfff",
       "result_type": "int",
       "test_kind": "equal",
@@ -25200,6 +26300,13 @@
       "title": "sqlite-vec: register vector SQL operations",
       "brief": "Adds vector functions and the vec0/vec_each virtual-table modules to an SQLite connection.",
       "operation": "Register sqlite-vec on a fresh in-memory SQLite connection and verify native SQLITE_OK.",
+      "brief_translations": {
+        "ru": {
+          "title": "sqlite-vec — векторные SQL-операции",
+          "brief": "Добавление векторных функций и модулей виртуальных таблиц vec0/vec_each в соединение SQLite.",
+          "operation": "Регистрация sqlite-vec в новом соединении SQLite в памяти с проверкой SQLITE_OK."
+        }
+      },
       "call_id": "capi_ed587c8c4b279f1f",
       "result_type": "int",
       "test_kind": "equal",
@@ -25442,6 +26549,13 @@
       "title": "FatFs: bounded file read",
       "brief": "FAT filesystem implementation over an application-supplied block-device interface. File and buffer layouts depend on ffconf.h.",
       "operation": "Read a three-byte file LMX using a four-byte destination, checking FR_OK and the three-byte output count.",
+      "brief_translations": {
+        "ru": {
+          "title": "FatFs — чтение файла в ограниченный буфер",
+          "brief": "Реализация FAT поверх интерфейса блочного устройства приложения. Размещение файловых структур и буферов определяется ffconf.h.",
+          "operation": "Чтение трёхбайтового файла LMX в четырёхбайтовый буфер с проверкой FR_OK и числа прочитанных байтов 3."
+        }
+      },
       "call_id": "capi_59fbb6e1ff4223b9",
       "result_type": "@BridgeAbi\\NativeValue",
       "test_kind": "equal",
@@ -25743,6 +26857,13 @@
       "title": "FlashDB: incremental record CRC",
       "brief": "Embedded key/value and time-series storage with CRC protection for persisted records.",
       "operation": "Compute the standard CRC-32 of the nine ASCII bytes 123456789, starting a fresh calculation at zero.",
+      "brief_translations": {
+        "ru": {
+          "title": "FlashDB — пошаговый CRC записи",
+          "brief": "Встраиваемое хранилище ключ/значение и временных рядов с CRC-защитой сохранённых записей.",
+          "operation": "Вычисление стандартной CRC-32 девяти ASCII-байтов 123456789 с начальным значением 0."
+        }
+      },
       "call_id": "capi_53cb14645e095a52",
       "result_type": "u32",
       "test_kind": "equal",
@@ -25955,6 +27076,13 @@
       "title": "heatshrink: pending decoder output",
       "brief": "Streaming compression for constrained systems uses sink, poll and finish states rather than assuming one input call produces all output.",
       "operation": "Check that finish reports MORE while a literal-A compressed stream has been sunk but not polled.",
+      "brief_translations": {
+        "ru": {
+          "title": "heatshrink — ожидающий вывод декодера",
+          "brief": "Потоковое сжатие для ограниченных систем с состояниями sink, poll и finish. Приём входа и получение результата выполняются отдельными операциями.",
+          "operation": "Проверка результата MORE у finish после sink сжатого потока с литералом A, но до poll."
+        }
+      },
       "call_id": "capi_0789c79a656d9661",
       "result_type": "@BridgeAbi\\NativeValue",
       "test_kind": "equal",
@@ -26124,6 +27252,13 @@
       "title": "littlefs: metadata CRC accumulator",
       "brief": "A small power-loss-resilient filesystem whose metadata uses an incremental CRC helper.",
       "operation": "Update a CRC initialized to 0xffffffff with ASCII 123456789; retain the uncomplemented accumulator.",
+      "brief_translations": {
+        "ru": {
+          "title": "littlefs — накопительный CRC метаданных",
+          "brief": "Компактная файловая система, устойчивая к потере питания. Метаданные используют пошаговый расчёт CRC.",
+          "operation": "Обновление CRC с начальным значением 0xffffffff байтами ASCII 123456789 с сохранением неинвертированного аккумулятора."
+        }
+      },
       "call_id": "capi_f288d7d026fe4d39",
       "result_type": "u32",
       "test_kind": "equal",
@@ -26340,6 +27475,13 @@
       "title": "QCBOR: preserve an unrecognized tag",
       "brief": "CBOR decoding preserves unsupported semantic tags so the application can interpret them without losing the payload.",
       "operation": "Decode CBOR bytes D9 03 E8 01 and recover tag number 1000 from the integer item 1.",
+      "brief_translations": {
+        "ru": {
+          "title": "QCBOR — сохранение неизвестного тега",
+          "brief": "Декодирование CBOR сохраняет неподдерживаемые семантические теги вместе с данными для последующей обработки приложением.",
+          "operation": "Декодирование CBOR D9 03 E8 01 и получение тега 1000 целочисленного элемента 1."
+        }
+      },
       "call_id": "capi_d5ae757195ca7bc1",
       "result_type": "u64",
       "test_kind": "equal",
@@ -26565,6 +27707,13 @@
       "title": "SPIFFS: count bytes read",
       "brief": "A small flash filesystem with application-owned flash callbacks and file descriptors.",
       "operation": "Read a fixture file containing the three bytes LMX and obtain a native byte count of 3.",
+      "brief_translations": {
+        "ru": {
+          "title": "SPIFFS — число прочитанных байтов",
+          "brief": "Компактная файловая система для флеш-памяти с обработчиками доступа к памяти и файловыми дескрипторами приложения.",
+          "operation": "Чтение файла из трёх байтов LMX с возвратом числа прочитанных байтов 3."
+        }
+      },
       "call_id": "capi_5066c634cb8c45e1",
       "result_type": "@BridgeAbi\\NativeValue",
       "test_kind": "equal",
@@ -26848,6 +27997,13 @@
       "title": "TinyCBOR: encoded byte count",
       "brief": "A compact CBOR encoder and decoder with caller-supplied memory buffers and explicit error results.",
       "operation": "Encode unsigned integer 24 and measure the resulting two-byte CBOR representation.",
+      "brief_translations": {
+        "ru": {
+          "title": "TinyCBOR — длина закодированных данных",
+          "brief": "Компактный кодер и декодер CBOR с буферами вызывающего и явными результатами ошибок.",
+          "operation": "Кодирование беззнакового целого 24 и измерение полученных двух байтов CBOR."
+        }
+      },
       "call_id": "capi_b4614a8ac8da2f6c",
       "result_type": "size_t",
       "test_kind": "equal",
@@ -27044,6 +28200,17 @@
       "title": "cJSON: parsed array length",
       "brief": "JSON parsing and construction use an owned tree of cJSON nodes.",
       "operation": "Parse [1,2,3] and count the three child items.",
+      "brief_translations": {
+        "ru": {
+          "title": "cJSON — длина разобранного массива",
+          "brief": "Разбор и построение JSON через дерево узлов cJSON с явным владением.",
+          "operation": "Разбор [1,2,3] и подсчёт трёх дочерних элементов.",
+          "upstream_notes": [
+            "Добавление элемента в объект или массив передаёт владение контейнеру. Освобождение контейнера освобождает и принадлежащие ему дочерние элементы.",
+            "Заимствованным результатом поиска можно пользоваться, только пока существует владеющее им дерево."
+          ]
+        }
+      },
       "call_id": "capi_7996a557560719f4",
       "result_type": "int",
       "test_kind": "equal",
@@ -27198,6 +28365,13 @@
       "title": "dyad: offline stream counter",
       "brief": "Asynchronous event-driven TCP streams maintain byte counters independently of user callbacks.",
       "operation": "Read the sent-byte counter from a newly allocated stream before any connection or write.",
+      "brief_translations": {
+        "ru": {
+          "title": "dyad — счётчик потока",
+          "brief": "Асинхронные событийные TCP-потоки сохраняют счётчики байтов независимо от пользовательских обработчиков.",
+          "operation": "Чтение счётчика отправленных байтов нового потока до соединения или записи."
+        }
+      },
       "call_id": "capi_5d416440fd4f8901",
       "result_type": "int",
       "test_kind": "equal",
@@ -27335,6 +28509,13 @@
       "title": "ENet: intrusive queue length",
       "brief": "Reliable UDP networking uses intrusive native lists for its internal queues; these collection helpers need no network host.",
       "operation": "Count three nodes in an initialized ENet list.",
+      "brief_translations": {
+        "ru": {
+          "title": "ENet — длина встроенной очереди",
+          "brief": "Надёжная передача по UDP использует встроенные в узлы C-списки для внутренних очередей. Эти операции коллекций доступны без сетевого узла.",
+          "operation": "Подсчёт трёх узлов в инициализированном списке ENet."
+        }
+      },
       "call_id": "capi_7c035c48814806b1",
       "result_type": "size_t",
       "test_kind": "equal",
@@ -27472,6 +28653,13 @@
       "title": "JSMN: structural JSON tokens",
       "brief": "A small allocation-free JSON tokenizer whose tokens are offsets into the caller's original text.",
       "operation": "Tokenize the seven-byte JSON object {\"a\":1}; expect object, key and primitive tokens.",
+      "brief_translations": {
+        "ru": {
+          "title": "JSMN — структурные токены JSON",
+          "brief": "Компактная токенизация JSON без выделения памяти. Токены хранят смещения в исходном тексте вызывающего.",
+          "operation": "Токенизация семибайтового объекта JSON {\"a\":1}: ожидаются токены объекта, ключа и примитива."
+        }
+      },
       "call_id": "capi_b68087f984a35ebb",
       "result_type": "int",
       "test_kind": "equal",
@@ -27830,6 +29018,13 @@
       "title": "libssh2: nonblocking session mode",
       "brief": "SSH2 sessions expose an explicit blocking-mode setting; network handshakes and channels are separate operations.",
       "operation": "Set a fresh session to nonblocking mode and read back the mode flag.",
+      "brief_translations": {
+        "ru": {
+          "title": "libssh2 — неблокирующая сессия",
+          "brief": "Сессии SSH2 имеют явную настройку блокирующего режима. Сетевое согласование и каналы обслуживаются отдельными операциями.",
+          "operation": "Переключение новой сессии в неблокирующий режим и чтение флага режима."
+        }
+      },
       "call_id": "capi_a6a231b558cfc21e",
       "result_type": "int",
       "test_kind": "equal",
@@ -27968,6 +29163,13 @@
       "title": "libvterm: feed terminal bytes",
       "brief": "A virtual-terminal parser consumes byte sequences without requiring a real terminal window.",
       "operation": "Feed the three ASCII bytes ABC to a new 2-by-4 virtual terminal and check that all three bytes were consumed.",
+      "brief_translations": {
+        "ru": {
+          "title": "libvterm — передача байтов терминалу",
+          "brief": "Парсер виртуального терминала обрабатывает байтовые последовательности без реального окна терминала.",
+          "operation": "Передача трёх ASCII-байтов ABC новому виртуальному терминалу 2 × 4 и проверка обработки всех трёх байтов."
+        }
+      },
       "call_id": "capi_1c04d5e5b12cc7e6",
       "result_type": "size_t",
       "test_kind": "equal",
@@ -28197,6 +29399,17 @@
       "title": "LZ4: compression capacity",
       "brief": "Fast lossless block compression. The block API requires the original size or a bounded decompression destination to be managed separately.",
       "operation": "Size a destination buffer before compressing a ten-byte input block.",
+      "brief_translations": {
+        "ru": {
+          "title": "LZ4 — ёмкость для сжатия",
+          "brief": "Быстрое сжатие блоков без потерь. Для распаковки отдельно учитываются исходный размер или граница выходного буфера.",
+          "operation": "Расчёт выходного буфера перед сжатием блока из десяти байтов.",
+          "upstream_notes": [
+            "Ёмкость выходного буфера и точный размер сжатых данных передаются разными аргументами.",
+            "В LZ4_decompress_safe передавайте полный размер сжатого блока и известную ёмкость выходного буфера."
+          ]
+        }
+      },
       "call_id": "capi_0ee85d15bc2c0093",
       "result_type": "int",
       "test_kind": "equal",
@@ -28353,6 +29566,13 @@
       "title": "microtar: end-of-archive record",
       "brief": "A small TAR reader/writer with explicit read, write, seek and close callbacks.",
       "operation": "Read an all-zero TAR header block and distinguish normal end-of-archive from a data header.",
+      "brief_translations": {
+        "ru": {
+          "title": "microtar — конец архива",
+          "brief": "Компактное чтение и запись TAR с явно заданными функциями read, write, seek и close.",
+          "operation": "Распознавание полностью нулевого заголовка TAR как штатного конца архива."
+        }
+      },
       "call_id": "capi_77ed8f2eca2347c3",
       "result_type": "int",
       "test_kind": "equal",
@@ -28531,6 +29751,13 @@
       "title": "miniz: CRC-32 known answer",
       "brief": "Deflate, zlib-compatible compression and ZIP support include standalone checksums.",
       "operation": "Calculate the finalized CRC-32 of ASCII 123456789.",
+      "brief_translations": {
+        "ru": {
+          "title": "miniz — контрольное значение CRC-32",
+          "brief": "Deflate, zlib-совместимое сжатие, ZIP и самостоятельные операции контрольных сумм.",
+          "operation": "Вычисление окончательного CRC-32 для ASCII-строки 123456789."
+        }
+      },
       "call_id": "capi_21c948acc80dbbdd",
       "result_type": "ulong",
       "test_kind": "equal",
@@ -28739,6 +29966,13 @@
       "title": "Monocypher: fixed-length verification",
       "brief": "Cryptographic primitives include constant-time equality checks for fixed-size authenticators.",
       "operation": "Compare two 16-byte values differing in one byte and check the mismatch result -1.",
+      "brief_translations": {
+        "ru": {
+          "title": "Monocypher — проверка фиксированной длины",
+          "brief": "Криптографические операции, включая сравнение аутентификаторов фиксированного размера за постоянное время.",
+          "operation": "Сравнение двух 16-байтовых значений с различием в одном байте и проверка результата -1."
+        }
+      },
       "call_id": "capi_4413cc7f1b85b981",
       "result_type": "int",
       "test_kind": "equal",
@@ -28913,6 +30147,13 @@
       "title": "TinyCThread: native thread identity",
       "brief": "A C11-style native threading layer for low-level interoperability; LMX Message coordination does not need to be rewritten with these primitives.",
       "operation": "Compare the identities of two distinct live or still-joinable native threads.",
+      "brief_translations": {
+        "ru": {
+          "title": "TinyCThread — идентификаторы потоков",
+          "brief": "C11-подобный слой системных потоков для низкоуровневой совместимости. Координация Message в LMX имеет собственную модель.",
+          "operation": "Сравнение идентификаторов двух разных нативных потоков, которые ещё выполняются или допускают join."
+        }
+      },
       "call_id": "capi_dd46ba538bf8ad27",
       "result_type": "int",
       "test_kind": "equal",
@@ -29074,6 +30315,13 @@
       "title": "tinydir: reject an empty path",
       "brief": "Portable directory iteration validates path arguments before opening an operating-system directory handle.",
       "operation": "Reject the empty directory path with return value -1.",
+      "brief_translations": {
+        "ru": {
+          "title": "tinydir — проверка пустого пути",
+          "brief": "Переносимый обход каталогов с проверкой пути до открытия системного дескриптора.",
+          "operation": "Отклонение пустого пути каталога с результатом -1."
+        }
+      },
       "call_id": "capi_a1cfc64ca51a6dae",
       "result_type": "int",
       "test_kind": "equal",
@@ -29249,6 +30497,13 @@
       "title": "mint: tensor element count",
       "brief": "A compact tensor and inference implementation whose shape metadata describes the number of scalar elements.",
       "operation": "Count the elements of a CPU tensor with shape [2,3,4].",
+      "brief_translations": {
+        "ru": {
+          "title": "mint — число элементов тензора",
+          "brief": "Компактная реализация тензоров и исполнения нейронных сетей. Метаданные формы определяют число скалярных элементов.",
+          "operation": "Подсчёт элементов CPU-тензора формы [2,3,4]."
+        }
+      },
       "call_id": "capi_8ec8ab463f0558b0",
       "result_type": "int",
       "test_kind": "equal",
@@ -29387,6 +30642,13 @@
       "title": "utensil: mean squared error",
       "brief": "Tensor operations and neural-network utilities include a CPU mean-squared-error reduction with an optional gradient destination.",
       "operation": "Compare prediction [1,3] with target [1,1]; the mean of squared differences is 2.",
+      "brief_translations": {
+        "ru": {
+          "title": "utensil — средняя квадратичная ошибка",
+          "brief": "Тензорные операции и утилиты нейронных сетей. CPU-операция средней квадратичной ошибки поддерживает необязательный буфер градиента.",
+          "operation": "Сравнение предсказания [1,3] с целью [1,1]: средний квадрат разностей равен 2."
+        }
+      },
       "call_id": "capi_39f1c95ba963d9cb",
       "result_type": "float",
       "test_kind": "equal",
@@ -29606,6 +30868,13 @@
       "title": "inih: error line reporting",
       "brief": "INI parsing calls a synchronous handler for parsed entries and reports the first malformed line.",
       "operation": "Parse [app] followed by an unterminated [broken section header and check that the error line is 2.",
+      "brief_translations": {
+        "ru": {
+          "title": "inih — номер строки с ошибкой",
+          "brief": "Разбор INI с синхронным обработчиком записей и указанием первой некорректной строки.",
+          "operation": "Разбор [app] и следующего незакрытого заголовка [broken с проверкой номера ошибочной строки 2."
+        }
+      },
       "call_id": "capi_1117ef09b39579e4",
       "result_type": "int",
       "test_kind": "equal",
@@ -29823,6 +31092,13 @@
       "title": "isocline: completion character class",
       "brief": "Interactive line editing exposes small character predicates for completion and syntax classification.",
       "operation": "Classify the one-byte character 7 as an ASCII digit.",
+      "brief_translations": {
+        "ru": {
+          "title": "isocline — класс символа для дополнения",
+          "brief": "Интерактивное редактирование строк и компактные предикаты символов для дополнения и синтаксической классификации.",
+          "operation": "Распознавание однобайтового символа 7 как ASCII-цифры."
+        }
+      },
       "call_id": "capi_431c8368cb0a34c1",
       "result_type": "_Bool",
       "test_kind": "equal",
@@ -29996,6 +31272,13 @@
       "title": "libccd: disjoint convex boxes",
       "brief": "Collision detection for convex shapes uses application-supplied support mappings and GJK or MPR algorithms.",
       "operation": "Test two axis-aligned boxes with half-extent 1 and centers (0,0,0) and (3,0,0); they do not intersect.",
+      "brief_translations": {
+        "ru": {
+          "title": "libccd — непересекающиеся выпуклые тела",
+          "brief": "Обнаружение столкновений выпуклых фигур через опорные функции приложения и алгоритмы GJK или MPR.",
+          "operation": "Проверка двух осевых параллелепипедов с полуразмером 1 и центрами (0,0,0), (3,0,0): пересечения нет."
+        }
+      },
       "call_id": "capi_6bc0a889cada71cd",
       "result_type": "int",
       "test_kind": "equal",
@@ -30226,6 +31509,13 @@
       "title": "libdivsufsort: substring occurrences",
       "brief": "Suffix-array construction and search expose exact index arrays for byte strings.",
       "operation": "Search for ana in banana using its suffix array and find two occurrences.",
+      "brief_translations": {
+        "ru": {
+          "title": "libdivsufsort — вхождения подстроки",
+          "brief": "Построение суффиксных массивов и поиск по точным массивам индексов для строк байтов.",
+          "operation": "Поиск ana в banana через суффиксный массив: два вхождения."
+        }
+      },
       "call_id": "capi_c8c7c525f1a33517",
       "result_type": "i32",
       "test_kind": "equal",
@@ -30612,6 +31902,13 @@
       "title": "libtess2: triangulate one contour",
       "brief": "Polygon tessellation produces vertices and element indices for contours under a selected winding rule.",
       "operation": "Tessellate the triangle (0,0), (1,0), (0,1) and count one triangular element.",
+      "brief_translations": {
+        "ru": {
+          "title": "libtess2 — триангуляция контура",
+          "brief": "Тесселяция многоугольников формирует вершины и индексы элементов по выбранному правилу заполнения контуров (winding rule).",
+          "operation": "Тесселяция треугольника (0,0), (1,0), (0,1) с получением одного треугольного элемента."
+        }
+      },
       "call_id": "capi_91d3e09bf582cb8b",
       "result_type": "int",
       "test_kind": "equal",
@@ -30753,6 +32050,13 @@
       "title": "libunibreak: adjacent-letter line break",
       "brief": "Unicode line, word and grapheme breaking helpers expose break classes rather than inserting bytes into text.",
       "operation": "Check that a line break is prohibited between the two ordinary Latin letters a and b.",
+      "brief_translations": {
+        "ru": {
+          "title": "libunibreak — перенос между буквами",
+          "brief": "Определение Unicode-границ строк, слов и графем. Операции возвращают классы границ без вставки байтов в текст.",
+          "operation": "Проверка запрета переноса между обычными латинскими буквами a и b."
+        }
+      },
       "call_id": "capi_2478e5bc67112c89",
       "result_type": "int",
       "test_kind": "equal",
@@ -30967,6 +32271,13 @@
       "title": "xxHash: fixed seeded byte hash",
       "brief": "Fast noncryptographic checksums provide reproducible hashes of explicit byte spans.",
       "operation": "Hash the three ASCII bytes abc with XXH32 seed zero.",
+      "brief_translations": {
+        "ru": {
+          "title": "xxHash — хеш байтов с seed",
+          "brief": "Быстрые некриптографические контрольные суммы для воспроизводимого хеширования явных диапазонов байтов.",
+          "operation": "Хеширование трёх ASCII-байтов abc через XXH32 с seed 0."
+        }
+      },
       "call_id": "capi_327485432ae5d732",
       "result_type": "@BridgeAbi\\NativeValue",
       "test_kind": "equal",
@@ -31189,6 +32500,17 @@
       "title": "cwalk: lexical path normalization",
       "brief": "Filesystem-independent path manipulation handles roots, separators and dot segments without opening files.",
       "operation": "Normalize /a/./b/../c using Unix path rules; the result /a/c has four bytes.",
+      "brief_translations": {
+        "ru": {
+          "title": "cwalk — нормализация пути",
+          "brief": "Обработка корней, разделителей и сегментов . и .. независимо от файловой системы и без открытия файлов.",
+          "operation": "Нормализация /a/./b/../c по правилам Unix в четырёхбайтовый путь /a/c.",
+          "upstream_notes": [
+            "Нормализация возвращает полную требуемую длину без усечения и без завершающего NUL.",
+            "Ёмкость выходного буфера включает завершающий NUL. Нативный вызов через LMX требует непересекающихся диапазонов, хотя библиотека допускает некоторые операции на месте."
+          ]
+        }
+      },
       "call_id": "capi_1470bbef0221734d",
       "result_type": "size_t",
       "test_kind": "equal",
@@ -31454,6 +32776,13 @@
       "title": "utf8.h: code-point storage width",
       "brief": "UTF-8 string helpers distinguish code points from the number of bytes needed to encode them.",
       "operation": "Calculate the three-byte UTF-8 width of Unicode U+20AC, the euro sign.",
+      "brief_translations": {
+        "ru": {
+          "title": "utf8.h — ширина кодирования символа",
+          "brief": "Операции строк UTF-8 учитывают кодовую точку и число байтов её кодирования как отдельные величины.",
+          "operation": "Расчёт трёхбайтовой ширины UTF-8 для U+20AC, знака евро."
+        }
+      },
       "call_id": "capi_53f1a42c1a9d876a",
       "result_type": "size_t",
       "test_kind": "equal",
@@ -31588,6 +32917,13 @@
       "title": "Expat: parser line position",
       "brief": "Streaming XML parsing reports positions through 64-bit accessors, avoiding legacy 32-bit position truncation.",
       "operation": "Parse a three-line XML document and read the final one-based line number.",
+      "brief_translations": {
+        "ru": {
+          "title": "Expat — строка исходника",
+          "brief": "Потоковый разбор XML с 64-битными методами чтения координат, сохраняющими полный диапазон позиций.",
+          "operation": "Разбор трёхстрочного XML-документа и чтение конечного номера строки с нумерацией от 1."
+        }
+      },
       "call_id": "capi_34b7ef32abb4b031",
       "result_type": "u64",
       "test_kind": "equal",
@@ -31728,6 +33064,13 @@
       "title": "MiniZip: portable archive-name comparison",
       "brief": "ZIP archive reading includes filename comparison with an explicit case policy.",
       "operation": "Compare Report.xml and report.XML using explicit case-insensitive matching.",
+      "brief_translations": {
+        "ru": {
+          "title": "MiniZip — сравнение имён файлов архива",
+          "brief": "Чтение ZIP с явным выбором правил учёта регистра при сравнении имён файлов.",
+          "operation": "Сравнение Report.xml и report.XML с явно заданным игнорированием регистра."
+        }
+      },
       "call_id": "capi_7663e78276659375",
       "result_type": "int",
       "test_kind": "equal",
@@ -31947,6 +33290,13 @@
       "title": "XLSX I/O: current cell column",
       "brief": "Streaming spreadsheet readers traverse sheets, rows and cells while exposing one-based cell positions.",
       "operation": "Read two present cells A1 and B1 from the first row of a small workbook, then report current column 2.",
+      "brief_translations": {
+        "ru": {
+          "title": "XLSX I/O — текущий столбец",
+          "brief": "Потоковое чтение листов, строк и ячеек с позициями, нумеруемыми от 1.",
+          "operation": "Чтение присутствующих ячеек A1 и B1 первой строки небольшой книги и получение текущего столбца 2."
+        }
+      },
       "call_id": "capi_85ce5360743d7f46",
       "result_type": "@BridgeAbi\\NativeValue",
       "test_kind": "equal",

@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_scientific_formats_netcdf:
     int: formatVersion 1
@@ -23,6 +23,14 @@ C99Help_scientific_formats_netcdf:
         []char: nativeAvailability "declared_source_profile_not_link_checked"
         []char: upstreamNote00 "Dataset handles are released with nc_close, including failures after a successful open or create."
         []char: upstreamNote01 "Keep format and build-profile capabilities explicit; a declared API may depend on optional compiled support."
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "NetCDF — поиск отсутствующей переменной"
+            []char: summary "Научные наборы массивов используют целочисленные ID файлов, размерностей и именованных переменных. Нативные ошибки возвращаются знаковыми кодами состояния."
+            []char: operation "Поиск отсутствующего имени в корректном пустом наборе данных с проверкой NC_ENOTVAR."
+            []char: upstreamNote00 "Дескрипторы наборов данных освобождаются через nc_close, в том числе при ошибках после успешного открытия или создания."
+            []char: upstreamNote01 "Учитывайте формат и возможности профиля сборки: объявленный API может зависеть от поддержки дополнительных компонентов при компиляции."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

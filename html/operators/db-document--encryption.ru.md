@@ -6,115 +6,128 @@
 
 Группа: `db\document`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| MongoDB C Driver | [Справка](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/databases_mongo_c_driver.lm3) | [Каталог](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx) |
+| MongoDB C Driver | [Справка](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/databases_mongo_c_driver.lm3) | Построение BSON-документов и клиентский API MongoDB. |
 
 <a id="purpose-encryption"></a>
 ## Шифрование и управление ключами
 
-- [`db\document\mongoc_auto_encryption_opts_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1650)
-- [`db\document\mongoc_auto_encryption_opts_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1651)
-- [`db\document\mongoc_auto_encryption_opts_set_bypass_auto_encryption`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1652)
-- [`db\document\mongoc_auto_encryption_opts_set_bypass_query_analysis`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1653)
-- [`db\document\mongoc_auto_encryption_opts_set_encrypted_fields_map`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1654)
-- [`db\document\mongoc_auto_encryption_opts_set_extra`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1655)
-- [`db\document\mongoc_auto_encryption_opts_set_key_expiration`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1656)
-- [`db\document\mongoc_auto_encryption_opts_set_keyvault_client`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1657)
-- [`db\document\mongoc_auto_encryption_opts_set_keyvault_client_pool`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1658)
-- [`db\document\mongoc_auto_encryption_opts_set_keyvault_namespace`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1659)
-- [`db\document\mongoc_auto_encryption_opts_set_kms_providers`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1661)
-- [`db\document\mongoc_auto_encryption_opts_set_schema_map`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1662)
-- [`db\document\mongoc_auto_encryption_opts_set_tls_opts`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1663)
-- [`db\document\mongoc_client_enable_auto_encryption`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1777)
-- [`db\document\mongoc_client_encryption_add_key_alt_name`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1778)
-- [`db\document\mongoc_client_encryption_create_datakey`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1779)
-- [`db\document\mongoc_client_encryption_create_encrypted_collection`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1780)
-- [`db\document\mongoc_client_encryption_datakey_opts_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1781)
-- [`db\document\mongoc_client_encryption_datakey_opts_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1782)
-- [`db\document\mongoc_client_encryption_datakey_opts_set_keyaltnames`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1783)
-- [`db\document\mongoc_client_encryption_datakey_opts_set_keymaterial`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1784)
-- [`db\document\mongoc_client_encryption_datakey_opts_set_masterkey`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1785)
-- [`db\document\mongoc_client_encryption_decrypt`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1786)
-- [`db\document\mongoc_client_encryption_delete_key`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1787)
-- [`db\document\mongoc_client_encryption_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1788)
-- [`db\document\mongoc_client_encryption_encrypt`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1789)
-- [`db\document\mongoc_client_encryption_encrypt_expression`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1790)
-- [`db\document\mongoc_client_encryption_encrypt_opts_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1791)
-- [`db\document\mongoc_client_encryption_encrypt_opts_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1792)
-- [`db\document\mongoc_client_encryption_encrypt_opts_set_algorithm`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1793)
-- [`db\document\mongoc_client_encryption_encrypt_opts_set_contention_factor`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1794)
-- [`db\document\mongoc_client_encryption_encrypt_opts_set_keyaltname`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1795)
-- [`db\document\mongoc_client_encryption_encrypt_opts_set_keyid`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1796)
-- [`db\document\mongoc_client_encryption_encrypt_opts_set_query_type`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1797)
-- [`db\document\mongoc_client_encryption_encrypt_opts_set_range_opts`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1798)
-- [`db\document\mongoc_client_encryption_encrypt_opts_set_string_opts`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1799)
-- [`db\document\mongoc_client_encryption_encrypt_opts_set_text_opts`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1800)
-- [`db\document\mongoc_client_encryption_encrypt_range_opts_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1801)
-- [`db\document\mongoc_client_encryption_encrypt_range_opts_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1802)
-- [`db\document\mongoc_client_encryption_encrypt_range_opts_set_max`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1803)
-- [`db\document\mongoc_client_encryption_encrypt_range_opts_set_min`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1804)
-- [`db\document\mongoc_client_encryption_encrypt_range_opts_set_precision`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1805)
-- [`db\document\mongoc_client_encryption_encrypt_range_opts_set_sparsity`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1806)
-- [`db\document\mongoc_client_encryption_encrypt_range_opts_set_trim_factor`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1807)
-- [`db\document\mongoc_client_encryption_encrypt_string_opts_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1808)
-- [`db\document\mongoc_client_encryption_encrypt_string_opts_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1809)
-- [`db\document\mongoc_client_encryption_encrypt_string_opts_set_case_sensitive`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1810)
-- [`db\document\mongoc_client_encryption_encrypt_string_opts_set_diacritic_sensitive`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1811)
-- [`db\document\mongoc_client_encryption_encrypt_string_opts_set_prefix`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1812)
-- [`db\document\mongoc_client_encryption_encrypt_string_opts_set_substring`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1813)
-- [`db\document\mongoc_client_encryption_encrypt_string_opts_set_suffix`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1814)
-- [`db\document\mongoc_client_encryption_encrypt_string_prefix_opts_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1815)
-- [`db\document\mongoc_client_encryption_encrypt_string_prefix_opts_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1816)
-- [`db\document\mongoc_client_encryption_encrypt_string_prefix_opts_set_str_max_query_length`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1817)
-- [`db\document\mongoc_client_encryption_encrypt_string_prefix_opts_set_str_min_query_length`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1818)
-- [`db\document\mongoc_client_encryption_encrypt_string_substring_opts_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1819)
-- [`db\document\mongoc_client_encryption_encrypt_string_substring_opts_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1820)
-- [`db\document\mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_length`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1821)
-- [`db\document\mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_query_length`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1822)
-- [`db\document\mongoc_client_encryption_encrypt_string_substring_opts_set_str_min_query_length`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1823)
-- [`db\document\mongoc_client_encryption_encrypt_string_suffix_opts_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1824)
-- [`db\document\mongoc_client_encryption_encrypt_string_suffix_opts_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1825)
-- [`db\document\mongoc_client_encryption_encrypt_string_suffix_opts_set_str_max_query_length`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1826)
-- [`db\document\mongoc_client_encryption_encrypt_string_suffix_opts_set_str_min_query_length`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1827)
-- [`db\document\mongoc_client_encryption_encrypt_text_opts_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1828)
-- [`db\document\mongoc_client_encryption_encrypt_text_opts_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1829)
-- [`db\document\mongoc_client_encryption_encrypt_text_opts_set_case_sensitive`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1830)
-- [`db\document\mongoc_client_encryption_encrypt_text_opts_set_diacritic_sensitive`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1831)
-- [`db\document\mongoc_client_encryption_encrypt_text_opts_set_prefix`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1832)
-- [`db\document\mongoc_client_encryption_encrypt_text_opts_set_substring`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1833)
-- [`db\document\mongoc_client_encryption_encrypt_text_opts_set_suffix`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1834)
-- [`db\document\mongoc_client_encryption_encrypt_text_prefix_opts_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1835)
-- [`db\document\mongoc_client_encryption_encrypt_text_prefix_opts_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1836)
-- [`db\document\mongoc_client_encryption_encrypt_text_prefix_opts_set_str_max_query_length`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1837)
-- [`db\document\mongoc_client_encryption_encrypt_text_prefix_opts_set_str_min_query_length`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1838)
-- [`db\document\mongoc_client_encryption_encrypt_text_substring_opts_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1839)
-- [`db\document\mongoc_client_encryption_encrypt_text_substring_opts_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1840)
-- [`db\document\mongoc_client_encryption_encrypt_text_substring_opts_set_str_max_length`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1841)
-- [`db\document\mongoc_client_encryption_encrypt_text_substring_opts_set_str_max_query_length`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1842)
-- [`db\document\mongoc_client_encryption_encrypt_text_substring_opts_set_str_min_query_length`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1843)
-- [`db\document\mongoc_client_encryption_encrypt_text_suffix_opts_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1844)
-- [`db\document\mongoc_client_encryption_encrypt_text_suffix_opts_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1845)
-- [`db\document\mongoc_client_encryption_encrypt_text_suffix_opts_set_str_max_query_length`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1846)
-- [`db\document\mongoc_client_encryption_encrypt_text_suffix_opts_set_str_min_query_length`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1847)
-- [`db\document\mongoc_client_encryption_get_crypt_shared_version`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1848)
-- [`db\document\mongoc_client_encryption_get_key`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1849)
-- [`db\document\mongoc_client_encryption_get_key_by_alt_name`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1850)
-- [`db\document\mongoc_client_encryption_get_keys`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1851)
-- [`db\document\mongoc_client_encryption_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1852)
-- [`db\document\mongoc_client_encryption_opts_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1853)
-- [`db\document\mongoc_client_encryption_opts_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1854)
-- [`db\document\mongoc_client_encryption_opts_set_key_expiration`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1855)
-- [`db\document\mongoc_client_encryption_opts_set_keyvault_client`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1856)
-- [`db\document\mongoc_client_encryption_opts_set_keyvault_namespace`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1857)
-- [`db\document\mongoc_client_encryption_opts_set_kms_providers`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1859)
-- [`db\document\mongoc_client_encryption_opts_set_tls_opts`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1860)
-- [`db\document\mongoc_client_encryption_remove_key_alt_name`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1861)
-- [`db\document\mongoc_client_encryption_rewrap_many_datakey`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1862)
-- [`db\document\mongoc_client_encryption_rewrap_many_datakey_result_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1863)
-- [`db\document\mongoc_client_encryption_rewrap_many_datakey_result_get_bulk_write_result`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1864)
-- [`db\document\mongoc_client_encryption_rewrap_many_datakey_result_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1865)
-- [`db\document\mongoc_client_get_crypt_shared_version`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1869)
-- [`db\document\mongoc_client_pool_enable_auto_encryption`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1887)
+Для шифрования на стороне клиента задают хранилище ключей, поставщиков KMS и правила обработки полей. Автоматическое шифрование подключают к клиенту; явное выполняют через отдельный объект шифрования.
+
+### Ключи и хранилище ключей
+
+- `db\document\mongoc_auto_encryption_opts_set_key_expiration`
+- `db\document\mongoc_auto_encryption_opts_set_keyvault_client`
+- `db\document\mongoc_auto_encryption_opts_set_keyvault_client_pool`
+- `db\document\mongoc_auto_encryption_opts_set_keyvault_namespace`
+- `db\document\mongoc_auto_encryption_opts_set_kms_providers`
+- `db\document\mongoc_client_encryption_add_key_alt_name`
+- `db\document\mongoc_client_encryption_create_datakey`
+- `db\document\mongoc_client_encryption_datakey_opts_destroy`
+- `db\document\mongoc_client_encryption_datakey_opts_new`
+- `db\document\mongoc_client_encryption_datakey_opts_set_keyaltnames`
+- `db\document\mongoc_client_encryption_datakey_opts_set_keymaterial`
+- `db\document\mongoc_client_encryption_datakey_opts_set_masterkey`
+- `db\document\mongoc_client_encryption_delete_key`
+- `db\document\mongoc_client_encryption_encrypt_opts_set_keyaltname`
+- `db\document\mongoc_client_encryption_encrypt_opts_set_keyid`
+- `db\document\mongoc_client_encryption_get_key`
+- `db\document\mongoc_client_encryption_get_key_by_alt_name`
+- `db\document\mongoc_client_encryption_get_keys`
+- `db\document\mongoc_client_encryption_opts_set_key_expiration`
+- `db\document\mongoc_client_encryption_opts_set_keyvault_client`
+- `db\document\mongoc_client_encryption_opts_set_keyvault_namespace`
+- `db\document\mongoc_client_encryption_opts_set_kms_providers`
+- `db\document\mongoc_client_encryption_remove_key_alt_name`
+- `db\document\mongoc_client_encryption_rewrap_many_datakey`
+- `db\document\mongoc_client_encryption_rewrap_many_datakey_result_destroy`
+- `db\document\mongoc_client_encryption_rewrap_many_datakey_result_get_bulk_write_result`
+- `db\document\mongoc_client_encryption_rewrap_many_datakey_result_new`
+
+### Автоматическое шифрование полей
+
+- `db\document\mongoc_auto_encryption_opts_destroy`
+- `db\document\mongoc_auto_encryption_opts_new`
+- `db\document\mongoc_auto_encryption_opts_set_bypass_auto_encryption`
+- `db\document\mongoc_auto_encryption_opts_set_bypass_query_analysis`
+- `db\document\mongoc_auto_encryption_opts_set_encrypted_fields_map`
+- `db\document\mongoc_auto_encryption_opts_set_extra`
+- `db\document\mongoc_auto_encryption_opts_set_schema_map`
+- `db\document\mongoc_auto_encryption_opts_set_tls_opts`
+- `db\document\mongoc_client_enable_auto_encryption`
+- `db\document\mongoc_client_encryption_create_encrypted_collection`
+- `db\document\mongoc_client_pool_enable_auto_encryption`
+
+### Явное шифрование и расшифровка
+
+- `db\document\mongoc_client_encryption_decrypt`
+- `db\document\mongoc_client_encryption_encrypt`
+- `db\document\mongoc_client_encryption_encrypt_expression`
+- `db\document\mongoc_client_encryption_encrypt_opts_destroy`
+- `db\document\mongoc_client_encryption_encrypt_opts_new`
+- `db\document\mongoc_client_encryption_encrypt_opts_set_algorithm`
+- `db\document\mongoc_client_encryption_encrypt_opts_set_contention_factor`
+- `db\document\mongoc_client_encryption_encrypt_opts_set_query_type`
+- `db\document\mongoc_client_encryption_encrypt_opts_set_range_opts`
+- `db\document\mongoc_client_encryption_encrypt_opts_set_string_opts`
+- `db\document\mongoc_client_encryption_encrypt_opts_set_text_opts`
+- `db\document\mongoc_client_encryption_encrypt_range_opts_destroy`
+- `db\document\mongoc_client_encryption_encrypt_range_opts_new`
+- `db\document\mongoc_client_encryption_encrypt_range_opts_set_max`
+- `db\document\mongoc_client_encryption_encrypt_range_opts_set_min`
+- `db\document\mongoc_client_encryption_encrypt_range_opts_set_precision`
+- `db\document\mongoc_client_encryption_encrypt_range_opts_set_sparsity`
+- `db\document\mongoc_client_encryption_encrypt_range_opts_set_trim_factor`
+- `db\document\mongoc_client_encryption_encrypt_string_opts_destroy`
+- `db\document\mongoc_client_encryption_encrypt_string_opts_new`
+- `db\document\mongoc_client_encryption_encrypt_string_opts_set_case_sensitive`
+- `db\document\mongoc_client_encryption_encrypt_string_opts_set_diacritic_sensitive`
+- `db\document\mongoc_client_encryption_encrypt_string_opts_set_prefix`
+- `db\document\mongoc_client_encryption_encrypt_string_opts_set_substring`
+- `db\document\mongoc_client_encryption_encrypt_string_opts_set_suffix`
+- `db\document\mongoc_client_encryption_encrypt_string_prefix_opts_destroy`
+- `db\document\mongoc_client_encryption_encrypt_string_prefix_opts_new`
+- `db\document\mongoc_client_encryption_encrypt_string_prefix_opts_set_str_max_query_length`
+- `db\document\mongoc_client_encryption_encrypt_string_prefix_opts_set_str_min_query_length`
+- `db\document\mongoc_client_encryption_encrypt_string_substring_opts_destroy`
+- `db\document\mongoc_client_encryption_encrypt_string_substring_opts_new`
+- `db\document\mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_length`
+- `db\document\mongoc_client_encryption_encrypt_string_substring_opts_set_str_max_query_length`
+- `db\document\mongoc_client_encryption_encrypt_string_substring_opts_set_str_min_query_length`
+- `db\document\mongoc_client_encryption_encrypt_string_suffix_opts_destroy`
+- `db\document\mongoc_client_encryption_encrypt_string_suffix_opts_new`
+- `db\document\mongoc_client_encryption_encrypt_string_suffix_opts_set_str_max_query_length`
+- `db\document\mongoc_client_encryption_encrypt_string_suffix_opts_set_str_min_query_length`
+- `db\document\mongoc_client_encryption_encrypt_text_opts_destroy`
+- `db\document\mongoc_client_encryption_encrypt_text_opts_new`
+- `db\document\mongoc_client_encryption_encrypt_text_opts_set_case_sensitive`
+- `db\document\mongoc_client_encryption_encrypt_text_opts_set_diacritic_sensitive`
+- `db\document\mongoc_client_encryption_encrypt_text_opts_set_prefix`
+- `db\document\mongoc_client_encryption_encrypt_text_opts_set_substring`
+- `db\document\mongoc_client_encryption_encrypt_text_opts_set_suffix`
+- `db\document\mongoc_client_encryption_encrypt_text_prefix_opts_destroy`
+- `db\document\mongoc_client_encryption_encrypt_text_prefix_opts_new`
+- `db\document\mongoc_client_encryption_encrypt_text_prefix_opts_set_str_max_query_length`
+- `db\document\mongoc_client_encryption_encrypt_text_prefix_opts_set_str_min_query_length`
+- `db\document\mongoc_client_encryption_encrypt_text_substring_opts_destroy`
+- `db\document\mongoc_client_encryption_encrypt_text_substring_opts_new`
+- `db\document\mongoc_client_encryption_encrypt_text_substring_opts_set_str_max_length`
+- `db\document\mongoc_client_encryption_encrypt_text_substring_opts_set_str_max_query_length`
+- `db\document\mongoc_client_encryption_encrypt_text_substring_opts_set_str_min_query_length`
+- `db\document\mongoc_client_encryption_encrypt_text_suffix_opts_destroy`
+- `db\document\mongoc_client_encryption_encrypt_text_suffix_opts_new`
+- `db\document\mongoc_client_encryption_encrypt_text_suffix_opts_set_str_max_query_length`
+- `db\document\mongoc_client_encryption_encrypt_text_suffix_opts_set_str_min_query_length`
+
+### Контекст и параметры шифрования
+
+- `db\document\mongoc_client_encryption_destroy`
+- `db\document\mongoc_client_encryption_get_crypt_shared_version`
+- `db\document\mongoc_client_encryption_new`
+- `db\document\mongoc_client_encryption_opts_destroy`
+- `db\document\mongoc_client_encryption_opts_new`
+- `db\document\mongoc_client_encryption_opts_set_tls_opts`
+- `db\document\mongoc_client_get_crypt_shared_version`
 
 [Все группы операторов](../operators.ru.md) · [Документные базы данных](db-document.ru.md)

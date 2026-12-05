@@ -19,6 +19,8 @@ include:
   - '[c]atalog'
   - '[c]ore'
   - '[h]elp'
+  - '[s]ignatures'
+  - '[s]qlite_catalog'
   - '[e]xamples'
   - '[a]rray_expressions'
   - '[e]xpression_slices'

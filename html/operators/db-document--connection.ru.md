@@ -6,101 +6,114 @@
 
 Группа: `db\document`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| MongoDB C Driver | [Справка](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/databases_mongo_c_driver.lm3) | [Каталог](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx) |
+| MongoDB C Driver | [Справка](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/databases_mongo_c_driver.lm3) | Построение BSON-документов и клиентский API MongoDB. |
 
 <a id="purpose-connection"></a>
 ## Клиенты, серверы и параметры соединения
 
-- [`db\document\gcp_identity_token_from_gcp_server`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1402) — Получить токен идентификации с сервера GCP аналогично `gcp_access_token_from_gcp_server`.
-- [`db\document\mongoc_client_append_metadata`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1768)
-- [`db\document\mongoc_client_command_simple`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1770)
-- [`db\document\mongoc_client_command_simple_with_server_id`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1771)
-- [`db\document\mongoc_client_command_with_opts`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1772)
-- [`db\document\mongoc_client_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1776)
-- [`db\document\mongoc_client_get_server_description`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1878)
-- [`db\document\mongoc_client_get_server_descriptions`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1879)
-- [`db\document\mongoc_client_get_uri`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1880)
-- [`db\document\mongoc_client_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1882)
-- [`db\document\mongoc_client_new_from_uri`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1883)
-- [`db\document\mongoc_client_pool_append_metadata`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1885)
-- [`db\document\mongoc_client_pool_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1886)
-- [`db\document\mongoc_client_pool_max_size`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1889)
-- [`db\document\mongoc_client_pool_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1890)
-- [`db\document\mongoc_client_pool_pop`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1893)
-- [`db\document\mongoc_client_pool_push`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1894)
-- [`db\document\mongoc_client_pool_set_appname`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1896)
-- [`db\document\mongoc_client_pool_set_server_api`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1899)
-- [`db\document\mongoc_client_pool_set_ssl_opts`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1900)
-- [`db\document\mongoc_client_pool_try_pop`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1902)
-- [`db\document\mongoc_client_read_command_with_opts`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1903)
-- [`db\document\mongoc_client_read_write_command_with_opts`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1904)
-- [`db\document\mongoc_client_reset`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1905)
-- [`db\document\mongoc_client_select_server`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1906)
-- [`db\document\mongoc_client_set_appname`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1927)
-- [`db\document\mongoc_client_set_server_api`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1932)
-- [`db\document\mongoc_client_set_ssl_opts`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1934)
-- [`db\document\mongoc_client_set_usleep_impl`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1937) — Задать функцию ожидания во время сканирования.
-- [`db\document\mongoc_client_watch`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1942)
-- [`db\document\mongoc_client_write_command_with_opts`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1943)
-- [`db\document\mongoc_server_api_copy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2293)
-- [`db\document\mongoc_server_api_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2295)
-- [`db\document\mongoc_server_api_get_strict`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2297)
-- [`db\document\mongoc_server_api_get_version`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2298)
-- [`db\document\mongoc_server_api_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2299)
-- [`db\document\mongoc_server_api_strict`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2300)
-- [`db\document\mongoc_server_api_version_from_string`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2301)
-- [`db\document\mongoc_server_api_version_to_string`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2302)
-- [`db\document\mongoc_server_description_compressor_id`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2305)
-- [`db\document\mongoc_server_description_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2306)
-- [`db\document\mongoc_server_description_hello_response`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2314)
-- [`db\document\mongoc_server_description_host`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2315)
-- [`db\document\mongoc_server_description_id`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2316)
-- [`db\document\mongoc_server_description_last_update_time`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2318)
-- [`db\document\mongoc_server_description_new_copy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2319)
-- [`db\document\mongoc_server_description_round_trip_time`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2321)
-- [`db\document\mongoc_server_description_type`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2327)
-- [`db\document\mongoc_server_descriptions_destroy_all`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2329)
-- [`db\document\mongoc_ssl_opt_get_default`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2401)
-- [`db\document\mongoc_uri_copy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2557)
-- [`db\document\mongoc_uri_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2558)
-- [`db\document\mongoc_uri_get_appname`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2560)
-- [`db\document\mongoc_uri_get_auth_mechanism`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2561)
-- [`db\document\mongoc_uri_get_auth_source`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2562)
-- [`db\document\mongoc_uri_get_compressors`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2563)
-- [`db\document\mongoc_uri_get_hosts`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2566)
-- [`db\document\mongoc_uri_get_mechanism_properties`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2568)
-- [`db\document\mongoc_uri_get_option_as_bool`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2569)
-- [`db\document\mongoc_uri_get_option_as_int32`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2570)
-- [`db\document\mongoc_uri_get_option_as_int64`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2571)
-- [`db\document\mongoc_uri_get_option_as_utf8`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2572)
-- [`db\document\mongoc_uri_get_options`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2573)
-- [`db\document\mongoc_uri_get_password`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2574)
-- [`db\document\mongoc_uri_get_replica_set`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2577)
-- [`db\document\mongoc_uri_get_srv_hostname`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2579)
-- [`db\document\mongoc_uri_get_srv_service_name`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2580)
-- [`db\document\mongoc_uri_get_string`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2581)
-- [`db\document\mongoc_uri_get_tls`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2582)
-- [`db\document\mongoc_uri_get_username`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2583)
-- [`db\document\mongoc_uri_has_option`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2585)
-- [`db\document\mongoc_uri_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2587)
-- [`db\document\mongoc_uri_new_for_host_port`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2588)
-- [`db\document\mongoc_uri_option_is_bool`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2590)
-- [`db\document\mongoc_uri_option_is_int32`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2591)
-- [`db\document\mongoc_uri_option_is_int64`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2592)
-- [`db\document\mongoc_uri_option_is_utf8`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2593)
-- [`db\document\mongoc_uri_set_appname`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2595)
-- [`db\document\mongoc_uri_set_auth_mechanism`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2596)
-- [`db\document\mongoc_uri_set_auth_source`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2597)
-- [`db\document\mongoc_uri_set_compressors`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2598)
-- [`db\document\mongoc_uri_set_mechanism_properties`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2600)
-- [`db\document\mongoc_uri_set_option_as_bool`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2601)
-- [`db\document\mongoc_uri_set_option_as_int32`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2602)
-- [`db\document\mongoc_uri_set_option_as_int64`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2603)
-- [`db\document\mongoc_uri_set_option_as_utf8`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2604)
-- [`db\document\mongoc_uri_set_password`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2605)
-- [`db\document\mongoc_uri_set_username`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2609)
-- [`db\document\mongoc_uri_unescape`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L2611)
+URI задаёт адреса и параметры подключения. На его основе создают клиент или пул клиентов; описание сервера позволяет узнать выбранный узел и его свойства.
+
+### URI и параметры подключения
+
+- `db\document\mongoc_uri_copy`
+- `db\document\mongoc_uri_destroy`
+- `db\document\mongoc_uri_get_appname`
+- `db\document\mongoc_uri_get_auth_mechanism`
+- `db\document\mongoc_uri_get_auth_source`
+- `db\document\mongoc_uri_get_compressors`
+- `db\document\mongoc_uri_get_hosts`
+- `db\document\mongoc_uri_get_mechanism_properties`
+- `db\document\mongoc_uri_get_option_as_bool`
+- `db\document\mongoc_uri_get_option_as_int32`
+- `db\document\mongoc_uri_get_option_as_int64`
+- `db\document\mongoc_uri_get_option_as_utf8`
+- `db\document\mongoc_uri_get_options`
+- `db\document\mongoc_uri_get_password`
+- `db\document\mongoc_uri_get_replica_set`
+- `db\document\mongoc_uri_get_srv_hostname`
+- `db\document\mongoc_uri_get_srv_service_name`
+- `db\document\mongoc_uri_get_string`
+- `db\document\mongoc_uri_get_tls`
+- `db\document\mongoc_uri_get_username`
+- `db\document\mongoc_uri_has_option`
+- `db\document\mongoc_uri_new`
+- `db\document\mongoc_uri_new_for_host_port`
+- `db\document\mongoc_uri_option_is_bool`
+- `db\document\mongoc_uri_option_is_int32`
+- `db\document\mongoc_uri_option_is_int64`
+- `db\document\mongoc_uri_option_is_utf8`
+- `db\document\mongoc_uri_set_appname`
+- `db\document\mongoc_uri_set_auth_mechanism`
+- `db\document\mongoc_uri_set_auth_source`
+- `db\document\mongoc_uri_set_compressors`
+- `db\document\mongoc_uri_set_mechanism_properties`
+- `db\document\mongoc_uri_set_option_as_bool`
+- `db\document\mongoc_uri_set_option_as_int32`
+- `db\document\mongoc_uri_set_option_as_int64`
+- `db\document\mongoc_uri_set_option_as_utf8`
+- `db\document\mongoc_uri_set_password`
+- `db\document\mongoc_uri_set_username`
+- `db\document\mongoc_uri_unescape`
+
+### Пул клиентов
+
+- `db\document\mongoc_client_pool_append_metadata`
+- `db\document\mongoc_client_pool_destroy`
+- `db\document\mongoc_client_pool_max_size`
+- `db\document\mongoc_client_pool_new`
+- `db\document\mongoc_client_pool_pop`
+- `db\document\mongoc_client_pool_push`
+- `db\document\mongoc_client_pool_set_appname`
+- `db\document\mongoc_client_pool_set_server_api`
+- `db\document\mongoc_client_pool_set_ssl_opts`
+- `db\document\mongoc_client_pool_try_pop`
+
+### Клиенты и выполнение команд
+
+- `db\document\mongoc_client_append_metadata`
+- `db\document\mongoc_client_command_simple`
+- `db\document\mongoc_client_command_simple_with_server_id`
+- `db\document\mongoc_client_command_with_opts`
+- `db\document\mongoc_client_destroy`
+- `db\document\mongoc_client_get_server_description`
+- `db\document\mongoc_client_get_server_descriptions`
+- `db\document\mongoc_client_get_uri`
+- `db\document\mongoc_client_new`
+- `db\document\mongoc_client_new_from_uri`
+- `db\document\mongoc_client_read_command_with_opts`
+- `db\document\mongoc_client_read_write_command_with_opts`
+- `db\document\mongoc_client_reset`
+- `db\document\mongoc_client_select_server`
+- `db\document\mongoc_client_set_appname`
+- `db\document\mongoc_client_set_server_api`
+- `db\document\mongoc_client_set_ssl_opts`
+- `db\document\mongoc_client_set_usleep_impl` — Задать функцию ожидания во время сканирования.
+- `db\document\mongoc_client_watch`
+- `db\document\mongoc_client_write_command_with_opts`
+
+### Серверы, топология и идентификация
+
+- `db\document\gcp_identity_token_from_gcp_server` — Получить токен идентификации с сервера GCP аналогично `gcp_access_token_from_gcp_server`.
+- `db\document\mongoc_server_api_copy`
+- `db\document\mongoc_server_api_destroy`
+- `db\document\mongoc_server_api_get_strict`
+- `db\document\mongoc_server_api_get_version`
+- `db\document\mongoc_server_api_new`
+- `db\document\mongoc_server_api_strict`
+- `db\document\mongoc_server_api_version_from_string`
+- `db\document\mongoc_server_api_version_to_string`
+- `db\document\mongoc_server_description_compressor_id`
+- `db\document\mongoc_server_description_destroy`
+- `db\document\mongoc_server_description_hello_response`
+- `db\document\mongoc_server_description_host`
+- `db\document\mongoc_server_description_id`
+- `db\document\mongoc_server_description_last_update_time`
+- `db\document\mongoc_server_description_new_copy`
+- `db\document\mongoc_server_description_round_trip_time`
+- `db\document\mongoc_server_description_type`
+- `db\document\mongoc_server_descriptions_destroy_all`
+- `db\document\mongoc_ssl_opt_get_default`
 
 [Все группы операторов](../operators.ru.md) · [Документные базы данных](db-document.ru.md)

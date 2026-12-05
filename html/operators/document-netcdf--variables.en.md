@@ -6,88 +6,42 @@ Variable definitions — the netCDF and PnetCDF libraries.
 
 Group: `document\netcdf`.
 
-| Library | Help | Adapters | Catalog |
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lmx) | [Adapters](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx) |
-| PnetCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lmx) | [Adapters](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.lm3) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx) |
+| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lmx) | [Adapters](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3) | Reading and writing scientific arrays, dimensions, variables and metadata. |
+| PnetCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lmx) | [Adapters](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.lm3) | Parallel NetCDF exposes scientific-array metadata and I/O through MPI-aware file handles. |
 
 <a id="purpose-variables"></a>
 ## Variable definitions
 
-- [`document\netcdf\NC_NOOP_inq_var_filter_ids`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L136)
-- [`document\netcdf\NC_NOOP_inq_var_filter_info`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L137)
-- [`document\netcdf\NC_NOTNC4_def_var_chunking`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L144)
-- [`document\netcdf\NC_NOTNC4_def_var_deflate`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L145)
-- [`document\netcdf\NC_NOTNC4_def_var_endian`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L146)
-- [`document\netcdf\NC_NOTNC4_def_var_filter`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L147)
-- [`document\netcdf\NC_NOTNC4_def_var_fletcher32`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L148)
-- [`document\netcdf\NC_NOTNC4_def_var_quantize`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L149)
-- [`document\netcdf\NC_NOTNC4_inq_var_filter_ids`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L167)
-- [`document\netcdf\NC_NOTNC4_inq_var_filter_info`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L168)
-- [`document\netcdf\NC_NOTNC4_inq_var_quantize`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L169)
-- [`document\netcdf\NC_NOTNC4_inq_varids`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L170)
-- [`document\netcdf\NC_NOTNC4_set_var_chunk_cache`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L176)
-- [`document\netcdf\NC_NOTNC4_var_par_access`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L177)
-- [`document\netcdf\NC_RO_def_var`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L181)
-- [`document\netcdf\NC_RO_def_var_fill`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L182)
-- [`document\netcdf\NC_RO_rename_var`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L189)
-- [`document\netcdf\cdl_hdr_inq_var`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L112)
-- [`document\netcdf\nc_copy_var`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L266)
-- [`document\netcdf\nc_def_var`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L277)
-- [`document\netcdf\nc_def_var_blosc`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L278)
-- [`document\netcdf\nc_def_var_bzip2`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L279)
-- [`document\netcdf\nc_def_var_chunking`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L280)
-- [`document\netcdf\nc_def_var_deflate`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L281)
-- [`document\netcdf\nc_def_var_endian`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L282)
-- [`document\netcdf\nc_def_var_fill`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L283)
-- [`document\netcdf\nc_def_var_filter`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L284)
-- [`document\netcdf\nc_def_var_fletcher32`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L285)
-- [`document\netcdf\nc_def_var_quantize`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L286)
-- [`document\netcdf\nc_def_var_szip`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L287)
-- [`document\netcdf\nc_def_var_zstandard`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L288)
-- [`document\netcdf\nc_inq_type_equal`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L439)
-- [`document\netcdf\nc_inq_var`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L446)
-- [`document\netcdf\nc_inq_var_blosc`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L447)
-- [`document\netcdf\nc_inq_var_bzip2`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L448)
-- [`document\netcdf\nc_inq_var_chunking`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L449)
-- [`document\netcdf\nc_inq_var_deflate`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L450)
-- [`document\netcdf\nc_inq_var_endian`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L451)
-- [`document\netcdf\nc_inq_var_fill`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L452)
-- [`document\netcdf\nc_inq_var_filter`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L453)
-- [`document\netcdf\nc_inq_var_filter_ids`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L454)
-- [`document\netcdf\nc_inq_var_filter_info`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L455)
-- [`document\netcdf\nc_inq_var_fletcher32`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L456)
-- [`document\netcdf\nc_inq_var_quantize`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L457)
-- [`document\netcdf\nc_inq_var_szip`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L458)
-- [`document\netcdf\nc_inq_var_zstandard`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L459)
-- [`document\netcdf\nc_inq_varid`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L461)
-- [`document\netcdf\nc_inq_varids`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L462)
-- [`document\netcdf\nc_inq_varname`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L463)
-- [`document\netcdf\nc_inq_varnatts`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L464)
-- [`document\netcdf\nc_inq_varndims`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L465)
-- [`document\netcdf\nc_inq_vartype`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L466)
-- [`document\netcdf\nc_rename_var`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L578)
-- [`document\netcdf\nc_set_var_chunk_cache`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L586)
-- [`document\netcdf\nc_var_par_access`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L590)
-- [`document\netcdf\ncmpi_def_var`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L202)
-- [`document\netcdf\ncmpi_def_var_fill`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L203)
-- [`document\netcdf\ncmpi_fill_var_rec`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L208)
-- [`document\netcdf\ncmpi_inq_num_fix_vars`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L488)
-- [`document\netcdf\ncmpi_inq_num_rec_vars`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L489)
-- [`document\netcdf\ncmpi_inq_var`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L496)
-- [`document\netcdf\ncmpi_inq_var_fill`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L497)
-- [`document\netcdf\ncmpi_inq_varid`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L499)
-- [`document\netcdf\ncmpi_inq_varname`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L500)
-- [`document\netcdf\ncmpi_inq_varnatts`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L501)
-- [`document\netcdf\ncmpi_inq_varndims`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L502)
-- [`document\netcdf\ncmpi_inq_varoffset`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L503)
-- [`document\netcdf\ncmpi_inq_vartype`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L504)
-- [`document\netcdf\ncmpi_rename_var`](../../docs/core_catalog/catalog/scientific_formats_pnetcdf.lmx#L1020)
-- [`document\netcdf\ncvardef`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L656)
-- [`document\netcdf\ncvarid`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L661)
+Declare a variable with a name, type and dimension list. Its identifier is then used for reading, writing and chunk, filter or fill settings; name lookup returns its own status code.
+
+### Defining, finding and describing variables
+
+- `document\netcdf\NC_NOTNC4_inq_varids`
+- `document\netcdf\NC_RO_def_var`
+- `document\netcdf\NC_RO_rename_var`
+- `document\netcdf\cdl_hdr_inq_var`
+- `document\netcdf\nc_def_var`
+- `document\netcdf\nc_inq_var`
+- `document\netcdf\nc_inq_varid`
+- `document\netcdf\nc_inq_varids`
+- `document\netcdf\nc_inq_varname`
+- `document\netcdf\nc_inq_varnatts`
+- `document\netcdf\nc_inq_varndims`
+- `document\netcdf\nc_inq_vartype`
+- `document\netcdf\nc_rename_var`
+- `document\netcdf\ncmpi_def_var`
+- `document\netcdf\ncmpi_inq_var`
+- `document\netcdf\ncmpi_inq_varid`
+- `document\netcdf\ncmpi_inq_varname`
+- `document\netcdf\ncmpi_inq_varnatts`
+- `document\netcdf\ncmpi_inq_varndims`
+- `document\netcdf\ncmpi_inq_vartype`
+- `document\netcdf\ncmpi_rename_var`
 
 <a id="example-capi_f5aee3a7923cf9c6"></a>
-### Example: `document\netcdf\nc_inq_varid`
+#### Example: `document\netcdf\nc_inq_varid`
 
 Look up a name that is absent from a valid empty dataset and check NC_ENOTVAR.
 
@@ -118,10 +72,10 @@ Conditions of this example:
 
 The example check expects: `-49`.
 
-[Example and result check](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lmx)
+[LMX example](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lmx#L55) · [LMX test](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lmx#L72)
 
 <a id="example-capi_8896a1fa5c62cfff"></a>
-### Example: `document\netcdf\ncmpi_inq_varid`
+#### Example: `document\netcdf\ncmpi_inq_varid`
 
 Query a missing variable in a valid empty PnetCDF dataset and check NC_ENOTVAR.
 
@@ -153,6 +107,59 @@ Conditions of this example:
 
 The example check expects: `-49`.
 
-[Example and result check](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lmx)
+[LMX example](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lmx#L52) · [LMX test](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lmx#L69)
+
+### Layout, fill and filters
+
+- `document\netcdf\NC_NOOP_inq_var_filter_ids`
+- `document\netcdf\NC_NOOP_inq_var_filter_info`
+- `document\netcdf\NC_NOTNC4_def_var_chunking`
+- `document\netcdf\NC_NOTNC4_def_var_deflate`
+- `document\netcdf\NC_NOTNC4_def_var_endian`
+- `document\netcdf\NC_NOTNC4_def_var_filter`
+- `document\netcdf\NC_NOTNC4_def_var_fletcher32`
+- `document\netcdf\NC_NOTNC4_def_var_quantize`
+- `document\netcdf\NC_NOTNC4_inq_var_filter_ids`
+- `document\netcdf\NC_NOTNC4_inq_var_filter_info`
+- `document\netcdf\NC_NOTNC4_inq_var_quantize`
+- `document\netcdf\NC_NOTNC4_set_var_chunk_cache`
+- `document\netcdf\NC_NOTNC4_var_par_access`
+- `document\netcdf\NC_RO_def_var_fill`
+- `document\netcdf\nc_copy_var`
+- `document\netcdf\nc_def_var_blosc`
+- `document\netcdf\nc_def_var_bzip2`
+- `document\netcdf\nc_def_var_chunking`
+- `document\netcdf\nc_def_var_deflate`
+- `document\netcdf\nc_def_var_endian`
+- `document\netcdf\nc_def_var_fill`
+- `document\netcdf\nc_def_var_filter`
+- `document\netcdf\nc_def_var_fletcher32`
+- `document\netcdf\nc_def_var_quantize`
+- `document\netcdf\nc_def_var_szip`
+- `document\netcdf\nc_def_var_zstandard`
+- `document\netcdf\nc_inq_type_equal`
+- `document\netcdf\nc_inq_var_blosc`
+- `document\netcdf\nc_inq_var_bzip2`
+- `document\netcdf\nc_inq_var_chunking`
+- `document\netcdf\nc_inq_var_deflate`
+- `document\netcdf\nc_inq_var_endian`
+- `document\netcdf\nc_inq_var_fill`
+- `document\netcdf\nc_inq_var_filter`
+- `document\netcdf\nc_inq_var_filter_ids`
+- `document\netcdf\nc_inq_var_filter_info`
+- `document\netcdf\nc_inq_var_fletcher32`
+- `document\netcdf\nc_inq_var_quantize`
+- `document\netcdf\nc_inq_var_szip`
+- `document\netcdf\nc_inq_var_zstandard`
+- `document\netcdf\nc_set_var_chunk_cache`
+- `document\netcdf\nc_var_par_access`
+- `document\netcdf\ncmpi_def_var_fill`
+- `document\netcdf\ncmpi_fill_var_rec`
+- `document\netcdf\ncmpi_inq_num_fix_vars`
+- `document\netcdf\ncmpi_inq_num_rec_vars`
+- `document\netcdf\ncmpi_inq_var_fill`
+- `document\netcdf\ncmpi_inq_varoffset`
+- `document\netcdf\ncvardef`
+- `document\netcdf\ncvarid`
 
 [All operator groups](../operators.en.md) · [Multidimensional scientific data](document-netcdf.en.md)

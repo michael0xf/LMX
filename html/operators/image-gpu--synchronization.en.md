@@ -6,99 +6,118 @@ GPU synchronization — the SDL 3 library.
 
 Group: `image\gpu`.
 
-| Library | Help | Adapters | Catalog |
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 <a id="purpose-synchronization"></a>
 ## GPU synchronization
 
-- [`image\gpu\SDL_FlushRenderer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4932) — Force the rendering context to flush any pending commands and state.
-- [`image\gpu\SDL_GetRenderVSync`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5297) — Get VSync of the given renderer.
-- [`image\gpu\SDL_QueryGPUFence`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5691) — Checks the status of a fence.
-- [`image\gpu\SDL_ReleaseGPUFence`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5748) — Releases a fence obtained from SDL_SubmitGPUCommandBufferAndAcquireFence.
-- [`image\gpu\SDL_SetRenderVSync`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5962) — Toggle VSync of the given renderer.
-- [`image\gpu\SDL_SubmitGPUCommandBufferAndAcquireFence`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6048) — Submits a command buffer so its commands can be processed on the GPU, and acquires a fence associated with the command buffer.
-- [`image\gpu\SDL_WaitForGPUFences`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6148) — Blocks the thread until the given fences are signaled.
-- [`image\gpu\SDL_WaitForGPUIdle`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6149) — Blocks the thread until the GPU is completely idle.
-- [`image\gpu\glAcquireKeyedMutexWin32EXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6592)
-- [`image\gpu\glAsyncCopyBufferSubDataNVX`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6615)
-- [`image\gpu\glAsyncCopyImageSubDataNVX`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6616)
-- [`image\gpu\glBlendBarrierKHR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6703)
-- [`image\gpu\glBlendBarrierNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6704)
-- [`image\gpu\glClientWaitSemaphoreui64NVX`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6801)
-- [`image\gpu\glClientWaitSync`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6802)
-- [`image\gpu\glClientWaitSyncAPPLE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6803)
-- [`image\gpu\glCreateProgressFenceNVX`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6999)
-- [`image\gpu\glCreateSemaphoresNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7003)
-- [`image\gpu\glCreateSyncFromCLeventARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7010)
-- [`image\gpu\glDeleteFencesAPPLE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7037)
-- [`image\gpu\glDeleteFencesNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7038)
-- [`image\gpu\glDeleteSemaphoresEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7063)
-- [`image\gpu\glDeleteSync`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7066)
-- [`image\gpu\glDeleteSyncAPPLE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7067)
-- [`image\gpu\glFenceSync`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7260)
-- [`image\gpu\glFenceSyncAPPLE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7261)
-- [`image\gpu\glFinish`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7263)
-- [`image\gpu\glFinishAsyncSGIX`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7264)
-- [`image\gpu\glFinishFenceAPPLE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7265)
-- [`image\gpu\glFinishFenceNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7266)
-- [`image\gpu\glFinishObjectAPPLE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7267)
-- [`image\gpu\glFinishTextureSUNX`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7268)
-- [`image\gpu\glFlush`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7269)
-- [`image\gpu\glFlushMappedBufferRange`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7270)
-- [`image\gpu\glFlushMappedBufferRangeAPPLE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7271)
-- [`image\gpu\glFlushMappedBufferRangeEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7272)
-- [`image\gpu\glFlushMappedNamedBufferRange`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7273)
-- [`image\gpu\glFlushMappedNamedBufferRangeEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7274)
-- [`image\gpu\glFlushPixelDataRangeNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7275)
-- [`image\gpu\glFlushRasterSGIX`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7276)
-- [`image\gpu\glFlushStaticDataIBM`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7277)
-- [`image\gpu\glFlushVertexArrayRangeAPPLE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7278)
-- [`image\gpu\glFlushVertexArrayRangeNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7279)
-- [`image\gpu\glFramebufferFetchBarrierEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7319)
-- [`image\gpu\glFramebufferFetchBarrierQCOM`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7320)
-- [`image\gpu\glGenFencesAPPLE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7363)
-- [`image\gpu\glGenFencesNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7364)
-- [`image\gpu\glGenSemaphoresEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7384)
-- [`image\gpu\glGetFenceivNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7474)
-- [`image\gpu\glGetSemaphoreParameterivNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7713)
-- [`image\gpu\glGetSemaphoreParameterui64vEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7714)
-- [`image\gpu\glGetSynciv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7730)
-- [`image\gpu\glGetSyncivAPPLE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7731)
-- [`image\gpu\glImportSemaphoreFdEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7914)
-- [`image\gpu\glImportSemaphoreWin32HandleEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7915)
-- [`image\gpu\glImportSemaphoreWin32NameEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7916)
-- [`image\gpu\glImportSyncEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7917)
-- [`image\gpu\glIsFenceAPPLE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7962)
-- [`image\gpu\glIsFenceNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7963)
-- [`image\gpu\glIsSemaphoreEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7989)
-- [`image\gpu\glIsSync`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7992)
-- [`image\gpu\glIsSyncAPPLE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7993)
-- [`image\gpu\glMemoryBarrier`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8127)
-- [`image\gpu\glMemoryBarrierByRegion`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8128)
-- [`image\gpu\glMemoryBarrierEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8129)
-- [`image\gpu\glMulticastBarrierNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8291)
-- [`image\gpu\glMulticastWaitSyncNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8304)
-- [`image\gpu\glPollAsyncSGIX`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8469)
-- [`image\gpu\glReleaseKeyedMutexWin32EXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8748)
-- [`image\gpu\glSemaphoreParameterivNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8875)
-- [`image\gpu\glSemaphoreParameterui64vEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8876)
-- [`image\gpu\glSetFenceAPPLE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8879)
-- [`image\gpu\glSetFenceNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8880)
-- [`image\gpu\glSignalSemaphoreEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8901)
-- [`image\gpu\glSignalSemaphoreui64NVX`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8902)
-- [`image\gpu\glSignalVkFenceNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8903)
-- [`image\gpu\glSignalVkSemaphoreNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8904)
-- [`image\gpu\glSyncTextureINTEL`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8936)
-- [`image\gpu\glTestFenceAPPLE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8952)
-- [`image\gpu\glTestFenceNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8953)
-- [`image\gpu\glTextureBarrier`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9117)
-- [`image\gpu\glTextureBarrierNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9118)
-- [`image\gpu\glWaitSemaphoreEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9720)
-- [`image\gpu\glWaitSemaphoreui64NVX`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9721)
-- [`image\gpu\glWaitSync`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9722)
-- [`image\gpu\glWaitSyncAPPLE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9723)
-- [`image\gpu\glWaitVkSemaphoreNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9724)
+Submitting a command and completing its work are different events. A fence marks completion of preceding work; polling permits other work to continue, while waiting is needed before reading a dependent result.
+
+For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acquire a fence. Read the downloaded data once the fence signals, then release the fence.
+
+<a id="family-synchronization-fence"></a>
+### Fences and completion waits
+
+- `image\gpu\SDL_GetRenderVSync` — Get VSync of the given renderer.
+- `image\gpu\SDL_QueryGPUFence` — Checks the status of a fence.
+- `image\gpu\SDL_ReleaseGPUFence` — Releases a fence obtained from SDL_SubmitGPUCommandBufferAndAcquireFence.
+- `image\gpu\SDL_SetRenderVSync` — Toggle VSync of the given renderer.
+- `image\gpu\SDL_SubmitGPUCommandBufferAndAcquireFence` — Submits a command buffer so its commands can be processed on the GPU, and acquires a fence associated with the command buffer.
+- `image\gpu\SDL_WaitForGPUFences` — Blocks the thread until the given fences are signaled.
+- `image\gpu\SDL_WaitForGPUIdle` — Blocks the thread until the GPU is completely idle.
+- `image\gpu\glAsyncCopyBufferSubDataNVX`
+- `image\gpu\glAsyncCopyImageSubDataNVX`
+- `image\gpu\glClientWaitSemaphoreui64NVX`
+- `image\gpu\glClientWaitSync`
+- `image\gpu\glClientWaitSyncAPPLE`
+- `image\gpu\glCreateProgressFenceNVX`
+- `image\gpu\glCreateSyncFromCLeventARB`
+- `image\gpu\glDeleteFencesAPPLE`
+- `image\gpu\glDeleteFencesNV`
+- `image\gpu\glDeleteSync`
+- `image\gpu\glDeleteSyncAPPLE`
+- `image\gpu\glFenceSync`
+- `image\gpu\glFenceSyncAPPLE`
+- `image\gpu\glFinish`
+- `image\gpu\glFinishAsyncSGIX`
+- `image\gpu\glFinishFenceAPPLE`
+- `image\gpu\glFinishFenceNV`
+- `image\gpu\glFinishObjectAPPLE`
+- `image\gpu\glFinishTextureSUNX`
+- `image\gpu\glGenFencesAPPLE`
+- `image\gpu\glGenFencesNV`
+- `image\gpu\glGetFenceivNV`
+- `image\gpu\glGetSynciv`
+- `image\gpu\glGetSyncivAPPLE`
+- `image\gpu\glImportSyncEXT`
+- `image\gpu\glIsFenceAPPLE`
+- `image\gpu\glIsFenceNV`
+- `image\gpu\glIsSync`
+- `image\gpu\glIsSyncAPPLE`
+- `image\gpu\glMulticastWaitSyncNV`
+- `image\gpu\glPollAsyncSGIX`
+- `image\gpu\glSetFenceAPPLE`
+- `image\gpu\glSetFenceNV`
+- `image\gpu\glSignalVkFenceNV`
+- `image\gpu\glSyncTextureINTEL`
+- `image\gpu\glTestFenceAPPLE`
+- `image\gpu\glTestFenceNV`
+- `image\gpu\glWaitSemaphoreEXT`
+- `image\gpu\glWaitSemaphoreui64NVX`
+- `image\gpu\glWaitSync`
+- `image\gpu\glWaitSyncAPPLE`
+- `image\gpu\glWaitVkSemaphoreNV`
+
+<a id="family-synchronization-barrier"></a>
+### Memory barriers
+
+- `image\gpu\glBlendBarrierKHR`
+- `image\gpu\glBlendBarrierNV`
+- `image\gpu\glFramebufferFetchBarrierEXT`
+- `image\gpu\glFramebufferFetchBarrierQCOM`
+- `image\gpu\glMemoryBarrier`
+- `image\gpu\glMemoryBarrierByRegion`
+- `image\gpu\glMemoryBarrierEXT`
+- `image\gpu\glMulticastBarrierNV`
+- `image\gpu\glTextureBarrier`
+- `image\gpu\glTextureBarrierNV`
+
+<a id="family-synchronization-interop"></a>
+### External memory and semaphores
+
+- `image\gpu\glAcquireKeyedMutexWin32EXT`
+- `image\gpu\glCreateSemaphoresNV`
+- `image\gpu\glDeleteSemaphoresEXT`
+- `image\gpu\glGenSemaphoresEXT`
+- `image\gpu\glGetSemaphoreParameterivNV`
+- `image\gpu\glGetSemaphoreParameterui64vEXT`
+- `image\gpu\glImportSemaphoreFdEXT`
+- `image\gpu\glImportSemaphoreWin32HandleEXT`
+- `image\gpu\glImportSemaphoreWin32NameEXT`
+- `image\gpu\glIsSemaphoreEXT`
+- `image\gpu\glReleaseKeyedMutexWin32EXT`
+- `image\gpu\glSemaphoreParameterivNV`
+- `image\gpu\glSemaphoreParameterui64vEXT`
+- `image\gpu\glSignalSemaphoreEXT`
+- `image\gpu\glSignalSemaphoreui64NVX`
+- `image\gpu\glSignalVkSemaphoreNV`
+
+<a id="family-synchronization-submission"></a>
+### Submission and command visibility
+
+- `image\gpu\SDL_FlushRenderer` — Force the rendering context to flush any pending commands and state.
+- `image\gpu\glFlush`
+- `image\gpu\glFlushMappedBufferRange`
+- `image\gpu\glFlushMappedBufferRangeAPPLE`
+- `image\gpu\glFlushMappedBufferRangeEXT`
+- `image\gpu\glFlushMappedNamedBufferRange`
+- `image\gpu\glFlushMappedNamedBufferRangeEXT`
+- `image\gpu\glFlushPixelDataRangeNV`
+- `image\gpu\glFlushRasterSGIX`
+- `image\gpu\glFlushStaticDataIBM`
+- `image\gpu\glFlushVertexArrayRangeAPPLE`
+- `image\gpu\glFlushVertexArrayRangeNV`
 
 [All operator groups](../operators.en.md) · [Graphics and GPU](image-gpu.en.md)

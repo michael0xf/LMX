@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_base_libsodium:
     int: formatVersion 1
@@ -23,6 +23,14 @@ C99Help_base_libsodium:
         []char: nativeAvailability "declared_source_profile_not_link_checked"
         []char: upstreamNote00 "Call sodium_init before other Sodium functions; zero and one are successful outcomes, while minus one is failure."
         []char: upstreamNote01 "Initialization is repeatable; do not mistake its already-initialized result for an error."
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "libsodium — криптография"
+            []char: summary "Аутентифицированное шифрование, хеширование и защищённая память. Требуются успешная инициализация и заданные алгоритмом размеры ключей и nonce."
+            []char: operation "Чтение длины тега аутентификации AEGIS-128L."
+            []char: upstreamNote00 "Перед другими функциями Sodium вызовите sodium_init: 0 и 1 означают успех, -1 — ошибку."
+            []char: upstreamNote01 "Инициализацию можно повторять; результат «уже инициализировано» не является ошибкой."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

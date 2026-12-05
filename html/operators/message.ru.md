@@ -4,11 +4,13 @@
 
 Группа: `message`.
 
+Обмен сообщениями отделяет отправку запроса от получения его исхода. Описание post задаёт адресованный вызов, назначения ответа и обработчики недоставки или истечения ожидания. Изолированный граф Message удерживает данные обмена.
+
 ## Стандартные методы
 
 | Метод | Форма | Действие |
 | --- | --- | --- |
-| [`message\retryPost`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreComparisonGroups.lmx#L343) | `retryPost(request, retryOn, attempts, delay, firstDelay, maxDelay, timeoutMs, complete)` | Повторять отправку по ограниченной политике с задержками, тайм-аутом и сохранением конечного исхода. |
+| `message\retryPost` | `retryPost(request, retryOn, attempts, delay, firstDelay, maxDelay, timeoutMs, complete)` | Повторять отправку по ограниченной политике с задержками, тайм-аутом и сохранением конечного исхода. |
 
 [Полные контракты методов](../../docs/core_catalog/core/inventory.lmx)
 

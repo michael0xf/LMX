@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_tensors_mint:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_tensors_mint:
         []char: version "pinned upstream snapshot 2025-07-19"
         []char: license "NOASSERTION"
         []char: nativeAvailability "application_implementation_required"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "mint — число элементов тензора"
+            []char: summary "Компактная реализация тензоров и исполнения нейронных сетей. Метаданные формы определяют число скалярных элементов."
+            []char: operation "Подсчёт элементов CPU-тензора формы [2,3,4]."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

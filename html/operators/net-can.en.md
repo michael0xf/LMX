@@ -6,9 +6,11 @@ CAN communication — the libcanard library.
 
 Group: `net\can`.
 
-| Library | Help | Adapters | Catalog |
+CAN carries short frames identified by numeric IDs. Configure transport and addressing, queue outgoing data and process received frames. Checksums and type identifiers connect frames to the message format.
+
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libcanard | [Help](../../docs/core_catalog/bindings/control_extra_libcanard.help.lmx) | [Adapters](../../docs/core_catalog/bindings/control_extra_libcanard.lm3) | [Catalog](../../docs/core_catalog/catalog/control_extra_libcanard.lmx) |
+| libcanard | [Help](../../docs/core_catalog/bindings/control_extra_libcanard.help.lmx) | [Adapters](../../docs/core_catalog/bindings/control_extra_libcanard.lm3) | Cyphal/CAN transport and versioned data-type helpers with explicit subscriptions, transfer lifetimes and allocator hooks. |
 
 ## Contents
 
@@ -19,43 +21,56 @@ Group: `net\can`.
 <a id="purpose-frames"></a>
 ## Frames and transmission
 
-- [`net\can\canard_ingest_frame`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L46)
+Frames enter a transmit queue or receive processing with an identifier and payload bytes.
+
+- `net\can\canard_ingest_frame`
 
 <a id="purpose-filters"></a>
 ## Filters and addressing
 
-- [`net\can\canard_set_node_id`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L57)
+A filter selects accepted identifiers; addressing associates frames with nodes and message types.
+
+- `net\can\canard_set_node_id`
 
 <a id="purpose-connection"></a>
 ## Channels and options
 
-- [`net\can\canard_destroy`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L44)
-- [`net\can\canard_find_subscription`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L45)
-- [`net\can\canard_kind_version`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L47)
-- [`net\can\canard_new`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L48)
-- [`net\can\canard_pending_ifaces`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L49)
-- [`net\can\canard_poll`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L50)
-- [`net\can\canard_publish_13b`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L51)
-- [`net\can\canard_publish_16b`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L52)
-- [`net\can\canard_refcount_dec`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L53)
-- [`net\can\canard_refcount_inc`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L54)
-- [`net\can\canard_request`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L55)
-- [`net\can\canard_respond`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L56)
-- [`net\can\canard_subscribe_13b`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L58)
-- [`net\can\canard_subscribe_16b`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L59)
-- [`net\can\canard_subscribe_request`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L60)
-- [`net\can\canard_subscribe_response`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L61)
-- [`net\can\canard_unsubscribe`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L62)
-- [`net\can\canard_v0_crc_seed_from_data_type_signature`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L63)
-- [`net\can\canard_v0_publish`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L64)
-- [`net\can\canard_v0_request`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L65)
-- [`net\can\canard_v0_respond`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L66)
-- [`net\can\canard_v0_subscribe`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L67)
-- [`net\can\canard_v0_subscribe_request`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L68)
-- [`net\can\canard_v0_subscribe_response`](../../docs/core_catalog/catalog/control_extra_libcanard.lmx#L69)
+Transport parameters define sizes, identifiers and channel constraints.
+
+### Completion and release
+
+Completion operations close an exchange or release resources owned by an object.
+
+- `net\can\canard_destroy`
+
+### Operations on working state
+
+The following methods operate on the selected family’s state and data.
+
+- `net\can\canard_find_subscription`
+- `net\can\canard_pending_ifaces`
+- `net\can\canard_poll`
+- `net\can\canard_publish_13b`
+- `net\can\canard_publish_16b`
+- `net\can\canard_refcount_dec`
+- `net\can\canard_refcount_inc`
+- `net\can\canard_request`
+- `net\can\canard_respond`
+- `net\can\canard_subscribe_13b`
+- `net\can\canard_subscribe_16b`
+- `net\can\canard_subscribe_request`
+- `net\can\canard_subscribe_response`
+- `net\can\canard_unsubscribe`
+- `net\can\canard_v0_crc_seed_from_data_type_signature`
+- `net\can\canard_v0_publish`
+- `net\can\canard_v0_request`
+- `net\can\canard_v0_respond`
+- `net\can\canard_v0_subscribe`
+- `net\can\canard_v0_subscribe_request`
+- `net\can\canard_v0_subscribe_response`
 
 <a id="example-capi_15f79afcd27ddaef"></a>
-### Example: `net\can\canard_v0_crc_seed_from_data_type_signature`
+#### Example: `net\can\canard_v0_crc_seed_from_data_type_signature`
 
 Compute the v0 CRC seed for an all-zero 64-bit data-type signature.
 
@@ -79,6 +94,19 @@ The prepared request contains these native arguments:
 
 The example check expects: `12606`.
 
-[Example and result check](../../docs/core_catalog/bindings/control_extra_libcanard.help.lmx)
+[LMX example](../../docs/core_catalog/bindings/control_extra_libcanard.help.lmx#L44) · [LMX test](../../docs/core_catalog/bindings/control_extra_libcanard.help.lmx#L61)
+
+
+### State and parameter queries
+
+Queries return properties of an existing object, sizes and results of earlier work.
+
+- `net\can\canard_kind_version`
+
+### State preparation and reset
+
+Creation and initialization prepare working state; reset returns it to the starting point of the selected protocol.
+
+- `net\can\canard_new`
 
 [All operator groups](../operators.en.md)

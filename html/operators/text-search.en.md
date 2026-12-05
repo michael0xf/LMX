@@ -6,10 +6,10 @@ Text search — the Apache APR-util and libdivsufsort libraries.
 
 Group: `text\search`.
 
-| Library | Help | Adapters | Catalog |
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
-| libdivsufsort | [Help](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lmx) | [Adapters](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.lm3) | [Catalog](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx) |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | Additional APR services: encoding, containers, XML and data access. |
+| libdivsufsort | [Help](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lmx) | [Adapters](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.lm3) | Suffix-array construction and search expose exact index arrays for byte strings. |
 
 ## Contents
 
@@ -20,16 +20,20 @@ Group: `text\search`.
 <a id="purpose-patterns"></a>
 ## Search pattern preparation
 
-- [`text\search\apr_strmatch_precompile`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L424) — Precompile a pattern for matching using the Boyer-Moore-Horspool algorithm
+Repeated searches can reuse a precompiled pattern. APR stores the prepared representation in a supplied pool and applies it to different input ranges.
+
+- `text\search\apr_strmatch_precompile` — Precompile a pattern for matching using the Boyer-Moore-Horspool algorithm
 
 <a id="purpose-search"></a>
 ## Match searching
 
-- [`text\search\apr_strmatch`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L422) — Search for a precompiled pattern within a string
-- [`text\search\sa_search`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L51) — Search for the pattern P in the string T.
-- [`text\search\sa_search64`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L52) — Search for the pattern P in the string T.
-- [`text\search\sa_simplesearch`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L53) — Search for the character c in the string T.
-- [`text\search\sa_simplesearch64`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L54) — Search for the character c in the string T.
+Suffix-array searching uses a prebuilt index of the source string. Results identify the matching range in that index; APR's simpler matching operates directly on a text range.
+
+- `text\search\apr_strmatch` — Search for a precompiled pattern within a string
+- `text\search\sa_search` — Search for the pattern P in the string T.
+- `text\search\sa_search64` — Search for the pattern P in the string T.
+- `text\search\sa_simplesearch` — Search for the character c in the string T.
+- `text\search\sa_simplesearch64` — Search for the character c in the string T.
 
 <a id="example-capi_c8c7c525f1a33517"></a>
 ### Example: `text\search\sa_search`
@@ -67,22 +71,24 @@ Conditions of this example:
 
 The example check expects: `2`.
 
-[Example and result check](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lmx)
+[LMX example](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lmx#L71) · [LMX test](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lmx#L93)
 
 <a id="purpose-resources"></a>
 ## Results and resources
 
-- [`text\search\bw_transform`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L41) — Constructs the burrows-wheeler transformed string of a given string and suffix array.
-- [`text\search\bw_transform64`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L42) — Constructs the burrows-wheeler transformed string of a given string and suffix array.
-- [`text\search\divbwt`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L43) — Constructs the burrows-wheeler transformed string of a given string.
-- [`text\search\divbwt64`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L44) — Constructs the burrows-wheeler transformed string of a given string.
-- [`text\search\divsufsort`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L45) — Constructs the suffix array of a given string.
-- [`text\search\divsufsort64`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L46) — Constructs the suffix array of a given string.
-- [`text\search\divsufsort64_version`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L47)
-- [`text\search\divsufsort_version`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L48)
-- [`text\search\inverse_bw_transform`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L49) — Inverse BW-transforms a given BWTed string.
-- [`text\search\inverse_bw_transform64`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L50) — Inverse BW-transforms a given BWTed string.
-- [`text\search\sufcheck`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L55) — Checks the correctness of a given suffix array.
-- [`text\search\sufcheck64`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L56) — Checks the correctness of a given suffix array.
+A suffix array orders suffix starting positions. The Burrows–Wheeler transform and its inverse use related indexes; 64 variants support 64-bit positions.
+
+- `text\search\bw_transform` — Constructs the burrows-wheeler transformed string of a given string and suffix array.
+- `text\search\bw_transform64` — Constructs the burrows-wheeler transformed string of a given string and suffix array.
+- `text\search\divbwt` — Constructs the burrows-wheeler transformed string of a given string.
+- `text\search\divbwt64` — Constructs the burrows-wheeler transformed string of a given string.
+- `text\search\divsufsort` — Constructs the suffix array of a given string.
+- `text\search\divsufsort64` — Constructs the suffix array of a given string.
+- `text\search\divsufsort64_version`
+- `text\search\divsufsort_version`
+- `text\search\inverse_bw_transform` — Inverse BW-transforms a given BWTed string.
+- `text\search\inverse_bw_transform64` — Inverse BW-transforms a given BWTed string.
+- `text\search\sufcheck` — Checks the correctness of a given suffix array.
+- `text\search\sufcheck64` — Checks the correctness of a given suffix array.
 
 [All operator groups](../operators.en.md)

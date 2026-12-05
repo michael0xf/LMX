@@ -6,140 +6,162 @@
 
 Группа: `number\decimal`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+Сравнение численных значений, классификация и полный порядок представлений отвечают на разные вопросы. Методы учитывают специальные значения, в том числе NaN и бесконечности; варианты total order задают порядок и для таких представлений.
+
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| decNumber | [Справка](../../docs/core_catalog/bindings/base_decnumber.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_decnumber.lm3) | [Каталог](../../docs/core_catalog/catalog/base_decnumber.lmx) |
-| mpdecimal | [Справка](../../docs/core_catalog/bindings/base_mpdecimal.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_mpdecimal.lm3) | [Каталог](../../docs/core_catalog/catalog/base_mpdecimal.lmx) |
+| decNumber | [Справка](../../docs/core_catalog/bindings/base_decnumber.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_decnumber.lm3) | Десятичная арифметика с явными контекстами точности, округления и состояния. |
+| mpdecimal | [Справка](../../docs/core_catalog/bindings/base_mpdecimal.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_mpdecimal.lm3) | Десятичная арифметика произвольной точности с явными контекстами округления и состояния. |
 
 <a id="purpose-comparison"></a>
 ## Сравнение и классификация чисел
 
-- [`number\decimal\decDoubleClass`](../../docs/core_catalog/catalog/base_decnumber.lmx#L131)
-- [`number\decimal\decDoubleCompare`](../../docs/core_catalog/catalog/base_decnumber.lmx#L133)
-- [`number\decimal\decDoubleCompareSignal`](../../docs/core_catalog/catalog/base_decnumber.lmx#L134)
-- [`number\decimal\decDoubleCompareTotal`](../../docs/core_catalog/catalog/base_decnumber.lmx#L135)
-- [`number\decimal\decDoubleCompareTotalMag`](../../docs/core_catalog/catalog/base_decnumber.lmx#L136)
-- [`number\decimal\decDoubleCopySign`](../../docs/core_catalog/catalog/base_decnumber.lmx#L140)
-- [`number\decimal\decDoubleIsCanonical`](../../docs/core_catalog/catalog/base_decnumber.lmx#L156)
-- [`number\decimal\decDoubleIsFinite`](../../docs/core_catalog/catalog/base_decnumber.lmx#L157)
-- [`number\decimal\decDoubleIsInfinite`](../../docs/core_catalog/catalog/base_decnumber.lmx#L158)
-- [`number\decimal\decDoubleIsInteger`](../../docs/core_catalog/catalog/base_decnumber.lmx#L159)
-- [`number\decimal\decDoubleIsLogical`](../../docs/core_catalog/catalog/base_decnumber.lmx#L160)
-- [`number\decimal\decDoubleIsNaN`](../../docs/core_catalog/catalog/base_decnumber.lmx#L161)
-- [`number\decimal\decDoubleIsNegative`](../../docs/core_catalog/catalog/base_decnumber.lmx#L162)
-- [`number\decimal\decDoubleIsNormal`](../../docs/core_catalog/catalog/base_decnumber.lmx#L163)
-- [`number\decimal\decDoubleIsPositive`](../../docs/core_catalog/catalog/base_decnumber.lmx#L164)
-- [`number\decimal\decDoubleIsSignaling`](../../docs/core_catalog/catalog/base_decnumber.lmx#L165)
-- [`number\decimal\decDoubleIsSignalling`](../../docs/core_catalog/catalog/base_decnumber.lmx#L166)
-- [`number\decimal\decDoubleIsSigned`](../../docs/core_catalog/catalog/base_decnumber.lmx#L167)
-- [`number\decimal\decDoubleIsSubnormal`](../../docs/core_catalog/catalog/base_decnumber.lmx#L168)
-- [`number\decimal\decDoubleIsZero`](../../docs/core_catalog/catalog/base_decnumber.lmx#L169)
-- [`number\decimal\decDoubleMax`](../../docs/core_catalog/catalog/base_decnumber.lmx#L171)
-- [`number\decimal\decDoubleMaxMag`](../../docs/core_catalog/catalog/base_decnumber.lmx#L172)
-- [`number\decimal\decDoubleMin`](../../docs/core_catalog/catalog/base_decnumber.lmx#L173)
-- [`number\decimal\decDoubleMinMag`](../../docs/core_catalog/catalog/base_decnumber.lmx#L174)
-- [`number\decimal\decDoubleMinus`](../../docs/core_catalog/catalog/base_decnumber.lmx#L175)
-- [`number\decimal\decDoubleSameQuantum`](../../docs/core_catalog/catalog/base_decnumber.lmx#L188)
-- [`number\decimal\decNumberClass`](../../docs/core_catalog/catalog/base_decnumber.lmx#L213)
-- [`number\decimal\decNumberCompare`](../../docs/core_catalog/catalog/base_decnumber.lmx#L215)
-- [`number\decimal\decNumberCompareSignal`](../../docs/core_catalog/catalog/base_decnumber.lmx#L216)
-- [`number\decimal\decNumberCompareTotal`](../../docs/core_catalog/catalog/base_decnumber.lmx#L217)
-- [`number\decimal\decNumberCompareTotalMag`](../../docs/core_catalog/catalog/base_decnumber.lmx#L218)
-- [`number\decimal\decNumberCopySign`](../../docs/core_catalog/catalog/base_decnumber.lmx#L222)
-- [`number\decimal\decNumberIsNormal`](../../docs/core_catalog/catalog/base_decnumber.lmx#L237)
-- [`number\decimal\decNumberIsSubnormal`](../../docs/core_catalog/catalog/base_decnumber.lmx#L241)
-- [`number\decimal\decNumberMax`](../../docs/core_catalog/catalog/base_decnumber.lmx#L246)
-- [`number\decimal\decNumberMaxMag`](../../docs/core_catalog/catalog/base_decnumber.lmx#L247)
-- [`number\decimal\decNumberMin`](../../docs/core_catalog/catalog/base_decnumber.lmx#L248)
-- [`number\decimal\decNumberMinMag`](../../docs/core_catalog/catalog/base_decnumber.lmx#L249)
-- [`number\decimal\decNumberMinus`](../../docs/core_catalog/catalog/base_decnumber.lmx#L250)
-- [`number\decimal\decNumberSameQuantum`](../../docs/core_catalog/catalog/base_decnumber.lmx#L266)
-- [`number\decimal\decQuadClass`](../../docs/core_catalog/catalog/base_decnumber.lmx#L288)
-- [`number\decimal\decQuadCompare`](../../docs/core_catalog/catalog/base_decnumber.lmx#L290)
-- [`number\decimal\decQuadCompareSignal`](../../docs/core_catalog/catalog/base_decnumber.lmx#L291)
-- [`number\decimal\decQuadCompareTotal`](../../docs/core_catalog/catalog/base_decnumber.lmx#L292)
-- [`number\decimal\decQuadCompareTotalMag`](../../docs/core_catalog/catalog/base_decnumber.lmx#L293)
-- [`number\decimal\decQuadCopySign`](../../docs/core_catalog/catalog/base_decnumber.lmx#L297)
-- [`number\decimal\decQuadIsCanonical`](../../docs/core_catalog/catalog/base_decnumber.lmx#L312)
-- [`number\decimal\decQuadIsFinite`](../../docs/core_catalog/catalog/base_decnumber.lmx#L313)
-- [`number\decimal\decQuadIsInfinite`](../../docs/core_catalog/catalog/base_decnumber.lmx#L314)
-- [`number\decimal\decQuadIsInteger`](../../docs/core_catalog/catalog/base_decnumber.lmx#L315)
-- [`number\decimal\decQuadIsLogical`](../../docs/core_catalog/catalog/base_decnumber.lmx#L316)
-- [`number\decimal\decQuadIsNaN`](../../docs/core_catalog/catalog/base_decnumber.lmx#L317)
-- [`number\decimal\decQuadIsNegative`](../../docs/core_catalog/catalog/base_decnumber.lmx#L318)
-- [`number\decimal\decQuadIsNormal`](../../docs/core_catalog/catalog/base_decnumber.lmx#L319)
-- [`number\decimal\decQuadIsPositive`](../../docs/core_catalog/catalog/base_decnumber.lmx#L320)
-- [`number\decimal\decQuadIsSignaling`](../../docs/core_catalog/catalog/base_decnumber.lmx#L321)
-- [`number\decimal\decQuadIsSignalling`](../../docs/core_catalog/catalog/base_decnumber.lmx#L322)
-- [`number\decimal\decQuadIsSigned`](../../docs/core_catalog/catalog/base_decnumber.lmx#L323)
-- [`number\decimal\decQuadIsSubnormal`](../../docs/core_catalog/catalog/base_decnumber.lmx#L324)
-- [`number\decimal\decQuadIsZero`](../../docs/core_catalog/catalog/base_decnumber.lmx#L325)
-- [`number\decimal\decQuadMax`](../../docs/core_catalog/catalog/base_decnumber.lmx#L327)
-- [`number\decimal\decQuadMaxMag`](../../docs/core_catalog/catalog/base_decnumber.lmx#L328)
-- [`number\decimal\decQuadMin`](../../docs/core_catalog/catalog/base_decnumber.lmx#L329)
-- [`number\decimal\decQuadMinMag`](../../docs/core_catalog/catalog/base_decnumber.lmx#L330)
-- [`number\decimal\decQuadMinus`](../../docs/core_catalog/catalog/base_decnumber.lmx#L331)
-- [`number\decimal\decQuadSameQuantum`](../../docs/core_catalog/catalog/base_decnumber.lmx#L344)
-- [`number\decimal\decimal128IsCanonical`](../../docs/core_catalog/catalog/base_decnumber.lmx#L389)
-- [`number\decimal\decimal32IsCanonical`](../../docs/core_catalog/catalog/base_decnumber.lmx#L396)
-- [`number\decimal\decimal64IsCanonical`](../../docs/core_catalog/catalog/base_decnumber.lmx#L403)
-- [`number\decimal\mpd_check_nan`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L78)
-- [`number\decimal\mpd_check_nans`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L79)
-- [`number\decimal\mpd_class`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L80)
-- [`number\decimal\mpd_cmp`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L82)
-- [`number\decimal\mpd_cmp_total`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L83)
-- [`number\decimal\mpd_cmp_total_mag`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L84)
-- [`number\decimal\mpd_compare`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L85)
-- [`number\decimal\mpd_compare_signal`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L86)
-- [`number\decimal\mpd_compare_total`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L87)
-- [`number\decimal\mpd_compare_total_mag`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L88)
-- [`number\decimal\mpd_copy_sign`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L93)
-- [`number\decimal\mpd_iscanonical`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L142)
-- [`number\decimal\mpd_isconst_data`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L143)
-- [`number\decimal\mpd_isdynamic`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L144)
-- [`number\decimal\mpd_isdynamic_data`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L145)
-- [`number\decimal\mpd_iseven`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L146)
-- [`number\decimal\mpd_isfinite`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L147)
-- [`number\decimal\mpd_isinfinite`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L148)
-- [`number\decimal\mpd_isinteger`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L149)
-- [`number\decimal\mpd_isnan`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L150)
-- [`number\decimal\mpd_isnegative`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L151)
-- [`number\decimal\mpd_isnormal`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L152)
-- [`number\decimal\mpd_isodd`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L153)
-- [`number\decimal\mpd_isoddcoeff`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L154)
-- [`number\decimal\mpd_isoddword`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L155)
-- [`number\decimal\mpd_ispositive`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L156)
-- [`number\decimal\mpd_isqnan`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L157)
-- [`number\decimal\mpd_isshared_data`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L158)
-- [`number\decimal\mpd_issigned`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L159)
-- [`number\decimal\mpd_issnan`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L160)
-- [`number\decimal\mpd_isspecial`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L161)
-- [`number\decimal\mpd_isstatic`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L162)
-- [`number\decimal\mpd_isstatic_data`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L163)
-- [`number\decimal\mpd_issubnormal`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L164)
-- [`number\decimal\mpd_iszero`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L165)
-- [`number\decimal\mpd_iszerocoeff`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L166)
-- [`number\decimal\mpd_max`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L174)
-- [`number\decimal\mpd_max_mag`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L175)
-- [`number\decimal\mpd_maxcoeff`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L176)
-- [`number\decimal\mpd_maxcontext`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L177)
-- [`number\decimal\mpd_min`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L178)
-- [`number\decimal\mpd_min_mag`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L179)
-- [`number\decimal\mpd_minalloc`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L180)
-- [`number\decimal\mpd_minus`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L181)
-- [`number\decimal\mpd_qcheck_nan`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L212)
-- [`number\decimal\mpd_qcheck_nans`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L213)
-- [`number\decimal\mpd_qcmp`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L214)
-- [`number\decimal\mpd_qcompare`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L215)
-- [`number\decimal\mpd_qcompare_signal`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L216)
-- [`number\decimal\mpd_qmax`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L253)
-- [`number\decimal\mpd_qmax_mag`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L254)
-- [`number\decimal\mpd_qmaxcoeff`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L255)
-- [`number\decimal\mpd_qmin`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L256)
-- [`number\decimal\mpd_qmin_mag`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L257)
-- [`number\decimal\mpd_qminus`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L258)
-- [`number\decimal\mpd_same_quantum`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L340)
-- [`number\decimal\mpd_sign`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L371)
-- [`number\decimal\mpd_signcpy`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L372)
+
+<a id="family-decimal64"></a>
+### Формат decimal64
+
+- `number\decimal\decDoubleClass`
+- `number\decimal\decDoubleCompare`
+- `number\decimal\decDoubleCompareSignal`
+- `number\decimal\decDoubleCompareTotal`
+- `number\decimal\decDoubleCompareTotalMag`
+- `number\decimal\decDoubleCopySign`
+- `number\decimal\decDoubleIsCanonical`
+- `number\decimal\decDoubleIsFinite`
+- `number\decimal\decDoubleIsInfinite`
+- `number\decimal\decDoubleIsInteger`
+- `number\decimal\decDoubleIsLogical`
+- `number\decimal\decDoubleIsNaN`
+- `number\decimal\decDoubleIsNegative`
+- `number\decimal\decDoubleIsNormal`
+- `number\decimal\decDoubleIsPositive`
+- `number\decimal\decDoubleIsSignaling`
+- `number\decimal\decDoubleIsSignalling`
+- `number\decimal\decDoubleIsSigned`
+- `number\decimal\decDoubleIsSubnormal`
+- `number\decimal\decDoubleIsZero`
+- `number\decimal\decDoubleMax`
+- `number\decimal\decDoubleMaxMag`
+- `number\decimal\decDoubleMin`
+- `number\decimal\decDoubleMinMag`
+- `number\decimal\decDoubleMinus`
+- `number\decimal\decDoubleSameQuantum`
+- `number\decimal\decimal64IsCanonical`
+
+
+<a id="family-precision"></a>
+### Управляемая точность
+
+- `number\decimal\decNumberClass`
+- `number\decimal\decNumberCompare`
+- `number\decimal\decNumberCompareSignal`
+- `number\decimal\decNumberCompareTotal`
+- `number\decimal\decNumberCompareTotalMag`
+- `number\decimal\decNumberCopySign`
+- `number\decimal\decNumberIsNormal`
+- `number\decimal\decNumberIsSubnormal`
+- `number\decimal\decNumberMax`
+- `number\decimal\decNumberMaxMag`
+- `number\decimal\decNumberMin`
+- `number\decimal\decNumberMinMag`
+- `number\decimal\decNumberMinus`
+- `number\decimal\decNumberSameQuantum`
+- `number\decimal\mpd_check_nan`
+- `number\decimal\mpd_check_nans`
+- `number\decimal\mpd_class`
+- `number\decimal\mpd_cmp`
+- `number\decimal\mpd_cmp_total`
+- `number\decimal\mpd_cmp_total_mag`
+- `number\decimal\mpd_compare`
+- `number\decimal\mpd_compare_signal`
+- `number\decimal\mpd_compare_total`
+- `number\decimal\mpd_compare_total_mag`
+- `number\decimal\mpd_copy_sign`
+- `number\decimal\mpd_iscanonical`
+- `number\decimal\mpd_isconst_data`
+- `number\decimal\mpd_isdynamic`
+- `number\decimal\mpd_isdynamic_data`
+- `number\decimal\mpd_iseven`
+- `number\decimal\mpd_isfinite`
+- `number\decimal\mpd_isinfinite`
+- `number\decimal\mpd_isinteger`
+- `number\decimal\mpd_isnan`
+- `number\decimal\mpd_isnegative`
+- `number\decimal\mpd_isnormal`
+- `number\decimal\mpd_isodd`
+- `number\decimal\mpd_isoddcoeff`
+- `number\decimal\mpd_isoddword`
+- `number\decimal\mpd_ispositive`
+- `number\decimal\mpd_isqnan`
+- `number\decimal\mpd_isshared_data`
+- `number\decimal\mpd_issigned`
+- `number\decimal\mpd_issnan`
+- `number\decimal\mpd_isspecial`
+- `number\decimal\mpd_isstatic`
+- `number\decimal\mpd_isstatic_data`
+- `number\decimal\mpd_issubnormal`
+- `number\decimal\mpd_iszero`
+- `number\decimal\mpd_iszerocoeff`
+- `number\decimal\mpd_max`
+- `number\decimal\mpd_max_mag`
+- `number\decimal\mpd_maxcoeff`
+- `number\decimal\mpd_maxcontext`
+- `number\decimal\mpd_min`
+- `number\decimal\mpd_min_mag`
+- `number\decimal\mpd_minalloc`
+- `number\decimal\mpd_minus`
+- `number\decimal\mpd_qcheck_nan`
+- `number\decimal\mpd_qcheck_nans`
+- `number\decimal\mpd_qcmp`
+- `number\decimal\mpd_qcompare`
+- `number\decimal\mpd_qcompare_signal`
+- `number\decimal\mpd_qmax`
+- `number\decimal\mpd_qmax_mag`
+- `number\decimal\mpd_qmaxcoeff`
+- `number\decimal\mpd_qmin`
+- `number\decimal\mpd_qmin_mag`
+- `number\decimal\mpd_qminus`
+- `number\decimal\mpd_same_quantum`
+- `number\decimal\mpd_sign`
+- `number\decimal\mpd_signcpy`
+
+
+<a id="family-decimal128"></a>
+### Формат decimal128
+
+- `number\decimal\decQuadClass`
+- `number\decimal\decQuadCompare`
+- `number\decimal\decQuadCompareSignal`
+- `number\decimal\decQuadCompareTotal`
+- `number\decimal\decQuadCompareTotalMag`
+- `number\decimal\decQuadCopySign`
+- `number\decimal\decQuadIsCanonical`
+- `number\decimal\decQuadIsFinite`
+- `number\decimal\decQuadIsInfinite`
+- `number\decimal\decQuadIsInteger`
+- `number\decimal\decQuadIsLogical`
+- `number\decimal\decQuadIsNaN`
+- `number\decimal\decQuadIsNegative`
+- `number\decimal\decQuadIsNormal`
+- `number\decimal\decQuadIsPositive`
+- `number\decimal\decQuadIsSignaling`
+- `number\decimal\decQuadIsSignalling`
+- `number\decimal\decQuadIsSigned`
+- `number\decimal\decQuadIsSubnormal`
+- `number\decimal\decQuadIsZero`
+- `number\decimal\decQuadMax`
+- `number\decimal\decQuadMaxMag`
+- `number\decimal\decQuadMin`
+- `number\decimal\decQuadMinMag`
+- `number\decimal\decQuadMinus`
+- `number\decimal\decQuadSameQuantum`
+- `number\decimal\decimal128IsCanonical`
+
+
+<a id="family-decimal32"></a>
+### Формат decimal32
+
+- `number\decimal\decimal32IsCanonical`
+
 
 [Все группы операторов](../operators.ru.md) · [Десятичная арифметика](number-decimal.ru.md)

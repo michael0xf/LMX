@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_netsurf_extra_libparserutils:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_netsurf_extra_libparserutils:
         []char: version "0.2.5"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Псевдонимы кодировок"
+            []char: summary "Декодирование потоков символов и преобразование имён кодировок в идентификаторы IANA MIB."
+            []char: operation "Определение идентификатора MIB 106 для UTF-8."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

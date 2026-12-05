@@ -6,211 +6,255 @@
 
 Группа: `crypto`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+Хеш преобразует сообщение произвольной длины в результат заданного размера. Однократная форма принимает весь вход; потоковая — состояние и последовательные части. Размер результата и наличие ключа зависят от выбранного семейства.
+
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_libsodium.lm3) | [Каталог](../../docs/core_catalog/catalog/base_libsodium.lmx) |
-| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_mbedtls.lm3) | [Каталог](../../docs/core_catalog/catalog/base_mbedtls.lmx) |
-| Monocypher | [Справка](../../docs/core_catalog/bindings/systems_monocypher.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/systems_monocypher.lm3) | [Каталог](../../docs/core_catalog/catalog/systems_monocypher.lmx) |
+| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_libsodium.lm3) | Аутентифицированное шифрование, хеширование и защищённая память. |
+| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_mbedtls.lm3) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
+| Monocypher | [Справка](../../docs/core_catalog/bindings/systems_monocypher.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/systems_monocypher.lm3) | Шифрование, хеширование, обмен ключами и цифровые подписи. |
 
 <a id="purpose-hashing"></a>
 ## Криптографические хеши
 
-- [`crypto\crypto_blake2b`](../../docs/core_catalog/catalog/systems_monocypher.lmx#L52)
-- [`crypto\crypto_blake2b_final`](../../docs/core_catalog/catalog/systems_monocypher.lmx#L53)
-- [`crypto\crypto_blake2b_init`](../../docs/core_catalog/catalog/systems_monocypher.lmx#L54)
-- [`crypto\crypto_blake2b_keyed`](../../docs/core_catalog/catalog/systems_monocypher.lmx#L55)
-- [`crypto\crypto_blake2b_keyed_init`](../../docs/core_catalog/catalog/systems_monocypher.lmx#L56)
-- [`crypto\crypto_blake2b_update`](../../docs/core_catalog/catalog/systems_monocypher.lmx#L57)
-- [`crypto\crypto_core_ristretto255_from_hash`](../../docs/core_catalog/catalog/base_libsodium.lmx#L305)
-- [`crypto\crypto_core_ristretto255_hashbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L306)
-- [`crypto\crypto_generichash`](../../docs/core_catalog/catalog/base_libsodium.lmx#L335)
-- [`crypto\crypto_generichash_blake2b`](../../docs/core_catalog/catalog/base_libsodium.lmx#L336)
-- [`crypto\crypto_generichash_blake2b_bytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L337)
-- [`crypto\crypto_generichash_blake2b_bytes_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L338)
-- [`crypto\crypto_generichash_blake2b_bytes_min`](../../docs/core_catalog/catalog/base_libsodium.lmx#L339)
-- [`crypto\crypto_generichash_blake2b_final`](../../docs/core_catalog/catalog/base_libsodium.lmx#L340)
-- [`crypto\crypto_generichash_blake2b_init`](../../docs/core_catalog/catalog/base_libsodium.lmx#L341)
-- [`crypto\crypto_generichash_blake2b_init_salt_personal`](../../docs/core_catalog/catalog/base_libsodium.lmx#L342)
-- [`crypto\crypto_generichash_blake2b_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L343)
-- [`crypto\crypto_generichash_blake2b_keybytes_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L344)
-- [`crypto\crypto_generichash_blake2b_keybytes_min`](../../docs/core_catalog/catalog/base_libsodium.lmx#L345)
-- [`crypto\crypto_generichash_blake2b_keygen`](../../docs/core_catalog/catalog/base_libsodium.lmx#L346)
-- [`crypto\crypto_generichash_blake2b_personalbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L347)
-- [`crypto\crypto_generichash_blake2b_salt_personal`](../../docs/core_catalog/catalog/base_libsodium.lmx#L348)
-- [`crypto\crypto_generichash_blake2b_saltbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L349)
-- [`crypto\crypto_generichash_blake2b_statebytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L350)
-- [`crypto\crypto_generichash_blake2b_update`](../../docs/core_catalog/catalog/base_libsodium.lmx#L351)
-- [`crypto\crypto_generichash_bytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L352)
-- [`crypto\crypto_generichash_bytes_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L353)
-- [`crypto\crypto_generichash_bytes_min`](../../docs/core_catalog/catalog/base_libsodium.lmx#L354)
-- [`crypto\crypto_generichash_final`](../../docs/core_catalog/catalog/base_libsodium.lmx#L355)
-- [`crypto\crypto_generichash_init`](../../docs/core_catalog/catalog/base_libsodium.lmx#L356)
-- [`crypto\crypto_generichash_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L357)
-- [`crypto\crypto_generichash_keybytes_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L358)
-- [`crypto\crypto_generichash_keybytes_min`](../../docs/core_catalog/catalog/base_libsodium.lmx#L359)
-- [`crypto\crypto_generichash_keygen`](../../docs/core_catalog/catalog/base_libsodium.lmx#L360)
-- [`crypto\crypto_generichash_primitive`](../../docs/core_catalog/catalog/base_libsodium.lmx#L361)
-- [`crypto\crypto_generichash_statebytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L362)
-- [`crypto\crypto_generichash_update`](../../docs/core_catalog/catalog/base_libsodium.lmx#L363)
-- [`crypto\crypto_hash`](../../docs/core_catalog/catalog/base_libsodium.lmx#L364)
-- [`crypto\crypto_hash_bytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L365)
-- [`crypto\crypto_hash_primitive`](../../docs/core_catalog/catalog/base_libsodium.lmx#L366)
-- [`crypto\crypto_hash_sha256`](../../docs/core_catalog/catalog/base_libsodium.lmx#L367)
-- [`crypto\crypto_hash_sha256_bytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L368)
-- [`crypto\crypto_hash_sha256_final`](../../docs/core_catalog/catalog/base_libsodium.lmx#L369)
-- [`crypto\crypto_hash_sha256_init`](../../docs/core_catalog/catalog/base_libsodium.lmx#L370)
-- [`crypto\crypto_hash_sha256_statebytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L371)
-- [`crypto\crypto_hash_sha256_update`](../../docs/core_catalog/catalog/base_libsodium.lmx#L372)
-- [`crypto\crypto_hash_sha3256`](../../docs/core_catalog/catalog/base_libsodium.lmx#L373)
-- [`crypto\crypto_hash_sha3256_bytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L374)
-- [`crypto\crypto_hash_sha3256_final`](../../docs/core_catalog/catalog/base_libsodium.lmx#L375)
-- [`crypto\crypto_hash_sha3256_init`](../../docs/core_catalog/catalog/base_libsodium.lmx#L376)
-- [`crypto\crypto_hash_sha3256_statebytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L377)
-- [`crypto\crypto_hash_sha3256_update`](../../docs/core_catalog/catalog/base_libsodium.lmx#L378)
-- [`crypto\crypto_hash_sha3512`](../../docs/core_catalog/catalog/base_libsodium.lmx#L379)
-- [`crypto\crypto_hash_sha3512_bytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L380)
-- [`crypto\crypto_hash_sha3512_final`](../../docs/core_catalog/catalog/base_libsodium.lmx#L381)
-- [`crypto\crypto_hash_sha3512_init`](../../docs/core_catalog/catalog/base_libsodium.lmx#L382)
-- [`crypto\crypto_hash_sha3512_statebytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L383)
-- [`crypto\crypto_hash_sha3512_update`](../../docs/core_catalog/catalog/base_libsodium.lmx#L384)
-- [`crypto\crypto_hash_sha512`](../../docs/core_catalog/catalog/base_libsodium.lmx#L385)
-- [`crypto\crypto_hash_sha512_bytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L386)
-- [`crypto\crypto_hash_sha512_final`](../../docs/core_catalog/catalog/base_libsodium.lmx#L387)
-- [`crypto\crypto_hash_sha512_init`](../../docs/core_catalog/catalog/base_libsodium.lmx#L388)
-- [`crypto\crypto_hash_sha512_statebytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L389)
-- [`crypto\crypto_hash_sha512_update`](../../docs/core_catalog/catalog/base_libsodium.lmx#L390)
-- [`crypto\crypto_shorthash`](../../docs/core_catalog/catalog/base_libsodium.lmx#L660)
-- [`crypto\crypto_shorthash_bytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L661)
-- [`crypto\crypto_shorthash_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L662)
-- [`crypto\crypto_shorthash_keygen`](../../docs/core_catalog/catalog/base_libsodium.lmx#L663)
-- [`crypto\crypto_shorthash_primitive`](../../docs/core_catalog/catalog/base_libsodium.lmx#L664)
-- [`crypto\crypto_shorthash_siphash24`](../../docs/core_catalog/catalog/base_libsodium.lmx#L665)
-- [`crypto\crypto_shorthash_siphash24_bytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L666)
-- [`crypto\crypto_shorthash_siphash24_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L667)
-- [`crypto\crypto_shorthash_siphashx24`](../../docs/core_catalog/catalog/base_libsodium.lmx#L668)
-- [`crypto\crypto_shorthash_siphashx24_bytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L669)
-- [`crypto\crypto_shorthash_siphashx24_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L670)
-- [`crypto\crypto_xof_shake128`](../../docs/core_catalog/catalog/base_libsodium.lmx#L771)
-- [`crypto\crypto_xof_shake128_blockbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L772)
-- [`crypto\crypto_xof_shake128_domain_standard`](../../docs/core_catalog/catalog/base_libsodium.lmx#L773)
-- [`crypto\crypto_xof_shake128_init`](../../docs/core_catalog/catalog/base_libsodium.lmx#L774)
-- [`crypto\crypto_xof_shake128_init_with_domain`](../../docs/core_catalog/catalog/base_libsodium.lmx#L775)
-- [`crypto\crypto_xof_shake128_squeeze`](../../docs/core_catalog/catalog/base_libsodium.lmx#L776)
-- [`crypto\crypto_xof_shake128_statebytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L777)
-- [`crypto\crypto_xof_shake128_update`](../../docs/core_catalog/catalog/base_libsodium.lmx#L778)
-- [`crypto\crypto_xof_shake256`](../../docs/core_catalog/catalog/base_libsodium.lmx#L779)
-- [`crypto\crypto_xof_shake256_blockbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L780)
-- [`crypto\crypto_xof_shake256_domain_standard`](../../docs/core_catalog/catalog/base_libsodium.lmx#L781)
-- [`crypto\crypto_xof_shake256_init`](../../docs/core_catalog/catalog/base_libsodium.lmx#L782)
-- [`crypto\crypto_xof_shake256_init_with_domain`](../../docs/core_catalog/catalog/base_libsodium.lmx#L783)
-- [`crypto\crypto_xof_shake256_squeeze`](../../docs/core_catalog/catalog/base_libsodium.lmx#L784)
-- [`crypto\crypto_xof_shake256_statebytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L785)
-- [`crypto\crypto_xof_shake256_update`](../../docs/core_catalog/catalog/base_libsodium.lmx#L786)
-- [`crypto\crypto_xof_turboshake128`](../../docs/core_catalog/catalog/base_libsodium.lmx#L787)
-- [`crypto\crypto_xof_turboshake128_blockbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L788)
-- [`crypto\crypto_xof_turboshake128_domain_standard`](../../docs/core_catalog/catalog/base_libsodium.lmx#L789)
-- [`crypto\crypto_xof_turboshake128_init`](../../docs/core_catalog/catalog/base_libsodium.lmx#L790)
-- [`crypto\crypto_xof_turboshake128_init_with_domain`](../../docs/core_catalog/catalog/base_libsodium.lmx#L791)
-- [`crypto\crypto_xof_turboshake128_squeeze`](../../docs/core_catalog/catalog/base_libsodium.lmx#L792)
-- [`crypto\crypto_xof_turboshake128_statebytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L793)
-- [`crypto\crypto_xof_turboshake128_update`](../../docs/core_catalog/catalog/base_libsodium.lmx#L794)
-- [`crypto\crypto_xof_turboshake256`](../../docs/core_catalog/catalog/base_libsodium.lmx#L795)
-- [`crypto\crypto_xof_turboshake256_blockbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L796)
-- [`crypto\crypto_xof_turboshake256_domain_standard`](../../docs/core_catalog/catalog/base_libsodium.lmx#L797)
-- [`crypto\crypto_xof_turboshake256_init`](../../docs/core_catalog/catalog/base_libsodium.lmx#L798)
-- [`crypto\crypto_xof_turboshake256_init_with_domain`](../../docs/core_catalog/catalog/base_libsodium.lmx#L799)
-- [`crypto\crypto_xof_turboshake256_squeeze`](../../docs/core_catalog/catalog/base_libsodium.lmx#L800)
-- [`crypto\crypto_xof_turboshake256_statebytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L801)
-- [`crypto\crypto_xof_turboshake256_update`](../../docs/core_catalog/catalog/base_libsodium.lmx#L802)
-- [`crypto\mbedtls_internal_md5_process`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L713) — Обработать блок данных алгоритмом MD5.
-- [`crypto\mbedtls_internal_ripemd160_process`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L714) — Обработать блок данных алгоритмом RIPEMD-160.
-- [`crypto\mbedtls_internal_sha1_process`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L715) — Обработать блок данных алгоритмом SHA-1.
-- [`crypto\mbedtls_internal_sha256_process`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L716) — Обработать один блок данных в текущем вычислении SHA-256.
-- [`crypto\mbedtls_internal_sha512_process`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L717) — Обработать один блок данных в текущем вычислении SHA-512.
-- [`crypto\mbedtls_md`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L730) — Вычислить хеш буфера выбранным алгоритмом за один вызов.
-- [`crypto\mbedtls_md5`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L731) — Вычислить MD5 входного буфера.
-- [`crypto\mbedtls_md5_clone`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L732) — Скопировать состояние контекста MD5.
-- [`crypto\mbedtls_md5_finish`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L733)
-- [`crypto\mbedtls_md5_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L735)
-- [`crypto\mbedtls_md5_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L736)
-- [`crypto\mbedtls_md5_self_test`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L738)
-- [`crypto\mbedtls_md5_starts`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L739)
-- [`crypto\mbedtls_md5_update`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L741)
-- [`crypto\mbedtls_md_clone`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L743) — Скопировать состояние контекста хеширования.
-- [`crypto\mbedtls_md_file`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L744) — Вычислить хеш содержимого заданного файла.
-- [`crypto\mbedtls_md_finish`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L745) — Завершить вычисление хеша и записать результат в выходной буфер.
-- [`crypto\mbedtls_md_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L746) — Очистить внутренние данные `ctx` и освободить вложенные структуры, сохранив сам `ctx`.
-- [`crypto\mbedtls_md_get_name`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L747) — Получить имя хеш-алгоритма из заданной структуры сведений о нём.
-- [`crypto\mbedtls_md_get_size`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L748) — Получить размер хеша из структуры сведений об алгоритме.
-- [`crypto\mbedtls_md_get_size_from_type`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L749) — Получить размер хеша по его типу.
-- [`crypto\mbedtls_md_get_type`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L750) — Получить тип хеша из структуры сведений об алгоритме.
-- [`crypto\mbedtls_md_info_from_ctx`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L756) — Получить сведения о хеш-алгоритме из заданного контекста.
-- [`crypto\mbedtls_md_info_from_string`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L757) — Получить сведения о хеш-алгоритме по его имени.
-- [`crypto\mbedtls_md_info_from_type`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L758) — Получить сведения о хеш-алгоритме по его типу.
-- [`crypto\mbedtls_md_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L759) — Инициализировать контекст хеширования без привязки к конкретному алгоритму.
-- [`crypto\mbedtls_md_list`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L760) — Получить список хеш-алгоритмов, поддерживаемых общим модулем хеширования.
-- [`crypto\mbedtls_md_psa_alg_from_type`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L761) — Получить идентификатор алгоритма PSA по заданному типу хеша.
-- [`crypto\mbedtls_md_setup`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L762) — Выбрать хеш-алгоритм и выделить внутренние структуры.
-- [`crypto\mbedtls_md_starts`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L763) — Начать вычисление хеша.
-- [`crypto\mbedtls_md_type_from_psa_alg`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L764) — Получить тип хеша по идентификатору алгоритма PSA.
-- [`crypto\mbedtls_md_update`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L765) — Передать буфер в текущее вычисление хеша.
-- [`crypto\mbedtls_ripemd160`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L966) — Вычислить RIPEMD-160 входного буфера.
-- [`crypto\mbedtls_ripemd160_clone`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L967) — Скопировать состояние контекста RIPEMD-160.
-- [`crypto\mbedtls_ripemd160_finish`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L968)
-- [`crypto\mbedtls_ripemd160_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L970)
-- [`crypto\mbedtls_ripemd160_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L971)
-- [`crypto\mbedtls_ripemd160_self_test`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L973)
-- [`crypto\mbedtls_ripemd160_starts`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L974)
-- [`crypto\mbedtls_ripemd160_update`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L976)
-- [`crypto\mbedtls_sha1`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1015) — Вычислить хеш SHA-1 буфера.
-- [`crypto\mbedtls_sha1_clone`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1016) — Скопировать состояние контекста SHA-1.
-- [`crypto\mbedtls_sha1_finish`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1017) — Завершить вычисление SHA-1 и записать результат в выходной буфер.
-- [`crypto\mbedtls_sha1_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1019) — Очистить контекст SHA-1.
-- [`crypto\mbedtls_sha1_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1020) — Инициализировать контекст SHA-1.
-- [`crypto\mbedtls_sha1_self_test`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1022) — Выполнить самопроверку SHA-1.
-- [`crypto\mbedtls_sha1_starts`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1023) — Начать вычисление хеша SHA-1.
-- [`crypto\mbedtls_sha1_update`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1025) — Передать буфер в текущее вычисление хеша SHA-1.
-- [`crypto\mbedtls_sha224_self_test`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1027) — Выполнить самопроверку SHA-224.
-- [`crypto\mbedtls_sha256`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1028) — Вычислить хеш SHA-224 или SHA-256 буфера.
-- [`crypto\mbedtls_sha256_clone`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1029) — Скопировать состояние контекста SHA-256.
-- [`crypto\mbedtls_sha256_finish`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1030) — Завершить вычисление SHA-256 и записать результат в выходной буфер.
-- [`crypto\mbedtls_sha256_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1032) — Очистить контекст SHA-256.
-- [`crypto\mbedtls_sha256_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1033) — Инициализировать контекст SHA-256.
-- [`crypto\mbedtls_sha256_self_test`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1035) — Выполнить самопроверку SHA-256.
-- [`crypto\mbedtls_sha256_starts`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1036) — Начать вычисление хеша SHA-224 или SHA-256.
-- [`crypto\mbedtls_sha256_update`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1038) — Передать буфер в текущее вычисление хеша SHA-256.
-- [`crypto\mbedtls_sha3`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1040) — Вычислить хеш SHA-3 буфера.
-- [`crypto\mbedtls_sha384_self_test`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1041) — Выполнить самопроверку SHA-384.
-- [`crypto\mbedtls_sha3_clone`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1042) — Скопировать состояние контекста SHA-3.
-- [`crypto\mbedtls_sha3_finish`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1043) — Завершить вычисление SHA-3 и записать результат в выходной буфер.
-- [`crypto\mbedtls_sha3_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1044) — Очистить контекст SHA-3.
-- [`crypto\mbedtls_sha3_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1045) — Инициализировать контекст SHA-3.
-- [`crypto\mbedtls_sha3_self_test`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1046) — Выполнить самопроверку SHA3-224, SHA3-256, SHA3-384 и SHA3-512.
-- [`crypto\mbedtls_sha3_starts`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1047) — Начать вычисление хеша SHA-3.
-- [`crypto\mbedtls_sha3_update`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1048) — Передать буфер в текущее вычисление хеша SHA-3.
-- [`crypto\mbedtls_sha512`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1049) — Вычислить хеш SHA-512 или SHA-384 буфера.
-- [`crypto\mbedtls_sha512_clone`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1050) — Скопировать состояние контекста SHA-512.
-- [`crypto\mbedtls_sha512_finish`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1051) — Завершить вычисление SHA-512 и записать результат в выходной буфер.
-- [`crypto\mbedtls_sha512_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1053) — Очистить контекст SHA-512.
-- [`crypto\mbedtls_sha512_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1054) — Инициализировать контекст SHA-512.
-- [`crypto\mbedtls_sha512_self_test`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1056) — Выполнить самопроверку SHA-512.
-- [`crypto\mbedtls_sha512_starts`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1057) — Начать вычисление хеша SHA-384 или SHA-512.
-- [`crypto\mbedtls_sha512_update`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1059) — Передать буфер в текущее вычисление хеша SHA-512.
-- [`crypto\psa_can_do_hash`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1352) — Проверить поддержку указанного алгоритма хеширования в PSA.
-- [`crypto\psa_hash_abort`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1422) — Прервать вычисление хеша.
-- [`crypto\psa_hash_clone`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1423) — Скопировать операцию хеширования.
-- [`crypto\psa_hash_compare`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1424) — Вычислить хеш сообщения и сравнить с эталонным значением.
-- [`crypto\psa_hash_compute`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1425) — Вычислить хеш сообщения.
-- [`crypto\psa_hash_finish`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1426) — Завершить вычисление хеша сообщения.
-- [`crypto\psa_hash_operation_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1427)
-- [`crypto\psa_hash_setup`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1428) — Подготовить поэтапное вычисление хеша.
-- [`crypto\psa_hash_update`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1429) — Добавить фрагмент сообщения к последовательному вычислению хеша.
-- [`crypto\psa_hash_verify`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1430) — Завершить вычисление хеша и сравнить с ожидаемым значением.
-- [`crypto\psa_verify_hash`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1505) — Проверить подпись хеша или короткого сообщения открытым ключом.
-- [`crypto\psa_verify_hash_abort`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1506) — Прервать проверку подписи хеша.
-- [`crypto\psa_verify_hash_complete`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1507)
-- [`crypto\psa_verify_hash_get_num_ops`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1508) — Получить число уже выполненных операций проверки подписи хеша.
-- [`crypto\psa_verify_hash_interruptible_operation_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1509)
-- [`crypto\psa_verify_hash_start`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1510) — Начать прерываемое чтение и проверку хеша или короткого сообщения.
+### BLAKE2 и настраиваемый хеш
+
+Параметры семейства задают размер результата; keyed-формы дополнительно принимают ключ.
+
+- `crypto\crypto_blake2b`
+- `crypto\crypto_blake2b_final`
+- `crypto\crypto_blake2b_init`
+- `crypto\crypto_blake2b_keyed`
+- `crypto\crypto_blake2b_keyed_init`
+- `crypto\crypto_blake2b_update`
+- `crypto\crypto_generichash`
+- `crypto\crypto_generichash_blake2b`
+- `crypto\crypto_generichash_blake2b_bytes`
+- `crypto\crypto_generichash_blake2b_bytes_max`
+- `crypto\crypto_generichash_blake2b_bytes_min`
+- `crypto\crypto_generichash_blake2b_final`
+- `crypto\crypto_generichash_blake2b_init`
+- `crypto\crypto_generichash_blake2b_init_salt_personal`
+- `crypto\crypto_generichash_blake2b_keybytes`
+- `crypto\crypto_generichash_blake2b_keybytes_max`
+- `crypto\crypto_generichash_blake2b_keybytes_min`
+- `crypto\crypto_generichash_blake2b_keygen`
+- `crypto\crypto_generichash_blake2b_personalbytes`
+- `crypto\crypto_generichash_blake2b_salt_personal`
+- `crypto\crypto_generichash_blake2b_saltbytes`
+- `crypto\crypto_generichash_blake2b_statebytes`
+- `crypto\crypto_generichash_blake2b_update`
+- `crypto\crypto_generichash_bytes`
+- `crypto\crypto_generichash_bytes_max`
+- `crypto\crypto_generichash_bytes_min`
+- `crypto\crypto_generichash_final`
+- `crypto\crypto_generichash_init`
+- `crypto\crypto_generichash_keybytes`
+- `crypto\crypto_generichash_keybytes_max`
+- `crypto\crypto_generichash_keybytes_min`
+- `crypto\crypto_generichash_keygen`
+- `crypto\crypto_generichash_primitive`
+- `crypto\crypto_generichash_statebytes`
+- `crypto\crypto_generichash_update`
+
+### Контексты хеширования и проверки хеша
+
+Общие операции выбирают алгоритм, накапливают входные данные и получают или сравнивают итог.
+
+- `crypto\crypto_hash`
+- `crypto\crypto_hash_bytes`
+- `crypto\crypto_hash_primitive`
+- `crypto\mbedtls_internal_ripemd160_process` — Обработать блок данных алгоритмом RIPEMD-160.
+- `crypto\mbedtls_md` — Вычислить хеш буфера выбранным алгоритмом за один вызов.
+- `crypto\mbedtls_md_clone` — Скопировать состояние контекста хеширования.
+- `crypto\mbedtls_md_file` — Вычислить хеш содержимого заданного файла.
+- `crypto\mbedtls_md_finish` — Завершить вычисление хеша и записать результат в выходной буфер.
+- `crypto\mbedtls_md_free` — Очистить внутренние данные `ctx` и освободить вложенные структуры, сохранив сам `ctx`.
+- `crypto\mbedtls_md_get_name` — Получить имя хеш-алгоритма из заданной структуры сведений о нём.
+- `crypto\mbedtls_md_get_size` — Получить размер хеша из структуры сведений об алгоритме.
+- `crypto\mbedtls_md_get_size_from_type` — Получить размер хеша по его типу.
+- `crypto\mbedtls_md_get_type` — Получить тип хеша из структуры сведений об алгоритме.
+- `crypto\mbedtls_md_info_from_ctx` — Получить сведения о хеш-алгоритме из заданного контекста.
+- `crypto\mbedtls_md_info_from_string` — Получить сведения о хеш-алгоритме по его имени.
+- `crypto\mbedtls_md_info_from_type` — Получить сведения о хеш-алгоритме по его типу.
+- `crypto\mbedtls_md_init` — Инициализировать контекст хеширования без привязки к конкретному алгоритму.
+- `crypto\mbedtls_md_list` — Получить список хеш-алгоритмов, поддерживаемых общим модулем хеширования.
+- `crypto\mbedtls_md_psa_alg_from_type` — Получить идентификатор алгоритма PSA по заданному типу хеша.
+- `crypto\mbedtls_md_setup` — Выбрать хеш-алгоритм и выделить внутренние структуры.
+- `crypto\mbedtls_md_starts` — Начать вычисление хеша.
+- `crypto\mbedtls_md_type_from_psa_alg` — Получить тип хеша по идентификатору алгоритма PSA.
+- `crypto\mbedtls_md_update` — Передать буфер в текущее вычисление хеша.
+- `crypto\mbedtls_ripemd160` — Вычислить RIPEMD-160 входного буфера.
+- `crypto\mbedtls_ripemd160_clone` — Скопировать состояние контекста RIPEMD-160.
+- `crypto\mbedtls_ripemd160_finish`
+- `crypto\mbedtls_ripemd160_free`
+- `crypto\mbedtls_ripemd160_init`
+- `crypto\mbedtls_ripemd160_self_test`
+- `crypto\mbedtls_ripemd160_starts`
+- `crypto\mbedtls_ripemd160_update`
+- `crypto\psa_can_do_hash` — Проверить поддержку указанного алгоритма хеширования в PSA.
+- `crypto\psa_hash_abort` — Прервать вычисление хеша.
+- `crypto\psa_hash_clone` — Скопировать операцию хеширования.
+- `crypto\psa_hash_compare` — Вычислить хеш сообщения и сравнить с эталонным значением.
+- `crypto\psa_hash_compute` — Вычислить хеш сообщения.
+- `crypto\psa_hash_finish` — Завершить вычисление хеша сообщения.
+- `crypto\psa_hash_operation_init`
+- `crypto\psa_hash_setup` — Подготовить поэтапное вычисление хеша.
+- `crypto\psa_hash_update` — Добавить фрагмент сообщения к последовательному вычислению хеша.
+- `crypto\psa_hash_verify` — Завершить вычисление хеша и сравнить с ожидаемым значением.
+
+### SHA-2
+
+SHA-256 и SHA-512 имеют отдельные состояния и размеры результата; update принимает очередную часть входа.
+
+- `crypto\crypto_hash_sha256`
+- `crypto\crypto_hash_sha256_bytes`
+- `crypto\crypto_hash_sha256_final`
+- `crypto\crypto_hash_sha256_init`
+- `crypto\crypto_hash_sha256_statebytes`
+- `crypto\crypto_hash_sha256_update`
+- `crypto\crypto_hash_sha512`
+- `crypto\crypto_hash_sha512_bytes`
+- `crypto\crypto_hash_sha512_final`
+- `crypto\crypto_hash_sha512_init`
+- `crypto\crypto_hash_sha512_statebytes`
+- `crypto\crypto_hash_sha512_update`
+- `crypto\mbedtls_internal_sha256_process` — Обработать один блок данных в текущем вычислении SHA-256.
+- `crypto\mbedtls_internal_sha512_process` — Обработать один блок данных в текущем вычислении SHA-512.
+- `crypto\mbedtls_sha224_self_test` — Выполнить самопроверку SHA-224.
+- `crypto\mbedtls_sha256` — Вычислить хеш SHA-224 или SHA-256 буфера.
+- `crypto\mbedtls_sha256_clone` — Скопировать состояние контекста SHA-256.
+- `crypto\mbedtls_sha256_finish` — Завершить вычисление SHA-256 и записать результат в выходной буфер.
+- `crypto\mbedtls_sha256_free` — Очистить контекст SHA-256.
+- `crypto\mbedtls_sha256_init` — Инициализировать контекст SHA-256.
+- `crypto\mbedtls_sha256_self_test` — Выполнить самопроверку SHA-256.
+- `crypto\mbedtls_sha256_starts` — Начать вычисление хеша SHA-224 или SHA-256.
+- `crypto\mbedtls_sha256_update` — Передать буфер в текущее вычисление хеша SHA-256.
+- `crypto\mbedtls_sha384_self_test` — Выполнить самопроверку SHA-384.
+- `crypto\mbedtls_sha512` — Вычислить хеш SHA-512 или SHA-384 буфера.
+- `crypto\mbedtls_sha512_clone` — Скопировать состояние контекста SHA-512.
+- `crypto\mbedtls_sha512_finish` — Завершить вычисление SHA-512 и записать результат в выходной буфер.
+- `crypto\mbedtls_sha512_free` — Очистить контекст SHA-512.
+- `crypto\mbedtls_sha512_init` — Инициализировать контекст SHA-512.
+- `crypto\mbedtls_sha512_self_test` — Выполнить самопроверку SHA-512.
+- `crypto\mbedtls_sha512_starts` — Начать вычисление хеша SHA-384 или SHA-512.
+- `crypto\mbedtls_sha512_update` — Передать буфер в текущее вычисление хеша SHA-512.
+
+### SHA-3 и Keccak
+
+Семейство включает операции над состоянием Keccak и функции получения результата на его основе.
+
+- `crypto\crypto_hash_sha3256`
+- `crypto\crypto_hash_sha3256_bytes`
+- `crypto\crypto_hash_sha3256_final`
+- `crypto\crypto_hash_sha3256_init`
+- `crypto\crypto_hash_sha3256_statebytes`
+- `crypto\crypto_hash_sha3256_update`
+- `crypto\crypto_hash_sha3512`
+- `crypto\crypto_hash_sha3512_bytes`
+- `crypto\crypto_hash_sha3512_final`
+- `crypto\crypto_hash_sha3512_init`
+- `crypto\crypto_hash_sha3512_statebytes`
+- `crypto\crypto_hash_sha3512_update`
+- `crypto\mbedtls_sha3` — Вычислить хеш SHA-3 буфера.
+- `crypto\mbedtls_sha3_clone` — Скопировать состояние контекста SHA-3.
+- `crypto\mbedtls_sha3_finish` — Завершить вычисление SHA-3 и записать результат в выходной буфер.
+- `crypto\mbedtls_sha3_free` — Очистить контекст SHA-3.
+- `crypto\mbedtls_sha3_init` — Инициализировать контекст SHA-3.
+- `crypto\mbedtls_sha3_self_test` — Выполнить самопроверку SHA3-224, SHA3-256, SHA3-384 и SHA3-512.
+- `crypto\mbedtls_sha3_starts` — Начать вычисление хеша SHA-3.
+- `crypto\mbedtls_sha3_update` — Передать буфер в текущее вычисление хеша SHA-3.
+
+### Короткие хеши с ключом
+
+Эти функции вычисляют короткий результат с заданным ключом.
+
+- `crypto\crypto_shorthash`
+- `crypto\crypto_shorthash_bytes`
+- `crypto\crypto_shorthash_keybytes`
+- `crypto\crypto_shorthash_keygen`
+- `crypto\crypto_shorthash_primitive`
+- `crypto\crypto_shorthash_siphash24`
+- `crypto\crypto_shorthash_siphash24_bytes`
+- `crypto\crypto_shorthash_siphash24_keybytes`
+- `crypto\crypto_shorthash_siphashx24`
+- `crypto\crypto_shorthash_siphashx24_bytes`
+- `crypto\crypto_shorthash_siphashx24_keybytes`
+
+### SHAKE и расширяемый выход
+
+Длина получаемого выхода задаётся потребителем поддерживающей это функции.
+
+- `crypto\crypto_xof_shake128`
+- `crypto\crypto_xof_shake128_blockbytes`
+- `crypto\crypto_xof_shake128_domain_standard`
+- `crypto\crypto_xof_shake128_init`
+- `crypto\crypto_xof_shake128_init_with_domain`
+- `crypto\crypto_xof_shake128_squeeze`
+- `crypto\crypto_xof_shake128_statebytes`
+- `crypto\crypto_xof_shake128_update`
+- `crypto\crypto_xof_shake256`
+- `crypto\crypto_xof_shake256_blockbytes`
+- `crypto\crypto_xof_shake256_domain_standard`
+- `crypto\crypto_xof_shake256_init`
+- `crypto\crypto_xof_shake256_init_with_domain`
+- `crypto\crypto_xof_shake256_squeeze`
+- `crypto\crypto_xof_shake256_statebytes`
+- `crypto\crypto_xof_shake256_update`
+- `crypto\crypto_xof_turboshake128`
+- `crypto\crypto_xof_turboshake128_blockbytes`
+- `crypto\crypto_xof_turboshake128_domain_standard`
+- `crypto\crypto_xof_turboshake128_init`
+- `crypto\crypto_xof_turboshake128_init_with_domain`
+- `crypto\crypto_xof_turboshake128_squeeze`
+- `crypto\crypto_xof_turboshake128_statebytes`
+- `crypto\crypto_xof_turboshake128_update`
+- `crypto\crypto_xof_turboshake256`
+- `crypto\crypto_xof_turboshake256_blockbytes`
+- `crypto\crypto_xof_turboshake256_domain_standard`
+- `crypto\crypto_xof_turboshake256_init`
+- `crypto\crypto_xof_turboshake256_init_with_domain`
+- `crypto\crypto_xof_turboshake256_squeeze`
+- `crypto\crypto_xof_turboshake256_statebytes`
+- `crypto\crypto_xof_turboshake256_update`
+
+### MD2, MD4 и MD5
+
+Для каждого алгоритма предусмотрены своё состояние, обработка частей и получение результата.
+
+- `crypto\mbedtls_internal_md5_process` — Обработать блок данных алгоритмом MD5.
+- `crypto\mbedtls_md5` — Вычислить MD5 входного буфера.
+- `crypto\mbedtls_md5_clone` — Скопировать состояние контекста MD5.
+- `crypto\mbedtls_md5_finish`
+- `crypto\mbedtls_md5_free`
+- `crypto\mbedtls_md5_init`
+- `crypto\mbedtls_md5_self_test`
+- `crypto\mbedtls_md5_starts`
+- `crypto\mbedtls_md5_update`
+
+### SHA-1
+
+Однократная и потоковая формы дают результат одного выбранного алгоритма.
+
+- `crypto\mbedtls_internal_sha1_process` — Обработать блок данных алгоритмом SHA-1.
+- `crypto\mbedtls_sha1` — Вычислить хеш SHA-1 буфера.
+- `crypto\mbedtls_sha1_clone` — Скопировать состояние контекста SHA-1.
+- `crypto\mbedtls_sha1_finish` — Завершить вычисление SHA-1 и записать результат в выходной буфер.
+- `crypto\mbedtls_sha1_free` — Очистить контекст SHA-1.
+- `crypto\mbedtls_sha1_init` — Инициализировать контекст SHA-1.
+- `crypto\mbedtls_sha1_self_test` — Выполнить самопроверку SHA-1.
+- `crypto\mbedtls_sha1_starts` — Начать вычисление хеша SHA-1.
+- `crypto\mbedtls_sha1_update` — Передать буфер в текущее вычисление хеша SHA-1.
+
+### Перестановка Keccak
+
+Операции инициализируют состояние, применяют перестановку и читают или изменяют его байты.
+
+- `crypto\crypto_core_keccak1600_extract_bytes`
+- `crypto\crypto_core_keccak1600_init`
+- `crypto\crypto_core_keccak1600_permute_12`
+- `crypto\crypto_core_keccak1600_permute_24`
+- `crypto\crypto_core_keccak1600_statebytes`
+- `crypto\crypto_core_keccak1600_xor_bytes`
 
 [Все группы операторов](../operators.ru.md) · [Криптография](crypto.ru.md)

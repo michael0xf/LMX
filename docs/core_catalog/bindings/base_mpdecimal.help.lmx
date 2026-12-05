@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_base_mpdecimal:
     int: formatVersion 1
@@ -23,6 +23,14 @@ C99Help_base_mpdecimal:
         []char: nativeAvailability "declared_source_profile_not_link_checked"
         []char: upstreamNote00 "The quiet API writes status flags supplied by the caller; initialize and inspect that status for each independent operation."
         []char: upstreamNote01 "Release decimal objects with mpd_del and strings allocated by mpdecimal with mpd_free."
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "mpdecimal — десятичная арифметика"
+            []char: summary "Десятичная арифметика произвольной точности с явными контекстами округления и состояния. Значения создаются и освобождаются соответствующими операциями библиотеки."
+            []char: operation "Чтение основания системы счисления."
+            []char: upstreamNote00 "Функции quiet записывают флаги состояния в переменную вызывающего кода. Для каждой независимой операции её нужно инициализировать и проверить."
+            []char: upstreamNote01 "Объекты десятичных чисел освобождайте через mpd_del, а строки, выделенные mpdecimal, — через mpd_free."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

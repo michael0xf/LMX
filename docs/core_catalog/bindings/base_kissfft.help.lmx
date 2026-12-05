@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_base_kissfft:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_base_kissfft:
         []char: version "131.1.0"
         []char: license "BSD-3-Clause"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Kiss FFT — преобразование Фурье"
+            []char: summary "Компактное FFT со смешанными основаниями. Конфигурация создаётся для нужных размера, направления и скалярного типа сборки."
+            []char: operation "Округление длины преобразования вверх до ближайшего числа, которое раскладывается только на множители 2, 3 и 5."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

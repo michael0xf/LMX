@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_numeric_extra_softfloat:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_numeric_extra_softfloat:
         []char: version "3e (2018-01-20)"
         []char: license "BSD-3-Clause"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "SoftFloat — равенство знаковых нулей IEEE"
+            []char: summary "Программные операции IEEE над структурами с явными битовыми представлениями чисел."
+            []char: operation "Сравнение binary32 +0 и -0: по IEEE эти нули равны."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

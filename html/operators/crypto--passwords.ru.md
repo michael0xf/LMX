@@ -6,206 +6,242 @@
 
 Группа: `crypto`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+Пароль обрабатывают функцией получения ключа с солью и явно выбранными затратами памяти и времени. Сохранённое представление хеша проверяют соответствующей функцией verify. KDF от готового ключа решает отдельную задачу: получает ключи для разных контекстов.
+
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_libsodium.lm3) | [Каталог](../../docs/core_catalog/catalog/base_libsodium.lmx) |
-| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_mbedtls.lm3) | [Каталог](../../docs/core_catalog/catalog/base_mbedtls.lmx) |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
-| Monocypher | [Справка](../../docs/core_catalog/bindings/systems_monocypher.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/systems_monocypher.lm3) | [Каталог](../../docs/core_catalog/catalog/systems_monocypher.lmx) |
+| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_libsodium.lm3) | Аутентифицированное шифрование, хеширование и защищённая память. |
+| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_mbedtls.lm3) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| Monocypher | [Справка](../../docs/core_catalog/bindings/systems_monocypher.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/systems_monocypher.lm3) | Шифрование, хеширование, обмен ключами и цифровые подписи. |
 
 <a id="purpose-passwords"></a>
 ## Пароли и получение ключей
 
-- [`crypto\apr_crypto_passphrase`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L237) — Создать ключ из парольной фразы.
-- [`crypto\crypto_argon2`](../../docs/core_catalog/catalog/systems_monocypher.lmx#L51)
-- [`crypto\crypto_kdf_blake2b_bytes_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L415)
-- [`crypto\crypto_kdf_blake2b_bytes_min`](../../docs/core_catalog/catalog/base_libsodium.lmx#L416)
-- [`crypto\crypto_kdf_blake2b_contextbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L417)
-- [`crypto\crypto_kdf_blake2b_derive_from_key`](../../docs/core_catalog/catalog/base_libsodium.lmx#L418)
-- [`crypto\crypto_kdf_blake2b_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L419)
-- [`crypto\crypto_kdf_bytes_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L420)
-- [`crypto\crypto_kdf_bytes_min`](../../docs/core_catalog/catalog/base_libsodium.lmx#L421)
-- [`crypto\crypto_kdf_contextbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L422)
-- [`crypto\crypto_kdf_derive_from_key`](../../docs/core_catalog/catalog/base_libsodium.lmx#L423)
-- [`crypto\crypto_kdf_hkdf_sha256_bytes_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L424)
-- [`crypto\crypto_kdf_hkdf_sha256_bytes_min`](../../docs/core_catalog/catalog/base_libsodium.lmx#L425)
-- [`crypto\crypto_kdf_hkdf_sha256_expand`](../../docs/core_catalog/catalog/base_libsodium.lmx#L426)
-- [`crypto\crypto_kdf_hkdf_sha256_extract`](../../docs/core_catalog/catalog/base_libsodium.lmx#L427)
-- [`crypto\crypto_kdf_hkdf_sha256_extract_final`](../../docs/core_catalog/catalog/base_libsodium.lmx#L428)
-- [`crypto\crypto_kdf_hkdf_sha256_extract_init`](../../docs/core_catalog/catalog/base_libsodium.lmx#L429)
-- [`crypto\crypto_kdf_hkdf_sha256_extract_update`](../../docs/core_catalog/catalog/base_libsodium.lmx#L430)
-- [`crypto\crypto_kdf_hkdf_sha256_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L431)
-- [`crypto\crypto_kdf_hkdf_sha256_keygen`](../../docs/core_catalog/catalog/base_libsodium.lmx#L432)
-- [`crypto\crypto_kdf_hkdf_sha256_statebytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L433)
-- [`crypto\crypto_kdf_hkdf_sha512_bytes_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L434)
-- [`crypto\crypto_kdf_hkdf_sha512_bytes_min`](../../docs/core_catalog/catalog/base_libsodium.lmx#L435)
-- [`crypto\crypto_kdf_hkdf_sha512_expand`](../../docs/core_catalog/catalog/base_libsodium.lmx#L436)
-- [`crypto\crypto_kdf_hkdf_sha512_extract`](../../docs/core_catalog/catalog/base_libsodium.lmx#L437)
-- [`crypto\crypto_kdf_hkdf_sha512_extract_final`](../../docs/core_catalog/catalog/base_libsodium.lmx#L438)
-- [`crypto\crypto_kdf_hkdf_sha512_extract_init`](../../docs/core_catalog/catalog/base_libsodium.lmx#L439)
-- [`crypto\crypto_kdf_hkdf_sha512_extract_update`](../../docs/core_catalog/catalog/base_libsodium.lmx#L440)
-- [`crypto\crypto_kdf_hkdf_sha512_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L441)
-- [`crypto\crypto_kdf_hkdf_sha512_keygen`](../../docs/core_catalog/catalog/base_libsodium.lmx#L442)
-- [`crypto\crypto_kdf_hkdf_sha512_statebytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L443)
-- [`crypto\crypto_kdf_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L444)
-- [`crypto\crypto_kdf_keygen`](../../docs/core_catalog/catalog/base_libsodium.lmx#L445)
-- [`crypto\crypto_kdf_primitive`](../../docs/core_catalog/catalog/base_libsodium.lmx#L446)
-- [`crypto\crypto_pwhash`](../../docs/core_catalog/catalog/base_libsodium.lmx#L505)
-- [`crypto\crypto_pwhash_alg_argon2i13`](../../docs/core_catalog/catalog/base_libsodium.lmx#L506)
-- [`crypto\crypto_pwhash_alg_argon2id13`](../../docs/core_catalog/catalog/base_libsodium.lmx#L507)
-- [`crypto\crypto_pwhash_alg_default`](../../docs/core_catalog/catalog/base_libsodium.lmx#L508)
-- [`crypto\crypto_pwhash_argon2i`](../../docs/core_catalog/catalog/base_libsodium.lmx#L509)
-- [`crypto\crypto_pwhash_argon2i_alg_argon2i13`](../../docs/core_catalog/catalog/base_libsodium.lmx#L510)
-- [`crypto\crypto_pwhash_argon2i_bytes_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L511)
-- [`crypto\crypto_pwhash_argon2i_bytes_min`](../../docs/core_catalog/catalog/base_libsodium.lmx#L512)
-- [`crypto\crypto_pwhash_argon2i_memlimit_interactive`](../../docs/core_catalog/catalog/base_libsodium.lmx#L513)
-- [`crypto\crypto_pwhash_argon2i_memlimit_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L514)
-- [`crypto\crypto_pwhash_argon2i_memlimit_min`](../../docs/core_catalog/catalog/base_libsodium.lmx#L515)
-- [`crypto\crypto_pwhash_argon2i_memlimit_moderate`](../../docs/core_catalog/catalog/base_libsodium.lmx#L516)
-- [`crypto\crypto_pwhash_argon2i_memlimit_sensitive`](../../docs/core_catalog/catalog/base_libsodium.lmx#L517)
-- [`crypto\crypto_pwhash_argon2i_opslimit_interactive`](../../docs/core_catalog/catalog/base_libsodium.lmx#L518)
-- [`crypto\crypto_pwhash_argon2i_opslimit_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L519)
-- [`crypto\crypto_pwhash_argon2i_opslimit_min`](../../docs/core_catalog/catalog/base_libsodium.lmx#L520)
-- [`crypto\crypto_pwhash_argon2i_opslimit_moderate`](../../docs/core_catalog/catalog/base_libsodium.lmx#L521)
-- [`crypto\crypto_pwhash_argon2i_opslimit_sensitive`](../../docs/core_catalog/catalog/base_libsodium.lmx#L522)
-- [`crypto\crypto_pwhash_argon2i_passwd_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L523)
-- [`crypto\crypto_pwhash_argon2i_passwd_min`](../../docs/core_catalog/catalog/base_libsodium.lmx#L524)
-- [`crypto\crypto_pwhash_argon2i_saltbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L525)
-- [`crypto\crypto_pwhash_argon2i_str`](../../docs/core_catalog/catalog/base_libsodium.lmx#L526)
-- [`crypto\crypto_pwhash_argon2i_str_needs_rehash`](../../docs/core_catalog/catalog/base_libsodium.lmx#L527)
-- [`crypto\crypto_pwhash_argon2i_str_verify`](../../docs/core_catalog/catalog/base_libsodium.lmx#L528)
-- [`crypto\crypto_pwhash_argon2i_strbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L529)
-- [`crypto\crypto_pwhash_argon2i_strprefix`](../../docs/core_catalog/catalog/base_libsodium.lmx#L530)
-- [`crypto\crypto_pwhash_argon2id`](../../docs/core_catalog/catalog/base_libsodium.lmx#L531)
-- [`crypto\crypto_pwhash_argon2id_alg_argon2id13`](../../docs/core_catalog/catalog/base_libsodium.lmx#L532)
-- [`crypto\crypto_pwhash_argon2id_bytes_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L533)
-- [`crypto\crypto_pwhash_argon2id_bytes_min`](../../docs/core_catalog/catalog/base_libsodium.lmx#L534)
-- [`crypto\crypto_pwhash_argon2id_memlimit_interactive`](../../docs/core_catalog/catalog/base_libsodium.lmx#L535)
-- [`crypto\crypto_pwhash_argon2id_memlimit_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L536)
-- [`crypto\crypto_pwhash_argon2id_memlimit_min`](../../docs/core_catalog/catalog/base_libsodium.lmx#L537)
-- [`crypto\crypto_pwhash_argon2id_memlimit_moderate`](../../docs/core_catalog/catalog/base_libsodium.lmx#L538)
-- [`crypto\crypto_pwhash_argon2id_memlimit_sensitive`](../../docs/core_catalog/catalog/base_libsodium.lmx#L539)
-- [`crypto\crypto_pwhash_argon2id_opslimit_interactive`](../../docs/core_catalog/catalog/base_libsodium.lmx#L540)
-- [`crypto\crypto_pwhash_argon2id_opslimit_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L541)
-- [`crypto\crypto_pwhash_argon2id_opslimit_min`](../../docs/core_catalog/catalog/base_libsodium.lmx#L542)
-- [`crypto\crypto_pwhash_argon2id_opslimit_moderate`](../../docs/core_catalog/catalog/base_libsodium.lmx#L543)
-- [`crypto\crypto_pwhash_argon2id_opslimit_sensitive`](../../docs/core_catalog/catalog/base_libsodium.lmx#L544)
-- [`crypto\crypto_pwhash_argon2id_passwd_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L545)
-- [`crypto\crypto_pwhash_argon2id_passwd_min`](../../docs/core_catalog/catalog/base_libsodium.lmx#L546)
-- [`crypto\crypto_pwhash_argon2id_saltbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L547)
-- [`crypto\crypto_pwhash_argon2id_str`](../../docs/core_catalog/catalog/base_libsodium.lmx#L548)
-- [`crypto\crypto_pwhash_argon2id_str_needs_rehash`](../../docs/core_catalog/catalog/base_libsodium.lmx#L549)
-- [`crypto\crypto_pwhash_argon2id_str_verify`](../../docs/core_catalog/catalog/base_libsodium.lmx#L550)
-- [`crypto\crypto_pwhash_argon2id_strbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L551)
-- [`crypto\crypto_pwhash_argon2id_strprefix`](../../docs/core_catalog/catalog/base_libsodium.lmx#L552)
-- [`crypto\crypto_pwhash_bytes_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L553)
-- [`crypto\crypto_pwhash_bytes_min`](../../docs/core_catalog/catalog/base_libsodium.lmx#L554)
-- [`crypto\crypto_pwhash_memlimit_interactive`](../../docs/core_catalog/catalog/base_libsodium.lmx#L555)
-- [`crypto\crypto_pwhash_memlimit_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L556)
-- [`crypto\crypto_pwhash_memlimit_min`](../../docs/core_catalog/catalog/base_libsodium.lmx#L557)
-- [`crypto\crypto_pwhash_memlimit_moderate`](../../docs/core_catalog/catalog/base_libsodium.lmx#L558)
-- [`crypto\crypto_pwhash_memlimit_sensitive`](../../docs/core_catalog/catalog/base_libsodium.lmx#L559)
-- [`crypto\crypto_pwhash_opslimit_interactive`](../../docs/core_catalog/catalog/base_libsodium.lmx#L560)
-- [`crypto\crypto_pwhash_opslimit_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L561)
-- [`crypto\crypto_pwhash_opslimit_min`](../../docs/core_catalog/catalog/base_libsodium.lmx#L562)
-- [`crypto\crypto_pwhash_opslimit_moderate`](../../docs/core_catalog/catalog/base_libsodium.lmx#L563)
-- [`crypto\crypto_pwhash_opslimit_sensitive`](../../docs/core_catalog/catalog/base_libsodium.lmx#L564)
-- [`crypto\crypto_pwhash_passwd_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L565)
-- [`crypto\crypto_pwhash_passwd_min`](../../docs/core_catalog/catalog/base_libsodium.lmx#L566)
-- [`crypto\crypto_pwhash_primitive`](../../docs/core_catalog/catalog/base_libsodium.lmx#L567)
-- [`crypto\crypto_pwhash_saltbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L568)
-- [`crypto\crypto_pwhash_scryptsalsa208sha256`](../../docs/core_catalog/catalog/base_libsodium.lmx#L569)
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_bytes_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L570)
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_bytes_min`](../../docs/core_catalog/catalog/base_libsodium.lmx#L571)
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_ll`](../../docs/core_catalog/catalog/base_libsodium.lmx#L572)
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_interactive`](../../docs/core_catalog/catalog/base_libsodium.lmx#L573)
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L574)
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_min`](../../docs/core_catalog/catalog/base_libsodium.lmx#L575)
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive`](../../docs/core_catalog/catalog/base_libsodium.lmx#L576)
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_interactive`](../../docs/core_catalog/catalog/base_libsodium.lmx#L577)
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L578)
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_min`](../../docs/core_catalog/catalog/base_libsodium.lmx#L579)
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive`](../../docs/core_catalog/catalog/base_libsodium.lmx#L580)
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_passwd_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L581)
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_passwd_min`](../../docs/core_catalog/catalog/base_libsodium.lmx#L582)
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_saltbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L583)
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_str`](../../docs/core_catalog/catalog/base_libsodium.lmx#L584)
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_str_needs_rehash`](../../docs/core_catalog/catalog/base_libsodium.lmx#L585)
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_str_verify`](../../docs/core_catalog/catalog/base_libsodium.lmx#L586)
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_strbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L587)
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_strprefix`](../../docs/core_catalog/catalog/base_libsodium.lmx#L588)
-- [`crypto\crypto_pwhash_str`](../../docs/core_catalog/catalog/base_libsodium.lmx#L589)
-- [`crypto\crypto_pwhash_str_alg`](../../docs/core_catalog/catalog/base_libsodium.lmx#L590)
-- [`crypto\crypto_pwhash_str_needs_rehash`](../../docs/core_catalog/catalog/base_libsodium.lmx#L591)
-- [`crypto\crypto_pwhash_str_verify`](../../docs/core_catalog/catalog/base_libsodium.lmx#L592)
-- [`crypto\crypto_pwhash_strbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L593)
-- [`crypto\crypto_pwhash_strprefix`](../../docs/core_catalog/catalog/base_libsodium.lmx#L594)
-- [`crypto\crypto_sha512_hkdf`](../../docs/core_catalog/catalog/systems_monocypher.lmx#L87)
-- [`crypto\crypto_sha512_hkdf_expand`](../../docs/core_catalog/catalog/systems_monocypher.lmx#L88)
-- [`crypto\mbedtls_ecjpake_check`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L601) — Проверить готовность контекста ECJPAKE к работе.
-- [`crypto\mbedtls_ecjpake_derive_secret`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L602) — Вычислить общий секрет, соответствующий TLS Pre-Master Secret.
-- [`crypto\mbedtls_ecjpake_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L603) — Очистить контекст ECJPAKE и освободить вложенные структуры данных.
-- [`crypto\mbedtls_ecjpake_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L604) — Инициализировать контекст ECJPAKE.
-- [`crypto\mbedtls_ecjpake_read_round_one`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L605) — Прочитать и обработать сообщение первого раунда; для TLS — содержимое расширения `ClientHello` или `ServerHello` без байтов типа и длины.
-- [`crypto\mbedtls_ecjpake_read_round_two`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L606) — Прочитать и обработать сообщение второго раунда; для TLS — содержимое `ClientKeyExchange` или `ServerKeyExchange`.
-- [`crypto\mbedtls_ecjpake_self_test`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L607)
-- [`crypto\mbedtls_ecjpake_set_point_format`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L608) — Задать формат точки для последующего чтения и записи.
-- [`crypto\mbedtls_ecjpake_setup`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L609) — Подготовить контекст ECJPAKE к работе.
-- [`crypto\mbedtls_ecjpake_write_round_one`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L610) — Сформировать сообщение первого раунда: содержимое расширения TLS Client/ServerHello без типа и длины расширения.
-- [`crypto\mbedtls_ecjpake_write_round_two`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L611) — Сформировать сообщение второго раунда: содержимое TLS Client/ServerKeyExchange.
-- [`crypto\mbedtls_ecjpake_write_shared_key`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L612) — Записать общий ключевой материал для передачи функции выработки ключа по RFC 8236.
-- [`crypto\mbedtls_hkdf`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L693) — Выработать ключ с помощью HKDF — извлечения и расширения на основе HMAC.
-- [`crypto\mbedtls_hkdf_expand`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L694) — Развернуть `prk` в дополнительные псевдослучайные ключи HKDF.
-- [`crypto\mbedtls_hkdf_extract`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L695) — Извлечь из ключевого материала `ikm` псевдослучайный ключ `prk` фиксированной длины.
-- [`crypto\mbedtls_oid_get_pkcs12_pbe_alg`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L868) — Получить `md_type` и `cipher_type` по OID алгоритма PKCS#12 PBE.
-- [`crypto\mbedtls_pkcs12_derivation`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L920) — Получить по PKCS#12 псевдослучайные биты заданного назначения из пароля и соли.
-- [`crypto\mbedtls_pkcs12_pbe`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L921)
-- [`crypto\mbedtls_pkcs12_pbe_ext`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L922) — Зашифровать или расшифровать данные по паролю с помощью PKCS12 PBE на основе шифра и `mbedtls_md`.
-- [`crypto\mbedtls_pkcs5_pbes2`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L923)
-- [`crypto\mbedtls_pkcs5_pbes2_ext`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L924) — Выполнить PBES2 по PKCS#5.
-- [`crypto\mbedtls_pkcs5_pbkdf2_hmac`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L925)
-- [`crypto\mbedtls_pkcs5_pbkdf2_hmac_ext`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L926) — Выполнить PBKDF2 по PKCS#5 с HMAC без отдельного контекста HMAC.
-- [`crypto\mbedtls_pkcs5_self_test`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L927)
-- [`crypto\psa_crypto_driver_pake_get_cipher_suite`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1366) — Получить набор шифров из входных данных.
-- [`crypto\psa_crypto_driver_pake_get_password`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1367) — Получить пароль из входных данных.
-- [`crypto\psa_crypto_driver_pake_get_password_len`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1368) — Получить длину пароля в байтах из входных данных.
-- [`crypto\psa_crypto_driver_pake_get_peer`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1369) — Получить идентификатор другой стороны из входных данных.
-- [`crypto\psa_crypto_driver_pake_get_peer_len`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1370) — Получить длину идентификатора другой стороны в байтах.
-- [`crypto\psa_crypto_driver_pake_get_user`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1371) — Получить идентификатор пользователя из входных данных.
-- [`crypto\psa_crypto_driver_pake_get_user_len`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1372) — Получить длину идентификатора пользователя в байтах.
-- [`crypto\psa_key_derivation_abort`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1435) — Прервать выработку ключа.
-- [`crypto\psa_key_derivation_get_capacity`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1436) — Получить текущий доступный объём вывода операции выработки ключа.
-- [`crypto\psa_key_derivation_input_bytes`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1437) — Передать входные данные для выработки или согласования ключа.
-- [`crypto\psa_key_derivation_input_integer`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1438) — Передать числовое значение для выработки или согласования ключа.
-- [`crypto\psa_key_derivation_input_key`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1439) — Передать ключ как входные данные для выработки ключа.
-- [`crypto\psa_key_derivation_key_agreement`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1440)
-- [`crypto\psa_key_derivation_operation_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1441)
-- [`crypto\psa_key_derivation_output_bytes`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1442) — Получить выходные байты операции выработки ключа.
-- [`crypto\psa_key_derivation_output_key`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1443) — Получить ключ из текущей операции выработки ключа.
-- [`crypto\psa_key_derivation_output_key_custom`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1444) — Получить ключ из текущей операции выработки с пользовательскими параметрами создания.
-- [`crypto\psa_key_derivation_output_key_ext`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1445)
-- [`crypto\psa_key_derivation_set_capacity`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1446) — Задать максимальный объём вывода операции выработки ключа.
-- [`crypto\psa_key_derivation_setup`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1447) — Подготовить операцию выработки ключа.
-- [`crypto\psa_key_derivation_verify_bytes`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1448) — Сравнить результат выработки ключа с ожидаемым значением.
-- [`crypto\psa_key_derivation_verify_key`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1449) — Сравнить результат выработки ключа с ожидаемым значением в объекте ключа.
-- [`crypto\psa_pake_abort`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1463) — Прервать операцию PAKE.
-- [`crypto\psa_pake_cipher_suite_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1464)
-- [`crypto\psa_pake_cs_get_algorithm`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1465) — Получить алгоритм PAKE из набора шифров PAKE.
-- [`crypto\psa_pake_cs_get_bits`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1466) — Получить размер примитива в битах из набора шифров PAKE.
-- [`crypto\psa_pake_cs_get_family`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1467) — Получить семейство PAKE из набора шифров PAKE.
-- [`crypto\psa_pake_cs_get_hash`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1468) — Получить хеш-алгоритм из набора шифров PAKE.
-- [`crypto\psa_pake_cs_get_primitive`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1469) — Получить примитив из набора шифров PAKE.
-- [`crypto\psa_pake_cs_set_algorithm`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1470) — Задать алгоритм PAKE набора шифров.
-- [`crypto\psa_pake_cs_set_hash`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1471) — Задать алгоритм хеширования набора шифров PAKE.
-- [`crypto\psa_pake_cs_set_primitive`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1472) — Задать примитив набора шифров PAKE.
-- [`crypto\psa_pake_get_implicit_key`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1473) — Получить неявно подтверждённый общий секрет PAKE.
-- [`crypto\psa_pake_input`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1474) — Передать входные данные для шага обмена ключами с аутентификацией по паролю.
-- [`crypto\psa_pake_operation_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1475)
-- [`crypto\psa_pake_output`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1476) — Получить выходные данные шага обмена ключами с парольной аутентификацией.
-- [`crypto\psa_pake_set_password_key`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1477) — Задать пароль для обмена ключами с аутентификацией по паролю через идентификатор ключа.
-- [`crypto\psa_pake_set_peer`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1478) — Задать идентификатор другой стороны обмена ключами с аутентификацией по паролю.
-- [`crypto\psa_pake_set_role`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1479) — Задать роль приложения при обмене ключами с аутентификацией по паролю.
-- [`crypto\psa_pake_set_user`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1480) — Задать идентификатор пользователя при обмене ключами с аутентификацией по паролю.
-- [`crypto\psa_pake_setup`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1481) — Задать параметры сеанса обмена ключами с аутентификацией по паролю.
+### Хеширование и проверка пароля
+
+Выберите соль и затраты вычисления; сохранённую строковую форму проверяют вместе с записанными в ней параметрами.
+
+- `crypto\apr_crypto_passphrase` — Создать ключ из парольной фразы.
+- `crypto\crypto_pwhash`
+- `crypto\crypto_pwhash_alg_default`
+- `crypto\crypto_pwhash_bytes_max`
+- `crypto\crypto_pwhash_bytes_min`
+- `crypto\crypto_pwhash_memlimit_interactive`
+- `crypto\crypto_pwhash_memlimit_max`
+- `crypto\crypto_pwhash_memlimit_min`
+- `crypto\crypto_pwhash_memlimit_moderate`
+- `crypto\crypto_pwhash_memlimit_sensitive`
+- `crypto\crypto_pwhash_opslimit_interactive`
+- `crypto\crypto_pwhash_opslimit_max`
+- `crypto\crypto_pwhash_opslimit_min`
+- `crypto\crypto_pwhash_opslimit_moderate`
+- `crypto\crypto_pwhash_opslimit_sensitive`
+- `crypto\crypto_pwhash_passwd_max`
+- `crypto\crypto_pwhash_passwd_min`
+- `crypto\crypto_pwhash_primitive`
+- `crypto\crypto_pwhash_saltbytes`
+- `crypto\crypto_pwhash_str`
+- `crypto\crypto_pwhash_str_alg`
+- `crypto\crypto_pwhash_str_needs_rehash`
+- `crypto\crypto_pwhash_str_verify`
+- `crypto\crypto_pwhash_strbytes`
+- `crypto\crypto_pwhash_strprefix`
+
+### Argon2
+
+Вход включает пароль, соль и параметры памяти и вычислений выбранного варианта Argon2.
+
+- `crypto\crypto_argon2`
+- `crypto\crypto_pwhash_alg_argon2i13`
+- `crypto\crypto_pwhash_alg_argon2id13`
+- `crypto\crypto_pwhash_argon2i`
+- `crypto\crypto_pwhash_argon2i_alg_argon2i13`
+- `crypto\crypto_pwhash_argon2i_bytes_max`
+- `crypto\crypto_pwhash_argon2i_bytes_min`
+- `crypto\crypto_pwhash_argon2i_memlimit_interactive`
+- `crypto\crypto_pwhash_argon2i_memlimit_max`
+- `crypto\crypto_pwhash_argon2i_memlimit_min`
+- `crypto\crypto_pwhash_argon2i_memlimit_moderate`
+- `crypto\crypto_pwhash_argon2i_memlimit_sensitive`
+- `crypto\crypto_pwhash_argon2i_opslimit_interactive`
+- `crypto\crypto_pwhash_argon2i_opslimit_max`
+- `crypto\crypto_pwhash_argon2i_opslimit_min`
+- `crypto\crypto_pwhash_argon2i_opslimit_moderate`
+- `crypto\crypto_pwhash_argon2i_opslimit_sensitive`
+- `crypto\crypto_pwhash_argon2i_passwd_max`
+- `crypto\crypto_pwhash_argon2i_passwd_min`
+- `crypto\crypto_pwhash_argon2i_saltbytes`
+- `crypto\crypto_pwhash_argon2i_str`
+- `crypto\crypto_pwhash_argon2i_str_needs_rehash`
+- `crypto\crypto_pwhash_argon2i_str_verify`
+- `crypto\crypto_pwhash_argon2i_strbytes`
+- `crypto\crypto_pwhash_argon2i_strprefix`
+- `crypto\crypto_pwhash_argon2id`
+- `crypto\crypto_pwhash_argon2id_alg_argon2id13`
+- `crypto\crypto_pwhash_argon2id_bytes_max`
+- `crypto\crypto_pwhash_argon2id_bytes_min`
+- `crypto\crypto_pwhash_argon2id_memlimit_interactive`
+- `crypto\crypto_pwhash_argon2id_memlimit_max`
+- `crypto\crypto_pwhash_argon2id_memlimit_min`
+- `crypto\crypto_pwhash_argon2id_memlimit_moderate`
+- `crypto\crypto_pwhash_argon2id_memlimit_sensitive`
+- `crypto\crypto_pwhash_argon2id_opslimit_interactive`
+- `crypto\crypto_pwhash_argon2id_opslimit_max`
+- `crypto\crypto_pwhash_argon2id_opslimit_min`
+- `crypto\crypto_pwhash_argon2id_opslimit_moderate`
+- `crypto\crypto_pwhash_argon2id_opslimit_sensitive`
+- `crypto\crypto_pwhash_argon2id_passwd_max`
+- `crypto\crypto_pwhash_argon2id_passwd_min`
+- `crypto\crypto_pwhash_argon2id_saltbytes`
+- `crypto\crypto_pwhash_argon2id_str`
+- `crypto\crypto_pwhash_argon2id_str_needs_rehash`
+- `crypto\crypto_pwhash_argon2id_str_verify`
+- `crypto\crypto_pwhash_argon2id_strbytes`
+- `crypto\crypto_pwhash_argon2id_strprefix`
+
+### Ключи из готового ключевого материала
+
+Получение дочерних ключей связывает исходный ключ с контекстом, идентификатором или дополнительными данными выбранной KDF.
+
+- `crypto\crypto_kdf_blake2b_bytes_max`
+- `crypto\crypto_kdf_blake2b_bytes_min`
+- `crypto\crypto_kdf_blake2b_contextbytes`
+- `crypto\crypto_kdf_blake2b_derive_from_key`
+- `crypto\crypto_kdf_blake2b_keybytes`
+- `crypto\crypto_kdf_bytes_max`
+- `crypto\crypto_kdf_bytes_min`
+- `crypto\crypto_kdf_contextbytes`
+- `crypto\crypto_kdf_derive_from_key`
+- `crypto\crypto_kdf_keybytes`
+- `crypto\crypto_kdf_keygen`
+- `crypto\crypto_kdf_primitive`
+- `crypto\psa_key_derivation_abort` — Прервать выработку ключа.
+- `crypto\psa_key_derivation_get_capacity` — Получить текущий доступный объём вывода операции выработки ключа.
+- `crypto\psa_key_derivation_input_bytes` — Передать входные данные для выработки или согласования ключа.
+- `crypto\psa_key_derivation_input_integer` — Передать числовое значение для выработки или согласования ключа.
+- `crypto\psa_key_derivation_input_key` — Передать ключ как входные данные для выработки ключа.
+- `crypto\psa_key_derivation_key_agreement`
+- `crypto\psa_key_derivation_operation_init`
+- `crypto\psa_key_derivation_output_bytes` — Получить выходные байты операции выработки ключа.
+- `crypto\psa_key_derivation_output_key` — Получить ключ из текущей операции выработки ключа.
+- `crypto\psa_key_derivation_output_key_custom` — Получить ключ из текущей операции выработки с пользовательскими параметрами создания.
+- `crypto\psa_key_derivation_output_key_ext`
+- `crypto\psa_key_derivation_set_capacity` — Задать максимальный объём вывода операции выработки ключа.
+- `crypto\psa_key_derivation_setup` — Подготовить операцию выработки ключа.
+- `crypto\psa_key_derivation_verify_bytes` — Сравнить результат выработки ключа с ожидаемым значением.
+- `crypto\psa_key_derivation_verify_key` — Сравнить результат выработки ключа с ожидаемым значением в объекте ключа.
+
+### HKDF: извлечение и расширение
+
+Extract получает промежуточный ключ, expand строит выход требуемой длины с заданным info.
+
+- `crypto\crypto_kdf_hkdf_sha256_bytes_max`
+- `crypto\crypto_kdf_hkdf_sha256_bytes_min`
+- `crypto\crypto_kdf_hkdf_sha256_expand`
+- `crypto\crypto_kdf_hkdf_sha256_extract`
+- `crypto\crypto_kdf_hkdf_sha256_extract_final`
+- `crypto\crypto_kdf_hkdf_sha256_extract_init`
+- `crypto\crypto_kdf_hkdf_sha256_extract_update`
+- `crypto\crypto_kdf_hkdf_sha256_keybytes`
+- `crypto\crypto_kdf_hkdf_sha256_keygen`
+- `crypto\crypto_kdf_hkdf_sha256_statebytes`
+- `crypto\crypto_kdf_hkdf_sha512_bytes_max`
+- `crypto\crypto_kdf_hkdf_sha512_bytes_min`
+- `crypto\crypto_kdf_hkdf_sha512_expand`
+- `crypto\crypto_kdf_hkdf_sha512_extract`
+- `crypto\crypto_kdf_hkdf_sha512_extract_final`
+- `crypto\crypto_kdf_hkdf_sha512_extract_init`
+- `crypto\crypto_kdf_hkdf_sha512_extract_update`
+- `crypto\crypto_kdf_hkdf_sha512_keybytes`
+- `crypto\crypto_kdf_hkdf_sha512_keygen`
+- `crypto\crypto_kdf_hkdf_sha512_statebytes`
+- `crypto\crypto_sha512_hkdf`
+- `crypto\crypto_sha512_hkdf_expand`
+- `crypto\mbedtls_hkdf` — Выработать ключ с помощью HKDF — извлечения и расширения на основе HMAC.
+- `crypto\mbedtls_hkdf_expand` — Развернуть `prk` в дополнительные псевдослучайные ключи HKDF.
+- `crypto\mbedtls_hkdf_extract` — Извлечь из ключевого материала `ikm` псевдослучайный ключ `prk` фиксированной длины.
+
+### scrypt
+
+Параметры памяти и числа вычислений определяют стоимость получения ключа из пароля.
+
+- `crypto\crypto_pwhash_scryptsalsa208sha256`
+- `crypto\crypto_pwhash_scryptsalsa208sha256_bytes_max`
+- `crypto\crypto_pwhash_scryptsalsa208sha256_bytes_min`
+- `crypto\crypto_pwhash_scryptsalsa208sha256_ll`
+- `crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_interactive`
+- `crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_max`
+- `crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_min`
+- `crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive`
+- `crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_interactive`
+- `crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_max`
+- `crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_min`
+- `crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive`
+- `crypto\crypto_pwhash_scryptsalsa208sha256_passwd_max`
+- `crypto\crypto_pwhash_scryptsalsa208sha256_passwd_min`
+- `crypto\crypto_pwhash_scryptsalsa208sha256_saltbytes`
+- `crypto\crypto_pwhash_scryptsalsa208sha256_str`
+- `crypto\crypto_pwhash_scryptsalsa208sha256_str_needs_rehash`
+- `crypto\crypto_pwhash_scryptsalsa208sha256_str_verify`
+- `crypto\crypto_pwhash_scryptsalsa208sha256_strbytes`
+- `crypto\crypto_pwhash_scryptsalsa208sha256_strprefix`
+
+### Обмен ключами на основе пароля
+
+Состояние PAKE связывает пароль, роли сторон и очередность входных и выходных сообщений.
+
+- `crypto\mbedtls_ecjpake_check` — Проверить готовность контекста ECJPAKE к работе.
+- `crypto\mbedtls_ecjpake_derive_secret` — Вычислить общий секрет, соответствующий TLS Pre-Master Secret.
+- `crypto\mbedtls_ecjpake_free` — Очистить контекст ECJPAKE и освободить вложенные структуры данных.
+- `crypto\mbedtls_ecjpake_init` — Инициализировать контекст ECJPAKE.
+- `crypto\mbedtls_ecjpake_read_round_one` — Прочитать и обработать сообщение первого раунда; для TLS — содержимое расширения `ClientHello` или `ServerHello` без байтов типа и длины.
+- `crypto\mbedtls_ecjpake_read_round_two` — Прочитать и обработать сообщение второго раунда; для TLS — содержимое `ClientKeyExchange` или `ServerKeyExchange`.
+- `crypto\mbedtls_ecjpake_self_test`
+- `crypto\mbedtls_ecjpake_set_point_format` — Задать формат точки для последующего чтения и записи.
+- `crypto\mbedtls_ecjpake_setup` — Подготовить контекст ECJPAKE к работе.
+- `crypto\mbedtls_ecjpake_write_round_one` — Сформировать сообщение первого раунда: содержимое расширения TLS Client/ServerHello без типа и длины расширения.
+- `crypto\mbedtls_ecjpake_write_round_two` — Сформировать сообщение второго раунда: содержимое TLS Client/ServerKeyExchange.
+- `crypto\mbedtls_ecjpake_write_shared_key` — Записать общий ключевой материал для передачи функции выработки ключа по RFC 8236.
+- `crypto\psa_crypto_driver_pake_get_cipher_suite` — Получить набор шифров из входных данных.
+- `crypto\psa_crypto_driver_pake_get_password` — Получить пароль из входных данных.
+- `crypto\psa_crypto_driver_pake_get_password_len` — Получить длину пароля в байтах из входных данных.
+- `crypto\psa_crypto_driver_pake_get_peer` — Получить идентификатор другой стороны из входных данных.
+- `crypto\psa_crypto_driver_pake_get_peer_len` — Получить длину идентификатора другой стороны в байтах.
+- `crypto\psa_crypto_driver_pake_get_user` — Получить идентификатор пользователя из входных данных.
+- `crypto\psa_crypto_driver_pake_get_user_len` — Получить длину идентификатора пользователя в байтах.
+- `crypto\psa_pake_abort` — Прервать операцию PAKE.
+- `crypto\psa_pake_cipher_suite_init`
+- `crypto\psa_pake_cs_get_algorithm` — Получить алгоритм PAKE из набора шифров PAKE.
+- `crypto\psa_pake_cs_get_bits` — Получить размер примитива в битах из набора шифров PAKE.
+- `crypto\psa_pake_cs_get_family` — Получить семейство PAKE из набора шифров PAKE.
+- `crypto\psa_pake_cs_get_hash` — Получить хеш-алгоритм из набора шифров PAKE.
+- `crypto\psa_pake_cs_get_primitive` — Получить примитив из набора шифров PAKE.
+- `crypto\psa_pake_cs_set_algorithm` — Задать алгоритм PAKE набора шифров.
+- `crypto\psa_pake_cs_set_hash` — Задать алгоритм хеширования набора шифров PAKE.
+- `crypto\psa_pake_cs_set_primitive` — Задать примитив набора шифров PAKE.
+- `crypto\psa_pake_get_implicit_key` — Получить неявно подтверждённый общий секрет PAKE.
+- `crypto\psa_pake_input` — Передать входные данные для шага обмена ключами с аутентификацией по паролю.
+- `crypto\psa_pake_operation_init`
+- `crypto\psa_pake_output` — Получить выходные данные шага обмена ключами с парольной аутентификацией.
+- `crypto\psa_pake_set_password_key` — Задать пароль для обмена ключами с аутентификацией по паролю через идентификатор ключа.
+- `crypto\psa_pake_set_peer` — Задать идентификатор другой стороны обмена ключами с аутентификацией по паролю.
+- `crypto\psa_pake_set_role` — Задать роль приложения при обмене ключами с аутентификацией по паролю.
+- `crypto\psa_pake_set_user` — Задать идентификатор пользователя при обмене ключами с аутентификацией по паролю.
+- `crypto\psa_pake_setup` — Задать параметры сеанса обмена ключами с аутентификацией по паролю.
+
+### PKCS и PBKDF2
+
+Эти семейства получают ключевой материал по параметрам соответствующего формата и функции получения ключа.
+
+- `crypto\mbedtls_oid_get_pkcs12_pbe_alg` — Получить `md_type` и `cipher_type` по OID алгоритма PKCS#12 PBE.
+- `crypto\mbedtls_pkcs12_derivation` — Получить по PKCS#12 псевдослучайные биты заданного назначения из пароля и соли.
+- `crypto\mbedtls_pkcs12_pbe`
+- `crypto\mbedtls_pkcs12_pbe_ext` — Зашифровать или расшифровать данные по паролю с помощью PKCS12 PBE на основе шифра и `mbedtls_md`.
+- `crypto\mbedtls_pkcs5_pbes2`
+- `crypto\mbedtls_pkcs5_pbes2_ext` — Выполнить PBES2 по PKCS#5.
+- `crypto\mbedtls_pkcs5_pbkdf2_hmac`
+- `crypto\mbedtls_pkcs5_pbkdf2_hmac_ext` — Выполнить PBKDF2 по PKCS#5 с HMAC без отдельного контекста HMAC.
+- `crypto\mbedtls_pkcs5_self_test`
 
 [Все группы операторов](../operators.ru.md) · [Криптография](crypto.ru.md)

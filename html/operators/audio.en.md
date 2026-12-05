@@ -6,12 +6,14 @@ Audio — the cute_sound, dr_flac, dr_mp3, dr_wav, jo_mp1, miniaudio, minimp3, S
 
 Group: `audio`.
 
-| Library | Help | Adapters | Catalog |
+A PCM frame contains one sample per channel. Sample format, channel count and sample rate define the audio representation; format conversion, resampling and mixing perform distinct tasks.
+
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| dr_wav | [Help](../../docs/core_catalog/bindings/media_dr_wav.help.lmx) | [Adapters](../../docs/core_catalog/bindings/media_dr_wav.lm3) | [Catalog](../../docs/core_catalog/catalog/media_dr_wav.lmx) |
-| jo_mp1 | [Help](../../docs/core_catalog/bindings/media_jo_mp1.help.lmx) | [Adapters](../../docs/core_catalog/bindings/media_jo_mp1.lm3) | [Catalog](../../docs/core_catalog/catalog/media_jo_mp1.lmx) |
-| miniaudio | [Help](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Adapters](../../docs/core_catalog/bindings/media_miniaudio.lm3) | [Catalog](../../docs/core_catalog/catalog/media_miniaudio.lmx) |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| dr_wav | [Help](../../docs/core_catalog/bindings/media_dr_wav.help.lmx) | [Adapters](../../docs/core_catalog/bindings/media_dr_wav.lm3) | Read and write WAV audio and convert packed sample bytes independently of host byte order. |
+| jo_mp1 | [Help](../../docs/core_catalog/bindings/media_jo_mp1.help.lmx) | [Adapters](../../docs/core_catalog/bindings/media_jo_mp1.lm3) | MPEG Layer I audio decoding. |
+| miniaudio | [Help](../../docs/core_catalog/bindings/media_miniaudio.help.lmx) | [Adapters](../../docs/core_catalog/bindings/media_miniaudio.lm3) | Create audio devices and process PCM with explicit ownership; scalar gain conversion needs no audio device. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 ## Related groups
 
@@ -22,11 +24,11 @@ Group: `audio`.
 
 | Section | Operations |
 | --- | ---: |
-| [Devices and streams](audio--devices.en.md) | 90 |
+| [Devices and streams](audio--devices.en.md) | 89 |
 | [Audio engine and processing graph](audio--engine.en.md) | 83 |
 | [Files, containers and seeking](audio--files.en.md) | 61 |
 | [Reading and decoding](audio--decoding.en.md) | 143 |
-| [Buffers and data sources](audio--buffers.en.md) | 145 |
+| [Buffers and data sources](audio--buffers.en.md) | 146 |
 | [Sample formats and channels](audio--conversion.en.md) | 91 |
 | [Filters and effects](audio--filters.en.md) | 159 |
 | [Synthesis and instruments](audio--synthesis.en.md) | 78 |
@@ -43,35 +45,37 @@ Group: `audio`.
 <a id="purpose-encoding"></a>
 ## Writing and encoding
 
-- [`audio\drwav_init_file_write`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L222)
-- [`audio\drwav_init_file_write_sequential`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L225)
-- [`audio\drwav_init_file_write_sequential_pcm_frames`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L226)
-- [`audio\drwav_init_file_write_sequential_pcm_frames_w`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L227)
-- [`audio\drwav_init_file_write_sequential_w`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L228)
-- [`audio\drwav_init_file_write_w`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L229)
-- [`audio\drwav_init_memory_write`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L234)
-- [`audio\drwav_init_memory_write_sequential`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L236)
-- [`audio\drwav_init_memory_write_sequential_pcm_frames`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L237)
-- [`audio\drwav_init_write`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L239)
-- [`audio\drwav_init_write_sequential`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L241)
-- [`audio\drwav_init_write_sequential_pcm_frames`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L242)
-- [`audio\drwav_init_write_with_metadata`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L243)
-- [`audio\drwav_target_write_size_bytes`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L308)
-- [`audio\drwav_write_pcm_frames`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L319)
-- [`audio\drwav_write_pcm_frames_be`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L320)
-- [`audio\drwav_write_pcm_frames_le`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L321)
-- [`audio\drwav_write_raw`](../../docs/core_catalog/catalog/media_dr_wav.lmx#L323)
-- [`audio\jo_read_mp1`](../../docs/core_catalog/catalog/media_jo_mp1.lmx#L43)
-- [`audio\ma_encoder_config_init`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2540)
-- [`audio\ma_encoder_init`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2541)
-- [`audio\ma_encoder_init_file`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2543)
-- [`audio\ma_encoder_init_file_w`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2544)
-- [`audio\ma_encoder_init_vfs`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2546)
-- [`audio\ma_encoder_init_vfs_w`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2547)
-- [`audio\ma_encoder_uninit`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2550)
-- [`audio\ma_encoder_write_pcm_frames`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2552)
-- [`audio\ma_resource_manager_register_encoded_data`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3615)
-- [`audio\ma_resource_manager_register_encoded_data_w`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3617)
+An encoder accepts PCM in the agreed format and writes a stream or container. Closing the object at the end of recording allows container metadata to be finalized.
+
+- `audio\drwav_init_file_write`
+- `audio\drwav_init_file_write_sequential`
+- `audio\drwav_init_file_write_sequential_pcm_frames`
+- `audio\drwav_init_file_write_sequential_pcm_frames_w`
+- `audio\drwav_init_file_write_sequential_w`
+- `audio\drwav_init_file_write_w`
+- `audio\drwav_init_memory_write`
+- `audio\drwav_init_memory_write_sequential`
+- `audio\drwav_init_memory_write_sequential_pcm_frames`
+- `audio\drwav_init_write`
+- `audio\drwav_init_write_sequential`
+- `audio\drwav_init_write_sequential_pcm_frames`
+- `audio\drwav_init_write_with_metadata`
+- `audio\drwav_target_write_size_bytes`
+- `audio\drwav_write_pcm_frames`
+- `audio\drwav_write_pcm_frames_be`
+- `audio\drwav_write_pcm_frames_le`
+- `audio\drwav_write_raw`
+- `audio\jo_read_mp1`
+- `audio\ma_encoder_config_init`
+- `audio\ma_encoder_init`
+- `audio\ma_encoder_init_file`
+- `audio\ma_encoder_init_file_w`
+- `audio\ma_encoder_init_vfs`
+- `audio\ma_encoder_init_vfs_w`
+- `audio\ma_encoder_uninit`
+- `audio\ma_encoder_write_pcm_frames`
+- `audio\ma_resource_manager_register_encoded_data`
+- `audio\ma_resource_manager_register_encoded_data_w`
 
 <a id="example-capi_dd7db9a5c2d6654c"></a>
 ### Example: `audio\jo_read_mp1`
@@ -103,83 +107,86 @@ The prepared request contains these native arguments:
 
 The example check expects: `0`.
 
-[Example and result check](../../docs/core_catalog/bindings/media_jo_mp1.help.lmx)
+[LMX example](../../docs/core_catalog/bindings/media_jo_mp1.help.lmx#L64) · [LMX test](../../docs/core_catalog/bindings/media_jo_mp1.help.lmx#L86)
+
 
 <a id="purpose-resampling"></a>
 ## Resampling
 
-- [`audio\ma_linear_resampler_config_init`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2867)
-- [`audio\ma_linear_resampler_get_expected_output_frame_count`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2868)
-- [`audio\ma_linear_resampler_get_heap_size`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2870)
-- [`audio\ma_linear_resampler_get_input_latency`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2871)
-- [`audio\ma_linear_resampler_get_output_latency`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2872)
-- [`audio\ma_linear_resampler_get_required_input_frame_count`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2873)
-- [`audio\ma_linear_resampler_init`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2874)
-- [`audio\ma_linear_resampler_init_preallocated`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2875)
-- [`audio\ma_linear_resampler_process_pcm_frames`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2879)
-- [`audio\ma_linear_resampler_reset`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2886)
-- [`audio\ma_linear_resampler_set_rate`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2887)
-- [`audio\ma_linear_resampler_set_rate_ratio`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2889)
-- [`audio\ma_linear_resampler_uninit`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2890)
-- [`audio\ma_resampler_config_init`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3457)
-- [`audio\ma_resampler_get_expected_output_frame_count`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3459)
-- [`audio\ma_resampler_get_heap_size`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3460)
-- [`audio\ma_resampler_get_input_latency`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3461)
-- [`audio\ma_resampler_get_output_latency`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3462)
-- [`audio\ma_resampler_get_required_input_frame_count`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3463)
-- [`audio\ma_resampler_init`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3465)
-- [`audio\ma_resampler_init_preallocated`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3466)
-- [`audio\ma_resampler_process_pcm_frames`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3467)
-- [`audio\ma_resampler_reset`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3468)
-- [`audio\ma_resampler_set_rate`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3469)
-- [`audio\ma_resampler_set_rate_ratio`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3470)
-- [`audio\ma_resampler_uninit`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L3471)
+Output-frame count depends on the rate ratio and converter state. Send successive blocks to the same object and use its reported input and output counts.
+
+- `audio\ma_linear_resampler_config_init`
+- `audio\ma_linear_resampler_get_expected_output_frame_count`
+- `audio\ma_linear_resampler_get_heap_size`
+- `audio\ma_linear_resampler_get_input_latency`
+- `audio\ma_linear_resampler_get_output_latency`
+- `audio\ma_linear_resampler_get_required_input_frame_count`
+- `audio\ma_linear_resampler_init`
+- `audio\ma_linear_resampler_init_preallocated`
+- `audio\ma_linear_resampler_process_pcm_frames`
+- `audio\ma_linear_resampler_reset`
+- `audio\ma_linear_resampler_set_rate`
+- `audio\ma_linear_resampler_set_rate_ratio`
+- `audio\ma_linear_resampler_uninit`
+- `audio\ma_resampler_config_init`
+- `audio\ma_resampler_get_expected_output_frame_count`
+- `audio\ma_resampler_get_heap_size`
+- `audio\ma_resampler_get_input_latency`
+- `audio\ma_resampler_get_output_latency`
+- `audio\ma_resampler_get_required_input_frame_count`
+- `audio\ma_resampler_init`
+- `audio\ma_resampler_init_preallocated`
+- `audio\ma_resampler_process_pcm_frames`
+- `audio\ma_resampler_reset`
+- `audio\ma_resampler_set_rate`
+- `audio\ma_resampler_set_rate_ratio`
+- `audio\ma_resampler_uninit`
 
 <a id="purpose-mixing"></a>
 ## Mixing and sample processing
 
-- [`audio\SDL_MixAudio`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5622)
-- [`audio\SDL_SetAudioPostmixCallback`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5888) — Set a callback that fires when data is about to be fed to an audio device.
-- [`audio\ma_apply_volume_factor_f32`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L871)
-- [`audio\ma_apply_volume_factor_pcm_frames`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L872)
-- [`audio\ma_apply_volume_factor_pcm_frames_f32`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L873)
-- [`audio\ma_apply_volume_factor_pcm_frames_s16`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L874)
-- [`audio\ma_apply_volume_factor_pcm_frames_s24`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L875)
-- [`audio\ma_apply_volume_factor_pcm_frames_s32`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L876)
-- [`audio\ma_apply_volume_factor_pcm_frames_u8`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L877)
-- [`audio\ma_apply_volume_factor_s16`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L878)
-- [`audio\ma_apply_volume_factor_s24`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L879)
-- [`audio\ma_apply_volume_factor_s32`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L880)
-- [`audio\ma_apply_volume_factor_u8`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L881)
-- [`audio\ma_blend_f32`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1229)
-- [`audio\ma_clip_pcm_frames`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1334)
-- [`audio\ma_clip_samples_f32`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1338)
-- [`audio\ma_clip_samples_s16`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1339)
-- [`audio\ma_clip_samples_s24`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1340)
-- [`audio\ma_clip_samples_s32`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1341)
-- [`audio\ma_clip_samples_u8`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1342)
-- [`audio\ma_copy_and_apply_volume_and_clip_pcm_frames`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1479)
-- [`audio\ma_copy_and_apply_volume_and_clip_samples_f32`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1480)
-- [`audio\ma_copy_and_apply_volume_and_clip_samples_s16`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1481)
-- [`audio\ma_copy_and_apply_volume_and_clip_samples_s24`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1482)
-- [`audio\ma_copy_and_apply_volume_and_clip_samples_s32`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1483)
-- [`audio\ma_copy_and_apply_volume_and_clip_samples_u8`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1484)
-- [`audio\ma_copy_and_apply_volume_factor_f32`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1485)
-- [`audio\ma_copy_and_apply_volume_factor_pcm_frames`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1486)
-- [`audio\ma_copy_and_apply_volume_factor_pcm_frames_f32`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1487)
-- [`audio\ma_copy_and_apply_volume_factor_pcm_frames_s16`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1488)
-- [`audio\ma_copy_and_apply_volume_factor_pcm_frames_s24`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1489)
-- [`audio\ma_copy_and_apply_volume_factor_pcm_frames_s32`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1490)
-- [`audio\ma_copy_and_apply_volume_factor_pcm_frames_u8`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1491)
-- [`audio\ma_copy_and_apply_volume_factor_per_channel_f32`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1492)
-- [`audio\ma_copy_and_apply_volume_factor_s16`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1493)
-- [`audio\ma_copy_and_apply_volume_factor_s24`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1494)
-- [`audio\ma_copy_and_apply_volume_factor_s32`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1495)
-- [`audio\ma_copy_and_apply_volume_factor_u8`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1496)
-- [`audio\ma_copy_pcm_frames`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L1498)
-- [`audio\ma_mix_pcm_frames_f32`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L2977)
-- [`audio\ma_volume_db_to_linear`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L4056)
-- [`audio\ma_volume_linear_to_db`](../../docs/core_catalog/catalog/media_miniaudio.lmx#L4057)
+- `audio\SDL_MixAudio`
+- `audio\SDL_SetAudioPostmixCallback` — Set a callback that fires when data is about to be fed to an audio device.
+- `audio\ma_apply_volume_factor_f32`
+- `audio\ma_apply_volume_factor_pcm_frames`
+- `audio\ma_apply_volume_factor_pcm_frames_f32`
+- `audio\ma_apply_volume_factor_pcm_frames_s16`
+- `audio\ma_apply_volume_factor_pcm_frames_s24`
+- `audio\ma_apply_volume_factor_pcm_frames_s32`
+- `audio\ma_apply_volume_factor_pcm_frames_u8`
+- `audio\ma_apply_volume_factor_s16`
+- `audio\ma_apply_volume_factor_s24`
+- `audio\ma_apply_volume_factor_s32`
+- `audio\ma_apply_volume_factor_u8`
+- `audio\ma_blend_f32`
+- `audio\ma_clip_pcm_frames`
+- `audio\ma_clip_samples_f32`
+- `audio\ma_clip_samples_s16`
+- `audio\ma_clip_samples_s24`
+- `audio\ma_clip_samples_s32`
+- `audio\ma_clip_samples_u8`
+- `audio\ma_copy_and_apply_volume_and_clip_pcm_frames`
+- `audio\ma_copy_and_apply_volume_and_clip_samples_f32`
+- `audio\ma_copy_and_apply_volume_and_clip_samples_s16`
+- `audio\ma_copy_and_apply_volume_and_clip_samples_s24`
+- `audio\ma_copy_and_apply_volume_and_clip_samples_s32`
+- `audio\ma_copy_and_apply_volume_and_clip_samples_u8`
+- `audio\ma_copy_and_apply_volume_factor_f32`
+- `audio\ma_copy_and_apply_volume_factor_pcm_frames`
+- `audio\ma_copy_and_apply_volume_factor_pcm_frames_f32`
+- `audio\ma_copy_and_apply_volume_factor_pcm_frames_s16`
+- `audio\ma_copy_and_apply_volume_factor_pcm_frames_s24`
+- `audio\ma_copy_and_apply_volume_factor_pcm_frames_s32`
+- `audio\ma_copy_and_apply_volume_factor_pcm_frames_u8`
+- `audio\ma_copy_and_apply_volume_factor_per_channel_f32`
+- `audio\ma_copy_and_apply_volume_factor_s16`
+- `audio\ma_copy_and_apply_volume_factor_s24`
+- `audio\ma_copy_and_apply_volume_factor_s32`
+- `audio\ma_copy_and_apply_volume_factor_u8`
+- `audio\ma_copy_pcm_frames`
+- `audio\ma_mix_pcm_frames_f32`
+- `audio\ma_volume_db_to_linear`
+- `audio\ma_volume_linear_to_db`
 
 <a id="example-capi_9a2f8cee60c4d8f0"></a>
 ### Example: `audio\ma_volume_db_to_linear`
@@ -206,6 +213,7 @@ The prepared request contains these native arguments:
 
 The example check expects: `1.0`.
 
-[Example and result check](../../docs/core_catalog/bindings/media_miniaudio.help.lmx)
+[LMX example](../../docs/core_catalog/bindings/media_miniaudio.help.lmx#L48) · [LMX test](../../docs/core_catalog/bindings/media_miniaudio.help.lmx#L65)
+
 
 [All operator groups](../operators.en.md)

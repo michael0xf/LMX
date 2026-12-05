@@ -1,9 +1,8 @@
 # LMX library help format, version 1
 
-The form uses existing LMX declarations, ordinary Structures, arrays, `::`
-signatures and DATA/CODE methods. It adds no receiver, primitive type, parser
-mode or execution convention. Reading the help as a graph does not execute its
-examples.
+The form uses ordinary LMX structures, arrays, `::` signatures and DATA/CODE
+methods. Reading the help as a graph preserves its example and test bodies as
+data.
 
 ## Identity and links
 
@@ -13,13 +12,15 @@ characters outside `A–Z`, `a–z`, `0–9` and `_` replaced by `_`. The filena
 
 Ready root fields include `int: formatVersion 1` and string fields `language`,
 `component`, `revision`, `adapterFile`, `catalogFile`, `plansFile` and
-`signaturesFile`. All file links are relative to the topic file. Versions and
+`signaturesFile`. `language` identifies the language of the original `Brief`
+and the other prose sections. All file links are relative to the topic file. Versions and
 licenses come from the retained source manifest, rather than being inferred
 from current upstream releases.
 
 `bindings/_help_index.lmx` contains `C99LibraryHelpIndex` with the component
 count and one ready entry per component. Each entry stores component, title,
 file and root key. It is navigation data, not an automatic loader or a runner.
+Its titles use the original `Brief` language.
 
 ## Brief and fixture
 
@@ -27,6 +28,52 @@ file and root key. It is navigation data, not an automatic loader or a runner.
 and `resultModel` preserve the catalog description; `adapterResult` is the
 actual exposed result type. A direct facade's real DATA header takes precedence
 when its declaration is more precise than generic scanner metadata.
+
+### Brief translations
+
+`BriefTranslations` immediately follows `Brief`. Each child is a language tag,
+such as `ru`; a tag containing a hyphen is written as an exact LMX identifier,
+such as `` `pt-BR` ``. Tags contain 2–8 letters followed by optional hyphenated
+subtags of 1–8 letters or digits. Tags that differ only in case identify the
+same language and cannot appear twice.
+
+```lmx
+Help:
+    []char: language "en"
+    Brief:
+        []char: title "JSON values"
+        []char: summary "Parse, build and serialize JSON."
+        []char: operation "Compare the library version."
+        []char: nativeSymbol "jansson_version_cmp"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Значения JSON"
+            []char: summary "Разбор, создание и сериализация JSON."
+            []char: operation "Сравнение версии библиотеки."
+```
+
+A translation contains `title`, `summary`, `operation` and every `upstreamNoteNN`
+or `resultNote` present in the original. Technical fields such as `nativeSymbol`,
+`cDeclaration`, result types, version, license and native availability remain
+shared in `Brief`. To obtain a localized view, replace its human-readable fields
+with those from the selected translation and retain the shared fields.
+
+The data supports future language selection: compare tags without regard to
+case, try the requested tag, then successively less specific tags (`pt-BR` →
+`pt`), and finally use the original `Brief`. The source reader displays every
+block as written. Existing paths through `Brief` remain valid; the additional
+container is compatible with `formatVersion 1`.
+
+In `help/library_topics.json`, `brief_languages` lists all languages, including
+the original `language`. Each topic has `brief_translations` entries for every
+other listed language. Their source keys are `title`, `brief`, `operation`,
+plus `upstream_notes` and `native_result_note` when present in the original.
+Translations must be complete, nonempty and use the same note order. Add a
+language to this list and supply the corresponding topic entries; generation
+and validation use the declared languages without language-specific branches.
+
+### Fixture
 
 `Requirements` records native-profile restrictions and initialization/lifetime
 conditions. `Fixture.entry` identifies the exact `capi_...` entry.

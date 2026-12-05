@@ -6,315 +6,344 @@
 
 Группа: `image\gpu`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| Sokol | [Справка](../../docs/core_catalog/bindings/graphics_sokol.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_sokol.lm3) | [Каталог](../../docs/core_catalog/catalog/graphics_sokol.lmx) |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Каталог](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| Sokol | [Справка](../../docs/core_catalog/bindings/graphics_sokol.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/graphics_sokol.lm3) | Окно приложения, ввод, графика и загрузка ресурсов. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 <a id="purpose-context"></a>
 ## Устройства, контексты и поверхности
 
-Выбор устройства, создание контекста и связь с окном или поверхностью вывода.
+Устройство определяет графический backend, а контекст и поверхность связывают команды с окном или изображением. Сначала создайте эти объекты, настройте показ кадров и только затем выделяйте зависимые графические ресурсы.
 
-- [`image\gpu\SDL_AcquireGPUSwapchainTexture`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4634) — Получить текстуру для вывода на экран.
-- [`image\gpu\SDL_AddVulkanRenderSemaphores`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4645) — Добавить набор семафоров синхронизации для текущего кадра.
-- [`image\gpu\SDL_ClaimWindowForGPUDevice`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4736) — Закрепить окно и создать для него цепочку показа кадров.
-- [`image\gpu\SDL_CreateGPUDevice`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4792) — Создать контекст GPU.
-- [`image\gpu\SDL_CreateGPUDeviceWithProperties`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4793) — Создать контекст GPU.
-- [`image\gpu\SDL_CreateRenderer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4809) — Создать контекст двумерной отрисовки окна.
-- [`image\gpu\SDL_CreateRendererWithProperties`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4810) — Создать контекст двумерной отрисовки окна с указанными свойствами.
-- [`image\gpu\SDL_CreateWindowAndRenderer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4831) — Создать окно и средство отрисовки по умолчанию.
-- [`image\gpu\SDL_DestroyGPUDevice`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4863) — Уничтожить контекст GPU, созданный SDL_CreateGPUDevice.
-- [`image\gpu\SDL_DestroyRenderer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4871) — Уничтожить контекст отрисовки окна и освободить все связанные текстуры.
-- [`image\gpu\SDL_GPUSupportsProperties`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4960) — Проверить поддержку среды выполнения GPU.
-- [`image\gpu\SDL_GPUSupportsShaderFormats`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4961) — Проверить поддержку среды выполнения GPU.
-- [`image\gpu\SDL_GetGPUDeviceDriver`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5114)
-- [`image\gpu\SDL_GetGPUDeviceProperties`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5115) — Получить свойства устройства GPU.
-- [`image\gpu\SDL_GetGPURendererDevice`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5117)
-- [`image\gpu\SDL_GetGPUSwapchainTextureFormat`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5119) — Получить формат текстуры цепочки показа для окна.
-- [`image\gpu\SDL_GetRenderMetalCommandEncoder`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5290) — Получить кодировщик команд Metal для текущего кадра.
-- [`image\gpu\SDL_GetRenderMetalLayer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5291) — Получить CAMetalLayer, связанный со средством отрисовки Metal.
-- [`image\gpu\SDL_GetRenderWindow`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5299) — Получить окно, связанное со средством отрисовки.
-- [`image\gpu\SDL_GetRenderer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5300) — Получить средство отрисовки, связанное с окном.
-- [`image\gpu\SDL_GetRendererFromTexture`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5301) — Получить средство отрисовки, создавшее SDL_Texture.
-- [`image\gpu\SDL_GetRendererName`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5302) — Получить имя средства отрисовки.
-- [`image\gpu\SDL_GetRendererProperties`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5304) — Получить свойства средства отрисовки.
-- [`image\gpu\SDL_Metal_CreateView`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5618) — Создать NSView/UIView на основе CAMetalLayer и присоединить к указанному окну.
-- [`image\gpu\SDL_Metal_DestroyView`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5619) — Уничтожить объект SDL_MetalView.
-- [`image\gpu\SDL_Metal_GetLayer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5620) — Получить указатель на CAMetalLayer, лежащий в основе указанного представления.
-- [`image\gpu\SDL_ReleaseWindowFromGPUDevice`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5754) — Освободить окно, удалив его swapchain.
-- [`image\gpu\SDL_RenderCoordinatesFromWindow`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5767) — Преобразовать точку из координат окна в координаты отрисовки.
-- [`image\gpu\SDL_RenderCoordinatesToWindow`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5768) — Преобразовать точку из координат отрисовки в координаты окна.
-- [`image\gpu\SDL_SetGPUSwapchainParameters`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5917) — Изменить параметры цепочки показа для закреплённого окна.
-- [`image\gpu\SDL_Vulkan_CreateSurface`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6129) — Создать поверхность отрисовки Vulkan для окна.
-- [`image\gpu\SDL_Vulkan_DestroySurface`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6130) — Уничтожить поверхность отрисовки Vulkan для окна.
-- [`image\gpu\SDL_Vulkan_GetInstanceExtensions`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6131) — Получить расширения экземпляра Vulkan, необходимые для vkCreateInstance.
-- [`image\gpu\SDL_Vulkan_GetPresentationSupport`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6132) — Проверить поддержку показа кадров заданным физическим устройством и семейством очередей.
-- [`image\gpu\SDL_Vulkan_GetVkGetInstanceProcAddr`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6133) — Получить адрес функции vkGetInstanceProcAddr.
-- [`image\gpu\SDL_Vulkan_LoadLibrary`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6134) — Динамически подключить загрузчик Vulkan.
-- [`image\gpu\SDL_Vulkan_UnloadLibrary`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6135) — Выгрузить библиотеку Vulkan, ранее загруженную через `SDL_Vulkan_LoadLibrary()`.
-- [`image\gpu\SDL_WaitAndAcquireGPUSwapchainTexture`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6142) — Заблокировать поток до доступности текстуры цепочки показа и получить эту текстуру.
-- [`image\gpu\SDL_WaitForGPUSwapchain`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6150) — Заблокировать поток до доступности текстуры цепочки показа.
-- [`image\gpu\SDL_WindowSupportsGPUPresentMode`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6159) — Проверить поддержку режима показа кадров окном.
-- [`image\gpu\SDL_WindowSupportsGPUSwapchainComposition`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6160) — Проверить поддержку способа композиции цепочки показа окном.
-- [`image\gpu\eglBindAPI`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6431)
-- [`image\gpu\eglBindTexImage`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6432)
-- [`image\gpu\eglBindWaylandDisplayWL`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6433)
-- [`image\gpu\eglChooseConfig`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6434)
-- [`image\gpu\eglClientSignalSyncEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6435)
-- [`image\gpu\eglClientWaitSync`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6436)
-- [`image\gpu\eglClientWaitSyncKHR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6437)
-- [`image\gpu\eglClientWaitSyncNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6438)
-- [`image\gpu\eglCompositorBindTexWindowEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6439)
-- [`image\gpu\eglCompositorSetContextAttributesEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6440)
-- [`image\gpu\eglCompositorSetContextListEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6441)
-- [`image\gpu\eglCompositorSetSizeEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6442)
-- [`image\gpu\eglCompositorSetWindowAttributesEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6443)
-- [`image\gpu\eglCompositorSetWindowListEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6444)
-- [`image\gpu\eglCompositorSwapPolicyEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6445)
-- [`image\gpu\eglCopyBuffers`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6446)
-- [`image\gpu\eglCreateContext`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6447)
-- [`image\gpu\eglCreateDRMImageMESA`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6448)
-- [`image\gpu\eglCreateFenceSyncNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6449)
-- [`image\gpu\eglCreateImage`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6450)
-- [`image\gpu\eglCreateImageKHR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6451)
-- [`image\gpu\eglCreateNativeClientBufferANDROID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6452)
-- [`image\gpu\eglCreatePbufferFromClientBuffer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6453)
-- [`image\gpu\eglCreatePbufferSurface`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6454)
-- [`image\gpu\eglCreatePixmapSurface`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6455)
-- [`image\gpu\eglCreatePixmapSurfaceHI`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6456)
-- [`image\gpu\eglCreatePlatformPixmapSurface`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6457)
-- [`image\gpu\eglCreatePlatformPixmapSurfaceEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6458)
-- [`image\gpu\eglCreatePlatformWindowSurface`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6459)
-- [`image\gpu\eglCreatePlatformWindowSurfaceEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6460)
-- [`image\gpu\eglCreateStreamAttribKHR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6461)
-- [`image\gpu\eglCreateStreamFromFileDescriptorKHR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6462)
-- [`image\gpu\eglCreateStreamKHR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6463)
-- [`image\gpu\eglCreateStreamProducerSurfaceKHR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6464)
-- [`image\gpu\eglCreateStreamSyncNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6465)
-- [`image\gpu\eglCreateSync`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6466)
-- [`image\gpu\eglCreateSync64KHR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6467)
-- [`image\gpu\eglCreateSyncKHR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6468)
-- [`image\gpu\eglCreateWaylandBufferFromImageWL`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6469)
-- [`image\gpu\eglCreateWindowSurface`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6470)
-- [`image\gpu\eglDebugMessageControlKHR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6471)
-- [`image\gpu\eglDestroyContext`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6472)
-- [`image\gpu\eglDestroyImage`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6473)
-- [`image\gpu\eglDestroyImageKHR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6474)
-- [`image\gpu\eglDestroyStreamKHR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6475)
-- [`image\gpu\eglDestroySurface`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6476)
-- [`image\gpu\eglDestroySync`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6477)
-- [`image\gpu\eglDestroySyncKHR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6478)
-- [`image\gpu\eglDestroySyncNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6479)
-- [`image\gpu\eglDupNativeFenceFDANDROID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6480)
-- [`image\gpu\eglExportDMABUFImageMESA`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6481)
-- [`image\gpu\eglExportDMABUFImageQueryMESA`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6482)
-- [`image\gpu\eglExportDRMImageMESA`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6483)
-- [`image\gpu\eglFenceNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6484)
-- [`image\gpu\eglGetCompositorTimingANDROID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6485)
-- [`image\gpu\eglGetCompositorTimingSupportedANDROID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6486)
-- [`image\gpu\eglGetConfigAttrib`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6487)
-- [`image\gpu\eglGetConfigs`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6488)
-- [`image\gpu\eglGetCurrentContext`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6489)
-- [`image\gpu\eglGetCurrentDisplay`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6490)
-- [`image\gpu\eglGetCurrentSurface`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6491)
-- [`image\gpu\eglGetDisplay`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6492)
-- [`image\gpu\eglGetDisplayDriverConfig`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6493)
-- [`image\gpu\eglGetDisplayDriverName`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6494)
-- [`image\gpu\eglGetError`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6495)
-- [`image\gpu\eglGetFrameTimestampSupportedANDROID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6496)
-- [`image\gpu\eglGetFrameTimestampsANDROID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6497)
-- [`image\gpu\eglGetMscRateANGLE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6498)
-- [`image\gpu\eglGetNativeClientBufferANDROID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6499)
-- [`image\gpu\eglGetNextFrameIdANDROID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6500)
-- [`image\gpu\eglGetOutputLayersEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6501)
-- [`image\gpu\eglGetOutputPortsEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6502)
-- [`image\gpu\eglGetPlatformDisplay`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6503)
-- [`image\gpu\eglGetPlatformDisplayEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6504)
-- [`image\gpu\eglGetProcAddress`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6505)
-- [`image\gpu\eglGetStreamFileDescriptorKHR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6506)
-- [`image\gpu\eglGetSyncAttrib`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6507)
-- [`image\gpu\eglGetSyncAttribKHR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6508)
-- [`image\gpu\eglGetSyncAttribNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6509)
-- [`image\gpu\eglGetSystemTimeFrequencyNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6510)
-- [`image\gpu\eglGetSystemTimeNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6511)
-- [`image\gpu\eglInitialize`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6512)
-- [`image\gpu\eglLabelObjectKHR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6513)
-- [`image\gpu\eglLockSurfaceKHR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6514)
-- [`image\gpu\eglMakeCurrent`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6515)
-- [`image\gpu\eglOutputLayerAttribEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6516)
-- [`image\gpu\eglOutputPortAttribEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6517)
-- [`image\gpu\eglPostSubBufferNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6518)
-- [`image\gpu\eglPresentationTimeANDROID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6519)
-- [`image\gpu\eglQueryAPI`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6520)
-- [`image\gpu\eglQueryContext`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6521)
-- [`image\gpu\eglQueryDebugKHR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6522)
-- [`image\gpu\eglQueryDeviceAttribEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6523)
-- [`image\gpu\eglQueryDeviceBinaryEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6524)
-- [`image\gpu\eglQueryDeviceStringEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6525)
-- [`image\gpu\eglQueryDevicesEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6526)
-- [`image\gpu\eglQueryDisplayAttribEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6527)
-- [`image\gpu\eglQueryDisplayAttribKHR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6528)
-- [`image\gpu\eglQueryDisplayAttribNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6529)
-- [`image\gpu\eglQueryDmaBufFormatsEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6530)
-- [`image\gpu\eglQueryDmaBufModifiersEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6531)
-- [`image\gpu\eglQueryNativeDisplayNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6532)
-- [`image\gpu\eglQueryNativePixmapNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6533)
-- [`image\gpu\eglQueryNativeWindowNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6534)
-- [`image\gpu\eglQueryOutputLayerAttribEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6535)
-- [`image\gpu\eglQueryOutputLayerStringEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6536)
-- [`image\gpu\eglQueryOutputPortAttribEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6537)
-- [`image\gpu\eglQueryOutputPortStringEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6538)
-- [`image\gpu\eglQueryStreamAttribKHR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6539)
-- [`image\gpu\eglQueryStreamConsumerEventNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6540)
-- [`image\gpu\eglQueryStreamKHR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6541)
-- [`image\gpu\eglQueryStreamMetadataNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6542)
-- [`image\gpu\eglQueryStreamTimeKHR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6543)
-- [`image\gpu\eglQueryStreamu64KHR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6544)
-- [`image\gpu\eglQueryString`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6545)
-- [`image\gpu\eglQuerySupportedCompressionRatesEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6546)
-- [`image\gpu\eglQuerySurface`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6547)
-- [`image\gpu\eglQuerySurface64KHR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6548)
-- [`image\gpu\eglQuerySurfacePointerANGLE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6549)
-- [`image\gpu\eglQueryWaylandBufferWL`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6550)
-- [`image\gpu\eglReleaseTexImage`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6551)
-- [`image\gpu\eglReleaseThread`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6552)
-- [`image\gpu\eglResetStreamNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6553)
-- [`image\gpu\eglSetBlobCacheFuncsANDROID`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6554)
-- [`image\gpu\eglSetDamageRegionKHR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6555)
-- [`image\gpu\eglSetStreamAttribKHR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6556)
-- [`image\gpu\eglSetStreamMetadataNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6557)
-- [`image\gpu\eglSignalSyncKHR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6558)
-- [`image\gpu\eglSignalSyncNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6559)
-- [`image\gpu\eglStreamAcquireImageNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6560)
-- [`image\gpu\eglStreamAttribKHR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6561)
-- [`image\gpu\eglStreamConsumerAcquireAttribKHR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6562)
-- [`image\gpu\eglStreamConsumerAcquireKHR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6563)
-- [`image\gpu\eglStreamConsumerGLTextureExternalAttribsNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6564)
-- [`image\gpu\eglStreamConsumerGLTextureExternalKHR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6565)
-- [`image\gpu\eglStreamConsumerOutputEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6566)
-- [`image\gpu\eglStreamConsumerReleaseAttribKHR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6567)
-- [`image\gpu\eglStreamConsumerReleaseKHR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6568)
-- [`image\gpu\eglStreamFlushNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6569)
-- [`image\gpu\eglStreamImageConsumerConnectNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6570)
-- [`image\gpu\eglStreamReleaseImageNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6571)
-- [`image\gpu\eglSurfaceAttrib`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6572)
-- [`image\gpu\eglSwapBuffers`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6573)
-- [`image\gpu\eglSwapBuffersRegion2NOK`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6574)
-- [`image\gpu\eglSwapBuffersRegionNOK`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6575)
-- [`image\gpu\eglSwapBuffersWithDamageEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6576)
-- [`image\gpu\eglSwapBuffersWithDamageKHR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6577)
-- [`image\gpu\eglSwapInterval`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6578)
-- [`image\gpu\eglTerminate`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6579)
-- [`image\gpu\eglUnbindWaylandDisplayWL`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6580)
-- [`image\gpu\eglUnlockSurfaceKHR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6581)
-- [`image\gpu\eglUnsignalSyncEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6582)
-- [`image\gpu\eglWaitClient`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6583)
-- [`image\gpu\eglWaitGL`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6584)
-- [`image\gpu\eglWaitNative`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6585)
-- [`image\gpu\eglWaitSync`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6586)
-- [`image\gpu\eglWaitSyncKHR`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6587)
-- [`image\gpu\glIglooInterfaceSGIX`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7906)
-- [`image\gpu\glWindowPos2d`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9735)
-- [`image\gpu\glWindowPos2dARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9736)
-- [`image\gpu\glWindowPos2dMESA`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9737)
-- [`image\gpu\glWindowPos2dv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9738)
-- [`image\gpu\glWindowPos2dvARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9739)
-- [`image\gpu\glWindowPos2dvMESA`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9740)
-- [`image\gpu\glWindowPos2f`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9741)
-- [`image\gpu\glWindowPos2fARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9742)
-- [`image\gpu\glWindowPos2fMESA`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9743)
-- [`image\gpu\glWindowPos2fv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9744)
-- [`image\gpu\glWindowPos2fvARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9745)
-- [`image\gpu\glWindowPos2fvMESA`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9746)
-- [`image\gpu\glWindowPos2i`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9747)
-- [`image\gpu\glWindowPos2iARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9748)
-- [`image\gpu\glWindowPos2iMESA`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9749)
-- [`image\gpu\glWindowPos2iv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9750)
-- [`image\gpu\glWindowPos2ivARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9751)
-- [`image\gpu\glWindowPos2ivMESA`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9752)
-- [`image\gpu\glWindowPos2s`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9753)
-- [`image\gpu\glWindowPos2sARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9754)
-- [`image\gpu\glWindowPos2sMESA`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9755)
-- [`image\gpu\glWindowPos2sv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9756)
-- [`image\gpu\glWindowPos2svARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9757)
-- [`image\gpu\glWindowPos2svMESA`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9758)
-- [`image\gpu\glWindowPos3d`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9759)
-- [`image\gpu\glWindowPos3dARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9760)
-- [`image\gpu\glWindowPos3dMESA`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9761)
-- [`image\gpu\glWindowPos3dv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9762)
-- [`image\gpu\glWindowPos3dvARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9763)
-- [`image\gpu\glWindowPos3dvMESA`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9764)
-- [`image\gpu\glWindowPos3f`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9765)
-- [`image\gpu\glWindowPos3fARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9766)
-- [`image\gpu\glWindowPos3fMESA`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9767)
-- [`image\gpu\glWindowPos3fv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9768)
-- [`image\gpu\glWindowPos3fvARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9769)
-- [`image\gpu\glWindowPos3fvMESA`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9770)
-- [`image\gpu\glWindowPos3i`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9771)
-- [`image\gpu\glWindowPos3iARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9772)
-- [`image\gpu\glWindowPos3iMESA`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9773)
-- [`image\gpu\glWindowPos3iv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9774)
-- [`image\gpu\glWindowPos3ivARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9775)
-- [`image\gpu\glWindowPos3ivMESA`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9776)
-- [`image\gpu\glWindowPos3s`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9777)
-- [`image\gpu\glWindowPos3sARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9778)
-- [`image\gpu\glWindowPos3sMESA`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9779)
-- [`image\gpu\glWindowPos3sv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9780)
-- [`image\gpu\glWindowPos3svARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9781)
-- [`image\gpu\glWindowPos3svMESA`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9782)
-- [`image\gpu\glWindowPos4dMESA`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9783)
-- [`image\gpu\glWindowPos4dvMESA`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9784)
-- [`image\gpu\glWindowPos4fMESA`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9785)
-- [`image\gpu\glWindowPos4fvMESA`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9786)
-- [`image\gpu\glWindowPos4iMESA`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9787)
-- [`image\gpu\glWindowPos4ivMESA`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9788)
-- [`image\gpu\glWindowPos4sMESA`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9789)
-- [`image\gpu\glWindowPos4svMESA`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9790)
-- [`image\gpu\glWindowRectanglesEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L9791)
-- [`image\gpu\lmx_sokol_compiled_backend`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2050)
-- [`image\gpu\sapp_acquire_swapchain`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2063)
-- [`image\gpu\sapp_android_get_native_activity`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2064)
-- [`image\gpu\sapp_android_get_native_window`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2065)
-- [`image\gpu\sapp_bind_mouse_cursor_image`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2066)
-- [`image\gpu\sapp_cancel_quit`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2067)
-- [`image\gpu\sapp_color_format`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2068)
-- [`image\gpu\sapp_consume_event`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2069)
-- [`image\gpu\sapp_d3d11_get_swap_chain`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2070)
-- [`image\gpu\sapp_depth_format`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2071)
-- [`image\gpu\sapp_dpi_scale`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2072)
-- [`image\gpu\sapp_egl_get_context`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2073)
-- [`image\gpu\sapp_egl_get_display`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2074)
-- [`image\gpu\sapp_frame_count`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2075)
-- [`image\gpu\sapp_frame_duration`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2076)
-- [`image\gpu\sapp_frame_duration_unfiltered`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2077)
-- [`image\gpu\sapp_get_clipboard_string`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2078)
-- [`image\gpu\sapp_get_dropped_file_path`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2079)
-- [`image\gpu\sapp_get_environment`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2080)
-- [`image\gpu\sapp_get_mouse_cursor`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2081)
-- [`image\gpu\sapp_get_num_dropped_files`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2082)
-- [`image\gpu\sapp_gl_get_major_version`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2083)
-- [`image\gpu\sapp_gl_get_minor_version`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2084)
-- [`image\gpu\sapp_gl_is_gles`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2085)
-- [`image\gpu\sapp_height`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2086)
-- [`image\gpu\sapp_heightf`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2087)
-- [`image\gpu\sapp_high_dpi`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2088)
-- [`image\gpu\sapp_html5_ask_leave_site`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2089)
-- [`image\gpu\sapp_html5_fetch_dropped_file`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2090)
-- [`image\gpu\sapp_html5_get_dropped_file_size`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2091)
-- [`image\gpu\sapp_ios_get_window`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2092)
-- [`image\gpu\sapp_is_fullscreen`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2093)
-- [`image\gpu\sapp_isvalid`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2094)
-- [`image\gpu\sapp_keyboard_shown`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2095)
-- [`image\gpu\sapp_lock_mouse`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2096)
-- [`image\gpu\sapp_macos_get_window`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2097)
-- [`image\gpu\sapp_mouse_locked`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2098)
-- [`image\gpu\sapp_mouse_shown`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2099)
-- [`image\gpu\sapp_query_desc`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2100)
-- [`image\gpu\sapp_quit`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2101)
-- [`image\gpu\sapp_request_quit`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2102)
-- [`image\gpu\sapp_run`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2103)
-- [`image\gpu\sapp_sample_count`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2104)
-- [`image\gpu\sapp_set_clipboard_string`](../../docs/core_catalog/catalog/graphics_sokol.lmx#L2105)
+Например, для вывода в окно создают графическое устройство, связывают с ним окно и получают изображение swapchain для текущего кадра. После записи команд этот кадр передаётся на показ.
+
+<a id="family-context-lifetime"></a>
+### Создание и освобождение устройства и контекста
+
+- `image\gpu\SDL_CreateGPUDevice` — Создать контекст GPU.
+- `image\gpu\SDL_CreateGPUDeviceWithProperties` — Создать контекст GPU.
+- `image\gpu\SDL_CreateRenderer` — Создать контекст двумерной отрисовки окна.
+- `image\gpu\SDL_CreateRendererWithProperties` — Создать контекст двумерной отрисовки окна с указанными свойствами.
+- `image\gpu\SDL_CreateWindowAndRenderer` — Создать окно и средство отрисовки по умолчанию.
+- `image\gpu\SDL_DestroyGPUDevice` — Уничтожить контекст GPU, созданный SDL_CreateGPUDevice.
+- `image\gpu\SDL_DestroyRenderer` — Уничтожить контекст отрисовки окна и освободить все связанные текстуры.
+- `image\gpu\SDL_Metal_CreateView` — Создать NSView/UIView на основе CAMetalLayer и присоединить к указанному окну.
+- `image\gpu\SDL_Metal_DestroyView` — Уничтожить объект SDL_MetalView.
+- `image\gpu\SDL_ReleaseWindowFromGPUDevice` — Освободить окно, удалив его swapchain.
+- `image\gpu\SDL_Vulkan_CreateSurface` — Создать поверхность отрисовки Vulkan для окна.
+- `image\gpu\SDL_Vulkan_DestroySurface` — Уничтожить поверхность отрисовки Vulkan для окна.
+- `image\gpu\eglCreateContext`
+- `image\gpu\eglCreateDRMImageMESA`
+- `image\gpu\eglCreateFenceSyncNV`
+- `image\gpu\eglCreateImage`
+- `image\gpu\eglCreateImageKHR`
+- `image\gpu\eglCreateNativeClientBufferANDROID`
+- `image\gpu\eglCreatePbufferFromClientBuffer`
+- `image\gpu\eglCreatePbufferSurface`
+- `image\gpu\eglCreatePixmapSurface`
+- `image\gpu\eglCreatePixmapSurfaceHI`
+- `image\gpu\eglCreatePlatformPixmapSurface`
+- `image\gpu\eglCreatePlatformPixmapSurfaceEXT`
+- `image\gpu\eglCreatePlatformWindowSurface`
+- `image\gpu\eglCreatePlatformWindowSurfaceEXT`
+- `image\gpu\eglCreateStreamAttribKHR`
+- `image\gpu\eglCreateStreamFromFileDescriptorKHR`
+- `image\gpu\eglCreateStreamKHR`
+- `image\gpu\eglCreateStreamProducerSurfaceKHR`
+- `image\gpu\eglCreateStreamSyncNV`
+- `image\gpu\eglCreateSync`
+- `image\gpu\eglCreateSync64KHR`
+- `image\gpu\eglCreateSyncKHR`
+- `image\gpu\eglCreateWaylandBufferFromImageWL`
+- `image\gpu\eglCreateWindowSurface`
+- `image\gpu\eglDestroyContext`
+- `image\gpu\eglDestroyImage`
+- `image\gpu\eglDestroyImageKHR`
+- `image\gpu\eglDestroyStreamKHR`
+- `image\gpu\eglDestroySurface`
+- `image\gpu\eglDestroySync`
+- `image\gpu\eglDestroySyncKHR`
+- `image\gpu\eglDestroySyncNV`
+- `image\gpu\eglInitialize`
+- `image\gpu\eglReleaseTexImage`
+- `image\gpu\eglReleaseThread`
+- `image\gpu\eglStreamConsumerReleaseAttribKHR`
+- `image\gpu\eglStreamConsumerReleaseKHR`
+- `image\gpu\eglStreamReleaseImageNV`
+
+<a id="family-context-present"></a>
+### Поверхности и показ кадра
+
+- `image\gpu\SDL_AcquireGPUSwapchainTexture` — Получить текстуру для вывода на экран.
+- `image\gpu\SDL_ClaimWindowForGPUDevice` — Закрепить окно и создать для него цепочку показа кадров.
+- `image\gpu\SDL_GetGPUSwapchainTextureFormat` — Получить формат текстуры цепочки показа для окна.
+- `image\gpu\SDL_GetRenderWindow` — Получить окно, связанное со средством отрисовки.
+- `image\gpu\SDL_RenderCoordinatesFromWindow` — Преобразовать точку из координат окна в координаты отрисовки.
+- `image\gpu\SDL_RenderCoordinatesToWindow` — Преобразовать точку из координат отрисовки в координаты окна.
+- `image\gpu\SDL_SetGPUSwapchainParameters` — Изменить параметры цепочки показа для закреплённого окна.
+- `image\gpu\SDL_Vulkan_GetPresentationSupport` — Проверить поддержку показа кадров заданным физическим устройством и семейством очередей.
+- `image\gpu\SDL_WaitAndAcquireGPUSwapchainTexture` — Заблокировать поток до доступности текстуры цепочки показа и получить эту текстуру.
+- `image\gpu\SDL_WaitForGPUSwapchain` — Заблокировать поток до доступности текстуры цепочки показа.
+- `image\gpu\SDL_WindowSupportsGPUPresentMode` — Проверить поддержку режима показа кадров окном.
+- `image\gpu\SDL_WindowSupportsGPUSwapchainComposition` — Проверить поддержку способа композиции цепочки показа окном.
+- `image\gpu\eglCompositorBindTexWindowEXT`
+- `image\gpu\eglCompositorSetWindowAttributesEXT`
+- `image\gpu\eglCompositorSetWindowListEXT`
+- `image\gpu\eglCompositorSwapPolicyEXT`
+- `image\gpu\eglGetCurrentSurface`
+- `image\gpu\eglLockSurfaceKHR`
+- `image\gpu\eglPresentationTimeANDROID`
+- `image\gpu\eglQueryNativeWindowNV`
+- `image\gpu\eglQuerySurface`
+- `image\gpu\eglQuerySurface64KHR`
+- `image\gpu\eglQuerySurfacePointerANGLE`
+- `image\gpu\eglSurfaceAttrib`
+- `image\gpu\eglSwapBuffers`
+- `image\gpu\eglSwapBuffersRegion2NOK`
+- `image\gpu\eglSwapBuffersRegionNOK`
+- `image\gpu\eglSwapBuffersWithDamageEXT`
+- `image\gpu\eglSwapBuffersWithDamageKHR`
+- `image\gpu\eglSwapInterval`
+- `image\gpu\eglUnlockSurfaceKHR`
+- `image\gpu\glWindowPos2d`
+- `image\gpu\glWindowPos2dARB`
+- `image\gpu\glWindowPos2dMESA`
+- `image\gpu\glWindowPos2dv`
+- `image\gpu\glWindowPos2dvARB`
+- `image\gpu\glWindowPos2dvMESA`
+- `image\gpu\glWindowPos2f`
+- `image\gpu\glWindowPos2fARB`
+- `image\gpu\glWindowPos2fMESA`
+- `image\gpu\glWindowPos2fv`
+- `image\gpu\glWindowPos2fvARB`
+- `image\gpu\glWindowPos2fvMESA`
+- `image\gpu\glWindowPos2i`
+- `image\gpu\glWindowPos2iARB`
+- `image\gpu\glWindowPos2iMESA`
+- `image\gpu\glWindowPos2iv`
+- `image\gpu\glWindowPos2ivARB`
+- `image\gpu\glWindowPos2ivMESA`
+- `image\gpu\glWindowPos2s`
+- `image\gpu\glWindowPos2sARB`
+- `image\gpu\glWindowPos2sMESA`
+- `image\gpu\glWindowPos2sv`
+- `image\gpu\glWindowPos2svARB`
+- `image\gpu\glWindowPos2svMESA`
+- `image\gpu\glWindowPos3d`
+- `image\gpu\glWindowPos3dARB`
+- `image\gpu\glWindowPos3dMESA`
+- `image\gpu\glWindowPos3dv`
+- `image\gpu\glWindowPos3dvARB`
+- `image\gpu\glWindowPos3dvMESA`
+- `image\gpu\glWindowPos3f`
+- `image\gpu\glWindowPos3fARB`
+- `image\gpu\glWindowPos3fMESA`
+- `image\gpu\glWindowPos3fv`
+- `image\gpu\glWindowPos3fvARB`
+- `image\gpu\glWindowPos3fvMESA`
+- `image\gpu\glWindowPos3i`
+- `image\gpu\glWindowPos3iARB`
+- `image\gpu\glWindowPos3iMESA`
+- `image\gpu\glWindowPos3iv`
+- `image\gpu\glWindowPos3ivARB`
+- `image\gpu\glWindowPos3ivMESA`
+- `image\gpu\glWindowPos3s`
+- `image\gpu\glWindowPos3sARB`
+- `image\gpu\glWindowPos3sMESA`
+- `image\gpu\glWindowPos3sv`
+- `image\gpu\glWindowPos3svARB`
+- `image\gpu\glWindowPos3svMESA`
+- `image\gpu\glWindowPos4dMESA`
+- `image\gpu\glWindowPos4dvMESA`
+- `image\gpu\glWindowPos4fMESA`
+- `image\gpu\glWindowPos4fvMESA`
+- `image\gpu\glWindowPos4iMESA`
+- `image\gpu\glWindowPos4ivMESA`
+- `image\gpu\glWindowPos4sMESA`
+- `image\gpu\glWindowPos4svMESA`
+- `image\gpu\glWindowRectanglesEXT`
+- `image\gpu\sapp_acquire_swapchain`
+- `image\gpu\sapp_android_get_native_window`
+- `image\gpu\sapp_d3d11_get_swap_chain`
+- `image\gpu\sapp_ios_get_window`
+- `image\gpu\sapp_is_fullscreen`
+- `image\gpu\sapp_macos_get_window`
+
+<a id="family-context-binding"></a>
+### Текущий контекст и нативные дескрипторы
+
+- `image\gpu\SDL_AddVulkanRenderSemaphores` — Добавить набор семафоров синхронизации для текущего кадра.
+- `image\gpu\SDL_GetRenderMetalCommandEncoder` — Получить кодировщик команд Metal для текущего кадра.
+- `image\gpu\SDL_GetRenderMetalLayer` — Получить CAMetalLayer, связанный со средством отрисовки Metal.
+- `image\gpu\SDL_Metal_GetLayer` — Получить указатель на CAMetalLayer, лежащий в основе указанного представления.
+- `image\gpu\SDL_Vulkan_GetInstanceExtensions` — Получить расширения экземпляра Vulkan, необходимые для vkCreateInstance.
+- `image\gpu\SDL_Vulkan_GetVkGetInstanceProcAddr` — Получить адрес функции vkGetInstanceProcAddr.
+- `image\gpu\SDL_Vulkan_LoadLibrary` — Динамически подключить загрузчик Vulkan.
+- `image\gpu\SDL_Vulkan_UnloadLibrary` — Выгрузить библиотеку Vulkan, ранее загруженную через `SDL_Vulkan_LoadLibrary()`.
+- `image\gpu\eglBindAPI`
+- `image\gpu\eglBindTexImage`
+- `image\gpu\eglBindWaylandDisplayWL`
+- `image\gpu\eglChooseConfig`
+- `image\gpu\eglClientSignalSyncEXT`
+- `image\gpu\eglClientWaitSync`
+- `image\gpu\eglClientWaitSyncKHR`
+- `image\gpu\eglClientWaitSyncNV`
+- `image\gpu\eglCompositorSetContextAttributesEXT`
+- `image\gpu\eglCompositorSetContextListEXT`
+- `image\gpu\eglCompositorSetSizeEXT`
+- `image\gpu\eglCopyBuffers`
+- `image\gpu\eglDebugMessageControlKHR`
+- `image\gpu\eglDupNativeFenceFDANDROID`
+- `image\gpu\eglExportDMABUFImageMESA`
+- `image\gpu\eglExportDMABUFImageQueryMESA`
+- `image\gpu\eglExportDRMImageMESA`
+- `image\gpu\eglFenceNV`
+- `image\gpu\eglGetCompositorTimingANDROID`
+- `image\gpu\eglGetCompositorTimingSupportedANDROID`
+- `image\gpu\eglGetConfigAttrib`
+- `image\gpu\eglGetConfigs`
+- `image\gpu\eglGetCurrentContext`
+- `image\gpu\eglGetCurrentDisplay`
+- `image\gpu\eglGetDisplay`
+- `image\gpu\eglGetDisplayDriverConfig`
+- `image\gpu\eglGetDisplayDriverName`
+- `image\gpu\eglGetError`
+- `image\gpu\eglGetFrameTimestampSupportedANDROID`
+- `image\gpu\eglGetFrameTimestampsANDROID`
+- `image\gpu\eglGetMscRateANGLE`
+- `image\gpu\eglGetNativeClientBufferANDROID`
+- `image\gpu\eglGetNextFrameIdANDROID`
+- `image\gpu\eglGetOutputLayersEXT`
+- `image\gpu\eglGetOutputPortsEXT`
+- `image\gpu\eglGetPlatformDisplay`
+- `image\gpu\eglGetPlatformDisplayEXT`
+- `image\gpu\eglGetProcAddress`
+- `image\gpu\eglGetStreamFileDescriptorKHR`
+- `image\gpu\eglGetSyncAttrib`
+- `image\gpu\eglGetSyncAttribKHR`
+- `image\gpu\eglGetSyncAttribNV`
+- `image\gpu\eglGetSystemTimeFrequencyNV`
+- `image\gpu\eglGetSystemTimeNV`
+- `image\gpu\eglLabelObjectKHR`
+- `image\gpu\eglMakeCurrent`
+- `image\gpu\eglOutputLayerAttribEXT`
+- `image\gpu\eglOutputPortAttribEXT`
+- `image\gpu\eglPostSubBufferNV`
+- `image\gpu\eglQueryAPI`
+- `image\gpu\eglQueryContext`
+- `image\gpu\eglQueryDebugKHR`
+- `image\gpu\eglQueryDeviceAttribEXT`
+- `image\gpu\eglQueryDeviceBinaryEXT`
+- `image\gpu\eglQueryDeviceStringEXT`
+- `image\gpu\eglQueryDevicesEXT`
+- `image\gpu\eglQueryDisplayAttribEXT`
+- `image\gpu\eglQueryDisplayAttribKHR`
+- `image\gpu\eglQueryDisplayAttribNV`
+- `image\gpu\eglQueryDmaBufFormatsEXT`
+- `image\gpu\eglQueryDmaBufModifiersEXT`
+- `image\gpu\eglQueryNativeDisplayNV`
+- `image\gpu\eglQueryNativePixmapNV`
+- `image\gpu\eglQueryOutputLayerAttribEXT`
+- `image\gpu\eglQueryOutputLayerStringEXT`
+- `image\gpu\eglQueryOutputPortAttribEXT`
+- `image\gpu\eglQueryOutputPortStringEXT`
+- `image\gpu\eglQueryStreamAttribKHR`
+- `image\gpu\eglQueryStreamConsumerEventNV`
+- `image\gpu\eglQueryStreamKHR`
+- `image\gpu\eglQueryStreamMetadataNV`
+- `image\gpu\eglQueryStreamTimeKHR`
+- `image\gpu\eglQueryStreamu64KHR`
+- `image\gpu\eglQueryString`
+- `image\gpu\eglQuerySupportedCompressionRatesEXT`
+- `image\gpu\eglQueryWaylandBufferWL`
+- `image\gpu\eglResetStreamNV`
+- `image\gpu\eglSetBlobCacheFuncsANDROID`
+- `image\gpu\eglSetDamageRegionKHR`
+- `image\gpu\eglSetStreamAttribKHR`
+- `image\gpu\eglSetStreamMetadataNV`
+- `image\gpu\eglSignalSyncKHR`
+- `image\gpu\eglSignalSyncNV`
+- `image\gpu\eglStreamAcquireImageNV`
+- `image\gpu\eglStreamAttribKHR`
+- `image\gpu\eglStreamConsumerAcquireAttribKHR`
+- `image\gpu\eglStreamConsumerAcquireKHR`
+- `image\gpu\eglStreamConsumerGLTextureExternalAttribsNV`
+- `image\gpu\eglStreamConsumerGLTextureExternalKHR`
+- `image\gpu\eglStreamConsumerOutputEXT`
+- `image\gpu\eglStreamFlushNV`
+- `image\gpu\eglStreamImageConsumerConnectNV`
+- `image\gpu\eglTerminate`
+- `image\gpu\eglUnbindWaylandDisplayWL`
+- `image\gpu\eglUnsignalSyncEXT`
+- `image\gpu\eglWaitClient`
+- `image\gpu\eglWaitGL`
+- `image\gpu\eglWaitNative`
+- `image\gpu\eglWaitSync`
+- `image\gpu\eglWaitSyncKHR`
+- `image\gpu\sapp_android_get_native_activity`
+- `image\gpu\sapp_bind_mouse_cursor_image`
+- `image\gpu\sapp_egl_get_context`
+- `image\gpu\sapp_egl_get_display`
+
+<a id="family-context-input"></a>
+### Курсор и ввод
+
+- `image\gpu\sapp_get_clipboard_string`
+- `image\gpu\sapp_get_dropped_file_path`
+- `image\gpu\sapp_get_mouse_cursor`
+- `image\gpu\sapp_get_num_dropped_files`
+- `image\gpu\sapp_html5_fetch_dropped_file`
+- `image\gpu\sapp_html5_get_dropped_file_size`
+- `image\gpu\sapp_keyboard_shown`
+- `image\gpu\sapp_lock_mouse`
+- `image\gpu\sapp_mouse_locked`
+- `image\gpu\sapp_mouse_shown`
+- `image\gpu\sapp_set_clipboard_string`
+
+<a id="family-context-properties"></a>
+### Параметры окна и возможности
+
+- `image\gpu\SDL_GPUSupportsProperties` — Проверить поддержку среды выполнения GPU.
+- `image\gpu\SDL_GPUSupportsShaderFormats` — Проверить поддержку среды выполнения GPU.
+- `image\gpu\SDL_GetGPUDeviceDriver`
+- `image\gpu\SDL_GetGPUDeviceProperties` — Получить свойства устройства GPU.
+- `image\gpu\SDL_GetGPURendererDevice`
+- `image\gpu\SDL_GetRenderer` — Получить средство отрисовки, связанное с окном.
+- `image\gpu\SDL_GetRendererFromTexture` — Получить средство отрисовки, создавшее SDL_Texture.
+- `image\gpu\SDL_GetRendererName` — Получить имя средства отрисовки.
+- `image\gpu\SDL_GetRendererProperties` — Получить свойства средства отрисовки.
+- `image\gpu\sapp_cancel_quit`
+- `image\gpu\sapp_color_format`
+- `image\gpu\sapp_depth_format`
+- `image\gpu\sapp_dpi_scale`
+- `image\gpu\sapp_get_environment`
+- `image\gpu\sapp_gl_get_major_version`
+- `image\gpu\sapp_gl_get_minor_version`
+- `image\gpu\sapp_height`
+- `image\gpu\sapp_heightf`
+- `image\gpu\sapp_high_dpi`
+- `image\gpu\sapp_isvalid`
+- `image\gpu\sapp_query_desc`
+- `image\gpu\sapp_quit`
+- `image\gpu\sapp_request_quit`
+- `image\gpu\sapp_run`
+- `image\gpu\sapp_sample_count`
+
+<a id="family-context-events"></a>
+### События и время кадра
+
+- `image\gpu\sapp_consume_event`
+- `image\gpu\sapp_frame_count`
+- `image\gpu\sapp_frame_duration`
+- `image\gpu\sapp_frame_duration_unfiltered`
+- `image\gpu\sapp_html5_ask_leave_site`
+
+<a id="family-context-environment"></a>
+### Backend и окружение приложения
+
+- `image\gpu\glIglooInterfaceSGIX`
+- `image\gpu\lmx_sokol_compiled_backend`
+- `image\gpu\sapp_gl_is_gles`
 
 [Все группы операторов](../operators.ru.md) · [Графика и GPU](image-gpu.ru.md)

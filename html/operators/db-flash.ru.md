@@ -6,9 +6,9 @@
 
 Группа: `db\flash`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| FlashDB | [Справка](../../docs/core_catalog/bindings/storage_extra_flashdb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3) | [Каталог](../../docs/core_catalog/catalog/storage_extra_flashdb.lmx) |
+| FlashDB | [Справка](../../docs/core_catalog/bindings/storage_extra_flashdb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3) | Встраиваемое хранилище ключ/значение и временных рядов с CRC-защитой сохранённых записей. |
 
 ## Содержание
 
@@ -19,46 +19,52 @@
 <a id="purpose-read"></a>
 ## Поиск и чтение записей
 
-- [`db\flash\fdb_blob_read`](../../docs/core_catalog/catalog/storage_extra_flashdb.lmx#L51)
-- [`db\flash\fdb_kv_get`](../../docs/core_catalog/catalog/storage_extra_flashdb.lmx#L55)
-- [`db\flash\fdb_kv_get_blob`](../../docs/core_catalog/catalog/storage_extra_flashdb.lmx#L56)
-- [`db\flash\fdb_kv_get_obj`](../../docs/core_catalog/catalog/storage_extra_flashdb.lmx#L57)
-- [`db\flash\fdb_kv_iterate`](../../docs/core_catalog/catalog/storage_extra_flashdb.lmx#L58)
-- [`db\flash\fdb_kv_iterator_init`](../../docs/core_catalog/catalog/storage_extra_flashdb.lmx#L59)
-- [`db\flash\fdb_tsl_iter`](../../docs/core_catalog/catalog/storage_extra_flashdb.lmx#L76)
-- [`db\flash\fdb_tsl_iter_by_time`](../../docs/core_catalog/catalog/storage_extra_flashdb.lmx#L77)
-- [`db\flash\fdb_tsl_iter_reverse`](../../docs/core_catalog/catalog/storage_extra_flashdb.lmx#L78)
+FlashDB предоставляет поиск значения по ключу и обход журнала временных записей. Для blob отдельно задают буфер и проверяют фактический размер прочитанных данных.
+
+- `db\flash\fdb_blob_read`
+- `db\flash\fdb_kv_get`
+- `db\flash\fdb_kv_get_blob`
+- `db\flash\fdb_kv_get_obj`
+- `db\flash\fdb_kv_iterate`
+- `db\flash\fdb_kv_iterator_init`
+- `db\flash\fdb_tsl_iter`
+- `db\flash\fdb_tsl_iter_by_time`
+- `db\flash\fdb_tsl_iter_reverse`
 
 <a id="purpose-write"></a>
 ## Запись и удаление
 
-- [`db\flash\fdb_kv_set`](../../docs/core_catalog/catalog/storage_extra_flashdb.lmx#L61)
-- [`db\flash\fdb_kv_set_blob`](../../docs/core_catalog/catalog/storage_extra_flashdb.lmx#L62)
-- [`db\flash\fdb_kv_set_default`](../../docs/core_catalog/catalog/storage_extra_flashdb.lmx#L63)
-- [`db\flash\fdb_tsl_set_status`](../../docs/core_catalog/catalog/storage_extra_flashdb.lmx#L81)
-- [`db\flash\lmx_fdb_set_callbacks`](../../docs/core_catalog/catalog/storage_extra_flashdb.lmx#L84)
+Ключи обновляются значениями или blob. Журнальные записи имеют отдельный статус, который меняют после обработки; доступ к flash выполняют обработчики приложения.
+
+- `db\flash\fdb_kv_set`
+- `db\flash\fdb_kv_set_blob`
+- `db\flash\fdb_kv_set_default`
+- `db\flash\fdb_tsl_set_status`
+- `db\flash\lmx_fdb_set_callbacks`
 
 <a id="purpose-storage"></a>
 ## Открытие и параметры хранилища
 
-- [`db\flash\fdb_blob_make`](../../docs/core_catalog/catalog/storage_extra_flashdb.lmx#L50)
-- [`db\flash\fdb_calc_crc32`](../../docs/core_catalog/catalog/storage_extra_flashdb.lmx#L52)
-- [`db\flash\fdb_kv_del`](../../docs/core_catalog/catalog/storage_extra_flashdb.lmx#L54)
-- [`db\flash\fdb_kv_print`](../../docs/core_catalog/catalog/storage_extra_flashdb.lmx#L60)
-- [`db\flash\fdb_kv_to_blob`](../../docs/core_catalog/catalog/storage_extra_flashdb.lmx#L64)
-- [`db\flash\fdb_kvdb_check`](../../docs/core_catalog/catalog/storage_extra_flashdb.lmx#L65)
-- [`db\flash\fdb_kvdb_control`](../../docs/core_catalog/catalog/storage_extra_flashdb.lmx#L66)
-- [`db\flash\fdb_kvdb_deinit`](../../docs/core_catalog/catalog/storage_extra_flashdb.lmx#L67)
-- [`db\flash\fdb_kvdb_init`](../../docs/core_catalog/catalog/storage_extra_flashdb.lmx#L68)
-- [`db\flash\fdb_tsdb_control`](../../docs/core_catalog/catalog/storage_extra_flashdb.lmx#L69)
-- [`db\flash\fdb_tsdb_deinit`](../../docs/core_catalog/catalog/storage_extra_flashdb.lmx#L70)
-- [`db\flash\fdb_tsdb_init`](../../docs/core_catalog/catalog/storage_extra_flashdb.lmx#L71)
-- [`db\flash\fdb_tsl_append`](../../docs/core_catalog/catalog/storage_extra_flashdb.lmx#L72)
-- [`db\flash\fdb_tsl_append_with_ts`](../../docs/core_catalog/catalog/storage_extra_flashdb.lmx#L73)
-- [`db\flash\fdb_tsl_clean`](../../docs/core_catalog/catalog/storage_extra_flashdb.lmx#L75)
-- [`db\flash\fdb_tsl_max_blob_count`](../../docs/core_catalog/catalog/storage_extra_flashdb.lmx#L79)
-- [`db\flash\fdb_tsl_query_count`](../../docs/core_catalog/catalog/storage_extra_flashdb.lmx#L80)
-- [`db\flash\fdb_tsl_to_blob`](../../docs/core_catalog/catalog/storage_extra_flashdb.lmx#L82)
+KVDB хранит пары ключ–значение, TSDB — записи с временными метками. Каждое хранилище инициализируют с его настройками и завершают соответствующей операцией; CRC обслуживает сохранность записей.
+
+- `db\flash\fdb_blob_make`
+- `db\flash\fdb_calc_crc32`
+- `db\flash\fdb_kv_del`
+- `db\flash\fdb_kv_print`
+- `db\flash\fdb_kv_to_blob`
+- `db\flash\fdb_kvdb_check`
+- `db\flash\fdb_kvdb_control`
+- `db\flash\fdb_kvdb_deinit`
+- `db\flash\fdb_kvdb_init`
+- `db\flash\fdb_tsdb_control`
+- `db\flash\fdb_tsdb_deinit`
+- `db\flash\fdb_tsdb_init`
+- `db\flash\fdb_tsl_append`
+- `db\flash\fdb_tsl_append_with_ts`
+- `db\flash\fdb_tsl_clean`
+- `db\flash\fdb_tsl_max_blob_count`
+- `db\flash\fdb_tsl_query_count`
+- `db\flash\fdb_tsl_to_blob`
 
 <a id="example-capi_53cb14645e095a52"></a>
 ### Пример: `db\flash\fdb_calc_crc32`
@@ -91,6 +97,6 @@ Examples:
 
 В проверке примера ожидается: `3421780262`.
 
-[Пример и проверка результата](../../docs/core_catalog/bindings/storage_extra_flashdb.help.lmx)
+[Пример на LMX](../../docs/core_catalog/bindings/storage_extra_flashdb.help.lmx#L52) · [Тест на LMX](../../docs/core_catalog/bindings/storage_extra_flashdb.help.lmx#L69)
 
 [Все группы операторов](../operators.ru.md)

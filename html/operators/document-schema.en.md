@@ -6,9 +6,9 @@ Data schemas — the libxml2 library.
 
 Group: `document\schema`.
 
-| Library | Help | Adapters | Catalog |
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lmx) | [Adapters](../../docs/core_catalog/bindings/scientific_formats_libxml2.lm3) | [Catalog](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx) |
+| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lmx) | [Adapters](../../docs/core_catalog/bindings/scientific_formats_libxml2.lm3) | XML parsing, creation and editing, XPath queries and document validation. |
 
 ## Contents
 
@@ -20,116 +20,124 @@ Group: `document\schema`.
 <a id="purpose-parsing"></a>
 ## Schema parsing and preparation
 
-- [`document\schema\xmlRelaxNGFreeParserCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1068)
-- [`document\schema\xmlRelaxNGGetParserErrors`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1070)
-- [`document\schema\xmlRelaxNGNewDocParserCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1073)
-- [`document\schema\xmlRelaxNGNewMemParserCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1074)
-- [`document\schema\xmlRelaxNGNewParserCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1075)
-- [`document\schema\xmlRelaxNGParse`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1077)
-- [`document\schema\xmlRelaxNGSetParserErrors`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1078)
-- [`document\schema\xmlRelaxNGSetParserStructuredErrors`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1079)
-- [`document\schema\xmlSchemaFreeParserCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1171)
-- [`document\schema\xmlSchemaGetParserErrors`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1181)
-- [`document\schema\xmlSchemaNewDocParserCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1188)
-- [`document\schema\xmlSchemaNewMemParserCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1190)
-- [`document\schema\xmlSchemaNewParserCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1192)
-- [`document\schema\xmlSchemaParse`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1196)
-- [`document\schema\xmlSchemaSetParserErrors`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1199)
-- [`document\schema\xmlSchemaSetParserStructuredErrors`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1200)
-- [`document\schema\xmlSchemaValidCtxtGetParserCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1208)
-- [`document\schema\xmlSchematronFreeParserCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1230)
-- [`document\schema\xmlSchematronNewDocParserCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1232)
-- [`document\schema\xmlSchematronNewMemParserCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1233)
-- [`document\schema\xmlSchematronNewParserCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1234)
-- [`document\schema\xmlSchematronParse`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1236)
+First parse an XSD, Relax NG or Schematron schema. Use the compiled description to validate documents; release parsing context and schema separately.
+
+- `document\schema\xmlRelaxNGFreeParserCtxt`
+- `document\schema\xmlRelaxNGGetParserErrors`
+- `document\schema\xmlRelaxNGNewDocParserCtxt`
+- `document\schema\xmlRelaxNGNewMemParserCtxt`
+- `document\schema\xmlRelaxNGNewParserCtxt`
+- `document\schema\xmlRelaxNGParse`
+- `document\schema\xmlRelaxNGSetParserErrors`
+- `document\schema\xmlRelaxNGSetParserStructuredErrors`
+- `document\schema\xmlSchemaFreeParserCtxt`
+- `document\schema\xmlSchemaGetParserErrors`
+- `document\schema\xmlSchemaNewDocParserCtxt`
+- `document\schema\xmlSchemaNewMemParserCtxt`
+- `document\schema\xmlSchemaNewParserCtxt`
+- `document\schema\xmlSchemaParse`
+- `document\schema\xmlSchemaSetParserErrors`
+- `document\schema\xmlSchemaSetParserStructuredErrors`
+- `document\schema\xmlSchemaValidCtxtGetParserCtxt`
+- `document\schema\xmlSchematronFreeParserCtxt`
+- `document\schema\xmlSchematronNewDocParserCtxt`
+- `document\schema\xmlSchematronNewMemParserCtxt`
+- `document\schema\xmlSchematronNewParserCtxt`
+- `document\schema\xmlSchematronParse`
 
 <a id="purpose-validation"></a>
 ## Document and value validation
 
-- [`document\schema\xmlRelaxNGFreeValidCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1069)
-- [`document\schema\xmlRelaxNGGetValidErrors`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1071)
-- [`document\schema\xmlRelaxNGNewValidCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1076)
-- [`document\schema\xmlRelaxNGSetValidErrors`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1081)
-- [`document\schema\xmlRelaxNGSetValidStructuredErrors`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1082)
-- [`document\schema\xmlRelaxNGValidCtxtClearErrors`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1083)
-- [`document\schema\xmlRelaxNGValidateDoc`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1084)
-- [`document\schema\xmlRelaxNGValidateFullElement`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1085)
-- [`document\schema\xmlRelaxNGValidatePopElement`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1086)
-- [`document\schema\xmlRelaxNGValidatePushCData`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1087)
-- [`document\schema\xmlRelaxNGValidatePushElement`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1088)
-- [`document\schema\xmlSchemaCheckFacet`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1162)
-- [`document\schema\xmlSchemaFreeFacet`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1170)
-- [`document\schema\xmlSchemaFreeValidCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1173)
-- [`document\schema\xmlSchemaGetFacetValueAsULong`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1180)
-- [`document\schema\xmlSchemaGetValidErrors`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1184)
-- [`document\schema\xmlSchemaIsBuiltInTypeFacet`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1186)
-- [`document\schema\xmlSchemaIsValid`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1187)
-- [`document\schema\xmlSchemaNewFacet`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1189)
-- [`document\schema\xmlSchemaNewValidCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1195)
-- [`document\schema\xmlSchemaSetValidErrors`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1202)
-- [`document\schema\xmlSchemaSetValidOptions`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1203)
-- [`document\schema\xmlSchemaSetValidStructuredErrors`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1204)
-- [`document\schema\xmlSchemaValidCtxtGetOptions`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1207)
-- [`document\schema\xmlSchemaValidateDoc`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1209)
-- [`document\schema\xmlSchemaValidateFacet`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1210)
-- [`document\schema\xmlSchemaValidateFacetWhtsp`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1211)
-- [`document\schema\xmlSchemaValidateFile`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1212)
-- [`document\schema\xmlSchemaValidateLengthFacet`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1213)
-- [`document\schema\xmlSchemaValidateLengthFacetWhtsp`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1214)
-- [`document\schema\xmlSchemaValidateListSimpleTypeFacet`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1215)
-- [`document\schema\xmlSchemaValidateOneElement`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1216)
-- [`document\schema\xmlSchemaValidatePredefinedType`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1217)
-- [`document\schema\xmlSchemaValidateSetFilename`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1218)
-- [`document\schema\xmlSchemaValidateSetLocator`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1219)
-- [`document\schema\xmlSchemaValidateStream`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1220)
-- [`document\schema\xmlSchematronFreeValidCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1231)
-- [`document\schema\xmlSchematronNewValidCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1235)
-- [`document\schema\xmlSchematronSetValidStructuredErrors`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1237)
-- [`document\schema\xmlSchematronValidateDoc`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1238)
+A validation context connects the schema, document and error handlers. Validate an existing tree or an event stream; the result reports whether schema constraints hold.
+
+- `document\schema\xmlRelaxNGFreeValidCtxt`
+- `document\schema\xmlRelaxNGGetValidErrors`
+- `document\schema\xmlRelaxNGNewValidCtxt`
+- `document\schema\xmlRelaxNGSetValidErrors`
+- `document\schema\xmlRelaxNGSetValidStructuredErrors`
+- `document\schema\xmlRelaxNGValidCtxtClearErrors`
+- `document\schema\xmlRelaxNGValidateDoc`
+- `document\schema\xmlRelaxNGValidateFullElement`
+- `document\schema\xmlRelaxNGValidatePopElement`
+- `document\schema\xmlRelaxNGValidatePushCData`
+- `document\schema\xmlRelaxNGValidatePushElement`
+- `document\schema\xmlSchemaCheckFacet`
+- `document\schema\xmlSchemaFreeFacet`
+- `document\schema\xmlSchemaFreeValidCtxt`
+- `document\schema\xmlSchemaGetFacetValueAsULong`
+- `document\schema\xmlSchemaGetValidErrors`
+- `document\schema\xmlSchemaIsBuiltInTypeFacet`
+- `document\schema\xmlSchemaIsValid`
+- `document\schema\xmlSchemaNewFacet`
+- `document\schema\xmlSchemaNewValidCtxt`
+- `document\schema\xmlSchemaSetValidErrors`
+- `document\schema\xmlSchemaSetValidOptions`
+- `document\schema\xmlSchemaSetValidStructuredErrors`
+- `document\schema\xmlSchemaValidCtxtGetOptions`
+- `document\schema\xmlSchemaValidateDoc`
+- `document\schema\xmlSchemaValidateFacet`
+- `document\schema\xmlSchemaValidateFacetWhtsp`
+- `document\schema\xmlSchemaValidateFile`
+- `document\schema\xmlSchemaValidateLengthFacet`
+- `document\schema\xmlSchemaValidateLengthFacetWhtsp`
+- `document\schema\xmlSchemaValidateListSimpleTypeFacet`
+- `document\schema\xmlSchemaValidateOneElement`
+- `document\schema\xmlSchemaValidatePredefinedType`
+- `document\schema\xmlSchemaValidateSetFilename`
+- `document\schema\xmlSchemaValidateSetLocator`
+- `document\schema\xmlSchemaValidateStream`
+- `document\schema\xmlSchematronFreeValidCtxt`
+- `document\schema\xmlSchematronNewValidCtxt`
+- `document\schema\xmlSchematronSetValidStructuredErrors`
+- `document\schema\xmlSchematronValidateDoc`
 
 <a id="purpose-types"></a>
 ## Types and constraints
 
-- [`document\schema\xmlRelaxNGCleanupTypes`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1064)
-- [`document\schema\xmlRelaxNGInitTypes`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1072)
-- [`document\schema\xmlSchemaCleanupTypes`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1163)
-- [`document\schema\xmlSchemaCollapseString`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1164)
-- [`document\schema\xmlSchemaCompareValues`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1165)
-- [`document\schema\xmlSchemaCompareValuesWhtsp`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1166)
-- [`document\schema\xmlSchemaCopyValue`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1167)
-- [`document\schema\xmlSchemaFreeType`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1172)
-- [`document\schema\xmlSchemaFreeValue`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1174)
-- [`document\schema\xmlSchemaGetBuiltInListSimpleTypeItemType`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1176)
-- [`document\schema\xmlSchemaGetBuiltInType`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1177)
-- [`document\schema\xmlSchemaGetCanonValue`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1178)
-- [`document\schema\xmlSchemaGetCanonValueWhtsp`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1179)
-- [`document\schema\xmlSchemaGetPredefinedType`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1182)
-- [`document\schema\xmlSchemaGetValType`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1183)
-- [`document\schema\xmlSchemaInitTypes`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1185)
-- [`document\schema\xmlSchemaNewNOTATIONValue`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1191)
-- [`document\schema\xmlSchemaNewQNameValue`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1193)
-- [`document\schema\xmlSchemaNewStringValue`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1194)
-- [`document\schema\xmlSchemaValPredefTypeNode`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1205)
-- [`document\schema\xmlSchemaValPredefTypeNodeNoNorm`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1206)
-- [`document\schema\xmlSchemaValueAppend`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1224)
-- [`document\schema\xmlSchemaValueGetAsBoolean`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1225)
-- [`document\schema\xmlSchemaValueGetAsString`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1226)
-- [`document\schema\xmlSchemaValueGetNext`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1227)
-- [`document\schema\xmlSchemaWhiteSpaceReplace`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1228)
+XML Schema types define valid lexical forms, ranges and value constraints. Conversion, comparison and whitespace handling follow the selected type's rules.
+
+- `document\schema\xmlRelaxNGCleanupTypes`
+- `document\schema\xmlRelaxNGInitTypes`
+- `document\schema\xmlSchemaCleanupTypes`
+- `document\schema\xmlSchemaCollapseString`
+- `document\schema\xmlSchemaCompareValues`
+- `document\schema\xmlSchemaCompareValuesWhtsp`
+- `document\schema\xmlSchemaCopyValue`
+- `document\schema\xmlSchemaFreeType`
+- `document\schema\xmlSchemaFreeValue`
+- `document\schema\xmlSchemaGetBuiltInListSimpleTypeItemType`
+- `document\schema\xmlSchemaGetBuiltInType`
+- `document\schema\xmlSchemaGetCanonValue`
+- `document\schema\xmlSchemaGetCanonValueWhtsp`
+- `document\schema\xmlSchemaGetPredefinedType`
+- `document\schema\xmlSchemaGetValType`
+- `document\schema\xmlSchemaInitTypes`
+- `document\schema\xmlSchemaNewNOTATIONValue`
+- `document\schema\xmlSchemaNewQNameValue`
+- `document\schema\xmlSchemaNewStringValue`
+- `document\schema\xmlSchemaValPredefTypeNode`
+- `document\schema\xmlSchemaValPredefTypeNodeNoNorm`
+- `document\schema\xmlSchemaValueAppend`
+- `document\schema\xmlSchemaValueGetAsBoolean`
+- `document\schema\xmlSchemaValueGetAsString`
+- `document\schema\xmlSchemaValueGetNext`
+- `document\schema\xmlSchemaWhiteSpaceReplace`
 
 <a id="purpose-resources"></a>
 ## Contexts and diagnostics
 
-- [`document\schema\xmlRelaxNGDump`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1065)
-- [`document\schema\xmlRelaxNGDumpTree`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1066)
-- [`document\schema\xmlRelaxNGFree`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1067)
-- [`document\schema\xmlRelaxNGSetResourceLoader`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1080)
-- [`document\schema\xmlSchemaDump`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1168)
-- [`document\schema\xmlSchemaFree`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1169)
-- [`document\schema\xmlSchemaFreeWildcard`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1175)
-- [`document\schema\xmlSchemaSAXPlug`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1197)
-- [`document\schema\xmlSchemaSAXUnplug`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1198)
-- [`document\schema\xmlSchemaSetResourceLoader`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1201)
-- [`document\schema\xmlSchematronFree`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1229)
+Schemas and validation contexts have their own cleanup operations. A resource loader locates external schema parts; SAX integration connects validation to parser events.
+
+- `document\schema\xmlRelaxNGDump`
+- `document\schema\xmlRelaxNGDumpTree`
+- `document\schema\xmlRelaxNGFree`
+- `document\schema\xmlRelaxNGSetResourceLoader`
+- `document\schema\xmlSchemaDump`
+- `document\schema\xmlSchemaFree`
+- `document\schema\xmlSchemaFreeWildcard`
+- `document\schema\xmlSchemaSAXPlug`
+- `document\schema\xmlSchemaSAXUnplug`
+- `document\schema\xmlSchemaSetResourceLoader`
+- `document\schema\xmlSchematronFree`
 
 [All operator groups](../operators.en.md)

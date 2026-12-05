@@ -6,10 +6,12 @@ Decimal arithmetic — the decNumber and mpdecimal libraries.
 
 Group: `number\decimal`.
 
-| Library | Help | Adapters | Catalog |
+A decimal value stores a coefficient and a power of ten. Its context specifies precision, rounding and error status. Fixed decimal32/64/128 formats and values with configurable precision use distinct operation families.
+
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| decNumber | [Help](../../docs/core_catalog/bindings/base_decnumber.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_decnumber.lm3) | [Catalog](../../docs/core_catalog/catalog/base_decnumber.lmx) |
-| mpdecimal | [Help](../../docs/core_catalog/bindings/base_mpdecimal.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_mpdecimal.lm3) | [Catalog](../../docs/core_catalog/catalog/base_mpdecimal.lmx) |
+| decNumber | [Help](../../docs/core_catalog/bindings/base_decnumber.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_decnumber.lm3) | Decimal arithmetic with explicit precision, rounding and status contexts. |
+| mpdecimal | [Help](../../docs/core_catalog/bindings/base_mpdecimal.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_mpdecimal.lm3) | Arbitrary-precision decimal arithmetic controlled by explicit rounding and status contexts. |
 
 ## Operations by purpose
 
@@ -17,8 +19,8 @@ Group: `number\decimal`.
 | --- | ---: |
 | [Conversion and formatting](number-decimal--conversion.en.md) | 202 |
 | [Comparison and number classification](number-decimal--comparison.en.md) | 127 |
-| [Arithmetic](number-decimal--arithmetic.en.md) | 115 |
-| [Contexts, memory and diagnostics](number-decimal--context.en.md) | 63 |
+| [Arithmetic](number-decimal--arithmetic.en.md) | 114 |
+| [Contexts, memory and diagnostics](number-decimal--context.en.md) | 64 |
 
 ## Contents
 
@@ -30,128 +32,163 @@ Group: `number\decimal`.
 <a id="purpose-bits"></a>
 ## Bit operations and shifts
 
-- [`number\decimal\decDoubleAnd`](../../docs/core_catalog/catalog/base_decnumber.lmx#L129)
-- [`number\decimal\decDoubleOr`](../../docs/core_catalog/catalog/base_decnumber.lmx#L180)
-- [`number\decimal\decDoubleRotate`](../../docs/core_catalog/catalog/base_decnumber.lmx#L187)
-- [`number\decimal\decDoubleShift`](../../docs/core_catalog/catalog/base_decnumber.lmx#L192)
-- [`number\decimal\decDoubleXor`](../../docs/core_catalog/catalog/base_decnumber.lmx#L208)
-- [`number\decimal\decNumberAnd`](../../docs/core_catalog/catalog/base_decnumber.lmx#L212)
-- [`number\decimal\decNumberOr`](../../docs/core_catalog/catalog/base_decnumber.lmx#L256)
-- [`number\decimal\decNumberRotate`](../../docs/core_catalog/catalog/base_decnumber.lmx#L265)
-- [`number\decimal\decNumberShift`](../../docs/core_catalog/catalog/base_decnumber.lmx#L269)
-- [`number\decimal\decNumberXor`](../../docs/core_catalog/catalog/base_decnumber.lmx#L280)
-- [`number\decimal\decQuadAnd`](../../docs/core_catalog/catalog/base_decnumber.lmx#L286)
-- [`number\decimal\decQuadOr`](../../docs/core_catalog/catalog/base_decnumber.lmx#L336)
-- [`number\decimal\decQuadRotate`](../../docs/core_catalog/catalog/base_decnumber.lmx#L343)
-- [`number\decimal\decQuadShift`](../../docs/core_catalog/catalog/base_decnumber.lmx#L348)
-- [`number\decimal\decQuadXor`](../../docs/core_catalog/catalog/base_decnumber.lmx#L363)
-- [`number\decimal\mpd_and`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L69)
-- [`number\decimal\mpd_or`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L195)
-- [`number\decimal\mpd_qand`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L210)
-- [`number\decimal\mpd_qinvert`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L247)
-- [`number\decimal\mpd_qor`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L272)
-- [`number\decimal\mpd_qrotate`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L284)
-- [`number\decimal\mpd_qshift`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L306)
-- [`number\decimal\mpd_qshiftl`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L307)
-- [`number\decimal\mpd_qshiftn`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L308)
-- [`number\decimal\mpd_qshiftr`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L309)
-- [`number\decimal\mpd_qshiftr_inplace`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L310)
-- [`number\decimal\mpd_qxor`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L327)
-- [`number\decimal\mpd_rotate`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L337)
-- [`number\decimal\mpd_shift`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L367)
-- [`number\decimal\mpd_shiftl`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L368)
-- [`number\decimal\mpd_shiftn`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L369)
-- [`number\decimal\mpd_shiftr`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L370)
-- [`number\decimal\mpd_xor`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L400)
+
+<a id="family-decimal64"></a>
+### decimal64 format
+
+- `number\decimal\decDoubleAnd`
+- `number\decimal\decDoubleOr`
+- `number\decimal\decDoubleRotate`
+- `number\decimal\decDoubleShift`
+- `number\decimal\decDoubleXor`
+
+
+<a id="family-precision"></a>
+### Configurable precision
+
+- `number\decimal\decNumberAnd`
+- `number\decimal\decNumberOr`
+- `number\decimal\decNumberRotate`
+- `number\decimal\decNumberShift`
+- `number\decimal\decNumberXor`
+- `number\decimal\mpd_and`
+- `number\decimal\mpd_or`
+- `number\decimal\mpd_qand`
+- `number\decimal\mpd_qinvert`
+- `number\decimal\mpd_qor`
+- `number\decimal\mpd_qrotate`
+- `number\decimal\mpd_qshift`
+- `number\decimal\mpd_qshiftl`
+- `number\decimal\mpd_qshiftn`
+- `number\decimal\mpd_qshiftr`
+- `number\decimal\mpd_qshiftr_inplace`
+- `number\decimal\mpd_qxor`
+- `number\decimal\mpd_rotate`
+- `number\decimal\mpd_shift`
+- `number\decimal\mpd_shiftl`
+- `number\decimal\mpd_shiftn`
+- `number\decimal\mpd_shiftr`
+- `number\decimal\mpd_xor`
+
+
+<a id="family-decimal128"></a>
+### decimal128 format
+
+- `number\decimal\decQuadAnd`
+- `number\decimal\decQuadOr`
+- `number\decimal\decQuadRotate`
+- `number\decimal\decQuadShift`
+- `number\decimal\decQuadXor`
+
 
 <a id="purpose-rounding"></a>
 ## Rounding and precision
 
-- [`number\decimal\decDoubleCanonical`](../../docs/core_catalog/catalog/base_decnumber.lmx#L130)
-- [`number\decimal\decDoubleNextMinus`](../../docs/core_catalog/catalog/base_decnumber.lmx#L177)
-- [`number\decimal\decDoubleNextPlus`](../../docs/core_catalog/catalog/base_decnumber.lmx#L178)
-- [`number\decimal\decDoubleNextToward`](../../docs/core_catalog/catalog/base_decnumber.lmx#L179)
-- [`number\decimal\decDoubleQuantize`](../../docs/core_catalog/catalog/base_decnumber.lmx#L182)
-- [`number\decimal\decDoubleScaleB`](../../docs/core_catalog/catalog/base_decnumber.lmx#L189)
-- [`number\decimal\decNumberNextMinus`](../../docs/core_catalog/catalog/base_decnumber.lmx#L252)
-- [`number\decimal\decNumberNextPlus`](../../docs/core_catalog/catalog/base_decnumber.lmx#L253)
-- [`number\decimal\decNumberNextToward`](../../docs/core_catalog/catalog/base_decnumber.lmx#L254)
-- [`number\decimal\decNumberNormalize`](../../docs/core_catalog/catalog/base_decnumber.lmx#L255)
-- [`number\decimal\decNumberQuantize`](../../docs/core_catalog/catalog/base_decnumber.lmx#L259)
-- [`number\decimal\decNumberRescale`](../../docs/core_catalog/catalog/base_decnumber.lmx#L264)
-- [`number\decimal\decNumberScaleB`](../../docs/core_catalog/catalog/base_decnumber.lmx#L267)
-- [`number\decimal\decNumberTrim`](../../docs/core_catalog/catalog/base_decnumber.lmx#L278)
-- [`number\decimal\decQuadCanonical`](../../docs/core_catalog/catalog/base_decnumber.lmx#L287)
-- [`number\decimal\decQuadNextMinus`](../../docs/core_catalog/catalog/base_decnumber.lmx#L333)
-- [`number\decimal\decQuadNextPlus`](../../docs/core_catalog/catalog/base_decnumber.lmx#L334)
-- [`number\decimal\decQuadNextToward`](../../docs/core_catalog/catalog/base_decnumber.lmx#L335)
-- [`number\decimal\decQuadQuantize`](../../docs/core_catalog/catalog/base_decnumber.lmx#L338)
-- [`number\decimal\decQuadScaleB`](../../docs/core_catalog/catalog/base_decnumber.lmx#L345)
-- [`number\decimal\decimal128Canonical`](../../docs/core_catalog/catalog/base_decnumber.lmx#L386)
-- [`number\decimal\decimal32Canonical`](../../docs/core_catalog/catalog/base_decnumber.lmx#L393)
-- [`number\decimal\decimal64Canonical`](../../docs/core_catalog/catalog/base_decnumber.lmx#L400)
-- [`number\decimal\mpd_canonical`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L76)
-- [`number\decimal\mpd_ceil`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L77)
-- [`number\decimal\mpd_finalize`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L115)
-- [`number\decimal\mpd_floor`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L116)
-- [`number\decimal\mpd_next_minus`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L192)
-- [`number\decimal\mpd_next_plus`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L193)
-- [`number\decimal\mpd_next_toward`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L194)
-- [`number\decimal\mpd_qceil`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L211)
-- [`number\decimal\mpd_qfinalize`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L234)
-- [`number\decimal\mpd_qfloor`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L235)
-- [`number\decimal\mpd_qnext_minus`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L269)
-- [`number\decimal\mpd_qnext_plus`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L270)
-- [`number\decimal\mpd_qnext_toward`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L271)
-- [`number\decimal\mpd_qquantize`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L276)
-- [`number\decimal\mpd_qreduce`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L277)
-- [`number\decimal\mpd_qrescale`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L280)
-- [`number\decimal\mpd_qrescale_fmt`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L281)
-- [`number\decimal\mpd_qscaleb`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L287)
-- [`number\decimal\mpd_qtrunc`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L325)
-- [`number\decimal\mpd_quantize`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L326)
-- [`number\decimal\mpd_rescale`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L334)
-- [`number\decimal\mpd_scaleb`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L341)
-- [`number\decimal\mpd_trunc`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L395)
+
+<a id="family-decimal64-2"></a>
+### decimal64 format
+
+- `number\decimal\decDoubleCanonical`
+- `number\decimal\decDoubleNextMinus`
+- `number\decimal\decDoubleNextPlus`
+- `number\decimal\decDoubleNextToward`
+- `number\decimal\decDoubleQuantize`
+- `number\decimal\decDoubleScaleB`
+- `number\decimal\decimal64Canonical`
+
+
+<a id="family-precision-2"></a>
+### Configurable precision
+
+- `number\decimal\decNumberNextMinus`
+- `number\decimal\decNumberNextPlus`
+- `number\decimal\decNumberNextToward`
+- `number\decimal\decNumberNormalize`
+- `number\decimal\decNumberQuantize`
+- `number\decimal\decNumberRescale`
+- `number\decimal\decNumberScaleB`
+- `number\decimal\decNumberTrim`
+- `number\decimal\mpd_canonical`
+- `number\decimal\mpd_ceil`
+- `number\decimal\mpd_finalize`
+- `number\decimal\mpd_floor`
+- `number\decimal\mpd_next_minus`
+- `number\decimal\mpd_next_plus`
+- `number\decimal\mpd_next_toward`
+- `number\decimal\mpd_qceil`
+- `number\decimal\mpd_qfinalize`
+- `number\decimal\mpd_qfloor`
+- `number\decimal\mpd_qnext_minus`
+- `number\decimal\mpd_qnext_plus`
+- `number\decimal\mpd_qnext_toward`
+- `number\decimal\mpd_qquantize`
+- `number\decimal\mpd_qreduce`
+- `number\decimal\mpd_qrescale`
+- `number\decimal\mpd_qrescale_fmt`
+- `number\decimal\mpd_qscaleb`
+- `number\decimal\mpd_qtrunc`
+- `number\decimal\mpd_quantize`
+- `number\decimal\mpd_rescale`
+- `number\decimal\mpd_scaleb`
+- `number\decimal\mpd_trunc`
+
+
+<a id="family-decimal128-2"></a>
+### decimal128 format
+
+- `number\decimal\decQuadCanonical`
+- `number\decimal\decQuadNextMinus`
+- `number\decimal\decQuadNextPlus`
+- `number\decimal\decQuadNextToward`
+- `number\decimal\decQuadQuantize`
+- `number\decimal\decQuadScaleB`
+- `number\decimal\decimal128Canonical`
+
+
+<a id="family-decimal32"></a>
+### decimal32 format
+
+- `number\decimal\decimal32Canonical`
+
 
 <a id="purpose-transcendental"></a>
 ## Powers, roots and special functions
 
-- [`number\decimal\decDoubleLogB`](../../docs/core_catalog/catalog/base_decnumber.lmx#L170)
-- [`number\decimal\decNumberExp`](../../docs/core_catalog/catalog/base_decnumber.lmx#L225)
-- [`number\decimal\decNumberLn`](../../docs/core_catalog/catalog/base_decnumber.lmx#L243)
-- [`number\decimal\decNumberLog10`](../../docs/core_catalog/catalog/base_decnumber.lmx#L244)
-- [`number\decimal\decNumberLogB`](../../docs/core_catalog/catalog/base_decnumber.lmx#L245)
-- [`number\decimal\decNumberPower`](../../docs/core_catalog/catalog/base_decnumber.lmx#L258)
-- [`number\decimal\decNumberSquareRoot`](../../docs/core_catalog/catalog/base_decnumber.lmx#L270)
-- [`number\decimal\decQuadLogB`](../../docs/core_catalog/catalog/base_decnumber.lmx#L326)
-- [`number\decimal\mpd_adjexp`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L67)
-- [`number\decimal\mpd_exp`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L111)
-- [`number\decimal\mpd_exp_digits`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L112)
-- [`number\decimal\mpd_ieee_context`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L136)
-- [`number\decimal\mpd_invroot`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L141)
-- [`number\decimal\mpd_ln`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L167)
-- [`number\decimal\mpd_log10`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L168)
-- [`number\decimal\mpd_logb`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L169)
-- [`number\decimal\mpd_pow`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L198)
-- [`number\decimal\mpd_qexp`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L231)
-- [`number\decimal\mpd_qinvroot`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L248)
-- [`number\decimal\mpd_qln`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L249)
-- [`number\decimal\mpd_qln10`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L250)
-- [`number\decimal\mpd_qlog10`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L251)
-- [`number\decimal\mpd_qlogb`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L252)
-- [`number\decimal\mpd_qpow`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L274)
-- [`number\decimal\mpd_qsqrt`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L311)
-- [`number\decimal\mpd_sqrt`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L375)
+- `number\decimal\decDoubleLogB`
+- `number\decimal\decNumberExp`
+- `number\decimal\decNumberLn`
+- `number\decimal\decNumberLog10`
+- `number\decimal\decNumberLogB`
+- `number\decimal\decNumberPower`
+- `number\decimal\decNumberSquareRoot`
+- `number\decimal\decQuadLogB`
+- `number\decimal\mpd_adjexp`
+- `number\decimal\mpd_exp`
+- `number\decimal\mpd_exp_digits`
+- `number\decimal\mpd_ieee_context`
+- `number\decimal\mpd_invroot`
+- `number\decimal\mpd_ln`
+- `number\decimal\mpd_log10`
+- `number\decimal\mpd_logb`
+- `number\decimal\mpd_pow`
+- `number\decimal\mpd_qexp`
+- `number\decimal\mpd_qinvroot`
+- `number\decimal\mpd_qln`
+- `number\decimal\mpd_qln10`
+- `number\decimal\mpd_qlog10`
+- `number\decimal\mpd_qlogb`
+- `number\decimal\mpd_qpow`
+- `number\decimal\mpd_qsqrt`
+- `number\decimal\mpd_sqrt`
 
 <a id="purpose-number-theory"></a>
 ## Divisibility, primes and combinatorics
 
-- [`number\decimal\decDoubleReduce`](../../docs/core_catalog/catalog/base_decnumber.lmx#L184)
-- [`number\decimal\decNumberReduce`](../../docs/core_catalog/catalog/base_decnumber.lmx#L261)
-- [`number\decimal\decQuadReduce`](../../docs/core_catalog/catalog/base_decnumber.lmx#L340)
-- [`number\decimal\mpd_powmod`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L199)
-- [`number\decimal\mpd_qpowmod`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L275)
-- [`number\decimal\mpd_reduce`](../../docs/core_catalog/catalog/base_mpdecimal.lmx#L331)
+- `number\decimal\decDoubleReduce`
+- `number\decimal\decNumberReduce`
+- `number\decimal\decQuadReduce`
+- `number\decimal\mpd_powmod`
+- `number\decimal\mpd_qpowmod`
+- `number\decimal\mpd_reduce`
 
 [All operator groups](../operators.en.md)

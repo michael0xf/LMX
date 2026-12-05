@@ -6,16 +6,18 @@ SVG vector images — the LibSVGTiny library.
 
 Group: `image\svg`.
 
-| Library | Help | Adapters | Catalog |
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| LibSVGTiny | [Help](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lmx) | [Adapters](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.lm3) | [Catalog](../../docs/core_catalog/catalog/netsurf_extra_libsvgtiny.lmx) |
+| LibSVGTiny | [Help](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lmx) | [Adapters](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.lm3) | Parse a supported SVG subset into a diagram of paths, text and colors with explicit diagram ownership. |
 
 <a id="purpose-operations"></a>
-## Vector image parsing and rasterization
+## Parsing SVG into vector shapes
 
-- [`image\svg\svgtiny_create`](../../docs/core_catalog/catalog/netsurf_extra_libsvgtiny.lmx#L46)
-- [`image\svg\svgtiny_free`](../../docs/core_catalog/catalog/netsurf_extra_libsvgtiny.lmx#L47)
-- [`image\svg\svgtiny_parse`](../../docs/core_catalog/catalog/netsurf_extra_libsvgtiny.lmx#L48)
+The SVG parser produces vector shapes and paths. Allocate a diagram, parse the text and consume the geometry; release the diagram and its shapes when finished.
+
+- `image\svg\svgtiny_create`
+- `image\svg\svgtiny_free`
+- `image\svg\svgtiny_parse`
 
 <a id="example-capi_58bd4a7e8160fa7a"></a>
 ### Example: `image\svg\svgtiny_parse`
@@ -51,6 +53,6 @@ Conditions of this example:
 
 The example check expects: `0`.
 
-[Example and result check](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lmx)
+[LMX example](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lmx#L70) · [LMX test](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lmx#L107)
 
 [All operator groups](../operators.en.md)

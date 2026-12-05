@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_acoustic_quiet:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_acoustic_quiet:
         []char: version "pinned snapshot 2019-11-15"
         []char: license "BSD-3-Clause"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Quiet — передача данных через звук"
+            []char: summary "Кодирование кадров данных в звуковые отсчёты и обратное декодирование по настраиваемым профилям модема. Кодер и декодер владеют состоянием DSP и уничтожаются после использования."
+            []char: operation "Чтение настроенной длины полезных данных подготовленного кодера."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

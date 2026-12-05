@@ -6,11 +6,13 @@ Solving ordinary differential equation systems — the liblsoda library.
 
 Group: `math\ode`.
 
+Prepare a context and options, set the initial `y` and `t`, then call `lsoda` for the requested time `tout`. The derivative method synchronously writes derivatives to the output array; the integrator retains state between calls.
+
 Adaptive integration of ordinary differential equations with automatic selection between stiff and nonstiff methods.
 
-| Library | Help | Adapters | Catalog |
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| liblsoda | [Help](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lmx) | [Adapters](../../docs/core_catalog/bindings/science_extra_liblsoda.lm3) | [Catalog](../../docs/core_catalog/catalog/science_extra_liblsoda.lmx) |
+| liblsoda | [Help](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lmx) | [Adapters](../../docs/core_catalog/bindings/science_extra_liblsoda.lm3) | Adaptive integration of ordinary differential equations with automatic stiff/nonstiff method selection. |
 
 ## Contents
 
@@ -23,16 +25,16 @@ Adaptive integration of ordinary differential equations with automatic selection
 
 Create the context, configure its options and prepare the integration problem.
 
-- [`math\ode\lsoda_create_ctx`](../../docs/core_catalog/catalog/science_extra_liblsoda.lmx#L43) — Allocate a solver context.
-- [`math\ode\lsoda_create_opt`](../../docs/core_catalog/catalog/science_extra_liblsoda.lmx#L44) — Allocate a solver option block.
-- [`math\ode\lsoda_prepare`](../../docs/core_catalog/catalog/science_extra_liblsoda.lmx#L47) — Check options and allocate solver working storage.
+- `math\ode\lsoda_create_ctx` — Allocate a solver context.
+- `math\ode\lsoda_create_opt` — Allocate a solver option block.
+- `math\ode\lsoda_prepare` — Check options and allocate solver working storage.
 
 <a id="purpose-integration"></a>
 ## Differential equation integration
 
 Advance the solution of an ordinary differential equation system to a specified time.
 
-- [`math\ode\lsoda`](../../docs/core_catalog/catalog/science_extra_liblsoda.lmx#L42) — Numerically integrate a system of ordinary differential equations to the specified time.
+- `math\ode\lsoda` — Numerically integrate a system of ordinary differential equations to the specified time.
 
 <a id="example-capi_beaed5e4b0c57a46"></a>
 ### Example: `math\ode\lsoda`
@@ -68,15 +70,16 @@ Conditions of this example:
 
 The example check expects: `2`.
 
-[Example and result check](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lmx)
+[LMX example](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lmx#L62) · [LMX test](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lmx#L89)
+
 
 <a id="purpose-cleanup"></a>
 ## Resetting and resource release
 
 Reset the integrator and release its context and options.
 
-- [`math\ode\lsoda_free`](../../docs/core_catalog/catalog/science_extra_liblsoda.lmx#L45) — Release solver working storage; the caller retains the context object itself.
-- [`math\ode\lsoda_free_opt`](../../docs/core_catalog/catalog/science_extra_liblsoda.lmx#L46) — Release the `atol` and `rtol` arrays and the option block.
-- [`math\ode\lsoda_reset`](../../docs/core_catalog/catalog/science_extra_liblsoda.lmx#L48) — Reset the context for a new problem while retaining options and allocated storage.
+- `math\ode\lsoda_free` — Release solver working storage; the caller retains the context object itself.
+- `math\ode\lsoda_free_opt` — Release the `atol` and `rtol` arrays and the option block.
+- `math\ode\lsoda_reset` — Reset the context for a new problem while retaining options and allocated storage.
 
 [All operator groups](../operators.en.md)

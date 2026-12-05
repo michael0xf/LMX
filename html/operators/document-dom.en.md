@@ -6,9 +6,9 @@ DOM document trees — the LibDOM library.
 
 Group: `document\dom`.
 
-| Library | Help | Adapters | Catalog |
+| Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| LibDOM | [Help](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lmx) | [Adapters](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3) | [Catalog](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx) |
+| LibDOM | [Help](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lmx) | [Adapters](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3) | Build and inspect DOM objects with reference-counted strings and nodes. |
 
 ## Operations by purpose
 
@@ -30,78 +30,84 @@ Group: `document\dom`.
 <a id="purpose-parsing"></a>
 ## Tree construction from text
 
-- [`document\dom\dom_hubbub_fragment_parser_create`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1143)
-- [`document\dom\dom_hubbub_parser_completed`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1144)
-- [`document\dom\dom_hubbub_parser_create`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1145)
-- [`document\dom\dom_hubbub_parser_destroy`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1146)
-- [`document\dom\dom_hubbub_parser_get_encoding`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1147)
-- [`document\dom\dom_hubbub_parser_insert_chunk`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1148)
-- [`document\dom\dom_hubbub_parser_parse_chunk`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1149)
-- [`document\dom\dom_hubbub_parser_pause`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1150) — Set the Parse pause state.
-- [`document\dom\dom_xml_parser_completed`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1389)
-- [`document\dom\dom_xml_parser_create`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1390)
-- [`document\dom\dom_xml_parser_destroy`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1391)
-- [`document\dom\dom_xml_parser_parse_chunk`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1392)
+A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal completion after the last chunk; the document and parser context have separate lifetimes.
+
+- `document\dom\dom_hubbub_fragment_parser_create`
+- `document\dom\dom_hubbub_parser_completed`
+- `document\dom\dom_hubbub_parser_create`
+- `document\dom\dom_hubbub_parser_destroy`
+- `document\dom\dom_hubbub_parser_get_encoding`
+- `document\dom\dom_hubbub_parser_insert_chunk`
+- `document\dom\dom_hubbub_parser_parse_chunk`
+- `document\dom\dom_hubbub_parser_pause` — Set the Parse pause state.
+- `document\dom\dom_xml_parser_completed`
+- `document\dom\dom_xml_parser_create`
+- `document\dom\dom_xml_parser_destroy`
+- `document\dom\dom_xml_parser_parse_chunk`
 
 <a id="purpose-attributes"></a>
 ## Attributes and namespaces
 
-- [`document\dom\dom_attr_get_bool`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L229)
-- [`document\dom\dom_attr_get_integer`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L230)
-- [`document\dom\dom_attr_get_name`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L233)
-- [`document\dom\dom_attr_get_schema_type_info`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L239)
-- [`document\dom\dom_attr_get_short`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L240)
-- [`document\dom\dom_attr_get_specified`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L243)
-- [`document\dom\dom_attr_get_type`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L244)
-- [`document\dom\dom_attr_get_value`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L247)
-- [`document\dom\dom_attr_is_id`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L250)
-- [`document\dom\dom_attr_mark_readonly`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L251)
-- [`document\dom\dom_attr_set_bool`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L252)
-- [`document\dom\dom_attr_set_integer`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L253)
-- [`document\dom\dom_attr_set_short`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L254)
-- [`document\dom\dom_attr_set_value`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L257)
-- [`document\dom\dom_namespace_finalise`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1207)
+An attribute has a name, value and owning element. Namespace and type queries describe the attribute; token lists represent values such as a set of classes.
+
+- `document\dom\dom_attr_get_bool`
+- `document\dom\dom_attr_get_integer`
+- `document\dom\dom_attr_get_name`
+- `document\dom\dom_attr_get_schema_type_info`
+- `document\dom\dom_attr_get_short`
+- `document\dom\dom_attr_get_specified`
+- `document\dom\dom_attr_get_type`
+- `document\dom\dom_attr_get_value`
+- `document\dom\dom_attr_is_id`
+- `document\dom\dom_attr_mark_readonly`
+- `document\dom\dom_attr_set_bool`
+- `document\dom\dom_attr_set_integer`
+- `document\dom\dom_attr_set_short`
+- `document\dom\dom_attr_set_value`
+- `document\dom\dom_namespace_finalise`
 
 <a id="purpose-strings"></a>
 ## Strings and collections
 
-- [`document\dom\dom_html_collection_get_length`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L611)
-- [`document\dom\dom_html_collection_item`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L612)
-- [`document\dom\dom_html_collection_named_item`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L613)
-- [`document\dom\dom_html_collection_ref`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L614)
-- [`document\dom\dom_html_collection_unref`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L615)
-- [`document\dom\dom_string_at`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1332)
-- [`document\dom\dom_string_byte_length`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1333)
-- [`document\dom\dom_string_caseless_isequal`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1334)
-- [`document\dom\dom_string_caseless_lwc_isequal`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1335)
-- [`document\dom\dom_string_concat`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1336)
-- [`document\dom\dom_string_create`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1337)
-- [`document\dom\dom_string_create_interned`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1338)
-- [`document\dom\dom_string_data`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1339) — Get the raw character data of the dom_string.
-- [`document\dom\dom_string_destroy`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1340)
-- [`document\dom\dom_string_hash`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1341)
-- [`document\dom\dom_string_index`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1342)
-- [`document\dom\dom_string_insert`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1343)
-- [`document\dom\dom_string_intern`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1344)
-- [`document\dom\dom_string_isequal`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1345)
-- [`document\dom\dom_string_length`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1346)
-- [`document\dom\dom_string_lwc_isequal`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1347)
-- [`document\dom\dom_string_ref`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1348)
-- [`document\dom\dom_string_replace`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1349)
-- [`document\dom\dom_string_rindex`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1350)
-- [`document\dom\dom_string_substr`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1351)
-- [`document\dom\dom_string_tolower`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1352)
-- [`document\dom\dom_string_toupper`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1353)
-- [`document\dom\dom_string_unref`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1354)
-- [`document\dom\dom_tokenlist_add`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1370)
-- [`document\dom\dom_tokenlist_contains`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1371)
-- [`document\dom\dom_tokenlist_create`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1372)
-- [`document\dom\dom_tokenlist_get_length`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1373)
-- [`document\dom\dom_tokenlist_get_value`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1374)
-- [`document\dom\dom_tokenlist_ref`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1376)
-- [`document\dom\dom_tokenlist_remove`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1377)
-- [`document\dom\dom_tokenlist_set_value`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1378)
-- [`document\dom\dom_tokenlist_unref`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L1379)
+A DOM string stores bytes and uses reference counting. A collection exposes elements by index or name; string length and collection length measure different things.
+
+- `document\dom\dom_html_collection_get_length`
+- `document\dom\dom_html_collection_item`
+- `document\dom\dom_html_collection_named_item`
+- `document\dom\dom_html_collection_ref`
+- `document\dom\dom_html_collection_unref`
+- `document\dom\dom_string_at`
+- `document\dom\dom_string_byte_length`
+- `document\dom\dom_string_caseless_isequal`
+- `document\dom\dom_string_caseless_lwc_isequal`
+- `document\dom\dom_string_concat`
+- `document\dom\dom_string_create`
+- `document\dom\dom_string_create_interned`
+- `document\dom\dom_string_data` — Get the raw character data of the dom_string.
+- `document\dom\dom_string_destroy`
+- `document\dom\dom_string_hash`
+- `document\dom\dom_string_index`
+- `document\dom\dom_string_insert`
+- `document\dom\dom_string_intern`
+- `document\dom\dom_string_isequal`
+- `document\dom\dom_string_length`
+- `document\dom\dom_string_lwc_isequal`
+- `document\dom\dom_string_ref`
+- `document\dom\dom_string_replace`
+- `document\dom\dom_string_rindex`
+- `document\dom\dom_string_substr`
+- `document\dom\dom_string_tolower`
+- `document\dom\dom_string_toupper`
+- `document\dom\dom_string_unref`
+- `document\dom\dom_tokenlist_add`
+- `document\dom\dom_tokenlist_contains`
+- `document\dom\dom_tokenlist_create`
+- `document\dom\dom_tokenlist_get_length`
+- `document\dom\dom_tokenlist_get_value`
+- `document\dom\dom_tokenlist_ref`
+- `document\dom\dom_tokenlist_remove`
+- `document\dom\dom_tokenlist_set_value`
+- `document\dom\dom_tokenlist_unref`
 
 <a id="example-capi_faf6f2a2f9a6c60e"></a>
 ### Example: `document\dom\dom_string_byte_length`
@@ -132,20 +138,22 @@ Conditions of this example:
 
 The example check expects: `3`.
 
-[Example and result check](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lmx)
+[LMX example](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lmx#L44) · [LMX test](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lmx#L61)
 
 <a id="purpose-events"></a>
 ## Events
 
-- [`document\dom\dom_event_listener_create`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L487)
-- [`document\dom\dom_event_listener_ref`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L488)
-- [`document\dom\dom_event_listener_unref`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L489)
-- [`document\dom\dom_event_target_add_event_listener`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L496)
-- [`document\dom\dom_event_target_add_event_listener_ns`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L498)
-- [`document\dom\dom_event_target_dispatch_event`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L500)
-- [`document\dom\dom_event_target_remove_event_listener`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L502)
-- [`document\dom\dom_event_target_remove_event_listener_ns`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L504)
-- [`document\dom\dom_html_script_element_get_event`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L967)
-- [`document\dom\dom_html_script_element_set_event`](../../docs/core_catalog/catalog/netsurf_extra_libdom.lmx#L976)
+A listener holds an event handler. Register it on a target for an event type and remove it when needed; dispatch invokes processing according to DOM event rules.
+
+- `document\dom\dom_event_listener_create`
+- `document\dom\dom_event_listener_ref`
+- `document\dom\dom_event_listener_unref`
+- `document\dom\dom_event_target_add_event_listener`
+- `document\dom\dom_event_target_add_event_listener_ns`
+- `document\dom\dom_event_target_dispatch_event`
+- `document\dom\dom_event_target_remove_event_listener`
+- `document\dom\dom_event_target_remove_event_listener_ns`
+- `document\dom\dom_html_script_element_get_event`
+- `document\dom\dom_html_script_element_set_event`
 
 [All operator groups](../operators.en.md)

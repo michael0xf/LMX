@@ -6,9 +6,11 @@
 
 Группа: `astro`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+Задача начинается с выбора шкалы времени и системы координат. Затем вычисляются параметры наблюдателя или преобразования, а по ним — положение объекта. Операции с углами, векторами и матрицами служат отдельными строительными блоками этих расчётов.
+
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| ERFA | [Справка](../../docs/core_catalog/bindings/science_extra_erfa.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/science_extra_erfa.lm3) | [Каталог](../../docs/core_catalog/catalog/science_extra_erfa.lmx) |
+| ERFA | [Справка](../../docs/core_catalog/bindings/science_extra_erfa.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/science_extra_erfa.lm3) | Астрономические эталонные алгоритмы, включая приведение углов к стандартным диапазонам. |
 
 ## Содержание
 
@@ -22,54 +24,58 @@
 <a id="purpose-time"></a>
 ## Шкалы времени и календарь
 
-- [`astro\eraA2tf`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L66)
-- [`astro\eraCal2jd`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L117)
-- [`astro\eraD2dtf`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L121)
-- [`astro\eraD2tf`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L122)
-- [`astro\eraDat`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L123)
-- [`astro\eraDtdb`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L124)
-- [`astro\eraDtf2d`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L125)
-- [`astro\eraEpb`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L136)
-- [`astro\eraEpb2jd`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L137)
-- [`astro\eraEpj`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L138)
-- [`astro\eraEpj2jd`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L139)
-- [`astro\eraJd2cal`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L187)
-- [`astro\eraJdcalf`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L188)
-- [`astro\eraTaitt`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L281)
-- [`astro\eraTaiut1`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L282)
-- [`astro\eraTaiutc`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L283)
-- [`astro\eraTcbtdb`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L284)
-- [`astro\eraTcgtt`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L285)
-- [`astro\eraTdbtcb`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L286)
-- [`astro\eraTdbtt`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L287)
-- [`astro\eraTf2a`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L288)
-- [`astro\eraTf2d`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L289)
-- [`astro\eraTttai`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L299)
-- [`astro\eraTttcg`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L300)
-- [`astro\eraTttdb`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L301)
-- [`astro\eraTtut1`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L302)
-- [`astro\eraUt1tai`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L303)
-- [`astro\eraUt1tt`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L304)
-- [`astro\eraUt1utc`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L305)
-- [`astro\eraUtctai`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L306)
-- [`astro\eraUtcut1`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L307)
+Преобразования явно указывают исходную и целевую шкалы: UTC, TAI, TT, UT1 или TDB. В интерфейсах с двумя частями Julian date обе части вместе задают одну дату.
+
+- `astro\eraA2tf`
+- `astro\eraCal2jd`
+- `astro\eraD2dtf`
+- `astro\eraD2tf`
+- `astro\eraDat`
+- `astro\eraDtdb`
+- `astro\eraDtf2d`
+- `astro\eraEpb`
+- `astro\eraEpb2jd`
+- `astro\eraEpj`
+- `astro\eraEpj2jd`
+- `astro\eraJd2cal`
+- `astro\eraJdcalf`
+- `astro\eraTaitt`
+- `astro\eraTaiut1`
+- `astro\eraTaiutc`
+- `astro\eraTcbtdb`
+- `astro\eraTcgtt`
+- `astro\eraTdbtcb`
+- `astro\eraTdbtt`
+- `astro\eraTf2a`
+- `astro\eraTf2d`
+- `astro\eraTttai`
+- `astro\eraTttcg`
+- `astro\eraTttdb`
+- `astro\eraTtut1`
+- `astro\eraUt1tai`
+- `astro\eraUt1tt`
+- `astro\eraUt1utc`
+- `astro\eraUtctai`
+- `astro\eraUtcut1`
 
 <a id="purpose-angles"></a>
 ## Углы и атмосферная рефракция
 
-- [`astro\eraA2af`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L65)
-- [`astro\eraAe2hd`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L68)
-- [`astro\eraAf2a`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L69)
-- [`astro\eraAnp`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L70)
-- [`astro\eraAnpm`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L71)
-- [`astro\eraFapa03`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L154)
-- [`astro\eraHd2ae`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L182)
-- [`astro\eraHd2pa`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L183)
-- [`astro\eraPap`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L214)
-- [`astro\eraPas`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L215)
-- [`astro\eraRefco`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L254)
-- [`astro\eraSepp`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L272)
-- [`astro\eraSeps`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L273)
+Нормализация приводит угол к заданному диапазону; преобразование в часы, градусы, минуты и секунды меняет его представление. В примере ниже `eraAnp` возвращает угол в диапазоне `[0, 2π)`.
+
+- `astro\eraA2af`
+- `astro\eraAe2hd`
+- `astro\eraAf2a`
+- `astro\eraAnp`
+- `astro\eraAnpm`
+- `astro\eraFapa03`
+- `astro\eraHd2ae`
+- `astro\eraHd2pa`
+- `astro\eraPap`
+- `astro\eraPas`
+- `astro\eraRefco`
+- `astro\eraSepp`
+- `astro\eraSeps`
 
 <a id="example-capi_d75e5c4f7bf302fb"></a>
 ### Пример: `astro\eraAnp`
@@ -85,234 +91,252 @@ Examples:
             return: C99Direct_capi_d75e5c4f7bf302fb\invoke(a := a)
 ```
 
+В CODE этот пример можно вызвать с конкретными аргументами:
+
+```lmx
+C99Help_science_extra_erfa\Examples\usage\run(-0.1)
+```
+
+Результаты по порядку: `6.183185307179587`. Допуск: `0.00000000000001`.
+
+
 В проверке примера ожидается: `6.183185307179587`.
 
-[Пример и проверка результата](../../docs/core_catalog/bindings/science_extra_erfa.help.lmx)
+[Пример на LMX](../../docs/core_catalog/bindings/science_extra_erfa.help.lmx#L39) · [Тест на LMX](../../docs/core_catalog/bindings/science_extra_erfa.help.lmx#L53)
+
 
 <a id="purpose-coordinates"></a>
 ## Небесные координаты и преобразования
 
-- [`astro\eraApcg`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L72)
-- [`astro\eraApcg13`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L73)
-- [`astro\eraApci`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L74)
-- [`astro\eraApci13`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L75)
-- [`astro\eraApco`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L76)
-- [`astro\eraApco13`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L77)
-- [`astro\eraApcs`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L78)
-- [`astro\eraApcs13`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L79)
-- [`astro\eraApio`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L82)
-- [`astro\eraApio13`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L83)
-- [`astro\eraAtci13`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L86)
-- [`astro\eraAtciq`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L87)
-- [`astro\eraAtciqn`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L88)
-- [`astro\eraAtciqz`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L89)
-- [`astro\eraAtco13`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L90)
-- [`astro\eraAtic13`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L91)
-- [`astro\eraAticq`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L92)
-- [`astro\eraAticqn`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L93)
-- [`astro\eraAtio13`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L94)
-- [`astro\eraAtioq`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L95)
-- [`astro\eraAtoi13`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L97)
-- [`astro\eraAtoiq`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L98)
-- [`astro\eraC2i00a`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L103)
-- [`astro\eraC2i00b`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L104)
-- [`astro\eraC2i06a`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L105)
-- [`astro\eraC2ibpn`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L106)
-- [`astro\eraC2ixy`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L107)
-- [`astro\eraC2ixys`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L108)
-- [`astro\eraC2s`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L109)
-- [`astro\eraC2t00a`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L110)
-- [`astro\eraC2t00b`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L111)
-- [`astro\eraC2t06a`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L112)
-- [`astro\eraC2tcio`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L113)
-- [`astro\eraC2teqx`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L114)
-- [`astro\eraC2tpe`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L115)
-- [`astro\eraC2txy`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L116)
-- [`astro\eraEform`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L133)
-- [`astro\eraFk425`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L158)
-- [`astro\eraFk45z`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L159)
-- [`astro\eraFk524`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L160)
-- [`astro\eraFk52h`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L161)
-- [`astro\eraFk54z`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L162)
-- [`astro\eraFk5hip`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L163)
-- [`astro\eraFk5hz`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L164)
-- [`astro\eraG2icrs`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L167)
-- [`astro\eraGc2gd`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L168)
-- [`astro\eraGc2gde`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L169)
-- [`astro\eraGd2gc`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L170)
-- [`astro\eraGd2gce`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L171)
-- [`astro\eraH2fk5`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L181)
-- [`astro\eraHfk5z`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L184)
-- [`astro\eraIcrs2g`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L185)
-- [`astro\eraS2c`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L268)
-- [`astro\eraS2p`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L269)
-- [`astro\eraS2pv`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L270)
-- [`astro\eraS2xpv`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L271)
+Здесь собраны переходы между небесными системами координат и расчёт наблюдаемых координат. Подготовленные астрометрические параметры позволяют повторять преобразование для разных объектов с теми же условиями наблюдения.
+
+- `astro\eraApcg`
+- `astro\eraApcg13`
+- `astro\eraApci`
+- `astro\eraApci13`
+- `astro\eraApco`
+- `astro\eraApco13`
+- `astro\eraApcs`
+- `astro\eraApcs13`
+- `astro\eraApio`
+- `astro\eraApio13`
+- `astro\eraAtci13`
+- `astro\eraAtciq`
+- `astro\eraAtciqn`
+- `astro\eraAtciqz`
+- `astro\eraAtco13`
+- `astro\eraAtic13`
+- `astro\eraAticq`
+- `astro\eraAticqn`
+- `astro\eraAtio13`
+- `astro\eraAtioq`
+- `astro\eraAtoi13`
+- `astro\eraAtoiq`
+- `astro\eraC2i00a`
+- `astro\eraC2i00b`
+- `astro\eraC2i06a`
+- `astro\eraC2ibpn`
+- `astro\eraC2ixy`
+- `astro\eraC2ixys`
+- `astro\eraC2s`
+- `astro\eraC2t00a`
+- `astro\eraC2t00b`
+- `astro\eraC2t06a`
+- `astro\eraC2tcio`
+- `astro\eraC2teqx`
+- `astro\eraC2tpe`
+- `astro\eraC2txy`
+- `astro\eraEform`
+- `astro\eraFk425`
+- `astro\eraFk45z`
+- `astro\eraFk524`
+- `astro\eraFk52h`
+- `astro\eraFk54z`
+- `astro\eraFk5hip`
+- `astro\eraFk5hz`
+- `astro\eraG2icrs`
+- `astro\eraGc2gd`
+- `astro\eraGc2gde`
+- `astro\eraGd2gc`
+- `astro\eraGd2gce`
+- `astro\eraH2fk5`
+- `astro\eraHfk5z`
+- `astro\eraIcrs2g`
+- `astro\eraS2c`
+- `astro\eraS2p`
+- `astro\eraS2pv`
+- `astro\eraS2xpv`
 
 <a id="purpose-earth"></a>
 ## Вращение Земли, прецессия и нутация
 
-- [`astro\eraBp00`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L100)
-- [`astro\eraBp06`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L101)
-- [`astro\eraBpn2xy`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L102)
-- [`astro\eraEe00`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L128)
-- [`astro\eraEe00a`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L129)
-- [`astro\eraEe00b`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L130)
-- [`astro\eraEe06a`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L131)
-- [`astro\eraEect00`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L132)
-- [`astro\eraEo06a`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L134)
-- [`astro\eraEors`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L135)
-- [`astro\eraEra00`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L143)
-- [`astro\eraGmst00`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L173)
-- [`astro\eraGmst06`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L174)
-- [`astro\eraGmst82`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L175)
-- [`astro\eraGst00a`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L176)
-- [`astro\eraGst00b`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L177)
-- [`astro\eraGst06`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L178)
-- [`astro\eraGst06a`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L179)
-- [`astro\eraGst94`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L180)
-- [`astro\eraNut00a`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L204)
-- [`astro\eraNut00b`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L205)
-- [`astro\eraNut06a`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L206)
-- [`astro\eraNut80`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L207)
-- [`astro\eraNutm80`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L208)
-- [`astro\eraObl06`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L209)
-- [`astro\eraObl80`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L210)
-- [`astro\eraPn`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L227)
-- [`astro\eraPn00`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L228)
-- [`astro\eraPn00a`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L229)
-- [`astro\eraPn00b`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L230)
-- [`astro\eraPn06`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L231)
-- [`astro\eraPn06a`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L232)
-- [`astro\eraPnm00a`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L233)
-- [`astro\eraPnm00b`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L234)
-- [`astro\eraPnm06a`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L235)
-- [`astro\eraPnm80`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L236)
-- [`astro\eraPom00`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L237)
-- [`astro\eraPrec76`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L241)
-- [`astro\eraS00`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L263)
-- [`astro\eraS00a`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L264)
-- [`astro\eraS00b`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L265)
-- [`astro\eraS06`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L266)
-- [`astro\eraS06a`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L267)
-- [`astro\eraSp00`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L276)
-- [`astro\eraXy06`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L312)
-- [`astro\eraXys00a`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L313)
-- [`astro\eraXys00b`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L314)
-- [`astro\eraXys06a`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L315)
+Матрицы прецессии, нутации, вращения Земли и движения полюса описывают разные части преобразования. Выбор модели и даты задаётся аргументами соответствующей операции.
+
+- `astro\eraBp00`
+- `astro\eraBp06`
+- `astro\eraBpn2xy`
+- `astro\eraEe00`
+- `astro\eraEe00a`
+- `astro\eraEe00b`
+- `astro\eraEe06a`
+- `astro\eraEect00`
+- `astro\eraEo06a`
+- `astro\eraEors`
+- `astro\eraEra00`
+- `astro\eraGmst00`
+- `astro\eraGmst06`
+- `astro\eraGmst82`
+- `astro\eraGst00a`
+- `astro\eraGst00b`
+- `astro\eraGst06`
+- `astro\eraGst06a`
+- `astro\eraGst94`
+- `astro\eraNut00a`
+- `astro\eraNut00b`
+- `astro\eraNut06a`
+- `astro\eraNut80`
+- `astro\eraNutm80`
+- `astro\eraObl06`
+- `astro\eraObl80`
+- `astro\eraPn`
+- `astro\eraPn00`
+- `astro\eraPn00a`
+- `astro\eraPn00b`
+- `astro\eraPn06`
+- `astro\eraPn06a`
+- `astro\eraPnm00a`
+- `astro\eraPnm00b`
+- `astro\eraPnm06a`
+- `astro\eraPnm80`
+- `astro\eraPom00`
+- `astro\eraPrec76`
+- `astro\eraS00`
+- `astro\eraS00a`
+- `astro\eraS00b`
+- `astro\eraS06`
+- `astro\eraS06a`
+- `astro\eraSp00`
+- `astro\eraXy06`
+- `astro\eraXys00a`
+- `astro\eraXys00b`
+- `astro\eraXys06a`
 
 <a id="purpose-ephemerides"></a>
 ## Эфемериды и движение тел
 
-- [`astro\eraEpv00`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L140)
-- [`astro\eraLd`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L189)
-- [`astro\eraLdn`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L190)
-- [`astro\eraLdsun`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L191)
-- [`astro\eraMoon98`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L199)
-- [`astro\eraPlan94`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L219)
-- [`astro\eraPmpx`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L225)
-- [`astro\eraPmsafe`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L226)
-- [`astro\eraPvstar`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L248)
-- [`astro\eraStarpm`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L277)
-- [`astro\eraStarpv`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L278)
+Эфемериды связывают дату с положением и скоростью тела. Система координат и шкала времени определяются выбранной моделью.
+
+- `astro\eraEpv00`
+- `astro\eraLd`
+- `astro\eraLdn`
+- `astro\eraLdsun`
+- `astro\eraMoon98`
+- `astro\eraPlan94`
+- `astro\eraPmpx`
+- `astro\eraPmsafe`
+- `astro\eraPvstar`
+- `astro\eraStarpm`
+- `astro\eraStarpv`
 
 <a id="purpose-vectors"></a>
 ## Векторы, матрицы и кинематика
 
-- [`astro\eraAb`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L67)
-- [`astro\eraAper`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L80)
-- [`astro\eraAper13`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L81)
-- [`astro\eraAtcc13`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L84)
-- [`astro\eraAtccq`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L85)
-- [`astro\eraAtoc13`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L96)
-- [`astro\eraBi00`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L99)
-- [`astro\eraCp`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L118)
-- [`astro\eraCpv`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L119)
-- [`astro\eraCr`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L120)
-- [`astro\eraEceq06`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L126)
-- [`astro\eraEcm06`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L127)
-- [`astro\eraEqec06`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L141)
-- [`astro\eraEqeq94`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L142)
-- [`astro\eraFad03`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L144)
-- [`astro\eraFae03`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L145)
-- [`astro\eraFaf03`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L146)
-- [`astro\eraFaju03`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L147)
-- [`astro\eraFal03`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L148)
-- [`astro\eraFalp03`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L149)
-- [`astro\eraFama03`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L150)
-- [`astro\eraFame03`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L151)
-- [`astro\eraFane03`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L152)
-- [`astro\eraFaom03`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L153)
-- [`astro\eraFasa03`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L155)
-- [`astro\eraFaur03`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L156)
-- [`astro\eraFave03`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L157)
-- [`astro\eraFw2m`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L165)
-- [`astro\eraFw2xy`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L166)
-- [`astro\eraGetLeapSeconds`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L172)
-- [`astro\eraIr`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L186)
-- [`astro\eraLteceq`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L192)
-- [`astro\eraLtecm`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L193)
-- [`astro\eraLteqec`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L194)
-- [`astro\eraLtp`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L195)
-- [`astro\eraLtpb`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L196)
-- [`astro\eraLtpecl`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L197)
-- [`astro\eraLtpequ`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L198)
-- [`astro\eraNum00a`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L200)
-- [`astro\eraNum00b`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L201)
-- [`astro\eraNum06a`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L202)
-- [`astro\eraNumat`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L203)
-- [`astro\eraP06e`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L211)
-- [`astro\eraP2pv`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L212)
-- [`astro\eraP2s`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L213)
-- [`astro\eraPb06`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L216)
-- [`astro\eraPdp`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L217)
-- [`astro\eraPfw06`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L218)
-- [`astro\eraPm`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L220)
-- [`astro\eraPmat00`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L221)
-- [`astro\eraPmat06`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L222)
-- [`astro\eraPmat76`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L223)
-- [`astro\eraPmp`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L224)
-- [`astro\eraPpp`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L238)
-- [`astro\eraPpsp`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L239)
-- [`astro\eraPr00`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L240)
-- [`astro\eraPv2p`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L242)
-- [`astro\eraPv2s`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L243)
-- [`astro\eraPvdpv`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L244)
-- [`astro\eraPvm`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L245)
-- [`astro\eraPvmpv`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L246)
-- [`astro\eraPvppv`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L247)
-- [`astro\eraPvtob`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L249)
-- [`astro\eraPvu`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L250)
-- [`astro\eraPvup`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L251)
-- [`astro\eraPvxpv`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L252)
-- [`astro\eraPxp`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L253)
-- [`astro\eraRm2v`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L255)
-- [`astro\eraRv2m`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L256)
-- [`astro\eraRx`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L257)
-- [`astro\eraRxp`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L258)
-- [`astro\eraRxpv`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L259)
-- [`astro\eraRxr`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L260)
-- [`astro\eraRy`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L261)
-- [`astro\eraRz`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L262)
-- [`astro\eraSetLeapSeconds`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L274)
-- [`astro\eraSofaVersion`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L275)
-- [`astro\eraSxp`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L279)
-- [`astro\eraSxpv`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L280)
-- [`astro\eraTpors`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L290)
-- [`astro\eraTporv`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L291)
-- [`astro\eraTpsts`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L292)
-- [`astro\eraTpstv`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L293)
-- [`astro\eraTpxes`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L294)
-- [`astro\eraTpxev`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L295)
-- [`astro\eraTr`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L296)
-- [`astro\eraTrxp`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L297)
-- [`astro\eraTrxpv`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L298)
-- [`astro\eraVersion`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L308)
-- [`astro\eraVersionMajor`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L309)
-- [`astro\eraVersionMicro`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L310)
-- [`astro\eraVersionMinor`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L311)
-- [`astro\eraZp`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L316)
-- [`astro\eraZpv`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L317)
-- [`astro\eraZr`](../../docs/core_catalog/catalog/science_extra_erfa.lmx#L318)
+Для положения используются трёхкомпонентные векторы; пары положения и скорости обрабатываются отдельными операциями. Поворот вектора и умножение матриц сохраняют порядок операндов.
+
+- `astro\eraAb`
+- `astro\eraAper`
+- `astro\eraAper13`
+- `astro\eraAtcc13`
+- `astro\eraAtccq`
+- `astro\eraAtoc13`
+- `astro\eraBi00`
+- `astro\eraCp`
+- `astro\eraCpv`
+- `astro\eraCr`
+- `astro\eraEceq06`
+- `astro\eraEcm06`
+- `astro\eraEqec06`
+- `astro\eraEqeq94`
+- `astro\eraFad03`
+- `astro\eraFae03`
+- `astro\eraFaf03`
+- `astro\eraFaju03`
+- `astro\eraFal03`
+- `astro\eraFalp03`
+- `astro\eraFama03`
+- `astro\eraFame03`
+- `astro\eraFane03`
+- `astro\eraFaom03`
+- `astro\eraFasa03`
+- `astro\eraFaur03`
+- `astro\eraFave03`
+- `astro\eraFw2m`
+- `astro\eraFw2xy`
+- `astro\eraGetLeapSeconds`
+- `astro\eraIr`
+- `astro\eraLteceq`
+- `astro\eraLtecm`
+- `astro\eraLteqec`
+- `astro\eraLtp`
+- `astro\eraLtpb`
+- `astro\eraLtpecl`
+- `astro\eraLtpequ`
+- `astro\eraNum00a`
+- `astro\eraNum00b`
+- `astro\eraNum06a`
+- `astro\eraNumat`
+- `astro\eraP06e`
+- `astro\eraP2pv`
+- `astro\eraP2s`
+- `astro\eraPb06`
+- `astro\eraPdp`
+- `astro\eraPfw06`
+- `astro\eraPm`
+- `astro\eraPmat00`
+- `astro\eraPmat06`
+- `astro\eraPmat76`
+- `astro\eraPmp`
+- `astro\eraPpp`
+- `astro\eraPpsp`
+- `astro\eraPr00`
+- `astro\eraPv2p`
+- `astro\eraPv2s`
+- `astro\eraPvdpv`
+- `astro\eraPvm`
+- `astro\eraPvmpv`
+- `astro\eraPvppv`
+- `astro\eraPvtob`
+- `astro\eraPvu`
+- `astro\eraPvup`
+- `astro\eraPvxpv`
+- `astro\eraPxp`
+- `astro\eraRm2v`
+- `astro\eraRv2m`
+- `astro\eraRx`
+- `astro\eraRxp`
+- `astro\eraRxpv`
+- `astro\eraRxr`
+- `astro\eraRy`
+- `astro\eraRz`
+- `astro\eraSetLeapSeconds`
+- `astro\eraSofaVersion`
+- `astro\eraSxp`
+- `astro\eraSxpv`
+- `astro\eraTpors`
+- `astro\eraTporv`
+- `astro\eraTpsts`
+- `astro\eraTpstv`
+- `astro\eraTpxes`
+- `astro\eraTpxev`
+- `astro\eraTr`
+- `astro\eraTrxp`
+- `astro\eraTrxpv`
+- `astro\eraVersion`
+- `astro\eraVersionMajor`
+- `astro\eraVersionMicro`
+- `astro\eraVersionMinor`
+- `astro\eraZp`
+- `astro\eraZpv`
+- `astro\eraZr`
 
 [Все группы операторов](../operators.ru.md)

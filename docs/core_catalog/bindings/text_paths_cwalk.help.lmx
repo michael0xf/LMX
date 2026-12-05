@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_text_paths_cwalk:
     int: formatVersion 1
@@ -23,6 +23,14 @@ C99Help_text_paths_cwalk:
         []char: nativeAvailability "declared_source_profile_not_link_checked"
         []char: upstreamNote00 "Normalization returns the untruncated required length excluding the terminating NUL."
         []char: upstreamNote01 "Destination capacity includes the terminator. The existing LMX native frame requires nonoverlapping spans even though upstream permits some in-place uses."
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "cwalk — нормализация пути"
+            []char: summary "Обработка корней, разделителей и сегментов . и .. независимо от файловой системы и без открытия файлов."
+            []char: operation "Нормализация /a/./b/../c по правилам Unix в четырёхбайтовый путь /a/c."
+            []char: upstreamNote00 "Нормализация возвращает полную требуемую длину без усечения и без завершающего NUL."
+            []char: upstreamNote01 "Ёмкость выходного буфера включает завершающий NUL. Нативный вызов через LMX требует непересекающихся диапазонов, хотя библиотека допускает некоторые операции на месте."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

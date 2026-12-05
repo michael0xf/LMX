@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_scientific_formats_libxml2:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_scientific_formats_libxml2:
         []char: version "2.15.4"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "libxml2 — байтовая длина UTF-8"
+            []char: summary "Разбор XML и изменение деревьев используют строки xmlChar, обычно с байтами UTF-8."
+            []char: operation "Подсчёт байтов NUL-терминированной строки café в UTF-8: 63 61 66 C3 A9."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

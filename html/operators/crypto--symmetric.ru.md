@@ -1,235 +1,294 @@
 # Симметричные шифры
 
-Симметричные шифры — библиотеки libsodium, Mbed TLS и Monocypher.
+Симметричные шифры — библиотеки Apache APR-util, libsodium, Mbed TLS и Monocypher.
 
 [Все группы операторов](../operators.ru.md) · [Криптография](crypto.ru.md)
 
 Группа: `crypto`.
 
-| Библиотека | Справка | Адаптеры | Каталог |
+Симметричное шифрование использует общий секретный ключ. Выберите алгоритм и режим, подготовьте ключ и IV или nonce, затем обработайте данные. Потоковые варианты принимают данные частями; финализация завершает состояние выбранного режима.
+
+| Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_libsodium.lm3) | [Каталог](../../docs/core_catalog/catalog/base_libsodium.lmx) |
-| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_mbedtls.lm3) | [Каталог](../../docs/core_catalog/catalog/base_mbedtls.lmx) |
-| Monocypher | [Справка](../../docs/core_catalog/bindings/systems_monocypher.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/systems_monocypher.lm3) | [Каталог](../../docs/core_catalog/catalog/systems_monocypher.lmx) |
+| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_libsodium.lm3) | Аутентифицированное шифрование, хеширование и защищённая память. |
+| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_mbedtls.lm3) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
+| Monocypher | [Справка](../../docs/core_catalog/bindings/systems_monocypher.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/systems_monocypher.lm3) | Шифрование, хеширование, обмен ключами и цифровые подписи. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
 
 <a id="purpose-symmetric"></a>
 ## Симметричные шифры
 
-- [`crypto\crypto_chacha20_djb`](../../docs/core_catalog/catalog/systems_monocypher.lmx#L58)
-- [`crypto\crypto_chacha20_h`](../../docs/core_catalog/catalog/systems_monocypher.lmx#L59)
-- [`crypto\crypto_chacha20_ietf`](../../docs/core_catalog/catalog/systems_monocypher.lmx#L60)
-- [`crypto\crypto_chacha20_x`](../../docs/core_catalog/catalog/systems_monocypher.lmx#L61)
-- [`crypto\crypto_core_hchacha20`](../../docs/core_catalog/catalog/base_libsodium.lmx#L287)
-- [`crypto\crypto_core_hchacha20_constbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L288)
-- [`crypto\crypto_core_hchacha20_inputbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L289)
-- [`crypto\crypto_core_hchacha20_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L290)
-- [`crypto\crypto_core_hchacha20_outputbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L291)
-- [`crypto\crypto_core_hsalsa20`](../../docs/core_catalog/catalog/base_libsodium.lmx#L292)
-- [`crypto\crypto_core_hsalsa20_constbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L293)
-- [`crypto\crypto_core_hsalsa20_inputbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L294)
-- [`crypto\crypto_core_hsalsa20_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L295)
-- [`crypto\crypto_core_hsalsa20_outputbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L296)
-- [`crypto\crypto_core_salsa20`](../../docs/core_catalog/catalog/base_libsodium.lmx#L320)
-- [`crypto\crypto_core_salsa2012`](../../docs/core_catalog/catalog/base_libsodium.lmx#L321)
-- [`crypto\crypto_core_salsa2012_constbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L322)
-- [`crypto\crypto_core_salsa2012_inputbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L323)
-- [`crypto\crypto_core_salsa2012_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L324)
-- [`crypto\crypto_core_salsa2012_outputbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L325)
-- [`crypto\crypto_core_salsa208`](../../docs/core_catalog/catalog/base_libsodium.lmx#L326)
-- [`crypto\crypto_core_salsa208_constbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L327)
-- [`crypto\crypto_core_salsa208_inputbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L328)
-- [`crypto\crypto_core_salsa208_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L329)
-- [`crypto\crypto_core_salsa208_outputbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L330)
-- [`crypto\crypto_core_salsa20_constbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L331)
-- [`crypto\crypto_core_salsa20_inputbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L332)
-- [`crypto\crypto_core_salsa20_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L333)
-- [`crypto\crypto_core_salsa20_outputbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L334)
-- [`crypto\crypto_ipcrypt_bytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L391)
-- [`crypto\crypto_ipcrypt_decrypt`](../../docs/core_catalog/catalog/base_libsodium.lmx#L392)
-- [`crypto\crypto_ipcrypt_encrypt`](../../docs/core_catalog/catalog/base_libsodium.lmx#L393)
-- [`crypto\crypto_ipcrypt_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L394)
-- [`crypto\crypto_ipcrypt_keygen`](../../docs/core_catalog/catalog/base_libsodium.lmx#L395)
-- [`crypto\crypto_ipcrypt_nd_decrypt`](../../docs/core_catalog/catalog/base_libsodium.lmx#L396)
-- [`crypto\crypto_ipcrypt_nd_encrypt`](../../docs/core_catalog/catalog/base_libsodium.lmx#L397)
-- [`crypto\crypto_ipcrypt_nd_inputbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L398)
-- [`crypto\crypto_ipcrypt_nd_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L399)
-- [`crypto\crypto_ipcrypt_nd_keygen`](../../docs/core_catalog/catalog/base_libsodium.lmx#L400)
-- [`crypto\crypto_ipcrypt_nd_outputbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L401)
-- [`crypto\crypto_ipcrypt_nd_tweakbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L402)
-- [`crypto\crypto_ipcrypt_ndx_decrypt`](../../docs/core_catalog/catalog/base_libsodium.lmx#L403)
-- [`crypto\crypto_ipcrypt_ndx_encrypt`](../../docs/core_catalog/catalog/base_libsodium.lmx#L404)
-- [`crypto\crypto_ipcrypt_ndx_inputbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L405)
-- [`crypto\crypto_ipcrypt_ndx_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L406)
-- [`crypto\crypto_ipcrypt_ndx_keygen`](../../docs/core_catalog/catalog/base_libsodium.lmx#L407)
-- [`crypto\crypto_ipcrypt_ndx_outputbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L408)
-- [`crypto\crypto_ipcrypt_ndx_tweakbytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L409)
-- [`crypto\crypto_ipcrypt_pfx_bytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L410)
-- [`crypto\crypto_ipcrypt_pfx_decrypt`](../../docs/core_catalog/catalog/base_libsodium.lmx#L411)
-- [`crypto\crypto_ipcrypt_pfx_encrypt`](../../docs/core_catalog/catalog/base_libsodium.lmx#L412)
-- [`crypto\crypto_ipcrypt_pfx_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L413)
-- [`crypto\crypto_ipcrypt_pfx_keygen`](../../docs/core_catalog/catalog/base_libsodium.lmx#L414)
-- [`crypto\crypto_stream`](../../docs/core_catalog/catalog/base_libsodium.lmx#L711)
-- [`crypto\crypto_stream_chacha20`](../../docs/core_catalog/catalog/base_libsodium.lmx#L712)
-- [`crypto\crypto_stream_chacha20_ietf`](../../docs/core_catalog/catalog/base_libsodium.lmx#L713)
-- [`crypto\crypto_stream_chacha20_ietf_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L714)
-- [`crypto\crypto_stream_chacha20_ietf_keygen`](../../docs/core_catalog/catalog/base_libsodium.lmx#L715)
-- [`crypto\crypto_stream_chacha20_ietf_messagebytes_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L716)
-- [`crypto\crypto_stream_chacha20_ietf_noncebytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L717)
-- [`crypto\crypto_stream_chacha20_ietf_xor`](../../docs/core_catalog/catalog/base_libsodium.lmx#L718)
-- [`crypto\crypto_stream_chacha20_ietf_xor_ic`](../../docs/core_catalog/catalog/base_libsodium.lmx#L719)
-- [`crypto\crypto_stream_chacha20_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L720)
-- [`crypto\crypto_stream_chacha20_keygen`](../../docs/core_catalog/catalog/base_libsodium.lmx#L721)
-- [`crypto\crypto_stream_chacha20_messagebytes_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L722)
-- [`crypto\crypto_stream_chacha20_noncebytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L723)
-- [`crypto\crypto_stream_chacha20_xor`](../../docs/core_catalog/catalog/base_libsodium.lmx#L724)
-- [`crypto\crypto_stream_chacha20_xor_ic`](../../docs/core_catalog/catalog/base_libsodium.lmx#L725)
-- [`crypto\crypto_stream_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L726)
-- [`crypto\crypto_stream_keygen`](../../docs/core_catalog/catalog/base_libsodium.lmx#L727)
-- [`crypto\crypto_stream_messagebytes_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L728)
-- [`crypto\crypto_stream_noncebytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L729)
-- [`crypto\crypto_stream_primitive`](../../docs/core_catalog/catalog/base_libsodium.lmx#L730)
-- [`crypto\crypto_stream_salsa20`](../../docs/core_catalog/catalog/base_libsodium.lmx#L731)
-- [`crypto\crypto_stream_salsa2012`](../../docs/core_catalog/catalog/base_libsodium.lmx#L732)
-- [`crypto\crypto_stream_salsa2012_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L733)
-- [`crypto\crypto_stream_salsa2012_keygen`](../../docs/core_catalog/catalog/base_libsodium.lmx#L734)
-- [`crypto\crypto_stream_salsa2012_messagebytes_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L735)
-- [`crypto\crypto_stream_salsa2012_noncebytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L736)
-- [`crypto\crypto_stream_salsa2012_xor`](../../docs/core_catalog/catalog/base_libsodium.lmx#L737)
-- [`crypto\crypto_stream_salsa208`](../../docs/core_catalog/catalog/base_libsodium.lmx#L738)
-- [`crypto\crypto_stream_salsa208_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L739)
-- [`crypto\crypto_stream_salsa208_keygen`](../../docs/core_catalog/catalog/base_libsodium.lmx#L740)
-- [`crypto\crypto_stream_salsa208_messagebytes_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L741)
-- [`crypto\crypto_stream_salsa208_noncebytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L742)
-- [`crypto\crypto_stream_salsa208_xor`](../../docs/core_catalog/catalog/base_libsodium.lmx#L743)
-- [`crypto\crypto_stream_salsa20_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L744)
-- [`crypto\crypto_stream_salsa20_keygen`](../../docs/core_catalog/catalog/base_libsodium.lmx#L745)
-- [`crypto\crypto_stream_salsa20_messagebytes_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L746)
-- [`crypto\crypto_stream_salsa20_noncebytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L747)
-- [`crypto\crypto_stream_salsa20_xor`](../../docs/core_catalog/catalog/base_libsodium.lmx#L748)
-- [`crypto\crypto_stream_salsa20_xor_ic`](../../docs/core_catalog/catalog/base_libsodium.lmx#L749)
-- [`crypto\crypto_stream_xchacha20`](../../docs/core_catalog/catalog/base_libsodium.lmx#L750)
-- [`crypto\crypto_stream_xchacha20_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L751)
-- [`crypto\crypto_stream_xchacha20_keygen`](../../docs/core_catalog/catalog/base_libsodium.lmx#L752)
-- [`crypto\crypto_stream_xchacha20_messagebytes_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L753)
-- [`crypto\crypto_stream_xchacha20_noncebytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L754)
-- [`crypto\crypto_stream_xchacha20_xor`](../../docs/core_catalog/catalog/base_libsodium.lmx#L755)
-- [`crypto\crypto_stream_xchacha20_xor_ic`](../../docs/core_catalog/catalog/base_libsodium.lmx#L756)
-- [`crypto\crypto_stream_xor`](../../docs/core_catalog/catalog/base_libsodium.lmx#L757)
-- [`crypto\crypto_stream_xsalsa20`](../../docs/core_catalog/catalog/base_libsodium.lmx#L758)
-- [`crypto\crypto_stream_xsalsa20_keybytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L759)
-- [`crypto\crypto_stream_xsalsa20_keygen`](../../docs/core_catalog/catalog/base_libsodium.lmx#L760)
-- [`crypto\crypto_stream_xsalsa20_messagebytes_max`](../../docs/core_catalog/catalog/base_libsodium.lmx#L761)
-- [`crypto\crypto_stream_xsalsa20_noncebytes`](../../docs/core_catalog/catalog/base_libsodium.lmx#L762)
-- [`crypto\crypto_stream_xsalsa20_xor`](../../docs/core_catalog/catalog/base_libsodium.lmx#L763)
-- [`crypto\crypto_stream_xsalsa20_xor_ic`](../../docs/core_catalog/catalog/base_libsodium.lmx#L764)
-- [`crypto\mbedtls_aes_crypt_cbc`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L370) — Зашифровать или расшифровать полные блоки AES-CBC.
-- [`crypto\mbedtls_aes_crypt_cfb128`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L371) — Выполнить шифрование или расшифрование AES-CFB128.
-- [`crypto\mbedtls_aes_crypt_cfb8`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L372) — Выполнить шифрование или расшифрование AES-CFB8.
-- [`crypto\mbedtls_aes_crypt_ctr`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L373) — Выполнить шифрование или расшифрование AES-CTR.
-- [`crypto\mbedtls_aes_crypt_ecb`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L374) — Зашифровать или расшифровать один блок AES.
-- [`crypto\mbedtls_aes_crypt_ofb`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L375) — Выполнить шифрование или расшифрование AES-OFB с обратной связью по выходу.
-- [`crypto\mbedtls_aes_crypt_xts`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L376) — Зашифровать или расшифровать целую единицу данных XTS алгоритмом AES-XTS.
-- [`crypto\mbedtls_aes_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L377) — Освободить и очистить заданный контекст AES.
-- [`crypto\mbedtls_aes_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L378) — Инициализировать заданный контекст AES.
-- [`crypto\mbedtls_aes_self_test`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L379)
-- [`crypto\mbedtls_aes_setkey_dec`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L380) — Задать ключ расшифрования.
-- [`crypto\mbedtls_aes_setkey_enc`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L381) — Задать ключ шифрования.
-- [`crypto\mbedtls_aes_xts_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L382) — Освободить и очистить заданный контекст AES XTS.
-- [`crypto\mbedtls_aes_xts_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L383) — Инициализировать заданный контекст AES XTS.
-- [`crypto\mbedtls_aes_xts_setkey_dec`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L384) — Подготовить контекст XTS к расшифрованию и задать ключ.
-- [`crypto\mbedtls_aes_xts_setkey_enc`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L385) — Подготовить контекст XTS к шифрованию и задать ключ.
-- [`crypto\mbedtls_aria_crypt_cbc`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L386) — Зашифровать или расшифровать полные блоки ARIA-CBC.
-- [`crypto\mbedtls_aria_crypt_cfb128`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L387) — Выполнить шифрование или расшифрование ARIA-CFB128.
-- [`crypto\mbedtls_aria_crypt_ctr`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L388) — Выполнить шифрование или расшифрование ARIA-CTR.
-- [`crypto\mbedtls_aria_crypt_ecb`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L389) — Зашифровать или расшифровать один блок ARIA.
-- [`crypto\mbedtls_aria_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L390) — Освободить и очистить заданный контекст ARIA.
-- [`crypto\mbedtls_aria_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L391) — Инициализировать заданный контекст ARIA.
-- [`crypto\mbedtls_aria_self_test`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L392)
-- [`crypto\mbedtls_aria_setkey_dec`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L393) — Задать ключ расшифрования.
-- [`crypto\mbedtls_aria_setkey_enc`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L394) — Задать ключ шифрования.
-- [`crypto\mbedtls_camellia_crypt_cbc`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L435) — Зашифровать или расшифровать буфер в режиме CAMELLIA-CBC.
-- [`crypto\mbedtls_camellia_crypt_cfb128`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L436) — Зашифровать или расшифровать буфер в режиме CAMELLIA-CFB128.
-- [`crypto\mbedtls_camellia_crypt_ctr`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L437) — Зашифровать или расшифровать буфер в режиме CAMELLIA-CTR.
-- [`crypto\mbedtls_camellia_crypt_ecb`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L438) — Зашифровать или расшифровать блок в режиме CAMELLIA-ECB.
-- [`crypto\mbedtls_camellia_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L439) — Очистить контекст CAMELLIA.
-- [`crypto\mbedtls_camellia_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L440) — Инициализировать контекст CAMELLIA.
-- [`crypto\mbedtls_camellia_self_test`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L441)
-- [`crypto\mbedtls_camellia_setkey_dec`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L442) — Подготовить ключи раундов CAMELLIA для расшифрования.
-- [`crypto\mbedtls_camellia_setkey_enc`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L443) — Подготовить ключи раундов CAMELLIA для шифрования.
-- [`crypto\mbedtls_chacha20_crypt`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L457) — Зашифровать или расшифровать данные алгоритмом ChaCha20 с заданными ключом и nonce.
-- [`crypto\mbedtls_chacha20_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L458) — Освободить и очистить заданный контекст ChaCha20.
-- [`crypto\mbedtls_chacha20_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L459) — Инициализировать заданный контекст ChaCha20.
-- [`crypto\mbedtls_chacha20_self_test`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L460) — Выполнить самопроверку ChaCha20.
-- [`crypto\mbedtls_chacha20_setkey`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L461) — Задать ключ шифрования или расшифрования.
-- [`crypto\mbedtls_chacha20_starts`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L462) — Задать nonce и начальное значение счётчика.
-- [`crypto\mbedtls_chacha20_update`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L463) — Зашифровать или расшифровать данные.
-- [`crypto\mbedtls_cipher_check_tag`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L476) — Проверить тег подлинности шифра AEAD.
-- [`crypto\mbedtls_cipher_crypt`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L482) — Зашифровать или расшифровать данные за один вызов для любого шифра, кроме AEAD.
-- [`crypto\mbedtls_cipher_finish`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L483) — Завершить операцию шифра.
-- [`crypto\mbedtls_cipher_finish_padded`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L484) — Завершить операцию шифра.
-- [`crypto\mbedtls_cipher_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L485) — Освободить и очистить данные выбранного шифра в `ctx`.
-- [`crypto\mbedtls_cipher_get_block_size`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L486) — Получить размер блока заданного шифра в байтах.
-- [`crypto\mbedtls_cipher_get_cipher_mode`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L487) — Получить режим работы шифра.
-- [`crypto\mbedtls_cipher_get_iv_size`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L488) — Получить размер вектора инициализации или nonce шифра в байтах.
-- [`crypto\mbedtls_cipher_get_key_bitlen`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L489) — Получить длину ключа шифра.
-- [`crypto\mbedtls_cipher_get_name`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L490) — Получить имя заданного шифра строкой.
-- [`crypto\mbedtls_cipher_get_operation`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L491) — Получить выполняемую операцию заданного шифра.
-- [`crypto\mbedtls_cipher_get_type`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L492) — Получить тип заданного шифра.
-- [`crypto\mbedtls_cipher_info_from_string`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L493) — Получить сведения о шифре по его имени.
-- [`crypto\mbedtls_cipher_info_from_type`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L494) — Получить сведения о шифре по его типу.
-- [`crypto\mbedtls_cipher_info_from_values`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L495) — Получить сведения о шифре по его идентификатору, размеру ключа и режиму.
-- [`crypto\mbedtls_cipher_info_get_block_size`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L496) — Получить размер блока в байтах из структуры сведений о шифре.
-- [`crypto\mbedtls_cipher_info_get_iv_size`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L497) — Получить размер вектора инициализации или nonce в байтах из структуры сведений о шифре.
-- [`crypto\mbedtls_cipher_info_get_key_bitlen`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L498) — Получить размер ключа из структуры сведений о шифре.
-- [`crypto\mbedtls_cipher_info_get_mode`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L499) — Получить режим работы из структуры сведений о шифре.
-- [`crypto\mbedtls_cipher_info_get_name`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L500) — Получить понятное человеку название из структуры сведений о шифре.
-- [`crypto\mbedtls_cipher_info_get_type`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L501) — Получить идентификатор из структуры сведений о шифре.
-- [`crypto\mbedtls_cipher_info_has_variable_iv_size`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L502) — Вернуть ненулевое значение, если размер вектора инициализации данного шифра может меняться.
-- [`crypto\mbedtls_cipher_info_has_variable_key_bitlen`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L503) — Вернуть ненулевое значение, если длина ключа данного шифра может меняться.
-- [`crypto\mbedtls_cipher_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L504) — Инициализировать `ctx` со значением `NONE`.
-- [`crypto\mbedtls_cipher_list`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L505) — Получить список шифров, поддерживаемых общим модулем шифрования.
-- [`crypto\mbedtls_cipher_reset`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L506) — Сбросить состояние шифра.
-- [`crypto\mbedtls_cipher_set_iv`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L507)
-- [`crypto\mbedtls_cipher_set_padding_mode`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L508) — Задать способ заполнения для режимов шифрования, использующих заполнение.
-- [`crypto\mbedtls_cipher_setkey`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L509) — Задать ключ для данного контекста.
-- [`crypto\mbedtls_cipher_setup`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L510) — Подготовить контекст шифра к работе с заданным криптографическим примитивом.
-- [`crypto\mbedtls_cipher_setup_psa`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L511)
-- [`crypto\mbedtls_cipher_update`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L512) — Передать следующую порцию данных шифру.
-- [`crypto\mbedtls_cipher_update_ad`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L513) — Добавить дополнительные данные для шифра AEAD.
-- [`crypto\mbedtls_cipher_write_tag`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L514) — Записать тег подлинности шифра AEAD.
-- [`crypto\mbedtls_des3_crypt_cbc`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L533) — Зашифровать или расшифровать буфер в режиме 3DES-CBC.
-- [`crypto\mbedtls_des3_crypt_ecb`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L534) — Зашифровать или расшифровать блок в режиме 3DES-ECB.
-- [`crypto\mbedtls_des3_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L535)
-- [`crypto\mbedtls_des3_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L536)
-- [`crypto\mbedtls_des3_set2key_dec`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L537) — Подготовить 112-битные ключи раундов Triple-DES для расшифрования.
-- [`crypto\mbedtls_des3_set2key_enc`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L538) — Подготовить 112-битные ключи раундов Triple-DES для шифрования.
-- [`crypto\mbedtls_des3_set3key_dec`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L539) — Подготовить 168-битные ключи раундов Triple-DES для расшифрования.
-- [`crypto\mbedtls_des3_set3key_enc`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L540) — Подготовить 168-битные ключи раундов Triple-DES для шифрования.
-- [`crypto\mbedtls_des_crypt_cbc`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L541) — Зашифровать или расшифровать буфер в режиме DES-CBC.
-- [`crypto\mbedtls_des_crypt_ecb`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L542) — Зашифровать или расшифровать блок в режиме DES-ECB.
-- [`crypto\mbedtls_des_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L543)
-- [`crypto\mbedtls_des_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L544)
-- [`crypto\mbedtls_des_key_check_key_parity`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L545) — Проверить нечётный паритет ключа.
-- [`crypto\mbedtls_des_key_check_weak`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L546) — Проверить, что ключ DES не является слабым или полуслабым.
-- [`crypto\mbedtls_des_key_set_parity`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L547) — Установить нечётный паритет заданного ключа.
-- [`crypto\mbedtls_des_self_test`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L548)
-- [`crypto\mbedtls_des_setkey`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L549)
-- [`crypto\mbedtls_des_setkey_dec`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L550) — Подготовить расписание 56-битного ключа DES для расшифрования.
-- [`crypto\mbedtls_des_setkey_enc`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L551) — Подготовить расписание 56-битного ключа DES для шифрования.
-- [`crypto\mbedtls_internal_aes_decrypt`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L711) — Расшифровать блок AES.
-- [`crypto\mbedtls_internal_aes_encrypt`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L712) — Зашифровать блок AES.
-- [`crypto\mbedtls_oid_get_cipher_alg`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L855) — Получить `cipher_type` по OID алгоритма шифрования.
-- [`crypto\psa_can_do_cipher`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1351) — Проверить, готова ли PSA работать с данным шифром.
-- [`crypto\psa_cipher_abort`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1353) — Прервать операцию шифрования.
-- [`crypto\psa_cipher_decrypt`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1354) — Расшифровать сообщение симметричным шифром.
-- [`crypto\psa_cipher_decrypt_setup`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1355) — Задать ключ для поэтапного симметричного расшифрования.
-- [`crypto\psa_cipher_encrypt`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1356) — Зашифровать сообщение симметричным шифром.
-- [`crypto\psa_cipher_encrypt_setup`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1357) — Задать ключ для поэтапного симметричного шифрования.
-- [`crypto\psa_cipher_finish`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1358) — Завершить шифрование или расшифрование сообщения.
-- [`crypto\psa_cipher_generate_iv`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1359) — Сгенерировать вектор инициализации IV для симметричного шифрования.
-- [`crypto\psa_cipher_operation_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1360)
-- [`crypto\psa_cipher_set_iv`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1361) — Задать вектор инициализации для симметричного шифрования или расшифрования.
-- [`crypto\psa_cipher_update`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1362) — Зашифровать или расшифровать фрагмент сообщения в активной операции.
-- [`crypto\sodium_runtime_has_aesni`](../../docs/core_catalog/catalog/base_libsodium.lmx#L840)
+### ChaCha20 и производные ключа
+
+Варианты различаются представлением nonce и счётчика; HChaCha20 получает производный ключ.
+
+- `crypto\crypto_chacha20_djb`
+- `crypto\crypto_chacha20_h`
+- `crypto\crypto_chacha20_ietf`
+- `crypto\crypto_chacha20_x`
+- `crypto\crypto_core_hchacha20`
+- `crypto\crypto_core_hchacha20_constbytes`
+- `crypto\crypto_core_hchacha20_inputbytes`
+- `crypto\crypto_core_hchacha20_keybytes`
+- `crypto\crypto_core_hchacha20_outputbytes`
+- `crypto\crypto_stream_chacha20`
+- `crypto\crypto_stream_chacha20_ietf`
+- `crypto\crypto_stream_chacha20_ietf_keybytes`
+- `crypto\crypto_stream_chacha20_ietf_keygen`
+- `crypto\crypto_stream_chacha20_ietf_messagebytes_max`
+- `crypto\crypto_stream_chacha20_ietf_noncebytes`
+- `crypto\crypto_stream_chacha20_ietf_xor`
+- `crypto\crypto_stream_chacha20_ietf_xor_ic`
+- `crypto\crypto_stream_chacha20_keybytes`
+- `crypto\crypto_stream_chacha20_keygen`
+- `crypto\crypto_stream_chacha20_messagebytes_max`
+- `crypto\crypto_stream_chacha20_noncebytes`
+- `crypto\crypto_stream_chacha20_xor`
+- `crypto\crypto_stream_chacha20_xor_ic`
+- `crypto\crypto_stream_xchacha20`
+- `crypto\crypto_stream_xchacha20_keybytes`
+- `crypto\crypto_stream_xchacha20_keygen`
+- `crypto\crypto_stream_xchacha20_messagebytes_max`
+- `crypto\crypto_stream_xchacha20_noncebytes`
+- `crypto\crypto_stream_xchacha20_xor`
+- `crypto\crypto_stream_xchacha20_xor_ic`
+- `crypto\mbedtls_chacha20_crypt` — Зашифровать или расшифровать данные алгоритмом ChaCha20 с заданными ключом и nonce.
+- `crypto\mbedtls_chacha20_free` — Освободить и очистить заданный контекст ChaCha20.
+- `crypto\mbedtls_chacha20_init` — Инициализировать заданный контекст ChaCha20.
+- `crypto\mbedtls_chacha20_self_test` — Выполнить самопроверку ChaCha20.
+- `crypto\mbedtls_chacha20_setkey` — Задать ключ шифрования или расшифрования.
+- `crypto\mbedtls_chacha20_starts` — Задать nonce и начальное значение счётчика.
+- `crypto\mbedtls_chacha20_update` — Зашифровать или расшифровать данные.
+
+### Salsa20 и XSalsa20
+
+Потоковые операции получают байты ключевого потока или применяют их к данным через XOR.
+
+- `crypto\crypto_core_hsalsa20`
+- `crypto\crypto_core_hsalsa20_constbytes`
+- `crypto\crypto_core_hsalsa20_inputbytes`
+- `crypto\crypto_core_hsalsa20_keybytes`
+- `crypto\crypto_core_hsalsa20_outputbytes`
+- `crypto\crypto_core_salsa20`
+- `crypto\crypto_core_salsa2012`
+- `crypto\crypto_core_salsa2012_constbytes`
+- `crypto\crypto_core_salsa2012_inputbytes`
+- `crypto\crypto_core_salsa2012_keybytes`
+- `crypto\crypto_core_salsa2012_outputbytes`
+- `crypto\crypto_core_salsa208`
+- `crypto\crypto_core_salsa208_constbytes`
+- `crypto\crypto_core_salsa208_inputbytes`
+- `crypto\crypto_core_salsa208_keybytes`
+- `crypto\crypto_core_salsa208_outputbytes`
+- `crypto\crypto_core_salsa20_constbytes`
+- `crypto\crypto_core_salsa20_inputbytes`
+- `crypto\crypto_core_salsa20_keybytes`
+- `crypto\crypto_core_salsa20_outputbytes`
+- `crypto\crypto_stream_salsa20`
+- `crypto\crypto_stream_salsa2012`
+- `crypto\crypto_stream_salsa2012_keybytes`
+- `crypto\crypto_stream_salsa2012_keygen`
+- `crypto\crypto_stream_salsa2012_messagebytes_max`
+- `crypto\crypto_stream_salsa2012_noncebytes`
+- `crypto\crypto_stream_salsa2012_xor`
+- `crypto\crypto_stream_salsa208`
+- `crypto\crypto_stream_salsa208_keybytes`
+- `crypto\crypto_stream_salsa208_keygen`
+- `crypto\crypto_stream_salsa208_messagebytes_max`
+- `crypto\crypto_stream_salsa208_noncebytes`
+- `crypto\crypto_stream_salsa208_xor`
+- `crypto\crypto_stream_salsa20_keybytes`
+- `crypto\crypto_stream_salsa20_keygen`
+- `crypto\crypto_stream_salsa20_messagebytes_max`
+- `crypto\crypto_stream_salsa20_noncebytes`
+- `crypto\crypto_stream_salsa20_xor`
+- `crypto\crypto_stream_salsa20_xor_ic`
+- `crypto\crypto_stream_xsalsa20`
+- `crypto\crypto_stream_xsalsa20_keybytes`
+- `crypto\crypto_stream_xsalsa20_keygen`
+- `crypto\crypto_stream_xsalsa20_messagebytes_max`
+- `crypto\crypto_stream_xsalsa20_noncebytes`
+- `crypto\crypto_stream_xsalsa20_xor`
+- `crypto\crypto_stream_xsalsa20_xor_ic`
+
+### Шифрование IP-адресов
+
+Семейство преобразует адреса выбранным ключом; варианты различаются форматом входа и дополнительными параметрами.
+
+- `crypto\crypto_ipcrypt_bytes`
+- `crypto\crypto_ipcrypt_decrypt`
+- `crypto\crypto_ipcrypt_encrypt`
+- `crypto\crypto_ipcrypt_keybytes`
+- `crypto\crypto_ipcrypt_keygen`
+- `crypto\crypto_ipcrypt_nd_decrypt`
+- `crypto\crypto_ipcrypt_nd_encrypt`
+- `crypto\crypto_ipcrypt_nd_inputbytes`
+- `crypto\crypto_ipcrypt_nd_keybytes`
+- `crypto\crypto_ipcrypt_nd_keygen`
+- `crypto\crypto_ipcrypt_nd_outputbytes`
+- `crypto\crypto_ipcrypt_nd_tweakbytes`
+- `crypto\crypto_ipcrypt_ndx_decrypt`
+- `crypto\crypto_ipcrypt_ndx_encrypt`
+- `crypto\crypto_ipcrypt_ndx_inputbytes`
+- `crypto\crypto_ipcrypt_ndx_keybytes`
+- `crypto\crypto_ipcrypt_ndx_keygen`
+- `crypto\crypto_ipcrypt_ndx_outputbytes`
+- `crypto\crypto_ipcrypt_ndx_tweakbytes`
+- `crypto\crypto_ipcrypt_pfx_bytes`
+- `crypto\crypto_ipcrypt_pfx_decrypt`
+- `crypto\crypto_ipcrypt_pfx_encrypt`
+- `crypto\crypto_ipcrypt_pfx_keybytes`
+- `crypto\crypto_ipcrypt_pfx_keygen`
+
+### Генерация ключевого потока
+
+Функции получают поток байтов или объединяют его с сообщением через XOR.
+
+- `crypto\crypto_stream`
+- `crypto\crypto_stream_keybytes`
+- `crypto\crypto_stream_keygen`
+- `crypto\crypto_stream_messagebytes_max`
+- `crypto\crypto_stream_noncebytes`
+- `crypto\crypto_stream_primitive`
+- `crypto\crypto_stream_xor`
+
+### AES и режимы блочного шифра
+
+Режим задаёт обработку блоков, IV и состояние между частями сообщения.
+
+- `crypto\mbedtls_aes_crypt_cbc` — Зашифровать или расшифровать полные блоки AES-CBC.
+- `crypto\mbedtls_aes_crypt_cfb128` — Выполнить шифрование или расшифрование AES-CFB128.
+- `crypto\mbedtls_aes_crypt_cfb8` — Выполнить шифрование или расшифрование AES-CFB8.
+- `crypto\mbedtls_aes_crypt_ctr` — Выполнить шифрование или расшифрование AES-CTR.
+- `crypto\mbedtls_aes_crypt_ecb` — Зашифровать или расшифровать один блок AES.
+- `crypto\mbedtls_aes_crypt_ofb` — Выполнить шифрование или расшифрование AES-OFB с обратной связью по выходу.
+- `crypto\mbedtls_aes_crypt_xts` — Зашифровать или расшифровать целую единицу данных XTS алгоритмом AES-XTS.
+- `crypto\mbedtls_aes_free` — Освободить и очистить заданный контекст AES.
+- `crypto\mbedtls_aes_init` — Инициализировать заданный контекст AES.
+- `crypto\mbedtls_aes_self_test`
+- `crypto\mbedtls_aes_setkey_dec` — Задать ключ расшифрования.
+- `crypto\mbedtls_aes_setkey_enc` — Задать ключ шифрования.
+- `crypto\mbedtls_aes_xts_free` — Освободить и очистить заданный контекст AES XTS.
+- `crypto\mbedtls_aes_xts_init` — Инициализировать заданный контекст AES XTS.
+- `crypto\mbedtls_aes_xts_setkey_dec` — Подготовить контекст XTS к расшифрованию и задать ключ.
+- `crypto\mbedtls_aes_xts_setkey_enc` — Подготовить контекст XTS к шифрованию и задать ключ.
+- `crypto\mbedtls_internal_aes_decrypt` — Расшифровать блок AES.
+- `crypto\mbedtls_internal_aes_encrypt` — Зашифровать блок AES.
+- `crypto\sodium_runtime_has_aesni`
+
+### ARIA
+
+Контекст хранит ключ ARIA; режим выбирает способ обработки блоков и IV.
+
+- `crypto\mbedtls_aria_crypt_cbc` — Зашифровать или расшифровать полные блоки ARIA-CBC.
+- `crypto\mbedtls_aria_crypt_cfb128` — Выполнить шифрование или расшифрование ARIA-CFB128.
+- `crypto\mbedtls_aria_crypt_ctr` — Выполнить шифрование или расшифрование ARIA-CTR.
+- `crypto\mbedtls_aria_crypt_ecb` — Зашифровать или расшифровать один блок ARIA.
+- `crypto\mbedtls_aria_free` — Освободить и очистить заданный контекст ARIA.
+- `crypto\mbedtls_aria_init` — Инициализировать заданный контекст ARIA.
+- `crypto\mbedtls_aria_self_test`
+- `crypto\mbedtls_aria_setkey_dec` — Задать ключ расшифрования.
+- `crypto\mbedtls_aria_setkey_enc` — Задать ключ шифрования.
+- `crypto\mbedtls_cipher_info_has_variable_iv_size` — Вернуть ненулевое значение, если размер вектора инициализации данного шифра может меняться.
+- `crypto\mbedtls_cipher_info_has_variable_key_bitlen` — Вернуть ненулевое значение, если длина ключа данного шифра может меняться.
+
+### Camellia
+
+После задания ключа выбранный режим обрабатывает блоки сообщения.
+
+- `crypto\mbedtls_camellia_crypt_cbc` — Зашифровать или расшифровать буфер в режиме CAMELLIA-CBC.
+- `crypto\mbedtls_camellia_crypt_cfb128` — Зашифровать или расшифровать буфер в режиме CAMELLIA-CFB128.
+- `crypto\mbedtls_camellia_crypt_ctr` — Зашифровать или расшифровать буфер в режиме CAMELLIA-CTR.
+- `crypto\mbedtls_camellia_crypt_ecb` — Зашифровать или расшифровать блок в режиме CAMELLIA-ECB.
+- `crypto\mbedtls_camellia_free` — Очистить контекст CAMELLIA.
+- `crypto\mbedtls_camellia_init` — Инициализировать контекст CAMELLIA.
+- `crypto\mbedtls_camellia_self_test`
+- `crypto\mbedtls_camellia_setkey_dec` — Подготовить ключи раундов CAMELLIA для расшифрования.
+- `crypto\mbedtls_camellia_setkey_enc` — Подготовить ключи раундов CAMELLIA для шифрования.
+
+### Блочные шифры и общий cipher-контекст
+
+Общий контекст выбирает шифр и его параметры, затем принимает данные и завершает обработку.
+
+- `crypto\mbedtls_cipher_check_tag` — Проверить тег подлинности шифра AEAD.
+- `crypto\mbedtls_cipher_crypt` — Зашифровать или расшифровать данные за один вызов для любого шифра, кроме AEAD.
+- `crypto\mbedtls_cipher_finish` — Завершить операцию шифра.
+- `crypto\mbedtls_cipher_finish_padded` — Завершить операцию шифра.
+- `crypto\mbedtls_cipher_free` — Освободить и очистить данные выбранного шифра в `ctx`.
+- `crypto\mbedtls_cipher_get_block_size` — Получить размер блока заданного шифра в байтах.
+- `crypto\mbedtls_cipher_get_cipher_mode` — Получить режим работы шифра.
+- `crypto\mbedtls_cipher_get_iv_size` — Получить размер вектора инициализации или nonce шифра в байтах.
+- `crypto\mbedtls_cipher_get_key_bitlen` — Получить длину ключа шифра.
+- `crypto\mbedtls_cipher_get_name` — Получить имя заданного шифра строкой.
+- `crypto\mbedtls_cipher_get_operation` — Получить выполняемую операцию заданного шифра.
+- `crypto\mbedtls_cipher_get_type` — Получить тип заданного шифра.
+- `crypto\mbedtls_cipher_info_from_string` — Получить сведения о шифре по его имени.
+- `crypto\mbedtls_cipher_info_from_type` — Получить сведения о шифре по его типу.
+- `crypto\mbedtls_cipher_info_from_values` — Получить сведения о шифре по его идентификатору, размеру ключа и режиму.
+- `crypto\mbedtls_cipher_info_get_block_size` — Получить размер блока в байтах из структуры сведений о шифре.
+- `crypto\mbedtls_cipher_info_get_iv_size` — Получить размер вектора инициализации или nonce в байтах из структуры сведений о шифре.
+- `crypto\mbedtls_cipher_info_get_key_bitlen` — Получить размер ключа из структуры сведений о шифре.
+- `crypto\mbedtls_cipher_info_get_mode` — Получить режим работы из структуры сведений о шифре.
+- `crypto\mbedtls_cipher_info_get_name` — Получить понятное человеку название из структуры сведений о шифре.
+- `crypto\mbedtls_cipher_info_get_type` — Получить идентификатор из структуры сведений о шифре.
+- `crypto\mbedtls_cipher_init` — Инициализировать `ctx` со значением `NONE`.
+- `crypto\mbedtls_cipher_list` — Получить список шифров, поддерживаемых общим модулем шифрования.
+- `crypto\mbedtls_cipher_reset` — Сбросить состояние шифра.
+- `crypto\mbedtls_cipher_set_iv`
+- `crypto\mbedtls_cipher_set_padding_mode` — Задать способ заполнения для режимов шифрования, использующих заполнение.
+- `crypto\mbedtls_cipher_setkey` — Задать ключ для данного контекста.
+- `crypto\mbedtls_cipher_setup` — Подготовить контекст шифра к работе с заданным криптографическим примитивом.
+- `crypto\mbedtls_cipher_setup_psa`
+- `crypto\mbedtls_cipher_update` — Передать следующую порцию данных шифру.
+- `crypto\mbedtls_cipher_update_ad` — Добавить дополнительные данные для шифра AEAD.
+- `crypto\mbedtls_cipher_write_tag` — Записать тег подлинности шифра AEAD.
+- `crypto\psa_can_do_cipher` — Проверить, готова ли PSA работать с данным шифром.
+- `crypto\psa_cipher_abort` — Прервать операцию шифрования.
+- `crypto\psa_cipher_decrypt` — Расшифровать сообщение симметричным шифром.
+- `crypto\psa_cipher_decrypt_setup` — Задать ключ для поэтапного симметричного расшифрования.
+- `crypto\psa_cipher_encrypt` — Зашифровать сообщение симметричным шифром.
+- `crypto\psa_cipher_encrypt_setup` — Задать ключ для поэтапного симметричного шифрования.
+- `crypto\psa_cipher_finish` — Завершить шифрование или расшифрование сообщения.
+- `crypto\psa_cipher_generate_iv` — Сгенерировать вектор инициализации IV для симметричного шифрования.
+- `crypto\psa_cipher_operation_init`
+- `crypto\psa_cipher_set_iv` — Задать вектор инициализации для симметричного шифрования или расшифрования.
+- `crypto\psa_cipher_update` — Зашифровать или расшифровать фрагмент сообщения в активной операции.
+- `crypto\apr_crypto_block_cleanup` — Очистить контекст шифрования и расшифрования.
+- `crypto\apr_crypto_block_decrypt` — Расшифровать данные из `in` и записать в `out`.
+- `crypto\apr_crypto_block_decrypt_finish` — Расшифровать последний блок и записать в `out`.
+- `crypto\apr_crypto_block_decrypt_init` — Инициализировать контекст расшифрования произвольных данных заданным ключом.
+- `crypto\apr_crypto_block_encrypt` — Зашифровать данные из `in` и записать в `out`.
+- `crypto\apr_crypto_block_encrypt_finish` — Зашифровать последний блок и записать в `out`.
+- `crypto\apr_crypto_block_encrypt_init` — Инициализировать контекст шифрования произвольных данных заданным ключом.
+
+### DES и Triple DES
+
+Семейство содержит подготовку ключей, проверку их свойств и обработку блоков.
+
+- `crypto\mbedtls_des3_crypt_cbc` — Зашифровать или расшифровать буфер в режиме 3DES-CBC.
+- `crypto\mbedtls_des3_crypt_ecb` — Зашифровать или расшифровать блок в режиме 3DES-ECB.
+- `crypto\mbedtls_des3_free`
+- `crypto\mbedtls_des3_init`
+- `crypto\mbedtls_des3_set2key_dec` — Подготовить 112-битные ключи раундов Triple-DES для расшифрования.
+- `crypto\mbedtls_des3_set2key_enc` — Подготовить 112-битные ключи раундов Triple-DES для шифрования.
+- `crypto\mbedtls_des3_set3key_dec` — Подготовить 168-битные ключи раундов Triple-DES для расшифрования.
+- `crypto\mbedtls_des3_set3key_enc` — Подготовить 168-битные ключи раундов Triple-DES для шифрования.
+- `crypto\mbedtls_des_crypt_cbc` — Зашифровать или расшифровать буфер в режиме DES-CBC.
+- `crypto\mbedtls_des_crypt_ecb` — Зашифровать или расшифровать блок в режиме DES-ECB.
+- `crypto\mbedtls_des_free`
+- `crypto\mbedtls_des_init`
+- `crypto\mbedtls_des_key_check_key_parity` — Проверить нечётный паритет ключа.
+- `crypto\mbedtls_des_key_check_weak` — Проверить, что ключ DES не является слабым или полуслабым.
+- `crypto\mbedtls_des_key_set_parity` — Установить нечётный паритет заданного ключа.
+- `crypto\mbedtls_des_self_test`
+- `crypto\mbedtls_des_setkey`
+- `crypto\mbedtls_des_setkey_dec` — Подготовить расписание 56-битного ключа DES для расшифрования.
+- `crypto\mbedtls_des_setkey_enc` — Подготовить расписание 56-битного ключа DES для шифрования.
+
+### Чтение состояния и параметров
+
+Запросы возвращают свойства существующего объекта, размеры и результаты предыдущей работы.
+
+- `crypto\mbedtls_oid_get_cipher_alg` — Получить `cipher_type` по OID алгоритма шифрования.
 
 [Все группы операторов](../operators.ru.md) · [Криптография](crypto.ru.md)

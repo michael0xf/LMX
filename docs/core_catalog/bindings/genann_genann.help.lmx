@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_genann_genann:
     int: formatVersion 1
@@ -23,6 +23,14 @@ C99Help_genann_genann:
         []char: nativeAvailability "declared_source_profile_not_link_checked"
         []char: upstreamNote00 "genann_run returns output storage owned by the network; consume it before another operation reuses that storage."
         []char: upstreamNote01 "The retained serialization example restores the custom linear output activation after loading."
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Активация нейронной сети"
+            []char: summary "genann реализует небольшие полносвязные нейронные сети с выбираемыми функциями активации."
+            []char: operation "Линейная активация точно сохраняет значение 3.25."
+            []char: upstreamNote00 "genann_run возвращает буфер результата, принадлежащий сети. Используйте результат до того, как другая операция перезапишет этот буфер."
+            []char: upstreamNote01 "В сохранённом примере сериализации после загрузки восстанавливается пользовательская линейная функция активации выхода."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

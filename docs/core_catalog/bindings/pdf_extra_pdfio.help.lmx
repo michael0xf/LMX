@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_pdf_extra_pdfio:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_pdf_extra_pdfio:
         []char: version "1.6.6"
         []char: license "Apache-2.0 with optional exceptions; embedded MD5 Zlib-style and SHA-256 BSD-3-Clause notices; CC0-1.0 ICC data"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "PDFio — длина PDF-массива"
+            []char: summary "Чтение и запись PDF. Словари, массивы, объекты и потоки принадлежат файлу."
+            []char: operation "Подсчёт двух числовых значений в PDF-массиве."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

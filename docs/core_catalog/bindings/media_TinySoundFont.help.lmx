@@ -1,4 +1,4 @@
-# English help DATA with actual LMX example and test bodies.
+# LMX help DATA with adjacent Brief translations, examples and test bodies.
 # Production P0, translator and LMX runtime: NOT_RUN.
 C99Help_media_TinySoundFont:
     int: formatVersion 1
@@ -21,6 +21,12 @@ C99Help_media_TinySoundFont:
         []char: version "header v0.9; pinned commit"
         []char: license "MIT (TinySoundFont); Zlib (TinyMidiLoader, embedded in tml.h)"
         []char: nativeAvailability "native_selected_profile_link_checked"
+    ---
+    BriefTranslations:
+        ru:
+            []char: title "Проверка MIDI-загрузчика"
+            []char: summary "TinySoundFont синтезирует звук SoundFont; сопутствующий TinyMidiLoader разбирает MIDI-сообщения из памяти или потоков."
+            []char: operation "Отклонение 14 нулевых байтов как неверного заголовка MThd."
     ---
     Requirements:
         []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."

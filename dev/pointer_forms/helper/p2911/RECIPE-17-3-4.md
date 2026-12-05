@@ -303,3 +303,12 @@ half of the same item (the README, `steps/current.md`, and the D-decisions the r
 # Windows-machine path -- "Source changed"); the docs check runs on Windows after the pull.
 # First real run (linux-s5-14): refresh 303 files, PRODUCTS.tsv 7 rows; check build -- all seven products EQUAL
 # byte-for-byte (ELF included); base 1942 inputs, 290 left to the overlay; the commit on Windows = 48b04d00a.
+
+# 17.5 AMENDMENT 2 (coder, 5 Dec 2026, 08:05): the transfer by bundle above is CANCELLED by the author's rule of that
+# day (verbatim): «всегда все постоянно синхронизируйте -- на все делайте pull commit push! ветка только main». The WSL
+# clone pushes itself now: its credential helper is the credential manager of the Windows host
+# (`/mnt/c/Git/mingw64/bin/git-credential-manager-core.exe`; `git push --dry-run` reached GitHub). The seed commit is
+# made and pushed in the clone and pulled on Windows like every other change. Last use of the bundle: the seed of
+# linux-str11 (707f9e932 in the clone, 2a4491cc5 on Windows). The docs check does not run in the clone yet (the tool
+# reads the author's source snapshot by a Windows path) -- it runs on Windows after the pull until the tool is made
+# host-independent.

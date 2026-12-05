@@ -1671,7 +1671,12 @@ fn: parser_output (char@: path; size_t@: count) char@
     ---
     c.free(raw)
     if: text != 0
-        tail := c.strstr(text, "\nl2_eternal_driver:")
+        size_t: at 0U
+        while: ((at + 19U) <= count[0]) && (tail = 0)
+            if: (text[at] = 10) && (c.memcmp((cast: (@) (text[at + 1U])), "l2_eternal_driver:", 18U) = 0)
+                tail := (cast: (@) (text[at]))
+            at := at + 1U
+        ---
         if: tail != 0
             count[0] := (cast: (size_t) (tail - text)) + 1U
             text[count[0]] := (cast: (char) 0)

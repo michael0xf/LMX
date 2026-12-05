@@ -47,7 +47,7 @@ copy_named_parts	graph	tests/graph/copy_named_parts.lm3	0 1 0
 data_declared_method	graph	tests/graph/data_declared_method.lm3	0 1 0	
 declaration_site_auto	graph	tests/graph/declaration_site_auto.lm3	0 1 0	
 declaration_site_projection	graph	tests/graph/declaration_site_projection.lm3	0 1 0	
-declare_merge	graph	tests/graph/declare_merge.lm3	1 1 2	
+declare_merge	graph	tests/graph/declare_merge.lm3	4 1 2	
 declared_model_missing	graph	tests/graph/declared_model_missing.lm3	1 1 4	Case\run
 declarg_a03_absent_name_then_positional	graph	tests/graph/declarg_a03_absent_name_then_positional.lm3	0 1 0	
 declarg_a03c_then_named_own_position	graph	tests/graph/declarg_a03c_then_named_own_position.lm3	0 1 0	

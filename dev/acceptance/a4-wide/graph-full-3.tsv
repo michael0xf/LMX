@@ -46,7 +46,7 @@ copy_binding_walk	graph	tests/graph/copy_binding_walk.lm3	0 2 0
 copy_held_state	graph	tests/graph/copy_held_state.lm3	0 1 0	
 copy_scope_unentered	graph	tests/graph/copy_scope_unentered.lm3	0 1 0	
 data_part_occurrence_index	graph	tests/graph/data_part_occurrence_index.lm3	0 1 0	
-declaration_site_overlap	graph	tests/graph/declaration_site_overlap.lm3	1 1 2	
+declaration_site_overlap	graph	tests/graph/declaration_site_overlap.lm3	4 1 2	
 declare_forms	graph	tests/graph/declare_forms.lm3	0 1 0	
 declared_model_interface	graph	tests/graph/declared_model_interface.lm3	0 1 0	
 declarg_a03_absent_name_alone	graph	tests/graph/declarg_a03_absent_name_alone.lm3	0 1 0	
@@ -129,7 +129,7 @@ receiving_qualified_read	graph	tests/graph/receiving_qualified_read.lm3	1 1 5
 reference_alias	graph	tests/graph/reference_alias.lm3	0 1 0	
 reference_work	graph	tests/graph/reference_work.lm3	0 1 0	
 root_computed_namespace	graph	tests/graph/root_computed_namespace.lm3	0 1 0	
-root_occurrence_index	graph	tests/graph/root_occurrence_index.lm3	1 1 2	
+root_occurrence_index	graph	tests/graph/root_occurrence_index.lm3	4 1 2	
 saved_address	graph	tests/graph/saved_address.lm3	0 1 0	
 sc_input_autofill_root	graph	tests/graph/sc_input_autofill_root.lm3	0 1 0	Main
 sc_input_not_caller_place	graph	tests/graph/sc_input_not_caller_place.lm3	0 1 0	Main

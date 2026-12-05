@@ -8,8 +8,20 @@ D=$(cd -- "$(dirname -- "$0")" && pwd) || exit 2
 R=$(cd -- "$D/../../../.." && pwd) || exit 2
 A=$R/build2/opus-lw
 free_mb() {
-  if [ -r /proc/meminfo ]; then awk '/MemAvailable:/ {printf "%d", $2/1024}' /proc/meminfo; else
+  if [ -r /proc/meminfo ]; then
+    awk '/MemAvailable:/ {printf "%d", $2/1024}' /proc/meminfo
+  elif command -v powershell >/dev/null 2>&1; then
     powershell -NoProfile -Command "[math]::Round((Get-CimInstance Win32_OperatingSystem).FreeVirtualMemory/1024)" | tr -d '\r'
+  else
+    # macOS: reclaimable pages (free + speculative + inactive + purgeable), same estimate as guarded_build.sh
+    /usr/bin/vm_stat 2>/dev/null | awk '
+      /page size of/ { ps = $8 }
+      /^Pages free:/ { gsub(/\./, "", $3); f = $3 }
+      /^Pages speculative:/ { gsub(/\./, "", $3); s = $3 }
+      /^Pages inactive:/ { gsub(/\./, "", $3); i = $3 }
+      /^Pages purgeable:/ { gsub(/\./, "", $3); p = $3 }
+      END { if (ps + 0 == 0) ps = 4096; printf "%d", int((f + s + i + p) * ps / 1024 / 1024) }
+    '
   fi
 }
 step() {

@@ -12,16 +12,33 @@
 # run_lw_parts.sh passes its own R, because this script is copied into the receipts and runs from there.
 set -u
 LABEL=$1; PART=$2; NAME=$3
-FLOOR_MB=2500
-R=${4:-C:/Nyasha_Planet/LMX}
+# Windows/Linux default 2500 MB of free commit; Darwin MemAvailable-equivalent is tighter on an 8 GB host —
+# PART_FLOOR_MB overrides. (Mac self-build, 5 Dec 2026.)
+FLOOR_MB=${PART_FLOOR_MB:-2500}
+case "$(uname -s 2>/dev/null)" in Darwin) FLOOR_MB=${PART_FLOOR_MB:-900} ;; esac
+R=${4:-}
+if [ -z "$R" ]; then
+  R=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../.." && { pwd -W 2>/dev/null || pwd; })
+fi
 PY=
 for _c in python3 python; do
   if command -v "$_c" >/dev/null 2>&1 && "$_c" -I -B -c pass >/dev/null 2>&1; then PY=$(command -v "$_c"); break; fi
 done
 [ -n "$PY" ] || { echo "PART-REFUSED: no python"; exit 5; }
 free_mem() {
-  if [ -r /proc/meminfo ]; then awk '/MemAvailable:/ {printf "%d", $2/1024}' /proc/meminfo; else
+  if [ -r /proc/meminfo ]; then
+    awk '/MemAvailable:/ {printf "%d", $2/1024}' /proc/meminfo
+  elif command -v powershell >/dev/null 2>&1; then
     powershell -NoProfile -Command "[math]::Round((Get-CimInstance Win32_OperatingSystem).FreeVirtualMemory/1024)" | tr -d '\r'
+  else
+    /usr/bin/vm_stat 2>/dev/null | awk '
+      /page size of/ { ps = $8 }
+      /^Pages free:/ { gsub(/\./, "", $3); f = $3 }
+      /^Pages speculative:/ { gsub(/\./, "", $3); s = $3 }
+      /^Pages inactive:/ { gsub(/\./, "", $3); i = $3 }
+      /^Pages purgeable:/ { gsub(/\./, "", $3); p = $3 }
+      END { if (ps + 0 == 0) ps = 4096; printf "%d", int((f + s + i + p) * ps / 1024 / 1024) }
+    '
   fi
 }
 CF=$R/build2/codex_fix250generationchain01

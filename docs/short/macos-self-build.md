@@ -1,0 +1,92 @@
+# Справка: полная самосборка LMX на macOS
+
+5 декабря 2026. Цель — тот же конвейер, что на Ubuntu/WSL и Windows после появления `seed/`, с поправками Apple clang/ld.
+
+## Что считается полной самосборкой
+
+Не «L1 → L2 → L3». Уровни языка — одно; поддерживаемая самосборка — **линия L2/s5**.
+
+1. **Отпечаток** — `bash tools/build_from_seed.sh` (на Darwin берётся `seed/linux/`, компилятор — `tools/darwin_cc.sh`).
+2. **Пять стадий** `lw_build.sh` (полный, не `--quick`): `build-self` → `build-runtime`(FE0) → `build-frontend-host` → `build-runtime`(hosted) → `build-graph`.
+3. **Самопроверки ядра** — `lw_selftests.sh` (ожидание: 20/20).
+4. **Широкий набор** — `run_lw_parts.sh` (четыре части; на машине ~8 ГБ следить за памятью).
+5. **Фиксированная точка** — вторая полная сборка того же дерева с FE0 первой (`LABEL-g2`), затем `fixed_point_cmp.sh` (12 продуктов).
+6. **Контроли Graph** — `run_controls_all.sh` (лёгкие шаги; ABI-stand нужен `lmx-dev`, на чистом Mac часто SKIPPED).
+
+Обновление `seed/linux/` (`seed_refresh.sh`) на Mac **не делают** — см. [seed/README.md](../../seed/README.md#macos-darwin).
+
+## Быстрый старт (чистый клон)
+
+```bash
+cd /path/to/LMX
+git pull --ff-only origin main
+export LM_CC="$PWD/tools/darwin_cc.sh" LMX_GCC="$LM_CC" CC="$LM_CC"
+
+bash tools/build_from_seed.sh --label mac-seed-01
+export LW_SEED_ENV="$PWD/build2/seed-build/mac-seed-01/seed.env"
+export LW_SEED_ONLY=1
+
+# Полная s5 + самопроверки + широкий набор (без LW_SKIP_PARTS)
+bash dev/leaf_writer/opus/l1/start_pf_s5.sh mac-s5-NN
+```
+
+Если памяти мало, сначала `LW_SKIP_PARTS=1`, затем отдельно:
+
+```bash
+# На Darwin пол пола в lw_graph_part.sh = 900 МБ (на Win/Linux 2500); переопределение: PART_FLOOR_MB=…
+bash dev/leaf_writer/opus/l1/run_lw_parts.sh mac-s5-NN
+```
+
+На машине ~8 ГБ широкий набор может упереться в память: смотри `PART-REFUSED` / watchdog в `*-part*.out`.
+
+## Фиксированная точка (g2)
+
+Не ставить `LW_SEED_ONLY=1` целиком — иначе FE0 снова возьмётся из отпечатка. Нужен FE0 **первой** сборки:
+
+```bash
+export LW_SEED_ENV="$PWD/build2/seed-build/mac-seed-01/seed.env"
+export LW_SEED_ONLY=BASE,T1,RT0,B
+export LW_FE0="$PWD/build2/opus-lw/stage-mac-s5-NN/opus-mac-s5-NN-feh01/l2trans.exe"
+export LM_CC="$PWD/tools/darwin_cc.sh" LMX_GCC="$LM_CC" CC="$LM_CC"
+
+bash dev/leaf_writer/opus/l1/lw_build.sh mac-s5-NN-g2 build2/opus-lw/tree-src-mac-s5-NN
+bash dev/leaf_writer/opus/l1/lw_selftests.sh mac-s5-NN-g2
+bash dev/pointer_forms/coder/p2911/fixed_point_cmp.sh \
+  build2/opus-lw/stage-mac-s5-NN mac-s5-NN \
+  build2/opus-lw/stage-mac-s5-NN-g2 mac-s5-NN-g2
+```
+
+Сравнение — Mach-O с Mach-O на этой же машине (не с ELF `PRODUCTS.tsv` linux-сида).
+`fixed_point_cmp.sh` считает `EQUAL-EXCEPT-MACHO-LINK`, если отличаются только `LC_UUID` и ad-hoc code signature (как PE link-stamp на Windows).
+
+## Контроли
+
+```bash
+bash dev/pointer_forms/coder/p2911/run_controls_all.sh mac-s5-NN
+```
+
+Корень — этот checkout (`LMX_ROOT` при необходимости). Без `lmx-dev` Graph вызывается напрямую
+(`host_paths.run_under_driver` / `run_controls.py`); шаг `abi-stand` — SKIPPED.
+
+На Mac 5 дек 2026 (`mac-s5-01`): лёгкие checks 100 % (scope/sources/chain/preflight/syscheck/admission/emit);
+declaration-form 197/238 (41 расхождение — в основном absent/nil указатели, `run N` вместо `exit 0`);
+abi-stand SKIPPED.
+
+## Хостовые приспособления (уже в дереве)
+
+| Файл | Зачем |
+| --- | --- |
+| `tools/darwin_cc.sh` | fortify off, `-Wl,-S`, `-include darwin_pthread_shim.h` |
+| `tools/darwin_pthread_shim.h` | нет `pthread_condattr_setclock`; выравнивание часов ожидания |
+| `dev/leaf_writer/opus/l1/host.sh` | на Darwin выставляет `LM_CC`/`LMX_GCC`/`CC` |
+| `dev/acceptance/guarded_build.sh` | память через `vm_stat`, без `setsid` |
+| `dev/leaf_writer/opus/l1/run_lw_parts.sh` | `free_mb` через `vm_stat` на Darwin; пол ~900 МБ |
+| `dev/pointer_forms/coder/p2911/fixed_point_cmp.sh` | `EQUAL-EXCEPT-MACHO-LINK` (UUID + ad-hoc codesign) |
+| `dev/pointer_forms/coder/p2911/run_controls_all.sh` | портативный корень; checks в `codex/p2911` |
+| `dev/pointer_forms/codex/p2911/host_paths.py` | `LMX_ROOT` / поиск `lmx-dev` / прямой Graph |
+
+## Чего нет на Mac (намеренно)
+
+- Отдельного `seed/darwin/` и обновления linux-отпечатка с Mac (`seed_refresh.sh` → только WSL/Linux).
+- Обязательного ABI-stand без собранного `lmx-dev`.
+- Совпадения байтов с linux `PRODUCTS.tsv` (другой формат объекта).

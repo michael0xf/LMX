@@ -68,10 +68,11 @@ bash dev/pointer_forms/coder/p2911/run_controls_all.sh mac-s5-NN
 Корень — этот checkout (`LMX_ROOT` при необходимости). Без `lmx-dev` Graph вызывается напрямую
 (`host_paths.run_under_driver` / `run_controls.py`). С собранным `lmx-dev` — sandbox-build и abi-stand.
 
-На Mac 5 дек 2026 (`mac-s5-nil2`, после фикса `x = nil` в интерпретаторе):
+На Mac 5 дек 2026 (`mac-s5-03`, после пакета `required` и фикса `x = nil`):
 
+- пять стадий + selftests 20/20 + широкий набор (4 parts rc 0) + g2 fixed-point 12/12;
 - лёгкие checks 100 % (scope/sources/chain/preflight/syscheck/admission/emit);
-- declaration-form **213/238** (было 197; 25 остаётся: `q = 0` для null, инициализаторы `[]Model`,
+- declaration-form **223/238** (15 остаётся: `q = 0` для null, инициализаторы `[]Model`,
   квалифицированные типы, typeof/published — не host-специфика Mac, а пробелы Graph/s5);
 - **abi-stand PASS** при собранном `build2/lmx_dev/native/lmx-dev`.
 
@@ -111,3 +112,4 @@ python3 -B tools/lmx_dev/native/build.py \
 - Отдельного `seed/darwin/` и обновления linux-отпечатка с Mac (`seed_refresh.sh` → только WSL/Linux).
 - Совпадения байтов с linux `PRODUCTS.tsv` (другой формат объекта).
 - Полных 238/238 declaration-form без дальнейших правок Graph (null=`0`, составные инициализаторы и т.п.).
+- Обновления `seed/linux/base/inputs.sha256` / `tree1c` pins после движения non-HELD selfbuild — да; полный `seed_refresh.sh` C/PRODUCTS — нет (только Linux/WSL).

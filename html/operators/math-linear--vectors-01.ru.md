@@ -1,0 +1,315 @@
+# Векторы — 1
+
+[Все группы операторов](../operators.ru.md) · [Линейная алгебра](math-linear.ru.md)
+
+Группа: `math\linear`.
+
+[Справка библиотеки](../../docs/core_catalog/bindings/extras_cglm.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/extras_cglm.lm3) · [Каталог операций](../../docs/core_catalog/catalog/extras_cglm.lmx)
+
+<a id="purpose-vectors"></a>
+## Векторы
+
+Компоненты векторов, арифметика, нормы, направления и произведения.
+
+- [`math\linear\glm_cross`](../../docs/core_catalog/catalog/extras_cglm.lmx#L344)
+- [`math\linear\glm_dot`](../../docs/core_catalog/catalog/extras_cglm.lmx#L350)
+- [`math\linear\glm_ivec2`](../../docs/core_catalog/catalog/extras_cglm.lmx#L428) — Инициализировать `ivec2` из `vec3` или `vec4`.
+- [`math\linear\glm_ivec2_abs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L429) — Вычислить абсолютное значение `v`.
+- [`math\linear\glm_ivec2_add`](../../docs/core_catalog/catalog/extras_cglm.lmx#L430) — Сложить векторы `a` и `b` и сохранить в `dest`.
+- [`math\linear\glm_ivec2_addadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L431) — Сложить векторы `a` и `b` и прибавить результат к `dest`.
+- [`math\linear\glm_ivec2_addadds`](../../docs/core_catalog/catalog/extras_cglm.lmx#L432) — Прибавить скаляр `s` к вектору `a` и прибавить результат к `dest`.
+- [`math\linear\glm_ivec2_adds`](../../docs/core_catalog/catalog/extras_cglm.lmx#L433) — Прибавить скаляр `s` к вектору `v` и сохранить в `dest`.
+- [`math\linear\glm_ivec2_addsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L434) — Сложить векторы `a` и `b` и вычесть результат из `dest`.
+- [`math\linear\glm_ivec2_addsubs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L435) — Прибавить скаляр `s` к вектору `a` и вычесть результат из `dest`.
+- [`math\linear\glm_ivec2_clamp`](../../docs/core_catalog/catalog/extras_cglm.lmx#L436) — Ограничить каждый компонент `v` диапазоном `[minVal, maxVal]` включительно.
+- [`math\linear\glm_ivec2_copy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L437) — Скопировать все компоненты `a` в `dest`.
+- [`math\linear\glm_ivec2_cross`](../../docs/core_catalog/catalog/extras_cglm.lmx#L438)
+- [`math\linear\glm_ivec2_distance`](../../docs/core_catalog/catalog/extras_cglm.lmx#L439) — Расстояние между двумя векторами.
+- [`math\linear\glm_ivec2_distance2`](../../docs/core_catalog/catalog/extras_cglm.lmx#L440) — Вычислить квадрат расстояния между двумя векторами.
+- [`math\linear\glm_ivec2_div`](../../docs/core_catalog/catalog/extras_cglm.lmx#L441) — Покомпонентно разделить вектор на другой вектор: `d = a / b`.
+- [`math\linear\glm_ivec2_divs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L442) — Разделить вектор на скаляр: `d = v / s`.
+- [`math\linear\glm_ivec2_dot`](../../docs/core_catalog/catalog/extras_cglm.lmx#L443)
+- [`math\linear\glm_ivec2_eq`](../../docs/core_catalog/catalog/extras_cglm.lmx#L444) — Проверить равенство компонентов вектора заданному значению.
+- [`math\linear\glm_ivec2_eqv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L445) — Проверить равенство двух векторов.
+- [`math\linear\glm_ivec2_fill`](../../docs/core_catalog/catalog/extras_cglm.lmx#L446) — Заполнить вектор указанным значением.
+- [`math\linear\glm_ivec2_maxadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L447) — Прибавить максимум векторов `a` и `b` к вектору `dest`.
+- [`math\linear\glm_ivec2_maxsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L448) — Вычесть покомпонентный максимум векторов `a` и `b` из `dest`.
+- [`math\linear\glm_ivec2_maxv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L449) — Записать в каждый компонент `dest` больший из соответствующих компонентов векторов a и b.
+- [`math\linear\glm_ivec2_minadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L450) — Прибавить минимум векторов `a` и `b` к вектору `dest`.
+- [`math\linear\glm_ivec2_minsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L451) — Вычесть покомпонентный минимум векторов `a` и `b` из `dest`.
+- [`math\linear\glm_ivec2_minv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L452) — Записать в каждый компонент `dest` меньший из соответствующих компонентов векторов a и b.
+- [`math\linear\glm_ivec2_mod`](../../docs/core_catalog/catalog/extras_cglm.lmx#L453) — Покомпонентно вычислить остатки деления одного вектора на другой: `d = a % b`.
+- [`math\linear\glm_ivec2_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L454) — Перемножить векторы `a` и `b` и записать результат в `dest`.
+- [`math\linear\glm_ivec2_muladd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L455) — Перемножить векторы `a` и `b`, затем прибавить результат к `dest`.
+- [`math\linear\glm_ivec2_muladds`](../../docs/core_catalog/catalog/extras_cglm.lmx#L456) — Умножить вектор `a` на скаляр `s` и прибавить результат к `dest`.
+- [`math\linear\glm_ivec2_mulsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L457) — Перемножить векторы `a` и `b`, затем вычесть результат из `dest`.
+- [`math\linear\glm_ivec2_mulsubs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L458) — Умножить вектор `a` на скаляр `s` и вычесть результат из `dest`.
+- [`math\linear\glm_ivec2_one`](../../docs/core_catalog/catalog/extras_cglm.lmx#L459) — Установить все компоненты `v` в 1.
+- [`math\linear\glm_ivec2_print`](../../docs/core_catalog/catalog/extras_cglm.lmx#L461)
+- [`math\linear\glm_ivec2_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L462) — Умножить вектор `a` на скаляр `s` и записать результат в `dest`.
+- [`math\linear\glm_ivec2_sub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L463) — Вычесть вектор `b` из вектора `a` и записать результат в `dest`.
+- [`math\linear\glm_ivec2_subadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L464) — Вычесть вектор `a` из вектора `b` и прибавить результат к `dest`.
+- [`math\linear\glm_ivec2_subadds`](../../docs/core_catalog/catalog/extras_cglm.lmx#L465) — Вычесть скаляр `s` из вектора `a` и прибавить результат к `dest`.
+- [`math\linear\glm_ivec2_subs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L466) — Вычесть скаляр s из вектора `v` и записать результат в `dest`.
+- [`math\linear\glm_ivec2_subsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L467) — Вычесть вектор `a` из вектора `b` и вычесть результат из `dest`.
+- [`math\linear\glm_ivec2_subsubs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L468) — Вычесть скаляр `s` из вектора `a` и вычесть результат из `dest`.
+- [`math\linear\glm_ivec2_zero`](../../docs/core_catalog/catalog/extras_cglm.lmx#L469) — Установить все компоненты `v` в 0.
+- [`math\linear\glm_ivec3`](../../docs/core_catalog/catalog/extras_cglm.lmx#L470) — Инициализировать `ivec3` из `ivec4`.
+- [`math\linear\glm_ivec3_abs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L471) — Вычислить абсолютное значение `v`.
+- [`math\linear\glm_ivec3_add`](../../docs/core_catalog/catalog/extras_cglm.lmx#L472) — Сложить векторы `a` и `b` и сохранить в `dest`.
+- [`math\linear\glm_ivec3_addadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L473) — Сложить векторы `a` и `b` и прибавить результат к `dest`.
+- [`math\linear\glm_ivec3_addadds`](../../docs/core_catalog/catalog/extras_cglm.lmx#L474) — Прибавить скаляр `s` к вектору `a` и прибавить результат к `dest`.
+- [`math\linear\glm_ivec3_adds`](../../docs/core_catalog/catalog/extras_cglm.lmx#L475) — Прибавить скаляр `s` к вектору `v` и сохранить в `dest`.
+- [`math\linear\glm_ivec3_addsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L476) — Сложить векторы `a` и `b` и вычесть результат из `dest`.
+- [`math\linear\glm_ivec3_addsubs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L477) — Прибавить скаляр `s` к вектору `a` и вычесть результат из `dest`.
+- [`math\linear\glm_ivec3_clamp`](../../docs/core_catalog/catalog/extras_cglm.lmx#L478) — Ограничить каждый компонент `v` диапазоном `[minVal, maxVal]` включительно.
+- [`math\linear\glm_ivec3_copy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L479) — Скопировать все компоненты `a` в `dest`.
+- [`math\linear\glm_ivec3_distance`](../../docs/core_catalog/catalog/extras_cglm.lmx#L480) — Расстояние между двумя векторами.
+- [`math\linear\glm_ivec3_distance2`](../../docs/core_catalog/catalog/extras_cglm.lmx#L481) — Вычислить квадрат расстояния между двумя векторами.
+- [`math\linear\glm_ivec3_div`](../../docs/core_catalog/catalog/extras_cglm.lmx#L482) — Покомпонентно разделить вектор на другой вектор: `d = a / b`.
+- [`math\linear\glm_ivec3_divs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L483) — Разделить вектор на скаляр: `d = v / s`.
+- [`math\linear\glm_ivec3_dot`](../../docs/core_catalog/catalog/extras_cglm.lmx#L484)
+- [`math\linear\glm_ivec3_eq`](../../docs/core_catalog/catalog/extras_cglm.lmx#L485) — Проверить равенство компонентов вектора заданному значению.
+- [`math\linear\glm_ivec3_eqv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L486) — Проверить равенство двух векторов.
+- [`math\linear\glm_ivec3_fill`](../../docs/core_catalog/catalog/extras_cglm.lmx#L487) — Заполнить вектор указанным значением.
+- [`math\linear\glm_ivec3_maxadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L488) — Прибавить максимум векторов `a` и `b` к вектору `dest`.
+- [`math\linear\glm_ivec3_maxsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L489) — Вычесть покомпонентный максимум векторов `a` и `b` из `dest`.
+- [`math\linear\glm_ivec3_maxv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L490) — Записать в каждый компонент `dest` больший из соответствующих компонентов векторов a и b.
+- [`math\linear\glm_ivec3_minadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L491) — Прибавить минимум векторов `a` и `b` к вектору `dest`.
+- [`math\linear\glm_ivec3_minsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L492) — Вычесть покомпонентный минимум векторов `a` и `b` из `dest`.
+- [`math\linear\glm_ivec3_minv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L493) — Записать в каждый компонент `dest` меньший из соответствующих компонентов векторов a и b.
+- [`math\linear\glm_ivec3_mod`](../../docs/core_catalog/catalog/extras_cglm.lmx#L494) — Вычислить поэлементный остаток от деления векторов `ivec3`: `dest = a % b`.
+- [`math\linear\glm_ivec3_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L495) — Перемножить векторы `a` и `b` и записать результат в `dest`.
+- [`math\linear\glm_ivec3_muladd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L496) — Перемножить векторы `a` и `b`, затем прибавить результат к `dest`.
+- [`math\linear\glm_ivec3_muladds`](../../docs/core_catalog/catalog/extras_cglm.lmx#L497) — Умножить вектор `a` на скаляр `s` и прибавить результат к `dest`.
+- [`math\linear\glm_ivec3_mulsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L498) — Перемножить векторы `a` и `b`, затем вычесть результат из `dest`.
+- [`math\linear\glm_ivec3_mulsubs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L499) — Умножить вектор `a` на скаляр `s` и вычесть результат из `dest`.
+- [`math\linear\glm_ivec3_norm`](../../docs/core_catalog/catalog/extras_cglm.lmx#L500) — Евклидова длина вектора, или L2-норма.
+- [`math\linear\glm_ivec3_norm2`](../../docs/core_catalog/catalog/extras_cglm.lmx#L501) — Вычислить квадрат длины вектора `vec`.
+- [`math\linear\glm_ivec3_one`](../../docs/core_catalog/catalog/extras_cglm.lmx#L502) — Установить все компоненты `v` в 1.
+- [`math\linear\glm_ivec3_print`](../../docs/core_catalog/catalog/extras_cglm.lmx#L504)
+- [`math\linear\glm_ivec3_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L505) — Умножить вектор `a` на скаляр `s` и записать результат в `dest`.
+- [`math\linear\glm_ivec3_sub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L506) — Вычесть вектор `b` из вектора `a` и записать результат в `dest`.
+- [`math\linear\glm_ivec3_subadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L507) — Вычесть вектор `a` из вектора `b` и прибавить результат к `dest`.
+- [`math\linear\glm_ivec3_subadds`](../../docs/core_catalog/catalog/extras_cglm.lmx#L508) — Вычесть скаляр `s` из вектора `a` и прибавить результат к `dest`.
+- [`math\linear\glm_ivec3_subs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L509) — Вычесть скаляр s из вектора `v` и записать результат в `dest`.
+- [`math\linear\glm_ivec3_subsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L510) — Вычесть вектор `a` из вектора `b` и вычесть результат из `dest`.
+- [`math\linear\glm_ivec3_subsubs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L511) — Вычесть скаляр `s` из вектора `a` и вычесть результат из `dest`.
+- [`math\linear\glm_ivec3_zero`](../../docs/core_catalog/catalog/extras_cglm.lmx#L512) — Установить все компоненты `v` в 0.
+- [`math\linear\glm_ivec4`](../../docs/core_catalog/catalog/extras_cglm.lmx#L513) — Инициализировать `ivec4` из `ivec3`.
+- [`math\linear\glm_ivec4_abs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L514) — Вычислить абсолютное значение `v`.
+- [`math\linear\glm_ivec4_add`](../../docs/core_catalog/catalog/extras_cglm.lmx#L515) — Сложить векторы `a` и `b` и сохранить в `dest`.
+- [`math\linear\glm_ivec4_addadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L516) — Сложить векторы `a` и `b` и прибавить результат к `dest`.
+- [`math\linear\glm_ivec4_addadds`](../../docs/core_catalog/catalog/extras_cglm.lmx#L517) — Прибавить скаляр `s` к вектору `a` и прибавить результат к `dest`.
+- [`math\linear\glm_ivec4_adds`](../../docs/core_catalog/catalog/extras_cglm.lmx#L518) — Прибавить скаляр `s` к вектору `v` и сохранить в `dest`.
+- [`math\linear\glm_ivec4_addsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L519) — Сложить векторы `a` и `b` и вычесть результат из `dest`.
+- [`math\linear\glm_ivec4_addsubs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L520) — Прибавить скаляр `s` к вектору `a` и вычесть результат из `dest`.
+- [`math\linear\glm_ivec4_clamp`](../../docs/core_catalog/catalog/extras_cglm.lmx#L521) — Ограничить каждый компонент `v` диапазоном `[minVal, maxVal]` включительно.
+- [`math\linear\glm_ivec4_copy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L522) — Скопировать все компоненты `a` в `dest`.
+- [`math\linear\glm_ivec4_distance`](../../docs/core_catalog/catalog/extras_cglm.lmx#L523) — Расстояние между двумя векторами.
+- [`math\linear\glm_ivec4_distance2`](../../docs/core_catalog/catalog/extras_cglm.lmx#L524) — Вычислить квадрат расстояния между двумя векторами.
+- [`math\linear\glm_ivec4_maxadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L525) — Прибавить максимум векторов `a` и `b` к вектору `dest`.
+- [`math\linear\glm_ivec4_maxsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L526) — Вычесть покомпонентный максимум векторов `a` и `b` из `dest`.
+- [`math\linear\glm_ivec4_maxv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L527) — Записать в каждый компонент `dest` больший из соответствующих компонентов векторов a и b.
+- [`math\linear\glm_ivec4_minadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L528) — Прибавить минимум векторов `a` и `b` к вектору `dest`.
+- [`math\linear\glm_ivec4_minsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L529) — Вычесть покомпонентный минимум векторов `a` и `b` из `dest`.
+- [`math\linear\glm_ivec4_minv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L530) — Записать в каждый компонент `dest` меньший из соответствующих компонентов векторов a и b.
+- [`math\linear\glm_ivec4_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L531) — Перемножить векторы `a` и `b` и записать результат в `dest`.
+- [`math\linear\glm_ivec4_muladd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L532) — Перемножить векторы `a` и `b`, затем прибавить результат к `dest`.
+- [`math\linear\glm_ivec4_muladds`](../../docs/core_catalog/catalog/extras_cglm.lmx#L533) — Умножить вектор `a` на скаляр `s` и прибавить результат к `dest`.
+- [`math\linear\glm_ivec4_mulsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L534) — Перемножить векторы `a` и `b`, затем вычесть результат из `dest`.
+- [`math\linear\glm_ivec4_mulsubs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L535) — Умножить вектор `a` на скаляр `s` и вычесть результат из `dest`.
+- [`math\linear\glm_ivec4_one`](../../docs/core_catalog/catalog/extras_cglm.lmx#L536) — Установить все компоненты `v` в 1.
+- [`math\linear\glm_ivec4_print`](../../docs/core_catalog/catalog/extras_cglm.lmx#L538)
+- [`math\linear\glm_ivec4_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L539) — Умножить вектор `a` на скаляр `s` и записать результат в `dest`.
+- [`math\linear\glm_ivec4_sub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L540) — Вычесть вектор `b` из вектора `a` и записать результат в `dest`.
+- [`math\linear\glm_ivec4_subadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L541) — Вычесть вектор `a` из вектора `b` и прибавить результат к `dest`.
+- [`math\linear\glm_ivec4_subadds`](../../docs/core_catalog/catalog/extras_cglm.lmx#L542) — Вычесть скаляр `s` из вектора `a` и прибавить результат к `dest`.
+- [`math\linear\glm_ivec4_subs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L543) — Вычесть скаляр s из вектора `v` и записать результат в `dest`.
+- [`math\linear\glm_ivec4_subsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L544) — Вычесть вектор `a` из вектора `b` и вычесть результат из `dest`.
+- [`math\linear\glm_ivec4_subsubs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L545) — Вычесть скаляр `s` из вектора `a` и вычесть результат из `dest`.
+- [`math\linear\glm_ivec4_zero`](../../docs/core_catalog/catalog/extras_cglm.lmx#L546) — Установить все компоненты `v` в 0.
+- [`math\linear\glm_normalize`](../../docs/core_catalog/catalog/extras_cglm.lmx#L731) — Нормализовать `vec3` на месте.
+- [`math\linear\glm_normalize_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L732) — Нормализовать `vec3` и записать результат в `dest`.
+- [`math\linear\glm_perlin_vec2`](../../docs/core_catalog/catalog/extras_cglm.lmx#L765)
+- [`math\linear\glm_perlin_vec3`](../../docs/core_catalog/catalog/extras_cglm.lmx#L766)
+- [`math\linear\glm_perlin_vec4`](../../docs/core_catalog/catalog/extras_cglm.lmx#L767)
+- [`math\linear\glm_plane_normalize`](../../docs/core_catalog/catalog/extras_cglm.lmx#L849)
+- [`math\linear\glm_vec2`](../../docs/core_catalog/catalog/extras_cglm.lmx#L969) — Инициализировать `vec2` из другого вектора.
+- [`math\linear\glm_vec2_abs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L970) — Вычислить абсолютное значение `v`.
+- [`math\linear\glm_vec2_add`](../../docs/core_catalog/catalog/extras_cglm.lmx#L971) — Сложить векторы `a` и `b` и сохранить в `dest`.
+- [`math\linear\glm_vec2_addadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L972) — Сложить два вектора и прибавить результат к сумме.
+- [`math\linear\glm_vec2_adds`](../../docs/core_catalog/catalog/extras_cglm.lmx#L973) — Прибавить скаляр к вектору: `d = v + s`.
+- [`math\linear\glm_vec2_addsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L974) — Сложить два вектора и вычесть результат из `dest`.
+- [`math\linear\glm_vec2_center`](../../docs/core_catalog/catalog/extras_cglm.lmx#L975) — Найти середину между двумя векторами.
+- [`math\linear\glm_vec2_clamp`](../../docs/core_catalog/catalog/extras_cglm.lmx#L976) — Ограничить каждый компонент вектора диапазоном от минимума до максимума.
+- [`math\linear\glm_vec2_complex_conjugate`](../../docs/core_catalog/catalog/extras_cglm.lmx#L977) — Получить комплексно-сопряжённое значение вектора, рассматривая его как комплексное число.
+- [`math\linear\glm_vec2_complex_div`](../../docs/core_catalog/catalog/extras_cglm.lmx#L978) — Разделить векторы как комплексные числа.
+- [`math\linear\glm_vec2_complex_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L979) — Перемножить векторы как комплексные числа.
+- [`math\linear\glm_vec2_copy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L980) — Скопировать все компоненты `a` в `dest`.
+- [`math\linear\glm_vec2_cross`](../../docs/core_catalog/catalog/extras_cglm.lmx#L981)
+- [`math\linear\glm_vec2_distance`](../../docs/core_catalog/catalog/extras_cglm.lmx#L982) — Расстояние между двумя векторами.
+- [`math\linear\glm_vec2_distance2`](../../docs/core_catalog/catalog/extras_cglm.lmx#L983) — Вычислить квадрат расстояния между двумя векторами.
+- [`math\linear\glm_vec2_div`](../../docs/core_catalog/catalog/extras_cglm.lmx#L984) — Покомпонентно разделить вектор на другой вектор: `d = a / b`.
+- [`math\linear\glm_vec2_divs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L985) — Разделить вектор на скаляр: `d = v / s`.
+- [`math\linear\glm_vec2_dot`](../../docs/core_catalog/catalog/extras_cglm.lmx#L986)
+- [`math\linear\glm_vec2_eq`](../../docs/core_catalog/catalog/extras_cglm.lmx#L987) — Проверить точное равенство компонентов вектора заданному значению.
+- [`math\linear\glm_vec2_eq_all`](../../docs/core_catalog/catalog/extras_cglm.lmx#L988) — Проверить точное равенство компонентов вектора между собой.
+- [`math\linear\glm_vec2_eq_eps`](../../docs/core_catalog/catalog/extras_cglm.lmx#L989) — Проверить равенство компонентов вектора заданному значению с допуском epsilon.
+- [`math\linear\glm_vec2_eqv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L990) — Проверить точное равенство двух векторов.
+- [`math\linear\glm_vec2_eqv_eps`](../../docs/core_catalog/catalog/extras_cglm.lmx#L991) — Проверить равенство двух векторов с допуском epsilon.
+- [`math\linear\glm_vec2_fill`](../../docs/core_catalog/catalog/extras_cglm.lmx#L992) — Заполнить вектор указанным значением.
+- [`math\linear\glm_vec2_floor`](../../docs/core_catalog/catalog/extras_cglm.lmx#L993) — Округлить каждый компонент вектора вниз.
+- [`math\linear\glm_vec2_fract`](../../docs/core_catalog/catalog/extras_cglm.lmx#L994) — Получить дробную часть каждого компонента вектора.
+- [`math\linear\glm_vec2_isinf`](../../docs/core_catalog/catalog/extras_cglm.lmx#L995) — Проверить наличие `INFINITY` среди компонентов.
+- [`math\linear\glm_vec2_isnan`](../../docs/core_catalog/catalog/extras_cglm.lmx#L996) — Проверить наличие `NaN` среди компонентов.
+- [`math\linear\glm_vec2_isvalid`](../../docs/core_catalog/catalog/extras_cglm.lmx#L997) — Проверить, что все компоненты — допустимые числа.
+- [`math\linear\glm_vec2_lerp`](../../docs/core_catalog/catalog/extras_cglm.lmx#L998) — Линейная интерполяция между двумя векторами.
+- [`math\linear\glm_vec2_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L999) — Создать двумерный вектор из данных по указателю.
+- [`math\linear\glm_vec2_max`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1000) — Максимальный компонент вектора.
+- [`math\linear\glm_vec2_maxadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1001) — Прибавить максимум двух векторов к `dest`.
+- [`math\linear\glm_vec2_maxsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1002) — Вычесть покомпонентный максимум двух векторов из `result`/`dest`.
+- [`math\linear\glm_vec2_maxv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1003) — Покомпонентные максимумы векторов.
+- [`math\linear\glm_vec2_min`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1004) — Минимальный компонент вектора.
+- [`math\linear\glm_vec2_minadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1005) — Прибавить минимум двух векторов к `dest`.
+- [`math\linear\glm_vec2_minsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1006) — Вычесть покомпонентный минимум двух векторов из `result`/`dest`.
+- [`math\linear\glm_vec2_minv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1007) — Покомпонентные минимумы векторов.
+- [`math\linear\glm_vec2_mods`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1008) — Вычислить остаток для каждого компонента вектора и записать в `dest`: `dest = v % s`.
+- [`math\linear\glm_vec2_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1009) — Покомпонентно перемножить два вектора.
+- [`math\linear\glm_vec2_muladd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1010) — Перемножить два вектора и прибавить результат к `dest`.
+- [`math\linear\glm_vec2_muladds`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1011) — Умножить вектор на скаляр и прибавить результат к `sum`.
+- [`math\linear\glm_vec2_mulsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1012) — Перемножить два вектора и вычесть результат из `dest`.
+- [`math\linear\glm_vec2_mulsubs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1013) — Умножить вектор на скаляр и вычесть результат из `sum`.
+- [`math\linear\glm_vec2_negate`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1014)
+- [`math\linear\glm_vec2_negate_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1015) — Поменять знак компонентов вектора и записать результат в `dest`.
+- [`math\linear\glm_vec2_norm`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1016) — Вычислить длину вектора `vec2`.
+- [`math\linear\glm_vec2_norm2`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1017) — Вычислить квадрат длины вектора `vec`.
+- [`math\linear\glm_vec2_normalize`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1018) — Нормализовать вектор на месте.
+- [`math\linear\glm_vec2_normalize_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1019) — Нормализовать вектор и записать результат в `dest`.
+- [`math\linear\glm_vec2_one`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1020)
+- [`math\linear\glm_vec2_print`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1022)
+- [`math\linear\glm_vec2_reflect`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1023) — Вычислить вектор отражения по падающему лучу и нормали поверхности.
+- [`math\linear\glm_vec2_refract`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1024) — Вычислить вектор преломления по падающему вектору и нормали поверхности.
+- [`math\linear\glm_vec2_rotate`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1025) — Повернуть `vec2` вокруг начала координат на заданный угол против часовой стрелки.
+- [`math\linear\glm_vec2_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1026) — Масштабировать вектор скаляром: `result = v * s`.
+- [`math\linear\glm_vec2_scale_as`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1027) — Задать длину вектора: `result = unit(v) * s`.
+- [`math\linear\glm_vec2_sign`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1028) — Получить знак 32-битного `float`: +1, -1 или 0.
+- [`math\linear\glm_vec2_sqrt`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1029) — Вычислить квадратный корень каждого компонента вектора.
+- [`math\linear\glm_vec2_step`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1030)
+- [`math\linear\glm_vec2_stepr`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1031) — Сравнить значение с вектором порогов: `(x < edge[i]) ? 0.0 : 1.0`.
+- [`math\linear\glm_vec2_steps`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1032) — Сравнить каждый компонент вектора со скалярным порогом: `(x[i] < edge) ? 0.0 : 1.0`.
+- [`math\linear\glm_vec2_sub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1033) — Вычесть вектор b из вектора a и записать результат в `dest`.
+- [`math\linear\glm_vec2_subadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1034) — Вычесть один вектор из другого и прибавить результат к `dest`.
+- [`math\linear\glm_vec2_subs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1035) — Вычесть скаляр из вектора v и записать результат в `dest`: `d = v - s`.
+- [`math\linear\glm_vec2_subsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1036) — Вычесть один вектор из другого и вычесть результат из `dest`.
+- [`math\linear\glm_vec2_swap`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1037)
+- [`math\linear\glm_vec2_swizzle`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1038)
+- [`math\linear\glm_vec2_zero`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1039)
+- [`math\linear\glm_vec3`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1040) — Инициализировать `vec3` из `vec4`.
+- [`math\linear\glm_vec3_abs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1041) — Вычислить абсолютное значение каждого компонента вектора.
+- [`math\linear\glm_vec3_add`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1042) — Сложить векторы `a` и `b` и сохранить в `dest`.
+- [`math\linear\glm_vec3_addadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1043) — Сложить два вектора и прибавить результат к сумме.
+- [`math\linear\glm_vec3_adds`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1044) — Прибавить скаляр к вектору: `d = v + s`.
+- [`math\linear\glm_vec3_addsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1045) — Сложить два вектора и вычесть результат из `dest`.
+- [`math\linear\glm_vec3_angle`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1046) — Вычислить угол между двумя векторами.
+- [`math\linear\glm_vec3_applesimd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1047) — Преобразовать `vec3` в тип Apple SIMD `simd_float3`.
+- [`math\linear\glm_vec3_broadcast`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1048) — Заполнить вектор указанным значением.
+- [`math\linear\glm_vec3_center`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1049) — Найти середину между двумя векторами.
+- [`math\linear\glm_vec3_clamp`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1050) — Ограничить каждый компонент вектора диапазоном от минимума до максимума.
+- [`math\linear\glm_vec3_copy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1051) — Скопировать все компоненты `a` в `dest`.
+- [`math\linear\glm_vec3_cross`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1052) — Вычислить векторное произведение в правой системе координат.
+- [`math\linear\glm_vec3_crossn`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1053) — Вычислить векторное произведение в правой системе координат и нормализовать результат.
+- [`math\linear\glm_vec3_distance`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1054) — Расстояние между двумя векторами.
+- [`math\linear\glm_vec3_distance2`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1055) — Вычислить квадрат расстояния между двумя векторами.
+- [`math\linear\glm_vec3_div`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1056) — Покомпонентно разделить вектор на другой вектор: `d = a / b`.
+- [`math\linear\glm_vec3_divs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1057) — Разделить вектор на скаляр: `d = v / s`.
+- [`math\linear\glm_vec3_dot`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1058)
+- [`math\linear\glm_vec3_eq`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1060) — Проверить точное равенство компонентов вектора заданному значению.
+- [`math\linear\glm_vec3_eq_all`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1061) — Проверить точное равенство компонентов вектора между собой.
+- [`math\linear\glm_vec3_eq_eps`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1062) — Проверить равенство компонентов вектора заданному значению с допуском epsilon.
+- [`math\linear\glm_vec3_eqv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1063) — Проверить точное равенство двух векторов.
+- [`math\linear\glm_vec3_eqv_eps`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1064) — Проверить равенство двух векторов с допуском epsilon.
+- [`math\linear\glm_vec3_faceforward`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1065) — Получить вектор, направленный так же, как другой вектор.
+- [`math\linear\glm_vec3_fill`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1066) — Заполнить вектор указанным значением.
+- [`math\linear\glm_vec3_floor`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1069) — Округлить каждый компонент вектора вниз.
+- [`math\linear\glm_vec3_fract`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1070) — Получить дробную часть каждого компонента вектора.
+- [`math\linear\glm_vec3_hadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1071) — Свести вектор суммированием компонентов.
+- [`math\linear\glm_vec3_isinf`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1074) — Проверить наличие `INFINITY` среди компонентов.
+- [`math\linear\glm_vec3_isnan`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1075) — Проверить наличие `NaN` среди компонентов.
+- [`math\linear\glm_vec3_isvalid`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1076) — Проверить, что все компоненты — допустимые числа.
+- [`math\linear\glm_vec3_lerp`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1077) — Линейная интерполяция между двумя векторами.
+- [`math\linear\glm_vec3_lerpc`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1078) — Линейная интерполяция между двумя векторами с ограничением параметра.
+- [`math\linear\glm_vec3_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1079) — Создать трёхмерный вектор из данных по указателю.
+- [`math\linear\glm_vec3_max`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1080) — Максимальный компонент вектора.
+- [`math\linear\glm_vec3_maxadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1081) — Прибавить максимум двух векторов к `dest`.
+- [`math\linear\glm_vec3_maxsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1082) — Вычесть покомпонентный максимум двух векторов из `result`/`dest`.
+- [`math\linear\glm_vec3_maxv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1083) — Покомпонентные максимумы векторов.
+- [`math\linear\glm_vec3_min`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1084) — Минимальный компонент вектора.
+- [`math\linear\glm_vec3_minadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1085) — Прибавить минимум двух векторов к `dest`.
+- [`math\linear\glm_vec3_minsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1086) — Вычесть покомпонентный минимум двух векторов из `result`/`dest`.
+- [`math\linear\glm_vec3_minv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1087) — Покомпонентные минимумы векторов.
+- [`math\linear\glm_vec3_mix`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1088) — Линейная интерполяция между двумя векторами.
+- [`math\linear\glm_vec3_mixc`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1089) — Линейная интерполяция между двумя векторами с ограничением параметра.
+- [`math\linear\glm_vec3_mods`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1090) — Вычислить остаток для каждого компонента вектора и записать в `dest`: `dest = v % s`.
+- [`math\linear\glm_vec3_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1091) — Покомпонентно перемножить два вектора.
+- [`math\linear\glm_vec3_muladd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1092) — Перемножить два вектора и прибавить результат к `dest`.
+- [`math\linear\glm_vec3_muladds`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1093) — Умножить вектор на скаляр и прибавить результат к `sum`.
+- [`math\linear\glm_vec3_mulsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1094) — Перемножить два вектора и вычесть результат из `dest`.
+- [`math\linear\glm_vec3_mulsubs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1095) — Умножить вектор на скаляр и вычесть результат из `dest`.
+- [`math\linear\glm_vec3_negate`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1097)
+- [`math\linear\glm_vec3_negate_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1098) — Поменять знак компонентов вектора и записать результат в `dest`.
+- [`math\linear\glm_vec3_norm`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1099) — Евклидова длина вектора, или L2-норма.
+- [`math\linear\glm_vec3_norm2`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1100) — Вычислить квадрат длины вектора `vec`.
+- [`math\linear\glm_vec3_norm_inf`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1101) — Вычислить бесконечную, или максимальную, норму `vec3`.
+- [`math\linear\glm_vec3_norm_one`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1102) — Вычислить L1-норму вектора `vec3` — манхэттенскую норму.
+- [`math\linear\glm_vec3_normalize`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1103) — Нормализовать `vec3` на месте.
+- [`math\linear\glm_vec3_normalize_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1104) — Нормализовать `vec3` и записать результат в `dest`.
+- [`math\linear\glm_vec3_one`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1105)
+- [`math\linear\glm_vec3_ortho`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1106) — Получить возможный ортогональный вектор.
+- [`math\linear\glm_vec3_print`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1108)
+- [`math\linear\glm_vec3_proj`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1109) — Спроецировать вектор a на вектор b.
+- [`math\linear\glm_vec3_reflect`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1110) — Вычислить вектор отражения по падающему лучу и нормали поверхности.
+- [`math\linear\glm_vec3_refract`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1111) — Вычислить вектор преломления по падающему вектору и нормали поверхности.
+- [`math\linear\glm_vec3_rotate`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1112) — Повернуть `vec3` вокруг оси на заданный угол по формуле Родрига.
+- [`math\linear\glm_vec3_rotate_m3`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1113) — Применить матрицу вращения к вектору.
+- [`math\linear\glm_vec3_rotate_m4`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1114) — Применить матрицу вращения к вектору.
+- [`math\linear\glm_vec3_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1115) — Масштабировать вектор `vec3` скаляром: `result = v * s`.
+- [`math\linear\glm_vec3_scale_as`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1116) — Задать длину вектора `vec3`: `result = unit(v) * s`.
+- [`math\linear\glm_vec3_sign`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1117) — Получить знак 32-битного `float`: +1, -1 или 0.
+- [`math\linear\glm_vec3_smoothinterp`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1118) — Выполнить плавную интерполяцию Эрмита между двумя векторами.
+- [`math\linear\glm_vec3_smoothinterpc`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1119) — Выполнить плавную интерполяцию Эрмита между двумя векторами с ограничением параметра.
+- [`math\linear\glm_vec3_smoothstep`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1120) — Пороговая функция с плавным переходом.
+- [`math\linear\glm_vec3_smoothstep_uni`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1121) — Одномерная пороговая функция с плавным переходом.
+- [`math\linear\glm_vec3_sqrt`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1122) — Вычислить квадратный корень каждого компонента вектора.
+- [`math\linear\glm_vec3_step`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1123)
+- [`math\linear\glm_vec3_stepr`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1125) — Сравнить значение с вектором порогов: `(x < edge[i]) ? 0.0 : 1.0`.
+- [`math\linear\glm_vec3_steps`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1126) — Сравнить каждый компонент вектора со скалярным порогом: `(x[i] < edge) ? 0.0 : 1.0`.
+- [`math\linear\glm_vec3_sub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1127) — Вычесть вектор b из вектора a и записать результат в `dest`.
+- [`math\linear\glm_vec3_subadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1128) — Вычесть один вектор из другого и прибавить результат к `dest`.
+- [`math\linear\glm_vec3_subs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1129) — Вычесть скаляр из вектора v и записать результат в `dest`: `d = v - s`.
+- [`math\linear\glm_vec3_subsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1130) — Вычесть один вектор из другого и вычесть результат из `dest`.
+- [`math\linear\glm_vec3_swap`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1131)
+- [`math\linear\glm_vec3_swizzle`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1132)
+- [`math\linear\glm_vec3_zero`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1133)
+- [`math\linear\glm_vec4`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1134) — Инициализировать `vec4` из `vec3`.
+- [`math\linear\glm_vec4_abs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1135) — Вычислить абсолютное значение каждого компонента вектора.
+- [`math\linear\glm_vec4_add`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1136) — Прибавить вектор `b` к `a` и сохранить в `dest`.
+- [`math\linear\glm_vec4_addadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1137) — Сложить два вектора и прибавить результат к сумме.
+- [`math\linear\glm_vec4_adds`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1138) — Прибавить скаляр к вектору: `d = v + vec(s)`.
+- [`math\linear\glm_vec4_addsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1139) — Сложить два вектора и вычесть результат из `dest`.
+- [`math\linear\glm_vec4_applesimd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1140) — Преобразовать `vec4` в тип Apple SIMD `simd_float4`.
+- [`math\linear\glm_vec4_broadcast`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1141) — Заполнить вектор указанным значением.
+- [`math\linear\glm_vec4_clamp`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1142) — Ограничить каждый компонент вектора диапазоном от минимума до максимума.
+- [`math\linear\glm_vec4_copy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1143) — Скопировать все компоненты `a` в `dest`.
+- [`math\linear\glm_vec4_copy3`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1144) — Скопировать первые три компонента `a` в `dest`.
+- [`math\linear\glm_vec4_cubic`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1145) — Заполнить `vec4` значениями `[S^3, S^2, S, 1]`.
+- [`math\linear\glm_vec4_distance`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1146) — Расстояние между двумя векторами.
+- [`math\linear\glm_vec4_distance2`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1147) — Вычислить квадрат расстояния между двумя векторами.
+- [`math\linear\glm_vec4_div`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1148) — Покомпонентно разделить вектор на другой вектор: `d = a / b`.
+- [`math\linear\glm_vec4_divs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1149) — Разделить вектор `vec4` на скаляр: `d = v / s`.
+- [`math\linear\glm_vec4_dot`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1150)
+- [`math\linear\glm_vec4_eq`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1153) — Проверить точное равенство компонентов вектора заданному значению.
+- [`math\linear\glm_vec4_eq_all`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1154) — Проверить точное равенство компонентов вектора между собой.
+- [`math\linear\glm_vec4_eq_eps`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1155) — Проверить равенство компонентов вектора заданному значению с допуском epsilon.
+
+[Все группы операторов](../operators.ru.md) · [Линейная алгебра](math-linear.ru.md)

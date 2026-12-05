@@ -1,0 +1,315 @@
+# Cameras and projections — 1
+
+[All operator groups](../operators.en.md) · [Linear algebra](math-linear.en.md)
+
+Group: `math\linear`.
+
+[Library help](../../docs/core_catalog/bindings/extras_cglm.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/extras_cglm.lm3) · [Operation catalog](../../docs/core_catalog/catalog/extras_cglm.lmx)
+
+<a id="purpose-projection"></a>
+## Cameras and projections
+
+View and projection matrices and conversion between screen and spatial coordinates.
+
+- [`math\linear\glm_aabb_frustum`](../../docs/core_catalog/catalog/extras_cglm.lmx#L326) — check if AABB intersects with frustum planes
+- [`math\linear\glm_frustum`](../../docs/core_catalog/catalog/extras_cglm.lmx#L411) — set up perspective projection matrix
+- [`math\linear\glm_frustum_box`](../../docs/core_catalog/catalog/extras_cglm.lmx#L412) — finds bounding box of frustum relative to given matrix e.g. view mat
+- [`math\linear\glm_frustum_center`](../../docs/core_catalog/catalog/extras_cglm.lmx#L413) — finds center of view frustum
+- [`math\linear\glm_frustum_corners`](../../docs/core_catalog/catalog/extras_cglm.lmx#L414) — extracts view frustum corners using clip-space coordinates
+- [`math\linear\glm_frustum_corners_at`](../../docs/core_catalog/catalog/extras_cglm.lmx#L415) — finds planes corners which is between near and far planes (parallel)
+- [`math\linear\glm_frustum_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L416) — set up perspective peprojection matrix with a left-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glm_frustum_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L417) — set up perspective peprojection matrix with a left-hand coordinate system and a clip-space of [0, 1].
+- [`math\linear\glm_frustum_planes`](../../docs/core_catalog/catalog/extras_cglm.lmx#L418) — extracts view frustum planes
+- [`math\linear\glm_frustum_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L419) — set up perspective peprojection matrix with a right-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glm_frustum_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L420) — set up perspective peprojection matrix with a right-hand coordinate system and a clip-space of [0, 1].
+- [`math\linear\glm_look`](../../docs/core_catalog/catalog/extras_cglm.lmx#L549) — set up view matrix
+- [`math\linear\glm_look_anyup`](../../docs/core_catalog/catalog/extras_cglm.lmx#L550) — set up view matrix
+- [`math\linear\glm_look_anyup_lh`](../../docs/core_catalog/catalog/extras_cglm.lmx#L551) — set up view matrix with left handed coordinate system
+- [`math\linear\glm_look_anyup_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L552) — set up view matrix with left handed coordinate system.
+- [`math\linear\glm_look_anyup_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L553) — set up view matrix with left handed coordinate system.
+- [`math\linear\glm_look_anyup_rh`](../../docs/core_catalog/catalog/extras_cglm.lmx#L554) — set up view matrix with right handed coordinate system.
+- [`math\linear\glm_look_anyup_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L555) — set up view matrix with right handed coordinate system.
+- [`math\linear\glm_look_anyup_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L556) — set up view matrix with right handed coordinate system.
+- [`math\linear\glm_look_lh`](../../docs/core_catalog/catalog/extras_cglm.lmx#L557) — set up view matrix with left handed coordinate system
+- [`math\linear\glm_look_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L558) — set up view matrix with left handed coordinate system.
+- [`math\linear\glm_look_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L559) — set up view matrix with left handed coordinate system.
+- [`math\linear\glm_look_rh`](../../docs/core_catalog/catalog/extras_cglm.lmx#L560) — set up view matrix with right handed coordinate system.
+- [`math\linear\glm_look_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L561) — set up view matrix with right handed coordinate system.
+- [`math\linear\glm_look_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L562) — set up view matrix with right handed coordinate system.
+- [`math\linear\glm_lookat`](../../docs/core_catalog/catalog/extras_cglm.lmx#L563) — set up view matrix
+- [`math\linear\glm_lookat_lh`](../../docs/core_catalog/catalog/extras_cglm.lmx#L564) — set up view matrix (LH)
+- [`math\linear\glm_lookat_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L565) — set up view matrix with left handed coordinate system.
+- [`math\linear\glm_lookat_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L566) — set up view matrix with left handed coordinate system.
+- [`math\linear\glm_lookat_rh`](../../docs/core_catalog/catalog/extras_cglm.lmx#L567) — set up view matrix with right handed coordinate system.
+- [`math\linear\glm_lookat_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L568) — set up view matrix with right handed coordinate system.
+- [`math\linear\glm_lookat_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L569) — set up view matrix with right handed coordinate system.
+- [`math\linear\glm_ortho`](../../docs/core_catalog/catalog/extras_cglm.lmx#L733) — set up orthographic projection matrix
+- [`math\linear\glm_ortho_aabb`](../../docs/core_catalog/catalog/extras_cglm.lmx#L734) — set up orthographic projection matrix using bounding box
+- [`math\linear\glm_ortho_aabb_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L735) — set up orthographic projection matrix using bounding box with a left-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glm_ortho_aabb_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L736) — set up orthographic projection matrix using bounding box with a left-hand coordinate system and a clip-space of [0, 1].
+- [`math\linear\glm_ortho_aabb_p`](../../docs/core_catalog/catalog/extras_cglm.lmx#L737) — set up orthographic projection matrix using bounding box
+- [`math\linear\glm_ortho_aabb_p_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L738) — set up orthographic projection matrix using bounding box with a left-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glm_ortho_aabb_p_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L739) — set up orthographic projection matrix using bounding box with a left-hand coordinate system and a clip-space of [0, 1].
+- [`math\linear\glm_ortho_aabb_p_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L740) — set up orthographic projection matrix using bounding box with a right-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glm_ortho_aabb_p_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L741) — set up orthographic projection matrix using bounding box with a right-hand coordinate system and a clip-space with depth values from zero to one.
+- [`math\linear\glm_ortho_aabb_pz`](../../docs/core_catalog/catalog/extras_cglm.lmx#L742) — set up orthographic projection matrix using bounding box
+- [`math\linear\glm_ortho_aabb_pz_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L743) — set up orthographic projection matrix using bounding box with a left-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glm_ortho_aabb_pz_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L744) — set up orthographic projection matrix using bounding box with a left-hand coordinate system and a clip-space of [0, 1].
+- [`math\linear\glm_ortho_aabb_pz_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L745) — set up orthographic projection matrix using bounding box with a right-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glm_ortho_aabb_pz_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L746) — set up orthographic projection matrix using bounding box with a right-hand coordinate system and a clip-space with depth values from zero to one.
+- [`math\linear\glm_ortho_aabb_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L747) — set up orthographic projection matrix using bounding box with a right-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glm_ortho_aabb_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L748) — set up orthographic projection matrix using bounding box with a right-hand coordinate system and a clip-space with depth values from zero to one.
+- [`math\linear\glm_ortho_default`](../../docs/core_catalog/catalog/extras_cglm.lmx#L749) — set up unit orthographic projection matrix
+- [`math\linear\glm_ortho_default_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L750) — set up unit orthographic projection matrix with a left-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glm_ortho_default_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L751) — set up unit orthographic projection matrix with a left-hand coordinate system and a clip-space of [0, 1].
+- [`math\linear\glm_ortho_default_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L752) — set up unit orthographic projection matrix with a right-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glm_ortho_default_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L753) — set up unit orthographic projection matrix with a right-hand coordinate system and a clip-space of [0, 1].
+- [`math\linear\glm_ortho_default_s`](../../docs/core_catalog/catalog/extras_cglm.lmx#L754) — set up orthographic projection matrix with given CUBE size
+- [`math\linear\glm_ortho_default_s_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L755) — set up orthographic projection matrix with given CUBE size with a left-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glm_ortho_default_s_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L756) — set up orthographic projection matrix with given CUBE size with a left-hand coordinate system and a clip-space of [0, 1].
+- [`math\linear\glm_ortho_default_s_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L757) — set up orthographic projection matrix with given CUBE size with a right-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glm_ortho_default_s_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L758) — set up orthographic projection matrix with given CUBE size with a right-hand coordinate system and a clip-space with depth values from zero to one.
+- [`math\linear\glm_ortho_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L759) — set up orthographic projection matrix with a left-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glm_ortho_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L760) — set up orthographic projection matrix with a left-hand coordinate system and a clip-space of [0, 1].
+- [`math\linear\glm_ortho_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L761) — set up orthographic projection matrix with a right-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glm_ortho_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L762) — set up orthographic projection matrix with a right-hand coordinate system and a clip-space of [0, 1].
+- [`math\linear\glm_persp_aspect`](../../docs/core_catalog/catalog/extras_cglm.lmx#L768) — returns aspect ratio of perspective projection
+- [`math\linear\glm_persp_aspect_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L769) — returns aspect ratio of perspective projection with a left-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glm_persp_aspect_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L770) — returns aspect ratio of perspective projection with a left-hand coordinate system and a clip-space of [0, 1].
+- [`math\linear\glm_persp_aspect_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L771) — returns aspect ratio of perspective projection with a right-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glm_persp_aspect_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L772) — returns aspect ratio of perspective projection with a right-hand coordinate system and a clip-space of [0, 1].
+- [`math\linear\glm_persp_decomp`](../../docs/core_catalog/catalog/extras_cglm.lmx#L773) — decomposes frustum values of perspective projection.
+- [`math\linear\glm_persp_decomp_far`](../../docs/core_catalog/catalog/extras_cglm.lmx#L774) — decomposes far value of perspective projection.
+- [`math\linear\glm_persp_decomp_far_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L775) — decomposes far value of perspective projection with a left-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glm_persp_decomp_far_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L776) — decomposes far value of perspective projection with a left-hand coordinate system and a clip-space of [0, 1].
+- [`math\linear\glm_persp_decomp_far_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L777) — decomposes far value of perspective projection with a right-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glm_persp_decomp_far_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L778) — decomposes far value of perspective projection with a right-hand coordinate system and a clip-space of [0, 1].
+- [`math\linear\glm_persp_decomp_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L779) — decomposes frustum values of perspective projection with a left-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glm_persp_decomp_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L780) — decomposes frustum values of perspective projection with a left-hand coordinate system and a clip-space of [0, 1].
+- [`math\linear\glm_persp_decomp_near`](../../docs/core_catalog/catalog/extras_cglm.lmx#L781) — decomposes near value of perspective projection.
+- [`math\linear\glm_persp_decomp_near_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L782) — decomposes near value of perspective projection with a left-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glm_persp_decomp_near_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L783) — decomposes near value of perspective projection with angle values with a left-hand coordinate system and a clip-space of [0, 1].
+- [`math\linear\glm_persp_decomp_near_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L784) — decomposes near value of perspective projection with a right-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glm_persp_decomp_near_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L785) — decomposes near value of perspective projection with angle values with a right-hand coordinate system and a clip-space of [0, 1].
+- [`math\linear\glm_persp_decomp_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L786) — decomposes frustum values of perspective projection with a right-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glm_persp_decomp_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L787) — decomposes frustum values of perspective projection with a right-hand coordinate system and a clip-space of [0, 1].
+- [`math\linear\glm_persp_decomp_x`](../../docs/core_catalog/catalog/extras_cglm.lmx#L788) — decomposes left and right values of perspective projection. x stands for x axis (left / right axis)
+- [`math\linear\glm_persp_decomp_x_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L789) — decomposes left and right values of perspective projection with a left-hand coordinate system and a clip-space of [-1, 1]. x stands for x axis (left / right axis)
+- [`math\linear\glm_persp_decomp_x_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L790) — decomposes left and right values of perspective projection (ZO). x stands for x axis (left / right axis)
+- [`math\linear\glm_persp_decomp_x_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L791) — decomposes left and right values of perspective projection with a right-hand coordinate system and a clip-space of [-1, 1]. x stands for x axis (left / right axis)
+- [`math\linear\glm_persp_decomp_x_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L792) — decomposes left and right values of perspective projection (ZO). x stands for x axis (left / right axis)
+- [`math\linear\glm_persp_decomp_y`](../../docs/core_catalog/catalog/extras_cglm.lmx#L793) — decomposes top and bottom values of perspective projection. y stands for y axis (top / bottom axis)
+- [`math\linear\glm_persp_decomp_y_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L794) — decomposes top and bottom values of perspective projection with a left-hand coordinate system and a clip-space of [-1, 1]. y stands for y axis (top / bottom axis)
+- [`math\linear\glm_persp_decomp_y_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L795) — decomposes top and bottom values of perspective projection with angle values with a left-hand coordinate system and a clip-space of [0, 1]. y stands for y axis (top / bottom axis)
+- [`math\linear\glm_persp_decomp_y_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L796) — decomposes top and bottom values of perspective projection with a right-hand coordinate system and a clip-space of [-1, 1]. y stands for y axis (top / bottom axis)
+- [`math\linear\glm_persp_decomp_y_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L797) — decomposes top and bottom values of perspective projection with angle values with a right-hand coordinate system and a clip-space of [0, 1]. y stands for y axis (top / bottom axis)
+- [`math\linear\glm_persp_decomp_z`](../../docs/core_catalog/catalog/extras_cglm.lmx#L798) — decomposes near and far values of perspective projection. z stands for z axis (near / far axis)
+- [`math\linear\glm_persp_decomp_z_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L799) — decomposes near and far values of perspective projection with a left-hand coordinate system and a clip-space of [-1, 1]. z stands for z axis (near / far axis)
+- [`math\linear\glm_persp_decomp_z_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L800) — decomposes near and far values of perspective projection with angle values with a left-hand coordinate system and a clip-space of [0, 1]. z stands for z axis (near / far axis)
+- [`math\linear\glm_persp_decomp_z_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L801) — decomposes near and far values of perspective projection with a right-hand coordinate system and a clip-space of [-1, 1]. z stands for z axis (near / far axis)
+- [`math\linear\glm_persp_decomp_z_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L802) — decomposes near and far values of perspective projection with angle values with a right-hand coordinate system and a clip-space of [0, 1]. z stands for z axis (near / far axis)
+- [`math\linear\glm_persp_decompv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L803) — decomposes frustum values of perspective projection. this makes easy to get all values at once
+- [`math\linear\glm_persp_decompv_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L804) — decomposes frustum values of perspective projection with a left-hand coordinate system and a clip-space of [-1, 1]. this makes easy to get all values at once
+- [`math\linear\glm_persp_decompv_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L805) — decomposes frustum values of perspective projection with a left-hand coordinate system and a clip-space of [0, 1]. this makes easy to get all values at once
+- [`math\linear\glm_persp_decompv_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L806) — decomposes frustum values of perspective projection with a right-hand coordinate system and a clip-space of [-1, 1]. this makes easy to get all values at once
+- [`math\linear\glm_persp_decompv_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L807) — decomposes frustum values of perspective projection with a right-hand coordinate system and a clip-space of [0, 1]. this makes easy to get all values at once
+- [`math\linear\glm_persp_fovy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L808) — returns field of view angle along the Y-axis (in radians)
+- [`math\linear\glm_persp_fovy_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L809) — returns field of view angle along the Y-axis (in radians) with a left-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glm_persp_fovy_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L810) — returns field of view angle along the Y-axis (in radians) with a left-hand coordinate system and a clip-space of [0, 1].
+- [`math\linear\glm_persp_fovy_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L811) — returns field of view angle along the Y-axis (in radians) with a right-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glm_persp_fovy_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L812) — returns field of view angle along the Y-axis (in radians) with a right-hand coordinate system and a clip-space of [0, 1].
+- [`math\linear\glm_persp_move_far`](../../docs/core_catalog/catalog/extras_cglm.lmx#L813) — extend perspective projection matrix's far distance
+- [`math\linear\glm_persp_move_far_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L814) — extend perspective projection matrix's far distance with a left-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glm_persp_move_far_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L815) — extend perspective projection matrix's far distance with a left-hand coordinate system and a clip-space with depth values from zero to one.
+- [`math\linear\glm_persp_move_far_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L816) — extend perspective projection matrix's far distance with a right-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glm_persp_move_far_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L817) — extend perspective projection matrix's far distance with a right-hand coordinate system and a clip-space of [0, 1].
+- [`math\linear\glm_persp_sizes`](../../docs/core_catalog/catalog/extras_cglm.lmx#L818) — returns sizes of near and far planes of perspective projection
+- [`math\linear\glm_persp_sizes_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L819) — returns sizes of near and far planes of perspective projection with a left-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glm_persp_sizes_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L820) — returns sizes of near and far planes of perspective projection with a left-hand coordinate system and a clip-space of [0, 1].
+- [`math\linear\glm_persp_sizes_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L821) — returns sizes of near and far planes of perspective projection with a right-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glm_persp_sizes_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L822) — returns sizes of near and far planes of perspective projection with a right-hand coordinate system and a clip-space of [0, 1].
+- [`math\linear\glm_perspective`](../../docs/core_catalog/catalog/extras_cglm.lmx#L823) — set up perspective projection matrix
+- [`math\linear\glm_perspective_default`](../../docs/core_catalog/catalog/extras_cglm.lmx#L824) — set up perspective projection matrix with default near/far and angle values
+- [`math\linear\glm_perspective_default_infinite`](../../docs/core_catalog/catalog/extras_cglm.lmx#L825) — set up infinite perspective projection matrix with default near and angle values
+- [`math\linear\glm_perspective_default_infinite_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L826) — set up infinite perspective projection matrix with default near and angle values with a left-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glm_perspective_default_infinite_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L827) — set up infinite perspective projection matrix with default near and angle values with a left-hand coordinate system and a clip-space of [0, 1].
+- [`math\linear\glm_perspective_default_infinite_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L828) — set up infinite perspective projection matrix with default near and angle values with a right-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glm_perspective_default_infinite_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L829) — set up infinite perspective projection matrix with default near and angle values with a right-hand coordinate system and a clip-space of [0, 1].
+- [`math\linear\glm_perspective_default_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L830) — set up perspective projection matrix with default near/far and angle values with a left-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glm_perspective_default_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L831) — set up perspective projection matrix with default near/far and angle values with a left-hand coordinate system and a clip-space of [0, 1].
+- [`math\linear\glm_perspective_default_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L832) — set up perspective projection matrix with default near/far and angle values with a right-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glm_perspective_default_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L833) — set up perspective projection matrix with default near/far and angle values with a right-hand coordinate system and a clip-space of [0, 1].
+- [`math\linear\glm_perspective_infinite`](../../docs/core_catalog/catalog/extras_cglm.lmx#L834) — set up perspective projection matrix with infinite far plane
+- [`math\linear\glm_perspective_infinite_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L835) — set up infinite perspective projection matrix with a left-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glm_perspective_infinite_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L836) — set up infinite perspective projection matrix with a left-hand coordinate system and a clip-space of [0, 1].
+- [`math\linear\glm_perspective_infinite_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L837) — set up infinite perspective projection matrix with a right-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glm_perspective_infinite_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L838) — set up infinite perspective projection matrix with a right-hand coordinate system and a clip-space of [0, 1].
+- [`math\linear\glm_perspective_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L839) — set up perspective projection matrix with a left-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glm_perspective_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L840) — set up perspective projection matrix with a left-hand coordinate system and a clip-space of [0, 1].
+- [`math\linear\glm_perspective_resize`](../../docs/core_catalog/catalog/extras_cglm.lmx#L841) — resize perspective matrix by aspect ratio ( width / height ) this makes very easy to resize proj matrix when window /viewport reized
+- [`math\linear\glm_perspective_resize_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L842) — resize perspective matrix by aspect ratio ( width / height ) this makes very easy to resize proj matrix when window /viewport resized with a left-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glm_perspective_resize_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L843) — resize perspective matrix by aspect ratio ( width / height ) this makes very easy to resize proj matrix when window /viewport reized
+- [`math\linear\glm_perspective_resize_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L844) — resize perspective matrix by aspect ratio ( width / height ) this makes very easy to resize proj matrix when window /viewport resized with a right-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glm_perspective_resize_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L845) — resize perspective matrix by aspect ratio ( width / height ) this makes very easy to resize proj matrix when window /viewport resized with a right-hand coordinate system and a clip-space of [0, 1].
+- [`math\linear\glm_perspective_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L846) — set up perspective projection matrix with a right-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glm_perspective_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L847) — set up perspective projection matrix with a right-hand coordinate system and a clip-space of [0, 1].
+- [`math\linear\glm_project`](../../docs/core_catalog/catalog/extras_cglm.lmx#L851) — map object coordinates to window coordinates
+- [`math\linear\glm_project_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L852) — map object coordinates to window coordinates
+- [`math\linear\glm_project_z`](../../docs/core_catalog/catalog/extras_cglm.lmx#L853) — map object's z coordinate to window coordinates
+- [`math\linear\glm_project_z_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L854) — map object's z coordinate to window coordinates
+- [`math\linear\glm_project_z_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L855) — map object's z coordinate to window coordinates
+- [`math\linear\glm_project_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L856) — map object coordinates to window coordinates
+- [`math\linear\glm_unproject`](../../docs/core_catalog/catalog/extras_cglm.lmx#L965) — Map the specified viewport coordinates into the specified space. The matrix must contain the projection matrix.
+- [`math\linear\glm_unprojecti`](../../docs/core_catalog/catalog/extras_cglm.lmx#L966) — Map the specified viewport coordinates into the specified space. The matrix must contain the projection matrix.
+- [`math\linear\glm_unprojecti_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L967) — Map the specified viewport coordinates into the specified space. The matrix must contain the projection matrix.
+- [`math\linear\glm_unprojecti_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L968) — Map the specified viewport coordinates into the specified space. The matrix must contain the projection matrix.
+- [`math\linear\glmc_aabb_frustum`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1246)
+- [`math\linear\glmc_frustum`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1306)
+- [`math\linear\glmc_frustum_box`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1307)
+- [`math\linear\glmc_frustum_center`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1308)
+- [`math\linear\glmc_frustum_corners`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1309)
+- [`math\linear\glmc_frustum_corners_at`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1310)
+- [`math\linear\glmc_frustum_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1311)
+- [`math\linear\glmc_frustum_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1312)
+- [`math\linear\glmc_frustum_planes`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1313)
+- [`math\linear\glmc_frustum_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1314)
+- [`math\linear\glmc_frustum_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1315)
+- [`math\linear\glmc_look`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1431)
+- [`math\linear\glmc_look_anyup`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1432)
+- [`math\linear\glmc_look_anyup_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1433)
+- [`math\linear\glmc_look_anyup_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1434)
+- [`math\linear\glmc_look_anyup_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1435)
+- [`math\linear\glmc_look_anyup_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1436)
+- [`math\linear\glmc_look_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1437)
+- [`math\linear\glmc_look_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1438)
+- [`math\linear\glmc_look_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1439)
+- [`math\linear\glmc_look_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1440)
+- [`math\linear\glmc_lookat`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1441)
+- [`math\linear\glmc_lookat_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1442)
+- [`math\linear\glmc_lookat_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1443)
+- [`math\linear\glmc_lookat_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1444)
+- [`math\linear\glmc_lookat_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1445)
+- [`math\linear\glmc_ortho`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1557)
+- [`math\linear\glmc_ortho_aabb`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1558)
+- [`math\linear\glmc_ortho_aabb_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1559)
+- [`math\linear\glmc_ortho_aabb_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1560)
+- [`math\linear\glmc_ortho_aabb_p`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1561)
+- [`math\linear\glmc_ortho_aabb_p_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1562)
+- [`math\linear\glmc_ortho_aabb_p_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1563)
+- [`math\linear\glmc_ortho_aabb_p_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1564)
+- [`math\linear\glmc_ortho_aabb_p_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1565)
+- [`math\linear\glmc_ortho_aabb_pz`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1566)
+- [`math\linear\glmc_ortho_aabb_pz_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1567)
+- [`math\linear\glmc_ortho_aabb_pz_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1568)
+- [`math\linear\glmc_ortho_aabb_pz_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1569)
+- [`math\linear\glmc_ortho_aabb_pz_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1570)
+- [`math\linear\glmc_ortho_aabb_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1571)
+- [`math\linear\glmc_ortho_aabb_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1572)
+- [`math\linear\glmc_ortho_default`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1573)
+- [`math\linear\glmc_ortho_default_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1574)
+- [`math\linear\glmc_ortho_default_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1575)
+- [`math\linear\glmc_ortho_default_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1576)
+- [`math\linear\glmc_ortho_default_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1577)
+- [`math\linear\glmc_ortho_default_s`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1578)
+- [`math\linear\glmc_ortho_default_s_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1579)
+- [`math\linear\glmc_ortho_default_s_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1580)
+- [`math\linear\glmc_ortho_default_s_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1581)
+- [`math\linear\glmc_ortho_default_s_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1582)
+- [`math\linear\glmc_ortho_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1583)
+- [`math\linear\glmc_ortho_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1584)
+- [`math\linear\glmc_ortho_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1585)
+- [`math\linear\glmc_ortho_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1586)
+- [`math\linear\glmc_persp_aspect`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1590)
+- [`math\linear\glmc_persp_aspect_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1591)
+- [`math\linear\glmc_persp_aspect_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1592)
+- [`math\linear\glmc_persp_aspect_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1593)
+- [`math\linear\glmc_persp_aspect_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1594)
+- [`math\linear\glmc_persp_decomp`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1595)
+- [`math\linear\glmc_persp_decomp_far`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1596)
+- [`math\linear\glmc_persp_decomp_far_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1597)
+- [`math\linear\glmc_persp_decomp_far_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1598)
+- [`math\linear\glmc_persp_decomp_far_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1599)
+- [`math\linear\glmc_persp_decomp_far_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1600)
+- [`math\linear\glmc_persp_decomp_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1601)
+- [`math\linear\glmc_persp_decomp_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1602)
+- [`math\linear\glmc_persp_decomp_near`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1603)
+- [`math\linear\glmc_persp_decomp_near_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1604)
+- [`math\linear\glmc_persp_decomp_near_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1605)
+- [`math\linear\glmc_persp_decomp_near_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1606)
+- [`math\linear\glmc_persp_decomp_near_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1607)
+- [`math\linear\glmc_persp_decomp_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1608)
+- [`math\linear\glmc_persp_decomp_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1609)
+- [`math\linear\glmc_persp_decomp_x`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1610)
+- [`math\linear\glmc_persp_decomp_x_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1611)
+- [`math\linear\glmc_persp_decomp_x_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1612)
+- [`math\linear\glmc_persp_decomp_x_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1613)
+- [`math\linear\glmc_persp_decomp_x_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1614)
+- [`math\linear\glmc_persp_decomp_y`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1615)
+- [`math\linear\glmc_persp_decomp_y_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1616)
+- [`math\linear\glmc_persp_decomp_y_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1617)
+- [`math\linear\glmc_persp_decomp_y_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1618)
+- [`math\linear\glmc_persp_decomp_y_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1619)
+- [`math\linear\glmc_persp_decomp_z`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1620)
+- [`math\linear\glmc_persp_decomp_z_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1621)
+- [`math\linear\glmc_persp_decomp_z_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1622)
+- [`math\linear\glmc_persp_decomp_z_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1623)
+- [`math\linear\glmc_persp_decomp_z_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1624)
+- [`math\linear\glmc_persp_decompv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1625)
+- [`math\linear\glmc_persp_decompv_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1626)
+- [`math\linear\glmc_persp_decompv_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1627)
+- [`math\linear\glmc_persp_decompv_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1628)
+- [`math\linear\glmc_persp_decompv_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1629)
+- [`math\linear\glmc_persp_fovy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1630)
+- [`math\linear\glmc_persp_fovy_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1631)
+- [`math\linear\glmc_persp_fovy_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1632)
+- [`math\linear\glmc_persp_fovy_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1633)
+- [`math\linear\glmc_persp_fovy_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1634)
+- [`math\linear\glmc_persp_move_far`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1635)
+- [`math\linear\glmc_persp_move_far_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1636)
+- [`math\linear\glmc_persp_move_far_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1637)
+- [`math\linear\glmc_persp_move_far_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1638)
+- [`math\linear\glmc_persp_move_far_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1639)
+- [`math\linear\glmc_persp_sizes`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1640)
+- [`math\linear\glmc_persp_sizes_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1641)
+- [`math\linear\glmc_persp_sizes_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1642)
+- [`math\linear\glmc_persp_sizes_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1643)
+- [`math\linear\glmc_persp_sizes_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1644)
+- [`math\linear\glmc_perspective`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1645)
+- [`math\linear\glmc_perspective_default`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1646)
+- [`math\linear\glmc_perspective_default_infinite`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1647)
+- [`math\linear\glmc_perspective_infinite`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1648)
+- [`math\linear\glmc_perspective_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1649)
+- [`math\linear\glmc_perspective_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1650)
+- [`math\linear\glmc_perspective_resize`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1651)
+- [`math\linear\glmc_perspective_resize_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1652)
+- [`math\linear\glmc_perspective_resize_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1653)
+- [`math\linear\glmc_perspective_resize_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1654)
+- [`math\linear\glmc_perspective_resize_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1655)
+- [`math\linear\glmc_perspective_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1656)
+- [`math\linear\glmc_perspective_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1657)
+- [`math\linear\glmc_project`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1660)
+- [`math\linear\glmc_project_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1661)
+- [`math\linear\glmc_project_z`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1662)
+- [`math\linear\glmc_project_z_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1663)
+- [`math\linear\glmc_project_z_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1664)
+- [`math\linear\glmc_project_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1665)
+- [`math\linear\glmc_unproject`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1756)
+- [`math\linear\glmc_unprojecti`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1757)
+- [`math\linear\glmc_unprojecti_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1758)
+- [`math\linear\glmc_unprojecti_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1759)
+- [`math\linear\glms_aabb_frustum`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2058)
+- [`math\linear\glms_frustum`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2099) — set up perspective peprojection matrix
+- [`math\linear\glms_frustum_box`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2100) — finds bounding box of frustum relative to given matrix e.g. view mat
+- [`math\linear\glms_frustum_center`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2101) — finds center of view frustum
+- [`math\linear\glms_frustum_corners`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2102) — extracts view frustum corners using clip-space coordinates
+- [`math\linear\glms_frustum_corners_at`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2103) — finds planes corners which is between near and far planes (parallel)
+- [`math\linear\glms_frustum_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2104) — set up perspective peprojection matrix with a left-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glms_frustum_lh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2105) — set up perspective peprojection matrix with a left-hand coordinate system and a clip-space of [0, 1].
+- [`math\linear\glms_frustum_planes`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2106) — extracts view frustum planes
+- [`math\linear\glms_frustum_rh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2107) — set up perspective peprojection matrix with a right-hand coordinate system and a clip-space of [-1, 1].
+- [`math\linear\glms_frustum_rh_zo`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2108) — set up perspective peprojection matrix with a right-hand coordinate system and a clip-space of [0, 1].
+- [`math\linear\glms_look`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2235) — set up view matrix
+- [`math\linear\glms_look_anyup`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2236) — set up view matrix
+- [`math\linear\glms_look_anyup_lh_no`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2237) — set up view matrix with a left-hand coordinate system and a clip-space of [-1, 1].
+
+[All operator groups](../operators.en.md) · [Linear algebra](math-linear.en.md)

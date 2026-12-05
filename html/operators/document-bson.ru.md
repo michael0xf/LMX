@@ -4,14 +4,206 @@
 
 Группа: `document\bson`.
 
-<a id="library-databases-mongo-c-driver"></a>
-## MongoDB C Driver
-
-Построение BSON-документов и клиентский API MongoDB. BSON-значения и клиентские дескрипторы имеют явных владельцев и требования инициализации.
-
 [Справка библиотеки](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/databases_mongo_c_driver.lm3) · [Каталог операций](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx)
 
-### Пример
+## Содержание
+
+- [Построение документов](#purpose-building)
+- [Значения и преобразования](#purpose-values)
+- [Обход и поиск полей](#purpose-iteration)
+- [Проверка и сравнение](#purpose-validation)
+- [Чтение и запись](#purpose-io)
+- [Память и контексты](#purpose-resources)
+
+<a id="purpose-building"></a>
+## Построение документов
+
+- [`document\bson\bson_append_array`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1054) — Добавить массив BSON в `bson`.
+- [`document\bson\bson_append_array_begin`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1055)
+- [`document\bson\bson_append_array_builder_begin`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1056)
+- [`document\bson\bson_append_array_builder_end`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1057)
+- [`document\bson\bson_append_array_end`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1058) — Завершить добавление массива в `bson`; после вызова `child` считается освобождённым и больше не используется.
+- [`document\bson\bson_append_array_from_vector`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1059) — Если iter указывает на поддерживаемый тип вектора, преобразовать его в массив BSON и добавить в bson.
+- [`document\bson\bson_append_array_from_vector_float32`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1060)
+- [`document\bson\bson_append_array_from_vector_int8`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1061)
+- [`document\bson\bson_append_array_from_vector_packed_bit`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1062)
+- [`document\bson\bson_append_array_unsafe_begin`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1063)
+- [`document\bson\bson_append_binary`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1064) — Добавить двоичный буфер в документ BSON.
+- [`document\bson\bson_append_binary_uninit`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1065)
+- [`document\bson\bson_append_bool`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1066) — Добавить поле `BSON_TYPE_BOOL` в `bson`.
+- [`document\bson\bson_append_code`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1067) — Добавить поле `BSON_TYPE_CODE` в документ BSON; `javascript` содержит выполняемый скрипт JavaScript.
+- [`document\bson\bson_append_code_with_scope`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1068) — Добавить поле `BSON_TYPE_CODEWSCOPE` в документ BSON; `javascript` содержит выполняемый скрипт JavaScript.
+- [`document\bson\bson_append_date_time`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1069) — Добавить поле `BSON_TYPE_DATE_TIME` в `bson`.
+- [`document\bson\bson_append_dbpointer`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1070)
+- [`document\bson\bson_append_decimal128`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1071) — Добавить поле `BSON_TYPE_DECIMAL128` в `bson`.
+- [`document\bson\bson_append_document`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1072) — Добавить поле `BSON_TYPE_DOCUMENT` в `bson`.
+- [`document\bson\bson_append_document_begin`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1073) — Добавить в `bson` новое поле с именем `key`.
+- [`document\bson\bson_append_document_end`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1074) — Завершить добавление документа в `bson`; после вызова `child` считается освобождённым и больше не используется.
+- [`document\bson\bson_append_double`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1075) — Добавить поле `BSON_TYPE_DOUBLE` в `bson`.
+- [`document\bson\bson_append_int32`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1076) — Добавить поле `BSON_TYPE_INT32` в `bson`.
+- [`document\bson\bson_append_int64`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1077) — Добавить поле `BSON_TYPE_INT64` в `bson`.
+- [`document\bson\bson_append_iter`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1078) — Добавить в `bson` поле, эквивалентное полю, на которое указывает `iter`.
+- [`document\bson\bson_append_maxkey`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1079) — Добавить поле `BSON_TYPE_MAXKEY` в `bson`.
+- [`document\bson\bson_append_minkey`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1080) — Добавить поле `BSON_TYPE_MINKEY` в `bson`.
+- [`document\bson\bson_append_now_utc`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1081) — Добавить в `bson` поле `BSON_TYPE_DATE_TIME` с текущим временем UTC.
+- [`document\bson\bson_append_null`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1082) — Добавить в `bson` поле со значением `NULL`.
+- [`document\bson\bson_append_oid`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1083) — Добавить в `bson` поле `BSON_TYPE_OID` из содержимого `oid`.
+- [`document\bson\bson_append_regex`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1084) — Добавить поле `BSON_TYPE_REGEX` в `bson`; `regex` содержит регулярное выражение, `options` — его параметры.
+- [`document\bson\bson_append_regex_w_len`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1085)
+- [`document\bson\bson_append_symbol`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1086)
+- [`document\bson\bson_append_time_t`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1087) — Добавить в `bson` поле `BSON_TYPE_DATE_TIME` из `time_t value` — числа секунд от эпохи UNIX в UTC.
+- [`document\bson\bson_append_timestamp`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1088) — Добавить поле `BSON_TYPE_TIMESTAMP` в `bson`.
+- [`document\bson\bson_append_timeval`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1089) — Добавить в `bson` поле `BSON_TYPE_DATE_TIME` из заданной структуры `timeval`.
+- [`document\bson\bson_append_undefined`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1090)
+- [`document\bson\bson_append_utf8`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1091) — Добавить в `bson` поле с ключом `key` и значением `value` в UTF-8.
+- [`document\bson\bson_append_value`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1092)
+- [`document\bson\bson_append_vector_float32_from_array`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1093)
+- [`document\bson\bson_append_vector_float32_uninit`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1094)
+- [`document\bson\bson_append_vector_int8_from_array`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1095)
+- [`document\bson\bson_append_vector_int8_uninit`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1096)
+- [`document\bson\bson_append_vector_packed_bit_from_array`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1097)
+- [`document\bson\bson_append_vector_packed_bit_uninit`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1098)
+- [`document\bson\bson_array_builder_append_array`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1104)
+- [`document\bson\bson_array_builder_append_array_builder_begin`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1105)
+- [`document\bson\bson_array_builder_append_array_builder_end`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1106)
+- [`document\bson\bson_array_builder_append_array_from_vector`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1107)
+- [`document\bson\bson_array_builder_append_binary`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1108)
+- [`document\bson\bson_array_builder_append_binary_uninit`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1109)
+- [`document\bson\bson_array_builder_append_bool`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1110)
+- [`document\bson\bson_array_builder_append_code`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1111)
+- [`document\bson\bson_array_builder_append_code_with_scope`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1112)
+- [`document\bson\bson_array_builder_append_date_time`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1113)
+- [`document\bson\bson_array_builder_append_dbpointer`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1114)
+- [`document\bson\bson_array_builder_append_decimal128`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1115)
+- [`document\bson\bson_array_builder_append_document`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1116)
+- [`document\bson\bson_array_builder_append_document_begin`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1117)
+- [`document\bson\bson_array_builder_append_document_end`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1118)
+- [`document\bson\bson_array_builder_append_double`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1119)
+- [`document\bson\bson_array_builder_append_int32`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1120)
+- [`document\bson\bson_array_builder_append_int64`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1121)
+- [`document\bson\bson_array_builder_append_iter`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1122)
+- [`document\bson\bson_array_builder_append_maxkey`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1123)
+- [`document\bson\bson_array_builder_append_minkey`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1124)
+- [`document\bson\bson_array_builder_append_now_utc`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1125)
+- [`document\bson\bson_array_builder_append_null`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1126)
+- [`document\bson\bson_array_builder_append_oid`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1127)
+- [`document\bson\bson_array_builder_append_regex`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1128)
+- [`document\bson\bson_array_builder_append_regex_w_len`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1129)
+- [`document\bson\bson_array_builder_append_symbol`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1130)
+- [`document\bson\bson_array_builder_append_time_t`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1131)
+- [`document\bson\bson_array_builder_append_timestamp`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1132)
+- [`document\bson\bson_array_builder_append_timeval`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1133)
+- [`document\bson\bson_array_builder_append_undefined`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1134)
+- [`document\bson\bson_array_builder_append_utf8`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1135)
+- [`document\bson\bson_array_builder_append_value`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1136)
+- [`document\bson\bson_array_builder_append_vector_elements`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1137)
+- [`document\bson\bson_array_builder_append_vector_float32_elements`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1138)
+- [`document\bson\bson_array_builder_append_vector_int8_elements`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1139)
+- [`document\bson\bson_array_builder_append_vector_packed_bit_elements`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1140)
+- [`document\bson\bson_array_builder_build`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1141) — Инициализировать out и переместить в него BSON. Построитель bab можно использовать повторно: новый массив начинается с индекса «0».
+- [`document\bson\bson_array_builder_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1142)
+- [`document\bson\bson_array_builder_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1143) — Создать построитель массива BSON верхнего уровня.
+- [`document\bson\bson_concat`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1154)
+- [`document\bson\bson_context_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1157) — Инициализировать контекст с указанными флагами.
+- [`document\bson\bson_copy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1158) — Скопировать `bson` в новую структуру `bson_t`.
+- [`document\bson\bson_copy_to`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1159) — Инициализировать dst и скопировать в него содержимое src.
+- [`document\bson\bson_copy_to_excluding_noinit`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1160) — Копирование в `dst` без вызова `bson_init()`.
+- [`document\bson\bson_copy_to_excluding_noinit_va`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1161)
+- [`document\bson\bson_init`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1184) — Инициализировать bson_t.
+- [`document\bson\bson_init_from_json`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1185)
+- [`document\bson\bson_init_static`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1186) — Инициализировать bson_t по буферу data и его длине length.
+- [`document\bson\bson_iter_init`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1213)
+- [`document\bson\bson_iter_init_find`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1214)
+- [`document\bson\bson_iter_init_find_case`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1215)
+- [`document\bson\bson_iter_init_find_w_len`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1216)
+- [`document\bson\bson_iter_init_from_data`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1217)
+- [`document\bson\bson_iter_init_from_data_at_offset`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1218)
+- [`document\bson\bson_json_data_reader_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1255)
+- [`document\bson\bson_json_opts_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1258)
+- [`document\bson\bson_json_reader_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1262)
+- [`document\bson\bson_json_reader_new_from_fd`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1263)
+- [`document\bson\bson_json_reader_new_from_file`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1264)
+- [`document\bson\bson_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1270) — Выделить новую структуру `bson_t`.
+- [`document\bson\bson_new_from_buffer`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1271) — Создать `bson_t` из заданных данных; `buf` содержит документ BSON либо равен нулевому указателю для выделения нового буфера.
+- [`document\bson\bson_new_from_data`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1272) — Создать `bson_t`, скопировав данные из `data`, который должен содержать не менее `length` байтов.
+- [`document\bson\bson_new_from_json`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1273)
+- [`document\bson\bson_oid_copy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1277)
+- [`document\bson\bson_oid_copy_unsafe`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1278) — Скопировать содержимое `src` в `dst`.
+- [`document\bson\bson_oid_init`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1285)
+- [`document\bson\bson_oid_init_from_data`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1286)
+- [`document\bson\bson_oid_init_from_string`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1287)
+- [`document\bson\bson_oid_init_from_string_unsafe`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1288) — Преобразовать строку из 24 шестнадцатеричных символов в bson_oid_t без проверки входных данных.
+- [`document\bson\bson_reader_new_from_data`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1294)
+- [`document\bson\bson_reader_new_from_fd`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1295)
+- [`document\bson\bson_reader_new_from_file`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1296)
+- [`document\bson\bson_reader_new_from_handle`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1297)
+- [`document\bson\bson_reinit`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1307) — Повторно инициализировать bson_t, как последовательность bson_destroy() и bson_init().
+- [`document\bson\bson_sized_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1311) — Создать bson_t с буфером не меньше size байтов; size должен быть меньше INT_MAX.
+- [`document\bson\bson_value_copy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1334)
+- [`document\bson\bson_vector_float32_const_view_init`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1339)
+- [`document\bson\bson_vector_float32_view_init`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1344)
+- [`document\bson\bson_vector_int8_const_view_init`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1352)
+- [`document\bson\bson_vector_int8_view_init`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1358)
+- [`document\bson\bson_vector_packed_bit_const_view_init`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1365)
+- [`document\bson\bson_vector_packed_bit_view_init`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1373)
+- [`document\bson\bson_writer_new`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1387)
+
+<a id="purpose-values"></a>
+## Значения и преобразования
+
+- [`document\bson\bson_array_as_canonical_extended_json`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1101)
+- [`document\bson\bson_array_as_legacy_extended_json`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1102)
+- [`document\bson\bson_array_as_relaxed_extended_json`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1103)
+- [`document\bson\bson_as_canonical_extended_json`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1144) — Создать строку с `bson` в формате Canonical Extended JSON по спецификации MongoDB.
+- [`document\bson\bson_as_json_with_opts`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1145) — Создать строку с `bson` в выбранном формате JSON по спецификации MongoDB Extended JSON.
+- [`document\bson\bson_as_legacy_extended_json`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1146) — Создать строку с `bson` в формате Legacy JSON библиотеки libbson.
+- [`document\bson\bson_as_relaxed_extended_json`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1147) — Создать строку с `bson` в формате Relaxed Extended JSON по спецификации MongoDB.
+- [`document\bson\bson_context_get_default`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1156) — Получить указатель на bson_context_t, используемый приложением по умолчанию.
+- [`document\bson\bson_decimal128_from_string`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1165)
+- [`document\bson\bson_decimal128_from_string_w_len`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1166)
+- [`document\bson\bson_decimal128_to_string`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1167)
+- [`document\bson\bson_get_data`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1176) — Получить буфер данных `bson` длиной `bson->len` байтов.
+- [`document\bson\bson_get_major_version`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1177)
+- [`document\bson\bson_get_micro_version`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1178)
+- [`document\bson\bson_get_minor_version`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1179)
+- [`document\bson\bson_get_monotonic_time`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1180)
+- [`document\bson\bson_get_version`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1181)
+- [`document\bson\bson_has_field`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1183) — Проверить наличие поля `key` в `bson`.
+- [`document\bson\bson_is_power_of_two`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1187)
+- [`document\bson\bson_json_data_reader_ingest`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1254)
+- [`document\bson\bson_json_opts_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1257)
+- [`document\bson\bson_json_opts_set_outermost_array`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1259)
+- [`document\bson\bson_json_reader_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1261)
+- [`document\bson\bson_json_reader_read`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1265)
+- [`document\bson\bson_mem_set_vtable`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1269)
+- [`document\bson\bson_next_power_of_two`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1274) — Найти ближайшую большую степень двойки для `v` за постоянное число операций.
+- [`document\bson\bson_oid_compare`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1275)
+- [`document\bson\bson_oid_compare_unsafe`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1276) — Сравнить oid1 и oid2 по соглашению qsort().
+- [`document\bson\bson_oid_equal`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1279)
+- [`document\bson\bson_oid_equal_unsafe`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1280) — Проверить равенство `oid1` и `oid2`.
+- [`document\bson\bson_oid_get_time_t`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1281)
+- [`document\bson\bson_oid_get_time_t_unsafe`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1282) — Получить время создания `oid`.
+- [`document\bson\bson_oid_hash`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1283)
+- [`document\bson\bson_oid_hash_unsafe`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1284) — Вычислить хеш DJB по байтам oid.
+- [`document\bson\bson_oid_is_valid`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1289)
+- [`document\bson\bson_oid_parse_hex_char`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1290) — Преобразовать шестнадцатеричный символ 0–9, a–f или A–F в целое число.
+- [`document\bson\bson_oid_to_string`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1291)
+- [`document\bson\bson_reader_set_destroy_func`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1301)
+- [`document\bson\bson_reader_set_read_func`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1302)
+- [`document\bson\bson_set_error`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1309)
+- [`document\bson\bson_utf8_escape_for_json`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1326)
+- [`document\bson\bson_utf8_from_unichar`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1327)
+- [`document\bson\bson_utf8_get_char`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1328)
+- [`document\bson\bson_utf8_next_char`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1329)
+- [`document\bson\bson_utf8_validate`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1330)
+- [`document\bson\bson_value_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1335)
+- [`document\bson\bson_vector_binary_view_impl_as_const`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1336)
+- [`document\bson\bson_vector_float32_view_as_const`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1342)
+- [`document\bson\bson_vector_int8_view_as_const`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1356)
+- [`document\bson\bson_vector_packed_bit_view_as_const`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1371)
+
+<a id="example-capi_198a741c0cd2d423"></a>
+### Пример: `document\bson\bson_get_major_version`
 
 Чтение старшей части версии библиотеки BSON.
 
@@ -29,427 +221,165 @@ Examples:
 
 В проверке примера ожидается: `2`.
 
-[Пример, проверка результата и источники](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lmx)
+[Пример и проверка результата](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lmx)
 
-### Операции
+<a id="purpose-iteration"></a>
+## Обход и поиск полей
 
-В первом столбце указан путь из каталога; сигнатура описывает интерфейс C.
+- [`document\bson\bson_iter_array`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1189)
+- [`document\bson\bson_iter_as_bool`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1190)
+- [`document\bson\bson_iter_as_double`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1191)
+- [`document\bson\bson_iter_as_int64`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1192)
+- [`document\bson\bson_iter_binary`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1193)
+- [`document\bson\bson_iter_binary_equal`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1194)
+- [`document\bson\bson_iter_binary_subtype`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1195)
+- [`document\bson\bson_iter_bool`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1196)
+- [`document\bson\bson_iter_bool_unsafe`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1197) — Получить логическое значение, как bson_iter_bool(), без проверки целостности.
+- [`document\bson\bson_iter_code`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1198)
+- [`document\bson\bson_iter_code_unsafe`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1199) — Получить код, как bson_iter_code(), без проверки целостности.
+- [`document\bson\bson_iter_codewscope`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1200)
+- [`document\bson\bson_iter_date_time`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1201)
+- [`document\bson\bson_iter_dbpointer`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1202)
+- [`document\bson\bson_iter_decimal128`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1203)
+- [`document\bson\bson_iter_decimal128_unsafe`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1204) — Получить decimal128, как bson_iter_decimal128(), без проверки целостности.
+- [`document\bson\bson_iter_document`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1205)
+- [`document\bson\bson_iter_double`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1206)
+- [`document\bson\bson_iter_double_unsafe`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1207) — Получить double, как bson_iter_double(), без проверки целостности.
+- [`document\bson\bson_iter_dup_utf8`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1208)
+- [`document\bson\bson_iter_find`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1209)
+- [`document\bson\bson_iter_find_case`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1210)
+- [`document\bson\bson_iter_find_descendant`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1211)
+- [`document\bson\bson_iter_find_w_len`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1212)
+- [`document\bson\bson_iter_int32`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1219)
+- [`document\bson\bson_iter_int32_unsafe`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1220) — Получить int32, как bson_iter_int32(), без проверки целостности.
+- [`document\bson\bson_iter_int64`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1221)
+- [`document\bson\bson_iter_int64_unsafe`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1222) — Получить int64, как bson_iter_int64(), без проверки целостности.
+- [`document\bson\bson_iter_key`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1223)
+- [`document\bson\bson_iter_key_len`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1224)
+- [`document\bson\bson_iter_key_unsafe`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1225) — Получить ключ, как bson_iter_key(), без проверки целостности.
+- [`document\bson\bson_iter_next`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1226)
+- [`document\bson\bson_iter_offset`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1227)
+- [`document\bson\bson_iter_oid`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1228)
+- [`document\bson\bson_iter_oid_unsafe`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1229) — Получить OID, как bson_iter_oid(), без проверки целостности.
+- [`document\bson\bson_iter_overwrite_binary`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1230)
+- [`document\bson\bson_iter_overwrite_bool`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1231)
+- [`document\bson\bson_iter_overwrite_date_time`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1232)
+- [`document\bson\bson_iter_overwrite_decimal128`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1233)
+- [`document\bson\bson_iter_overwrite_double`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1234)
+- [`document\bson\bson_iter_overwrite_int32`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1235)
+- [`document\bson\bson_iter_overwrite_int64`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1236)
+- [`document\bson\bson_iter_overwrite_oid`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1237)
+- [`document\bson\bson_iter_overwrite_timestamp`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1238)
+- [`document\bson\bson_iter_recurse`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1239)
+- [`document\bson\bson_iter_regex`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1240)
+- [`document\bson\bson_iter_symbol`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1241)
+- [`document\bson\bson_iter_time_t`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1242)
+- [`document\bson\bson_iter_time_t_unsafe`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1243) — Получить время, как bson_iter_time_t(), без проверки целостности.
+- [`document\bson\bson_iter_timestamp`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1244)
+- [`document\bson\bson_iter_timeval`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1245)
+- [`document\bson\bson_iter_timeval_unsafe`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1246) — Получить время, как bson_iter_timeval(), без проверки целостности.
+- [`document\bson\bson_iter_type`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1247)
+- [`document\bson\bson_iter_type_unsafe`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1248) — Получить тип, как bson_iter_type(), без проверки целостности.
+- [`document\bson\bson_iter_utf8`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1249)
+- [`document\bson\bson_iter_utf8_len_unsafe`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1250) — Получить длину строки, на которую указывает iter.
+- [`document\bson\bson_iter_utf8_unsafe`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1251) — Получить строку UTF-8, как bson_iter_utf8(), без проверки целостности.
+- [`document\bson\bson_iter_value`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1252)
+- [`document\bson\bson_iter_visit_all`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1253)
+- [`document\bson\bson_vector_float32_const_view_from_iter`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1338)
+- [`document\bson\bson_vector_float32_view_from_iter`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1343)
+- [`document\bson\bson_vector_int8_const_view_from_iter`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1351)
+- [`document\bson\bson_vector_int8_view_from_iter`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1357)
+- [`document\bson\bson_vector_packed_bit_const_view_from_iter`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1364)
+- [`document\bson\bson_vector_packed_bit_view_from_iter`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1372)
+- [`document\bson\bson_writer_begin`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1383)
+- [`document\bson\bson_writer_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1384)
+- [`document\bson\bson_writer_end`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1385)
+- [`document\bson\bson_writer_get_length`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1386)
+- [`document\bson\bson_writer_rollback`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1388)
 
-#### `mongo_c_driver/src/libbson/src/bson/bson-bcon.h`
+<a id="purpose-validation"></a>
+## Проверка и сравнение
 
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`document\bson\bson_bcon_magic`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-bcon.h#L241) | `BSON_EXPORT ( const char * ) bson_bcon_magic ( void ) BSON_GNUC_PURE` |
-| [`document\bson\bson_bcone_magic`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-bcon.h#L243) | `BSON_EXPORT ( const char * ) bson_bcone_magic ( void ) BSON_GNUC_PURE` |
+- [`document\bson\bson_check_version`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1151)
+- [`document\bson\bson_compare`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1153) — Сравнить `bson` и `other` по правилам `qsort()`.
+- [`document\bson\bson_count_keys`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1164) — Подсчитать элементы в `bson`.
+- [`document\bson\bson_equal`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1172) — Проверить равенство `bson` и `other`.
+- [`document\bson\bson_validate`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1331) — Проверить документ BSON, обходя поля и проверяя их содержимое.
+- [`document\bson\bson_validate_with_error`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1332) — Проверить документ BSON, обходя поля и проверяя их содержимое.
+- [`document\bson\bson_validate_with_error_and_offset`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1333) — Проверить документ BSON, обходя поля и проверяя их содержимое.
 
-#### `mongo_c_driver/src/libbson/src/bson/bson-clock.h`
+<a id="purpose-io"></a>
+## Чтение и запись
 
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`document\bson\bson_get_monotonic_time`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-clock.h#L33) | `BSON_BEGIN_DECLS BSON_EXPORT ( int64_t ) bson_get_monotonic_time ( void )` |
-| [`document\bson\bson_gettimeofday`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-clock.h#L35) | `BSON_EXPORT ( int ) bson_gettimeofday ( struct timeval * tv )` |
+- [`document\bson\bson_reader_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1292)
+- [`document\bson\bson_reader_read`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1298)
+- [`document\bson\bson_reader_reset`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1300)
+- [`document\bson\bson_reader_tell`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1303)
+- [`document\bson\bson_vector_float32_const_view_read`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1341)
+- [`document\bson\bson_vector_float32_view_read`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1346)
+- [`document\bson\bson_vector_float32_view_write`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1347)
+- [`document\bson\bson_vector_int8_const_view_read`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1355)
+- [`document\bson\bson_vector_int8_view_read`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1361)
+- [`document\bson\bson_vector_int8_view_write`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1362)
+- [`document\bson\bson_vector_packed_bit_const_view_read_packed`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1369)
+- [`document\bson\bson_vector_packed_bit_view_read_packed`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1378)
+- [`document\bson\bson_vector_packed_bit_view_write_packed`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1380)
 
-#### `mongo_c_driver/src/libbson/src/bson/bson-context.h`
+<a id="purpose-resources"></a>
+## Память и контексты
 
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`document\bson\bson_context_destroy`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-context.h#L50) | Destroy and free a bson\_context\_t created by bson\_context\_new() `BSON_EXPORT ( void ) bson_context_destroy ( bson_context_t * context )` |
-| [`document\bson\bson_context_get_default`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-context.h#L58) | Obtain a pointer to the application-default bson\_context\_t `BSON_EXPORT ( bson_context_t * ) bson_context_get_default ( void )` |
-| [`document\bson\bson_context_new`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-context.h#L44) | Initialize a new context with the given flags `BSON_BEGIN_DECLS BSON_EXPORT ( bson_context_t * ) bson_context_new ( bson_context_flags_t flags )` |
-
-#### `mongo_c_driver/src/libbson/src/bson/bson-decimal128.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`document\bson\bson_decimal128_from_string`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-decimal128.h#L54) | `BSON_EXPORT ( bool ) bson_decimal128_from_string ( const char * string , bson_decimal128_t * dec )` |
-| [`document\bson\bson_decimal128_from_string_w_len`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-decimal128.h#L57) | `BSON_EXPORT ( bool ) bson_decimal128_from_string_w_len ( const char * string , int len , bson_decimal128_t * dec )` |
-| [`document\bson\bson_decimal128_to_string`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-decimal128.h#L49) | `BSON_BEGIN_DECLS BSON_EXPORT ( void ) bson_decimal128_to_string ( const bson_decimal128_t * dec , char * str )` |
-
-#### `mongo_c_driver/src/libbson/src/bson/bson-iter.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`document\bson\bson_iter_array`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L121) | `BSON_EXPORT ( void ) bson_iter_array ( const bson_iter_t * iter , uint32_t * array_len , const uint8_t * * array )` |
-| [`document\bson\bson_iter_as_bool`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L476) | `BSON_EXPORT ( bool ) bson_iter_as_bool ( const bson_iter_t * iter )` |
-| [`document\bson\bson_iter_as_double`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L176) | `BSON_EXPORT ( double ) bson_iter_as_double ( const bson_iter_t * iter )` |
-| [`document\bson\bson_iter_as_int64`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L253) | `BSON_EXPORT ( int64_t ) bson_iter_as_int64 ( const bson_iter_t * iter )` |
-| [`document\bson\bson_iter_binary`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L125) | `BSON_EXPORT ( void ) bson_iter_binary ( const bson_iter_t * iter , bson_subtype_t * subtype , uint32_t * binary_len , const uint8_t * * binary )` |
-| [`document\bson\bson_iter_binary_equal`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L134) | `BSON_EXPORT ( bool ) bson_iter_binary_equal ( const bson_iter_t * iter_a , const bson_iter_t * iter_b )` |
-| [`document\bson\bson_iter_binary_subtype`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L131) | `BSON_EXPORT ( bson_subtype_t ) bson_iter_binary_subtype ( const bson_iter_t * iter )` |
-| [`document\bson\bson_iter_bool`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L452) | `BSON_EXPORT ( bool ) bson_iter_bool ( const bson_iter_t * iter )` |
-| [`document\bson\bson_iter_bool_unsafe`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L464) | Similar to bson\_iter\_bool() but performs no integrity checking. `static BSON_INLINE bool bson_iter_bool_unsafe ( const bson_iter_t * iter )` |
-| [`document\bson\bson_iter_code`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L138) | `BSON_EXPORT ( const char * ) bson_iter_code ( const bson_iter_t * iter , uint32_t * length )` |
-| [`document\bson\bson_iter_code_unsafe`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L151) | Like bson\_iter\_code() but performs no integrity checks. `static BSON_INLINE const char * bson_iter_code_unsafe ( const bson_iter_t * iter , uint32_t * length )` |
-| [`document\bson\bson_iter_codewscope`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L161) | `BSON_EXPORT ( const char * ) bson_iter_codewscope ( const bson_iter_t * iter , uint32_t * length , uint32_t * scope_len , const uint8_t * * scope )` |
-| [`document\bson\bson_iter_date_time`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L399) | `BSON_EXPORT ( int64_t ) bson_iter_date_time ( const bson_iter_t * iter )` |
-| [`document\bson\bson_iter_dbpointer`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L165) | `BSON_EXPORT ( void ) bson_iter_dbpointer ( const bson_iter_t * iter , uint32_t * collection_len , const char * * collection , const bson_oid_t * * oid )` |
-| [`document\bson\bson_iter_decimal128`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L322) | `BSON_EXPORT ( bool ) bson_iter_decimal128 ( const bson_iter_t * iter , bson_decimal128_t * dec )` |
-| [`document\bson\bson_iter_decimal128_unsafe`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L334) | Similar to bson\_iter\_decimal128() but performs no integrity checks. `static BSON_INLINE void bson_iter_decimal128_unsafe ( const bson_iter_t * iter , bson_decimal128_t * dec )` |
-| [`document\bson\bson_iter_document`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L169) | `BSON_EXPORT ( void ) bson_iter_document ( const bson_iter_t * iter , uint32_t * document_len , const uint8_t * * document )` |
-| [`document\bson\bson_iter_double`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L173) | `BSON_EXPORT ( double ) bson_iter_double ( const bson_iter_t * iter )` |
-| [`document\bson\bson_iter_double_unsafe`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L187) | Similar to bson\_iter\_double() but does not perform an integrity checking. `static BSON_INLINE double bson_iter_double_unsafe ( const bson_iter_t * iter )` |
-| [`document\bson\bson_iter_dup_utf8`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L395) | `BSON_EXPORT ( char * ) bson_iter_dup_utf8 ( const bson_iter_t * iter , uint32_t * length )` |
-| [`document\bson\bson_iter_find`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L281) | `BSON_EXPORT ( bool ) bson_iter_find ( bson_iter_t * iter , const char * key )` |
-| [`document\bson\bson_iter_find_case`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L289) | `BSON_EXPORT ( bool ) bson_iter_find_case ( bson_iter_t * iter , const char * key )` |
-| [`document\bson\bson_iter_find_descendant`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L293) | `BSON_EXPORT ( bool ) bson_iter_find_descendant ( bson_iter_t * iter , const char * dotkey , bson_iter_t * descendant )` |
-| [`document\bson\bson_iter_find_w_len`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L285) | `BSON_EXPORT ( bool ) bson_iter_find_w_len ( bson_iter_t * iter , const char * key , int keylen )` |
-| [`document\bson\bson_iter_init`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L199) | `BSON_EXPORT ( bool ) bson_iter_init ( bson_iter_t * iter , const bson_t * bson )` |
-| [`document\bson\bson_iter_init_find`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L206) | `BSON_EXPORT ( bool ) bson_iter_init_find ( bson_iter_t * iter , const bson_t * bson , const char * key )` |
-| [`document\bson\bson_iter_init_find_case`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L214) | `BSON_EXPORT ( bool ) bson_iter_init_find_case ( bson_iter_t * iter , const bson_t * bson , const char * key )` |
-| [`document\bson\bson_iter_init_find_w_len`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L210) | `BSON_EXPORT ( bool ) bson_iter_init_find_w_len ( bson_iter_t * iter , const bson_t * bson , const char * key , int keylen )` |
-| [`document\bson\bson_iter_init_from_data`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L202) | `BSON_EXPORT ( bool ) bson_iter_init_from_data ( bson_iter_t * iter , const uint8_t * data , size_t length )` |
-| [`document\bson\bson_iter_init_from_data_at_offset`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L217) | `BSON_EXPORT ( bool ) bson_iter_init_from_data_at_offset ( bson_iter_t * iter , const uint8_t * data , size_t length , uint32_t offset , uint32_t keylen )` |
-| [`document\bson\bson_iter_int32`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L221) | `BSON_EXPORT ( int32_t ) bson_iter_int32 ( const bson_iter_t * iter )` |
-| [`document\bson\bson_iter_int32_unsafe`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L233) | Similar to bson\_iter\_int32() but with no integrity checking. `static BSON_INLINE int32_t bson_iter_int32_unsafe ( const bson_iter_t * iter )` |
-| [`document\bson\bson_iter_int64`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L249) | `BSON_EXPORT ( int64_t ) bson_iter_int64 ( const bson_iter_t * iter )` |
-| [`document\bson\bson_iter_int64_unsafe`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L265) | Similar to bson\_iter\_int64() but without integrity checking. `static BSON_INLINE int64_t bson_iter_int64_unsafe ( const bson_iter_t * iter )` |
-| [`document\bson\bson_iter_key`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L350) | `BSON_EXPORT ( const char * ) bson_iter_key ( const bson_iter_t * iter )` |
-| [`document\bson\bson_iter_key_len`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L353) | `BSON_EXPORT ( uint32_t ) bson_iter_key_len ( const bson_iter_t * iter )` |
-| [`document\bson\bson_iter_key_unsafe`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L365) | Similar to bson\_iter\_key() but performs no integrity checking. `static BSON_INLINE const char * bson_iter_key_unsafe ( const bson_iter_t * iter )` |
-| [`document\bson\bson_iter_next`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L297) | `BSON_EXPORT ( bool ) bson_iter_next ( bson_iter_t * iter )` |
-| [`document\bson\bson_iter_offset`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L548) | `BSON_EXPORT ( uint32_t ) bson_iter_offset ( bson_iter_t * iter )` |
-| [`document\bson\bson_iter_oid`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L301) | `BSON_EXPORT ( const bson_oid_t * ) bson_iter_oid ( const bson_iter_t * iter )` |
-| [`document\bson\bson_iter_oid_unsafe`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L313) | Similar to bson\_iter\_oid() but performs no integrity checks. `static BSON_INLINE const bson_oid_t * bson_iter_oid_unsafe ( const bson_iter_t * iter )` |
-| [`document\bson\bson_iter_overwrite_binary`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L128) | `BSON_EXPORT ( void ) bson_iter_overwrite_binary ( bson_iter_t * iter , bson_subtype_t subtype , uint32_t * binary_len , uint8_t * * binary )` |
-| [`document\bson\bson_iter_overwrite_bool`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L529) | `BSON_EXPORT ( void ) bson_iter_overwrite_bool ( bson_iter_t * iter , bool value )` |
-| [`document\bson\bson_iter_overwrite_date_time`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L541) | `BSON_EXPORT ( void ) bson_iter_overwrite_date_time ( bson_iter_t * iter , int64_t value )` |
-| [`document\bson\bson_iter_overwrite_decimal128`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L525) | `BSON_EXPORT ( void ) bson_iter_overwrite_decimal128 ( bson_iter_t * iter , const bson_decimal128_t * value )` |
-| [`document\bson\bson_iter_overwrite_double`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L521) | `BSON_EXPORT ( void ) bson_iter_overwrite_double ( bson_iter_t * iter , double value )` |
-| [`document\bson\bson_iter_overwrite_int32`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L513) | `BSON_EXPORT ( void ) bson_iter_overwrite_int32 ( bson_iter_t * iter , int32_t value )` |
-| [`document\bson\bson_iter_overwrite_int64`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L517) | `BSON_EXPORT ( void ) bson_iter_overwrite_int64 ( bson_iter_t * iter , int64_t value )` |
-| [`document\bson\bson_iter_overwrite_oid`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L533) | `BSON_EXPORT ( void ) bson_iter_overwrite_oid ( bson_iter_t * iter , const bson_oid_t * value )` |
-| [`document\bson\bson_iter_overwrite_timestamp`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L537) | `BSON_EXPORT ( void ) bson_iter_overwrite_timestamp ( bson_iter_t * iter , uint32_t timestamp , uint32_t increment )` |
-| [`document\bson\bson_iter_recurse`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L509) | `BSON_EXPORT ( bool ) bson_iter_recurse ( const bson_iter_t * iter , bson_iter_t * child )` |
-| [`document\bson\bson_iter_regex`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L480) | `BSON_EXPORT ( const char * ) bson_iter_regex ( const bson_iter_t * iter , const char * * options )` |
-| [`document\bson\bson_iter_symbol`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L484) | `BSON_EXPORT ( const char * ) bson_iter_symbol ( const bson_iter_t * iter , uint32_t * length )` |
-| [`document\bson\bson_iter_time_t`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L403) | `BSON_EXPORT ( time_t ) bson_iter_time_t ( const bson_iter_t * iter )` |
-| [`document\bson\bson_iter_time_t_unsafe`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L416) | Similar to bson\_iter\_time\_t() but performs no integrity checking. `static BSON_INLINE time_t bson_iter_time_t_unsafe ( const bson_iter_t * iter )` |
-| [`document\bson\bson_iter_timestamp`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L448) | `BSON_EXPORT ( void ) bson_iter_timestamp ( const bson_iter_t * iter , uint32_t * timestamp , uint32_t * increment )` |
-| [`document\bson\bson_iter_timeval`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L423) | `BSON_EXPORT ( void ) bson_iter_timeval ( const bson_iter_t * iter , struct timeval * tv )` |
-| [`document\bson\bson_iter_timeval_unsafe`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L434) | Similar to bson\_iter\_timeval() but performs no integrity checking. `static BSON_INLINE void bson_iter_timeval_unsafe ( const bson_iter_t * iter , struct timeval * tv )` |
-| [`document\bson\bson_iter_type`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L488) | `BSON_EXPORT ( bson_type_t ) bson_iter_type ( const bson_iter_t * iter )` |
-| [`document\bson\bson_iter_type_unsafe`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L500) | Similar to bson\_iter\_type() but performs no integrity checking. `static BSON_INLINE bson_type_t bson_iter_type_unsafe ( const bson_iter_t * iter )` |
-| [`document\bson\bson_iter_utf8`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L374) | `BSON_EXPORT ( const char * ) bson_iter_utf8 ( const bson_iter_t * iter , uint32_t * length )` |
-| [`document\bson\bson_iter_utf8_len_unsafe`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L104) | Returns the length of a string currently pointed to by @iter. `static BSON_INLINE uint32_t bson_iter_utf8_len_unsafe ( const bson_iter_t * iter )` |
-| [`document\bson\bson_iter_utf8_unsafe`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L385) | Similar to bson\_iter\_utf8() but performs no integrity checking. `static BSON_INLINE const char * bson_iter_utf8_unsafe ( const bson_iter_t * iter , size_t * length )` |
-| [`document\bson\bson_iter_value`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L92) | `BSON_BEGIN_DECLS BSON_EXPORT ( const bson_value_t * ) bson_iter_value ( bson_iter_t * iter )` |
-| [`document\bson\bson_iter_visit_all`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-iter.h#L545) | `BSON_EXPORT ( bool ) bson_iter_visit_all ( bson_iter_t * iter , const bson_visitor_t * visitor , void * data )` |
-
-#### `mongo_c_driver/src/libbson/src/bson/bson-json.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`document\bson\bson_json_data_reader_ingest`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-json.h#L85) | `BSON_EXPORT ( void ) bson_json_data_reader_ingest ( bson_json_reader_t * reader , const uint8_t * data , size_t len )` |
-| [`document\bson\bson_json_data_reader_new`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-json.h#L83) | `BSON_EXPORT ( bson_json_reader_t * ) bson_json_data_reader_new ( bool allow_multiple , size_t size )` |
-| [`document\bson\bson_json_opts_destroy`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-json.h#L63) | `BSON_EXPORT ( void ) bson_json_opts_destroy ( bson_json_opts_t * opts )` |
-| [`document\bson\bson_json_opts_new`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-json.h#L61) | `BSON_EXPORT ( bson_json_opts_t * ) bson_json_opts_new ( bson_json_mode_t mode , int32_t max_len )` |
-| [`document\bson\bson_json_opts_set_outermost_array`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-json.h#L65) | `BSON_EXPORT ( void ) bson_json_opts_set_outermost_array ( bson_json_opts_t * opts , bool is_outermost_array )` |
-| [`document\bson\bson_json_reader_destroy`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-json.h#L79) | `BSON_EXPORT ( void ) bson_json_reader_destroy ( bson_json_reader_t * reader )` |
-| [`document\bson\bson_json_reader_new`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-json.h#L72) | `BSON_EXPORT ( bson_json_reader_t * ) bson_json_reader_new ( void * data , bson_json_reader_cb cb , bson_json_destroy_cb dcb , bool allow_multiple , size_t buf_size )` |
-| [`document\bson\bson_json_reader_new_from_fd`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-json.h#L75) | `BSON_EXPORT ( bson_json_reader_t * ) bson_json_reader_new_from_fd ( int fd , bool close_on_destroy )` |
-| [`document\bson\bson_json_reader_new_from_file`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-json.h#L77) | `BSON_EXPORT ( bson_json_reader_t * ) bson_json_reader_new_from_file ( const char * filename , bson_error_t * error )` |
-| [`document\bson\bson_json_reader_read`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-json.h#L81) | `BSON_EXPORT ( int ) bson_json_reader_read ( bson_json_reader_t * reader , bson_t * bson , bson_error_t * error )` |
-
-#### `mongo_c_driver/src/libbson/src/bson/bson-keys.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`document\bson\bson_uint32_to_string`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-keys.h#L32) | `BSON_BEGIN_DECLS BSON_EXPORT ( size_t ) bson_uint32_to_string ( uint32_t value , const char * * strptr , char * str , size_t size )` |
-
-#### `mongo_c_driver/src/libbson/src/bson/bson-oid.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`document\bson\bson_oid_compare`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-oid.h#L36) | `BSON_BEGIN_DECLS BSON_EXPORT ( int ) bson_oid_compare ( const bson_oid_t * oid1 , const bson_oid_t * oid2 )` |
-| [`document\bson\bson_oid_compare_unsafe`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-oid.h#L71) | Performs a qsort() style comparison between @oid1 and @oid2. `static BSON_INLINE int bson_oid_compare_unsafe ( const bson_oid_t * oid1 , const bson_oid_t * oid2 )` |
-| [`document\bson\bson_oid_copy`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-oid.h#L38) | `BSON_EXPORT ( void ) bson_oid_copy ( const bson_oid_t * src , bson_oid_t * dst )` |
-| [`document\bson\bson_oid_copy_unsafe`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-oid.h#L135) | Copies the contents of @src into @dst. `static BSON_INLINE void bson_oid_copy_unsafe ( const bson_oid_t * src , bson_oid_t * dst )` |
-| [`document\bson\bson_oid_equal`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-oid.h#L40) | `BSON_EXPORT ( bool ) bson_oid_equal ( const bson_oid_t * oid1 , const bson_oid_t * oid2 )` |
-| [`document\bson\bson_oid_equal_unsafe`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-oid.h#L90) | Checks the equality of @oid1 and @oid2. `static BSON_INLINE bool bson_oid_equal_unsafe ( const bson_oid_t * oid1 , const bson_oid_t * oid2 )` |
-| [`document\bson\bson_oid_get_time_t`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-oid.h#L44) | `BSON_EXPORT ( time_t ) bson_oid_get_time_t ( const bson_oid_t * oid )` |
-| [`document\bson\bson_oid_get_time_t_unsafe`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-oid.h#L232) | Fetches the time @oid was generated. `static BSON_INLINE time_t bson_oid_get_time_t_unsafe ( const bson_oid_t * oid )` |
-| [`document\bson\bson_oid_hash`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-oid.h#L46) | `BSON_EXPORT ( uint32_t ) bson_oid_hash ( const bson_oid_t * oid )` |
-| [`document\bson\bson_oid_hash_unsafe`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-oid.h#L109) | This function performs a DJB style hash upon the bytes contained in @oid. `static BSON_INLINE uint32_t bson_oid_hash_unsafe ( const bson_oid_t * oid )` |
-| [`document\bson\bson_oid_init`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-oid.h#L48) | `BSON_EXPORT ( void ) bson_oid_init ( bson_oid_t * oid , bson_context_t * context )` |
-| [`document\bson\bson_oid_init_from_data`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-oid.h#L50) | `BSON_EXPORT ( void ) bson_oid_init_from_data ( bson_oid_t * oid , const uint8_t * data )` |
-| [`document\bson\bson_oid_init_from_string`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-oid.h#L52) | `BSON_EXPORT ( void ) bson_oid_init_from_string ( bson_oid_t * oid , const char * str )` |
-| [`document\bson\bson_oid_init_from_string_unsafe`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-oid.h#L211) | Parses a string containing 24 hexadecimal encoded bytes into a bson\_oid\_t. `static BSON_INLINE void bson_oid_init_from_string_unsafe ( bson_oid_t * oid , const char * str )` |
-| [`document\bson\bson_oid_is_valid`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-oid.h#L42) | `BSON_EXPORT ( bool ) bson_oid_is_valid ( const char * str , size_t length )` |
-| [`document\bson\bson_oid_parse_hex_char`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-oid.h#L152) | This function contains a jump table to return the integer value for a character containing a hexadecimal value (0-9, a-f, A-F). `static BSON_INLINE uint8_t bson_oid_parse_hex_char ( char hex )` |
-| [`document\bson\bson_oid_to_string`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-oid.h#L54) | `BSON_EXPORT ( void ) bson_oid_to_string ( const bson_oid_t * oid , char str [ 25 ] )` |
-
-#### `mongo_c_driver/src/libbson/src/bson/bson-reader.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`document\bson\bson_reader_destroy`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-reader.h#L99) | `BSON_EXPORT ( void ) bson_reader_destroy ( bson_reader_t * reader )` |
-| [`document\bson\bson_reader_new_from_data`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-reader.h#L97) | `BSON_EXPORT ( bson_reader_t * ) bson_reader_new_from_data ( const uint8_t * data , size_t length )` |
-| [`document\bson\bson_reader_new_from_fd`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-reader.h#L93) | `BSON_EXPORT ( bson_reader_t * ) bson_reader_new_from_fd ( int fd , bool close_on_destroy )` |
-| [`document\bson\bson_reader_new_from_file`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-reader.h#L95) | `BSON_EXPORT ( bson_reader_t * ) bson_reader_new_from_file ( const char * path , bson_error_t * error )` |
-| [`document\bson\bson_reader_new_from_handle`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-reader.h#L91) | `BSON_EXPORT ( bson_reader_t * ) bson_reader_new_from_handle ( void * handle , bson_reader_read_func_t rf , bson_reader_destroy_func_t df )` |
-| [`document\bson\bson_reader_read`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-reader.h#L105) | `BSON_EXPORT ( const bson_t * ) bson_reader_read ( bson_reader_t * reader , bool * reached_eof )` |
-| [`document\bson\bson_reader_reset`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-reader.h#L109) | `BSON_EXPORT ( void ) bson_reader_reset ( bson_reader_t * reader )` |
-| [`document\bson\bson_reader_set_destroy_func`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-reader.h#L103) | `BSON_EXPORT ( void ) bson_reader_set_destroy_func ( bson_reader_t * reader , bson_reader_destroy_func_t func )` |
-| [`document\bson\bson_reader_set_read_func`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-reader.h#L101) | `BSON_EXPORT ( void ) bson_reader_set_read_func ( bson_reader_t * reader , bson_reader_read_func_t func )` |
-| [`document\bson\bson_reader_tell`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-reader.h#L107) | `BSON_EXPORT ( off_t ) bson_reader_tell ( bson_reader_t * reader )` |
-
-#### `mongo_c_driver/src/libbson/src/bson/bson-string.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`document\bson\bson_ascii_strtoll`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-string.h#L60) | `BSON_EXPORT ( int64_t ) bson_ascii_strtoll ( const char * str , char * * endptr , int base )` |
-| [`document\bson\bson_isspace`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-string.h#L66) | `BSON_EXPORT ( bool ) bson_isspace ( int c )` |
-| [`document\bson\bson_snprintf`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-string.h#L51) | `BSON_EXPORT ( int ) bson_snprintf ( char * str , size_t size , const char * format , ... ) BSON_GNUC_PRINTF ( 3 , 4 )` |
-| [`document\bson\bson_strcasecmp`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-string.h#L63) | `BSON_EXPORT ( int ) bson_strcasecmp ( const char * s1 , const char * s2 )` |
-| [`document\bson\bson_strdup`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-string.h#L33) | `BSON_BEGIN_DECLS BSON_EXPORT ( char * ) bson_strdup ( const char * str )` |
-| [`document\bson\bson_strdup_printf`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-string.h#L36) | `BSON_EXPORT ( char * ) bson_strdup_printf ( const char * format , ... ) BSON_GNUC_PRINTF ( 1 , 2 )` |
-| [`document\bson\bson_strdupv_printf`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-string.h#L39) | `BSON_EXPORT ( char * ) bson_strdupv_printf ( const char * format , va_list args ) BSON_GNUC_PRINTF ( 1 , 0 )` |
-| [`document\bson\bson_strfreev`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-string.h#L54) | `BSON_EXPORT ( void ) bson_strfreev ( char * * strv )` |
-| [`document\bson\bson_strncpy`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-string.h#L45) | `BSON_EXPORT ( void ) bson_strncpy ( char * dst , const char * src , size_t size )` |
-| [`document\bson\bson_strndup`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-string.h#L42) | `BSON_EXPORT ( char * ) bson_strndup ( const char * str , size_t n_bytes )` |
-| [`document\bson\bson_strnlen`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-string.h#L57) | `BSON_EXPORT ( size_t ) bson_strnlen ( const char * s , size_t maxlen )` |
-| [`document\bson\bson_vsnprintf`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-string.h#L48) | `BSON_EXPORT ( int ) bson_vsnprintf ( char * str , size_t size , const char * format , va_list ap ) BSON_GNUC_PRINTF ( 3 , 0 )` |
-
-#### `mongo_c_driver/src/libbson/src/bson/bson-types.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`document\bson\bson_is_power_of_two`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-types.h#L466) | `static BSON_INLINE bool bson_is_power_of_two ( uint32_t v )` |
-| [`document\bson\bson_next_power_of_two`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-types.h#L448) | Determines the next larger power of two for the value of @v in a constant number of operations. `static BSON_INLINE size_t bson_next_power_of_two ( size_t v )` |
-
-#### `mongo_c_driver/src/libbson/src/bson/bson-utf8.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`document\bson\bson_utf8_escape_for_json`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-utf8.h#L34) | `BSON_EXPORT ( char * ) bson_utf8_escape_for_json ( const char * utf8 , ssize_t utf8_len )` |
-| [`document\bson\bson_utf8_from_unichar`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-utf8.h#L40) | `BSON_EXPORT ( void ) bson_utf8_from_unichar ( bson_unichar_t unichar , char utf8 [ 6 ] , uint32_t * len )` |
-| [`document\bson\bson_utf8_get_char`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-utf8.h#L36) | `BSON_EXPORT ( bson_unichar_t ) bson_utf8_get_char ( const char * utf8 )` |
-| [`document\bson\bson_utf8_next_char`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-utf8.h#L38) | `BSON_EXPORT ( const char * ) bson_utf8_next_char ( const char * utf8 )` |
-| [`document\bson\bson_utf8_validate`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-utf8.h#L32) | `BSON_BEGIN_DECLS BSON_EXPORT ( bool ) bson_utf8_validate ( const char * utf8 , size_t utf8_len , bool allow_null )` |
-
-#### `mongo_c_driver/src/libbson/src/bson/bson-value.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`document\bson\bson_value_copy`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-value.h#L32) | `BSON_BEGIN_DECLS BSON_EXPORT ( void ) bson_value_copy ( const bson_value_t * src , bson_value_t * dst )` |
-| [`document\bson\bson_value_destroy`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-value.h#L34) | `BSON_EXPORT ( void ) bson_value_destroy ( bson_value_t * value )` |
-
-#### `mongo_c_driver/src/libbson/src/bson/bson-vector.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`document\bson\bson_append_array_from_vector_float32`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L247) | `BSON_EXPORT ( bool ) bson_append_array_from_vector_float32 ( bson_t * bson , const char * key , int key_length , bson_vector_float32_const_view_t view )` |
-| [`document\bson\bson_append_array_from_vector_int8`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L241) | `BSON_EXPORT ( bool ) bson_append_array_from_vector_int8 ( bson_t * bson , const char * key , int key_length , bson_vector_int8_const_view_t view )` |
-| [`document\bson\bson_append_array_from_vector_packed_bit`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L256) | `BSON_EXPORT ( bool ) bson_append_array_from_vector_packed_bit ( bson_t * bson , const char * key , int key_length , bson_vector_packed_bit_const_view_t view )` |
-| [`document\bson\bson_append_vector_float32_from_array`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L226) | `BSON_EXPORT ( bool ) bson_append_vector_float32_from_array ( bson_t * bson , const char * key , int key_length , const bson_iter_t * iter , bson_error_t * error )` |
-| [`document\bson\bson_append_vector_float32_uninit`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L204) | `BSON_EXPORT ( bool ) bson_append_vector_float32_uninit ( bson_t * bson , const char * key , int key_length , size_t element_count , bson_vector_float32_view_t * view_out )` |
-| [`document\bson\bson_append_vector_int8_from_array`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L219) | `BSON_EXPORT ( bool ) bson_append_vector_int8_from_array ( bson_t * bson , const char * key , int key_length , const bson_iter_t * iter , bson_error_t * error )` |
-| [`document\bson\bson_append_vector_int8_uninit`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L197) | `BSON_EXPORT ( bool ) bson_append_vector_int8_uninit ( bson_t * bson , const char * key , int key_length , size_t element_count , bson_vector_int8_view_t * view_out )` |
-| [`document\bson\bson_append_vector_packed_bit_from_array`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L233) | `BSON_EXPORT ( bool ) bson_append_vector_packed_bit_from_array ( bson_t * bson , const char * key , int key_length , const bson_iter_t * iter , bson_error_t * error )` |
-| [`document\bson\bson_append_vector_packed_bit_uninit`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L211) | `BSON_EXPORT ( bool ) bson_append_vector_packed_bit_uninit ( bson_t * bson , const char * key , int key_length , size_t element_count , bson_vector_packed_bit_view_t * view_out )` |
-| [`document\bson\bson_array_builder_append_vector_elements`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L193) | `BSON_EXPORT ( bool ) bson_array_builder_append_vector_elements ( struct _bson_array_builder_t * builder , const bson_iter_t * iter )` |
-| [`document\bson\bson_array_builder_append_vector_float32_elements`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L185) | `BSON_EXPORT ( bool ) bson_array_builder_append_vector_float32_elements ( struct _bson_array_builder_t * builder , bson_vector_float32_const_view_t view )` |
-| [`document\bson\bson_array_builder_append_vector_int8_elements`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L181) | `BSON_EXPORT ( bool ) bson_array_builder_append_vector_int8_elements ( struct _bson_array_builder_t * builder , bson_vector_int8_const_view_t view )` |
-| [`document\bson\bson_array_builder_append_vector_packed_bit_elements`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L189) | `BSON_EXPORT ( bool ) bson_array_builder_append_vector_packed_bit_elements ( struct _bson_array_builder_t * builder , bson_vector_packed_bit_const_view_t view )` |
-| [`document\bson\bson_vector_binary_view_impl_as_const`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L67) | `static BSON_INLINE bson_vector_binary_const_view_impl_t bson_vector_binary_view_impl_as_const ( bson_vector_binary_view_impl_t view )` |
-| [`document\bson\bson_vector_float32_binary_data_length`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L290) | `static BSON_INLINE uint32_t bson_vector_float32_binary_data_length ( size_t element_count )` |
-| [`document\bson\bson_vector_float32_const_view_from_iter`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L171) | `BSON_EXPORT ( bool ) bson_vector_float32_const_view_from_iter ( bson_vector_float32_const_view_t * view_out , const bson_iter_t * iter )` |
-| [`document\bson\bson_vector_float32_const_view_init`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L146) | `BSON_EXPORT ( bool ) bson_vector_float32_const_view_init ( bson_vector_float32_const_view_t * view_out , const uint8_t * binary_data , uint32_t binary_data_len )` |
-| [`document\bson\bson_vector_float32_const_view_length`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L322) | `static BSON_INLINE size_t bson_vector_float32_const_view_length ( bson_vector_float32_const_view_t view )` |
-| [`document\bson\bson_vector_float32_const_view_read`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L427) | `static BSON_INLINE bool bson_vector_float32_const_view_read ( bson_vector_float32_const_view_t view , float * BSON_RESTRICT values_out , size_t element_count , size_t vector_offset_elements )` |
-| [`document\bson\bson_vector_float32_view_as_const`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L117) | `static BSON_INLINE bson_vector_float32_const_view_t bson_vector_float32_view_as_const ( bson_vector_float32_view_t view )` |
-| [`document\bson\bson_vector_float32_view_from_iter`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L168) | `BSON_EXPORT ( bool ) bson_vector_float32_view_from_iter ( bson_vector_float32_view_t * view_out , bson_iter_t * iter )` |
-| [`document\bson\bson_vector_float32_view_init`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L142) | `BSON_EXPORT ( bool ) bson_vector_float32_view_init ( bson_vector_float32_view_t * view_out , uint8_t * binary_data , uint32_t binary_data_len )` |
-| [`document\bson\bson_vector_float32_view_length`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L328) | `static BSON_INLINE size_t bson_vector_float32_view_length ( bson_vector_float32_view_t view )` |
-| [`document\bson\bson_vector_float32_view_read`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L454) | `static BSON_INLINE bool bson_vector_float32_view_read ( bson_vector_float32_view_t view , float * BSON_RESTRICT values_out , size_t element_count , size_t vector_offset_elements )` |
-| [`document\bson\bson_vector_float32_view_write`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L464) | `static BSON_INLINE bool bson_vector_float32_view_write ( bson_vector_float32_view_t view , const float * BSON_RESTRICT values , size_t element_count , size_t vector_offset_elements )` |
-| [`document\bson\bson_vector_int8_binary_data_length`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L283) | `static BSON_INLINE uint32_t bson_vector_int8_binary_data_length ( size_t element_count )` |
-| [`document\bson\bson_vector_int8_const_view_from_iter`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L165) | `BSON_EXPORT ( bool ) bson_vector_int8_const_view_from_iter ( bson_vector_int8_const_view_t * view_out , const bson_iter_t * iter )` |
-| [`document\bson\bson_vector_int8_const_view_init`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L137) | `BSON_EXPORT ( bool ) bson_vector_int8_const_view_init ( bson_vector_int8_const_view_t * view_out , const uint8_t * binary_data , uint32_t binary_data_len )` |
-| [`document\bson\bson_vector_int8_const_view_length`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L310) | `static BSON_INLINE size_t bson_vector_int8_const_view_length ( bson_vector_int8_const_view_t view )` |
-| [`document\bson\bson_vector_int8_const_view_pointer`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L266) | `static BSON_INLINE const int8_t * bson_vector_int8_const_view_pointer ( bson_vector_int8_const_view_t view )` |
-| [`document\bson\bson_vector_int8_const_view_read`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L380) | `static BSON_INLINE bool bson_vector_int8_const_view_read ( bson_vector_int8_const_view_t view , int8_t * BSON_RESTRICT values_out , size_t element_count , size_t vector_offset_elements )` |
-| [`document\bson\bson_vector_int8_view_as_const`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L109) | `static BSON_INLINE bson_vector_int8_const_view_t bson_vector_int8_view_as_const ( bson_vector_int8_view_t view )` |
-| [`document\bson\bson_vector_int8_view_from_iter`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L162) | `BSON_EXPORT ( bool ) bson_vector_int8_view_from_iter ( bson_vector_int8_view_t * view_out , bson_iter_t * iter )` |
-| [`document\bson\bson_vector_int8_view_init`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L134) | `BSON_EXPORT ( bool ) bson_vector_int8_view_init ( bson_vector_int8_view_t * view_out , uint8_t * binary_data , uint32_t binary_data_len )` |
-| [`document\bson\bson_vector_int8_view_length`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L316) | `static BSON_INLINE size_t bson_vector_int8_view_length ( bson_vector_int8_view_t view )` |
-| [`document\bson\bson_vector_int8_view_pointer`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L274) | `static BSON_INLINE int8_t * bson_vector_int8_view_pointer ( bson_vector_int8_view_t view )` |
-| [`document\bson\bson_vector_int8_view_read`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L397) | `static BSON_INLINE bool bson_vector_int8_view_read ( bson_vector_int8_view_t view , int8_t * BSON_RESTRICT values_out , size_t element_count , uint32_t vector_offset_elements )` |
-| [`document\bson\bson_vector_int8_view_write`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L407) | `static BSON_INLINE bool bson_vector_int8_view_write ( bson_vector_int8_view_t view , const int8_t * BSON_RESTRICT values , size_t element_count , size_t vector_offset_elements )` |
-| [`document\bson\bson_vector_packed_bit_binary_data_length`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L299) | `static BSON_INLINE uint32_t bson_vector_packed_bit_binary_data_length ( size_t element_count )` |
-| [`document\bson\bson_vector_packed_bit_const_view_from_iter`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L177) | `BSON_EXPORT ( bool ) bson_vector_packed_bit_const_view_from_iter ( bson_vector_packed_bit_const_view_t * view_out , const bson_iter_t * iter )` |
-| [`document\bson\bson_vector_packed_bit_const_view_init`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L156) | `BSON_EXPORT ( bool ) bson_vector_packed_bit_const_view_init ( bson_vector_packed_bit_const_view_t * view_out , const uint8_t * binary_data , uint32_t binary_data_len )` |
-| [`document\bson\bson_vector_packed_bit_const_view_length`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L367) | `static BSON_INLINE size_t bson_vector_packed_bit_const_view_length ( bson_vector_packed_bit_const_view_t view )` |
-| [`document\bson\bson_vector_packed_bit_const_view_length_bytes`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L334) | `static BSON_INLINE size_t bson_vector_packed_bit_const_view_length_bytes ( bson_vector_packed_bit_const_view_t view )` |
-| [`document\bson\bson_vector_packed_bit_const_view_padding`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L353) | `static BSON_INLINE size_t bson_vector_packed_bit_const_view_padding ( bson_vector_packed_bit_const_view_t view )` |
-| [`document\bson\bson_vector_packed_bit_const_view_read_packed`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L491) | `static BSON_INLINE bool bson_vector_packed_bit_const_view_read_packed ( bson_vector_packed_bit_const_view_t view , uint8_t * BSON_RESTRICT packed_values_out , size_t byte_count , size_t vector_offset_bytes )` |
-| [`document\bson\bson_vector_packed_bit_const_view_unpack_bool`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L545) | `static BSON_INLINE bool bson_vector_packed_bit_const_view_unpack_bool ( bson_vector_packed_bit_const_view_t view , bool * BSON_RESTRICT unpacked_values_out , size_t element_count , size_t vector_offset_elements )` |
-| [`document\bson\bson_vector_packed_bit_view_as_const`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L125) | `static BSON_INLINE bson_vector_packed_bit_const_view_t bson_vector_packed_bit_view_as_const ( bson_vector_packed_bit_view_t view )` |
-| [`document\bson\bson_vector_packed_bit_view_from_iter`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L174) | `BSON_EXPORT ( bool ) bson_vector_packed_bit_view_from_iter ( bson_vector_packed_bit_view_t * view_out , bson_iter_t * iter )` |
-| [`document\bson\bson_vector_packed_bit_view_init`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L151) | `BSON_EXPORT ( bool ) bson_vector_packed_bit_view_init ( bson_vector_packed_bit_view_t * view_out , uint8_t * binary_data , uint32_t binary_data_len )` |
-| [`document\bson\bson_vector_packed_bit_view_length`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L373) | `static BSON_INLINE size_t bson_vector_packed_bit_view_length ( bson_vector_packed_bit_view_t view )` |
-| [`document\bson\bson_vector_packed_bit_view_length_bytes`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L340) | `static BSON_INLINE size_t bson_vector_packed_bit_view_length_bytes ( bson_vector_packed_bit_view_t view )` |
-| [`document\bson\bson_vector_packed_bit_view_pack_bool`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L577) | `static BSON_INLINE bool bson_vector_packed_bit_view_pack_bool ( bson_vector_packed_bit_view_t view , const bool * BSON_RESTRICT unpacked_values , size_t element_count , size_t vector_offset_elements )` |
-| [`document\bson\bson_vector_packed_bit_view_padding`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L361) | `static BSON_INLINE size_t bson_vector_packed_bit_view_padding ( bson_vector_packed_bit_view_t view )` |
-| [`document\bson\bson_vector_packed_bit_view_read_packed`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L508) | `static BSON_INLINE bool bson_vector_packed_bit_view_read_packed ( bson_vector_packed_bit_view_t view , uint8_t * BSON_RESTRICT packed_values_out , size_t byte_count , size_t vector_offset_bytes )` |
-| [`document\bson\bson_vector_packed_bit_view_unpack_bool`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L567) | `static BSON_INLINE bool bson_vector_packed_bit_view_unpack_bool ( bson_vector_packed_bit_view_t view , bool * BSON_RESTRICT unpacked_values_out , size_t element_count , size_t vector_offset_elements )` |
-| [`document\bson\bson_vector_packed_bit_view_write_packed`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L518) | `static BSON_INLINE bool bson_vector_packed_bit_view_write_packed ( bson_vector_packed_bit_view_t view , const uint8_t * BSON_RESTRICT packed_values , size_t byte_count , size_t vector_offset_bytes )` |
-| [`document\bson\bson_vector_padding_from_header_byte_1`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-vector.h#L347) | `static BSON_INLINE size_t bson_vector_padding_from_header_byte_1 ( uint8_t byte_1 )` |
-
-#### `mongo_c_driver/src/libbson/src/bson/bson-version-functions.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`document\bson\bson_check_version`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-version-functions.h#L37) | `BSON_EXPORT ( bool ) bson_check_version ( int required_major , int required_minor , int required_micro )` |
-| [`document\bson\bson_get_major_version`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-version-functions.h#L29) | `BSON_BEGIN_DECLS BSON_EXPORT ( int ) bson_get_major_version ( void )` |
-| [`document\bson\bson_get_micro_version`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-version-functions.h#L33) | `BSON_EXPORT ( int ) bson_get_micro_version ( void )` |
-| [`document\bson\bson_get_minor_version`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-version-functions.h#L31) | `BSON_EXPORT ( int ) bson_get_minor_version ( void )` |
-| [`document\bson\bson_get_version`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-version-functions.h#L35) | `BSON_EXPORT ( const char * ) bson_get_version ( void )` |
-
-#### `mongo_c_driver/src/libbson/src/bson/bson-writer.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`document\bson\bson_writer_begin`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-writer.h#L49) | `BSON_EXPORT ( bool ) bson_writer_begin ( bson_writer_t * writer , bson_t * * bson )` |
-| [`document\bson\bson_writer_destroy`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-writer.h#L45) | `BSON_EXPORT ( void ) bson_writer_destroy ( bson_writer_t * writer )` |
-| [`document\bson\bson_writer_end`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-writer.h#L51) | `BSON_EXPORT ( void ) bson_writer_end ( bson_writer_t * writer )` |
-| [`document\bson\bson_writer_get_length`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-writer.h#L47) | `BSON_EXPORT ( size_t ) bson_writer_get_length ( bson_writer_t * writer )` |
-| [`document\bson\bson_writer_new`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-writer.h#L43) | `BSON_EXPORT ( bson_writer_t * ) bson_writer_new ( uint8_t * * buf , size_t * buflen , size_t offset , bson_realloc_func realloc_func , void * realloc_func_ctx )` |
-| [`document\bson\bson_writer_rollback`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-writer.h#L53) | `BSON_EXPORT ( void ) bson_writer_rollback ( bson_writer_t * writer )` |
-
-#### `mongo_c_driver/src/libbson/src/bson/bson.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`document\bson\bson_append_array`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L592) | Appends a BSON array to @bson. `BSON_EXPORT ( bool ) bson_append_array ( bson_t * bson , const char * key , int key_length , const bson_t * array )` |
-| [`document\bson\bson_append_array_begin`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L846) | `BSON_GNUC_DEPRECATED_FOR ( bson_append_array_builder_begin or bson_append_array_unsafe_begin ) BSON_EXPORT ( bool ) bson_append_array_begin ( bson_t * bson , const char * key , int key_length , bson_t * child )` |
-| [`document\bson\bson_append_array_builder_begin`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1257) | `BSON_EXPORT ( bool ) bson_append_array_builder_begin ( bson_t * bson , const char * key , int key_length , bson_array_builder_t * * child )` |
-| [`document\bson\bson_append_array_builder_end`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1265) | `BSON_EXPORT ( bool ) bson_append_array_builder_end ( bson_t * bson , bson_array_builder_t * child )` |
-| [`document\bson\bson_append_array_end`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L866) | Finishes the appending of a array to a @bson. @child is considered disposed after this call and should not be used any further. `BSON_EXPORT ( bool ) bson_append_array_end ( bson_t * bson , bson_t * child )` |
-| [`document\bson\bson_append_array_from_vector`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L611) | If @iter points to a supported vector type, converts the vector to a BSON array appended to @bson. `BSON_EXPORT ( bool ) bson_append_array_from_vector ( bson_t * bson , const char * key , int key_length , const bson_iter_t * iter )` |
-| [`document\bson\bson_append_array_unsafe_begin`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L851) | `BSON_EXPORT ( bool ) bson_append_array_unsafe_begin ( bson_t * bson , const char * key , int key_length , bson_t * child )` |
-| [`document\bson\bson_append_binary`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L632) | Appends a binary buffer to the BSON document. `BSON_EXPORT ( bool ) bson_append_binary ( bson_t * bson , const char * key , int key_length , bson_subtype_t subtype , const uint8_t * binary , uint32_t length )` |
-| [`document\bson\bson_append_binary_uninit`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L655) | `BSON_EXPORT ( bool ) bson_append_binary_uninit ( bson_t * bson , const char * key , int key_length , bson_subtype_t subtype , uint8_t * * binary , uint32_t length )` |
-| [`document\bson\bson_append_bool`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L678) | Appends a new field to @bson of type BSON\_TYPE\_BOOL. `BSON_EXPORT ( bool ) bson_append_bool ( bson_t * bson , const char * key , int key_length , bool value )` |
-| [`document\bson\bson_append_code`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L697) | Appends a field of type BSON\_TYPE\_CODE to the BSON document. @javascript should contain a script in javascript to be executed. `BSON_EXPORT ( bool ) bson_append_code ( bson_t * bson , const char * key , int key_length , const char * javascript )` |
-| [`document\bson\bson_append_code_with_scope`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L717) | Appends a field of type BSON\_TYPE\_CODEWSCOPE to the BSON document. @javascript should contain a script in javascript to be executed. `BSON_EXPORT ( bool ) bson_append_code_with_scope ( bson_t * bson , const char * key , int key_length , const char * javascript , const bson_t * scope )` |
-| [`document\bson\bson_append_date_time`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1184) | Appends a new field to @bson of type BSON\_TYPE\_DATE\_TIME. `BSON_EXPORT ( bool ) bson_append_date_time ( bson_t * bson , const char * key , int key_length , int64_t value )` |
-| [`document\bson\bson_append_dbpointer`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L738) | `BSON_EXPORT ( bool ) bson_append_dbpointer ( bson_t * bson , const char * key , int key_length , const char * collection , const bson_oid_t * oid )` |
-| [`document\bson\bson_append_decimal128`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L916) | Appends a new field of type BSON\_TYPE\_DECIMAL128 to @bson. `BSON_EXPORT ( bool ) bson_append_decimal128 ( bson_t * bson , const char * key , int key_length , const bson_decimal128_t * value )` |
-| [`document\bson\bson_append_document`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L774) | Appends a new field to @bson of the type BSON\_TYPE\_DOCUMENT. `BSON_EXPORT ( bool ) bson_append_document ( bson_t * bson , const char * key , int key_length , const bson_t * value )` |
-| [`document\bson\bson_append_document_begin`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L799) | Appends a new field named @key to @bson. `BSON_EXPORT ( bool ) bson_append_document_begin ( bson_t * bson , const char * key , int key_length , bson_t * child )` |
-| [`document\bson\bson_append_document_end`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L817) | Finishes the appending of a document to a @bson. @child is considered disposed after this call and should not be used any further. `BSON_EXPORT ( bool ) bson_append_document_end ( bson_t * bson , bson_t * child )` |
-| [`document\bson\bson_append_double`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L755) | Appends a new field to @bson of the type BSON\_TYPE\_DOUBLE. `BSON_EXPORT ( bool ) bson_append_double ( bson_t * bson , const char * key , int key_length , double value )` |
-| [`document\bson\bson_append_int32`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L880) | Appends a new field of type BSON\_TYPE\_INT32 to @bson. `BSON_EXPORT ( bool ) bson_append_int32 ( bson_t * bson , const char * key , int key_length , int32_t value )` |
-| [`document\bson\bson_append_int64`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L898) | Appends a new field of type BSON\_TYPE\_INT64 to @bson. `BSON_EXPORT ( bool ) bson_append_int64 ( bson_t * bson , const char * key , int key_length , int64_t value )` |
-| [`document\bson\bson_append_iter`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L936) | Appends a new field to @bson that is equivalent to the field currently pointed to by @iter. `BSON_EXPORT ( bool ) bson_append_iter ( bson_t * bson , const char * key , int key_length , const bson_iter_t * iter )` |
-| [`document\bson\bson_append_maxkey`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L976) | Appends a new field of type BSON\_TYPE\_MAXKEY to @bson. `BSON_EXPORT ( bool ) bson_append_maxkey ( bson_t * bson , const char * key , int key_length )` |
-| [`document\bson\bson_append_minkey`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L956) | Appends a new field of type BSON\_TYPE\_MINKEY to @bson. `BSON_EXPORT ( bool ) bson_append_minkey ( bson_t * bson , const char * key , int key_length )` |
-| [`document\bson\bson_append_now_utc`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1203) | Appends a BSON\_TYPE\_DATE\_TIME field to @bson using the current time in UTC as the field value. `BSON_EXPORT ( bool ) bson_append_now_utc ( bson_t * bson , const char * key , int key_length )` |
-| [`document\bson\bson_append_null`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L993) | Appends a new field to @bson with NULL for the value. `BSON_EXPORT ( bool ) bson_append_null ( bson_t * bson , const char * key , int key_length )` |
-| [`document\bson\bson_append_oid`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1012) | Appends a new field to the @bson of type BSON\_TYPE\_OID using the contents of @oid. `BSON_EXPORT ( bool ) bson_append_oid ( bson_t * bson , const char * key , int key_length , const bson_oid_t * oid )` |
-| [`document\bson\bson_append_regex`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1043) | Appends a new field to @bson of type BSON\_TYPE\_REGEX. @regex should be the regex string. @options should contain the options for the regex. `BSON_EXPORT ( bool ) bson_append_regex ( bson_t * bson , const char * key , int key_length , const char * regex , const char * options )` |
-| [`document\bson\bson_append_regex_w_len`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1076) | `BSON_EXPORT ( bool ) bson_append_regex_w_len ( bson_t * bson , const char * key , int key_length , const char * regex , int regex_length , const char * options )` |
-| [`document\bson\bson_append_symbol`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1125) | `BSON_EXPORT ( bool ) bson_append_symbol ( bson_t * bson , const char * key , int key_length , const char * value , int length )` |
-| [`document\bson\bson_append_time_t`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1146) | Appends a BSON\_TYPE\_DATE\_TIME field to @bson using the time\_t @value for the number of seconds since UNIX epoch in UTC. `BSON_EXPORT ( bool ) bson_append_time_t ( bson_t * bson , const char * key , int key_length , time_t value )` |
-| [`document\bson\bson_append_timestamp`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1227) | Appends a field of type BSON\_TYPE\_TIMESTAMP to @bson. `BSON_EXPORT ( bool ) bson_append_timestamp ( bson_t * bson , const char * key , int key_length , uint32_t timestamp , uint32_t increment )` |
-| [`document\bson\bson_append_timeval`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1165) | Appends a BSON\_TYPE\_DATE\_TIME field to @bson using the struct timeval provided. `BSON_EXPORT ( bool ) bson_append_timeval ( bson_t * bson , const char * key , int key_length , struct timeval * value )` |
-| [`document\bson\bson_append_undefined`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1246) | `BSON_EXPORT ( bool ) bson_append_undefined ( bson_t * bson , const char * key , int key_length )` |
-| [`document\bson\bson_append_utf8`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1101) | Appends a new field to @bson using @key as the key and @value as the UTF-8 encoded value. `BSON_EXPORT ( bool ) bson_append_utf8 ( bson_t * bson , const char * key , int key_length , const char * value , int length )` |
-| [`document\bson\bson_append_value`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L572) | `BSON_EXPORT ( bool ) bson_append_value ( bson_t * bson , const char * key , int key_length , const bson_value_t * value )` |
-| [`document\bson\bson_array_as_canonical_extended_json`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L551) | `BSON_EXPORT ( char * ) bson_array_as_canonical_extended_json ( const bson_t * bson , size_t * length )` |
-| [`document\bson\bson_array_as_legacy_extended_json`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L541) | `BSON_EXPORT ( char * ) bson_array_as_legacy_extended_json ( const bson_t * bson , size_t * length )` |
-| [`document\bson\bson_array_as_relaxed_extended_json`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L546) | `BSON_EXPORT ( char * ) bson_array_as_relaxed_extended_json ( const bson_t * bson , size_t * length )` |
-| [`document\bson\bson_array_builder_append_array`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L597) | `BSON_EXPORT ( bool ) bson_array_builder_append_array ( bson_array_builder_t * bab , const bson_t * array )` |
-| [`document\bson\bson_array_builder_append_array_builder_begin`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1262) | `BSON_EXPORT ( bool ) bson_array_builder_append_array_builder_begin ( bson_array_builder_t * bab , bson_array_builder_t * * child )` |
-| [`document\bson\bson_array_builder_append_array_builder_end`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1268) | `BSON_EXPORT ( bool ) bson_array_builder_append_array_builder_end ( bson_array_builder_t * bab , bson_array_builder_t * child )` |
-| [`document\bson\bson_array_builder_append_array_from_vector`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L616) | `BSON_EXPORT ( bool ) bson_array_builder_append_array_from_vector ( bson_array_builder_t * bab , const bson_iter_t * iter )` |
-| [`document\bson\bson_array_builder_append_binary`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L638) | `BSON_EXPORT ( bool ) bson_array_builder_append_binary ( bson_array_builder_t * bab , bson_subtype_t subtype , const uint8_t * binary , uint32_t length )` |
-| [`document\bson\bson_array_builder_append_binary_uninit`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L662) | `BSON_EXPORT ( bool ) bson_array_builder_append_binary_uninit ( bson_array_builder_t * bab , bson_subtype_t subtype , uint8_t * * binary , uint32_t length )` |
-| [`document\bson\bson_array_builder_append_bool`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L683) | `BSON_EXPORT ( bool ) bson_array_builder_append_bool ( bson_array_builder_t * bab , bool value )` |
-| [`document\bson\bson_array_builder_append_code`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L702) | `BSON_EXPORT ( bool ) bson_array_builder_append_code ( bson_array_builder_t * bab , const char * javascript )` |
-| [`document\bson\bson_array_builder_append_code_with_scope`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L723) | `BSON_EXPORT ( bool ) bson_array_builder_append_code_with_scope ( bson_array_builder_t * bab , const char * javascript , const bson_t * scope )` |
-| [`document\bson\bson_array_builder_append_date_time`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1189) | `BSON_EXPORT ( bool ) bson_array_builder_append_date_time ( bson_array_builder_t * bab , int64_t value )` |
-| [`document\bson\bson_array_builder_append_dbpointer`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L743) | `BSON_EXPORT ( bool ) bson_array_builder_append_dbpointer ( bson_array_builder_t * bab , const char * collection , const bson_oid_t * oid )` |
-| [`document\bson\bson_array_builder_append_decimal128`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L921) | `BSON_EXPORT ( bool ) bson_array_builder_append_decimal128 ( bson_array_builder_t * bab , const bson_decimal128_t * value )` |
-| [`document\bson\bson_array_builder_append_document`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L779) | `BSON_EXPORT ( bool ) bson_array_builder_append_document ( bson_array_builder_t * bab , const bson_t * value )` |
-| [`document\bson\bson_array_builder_append_document_begin`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L804) | `BSON_EXPORT ( bool ) bson_array_builder_append_document_begin ( bson_array_builder_t * bab , bson_t * child )` |
-| [`document\bson\bson_array_builder_append_document_end`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L820) | `BSON_EXPORT ( bool ) bson_array_builder_append_document_end ( bson_array_builder_t * bab , bson_t * child )` |
-| [`document\bson\bson_array_builder_append_double`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L760) | `BSON_EXPORT ( bool ) bson_array_builder_append_double ( bson_array_builder_t * bab , double value )` |
-| [`document\bson\bson_array_builder_append_int32`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L885) | `BSON_EXPORT ( bool ) bson_array_builder_append_int32 ( bson_array_builder_t * bab , int32_t value )` |
-| [`document\bson\bson_array_builder_append_int64`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L903) | `BSON_EXPORT ( bool ) bson_array_builder_append_int64 ( bson_array_builder_t * bab , int64_t value )` |
-| [`document\bson\bson_array_builder_append_iter`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L941) | `BSON_EXPORT ( bool ) bson_array_builder_append_iter ( bson_array_builder_t * bab , const bson_iter_t * iter )` |
-| [`document\bson\bson_array_builder_append_maxkey`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L981) | `BSON_EXPORT ( bool ) bson_array_builder_append_maxkey ( bson_array_builder_t * bab )` |
-| [`document\bson\bson_array_builder_append_minkey`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L961) | `BSON_EXPORT ( bool ) bson_array_builder_append_minkey ( bson_array_builder_t * bab )` |
-| [`document\bson\bson_array_builder_append_now_utc`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1208) | `BSON_EXPORT ( bool ) bson_array_builder_append_now_utc ( bson_array_builder_t * bab )` |
-| [`document\bson\bson_array_builder_append_null`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L998) | `BSON_EXPORT ( bool ) bson_array_builder_append_null ( bson_array_builder_t * bab )` |
-| [`document\bson\bson_array_builder_append_oid`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1017) | `BSON_EXPORT ( bool ) bson_array_builder_append_oid ( bson_array_builder_t * bab , const bson_oid_t * oid )` |
-| [`document\bson\bson_array_builder_append_regex`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1048) | `BSON_EXPORT ( bool ) bson_array_builder_append_regex ( bson_array_builder_t * bab , const char * regex , const char * options )` |
-| [`document\bson\bson_array_builder_append_regex_w_len`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1080) | `BSON_EXPORT ( bool ) bson_array_builder_append_regex_w_len ( bson_array_builder_t * bab , const char * regex , int regex_length , const char * options )` |
-| [`document\bson\bson_array_builder_append_symbol`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1130) | `BSON_EXPORT ( bool ) bson_array_builder_append_symbol ( bson_array_builder_t * bab , const char * value , int length )` |
-| [`document\bson\bson_array_builder_append_time_t`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1151) | `BSON_EXPORT ( bool ) bson_array_builder_append_time_t ( bson_array_builder_t * bab , time_t value )` |
-| [`document\bson\bson_array_builder_append_timestamp`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1232) | `BSON_EXPORT ( bool ) bson_array_builder_append_timestamp ( bson_array_builder_t * bab , uint32_t timestamp , uint32_t increment )` |
-| [`document\bson\bson_array_builder_append_timeval`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1170) | `BSON_EXPORT ( bool ) bson_array_builder_append_timeval ( bson_array_builder_t * bab , struct timeval * value )` |
-| [`document\bson\bson_array_builder_append_undefined`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1251) | `BSON_EXPORT ( bool ) bson_array_builder_append_undefined ( bson_array_builder_t * bab )` |
-| [`document\bson\bson_array_builder_append_utf8`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1106) | `BSON_EXPORT ( bool ) bson_array_builder_append_utf8 ( bson_array_builder_t * bab , const char * value , int length )` |
-| [`document\bson\bson_array_builder_append_value`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L577) | `BSON_EXPORT ( bool ) bson_array_builder_append_value ( bson_array_builder_t * bab , const bson_value_t * value )` |
-| [`document\bson\bson_array_builder_build`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L566) | bson\_array\_builder\_build initializes and moves BSON data to \`out\`. \`bab\` may be reused and will start appending a new array at index "0". `BSON_EXPORT ( bool ) bson_array_builder_build ( bson_array_builder_t * bab , bson_t * out )` |
-| [`document\bson\bson_array_builder_destroy`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L569) | `BSON_EXPORT ( void ) bson_array_builder_destroy ( bson_array_builder_t * bab )` |
-| [`document\bson\bson_array_builder_new`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L561) | bson\_array\_builder\_new may be used to build a top-level BSON array. `BSON_EXPORT ( bson_array_builder_t * ) bson_array_builder_new ( void )` |
-| [`document\bson\bson_as_canonical_extended_json`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L496) | Creates a new string containing @bson in canonical extended JSON format, conforming to the MongoDB Extended JSON Spec: `BSON_EXPORT ( char * ) bson_as_canonical_extended_json ( const bson_t * bson , size_t * length )` |
-| [`document\bson\bson_as_json_with_opts`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L474) | Creates a new string containing @bson in the selected JSON format, conforming to the MongoDB Extended JSON Spec: `BSON_EXPORT ( char * ) bson_as_json_with_opts ( const bson_t * bson , size_t * length , const bson_json_opts_t * opts )` |
-| [`document\bson\bson_as_legacy_extended_json`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L514) | Creates a new string containing @bson in libbson's legacy JSON format. `BSON_EXPORT ( char * ) bson_as_legacy_extended_json ( const bson_t * bson , size_t * length )` |
-| [`document\bson\bson_as_relaxed_extended_json`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L536) | Creates a new string containing @bson in relaxed extended JSON format, conforming to the MongoDB Extended JSON Spec: `BSON_EXPORT ( char * ) bson_as_relaxed_extended_json ( const bson_t * bson , size_t * length )` |
-| [`document\bson\bson_compare`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L392) | Compares @bson to @other in a qsort() style comparison. `BSON_EXPORT ( int ) bson_compare ( const bson_t * bson , const bson_t * other )` |
-| [`document\bson\bson_concat`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L1254) | `BSON_EXPORT ( bool ) bson_concat ( bson_t * dst , const bson_t * src )` |
-| [`document\bson\bson_copy`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L277) | Copies @bson into a newly allocated bson\_t. `BSON_EXPORT ( bson_t * ) bson_copy ( const bson_t * bson )` |
-| [`document\bson\bson_copy_to`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L288) | Initializes @dst and copies the content from @src into @dst. `BSON_EXPORT ( void ) bson_copy_to ( const bson_t * src , bson_t * dst )` |
-| [`document\bson\bson_copy_to_excluding_noinit`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L299) | Does not call bson\_init() on the dst. `BSON_EXPORT ( void ) bson_copy_to_excluding_noinit ( const bson_t * src , bson_t * dst , const char * first_exclude , ... ) BSON_GNUC_NULL_TERMINATED` |
-| [`document\bson\bson_copy_to_excluding_noinit_va`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L302) | `BSON_EXPORT ( void ) bson_copy_to_excluding_noinit_va ( const bson_t * src , bson_t * dst , const char * first_exclude , va_list args )` |
-| [`document\bson\bson_count_keys`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L363) | Counts the number of elements found in @bson. `BSON_EXPORT ( uint32_t ) bson_count_keys ( const bson_t * bson )` |
-| [`document\bson\bson_destroy`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L312) | Frees the resources associated with @bson. `BSON_EXPORT ( void ) bson_destroy ( bson_t * bson )` |
-| [`document\bson\bson_destroy_with_steal`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L341) | Destroys @bson similar to calling bson\_destroy() except that the underlying buffer will be returned and ownership transferred to the caller if @steal is non-zero. `BSON_EXPORT ( uint8_t * ) bson_destroy_with_steal ( bson_t * bson , bool steal , uint32_t * length )` |
-| [`document\bson\bson_equal`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L404) | Checks to see if @bson and @other are equal. `BSON_EXPORT ( bool ) bson_equal ( const bson_t * bson , const bson_t * other )` |
-| [`document\bson\bson_get_data`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L353) | Fetched the data buffer for @bson of @bson->len bytes in length. `BSON_EXPORT ( const uint8_t * ) bson_get_data ( const bson_t * bson )` |
-| [`document\bson\bson_has_field`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L378) | Checks to see if @bson contains a field named @key. `BSON_EXPORT ( bool ) bson_has_field ( const bson_t * bson , const char * key )` |
-| [`document\bson\bson_init`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L205) | Initializes a bson\_t for use. `BSON_EXPORT ( void ) bson_init ( bson_t * b )` |
-| [`document\bson\bson_init_from_json`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L172) | `BSON_EXPORT ( bool ) bson_init_from_json ( bson_t * bson , const char * data , ssize_t len , bson_error_t * error )` |
-| [`document\bson\bson_init_static`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L188) | Initializes a bson\_t using @data and @length. `BSON_EXPORT ( bool ) bson_init_static ( bson_t * b , const uint8_t * data , size_t length )` |
-| [`document\bson\bson_new`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L164) | Allocates a new bson\_t structure. `BSON_BEGIN_DECLS BSON_EXPORT ( bson_t * ) bson_new ( void )` |
-| [`document\bson\bson_new_from_buffer`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L251) | Creates a new bson\_t structure using the data provided. @buf should contain a bson document, or null pointer should be passed for new allocations. `BSON_EXPORT ( bson_t * ) bson_new_from_buffer ( uint8_t * * buf , size_t * buf_len , bson_realloc_func realloc_func , void * realloc_func_ctx )` |
-| [`document\bson\bson_new_from_data`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L234) | Creates a new bson\_t structure using the data provided. @data should contain at least @length bytes that can be copied into the new bson\_t structure. `BSON_EXPORT ( bson_t * ) bson_new_from_data ( const uint8_t * data , size_t length )` |
-| [`document\bson\bson_new_from_json`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L168) | `BSON_EXPORT ( bson_t * ) bson_new_from_json ( const uint8_t * data , ssize_t len , bson_error_t * error )` |
-| [`document\bson\bson_reinit`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L218) | This is equivalent to calling bson\_destroy() and bson\_init() on a #bson\_t. `BSON_EXPORT ( void ) bson_reinit ( bson_t * b )` |
-| [`document\bson\bson_reserve_buffer`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L315) | `BSON_EXPORT ( uint8_t * ) bson_reserve_buffer ( bson_t * bson , uint32_t total_size )` |
-| [`document\bson\bson_sized_new`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L264) | This will allocate a new bson\_t with enough bytes to hold a buffer sized @size. @size must be smaller than INT\_MAX bytes. `BSON_EXPORT ( bson_t * ) bson_sized_new ( size_t size )` |
-| [`document\bson\bson_steal`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L318) | `BSON_EXPORT ( bool ) bson_steal ( bson_t * dst , bson_t * src )` |
-| [`document\bson\bson_validate`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L418) | Validates a BSON document by walking through the document and inspecting the fields for valid content. `BSON_EXPORT ( bool ) bson_validate ( const bson_t * bson , bson_validate_flags_t flags , size_t * offset )` |
-| [`document\bson\bson_validate_with_error`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L432) | Validates a BSON document by walking through the document and inspecting the fields for valid content. `BSON_EXPORT ( bool ) bson_validate_with_error ( const bson_t * bson , bson_validate_flags_t flags , bson_error_t * error )` |
-| [`document\bson\bson_validate_with_error_and_offset`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson.h#L448) | Validates a BSON document by walking through the document and inspecting the fields for valid content. `BSON_EXPORT ( bool ) bson_validate_with_error_and_offset ( const bson_t * bson , bson_validate_flags_t flags , size_t * offset , bson_error_t * error )` |
-
-#### `mongo_c_driver/src/libbson/src/bson/error.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`document\bson\bson_error_clear`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L60) | Reset the content of a bson\_error\_t to indicate no error. `static inline void bson_error_clear ( bson_error_t * error )` |
-| [`document\bson\bson_set_error`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L45) | `BSON_EXPORT ( void ) bson_set_error ( bson_error_t * error , uint32_t domain , uint32_t code , const char * format , ... ) BSON_GNUC_PRINTF ( 4 , 5 )` |
-| [`document\bson\bson_strerror_r`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L48) | `BSON_EXPORT ( char * ) bson_strerror_r ( int err_code , char * buf , size_t buflen )` |
-
-#### `mongo_c_driver/src/libbson/src/bson/memory.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`document\bson\bson_aligned_alloc`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/memory.h#L47) | `BSON_EXPORT ( void * ) bson_aligned_alloc ( size_t alignment , size_t num_bytes )` |
-| [`document\bson\bson_aligned_alloc0`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/memory.h#L49) | `BSON_EXPORT ( void * ) bson_aligned_alloc0 ( size_t alignment , size_t num_bytes )` |
-| [`document\bson\bson_array_alloc`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/memory.h#L51) | `BSON_EXPORT ( void * ) bson_array_alloc ( size_t num_elems , size_t elem_size )` |
-| [`document\bson\bson_array_alloc0`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/memory.h#L53) | `BSON_EXPORT ( void * ) bson_array_alloc0 ( size_t num_elems , size_t elem_size )` |
-| [`document\bson\bson_free`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/memory.h#L59) | `BSON_EXPORT ( void ) bson_free ( void * mem )` |
-| [`document\bson\bson_malloc`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/memory.h#L43) | `BSON_EXPORT ( void * ) bson_malloc ( size_t num_bytes )` |
-| [`document\bson\bson_malloc0`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/memory.h#L45) | `BSON_EXPORT ( void * ) bson_malloc0 ( size_t num_bytes )` |
-| [`document\bson\bson_mem_restore_vtable`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/memory.h#L41) | `BSON_EXPORT ( void ) bson_mem_restore_vtable ( void )` |
-| [`document\bson\bson_mem_set_vtable`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/memory.h#L39) | `BSON_EXPORT ( void ) bson_mem_set_vtable ( const bson_mem_vtable_t * vtable )` |
-| [`document\bson\bson_realloc`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/memory.h#L55) | `BSON_EXPORT ( void * ) bson_realloc ( void * mem , size_t num_bytes )` |
-| [`document\bson\bson_realloc_ctx`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/memory.h#L57) | `BSON_EXPORT ( void * ) bson_realloc_ctx ( void * mem , size_t num_bytes , void * ctx )` |
-| [`document\bson\bson_zero_free`](../../third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/memory.h#L61) | `BSON_EXPORT ( void ) bson_zero_free ( void * mem , size_t size )` |
+- [`document\bson\bson_aligned_alloc`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1052)
+- [`document\bson\bson_aligned_alloc0`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1053)
+- [`document\bson\bson_array_alloc`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1099)
+- [`document\bson\bson_array_alloc0`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1100)
+- [`document\bson\bson_ascii_strtoll`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1148)
+- [`document\bson\bson_bcon_magic`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1149)
+- [`document\bson\bson_bcone_magic`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1150)
+- [`document\bson\bson_context_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1155) — Освободить `bson_context_t`, созданный через `bson_context_new()`.
+- [`document\bson\bson_destroy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1168) — Освободить ресурсы `bson`.
+- [`document\bson\bson_destroy_with_steal`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1169) — Удалить `bson`, как `bson_destroy()`; если `steal` ненулевой, вернуть буфер и передать владение им вызывающему коду.
+- [`document\bson\bson_error_clear`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1173) — Сбросить bson_error_t в состояние без ошибки.
+- [`document\bson\bson_free`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1175)
+- [`document\bson\bson_gettimeofday`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1182)
+- [`document\bson\bson_isspace`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1188)
+- [`document\bson\bson_malloc`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1266)
+- [`document\bson\bson_malloc0`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1267)
+- [`document\bson\bson_mem_restore_vtable`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1268)
+- [`document\bson\bson_realloc`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1304)
+- [`document\bson\bson_realloc_ctx`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1305)
+- [`document\bson\bson_reserve_buffer`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1308)
+- [`document\bson\bson_snprintf`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1312)
+- [`document\bson\bson_steal`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1313)
+- [`document\bson\bson_strcasecmp`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1316)
+- [`document\bson\bson_strdup`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1317)
+- [`document\bson\bson_strdup_printf`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1318)
+- [`document\bson\bson_strdupv_printf`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1319)
+- [`document\bson\bson_strerror_r`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1320)
+- [`document\bson\bson_strfreev`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1321)
+- [`document\bson\bson_strncpy`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1322)
+- [`document\bson\bson_strndup`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1323)
+- [`document\bson\bson_strnlen`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1324)
+- [`document\bson\bson_uint32_to_string`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1325)
+- [`document\bson\bson_vector_float32_binary_data_length`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1337)
+- [`document\bson\bson_vector_float32_const_view_length`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1340)
+- [`document\bson\bson_vector_float32_view_length`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1345)
+- [`document\bson\bson_vector_int8_binary_data_length`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1350)
+- [`document\bson\bson_vector_int8_const_view_length`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1353)
+- [`document\bson\bson_vector_int8_const_view_pointer`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1354)
+- [`document\bson\bson_vector_int8_view_length`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1359)
+- [`document\bson\bson_vector_int8_view_pointer`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1360)
+- [`document\bson\bson_vector_packed_bit_binary_data_length`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1363)
+- [`document\bson\bson_vector_packed_bit_const_view_length`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1366)
+- [`document\bson\bson_vector_packed_bit_const_view_length_bytes`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1367)
+- [`document\bson\bson_vector_packed_bit_const_view_padding`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1368)
+- [`document\bson\bson_vector_packed_bit_const_view_unpack_bool`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1370)
+- [`document\bson\bson_vector_packed_bit_view_length`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1374)
+- [`document\bson\bson_vector_packed_bit_view_length_bytes`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1375)
+- [`document\bson\bson_vector_packed_bit_view_pack_bool`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1376)
+- [`document\bson\bson_vector_packed_bit_view_padding`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1377)
+- [`document\bson\bson_vector_packed_bit_view_unpack_bool`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1379)
+- [`document\bson\bson_vector_padding_from_header_byte_1`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1381)
+- [`document\bson\bson_vsnprintf`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1382)
+- [`document\bson\bson_zero_free`](../../docs/core_catalog/catalog/databases_mongo_c_driver.lmx#L1389)
 
 [Все группы операторов](../operators.ru.md)

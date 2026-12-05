@@ -4,14 +4,23 @@
 
 Группа: `document\map`.
 
-<a id="library-bundles-extra-cute-tiled"></a>
-## cute_tiled
-
-Чтение карт и наборов тайлов Tiled, просмотр слоёв, объектов и идентификаторов тайлов. Загруженная карта владеет разобранными данными и освобождается своей операцией free.
-
 [Справка библиотеки](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.lm3) · [Каталог операций](../../docs/core_catalog/catalog/bundles_extra_cute_tiled.lmx)
 
-### Пример
+<a id="purpose-parsing"></a>
+## Чтение картографических данных
+
+- [`document\map\cute_tiled_free_external_tileset`](../../docs/core_catalog/catalog/bundles_extra_cute_tiled.lmx#L77) — Освободить всю динамическую память внешнего набора тайлов.
+- [`document\map\cute_tiled_free_map`](../../docs/core_catalog/catalog/bundles_extra_cute_tiled.lmx#L79) — Освободить всю динамическую память карты.
+- [`document\map\cute_tiled_get_flags`](../../docs/core_catalog/catalog/bundles_extra_cute_tiled.lmx#L82) — Обработать данные тайлов в поле data структуры cute_tiled_layer_t.
+- [`document\map\cute_tiled_load_external_tileset`](../../docs/core_catalog/catalog/bundles_extra_cute_tiled.lmx#L87) — Загрузить внешний набор тайлов с диска в динамически выделенную память; mem_ctx может быть NULL.
+- [`document\map\cute_tiled_load_external_tileset_from_memory`](../../docs/core_catalog/catalog/bundles_extra_cute_tiled.lmx#L88) — Загрузить внешний набор тайлов из памяти; mem_ctx может быть NULL.
+- [`document\map\cute_tiled_load_map_from_file`](../../docs/core_catalog/catalog/bundles_extra_cute_tiled.lmx#L89) — Загрузить карту с диска в динамически выделенную память; mem_ctx может быть NULL.
+- [`document\map\cute_tiled_load_map_from_memory`](../../docs/core_catalog/catalog/bundles_extra_cute_tiled.lmx#L90) — Загрузить карту из памяти; mem_ctx может быть NULL.
+- [`document\map\cute_tiled_reverse_layers`](../../docs/core_catalog/catalog/bundles_extra_cute_tiled.lmx#L120) — Развернуть порядок слоёв относительно порядка в редакторе Tiled.
+- [`document\map\cute_tiled_unset_flags`](../../docs/core_catalog/catalog/bundles_extra_cute_tiled.lmx#L131) — Обработать данные тайлов в поле data структуры cute_tiled_layer_t.
+
+<a id="example-capi_1ff8f679298e1845"></a>
+### Пример: `document\map\cute_tiled_unset_flags`
 
 Удаление бита вертикального отражения из GID тайла 0x40000007.
 
@@ -26,22 +35,6 @@ Examples:
 
 В проверке примера ожидается: `7`.
 
-[Пример, проверка результата и источники](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.help.lmx)
-
-### Операции
-
-В первом столбце указан путь из каталога; сигнатура описывает интерфейс C.
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`document\map\cute_tiled_free_external_tileset`](../../third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L189) | Free all dynamic memory associated with this external tileset. `void cute_tiled_free_external_tileset ( cute_tiled_tileset_t * tileset )` |
-| [`document\map\cute_tiled_free_map`](../../third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L165) | Free all dynamic memory associated with this map. `void cute_tiled_free_map ( cute_tiled_map_t * map )` |
-| [`document\map\cute_tiled_get_flags`](../../third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L328) | Helper for processing tile data in /ref \`cute\_tiled\_layer\_t\` \`data\`. `static CUTE_TILED_INLINE void cute_tiled_get_flags ( int tile_data_gid , int * flip_horizontal , int * flip_vertical , int * flip_diagonal )` |
-| [`document\map\cute_tiled_load_external_tileset`](../../third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L175) | Load an external tileset from disk, placed into heap allocated memory. mem\_ctx can be NULL. `cute_tiled_tileset_t * cute_tiled_load_external_tileset ( const char * path , void * mem_ctx )` |
-| [`document\map\cute_tiled_load_external_tileset_from_memory`](../../third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L184) | Load an external tileset from memory. mem\_ctx can be NULL. `cute_tiled_tileset_t * cute_tiled_load_external_tileset_from_memory ( const void * memory , int size_in_bytes , void * mem_ctx )` |
-| [`document\map\cute_tiled_load_map_from_file`](../../third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L150) | Load a map from disk, placed into heap allocated memory. mem\_ctx can be NULL. `cute_tiled_map_t * cute_tiled_load_map_from_file ( const char * path , void * mem_ctx )` |
-| [`document\map\cute_tiled_load_map_from_memory`](../../third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L155) | Load a map from memory. mem\_ctx can be NULL. `cute_tiled_map_t * cute_tiled_load_map_from_memory ( const void * memory , int size_in_bytes , void * mem_ctx )` |
-| [`document\map\cute_tiled_reverse_layers`](../../third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L160) | Reverses the layers order, so they appear in reverse-order from what is shown in the Tiled editor. `void cute_tiled_reverse_layers ( cute_tiled_map_t * map )` |
-| [`document\map\cute_tiled_unset_flags`](../../third_party/lmx_c99_compact/vendor/cute_headers/cute_tiled.h#L318) | Helper for processing tile data in /ref \`cute\_tiled\_layer\_t\` \`data\`. `static CUTE_TILED_INLINE int cute_tiled_unset_flags ( int tile_data_gid )` |
+[Пример и проверка результата](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.help.lmx)
 
 [Все группы операторов](../operators.ru.md)

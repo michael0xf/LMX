@@ -1,0 +1,315 @@
+# Фильтры — 1
+
+[Все группы операторов](../operators.ru.md) · [Обработка сигналов](audio-dsp.ru.md)
+
+Группа: `audio\dsp`.
+
+[Справка библиотеки](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3) · [Каталог операций](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx)
+
+<a id="purpose-filters"></a>
+## Фильтры
+
+Проектирование фильтров и обработка последовательностей отсчётов.
+
+- [`audio\dsp\bessel_azpkf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L549)
+- [`audio\dsp\bilinear_nd`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L550) — Вычислить билинейное z-преобразование через полиномиальные разложения числителя и знаменателя.
+- [`audio\dsp\bilinear_zpkf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L551) — Преобразовать аналоговое представление нулей, полюсов и усиления в дискретное билинейным z-преобразованием.
+- [`audio\dsp\butter_azpkf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L605) — Вычислить аналоговые нули, полюса и усиление выбранного типа фильтра.
+- [`audio\dsp\cheby1_azpkf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L651)
+- [`audio\dsp\cheby2_azpkf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L652)
+- [`audio\dsp\ellip_azpkf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L812)
+- [`audio\dsp\estimate_req_filter_As`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L883) — Оценить подавление фильтра в полосе задерживания.
+- [`audio\dsp\estimate_req_filter_df`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L884) — Оценить ширину переходной полосы фильтра.
+- [`audio\dsp\estimate_req_filter_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L885) — Оценить требуемую длину фильтра.
+- [`audio\dsp\fir_group_delay`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L967) — Вычислить групповую задержку FIR-фильтра.
+- [`audio\dsp\firdecim_cccf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L968) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\firdecim_cccf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L969) — Создать дециматор с внешними коэффициентами.
+- [`audio\dsp\firdecim_cccf_create_kaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L970) — Создать дециматор по прототипу оконной sinc-функции Kaiser–Bessel.
+- [`audio\dsp\firdecim_cccf_create_prototype`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L971) — Создать дециматор по прототипу фильтра.
+- [`audio\dsp\firdecim_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L972) — Удалить дециматор и освободить всю внутреннюю память.
+- [`audio\dsp\firdecim_cccf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L973) — Выполнить децимацию `_M` входных отсчётов.
+- [`audio\dsp\firdecim_cccf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L974) — Выполнить децимацию блока из `_n*_M` входных отсчётов.
+- [`audio\dsp\firdecim_cccf_freqresp`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L975) — Вычислить комплексную частотную характеристику дециматора `H` на частоте `f_c` по коэффициентам фильтра-прототипа.
+- [`audio\dsp\firdecim_cccf_get_decim_rate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L976) — Получить целочисленный коэффициент децимации.
+- [`audio\dsp\firdecim_cccf_get_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L977) — Получить масштаб выходных данных дециматора.
+- [`audio\dsp\firdecim_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L978) — Вывести свойства дециматора в `stdout`.
+- [`audio\dsp\firdecim_cccf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L979) — Сбросить внутреннее состояние дециматора.
+- [`audio\dsp\firdecim_cccf_set_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L980) — Задать масштаб выходных данных дециматора.
+- [`audio\dsp\firdecim_crcf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L981) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\firdecim_crcf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L982) — Создать дециматор с внешними коэффициентами.
+- [`audio\dsp\firdecim_crcf_create_kaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L983) — Создать дециматор по прототипу оконной sinc-функции Kaiser–Bessel.
+- [`audio\dsp\firdecim_crcf_create_prototype`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L984) — Создать дециматор по прототипу фильтра.
+- [`audio\dsp\firdecim_crcf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L985) — Удалить дециматор и освободить всю внутреннюю память.
+- [`audio\dsp\firdecim_crcf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L986) — Выполнить децимацию `_M` входных отсчётов.
+- [`audio\dsp\firdecim_crcf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L987) — Выполнить децимацию блока из `_n*_M` входных отсчётов.
+- [`audio\dsp\firdecim_crcf_freqresp`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L988) — Вычислить комплексную частотную характеристику дециматора `H` на частоте `f_c` по коэффициентам фильтра-прототипа.
+- [`audio\dsp\firdecim_crcf_get_decim_rate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L989) — Получить целочисленный коэффициент децимации.
+- [`audio\dsp\firdecim_crcf_get_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L990) — Получить масштаб выходных данных дециматора.
+- [`audio\dsp\firdecim_crcf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L991) — Вывести свойства дециматора в `stdout`.
+- [`audio\dsp\firdecim_crcf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L992) — Сбросить внутреннее состояние дециматора.
+- [`audio\dsp\firdecim_crcf_set_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L993) — Задать масштаб выходных данных дециматора.
+- [`audio\dsp\firdecim_rrrf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L994) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\firdecim_rrrf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L995) — Создать дециматор с внешними коэффициентами.
+- [`audio\dsp\firdecim_rrrf_create_kaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L996) — Создать дециматор по прототипу оконной sinc-функции Kaiser–Bessel.
+- [`audio\dsp\firdecim_rrrf_create_prototype`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L997) — Создать дециматор по прототипу фильтра.
+- [`audio\dsp\firdecim_rrrf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L998) — Удалить дециматор и освободить всю внутреннюю память.
+- [`audio\dsp\firdecim_rrrf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L999) — Выполнить децимацию `_M` входных отсчётов.
+- [`audio\dsp\firdecim_rrrf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1000) — Выполнить децимацию блока из `_n*_M` входных отсчётов.
+- [`audio\dsp\firdecim_rrrf_freqresp`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1001) — Вычислить комплексную частотную характеристику дециматора `H` на частоте `f_c` по коэффициентам фильтра-прототипа.
+- [`audio\dsp\firdecim_rrrf_get_decim_rate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1002) — Получить целочисленный коэффициент децимации.
+- [`audio\dsp\firdecim_rrrf_get_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1003) — Получить масштаб выходных данных дециматора.
+- [`audio\dsp\firdecim_rrrf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1004) — Вывести свойства дециматора в `stdout`.
+- [`audio\dsp\firdecim_rrrf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1005) — Сбросить внутреннее состояние дециматора.
+- [`audio\dsp\firdecim_rrrf_set_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1006) — Задать масштаб выходных данных дециматора.
+- [`audio\dsp\firdespm_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1008) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\firdespm_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1009)
+- [`audio\dsp\firdespm_create_callback`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1010) — Создать объект проектирования FIR-фильтра с пользовательским callback.
+- [`audio\dsp\firdespm_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1011)
+- [`audio\dsp\firdespm_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1012) — Рассчитать фильтр и сохранить коэффициенты в `_h`.
+- [`audio\dsp\firdespm_lowpass`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1013) — Рассчитать простой фильтр нижних частот.
+- [`audio\dsp\firdespm_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1014) — Вывести внутренние данные проектировщика FIR-фильтра.
+- [`audio\dsp\firdespm_run`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1015) — Рассчитать фильтр, выполнив полный цикл создания и удаления рабочего объекта.
+- [`audio\dsp\firfarrow_crcf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1016)
+- [`audio\dsp\firfarrow_crcf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1017) — Удалить фильтр Farrow и освободить всю внутреннюю память.
+- [`audio\dsp\firfarrow_crcf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1018) — Вычислить внутреннее скалярное произведение фильтра Farrow.
+- [`audio\dsp\firfarrow_crcf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1019) — Обработать блок отсчётов фильтром Farrow.
+- [`audio\dsp\firfarrow_crcf_freqresponse`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1020) — Вычислить комплексную частотную характеристику.
+- [`audio\dsp\firfarrow_crcf_get_coefficients`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1021) — Получить коэффициенты фильтра Farrow.
+- [`audio\dsp\firfarrow_crcf_get_length`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1022) — Получить число коэффициентов фильтра Farrow.
+- [`audio\dsp\firfarrow_crcf_groupdelay`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1023) — Вычислить групповую задержку в отсчётах.
+- [`audio\dsp\firfarrow_crcf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1024) — Вывести внутренние свойства фильтра Farrow.
+- [`audio\dsp\firfarrow_crcf_push`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1025) — Добавить отсчёт в фильтр Farrow.
+- [`audio\dsp\firfarrow_crcf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1026) — Сбросить внутреннее состояние фильтра Farrow.
+- [`audio\dsp\firfarrow_crcf_set_delay`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1027) — Задать дробную задержку фильтра Farrow.
+- [`audio\dsp\firfarrow_rrrf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1028)
+- [`audio\dsp\firfarrow_rrrf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1029) — Удалить фильтр Farrow и освободить всю внутреннюю память.
+- [`audio\dsp\firfarrow_rrrf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1030) — Вычислить внутреннее скалярное произведение фильтра Farrow.
+- [`audio\dsp\firfarrow_rrrf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1031) — Обработать блок отсчётов фильтром Farrow.
+- [`audio\dsp\firfarrow_rrrf_freqresponse`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1032) — Вычислить комплексную частотную характеристику.
+- [`audio\dsp\firfarrow_rrrf_get_coefficients`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1033) — Получить коэффициенты фильтра Farrow.
+- [`audio\dsp\firfarrow_rrrf_get_length`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1034) — Получить число коэффициентов фильтра Farrow.
+- [`audio\dsp\firfarrow_rrrf_groupdelay`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1035) — Вычислить групповую задержку в отсчётах.
+- [`audio\dsp\firfarrow_rrrf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1036) — Вывести внутренние свойства фильтра Farrow.
+- [`audio\dsp\firfarrow_rrrf_push`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1037) — Добавить отсчёт в фильтр Farrow.
+- [`audio\dsp\firfarrow_rrrf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1038) — Сбросить внутреннее состояние фильтра Farrow.
+- [`audio\dsp\firfarrow_rrrf_set_delay`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1039) — Задать дробную задержку фильтра Farrow.
+- [`audio\dsp\firfilt_cccf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1040) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\firfilt_cccf_copy_coefficients`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1041) — Скопировать внутренние коэффициенты во внешний буфер.
+- [`audio\dsp\firfilt_cccf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1042) — Создать FIR-фильтр, задав массив его коэффициентов.
+- [`audio\dsp\firfilt_cccf_create_dc_blocker`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1043) — Создать фильтр подавления постоянной составляющей по прототипу.
+- [`audio\dsp\firfilt_cccf_create_firdespm`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1044) — Создать фильтр по прототипу алгоритма Parks–McClellan.
+- [`audio\dsp\firfilt_cccf_create_kaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1045) — Создать фильтр методом оконной sinc-функции Kaiser–Bessel.
+- [`audio\dsp\firfilt_cccf_create_notch`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1046) — Создать режекторный фильтр по прототипу.
+- [`audio\dsp\firfilt_cccf_create_rect`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1047) — Создать прямоугольный фильтр с коэффициентами `h = {1, 1, …, 1}`.
+- [`audio\dsp\firfilt_cccf_create_rnyquist`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1048) — Создать фильтр по корневому прототипу Nyquist.
+- [`audio\dsp\firfilt_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1049) — Удалить фильтр и освободить всю внутреннюю память.
+- [`audio\dsp\firfilt_cccf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1050) — Вычислить скалярное произведение внутреннего буфера и коэффициентов фильтра.
+- [`audio\dsp\firfilt_cccf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1051) — Обработать блок отсчётов; допускается совпадение входного и выходного массивов `_x` и `_y`.
+- [`audio\dsp\firfilt_cccf_execute_one`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1052) — Обработать один отсчёт фильтром; эквивалентно `push()` и `execute()`.
+- [`audio\dsp\firfilt_cccf_freqresponse`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1053) — Вычислить комплексную частотную характеристику фильтра.
+- [`audio\dsp\firfilt_cccf_get_coefficients`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1054) — Получить указатель на массив коэффициентов.
+- [`audio\dsp\firfilt_cccf_get_length`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1055) — Получить длину фильтра — число внутренних коэффициентов.
+- [`audio\dsp\firfilt_cccf_get_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1056) — Получить масштаб выходных данных фильтра.
+- [`audio\dsp\firfilt_cccf_groupdelay`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1057) — Вычислить и вернуть групповую задержку фильтра.
+- [`audio\dsp\firfilt_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1058) — Вывести сведения о фильтре в `stdout`.
+- [`audio\dsp\firfilt_cccf_push`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1059) — Добавить отсчёт во внутренний буфер фильтра.
+- [`audio\dsp\firfilt_cccf_recreate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1060) — Пересоздать фильтр с новыми коэффициентами и, при необходимости, другой длиной.
+- [`audio\dsp\firfilt_cccf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1061) — Сбросить внутренний буфер фильтра.
+- [`audio\dsp\firfilt_cccf_set_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1062) — Задать масштаб выходных данных фильтра.
+- [`audio\dsp\firfilt_cccf_write`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1063) — Записать блок отсчётов во внутренний буфер фильтра.
+- [`audio\dsp\firfilt_crcf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1064) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\firfilt_crcf_copy_coefficients`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1065) — Скопировать внутренние коэффициенты во внешний буфер.
+- [`audio\dsp\firfilt_crcf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1066) — Создать FIR-фильтр, задав массив его коэффициентов.
+- [`audio\dsp\firfilt_crcf_create_dc_blocker`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1067) — Создать фильтр подавления постоянной составляющей по прототипу.
+- [`audio\dsp\firfilt_crcf_create_firdespm`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1068) — Создать фильтр по прототипу алгоритма Parks–McClellan.
+- [`audio\dsp\firfilt_crcf_create_kaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1069) — Создать фильтр методом оконной sinc-функции Kaiser–Bessel.
+- [`audio\dsp\firfilt_crcf_create_notch`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1070) — Создать режекторный фильтр по прототипу.
+- [`audio\dsp\firfilt_crcf_create_rect`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1071) — Создать прямоугольный фильтр с коэффициентами `h = {1, 1, …, 1}`.
+- [`audio\dsp\firfilt_crcf_create_rnyquist`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1072) — Создать фильтр по корневому прототипу Nyquist.
+- [`audio\dsp\firfilt_crcf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1073) — Удалить фильтр и освободить всю внутреннюю память.
+- [`audio\dsp\firfilt_crcf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1074) — Вычислить скалярное произведение внутреннего буфера и коэффициентов фильтра.
+- [`audio\dsp\firfilt_crcf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1075) — Обработать блок отсчётов; допускается совпадение входного и выходного массивов `_x` и `_y`.
+- [`audio\dsp\firfilt_crcf_execute_one`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1076) — Обработать один отсчёт фильтром; эквивалентно `push()` и `execute()`.
+- [`audio\dsp\firfilt_crcf_freqresponse`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1077) — Вычислить комплексную частотную характеристику фильтра.
+- [`audio\dsp\firfilt_crcf_get_coefficients`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1078) — Получить указатель на массив коэффициентов.
+- [`audio\dsp\firfilt_crcf_get_length`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1079) — Получить длину фильтра — число внутренних коэффициентов.
+- [`audio\dsp\firfilt_crcf_get_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1080) — Получить масштаб выходных данных фильтра.
+- [`audio\dsp\firfilt_crcf_groupdelay`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1081) — Вычислить и вернуть групповую задержку фильтра.
+- [`audio\dsp\firfilt_crcf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1082) — Вывести сведения о фильтре в `stdout`.
+- [`audio\dsp\firfilt_crcf_push`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1083) — Добавить отсчёт во внутренний буфер фильтра.
+- [`audio\dsp\firfilt_crcf_recreate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1084) — Пересоздать фильтр с новыми коэффициентами и, при необходимости, другой длиной.
+- [`audio\dsp\firfilt_crcf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1085) — Сбросить внутренний буфер фильтра.
+- [`audio\dsp\firfilt_crcf_set_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1086) — Задать масштаб выходных данных фильтра.
+- [`audio\dsp\firfilt_crcf_write`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1087) — Записать блок отсчётов во внутренний буфер фильтра.
+- [`audio\dsp\firfilt_rrrf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1088) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\firfilt_rrrf_copy_coefficients`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1089) — Скопировать внутренние коэффициенты во внешний буфер.
+- [`audio\dsp\firfilt_rrrf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1090) — Создать FIR-фильтр, задав массив его коэффициентов.
+- [`audio\dsp\firfilt_rrrf_create_dc_blocker`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1091) — Создать фильтр подавления постоянной составляющей по прототипу.
+- [`audio\dsp\firfilt_rrrf_create_firdespm`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1092) — Создать фильтр по прототипу алгоритма Parks–McClellan.
+- [`audio\dsp\firfilt_rrrf_create_kaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1093) — Создать фильтр методом оконной sinc-функции Kaiser–Bessel.
+- [`audio\dsp\firfilt_rrrf_create_notch`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1094) — Создать режекторный фильтр по прототипу.
+- [`audio\dsp\firfilt_rrrf_create_rect`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1095) — Создать прямоугольный фильтр с коэффициентами `h = {1, 1, …, 1}`.
+- [`audio\dsp\firfilt_rrrf_create_rnyquist`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1096) — Создать фильтр по корневому прототипу Nyquist.
+- [`audio\dsp\firfilt_rrrf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1097) — Удалить фильтр и освободить всю внутреннюю память.
+- [`audio\dsp\firfilt_rrrf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1098) — Вычислить скалярное произведение внутреннего буфера и коэффициентов фильтра.
+- [`audio\dsp\firfilt_rrrf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1099) — Обработать блок отсчётов; допускается совпадение входного и выходного массивов `_x` и `_y`.
+- [`audio\dsp\firfilt_rrrf_execute_one`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1100) — Обработать один отсчёт фильтром; эквивалентно `push()` и `execute()`.
+- [`audio\dsp\firfilt_rrrf_freqresponse`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1101) — Вычислить комплексную частотную характеристику фильтра.
+- [`audio\dsp\firfilt_rrrf_get_coefficients`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1102) — Получить указатель на массив коэффициентов.
+- [`audio\dsp\firfilt_rrrf_get_length`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1103) — Получить длину фильтра — число внутренних коэффициентов.
+- [`audio\dsp\firfilt_rrrf_get_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1104) — Получить масштаб выходных данных фильтра.
+- [`audio\dsp\firfilt_rrrf_groupdelay`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1105) — Вычислить и вернуть групповую задержку фильтра.
+- [`audio\dsp\firfilt_rrrf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1106) — Вывести сведения о фильтре в `stdout`.
+- [`audio\dsp\firfilt_rrrf_push`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1107) — Добавить отсчёт во внутренний буфер фильтра.
+- [`audio\dsp\firfilt_rrrf_recreate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1108) — Пересоздать фильтр с новыми коэффициентами и, при необходимости, другой длиной.
+- [`audio\dsp\firfilt_rrrf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1109) — Сбросить внутренний буфер фильтра.
+- [`audio\dsp\firfilt_rrrf_set_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1110) — Задать масштаб выходных данных фильтра.
+- [`audio\dsp\firfilt_rrrf_write`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1111) — Записать блок отсчётов во внутренний буфер фильтра.
+- [`audio\dsp\firhilbf_c2r_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1112) — Выполнить преобразование Hilbert из комплексного сигнала в вещественный.
+- [`audio\dsp\firhilbf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1113) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\firhilbf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1114) — Создать `firhilb` с заданной полудлиной фильтра и подавлением в полосе задерживания.
+- [`audio\dsp\firhilbf_decim_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1115) — Выполнить преобразование Hilbert с децимацией из вещественного сигнала в комплексный.
+- [`audio\dsp\firhilbf_decim_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1116) — Выполнить преобразование Hilbert с децимацией блока вещественных отсчётов в комплексные.
+- [`audio\dsp\firhilbf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1117) — Удалить FIR-преобразователь Hilbert и освободить все внутренние объекты и память.
+- [`audio\dsp\firhilbf_interp_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1118) — Выполнить интерполяцию Hilbert: из одного комплексного отсчёта получить два вещественных.
+- [`audio\dsp\firhilbf_interp_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1119) — Выполнить преобразование Hilbert с интерполяцией блока комплексных отсчётов в вещественные.
+- [`audio\dsp\firhilbf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1120) — Вывести внутренние данные FIR-преобразователя Hilbert в `stdout`.
+- [`audio\dsp\firhilbf_r2c_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1121) — Выполнить преобразование Hilbert из вещественного сигнала в комплексный.
+- [`audio\dsp\firhilbf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1122) — Сбросить внутреннее состояние FIR-преобразователя Hilbert.
+- [`audio\dsp\firinterp_cccf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1123) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\firinterp_cccf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1124) — Создать интерполятор с внешними коэффициентами.
+- [`audio\dsp\firinterp_cccf_create_kaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1125) — Создать интерполятор по прототипу оконной sinc-функции Kaiser–Bessel.
+- [`audio\dsp\firinterp_cccf_create_linear`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1126) — Создать линейный интерполятор.
+- [`audio\dsp\firinterp_cccf_create_prototype`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1127) — Создать интерполятор по прототипу фильтра.
+- [`audio\dsp\firinterp_cccf_create_window`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1128) — Создать оконный интерполятор.
+- [`audio\dsp\firinterp_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1129) — Удалить FIR-интерполятор и освободить всю внутреннюю память.
+- [`audio\dsp\firinterp_cccf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1130) — По одному входному отсчёту получить `M` выходных, где `M` — коэффициент интерполяции.
+- [`audio\dsp\firinterp_cccf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1131) — Интерполировать блок входных отсчётов, увеличив частоту в `M` раз.
+- [`audio\dsp\firinterp_cccf_flush`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1132) — Выполнить интерполяцию с нулевым входом, например для вывода остаточного состояния.
+- [`audio\dsp\firinterp_cccf_get_interp_rate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1133)
+- [`audio\dsp\firinterp_cccf_get_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1134) — Получить масштаб выходных данных интерполятора.
+- [`audio\dsp\firinterp_cccf_get_sub_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1135) — Получить длину каждого подфильтра полифазного банка.
+- [`audio\dsp\firinterp_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1136) — Вывести внутренние свойства FIR-интерполятора в `stdout`.
+- [`audio\dsp\firinterp_cccf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1137)
+- [`audio\dsp\firinterp_cccf_set_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1138) — Задать масштаб выходных данных интерполятора.
+- [`audio\dsp\firinterp_crcf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1139) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\firinterp_crcf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1140) — Создать интерполятор с внешними коэффициентами.
+- [`audio\dsp\firinterp_crcf_create_kaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1141) — Создать интерполятор по прототипу оконной sinc-функции Kaiser–Bessel.
+- [`audio\dsp\firinterp_crcf_create_linear`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1142) — Создать линейный интерполятор.
+- [`audio\dsp\firinterp_crcf_create_prototype`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1143) — Создать интерполятор по прототипу фильтра.
+- [`audio\dsp\firinterp_crcf_create_window`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1144) — Создать оконный интерполятор.
+- [`audio\dsp\firinterp_crcf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1145) — Удалить FIR-интерполятор и освободить всю внутреннюю память.
+- [`audio\dsp\firinterp_crcf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1146) — По одному входному отсчёту получить `M` выходных, где `M` — коэффициент интерполяции.
+- [`audio\dsp\firinterp_crcf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1147) — Интерполировать блок входных отсчётов, увеличив частоту в `M` раз.
+- [`audio\dsp\firinterp_crcf_flush`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1148) — Выполнить интерполяцию с нулевым входом, например для вывода остаточного состояния.
+- [`audio\dsp\firinterp_crcf_get_interp_rate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1149)
+- [`audio\dsp\firinterp_crcf_get_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1150) — Получить масштаб выходных данных интерполятора.
+- [`audio\dsp\firinterp_crcf_get_sub_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1151) — Получить длину каждого подфильтра полифазного банка.
+- [`audio\dsp\firinterp_crcf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1152) — Вывести внутренние свойства FIR-интерполятора в `stdout`.
+- [`audio\dsp\firinterp_crcf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1153)
+- [`audio\dsp\firinterp_crcf_set_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1154) — Задать масштаб выходных данных интерполятора.
+- [`audio\dsp\firinterp_rrrf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1155) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\firinterp_rrrf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1156) — Создать интерполятор с внешними коэффициентами.
+- [`audio\dsp\firinterp_rrrf_create_kaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1157) — Создать интерполятор по прототипу оконной sinc-функции Kaiser–Bessel.
+- [`audio\dsp\firinterp_rrrf_create_linear`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1158) — Создать линейный интерполятор.
+- [`audio\dsp\firinterp_rrrf_create_prototype`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1159) — Создать интерполятор по прототипу фильтра.
+- [`audio\dsp\firinterp_rrrf_create_window`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1160) — Создать оконный интерполятор.
+- [`audio\dsp\firinterp_rrrf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1161) — Удалить FIR-интерполятор и освободить всю внутреннюю память.
+- [`audio\dsp\firinterp_rrrf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1162) — По одному входному отсчёту получить `M` выходных, где `M` — коэффициент интерполяции.
+- [`audio\dsp\firinterp_rrrf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1163) — Интерполировать блок входных отсчётов, увеличив частоту в `M` раз.
+- [`audio\dsp\firinterp_rrrf_flush`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1164) — Выполнить интерполяцию с нулевым входом, например для вывода остаточного состояния.
+- [`audio\dsp\firinterp_rrrf_get_interp_rate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1165)
+- [`audio\dsp\firinterp_rrrf_get_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1166) — Получить масштаб выходных данных интерполятора.
+- [`audio\dsp\firinterp_rrrf_get_sub_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1167) — Получить длину каждого подфильтра полифазного банка.
+- [`audio\dsp\firinterp_rrrf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1168) — Вывести внутренние свойства FIR-интерполятора в `stdout`.
+- [`audio\dsp\firinterp_rrrf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1169)
+- [`audio\dsp\firinterp_rrrf_set_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1170) — Задать масштаб выходных данных интерполятора.
+- [`audio\dsp\firpfb_cccf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1171) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\firpfb_cccf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1172) — Создать банк из `_num_filters` фильтров, по `_h_len/_num_filters` коэффициентов из внешнего массива в каждом.
+- [`audio\dsp\firpfb_cccf_create_default`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1173)
+- [`audio\dsp\firpfb_cccf_create_drnyquist`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1174) — Создать банк фильтров по производной корневого прототипа Nyquist.
+- [`audio\dsp\firpfb_cccf_create_kaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1175)
+- [`audio\dsp\firpfb_cccf_create_rnyquist`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1176) — Создать банк FIR-фильтров по корневому прототипу Nyquist.
+- [`audio\dsp\firpfb_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1177) — Удалить банк FIR-фильтров, все его внутренние объекты и память.
+- [`audio\dsp\firpfb_cccf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1178) — Вычислить скалярное произведение внутреннего буфера и коэффициентов подфильтра `_i`.
+- [`audio\dsp\firpfb_cccf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1179) — Обработать блок отсчётов подфильтром с индексом `_i`.
+- [`audio\dsp\firpfb_cccf_get_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1180) — Получить масштаб выходных данных фильтра.
+- [`audio\dsp\firpfb_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1181) — Вывести параметры банка FIR-фильтров в `stdout`.
+- [`audio\dsp\firpfb_cccf_push`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1182) — Добавить отсчёт во внутренний буфер фильтра.
+- [`audio\dsp\firpfb_cccf_recreate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1183) — Пересоздать банк FIR-фильтров с новыми коэффициентами и, при необходимости, другой длиной.
+- [`audio\dsp\firpfb_cccf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1184) — Сбросить внутренний буфер банка FIR-фильтров.
+- [`audio\dsp\firpfb_cccf_set_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1185) — Задать масштаб выходных данных фильтра.
+- [`audio\dsp\firpfb_cccf_write`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1186) — Записать блок отсчётов во внутренний буфер объекта.
+- [`audio\dsp\firpfb_crcf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1187) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\firpfb_crcf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1188) — Создать банк из `_num_filters` фильтров, по `_h_len/_num_filters` коэффициентов из внешнего массива в каждом.
+- [`audio\dsp\firpfb_crcf_create_default`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1189)
+- [`audio\dsp\firpfb_crcf_create_drnyquist`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1190) — Создать банк фильтров по производной корневого прототипа Nyquist.
+- [`audio\dsp\firpfb_crcf_create_kaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1191)
+- [`audio\dsp\firpfb_crcf_create_rnyquist`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1192) — Создать банк FIR-фильтров по корневому прототипу Nyquist.
+- [`audio\dsp\firpfb_crcf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1193) — Удалить банк FIR-фильтров, все его внутренние объекты и память.
+- [`audio\dsp\firpfb_crcf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1194) — Вычислить скалярное произведение внутреннего буфера и коэффициентов подфильтра `_i`.
+- [`audio\dsp\firpfb_crcf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1195) — Обработать блок отсчётов подфильтром с индексом `_i`.
+- [`audio\dsp\firpfb_crcf_get_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1196) — Получить масштаб выходных данных фильтра.
+- [`audio\dsp\firpfb_crcf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1197) — Вывести параметры банка FIR-фильтров в `stdout`.
+- [`audio\dsp\firpfb_crcf_push`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1198) — Добавить отсчёт во внутренний буфер фильтра.
+- [`audio\dsp\firpfb_crcf_recreate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1199) — Пересоздать банк FIR-фильтров с новыми коэффициентами и, при необходимости, другой длиной.
+- [`audio\dsp\firpfb_crcf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1200) — Сбросить внутренний буфер банка FIR-фильтров.
+- [`audio\dsp\firpfb_crcf_set_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1201) — Задать масштаб выходных данных фильтра.
+- [`audio\dsp\firpfb_crcf_write`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1202) — Записать блок отсчётов во внутренний буфер объекта.
+- [`audio\dsp\firpfb_rrrf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1203) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\firpfb_rrrf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1204) — Создать банк из `_num_filters` фильтров, по `_h_len/_num_filters` коэффициентов из внешнего массива в каждом.
+- [`audio\dsp\firpfb_rrrf_create_default`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1205)
+- [`audio\dsp\firpfb_rrrf_create_drnyquist`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1206) — Создать банк фильтров по производной корневого прототипа Nyquist.
+- [`audio\dsp\firpfb_rrrf_create_kaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1207)
+- [`audio\dsp\firpfb_rrrf_create_rnyquist`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1208) — Создать банк FIR-фильтров по корневому прототипу Nyquist.
+- [`audio\dsp\firpfb_rrrf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1209) — Удалить банк FIR-фильтров, все его внутренние объекты и память.
+- [`audio\dsp\firpfb_rrrf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1210) — Вычислить скалярное произведение внутреннего буфера и коэффициентов подфильтра `_i`.
+- [`audio\dsp\firpfb_rrrf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1211) — Обработать блок отсчётов подфильтром с индексом `_i`.
+- [`audio\dsp\firpfb_rrrf_get_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1212) — Получить масштаб выходных данных фильтра.
+- [`audio\dsp\firpfb_rrrf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1213) — Вывести параметры банка FIR-фильтров в `stdout`.
+- [`audio\dsp\firpfb_rrrf_push`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1214) — Добавить отсчёт во внутренний буфер фильтра.
+- [`audio\dsp\firpfb_rrrf_recreate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1215) — Пересоздать банк FIR-фильтров с новыми коэффициентами и, при необходимости, другой длиной.
+- [`audio\dsp\firpfb_rrrf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1216) — Сбросить внутренний буфер банка FIR-фильтров.
+- [`audio\dsp\firpfb_rrrf_set_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1217) — Задать масштаб выходных данных фильтра.
+- [`audio\dsp\firpfb_rrrf_write`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1218) — Записать блок отсчётов во внутренний буфер объекта.
+- [`audio\dsp\firpfbch2_crcf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1219) — Рекурсивно скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\firpfbch2_crcf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1220) — Создать `firpfbch2` с внешними коэффициентами фильтра-прототипа.
+- [`audio\dsp\firpfbch2_crcf_create_kaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1221) — Создать `firpfbch2` по прототипу с окном Kaiser.
+- [`audio\dsp\firpfbch2_crcf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1222) — Удалить `firpfbch2` и освободить внутреннюю память.
+- [`audio\dsp\firpfbch2_crcf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1223)
+- [`audio\dsp\firpfbch2_crcf_get_M`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1224) — Получить число каналов `M`.
+- [`audio\dsp\firpfbch2_crcf_get_m`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1225) — Получить полудлину фильтра-прототипа `m`.
+- [`audio\dsp\firpfbch2_crcf_get_type`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1226) — Получить тип: `LIQUID_ANALYZER` или `LIQUID_SYNTHESIZER`.
+- [`audio\dsp\firpfbch2_crcf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1227) — Вывести внутренние данные `firpfbch2`.
+- [`audio\dsp\firpfbch2_crcf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1228) — Сбросить внутреннее состояние `firpfbch2`.
+- [`audio\dsp\firpfbch_cccf_analyzer_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1229) — Применить банк фильтров к блоку отсчётов в режиме анализа.
+- [`audio\dsp\firpfbch_cccf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1230) — Создать разделитель каналов на полифазном FIR-фильтре с внешними коэффициентами.
+- [`audio\dsp\firpfbch_cccf_create_kaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1231)
+- [`audio\dsp\firpfbch_cccf_create_rnyquist`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1232)
+- [`audio\dsp\firpfbch_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1233)
+- [`audio\dsp\firpfbch_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1234) — Вывести внутренние параметры `firpfbch` в `stdout`.
+- [`audio\dsp\firpfbch_cccf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1235) — Сбросить внутреннее состояние `firpfbch`.
+- [`audio\dsp\firpfbch_cccf_synthesizer_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1236) — Применить банк фильтров к блоку отсчётов в режиме синтеза.
+- [`audio\dsp\firpfbch_crcf_analyzer_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1237) — Применить банк фильтров к блоку отсчётов в режиме анализа.
+- [`audio\dsp\firpfbch_crcf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1238) — Создать разделитель каналов на полифазном FIR-фильтре с внешними коэффициентами.
+- [`audio\dsp\firpfbch_crcf_create_kaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1239)
+- [`audio\dsp\firpfbch_crcf_create_rnyquist`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1240)
+- [`audio\dsp\firpfbch_crcf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1241)
+- [`audio\dsp\firpfbch_crcf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1242) — Вывести внутренние параметры `firpfbch` в `stdout`.
+- [`audio\dsp\firpfbch_crcf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1243) — Сбросить внутреннее состояние `firpfbch`.
+- [`audio\dsp\firpfbch_crcf_synthesizer_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1244) — Применить банк фильтров к блоку отсчётов в режиме синтеза.
+- [`audio\dsp\firpfbchr_crcf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1245)
+- [`audio\dsp\firpfbchr_crcf_create_kaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1246)
+- [`audio\dsp\firpfbchr_crcf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1247) — Удалить `firpfbchr` и освободить внутреннюю память.
+- [`audio\dsp\firpfbchr_crcf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1248) — Разделить каналы банком фильтров, записав комплексные базовые отсчёты каждого канала в выходной массив.
+- [`audio\dsp\firpfbchr_crcf_get_M`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1249)
+- [`audio\dsp\firpfbchr_crcf_get_P`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1250)
+- [`audio\dsp\firpfbchr_crcf_get_decim_rate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1251)
+- [`audio\dsp\firpfbchr_crcf_get_m`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1252) — Получить полудлину фильтра-прототипа разделителя каналов.
+- [`audio\dsp\firpfbchr_crcf_get_num_channels`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1253)
+- [`audio\dsp\firpfbchr_crcf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1254) — Вывести внутренние данные `firpfbchr` в `stdout`.
+- [`audio\dsp\firpfbchr_crcf_push`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1255) — Добавить буфер отсчётов в банк фильтров.
+- [`audio\dsp\firpfbchr_crcf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1256) — Сбросить внутреннее состояние и буферы `firpfbchr`.
+- [`audio\dsp\iir_group_delay`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1417) — Вычислить групповую задержку IIR-фильтра.
+
+[Все группы операторов](../operators.ru.md) · [Обработка сигналов](audio-dsp.ru.md)

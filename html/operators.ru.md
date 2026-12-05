@@ -2,12 +2,12 @@
 
 [Каталог документов](catalog.ru.md)
 
-Справочник операций Lingvamyxa (LMX), стандартных методов и адаптеров C-библиотек. Имена расположены по группам из документации проекта. Большие перечни разделены по библиотекам и исходным заголовкам.
+Операторы и методы Lingvamyxa (LMX) по назначению. Имена сохраняют пути из документации проекта. Для больших групп выделены отдельные тематические страницы.
 
-- **[Базовые операторы](operators/basic.ru.md)** — выражения, присваивание, массивы, вызовы и управляющие формы.
-- **[Системные операторы](operators/sys.ru.md)** — `sys\`: типы, память, имена, компиляция и сериализация.
+- **[Базовые операторы](operators/basic.ru.md)** — присваивание, объявления, управление выполнением и ссылки на специальные группы.
+- **[Системные операторы](operators/sys.ru.md)** — типы, память, имена, компиляция и сериализация.
 
-В списках ниже — 33 256 записей C-каталога, 221 путь стандартных методов и 24 именованные матричные операции. Варианты семейств показаны отдельно под исходными именами.
+В справочнике — 33 256 записей каталога адаптеров, 221 путь стандартных методов, 24 именованные матричные операции и базовые формы языка.
 
 ## Содержание
 
@@ -17,672 +17,680 @@
 - [Графика, звук и интерфейс](#theme-media)
 - [Сети и криптография](#theme-network)
 - [Система, устройства и инструменты](#theme-system)
-- [Использование C-адаптеров](#c-adapter-use)
+- [Вызовы через адаптеры](#adapter-use)
 
 <a id="theme-core"></a>
 ## Структуры, вызовы и обработка данных
 
 ### [Вызовы и композиция методов](operators/call.ru.md)
 
-`call` · Операций: 36.
+`call` · Именованных операций: 36.
+
+[Сигнатуры и вызов](operators/call.ru.md#base-call-forms)
 
 ### [Структуры и граф](operators/graph.ru.md)
 
-`graph` · Операций: 26.
+`graph` · Именованных операций: 26.
+
+[Базовые операции с графом](operators/graph.ru.md#base-graph-operations)
 
 ### [Необязательные значения](operators/maybe.ru.md)
 
-`maybe` · Операций: 10.
+`maybe` · Именованных операций: 10.
 
 ### [Сообщения](operators/message.ru.md)
 
-`message` · Операций: 1.
+`message` · Именованных операций: 1.
+
+[Обмен сообщениями и владение](operators/message.ru.md#base-message-operations)
 
 ### [Текстовые шаблоны](operators/pattern.ru.md)
 
-`pattern` · Операций: 41.
+`pattern` · Именованных операций: 41.
+
+[Выбор ветви по Pattern](operators/pattern.ru.md#base-match)
 
 ### [Результаты и отказы](operators/result.ru.md)
 
-`result` · Операций: 8.
+`result` · Именованных операций: 8.
+
+[Именованные отказы и обработчики](operators/result.ru.md#base-failures)
 
 ### [Последовательности](operators/seq.ru.md)
 
-`seq` · Операций: 541.
+`seq` · Именованных операций: 541.
+
+[Индексирование, срезы и broadcasting](operators/seq.ru.md#base-array-access)
 
 | Раздел | Операций |
 | --- | ---: |
-| [klib](operators/seq--base-klib.ru.md) | 149 |
-| [stb](operators/seq--base-stb.ru.md) | 16 |
-| [STC](operators/seq--base-stc.ru.md) | 140 |
-| [Embedded Artistry libc](operators/seq--bundles-extra-ea-libc.ru.md) | 5 |
-| [gb](operators/seq--bundles-extra-gb.ru.md) | 5 |
-| [APR](operators/seq--platform-extra-apr.ru.md) | 47 |
-| [APR-util](operators/seq--platform-extra-apr-util.ru.md) | 76 |
-| [SDL3](operators/seq--platform-extra-sdl3.ru.md) | 25 |
-| [netCDF](operators/seq--scientific-formats-netcdf.ru.md) | 9 |
+| [Строковые последовательности](operators/seq--strings.ru.md) | 110 |
+| [Буферы и потоковые блоки](operators/seq--buffers.ru.md) | 55 |
+| [Размеры, память и операции контейнеров](operators/seq--utilities.ru.md) | 94 |
 
 ### [Текст](operators/text.ru.md)
 
-`text` · Операций: 294.
+`text` · Именованных операций: 294.
 
 ### [Регулярные выражения](operators/text-regex.ru.md)
 
-`text\regex` · Операций: 241.
+`text\regex` · Именованных операций: 241.
 
 ### [Поиск в тексте](operators/text-search.ru.md)
 
-`text\search` · Операций: 18.
+`text\search` · Именованных операций: 18.
 
 ### [Unicode](operators/text-unicode.ru.md)
 
-`text\unicode` · Операций: 125.
+`text\unicode` · Именованных операций: 125.
 
 <a id="theme-math"></a>
 ## Математика, числа и вычисления
 
 ### [Астрономические вычисления](operators/astro.ru.md)
 
-`astro` · Операций: 254.
+`astro` · Именованных операций: 254.
 
 ### [Геометрия и координаты](operators/geo.ru.md)
 
-`geo` · Операций: 212.
+`geo` · Именованных операций: 212.
 
 ### [Пересечения и столкновения](operators/geo-collision.ru.md)
 
-`geo\collision` · Операций: 119.
+`geo\collision` · Именованных операций: 119.
 
 ### [Разбиение геометрических фигур](operators/geo-tessellation.ru.md)
 
-`geo\tessellation` · Операций: 11.
+`geo\tessellation` · Именованных операций: 11.
 
 ### [Математические операторы](operators/math.ru.md)
 
-`math` · Операций: 225.
+`math` · Именованных операций: 225.
+
+[Базовые математические операторы](operators/math.ru.md#base-operators)
 
 ### [Фильтры](operators/math-filter.ru.md)
 
-`math\filter` · Операций: 31.
+`math\filter` · Именованных операций: 31.
 
 ### [Аппроксимация](operators/math-fit.ru.md)
 
-`math\fit` · Операций: 26.
+`math\fit` · Именованных операций: 26.
 
 ### [Численное интегрирование](operators/math-integrate.ru.md)
 
-`math\integrate` · Операций: 367.
+`math\integrate` · Именованных операций: 367.
 
 ### [Линейная алгебра](operators/math-linear.ru.md)
 
-`math\linear` · Операций: 2474.
+`math\linear` · Именованных операций: 2474.
 
 | Раздел | Операций |
 | --- | ---: |
-| [linmath](operators/math-linear--base-linmath.ru.md) | 64 |
-| [cglm — cglm/aabb2d.h … cglm/call/clipspace/persp_lh_no.h](operators/math-linear--extras-cglm--01.ru.md) | 240 |
-| [cglm — cglm/call/clipspace/persp_lh_zo.h … cglm/call/mat2.h](operators/math-linear--extras-cglm--02.ru.md) | 246 |
-| [cglm — cglm/call/mat2x3.h … cglm/call/vec2.h](operators/math-linear--extras-cglm--03.ru.md) | 203 |
-| [cglm — cglm/call/vec3.h … cglm/clipspace/persp_lh_zo.h](operators/math-linear--extras-cglm--04.ru.md) | 247 |
-| [cglm — cglm/clipspace/persp_rh_no.h … cglm/ivec4.h](operators/math-linear--extras-cglm--05.ru.md) | 250 |
-| [cglm — cglm/mat2.h … cglm/struct/clipspace/ortho_lh_no.h](operators/math-linear--extras-cglm--06.ru.md) | 248 |
-| [cglm — cglm/struct/clipspace/ortho_lh_zo.h … cglm/struct/ivec3.h](operators/math-linear--extras-cglm--07.ru.md) | 224 |
-| [cglm — cglm/struct/ivec4.h … cglm/struct/vec2-ext.h](operators/math-linear--extras-cglm--08.ru.md) | 211 |
-| [cglm — cglm/struct/vec2.h … cglm/util.h](operators/math-linear--extras-cglm--09.ru.md) | 230 |
-| [cglm — cglm/vec2-ext.h … cglm/vec4.h](operators/math-linear--extras-cglm--10.ru.md) | 234 |
-| [libfixmatrix](operators/math-linear--numeric-extra-libfixmatrix.ru.md) | 53 |
+| [Векторы — 1](operators/math-linear--vectors-01.ru.md) | 300 |
+| [Векторы — 2](operators/math-linear--vectors-02.ru.md) | 300 |
+| [Векторы — 3](operators/math-linear--vectors-03.ru.md) | 300 |
+| [Векторы — 4](operators/math-linear--vectors-04.ru.md) | 207 |
+| [Матрицы и системы уравнений — 1](operators/math-linear--matrices-01.ru.md) | 300 |
+| [Матрицы и системы уравнений — 2](operators/math-linear--matrices-02.ru.md) | 54 |
+| [Кватернионы](operators/math-linear--quaternions.ru.md) | 188 |
+| [Перенос, поворот и масштаб](operators/math-linear--transforms.ru.md) | 172 |
+| [Камеры и проекции — 1](operators/math-linear--projection-01.ru.md) | 300 |
+| [Камеры и проекции — 2](operators/math-linear--projection-02.ru.md) | 122 |
+| [Границы, пересечения и видимость](operators/math-linear--bounds.ru.md) | 103 |
+| [Кривые и интерполяция](operators/math-linear--interpolation.ru.md) | 77 |
 
 ### [Дифференциальные уравнения](operators/math-ode.ru.md)
 
-`math\ode` · Операций: 7.
+`math\ode` · Именованных операций: 7.
 
 ### [Оптимизация](operators/math-optimize.ru.md)
 
-`math\optimize` · Операций: 5.
+`math\optimize` · Именованных операций: 5.
 
 ### [Сплайны](operators/math-spline.ru.md)
 
-`math\spline` · Операций: 89.
+`math\spline` · Именованных операций: 89.
 
 ### [Преобразования сигналов](operators/math-transform.ru.md)
 
-`math\transform` · Операций: 131.
+`math\transform` · Именованных операций: 131.
 
 ### [Машинное обучение](operators/ml.ru.md)
 
-`ml` · Операций: 398.
+`ml` · Именованных операций: 398.
 
 ### [Векторные представления](operators/ml-embedding.ru.md)
 
-`ml\embedding` · Операций: 2.
+`ml\embedding` · Именованных операций: 2.
 
-### [Операции NNabla](operators/ml-nnabla.ru.md)
+### [Вычисления нейронных сетей](operators/ml-nnabla.ru.md)
 
-`ml\nnabla` · Операций: 213.
+`ml\nnabla` · Именованных операций: 213.
 
 ### [Целые произвольной точности](operators/number-bigint.ru.md)
 
-`number\bigint` · Операций: 284.
+`number\bigint` · Именованных операций: 284.
 
 ### [Десятичная арифметика](operators/number-decimal.ru.md)
 
-`number\decimal` · Операций: 618.
+`number\decimal` · Именованных операций: 618.
 
 | Раздел | Операций |
 | --- | ---: |
-| [decnumber — decnumber/decContext.h … decnumber/decQuad.h](operators/number-decimal--base-decnumber--01.ru.md) | 241 |
-| [decnumber — decnumber/decSingle.h … decnumber/decimal64.h](operators/number-decimal--base-decnumber--02.ru.md) | 39 |
-| [mpdecimal — mpdecimal/libmpdec/mpdecimal.h.in: mpd_abs … mpd_qsqrt](operators/number-decimal--base-mpdecimal--01.ru.md) | 250 |
-| [mpdecimal — mpdecimal/libmpdec/mpdecimal.h.in: mpd_qsset_i32 … mpd_zerocoeff](operators/number-decimal--base-mpdecimal--02.ru.md) | 88 |
+| [Преобразование и форматирование](operators/number-decimal--conversion.ru.md) | 202 |
+| [Сравнение и классификация чисел](operators/number-decimal--comparison.ru.md) | 127 |
+| [Арифметика](operators/number-decimal--arithmetic.ru.md) | 115 |
+| [Контексты, память и диагностика](operators/number-decimal--context.ru.md) | 63 |
 
 ### [Арифметика с фиксированной точкой](operators/number-fixed.ru.md)
 
-`number\fixed` · Операций: 48.
+`number\fixed` · Именованных операций: 48.
 
 ### [Числа с плавающей точкой](operators/number-float.ru.md)
 
-`number\float` · Операций: 232.
+`number\float` · Именованных операций: 232.
 
 ### [Вещественная арифметика](operators/number-real.ru.md)
 
-`number\real` · Операций: 206.
+`number\real` · Именованных операций: 206.
 
 ### [Орбиты](operators/orbit.ru.md)
 
-`orbit` · Операций: 14.
+`orbit` · Именованных операций: 14.
 
 ### [Случайные числа](operators/random.ru.md)
 
-`random` · Операций: 329.
+`random` · Именованных операций: 329.
 
 ### [Тензоры](operators/tensor.ru.md)
 
-`tensor` · Операций: 154.
+`tensor` · Именованных операций: 154.
 
 <a id="theme-data"></a>
 ## Форматы, базы данных и хранение
 
 ### [Архивы и сжатие](operators/archive.ru.md)
 
-`archive` · Операций: 964.
+`archive` · Именованных операций: 964.
 
 | Раздел | Операций |
 | --- | ---: |
-| [Kuba ZIP](operators/archive--archives-kuba-zip.ru.md) | 43 |
-| [LZMA SDK — lzma_sdk/C/7z.h … lzma_sdk/C/SwapBytes.h](operators/archive--archives-lzma-sdk--01.ru.md) | 229 |
-| [LZMA SDK — lzma_sdk/C/Threads.h … lzma_sdk/C/XzEnc.h](operators/archive--archives-lzma-sdk--02.ru.md) | 77 |
-| [zstd](operators/archive--archives-zstd.ru.md) | 186 |
-| [zlib](operators/archive--base-zlib.ru.md) | 96 |
-| [heatshrink](operators/archive--storage-extra-heatshrink.ru.md) | 12 |
-| [lz4](operators/archive--systems-lz4.ru.md) | 113 |
-| [microtar](operators/archive--systems-microtar.ru.md) | 14 |
-| [miniz](operators/archive--systems-miniz.ru.md) | 134 |
-| [minizip](operators/archive--xlsxio-minizip.ru.md) | 60 |
+| [Архивные записи и файлы](operators/archive--archives.ru.md) | 267 |
+| [Распаковка](operators/archive--decompression.ru.md) | 138 |
+| [Сжатие](operators/archive--compression.ru.md) | 170 |
+| [Словари и параметры потока](operators/archive--dictionaries.ru.md) | 112 |
+| [Контрольные суммы](operators/archive--checksums.ru.md) | 56 |
+| [Буферы и служебные операции](operators/archive--support.ru.md) | 221 |
 
 ### [Хранилища данных](operators/db.ru.md)
 
-`db` · Операций: 45.
+`db` · Именованных операций: 45.
 
 ### [Документные базы данных](operators/db-document.ru.md)
 
-`db\document` · Операций: 936.
+`db\document` · Именованных операций: 936.
 
 | Раздел | Операций |
 | --- | ---: |
-| [MongoDB C Driver — mongo_c_driver/src/libbson/src/bson/bson-bcon.h … mongo_c_driver/src/libmongoc/src/mongoc/mongoc-bulk-operation.h](operators/db-document--databases-mongo-c-driver--01.ru.md) | 250 |
-| [MongoDB C Driver — mongo_c_driver/src/libmongoc/src/mongoc/mongoc-bulkwrite.h … mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-side-encryption.h](operators/db-document--databases-mongo-c-driver--02.ru.md) | 231 |
-| [MongoDB C Driver — mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client.h … mongo_c_driver/src/libmongoc/src/mongoc/mongoc-read-concern.h](operators/db-document--databases-mongo-c-driver--03.ru.md) | 239 |
-| [MongoDB C Driver — mongo_c_driver/src/libmongoc/src/mongoc/mongoc-read-prefs.h … mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h](operators/db-document--databases-mongo-c-driver--04.ru.md) | 216 |
+| [Клиенты, серверы и параметры соединения](operators/db-document--connection.ru.md) | 89 |
+| [Коллекции, запросы и индексы](operators/db-document--collections.ru.md) | 73 |
+| [Пакетные изменения](operators/db-document--bulk.ru.md) | 114 |
+| [Сессии, транзакции и гарантии](operators/db-document--transactions.ru.md) | 99 |
+| [Шифрование и управление ключами](operators/db-document--encryption.ru.md) | 103 |
+| [Наблюдение и диагностика](operators/db-document--monitoring.ru.md) | 136 |
+| [Протокол и сетевые потоки](operators/db-document--protocol.ru.md) | 115 |
 
 ### [Базы данных во flash-памяти](operators/db-flash.ru.md)
 
-`db\flash` · Операций: 32.
+`db\flash` · Именованных операций: 32.
 
 ### [Redis](operators/db-redis.ru.md)
 
-`db\redis` · Операций: 305.
+`db\redis` · Именованных операций: 305.
 
 ### [SQL](operators/db-sql.ru.md)
 
-`db\sql` · Операций: 592.
+`db\sql` · Именованных операций: 592.
 
 | Раздел | Операций |
 | --- | ---: |
-| [SQLite — sqlite3/sqlite3.h: sqlite3_activate_cerod … sqlite3_strnicmp](operators/db-sql--base-sqlite3--01.ru.md) | 250 |
-| [SQLite — sqlite3/sqlite3.h: sqlite3_system_errno … sqlite3session_table_filter](operators/db-sql--base-sqlite3--02.ru.md) | 117 |
-| [APR-util](operators/db-sql--platform-extra-apr-util.ru.md) | 32 |
-| [postgresql-libpq](operators/db-sql--postgresql-postgresql-libpq.ru.md) | 193 |
+| [Соединения и параметры](operators/db-sql--connection.ru.md) | 82 |
+| [Результаты, строки и столбцы](operators/db-sql--results.ru.md) | 152 |
+| [Транзакции и сохранение](operators/db-sql--transactions.ru.md) | 55 |
+| [Диагностика и ресурсы](operators/db-sql--diagnostics.ru.md) | 178 |
 
 ### [Векторный поиск в SQL](operators/db-sql-vector.ru.md)
 
-`db\sql\vector` · Операций: 3.
+`db\sql\vector` · Именованных операций: 3.
 
 ### [Бинарные форматы данных](operators/document-binary.ru.md)
 
-`document\binary` · Операций: 1170.
+`document\binary` · Именованных операций: 1170.
 
 | Раздел | Операций |
 | --- | ---: |
-| [cmp](operators/document-binary--archives-cmp.ru.md) | 170 |
-| [mpack — mpack/src/mpack/mpack-common.h … mpack/src/mpack/mpack-expect.h](operators/document-binary--archives-mpack--01.ru.md) | 171 |
-| [mpack — mpack/src/mpack/mpack-node.h … mpack/src/mpack/mpack-writer.h](operators/document-binary--archives-mpack--02.ru.md) | 229 |
-| [nanopb](operators/document-binary--archives-nanopb.ru.md) | 39 |
-| [APR](operators/document-binary--platform-extra-apr.ru.md) | 24 |
-| [APR-util](operators/document-binary--platform-extra-apr-util.ru.md) | 6 |
-| [SDL3](operators/document-binary--platform-extra-sdl3.ru.md) | 4 |
-| [qcbor — qcbor/inc/qcbor/UsefulBuf.h … qcbor/inc/qcbor/qcbor_decode.h](operators/document-binary--storage-extra-qcbor--01.ru.md) | 107 |
-| [qcbor — qcbor/inc/qcbor/qcbor_encode.h: QCBOREncode_AddB64Text … QCBOREncode_Tell](operators/document-binary--storage-extra-qcbor--02.ru.md) | 200 |
-| [qcbor — qcbor/inc/qcbor/qcbor_spiffy_decode.h: QCBORDecode_EnterArray … QCBORDecode_Rewind](operators/document-binary--storage-extra-qcbor--03.ru.md) | 130 |
-| [tinycbor](operators/document-binary--storage-extra-tinycbor.ru.md) | 90 |
+| [Байтовые буферы](operators/document-binary--buffers.ru.md) | 51 |
+| [Типы и значения](operators/document-binary--values.ru.md) | 214 |
+| [Декодирование и чтение — 1](operators/document-binary--read-01.ru.md) | 300 |
+| [Декодирование и чтение — 2](operators/document-binary--read-02.ru.md) | 113 |
+| [Кодирование и запись — 1](operators/document-binary--write-01.ru.md) | 300 |
+| [Кодирование и запись — 2](operators/document-binary--write-02.ru.md) | 145 |
 
 ### [BSON](operators/document-bson.ru.md)
 
-`document\bson` · Операций: 322.
+`document\bson` · Именованных операций: 322.
 
 ### [Конфигурационные форматы](operators/document-config.ru.md)
 
-`document\config` · Операций: 96.
+`document\config` · Именованных операций: 96.
 
 ### [HDF5](operators/document-hdf5.ru.md)
 
-`document\hdf5` · Операций: 1016.
+`document\hdf5` · Именованных операций: 1016.
 
 | Раздел | Операций |
 | --- | ---: |
-| [HDF5 — hdf5/hl/src/H5DOpublic.h … hdf5/src/H5FDcore.h](operators/document-hdf5--scientific-formats-hdf5--01.ru.md) | 223 |
-| [HDF5 — hdf5/src/H5FDdevelop.h … hdf5/src/H5Mpublic.h](operators/document-hdf5--scientific-formats-hdf5--02.ru.md) | 231 |
-| [HDF5 — hdf5/src/H5Opublic.h … hdf5/src/H5PLpublic.h](operators/document-hdf5--scientific-formats-hdf5--03.ru.md) | 58 |
-| [HDF5 — hdf5/src/H5Ppublic.h: H5Padd_merge_committed_dtype_path … H5Punregister](operators/document-hdf5--scientific-formats-hdf5--04.ru.md) | 227 |
-| [HDF5 — hdf5/src/H5Rpublic.h … hdf5/src/H5VLnative.h](operators/document-hdf5--scientific-formats-hdf5--05.ru.md) | 247 |
-| [HDF5 — hdf5/src/H5VLpublic.h … hdf5/src/H5public.h](operators/document-hdf5--scientific-formats-hdf5--06.ru.md) | 30 |
+| [Файлы и драйверы](operators/document-hdf5--files.ru.md) | 197 |
+| [Группы, ссылки и объекты](operators/document-hdf5--groups-links.ru.md) | 197 |
+| [Типы данных](operators/document-hdf5--datatypes.ru.md) | 81 |
+| [Наборы данных](operators/document-hdf5--datasets.ru.md) | 62 |
+| [Параметры доступа и хранения](operators/document-hdf5--properties.ru.md) | 284 |
 
 ### [JSON](operators/document-json.ru.md)
 
-`document\json` · Операций: 214.
+`document\json` · Именованных операций: 214.
 
 ### [Картографические данные](operators/document-map.ru.md)
 
-`document\map` · Операций: 9.
+`document\map` · Именованных операций: 9.
 
 ### [Разметка документов](operators/document-markup.ru.md)
 
-`document\markup` · Операций: 123.
+`document\markup` · Именованных операций: 123.
 
 ### [Файлы матриц](operators/document-matrix.ru.md)
 
-`document\matrix` · Операций: 65.
+`document\matrix` · Именованных операций: 65.
 
 ### [netCDF](operators/document-netcdf.ru.md)
 
-`document\netcdf` · Операций: 1407.
+`document\netcdf` · Именованных операций: 1407.
 
 | Раздел | Операций |
 | --- | ---: |
-| [netCDF — netcdf.h: nc__create … nc_put_vara](operators/document-netcdf--scientific-formats-netcdf--01.ru.md) | 250 |
-| [netCDF — netcdf.h: nc_put_vara_double … ncvarrename](operators/document-netcdf--scientific-formats-netcdf--02.ru.md) | 101 |
-| [netCDF — netcdf_aux.h … netcdf_vutils.h](operators/document-netcdf--scientific-formats-netcdf--03.ru.md) | 132 |
-| [PnetCDF — pnetcdf.h.in: cdl_hdr_close … ncmpi_get_varn_ulonglong_all](operators/document-netcdf--scientific-formats-pnetcdf--01.ru.md) | 250 |
-| [PnetCDF — pnetcdf.h.in: ncmpi_get_varn_ushort … ncmpi_mget_var1_uchar_all](operators/document-netcdf--scientific-formats-pnetcdf--02.ru.md) | 250 |
-| [PnetCDF — pnetcdf.h.in: ncmpi_mget_var1_uint … ncmpi_put_att_ubyte](operators/document-netcdf--scientific-formats-pnetcdf--03.ru.md) | 250 |
-| [PnetCDF — pnetcdf.h.in: ncmpi_put_att_uchar … ncmpi_wait_all](operators/document-netcdf--scientific-formats-pnetcdf--04.ru.md) | 174 |
+| [Открытие, создание и завершение](operators/document-netcdf--files.ru.md) | 58 |
+| [Типы и составные значения](operators/document-netcdf--types.ru.md) | 58 |
+| [Описание переменных](operators/document-netcdf--variables.ru.md) | 71 |
+| [Атрибуты](operators/document-netcdf--attributes.ru.md) | 86 |
+| [Чтение переменных — 1](operators/document-netcdf--read-01.ru.md) | 300 |
+| [Чтение переменных — 2](operators/document-netcdf--read-02.ru.md) | 151 |
+| [Запись переменных — 1](operators/document-netcdf--write-01.ru.md) | 300 |
+| [Запись переменных — 2](operators/document-netcdf--write-02.ru.md) | 228 |
+| [Параллельные операции и запросы](operators/document-netcdf--parallel.ru.md) | 53 |
 
 ### [PDF](operators/document-pdf.ru.md)
 
-`document\pdf` · Операций: 247.
+`document\pdf` · Именованных операций: 247.
 
 ### [Схемы данных](operators/document-schema.ru.md)
 
-`document\schema` · Операций: 99.
+`document\schema` · Именованных операций: 99.
 
 ### [Электронные таблицы](operators/document-sheet.ru.md)
 
-`document\sheet` · Операций: 67.
+`document\sheet` · Именованных операций: 67.
 
 ### [Табличные данные](operators/document-table.ru.md)
 
-`document\table` · Операций: 19.
+`document\table` · Именованных операций: 19.
 
 ### [XML](operators/document-xml.ru.md)
 
-`document\xml` · Операций: 1073.
+`document\xml` · Именованных операций: 1073.
 
 | Раздел | Операций |
 | --- | ---: |
-| [APR-util](operators/document-xml--platform-extra-apr-util.ru.md) | 12 |
-| [libxml2 — libxml/SAX2.h … libxml/nanohttp.h](operators/document-xml--scientific-formats-libxml2--01.ru.md) | 220 |
-| [libxml2 — libxml/parser.h … libxml/threads.h](operators/document-xml--scientific-formats-libxml2--02.ru.md) | 223 |
-| [libxml2 — libxml/tree.h … libxml/uri.h](operators/document-xml--scientific-formats-libxml2--03.ru.md) | 188 |
-| [libxml2 — libxml/valid.h … libxml/xmlmodule.h](operators/document-xml--scientific-formats-libxml2--04.ru.md) | 202 |
-| [libxml2 — libxml/xmlreader.h … libxml/xpointer.h](operators/document-xml--scientific-formats-libxml2--05.ru.md) | 228 |
+| [Разбор XML и SAX](operators/document-xml--parsing.ru.md) | 239 |
+| [Потоковое чтение](operators/document-xml--read.ru.md) | 83 |
+| [Узлы, атрибуты и дерево](operators/document-xml--tree.ru.md) | 171 |
+| [Текст, кодировки и URI](operators/document-xml--strings.ru.md) | 72 |
+| [DTD и проверка документа](operators/document-xml--validation.ru.md) | 134 |
+| [Каталоги и внешние ресурсы](operators/document-xml--catalogs.ru.md) | 94 |
+| [Потоковая запись и сериализация](operators/document-xml--write.ru.md) | 122 |
+| [Память, ошибки и параметры](operators/document-xml--utilities.ru.md) | 75 |
 
 ### [XPath](operators/document-xpath.ru.md)
 
-`document\xpath` · Операций: 158.
+`document\xpath` · Именованных операций: 158.
 
 ### [Хеширование](operators/hash.ru.md)
 
-`hash` · Операций: 173.
+`hash` · Именованных операций: 173.
 
 <a id="theme-media"></a>
 ## Графика, звук и интерфейс
 
 ### [Звук](operators/audio.ru.md)
 
-`audio` · Операций: 1275.
+`audio` · Именованных операций: 1275.
 
 | Раздел | Операций |
 | --- | ---: |
-| [cute_sound](operators/audio--bundles-extra-cute-sound.ru.md) | 54 |
-| [TinySoundFont](operators/audio--media-TinySoundFont.ru.md) | 51 |
-| [dr_flac](operators/audio--media-dr-flac.ru.md) | 31 |
-| [dr_mp3](operators/audio--media-dr-mp3.ru.md) | 29 |
-| [dr_wav](operators/audio--media-dr-wav.ru.md) | 94 |
-| [jo_mp1](operators/audio--media-jo-mp1.ru.md) | 1 |
-| [miniaudio — miniaudio/miniaudio.h: ma_aligned_free … ma_device_uninit](operators/audio--media-miniaudio--01.ru.md) | 250 |
-| [miniaudio — miniaudio/miniaudio.h: ma_duplex_rb_init … ma_noise_set_type](operators/audio--media-miniaudio--02.ru.md) | 250 |
-| [miniaudio — miniaudio/miniaudio.h: ma_noise_uninit … ma_sound_group_get_directional_attenuation_factor](operators/audio--media-miniaudio--03.ru.md) | 250 |
-| [miniaudio — miniaudio/miniaudio.h: ma_sound_group_get_doppler_factor … ma_waveform_uninit](operators/audio--media-miniaudio--04.ru.md) | 184 |
-| [minimp3](operators/audio--media-minimp3.ru.md) | 23 |
-| [SDL3](operators/audio--platform-extra-sdl3.ru.md) | 58 |
+| [Устройства и потоки](operators/audio--devices.ru.md) | 90 |
+| [Звуковой движок и граф обработки](operators/audio--engine.ru.md) | 83 |
+| [Файлы, контейнеры и позиционирование](operators/audio--files.ru.md) | 61 |
+| [Чтение и декодирование](operators/audio--decoding.ru.md) | 143 |
+| [Буферы и источники данных](operators/audio--buffers.ru.md) | 145 |
+| [Форматы сэмплов и каналы](operators/audio--conversion.ru.md) | 91 |
+| [Фильтры и эффекты](operators/audio--filters.ru.md) | 159 |
+| [Синтез и музыкальные инструменты](operators/audio--synthesis.ru.md) | 78 |
+| [Пространственный звук](operators/audio--spatial.ru.md) | 136 |
+| [Воспроизведение и управление звуком](operators/audio--sound.ru.md) | 126 |
+| [Память, синхронизация и диагностика](operators/audio--utilities.ru.md) | 66 |
 
 ### [Обработка сигналов](operators/audio-dsp.ru.md)
 
-`audio\dsp` · Операций: 2390.
+`audio\dsp` · Именованных операций: 2390.
 
 | Раздел | Операций |
 | --- | ---: |
-| [liquid-dsp — liquid.h: agc_crcf_copy … cpfskmod_create](operators/audio-dsp--acoustic-liquid-dsp--01.ru.md) | 250 |
-| [liquid-dsp — liquid.h: cpfskmod_create_gmsk … fft_run](operators/audio-dsp--acoustic-liquid-dsp--02.ru.md) | 250 |
-| [liquid-dsp — liquid.h: fft_shift … firpfb_crcf_create_default](operators/audio-dsp--acoustic-liquid-dsp--03.ru.md) | 250 |
-| [liquid-dsp — liquid.h: firpfb_crcf_create_drnyquist … iirdecim_rrrf_execute](operators/audio-dsp--acoustic-liquid-dsp--04.ru.md) | 250 |
-| [liquid-dsp — liquid.h: iirdecim_rrrf_execute_block … liquid_logger_close_file](operators/audio-dsp--acoustic-liquid-dsp--05.ru.md) | 250 |
-| [liquid-dsp — liquid.h: liquid_logger_create … msequence_advance](operators/audio-dsp--acoustic-liquid-dsp--06.ru.md) | 250 |
-| [liquid-dsp — liquid.h: msequence_copy … polyf_expandroots](operators/audio-dsp--acoustic-liquid-dsp--07.ru.md) | 250 |
-| [liquid-dsp — liquid.h: polyf_expandroots2 … resamp_rrrf_print](operators/audio-dsp--acoustic-liquid-dsp--08.ru.md) | 250 |
-| [liquid-dsp — liquid.h: resamp_rrrf_reset … symsync_crcf_get_tau](operators/audio-dsp--acoustic-liquid-dsp--09.ru.md) | 250 |
-| [liquid-dsp — liquid.h: symsync_crcf_is_locked … windowf_write](operators/audio-dsp--acoustic-liquid-dsp--10.ru.md) | 140 |
+| [Осцилляторы и генерация сигналов](operators/audio-dsp--oscillators.ru.md) | 145 |
+| [Усиление и автоматическая регулировка](operators/audio-dsp--gain.ru.md) | 81 |
+| [Фильтры — 1](operators/audio-dsp--filters-01.ru.md) | 300 |
+| [Фильтры — 2](operators/audio-dsp--filters-02.ru.md) | 220 |
+| [Изменение частоты дискретизации](operators/audio-dsp--resampling.ru.md) | 217 |
+| [Спектральные преобразования](operators/audio-dsp--transforms.ru.md) | 154 |
+| [Векторные и матричные вычисления](operators/audio-dsp--vector-math.ru.md) | 262 |
+| [Числовые и специальные функции](operators/audio-dsp--numeric.ru.md) | 51 |
+| [Модуляция и демодуляция](operators/audio-dsp--modulation.ru.md) | 178 |
+| [Кадры и пакетная передача](operators/audio-dsp--framing.ru.md) | 194 |
+| [Кодирование и контроль ошибок](operators/audio-dsp--coding.ru.md) | 62 |
+| [Синхронизация и оценка канала](operators/audio-dsp--synchronization.ru.md) | 255 |
+| [Буферы и задержки](operators/audio-dsp--buffers.ru.md) | 82 |
+| [Поиск оптимума и генетические алгоритмы](operators/audio-dsp--optimization.ru.md) | 52 |
 
 ### [Передача данных через звук](operators/audio-modem.ru.md)
 
-`audio\modem` · Операций: 82.
+`audio\modem` · Именованных операций: 82.
 
 ### [CSS](operators/document-css.ru.md)
 
-`document\css` · Операций: 162.
+`document\css` · Именованных операций: 162.
 
 ### [DOM](operators/document-dom.ru.md)
 
-`document\dom` · Операций: 790.
+`document\dom` · Именованных операций: 790.
 
 | Раздел | Операций |
 | --- | ---: |
-| [libdom — dom/core/attr.h … libdom/bindings/xml/xmlparser.h](operators/document-dom--netsurf-extra-libdom--01.ru.md) | 242 |
-| [libdom — dom/html/html_area_element.h … dom/html/html_legend_element.h](operators/document-dom--netsurf-extra-libdom--02.ru.md) | 249 |
-| [libdom — dom/html/html_li_element.h … dom/html/html_tablecol_element.h](operators/document-dom--netsurf-extra-libdom--03.ru.md) | 243 |
-| [libdom — dom/html/html_tablerow_element.h … dom/walk.h](operators/document-dom--netsurf-extra-libdom--04.ru.md) | 56 |
+| [Документы и структура страницы](operators/document-dom--document.ru.md) | 122 |
+| [Узлы и элементы](operators/document-dom--nodes.ru.md) | 153 |
+| [Формы и элементы ввода](operators/document-dom--forms.ru.md) | 141 |
+| [Таблицы](operators/document-dom--tables.ru.md) | 103 |
+| [Ссылки, изображения и встроенные объекты](operators/document-dom--links-media.ru.md) | 197 |
 
 ### [HTML](operators/document-html.ru.md)
 
-`document\html` · Операций: 70.
+`document\html` · Именованных операций: 70.
 
 ### [Изображения](operators/image.ru.md)
 
-`image` · Операций: 655.
+`image` · Именованных операций: 655.
 
 | Раздел | Операций |
 | --- | ---: |
-| [stb](operators/image--base-stb.ru.md) | 180 |
-| [cute_png](operators/image--bundles-extra-cute-png.ru.md) | 16 |
-| [gifdec](operators/image--graphics-gifdec.ru.md) | 6 |
-| [libspng](operators/image--graphics-libspng.ru.md) | 64 |
-| [lodepng](operators/image--graphics-lodepng.ru.md) | 76 |
-| [msf_gif](operators/image--graphics-msf-gif.ru.md) | 7 |
-| [nanojpeg](operators/image--graphics-nanojpeg.ru.md) | 8 |
-| [olive](operators/image--graphics-olive.ru.md) | 23 |
-| [qoi](operators/image--graphics-qoi.ru.md) | 4 |
-| [tjpgdec](operators/image--graphics-tjpgdec.ru.md) | 2 |
-| [tpng](operators/image--graphics-tpng.ru.md) | 1 |
-| [jo_gif](operators/image--media-jo-gif.ru.md) | 3 |
-| [libwebp](operators/image--media-libwebp.ru.md) | 148 |
-| [libnsbmp](operators/image--netsurf-extra-libnsbmp.ru.md) | 9 |
-| [libnsgif](operators/image--netsurf-extra-libnsgif.ru.md) | 14 |
-| [SDL3](operators/image--platform-extra-sdl3.ru.md) | 94 |
+| [Декодирование и чтение](operators/image--decoding.ru.md) | 114 |
+| [Цвета, палитры и форматы пикселей](operators/image--colors.ru.md) | 61 |
+| [Плитки, воксели и связность](operators/image--tiles.ru.md) | 53 |
+| [Кадры и анимация](operators/image--animation.ru.md) | 66 |
+| [Метаданные и части файла](operators/image--metadata.ru.md) | 59 |
+| [Кодирование и запись](operators/image--encoding.ru.md) | 107 |
+| [Контексты, память и диагностика](operators/image--utilities.ru.md) | 87 |
 
 ### [Штрихкоды](operators/image-barcode.ru.md)
 
-`image\barcode` · Операций: 81.
+`image\barcode` · Именованных операций: 81.
 
 ### [Захват изображений](operators/image-capture.ru.md)
 
-`image\capture` · Операций: 15.
+`image\capture` · Именованных операций: 15.
 
 ### [QR-коды](operators/image-code.ru.md)
 
-`image\code` · Операций: 24.
+`image\code` · Именованных операций: 24.
 
 ### [Графика и GPU](operators/image-gpu.ru.md)
 
-`image\gpu` · Операций: 4018.
+`image\gpu` · Именованных операций: 4018.
 
 | Раздел | Операций |
 | --- | ---: |
-| [Sokol — lmx_sokol_backend.h … sokol/sokol_log.h](operators/image-gpu--graphics-sokol--01.ru.md) | 244 |
-| [Sokol — sokol/sokol_time.h … sokol/util/sokol_shape.h](operators/image-gpu--graphics-sokol--02.ru.md) | 204 |
-| [SDL3 — SDL3/SDL_blendmode.h … SDL3/SDL_egl.h](operators/image-gpu--platform-extra-sdl3--01.ru.md) | 158 |
-| [SDL3 — SDL3/SDL_gpu.h … SDL3/SDL_metal.h](operators/image-gpu--platform-extra-sdl3--02.ru.md) | 100 |
-| [SDL3 — SDL3/SDL_opengl.h: glAccum … glMultiTexCoord2i](operators/image-gpu--platform-extra-sdl3--03.ru.md) | 250 |
-| [SDL3 — SDL3/SDL_opengl.h: glMultiTexCoord2iARB … glViewport](operators/image-gpu--platform-extra-sdl3--04.ru.md) | 204 |
-| [SDL3 — SDL3/SDL_opengl_glext.h: glAccumxOES … glConvolutionParameterxOES](operators/image-gpu--platform-extra-sdl3--05.ru.md) | 250 |
-| [SDL3 — SDL3/SDL_opengl_glext.h: glConvolutionParameterxvOES … glFragmentLightModelfSGIX](operators/image-gpu--platform-extra-sdl3--06.ru.md) | 250 |
-| [SDL3 — SDL3/SDL_opengl_glext.h: glFragmentLightModelfvSGIX … glGetPathColorGenfvNV](operators/image-gpu--platform-extra-sdl3--07.ru.md) | 250 |
-| [SDL3 — SDL3/SDL_opengl_glext.h: glGetPathColorGenivNV … glIglooInterfaceSGIX](operators/image-gpu--platform-extra-sdl3--08.ru.md) | 250 |
-| [SDL3 — SDL3/SDL_opengl_glext.h: glImageTransformParameterfHP … glMultiTexParameterivEXT](operators/image-gpu--platform-extra-sdl3--09.ru.md) | 250 |
-| [SDL3 — SDL3/SDL_opengl_glext.h: glMultiTexRenderbufferEXT … glProgramUniform2i64vNV](operators/image-gpu--platform-extra-sdl3--10.ru.md) | 250 |
-| [SDL3 — SDL3/SDL_opengl_glext.h: glProgramUniform2iEXT … glSignalSemaphoreui64NVX](operators/image-gpu--platform-extra-sdl3--11.ru.md) | 250 |
-| [SDL3 — SDL3/SDL_opengl_glext.h: glSignalVkFenceNV … glUniform2ui64vARB](operators/image-gpu--platform-extra-sdl3--12.ru.md) | 250 |
-| [SDL3 — SDL3/SDL_opengl_glext.h: glUniform2ui64vNV … glVertexAttrib4fvARB](operators/image-gpu--platform-extra-sdl3--13.ru.md) | 250 |
-| [SDL3 — SDL3/SDL_opengl_glext.h: glVertexAttrib4fvNV … glWindowPos3iv](operators/image-gpu--platform-extra-sdl3--14.ru.md) | 250 |
-| [SDL3 — SDL3/SDL_opengl_glext.h: glWindowPos3ivARB … glWriteMaskEXT](operators/image-gpu--platform-extra-sdl3--15.ru.md) | 18 |
-| [SDL3 — SDL3/SDL_opengles2_gl2ext.h: glActiveShaderProgramEXT … glWaitSyncAPPLE](operators/image-gpu--platform-extra-sdl3--16.ru.md) | 231 |
-| [SDL3 — SDL3/SDL_render.h … SDL3/SDL_vulkan.h](operators/image-gpu--platform-extra-sdl3--17.ru.md) | 109 |
+| [Устройства, контексты и поверхности — 1](operators/image-gpu--context-01.ru.md) | 300 |
+| [Устройства, контексты и поверхности — 2](operators/image-gpu--context-02.ru.md) | 20 |
+| [Буферы и передача данных](operators/image-gpu--buffers.ru.md) | 176 |
+| [Текстуры, изображения и sampler — 1](operators/image-gpu--textures-01.ru.md) | 300 |
+| [Текстуры, изображения и sampler — 2](operators/image-gpu--textures-02.ru.md) | 300 |
+| [Текстуры, изображения и sampler — 3](operators/image-gpu--textures-03.ru.md) | 63 |
+| [Шейдеры, программы и uniform — 1](operators/image-gpu--shaders-01.ru.md) | 300 |
+| [Шейдеры, программы и uniform — 2](operators/image-gpu--shaders-02.ru.md) | 259 |
+| [Вершины и атрибуты — 1](operators/image-gpu--vertices-01.ru.md) | 300 |
+| [Вершины и атрибуты — 2](operators/image-gpu--vertices-02.ru.md) | 284 |
+| [Кадровые буферы и render targets](operators/image-gpu--framebuffers.ru.md) | 146 |
+| [Координаты и преобразования](operators/image-gpu--transforms.ru.md) | 114 |
+| [Цвет, глубина и raster state — 1](operators/image-gpu--raster-state-01.ru.md) | 300 |
+| [Цвет, глубина и raster state — 2](operators/image-gpu--raster-state-02.ru.md) | 60 |
+| [Рисование и dispatch — 1](operators/image-gpu--drawing-01.ru.md) | 300 |
+| [Рисование и dispatch — 2](operators/image-gpu--drawing-02.ru.md) | 37 |
+| [Команды и графические pipeline](operators/image-gpu--commands.ru.md) | 148 |
+| [Обработка пикселей и свёртки](operators/image-gpu--image-processing.ru.md) | 78 |
+| [Синхронизация GPU](operators/image-gpu--synchronization.ru.md) | 87 |
+| [Запросы состояния и результатов](operators/image-gpu--queries.ru.md) | 162 |
+| [Диагностика и сведения о реализации](operators/image-gpu--diagnostics.ru.md) | 60 |
 
 ### [Изображения в HDF5](operators/image-hdf5.ru.md)
 
-`image\hdf5` · Операций: 12.
+`image\hdf5` · Именованных операций: 12.
 
 ### [Графические сцены](operators/image-scene.ru.md)
 
-`image\scene` · Операций: 42.
+`image\scene` · Именованных операций: 42.
 
 ### [Спрайты](operators/image-sprite.ru.md)
 
-`image\sprite` · Операций: 16.
+`image\sprite` · Именованных операций: 16.
 
 ### [SVG](operators/image-svg.ru.md)
 
-`image\svg` · Операций: 3.
+`image\svg` · Именованных операций: 3.
 
 ### [TIFF](operators/image-tiff.ru.md)
 
-`image\tiff` · Операций: 194.
+`image\tiff` · Именованных операций: 194.
 
 ### [Шрифты](operators/text-font.ru.md)
 
-`text\font` · Операций: 64.
+`text\font` · Именованных операций: 64.
 
 ### [Пользовательский интерфейс](operators/ui.ru.md)
 
-`ui` · Операций: 702.
+`ui` · Именованных операций: 702.
 
 | Раздел | Операций |
 | --- | ---: |
-| [tinyfiledialogs](operators/ui--extras-tinyfiledialogs.ru.md) | 24 |
-| [microui](operators/ui--graphics-microui.ru.md) | 63 |
-| [Nuklear — nuklear/nuklear.h: nk__begin … nk_input_motion](operators/ui--graphics-nuklear--01.ru.md) | 250 |
-| [Nuklear — nuklear/nuklear.h: nk_input_mouse_clicked … nk_tooltipfv](operators/ui--graphics-nuklear--02.ru.md) | 250 |
-| [Nuklear — nuklear/nuklear.h: nk_tooltipfv_offset … nk_window_show_if](operators/ui--graphics-nuklear--03.ru.md) | 67 |
-| [SDL3](operators/ui--platform-extra-sdl3.ru.md) | 48 |
+| [Размещение и размеры](operators/ui--layout.ru.md) | 57 |
+| [Стили и цвета](operators/ui--styles.ru.md) | 68 |
+| [Текст, шрифты и редактирование](operators/ui--text.ru.md) | 162 |
+| [Элементы управления](operators/ui--widgets.ru.md) | 84 |
+| [Рисование и draw lists](operators/ui--drawing.ru.md) | 154 |
 
 ### [Окна](operators/ui-window.ru.md)
 
-`ui\window` · Операций: 114.
+`ui\window` · Именованных операций: 114.
 
 ### [Видео](operators/video.ru.md)
 
-`video` · Операций: 251.
+`video` · Именованных операций: 251.
 
 <a id="theme-network"></a>
 ## Сети и криптография
 
 ### [Криптография](operators/crypto.ru.md)
 
-`crypto` · Операций: 1610.
+`crypto` · Именованных операций: 1610.
 
 | Раздел | Операций |
 | --- | ---: |
-| [libsodium — sodium/core.h … sodium/crypto_generichash.h](operators/crypto--base-libsodium--01.ru.md) | 248 |
-| [libsodium — sodium/crypto_generichash_blake2b.h … sodium/crypto_pwhash_scryptsalsa208sha256.h](operators/crypto--base-libsodium--02.ru.md) | 247 |
-| [libsodium — sodium/crypto_scalarmult.h … sodium/utils.h](operators/crypto--base-libsodium--03.ru.md) | 245 |
-| [Mbed TLS — mbedtls/aes.h … mbedtls/dhm.h](operators/crypto--base-mbedtls--01.ru.md) | 245 |
-| [Mbed TLS — mbedtls/ecdh.h … mbedtls/pk.h](operators/crypto--base-mbedtls--02.ru.md) | 249 |
-| [Mbed TLS — mbedtls/pkcs12.h … psa/crypto_compat.h](operators/crypto--base-mbedtls--03.ru.md) | 244 |
-| [Mbed TLS — psa/crypto_extra.h … psa/crypto_values.h](operators/crypto--base-mbedtls--04.ru.md) | 52 |
-| [APR-util](operators/crypto--platform-extra-apr-util.ru.md) | 21 |
-| [monocypher](operators/crypto--systems-monocypher.ru.md) | 59 |
+| [Пароли и получение ключей](operators/crypto--passwords.ru.md) | 191 |
+| [Согласование ключей](operators/crypto--key-exchange.ru.md) | 93 |
+| [Асимметричное шифрование и ключи](operators/crypto--public-key.ru.md) | 101 |
+| [Симметричные шифры](operators/crypto--symmetric.ru.md) | 216 |
+| [Аутентифицированное шифрование](operators/crypto--aead.ru.md) | 166 |
+| [Проверка подлинности сообщений](operators/crypto--mac.ru.md) | 99 |
+| [Криптографические хеши](operators/crypto--hashing.ru.md) | 197 |
+| [Цифровые подписи](operators/crypto--signatures.ru.md) | 137 |
+| [Эллиптические кривые](operators/crypto--elliptic-curves.ru.md) | 78 |
+| [Кодирование и разбор](operators/crypto--encoding.ru.md) | 67 |
+| [Память и очистка секретов](operators/crypto--memory.ru.md) | 54 |
+| [Настройка и диагностика](operators/crypto--configuration.ru.md) | 56 |
 
 ### [Сертификаты](operators/crypto-certificate.ru.md)
 
-`crypto\certificate` · Операций: 77.
+`crypto\certificate` · Именованных операций: 77.
 
 ### [Сетевые операции](operators/net.ru.md)
 
-`net` · Операций: 868.
+`net` · Именованных операций: 868.
 
 | Раздел | Операций |
 | --- | ---: |
-| [curl](operators/net--base-curl.ru.md) | 156 |
-| [Mbed TLS](operators/net--base-mbedtls.ru.md) | 13 |
-| [cute_net](operators/net--bundles-extra-cute-net.ru.md) | 42 |
-| [lwIP — lwip/acd.h … lwip/nd6.h](operators/net--control-extra-lwip--01.ru.md) | 250 |
-| [lwIP — lwip/netbuf.h … lwip/timeouts.h](operators/net--control-extra-lwip--02.ru.md) | 235 |
-| [lwIP — lwip/udp.h: udp_bind … udp_sendto_if_src_chksum](operators/net--control-extra-lwip--03.ru.md) | 20 |
-| [APR](operators/net--platform-extra-apr.ru.md) | 44 |
-| [APR-util](operators/net--platform-extra-apr-util.ru.md) | 4 |
-| [dyad](operators/net--systems-dyad.ru.md) | 29 |
-| [enet](operators/net--systems-enet.ru.md) | 75 |
+| [Адреса и разрешение имён](operators/net--address.ru.md) | 84 |
+| [Сетевые интерфейсы и маршруты](operators/net--interfaces.ru.md) | 125 |
+| [IP, ICMP и пакеты](operators/net--ip.ru.md) | 77 |
+| [Соединения TCP](operators/net--tcp.ru.md) | 71 |
+| [Сокеты и операции соединения](operators/net--sockets.ru.md) | 130 |
+| [Обмен между узлами](operators/net--peer.ru.md) | 62 |
+| [Передача данных и запросы](operators/net--http-transfer.ru.md) | 166 |
+| [Буферы, таймеры и системные службы](operators/net--runtime.ru.md) | 89 |
 
 ### [CAN](operators/net-can.ru.md)
 
-`net\can` · Операций: 26.
+`net\can` · Именованных операций: 26.
 
 ### [Обнаружение сетевых служб](operators/net-discovery.ru.md)
 
-`net\discovery` · Операций: 44.
+`net\discovery` · Именованных операций: 44.
 
 ### [DNS](operators/net-dns.ru.md)
 
-`net\dns` · Операций: 139.
+`net\dns` · Именованных операций: 139.
 
 ### [Сетевые события](operators/net-event.ru.md)
 
-`net\event` · Операций: 479.
+`net\event` · Именованных операций: 479.
 
 | Раздел | Операций |
 | --- | ---: |
-| [libevent — event2/buffer.h … event2/event.h](operators/net-event--network-extra-libevent--01.ru.md) | 250 |
-| [libevent — event2/event_compat.h … event2/util.h](operators/net-event--network-extra-libevent--02.ru.md) | 211 |
-| [APR](operators/net-event--platform-extra-apr.ru.md) | 18 |
+| [Цикл событий и регистрация обработчиков](operators/net-event--loop.ru.md) | 134 |
+| [Буферы и потоковый ввод-вывод](operators/net-event--buffers.ru.md) | 123 |
+| [Разрешение имён](operators/net-event--dns.ru.md) | 61 |
+| [HTTP-серверы и запросы](operators/net-event--http.ru.md) | 107 |
 
 ### [HTTP](operators/net-http.ru.md)
 
-`net\http` · Операций: 38.
+`net\http` · Именованных операций: 38.
 
 ### [Modbus](operators/net-modbus.ru.md)
 
-`net\modbus` · Операций: 29.
+`net\modbus` · Именованных операций: 29.
 
 ### [MQTT](operators/net-mqtt.ru.md)
 
-`net\mqtt` · Операций: 108.
+`net\mqtt` · Именованных операций: 108.
 
 ### [SSH](operators/net-ssh.ru.md)
 
-`net\ssh` · Операций: 138.
+`net\ssh` · Именованных операций: 138.
 
 ### [TLS](operators/net-tls.ru.md)
 
-`net\tls` · Операций: 160.
+`net\tls` · Именованных операций: 160.
 
 <a id="theme-system"></a>
 ## Система, устройства и инструменты
 
 ### [Коды коррекции ошибок](operators/code-channel.ru.md)
 
-`code\channel` · Операций: 42.
+`code\channel` · Именованных операций: 42.
 
 ### [Генерация машинного кода](operators/code-jit.ru.md)
 
-`code\jit` · Операций: 96.
+`code\jit` · Именованных операций: 96.
 
 ### [Проверки программ](operators/code-test.ru.md)
 
-`code\test` · Операций: 75.
+`code\test` · Именованных операций: 75.
 
 ### [Управление и регулирование](operators/control.ru.md)
 
-`control` · Операций: 2.
+`control` · Именованных операций: 2.
 
 ### [Файлы и каталоги](operators/fs.ru.md)
 
-`fs` · Операций: 264.
+`fs` · Именованных операций: 264.
 
 ### [Ввод и вывод](operators/io.ru.md)
 
-`io` · Операций: 59.
+`io` · Именованных операций: 59.
+
+[Вывод и диагностика](operators/io.ru.md#base-output)
 
 ### [Устройства](operators/io-device.ru.md)
 
-`io\device` · Операций: 23.
+`io\device` · Именованных операций: 23.
 
 ### [Устройства ввода](operators/io-input.ru.md)
 
-`io\input` · Операций: 235.
+`io\input` · Именованных операций: 235.
 
 ### [Операционная система](operators/os.ru.md)
 
-`os` · Операций: 316.
+`os` · Именованных операций: 316.
 
 ### [Память](operators/os-memory.ru.md)
 
-`os\memory` · Операций: 158.
+`os\memory` · Именованных операций: 158.
 
 ### [Пути файловой системы](operators/os-path.ru.md)
 
-`os\path` · Операций: 42.
+`os\path` · Именованных операций: 42.
 
 ### [Потоки и синхронизация](operators/os-thread.ru.md)
 
-`os\thread` · Операций: 327.
+`os\thread` · Именованных операций: 327.
+
+[Структурная синхронизация L2](operators/os-thread.ru.md#base-synchronized)
 
 ### [Время](operators/os-time.ru.md)
 
-`os\time` · Операций: 35.
+`os\time` · Именованных операций: 35.
 
 ### [Датчики](operators/sensor.ru.md)
 
-`sensor` · Операций: 70.
+`sensor` · Именованных операций: 70.
 
 ### [Терминал](operators/ui-terminal.ru.md)
 
-`ui\terminal` · Операций: 156.
+`ui\terminal` · Именованных операций: 156.
 
 <a id="c-adapter-use"></a>
-## Использование C-адаптеров
+<a id="adapter-use"></a>
+## Вызовы через адаптеры
 
-В C-группах приведены имена из каталога и нативные сигнатуры. Входы и результат LMX задаёт соседний адаптер. Библиотека используется с соответствующим native-профилем; владельцы буферов, ресурсов и callbacks сохраняются на требуемое время.
+Адаптер задаёт аргументы LMX, результат и требования к владению данными для вызова нативной функции. В разделах есть ссылки на справки, адаптеры и каталоги операций; эти файлы открываются тем же просмотрщиком как исходный текст.
 
-Примеры перенесены из справок адаптеров. Параметр request передаёт подготовленный CallRequest с нативными аргументами, описанными рядом с листингом. Прямые скалярные адаптеры принимают объявленные аргументы. Краткие справки из C-заголовков и описания нативных данных примеров сохранены в исходной формулировке.
+Примеры используют подготовленный CallRequest с нативными аргументами, описанными рядом с кодом. Прямые скалярные адаптеры принимают объявленные аргументы. Буферы, ресурсы и callbacks должны сохраняться на время, предусмотренное контрактом вызова.
 
-[Контракты C-адаптеров](../docs/core_catalog/CATALOG_FORMAT.ru.md) · [Примеры и устройство request](../docs/core_catalog/help/FORMAT.md) · [Каталог стандартных методов](../docs/core_catalog/core/inventory.lmx)
+[Контракты адаптеров](../docs/core_catalog/CATALOG_FORMAT.ru.md) · [Примеры и устройство request](../docs/core_catalog/help/FORMAT.md) · [Каталог стандартных методов](../docs/core_catalog/core/inventory.lmx)
 
 [Каталог документов](catalog.ru.md)

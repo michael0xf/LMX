@@ -1,0 +1,209 @@
+# Кадры и пакетная передача
+
+[Все группы операторов](../operators.ru.md) · [Обработка сигналов](audio-dsp.ru.md)
+
+Группа: `audio\dsp`.
+
+[Справка библиотеки](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3) · [Каталог операций](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx)
+
+<a id="purpose-framing"></a>
+## Кадры и пакетная передача
+
+Построение и распознавание кадров и пакетов передачи.
+
+- [`audio\dsp\bpacketgen_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L554)
+- [`audio\dsp\bpacketgen_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L555) — Удалить генератор двоичных пакетов и освободить всю внутреннюю память.
+- [`audio\dsp\bpacketgen_encode`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L556) — Закодировать исходное сообщение в пакет для передачи.
+- [`audio\dsp\bpacketgen_get_packet_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L557)
+- [`audio\dsp\bpacketgen_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L558) — Вывести внутренние данные генератора двоичных пакетов в `stdout`.
+- [`audio\dsp\bpacketgen_recreate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L559) — Пересоздать генератор двоичных пакетов на основе существующего объекта.
+- [`audio\dsp\bpacketsync_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L561) — Создать `bpacketsync` для восстановления данных генератора `bpacketgen`.
+- [`audio\dsp\bpacketsync_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L562) — Удалить синхронизатор двоичных пакетов и освободить всю внутреннюю память.
+- [`audio\dsp\bpacketsync_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L563) — Синхронизировать массив входных байтов.
+- [`audio\dsp\bpacketsync_execute_bit`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L564) — Обрабатывать по одному биту.
+- [`audio\dsp\bpacketsync_execute_byte`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L565) — Синхронизировать один входной байт.
+- [`audio\dsp\bpacketsync_execute_sym`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L566) — Синхронизировать один входной символ.
+- [`audio\dsp\bpacketsync_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L567) — Вывести внутренние данные синхронизатора двоичных пакетов в `stdout`.
+- [`audio\dsp\bpacketsync_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L568) — Сбросить внутреннее состояние синхронизатора двоичных пакетов.
+- [`audio\dsp\dsssframe64gen_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L765)
+- [`audio\dsp\dsssframe64gen_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L766)
+- [`audio\dsp\dsssframe64gen_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L767)
+- [`audio\dsp\dsssframe64gen_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L768)
+- [`audio\dsp\dsssframe64gen_get_frame_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L769) — Получить длину собранного кадра в отсчётах.
+- [`audio\dsp\dsssframe64gen_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L770) — Вывести внутренние данные генератора кадров DSSS.
+- [`audio\dsp\dsssframe64sync_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L771)
+- [`audio\dsp\dsssframe64sync_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L772)
+- [`audio\dsp\dsssframe64sync_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L773)
+- [`audio\dsp\dsssframe64sync_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L774)
+- [`audio\dsp\dsssframe64sync_get_framedatastats`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L775) — Получить статистику данных кадров.
+- [`audio\dsp\dsssframe64sync_get_range`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L776) — Получить диапазон поиска смещения несущей в радианах на отсчёт.
+- [`audio\dsp\dsssframe64sync_get_threshold`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L777)
+- [`audio\dsp\dsssframe64sync_is_frame_open`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L778)
+- [`audio\dsp\dsssframe64sync_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L779)
+- [`audio\dsp\dsssframe64sync_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L780)
+- [`audio\dsp\dsssframe64sync_reset_framedatastats`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L781) — Сбросить статистику данных кадров.
+- [`audio\dsp\dsssframe64sync_set_callback`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L782)
+- [`audio\dsp\dsssframe64sync_set_context`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L783)
+- [`audio\dsp\dsssframe64sync_set_range`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L784) — Задать диапазон поиска смещения несущей.
+- [`audio\dsp\dsssframe64sync_set_threshold`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L785)
+- [`audio\dsp\dsssframegen_assemble`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L786) — Собрать кадр из массива данных.
+- [`audio\dsp\dsssframegen_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L787)
+- [`audio\dsp\dsssframegen_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L788)
+- [`audio\dsp\dsssframegen_getframelen`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L789)
+- [`audio\dsp\dsssframegen_getprops`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L790)
+- [`audio\dsp\dsssframegen_is_assembled`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L791)
+- [`audio\dsp\dsssframegen_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L792)
+- [`audio\dsp\dsssframegen_set_header_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L793)
+- [`audio\dsp\dsssframegen_set_header_props`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L794)
+- [`audio\dsp\dsssframegen_setprops`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L795)
+- [`audio\dsp\dsssframegen_write_samples`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L796)
+- [`audio\dsp\dsssframesync_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L797)
+- [`audio\dsp\dsssframesync_debug_disable`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L798)
+- [`audio\dsp\dsssframesync_debug_enable`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L799)
+- [`audio\dsp\dsssframesync_debug_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L800)
+- [`audio\dsp\dsssframesync_decode_header_soft`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L801)
+- [`audio\dsp\dsssframesync_decode_payload_soft`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L802)
+- [`audio\dsp\dsssframesync_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L803)
+- [`audio\dsp\dsssframesync_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L804)
+- [`audio\dsp\dsssframesync_get_framedatastats`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L805)
+- [`audio\dsp\dsssframesync_is_frame_open`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L806)
+- [`audio\dsp\dsssframesync_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L807)
+- [`audio\dsp\dsssframesync_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L808)
+- [`audio\dsp\dsssframesync_reset_framedatastats`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L809)
+- [`audio\dsp\dsssframesync_set_header_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L810)
+- [`audio\dsp\dsssframesync_set_header_props`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L811)
+- [`audio\dsp\flexframegen_assemble`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1258) — Собрать кадр из массива данных.
+- [`audio\dsp\flexframegen_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1259)
+- [`audio\dsp\flexframegen_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1260)
+- [`audio\dsp\flexframegen_getframelen`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1261) — Получить длину собранного кадра в отсчётах.
+- [`audio\dsp\flexframegen_getprops`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1262)
+- [`audio\dsp\flexframegen_is_assembled`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1263)
+- [`audio\dsp\flexframegen_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1264) — Вывести внутренние данные генератора гибких кадров.
+- [`audio\dsp\flexframegen_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1265) — Сбросить внутреннее состояние генератора гибких кадров.
+- [`audio\dsp\flexframegen_set_header_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1266) — Задать длину пользовательской части заголовка.
+- [`audio\dsp\flexframegen_set_header_props`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1267) — Задать свойства раздела заголовка.
+- [`audio\dsp\flexframegen_setprops`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1268)
+- [`audio\dsp\flexframegen_write_samples`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1269) — Записывать кадр по два отсчёта; вернуть `1` при завершении кадра, иначе `0`.
+- [`audio\dsp\flexframegenprops_init_default`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1270)
+- [`audio\dsp\flexframesync_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1271)
+- [`audio\dsp\flexframesync_debug_disable`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1272)
+- [`audio\dsp\flexframesync_debug_enable`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1273)
+- [`audio\dsp\flexframesync_debug_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1274) — Выгрузить отладочные данные в указанный файл.
+- [`audio\dsp\flexframesync_decode_header_soft`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1275) — Включить или выключить мягкое декодирование заголовка.
+- [`audio\dsp\flexframesync_decode_payload_soft`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1276) — Включить или выключить мягкое декодирование полезных данных.
+- [`audio\dsp\flexframesync_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1277)
+- [`audio\dsp\flexframesync_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1278) — Пропустить отсчёты через синхронизатор кадров.
+- [`audio\dsp\flexframesync_get_framedatastats`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1279) — Получить статистику данных кадров.
+- [`audio\dsp\flexframesync_is_frame_open`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1280) — Проверить, обнаружен ли кадр.
+- [`audio\dsp\flexframesync_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1281) — Вывести внутренние свойства синхронизатора кадров.
+- [`audio\dsp\flexframesync_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1282) — Сбросить внутреннее состояние синхронизатора кадров.
+- [`audio\dsp\flexframesync_reset_framedatastats`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1283) — Сбросить статистику данных кадров.
+- [`audio\dsp\flexframesync_set_header_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1284) — Изменить длину пользовательской области заголовка.
+- [`audio\dsp\flexframesync_set_header_props`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1285) — Задать свойства раздела заголовка.
+- [`audio\dsp\framedatastats_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1286)
+- [`audio\dsp\framedatastats_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1287)
+- [`audio\dsp\framegen64_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1288) — Скопировать генератор кадров.
+- [`audio\dsp\framegen64_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1289)
+- [`audio\dsp\framegen64_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1290) — Удалить генератор кадров и освободить всю внутреннюю память.
+- [`audio\dsp\framegen64_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1291) — Сформировать кадр из заданных заголовка и полезных данных.
+- [`audio\dsp\framegen64_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1292) — Вывести внутренние свойства генератора кадров.
+- [`audio\dsp\framesync64_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1293) — Скопировать синхронизатор кадров.
+- [`audio\dsp\framesync64_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1294)
+- [`audio\dsp\framesync64_debug_disable`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1295)
+- [`audio\dsp\framesync64_debug_enable`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1296)
+- [`audio\dsp\framesync64_debug_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1297)
+- [`audio\dsp\framesync64_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1298) — Удалить синхронизатор кадров и освободить всю внутреннюю память.
+- [`audio\dsp\framesync64_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1299) — Пропустить отсчёты через синхронизатор кадров.
+- [`audio\dsp\framesync64_get_filename`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1300) — Получить имя последнего записанного файла.
+- [`audio\dsp\framesync64_get_framedatastats`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1301) — Получить статистику данных кадров.
+- [`audio\dsp\framesync64_get_num_files_exported`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1302) — Получить число выгруженных файлов.
+- [`audio\dsp\framesync64_get_prefix`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1303) — Получить префикс имён отладочных файлов.
+- [`audio\dsp\framesync64_get_threshold`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1304) — Получить порог обнаружения кадра.
+- [`audio\dsp\framesync64_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1305) — Вывести внутренние свойства синхронизатора кадров.
+- [`audio\dsp\framesync64_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1306) — Сбросить внутреннее состояние синхронизатора кадров.
+- [`audio\dsp\framesync64_reset_framedatastats`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1307) — Сбросить статистику данных кадров.
+- [`audio\dsp\framesync64_set_callback`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1308) — Задать callback.
+- [`audio\dsp\framesync64_set_prefix`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1310) — Задать префикс отладочных файлов; по умолчанию `framesync64`.
+- [`audio\dsp\framesync64_set_range`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1311) — Задать диапазон обнаружения смещения частоты несущей.
+- [`audio\dsp\framesync64_set_threshold`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1312) — Задать порог обнаружения кадра.
+- [`audio\dsp\framesync64_set_userdata`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1313) — Задать поле пользовательских данных.
+- [`audio\dsp\framesyncstats_init_default`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1316) — Инициализировать статистику синхронизации кадров значениями по умолчанию.
+- [`audio\dsp\framesyncstats_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1317)
+- [`audio\dsp\ofdmflexframegen_assemble`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2079) — Собрать кадр из массива данных; вместо `NULL` использовать случайные данные.
+- [`audio\dsp\ofdmflexframegen_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2080) — Создать генератор кадров OFDM с гибким форматом.
+- [`audio\dsp\ofdmflexframegen_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2081)
+- [`audio\dsp\ofdmflexframegen_getframelen`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2082) — Получить длину кадра в символах.
+- [`audio\dsp\ofdmflexframegen_getprops`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2083) — Получить свойства генератора кадров.
+- [`audio\dsp\ofdmflexframegen_is_assembled`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2084)
+- [`audio\dsp\ofdmflexframegen_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2085) — Вывести параметры и свойства объекта.
+- [`audio\dsp\ofdmflexframegen_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2086) — Сбросить внутреннее состояние генератора гибких кадров OFDM.
+- [`audio\dsp\ofdmflexframegen_set_header_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2087) — Задать пользовательскую длину заголовка.
+- [`audio\dsp\ofdmflexframegen_set_header_props`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2088) — Задать пользовательские свойства заголовка.
+- [`audio\dsp\ofdmflexframegen_setprops`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2089) — Задать свойства генератора кадров.
+- [`audio\dsp\ofdmflexframegen_write`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2090) — Записать отсчёты собранного кадра.
+- [`audio\dsp\ofdmflexframegenprops_init_default`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2091)
+- [`audio\dsp\ofdmflexframesync_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2092) — Создать синхронизатор гибких кадров OFDM.
+- [`audio\dsp\ofdmflexframesync_debug_disable`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2093) — Отключить отладку синхронизатора кадров.
+- [`audio\dsp\ofdmflexframesync_debug_enable`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2094) — Включить отладку синхронизатора кадров.
+- [`audio\dsp\ofdmflexframesync_debug_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2095) — Выгрузить отладочные данные в файл.
+- [`audio\dsp\ofdmflexframesync_decode_header_soft`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2096) — Декодировать заголовок с мягким решением.
+- [`audio\dsp\ofdmflexframesync_decode_payload_soft`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2097) — Декодировать полезные данные с мягким решением.
+- [`audio\dsp\ofdmflexframesync_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2098)
+- [`audio\dsp\ofdmflexframesync_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2099) — Пропустить блок отсчётов через синхронизатор кадров.
+- [`audio\dsp\ofdmflexframesync_get_cfo`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2100) — Получить оценку смещения несущей принятого сигнала.
+- [`audio\dsp\ofdmflexframesync_get_framedatastats`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2101) — Получить статистику данных кадров.
+- [`audio\dsp\ofdmflexframesync_get_rssi`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2102) — Получить показатель мощности принятого сигнала.
+- [`audio\dsp\ofdmflexframesync_is_frame_open`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2103)
+- [`audio\dsp\ofdmflexframesync_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2104) — Вывести параметры и свойства объекта.
+- [`audio\dsp\ofdmflexframesync_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2105) — Сбросить внутреннее состояние синхронизатора кадров.
+- [`audio\dsp\ofdmflexframesync_reset_framedatastats`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2106) — Сбросить статистику данных кадров.
+- [`audio\dsp\ofdmflexframesync_set_callback`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2107) — Задать пользовательский callback.
+- [`audio\dsp\ofdmflexframesync_set_cfo`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2108) — Задать оценку смещения несущей принятого сигнала.
+- [`audio\dsp\ofdmflexframesync_set_header_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2109) — Задать пользовательскую длину заголовка.
+- [`audio\dsp\ofdmflexframesync_set_header_props`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2110) — Задать пользовательские свойства заголовка.
+- [`audio\dsp\ofdmflexframesync_set_userdata`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2111) — Задать поле пользовательских данных.
+- [`audio\dsp\ofdmframe_init_default_sctype`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2112) — Инициализировать распределение поднесущих по умолчанию.
+- [`audio\dsp\ofdmframe_init_sctype_range`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2113) — Инициализировать распределение поднесущих по умолчанию.
+- [`audio\dsp\ofdmframe_print_sctype`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2114) — Вывести распределение поднесущих на экран.
+- [`audio\dsp\ofdmframe_validate_sctype`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2115) — Проверить распределение поднесущих, подсчитав нулевые, пилотные и информационные поднесущие.
+- [`audio\dsp\ofdmframegen_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2116) — Создать генератор кадров OFDM.
+- [`audio\dsp\ofdmframegen_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2117) — Удалить генератор кадров OFDM.
+- [`audio\dsp\ofdmframegen_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2118) — Вывести данные генератора кадров OFDM в `stdout`.
+- [`audio\dsp\ofdmframegen_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2119)
+- [`audio\dsp\ofdmframegen_write_S0a`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2120) — Записать первый символ S0.
+- [`audio\dsp\ofdmframegen_write_S0b`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2121) — Записать второй символ S0 в выходной буфер.
+- [`audio\dsp\ofdmframegen_write_S1`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2122) — Записать символ S1 в выходной буфер.
+- [`audio\dsp\ofdmframegen_writesymbol`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2123) — Записать символ данных в выходной буфер.
+- [`audio\dsp\ofdmframegen_writetail`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2124) — Записать завершающую часть в выходной буфер.
+- [`audio\dsp\ofdmframesync_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2126) — Создать синхронизатор кадров OFDM.
+- [`audio\dsp\ofdmframesync_debug_disable`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2127)
+- [`audio\dsp\ofdmframesync_debug_enable`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2128)
+- [`audio\dsp\ofdmframesync_debug_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2129) — Выгрузить отладочные данные в указанный файл.
+- [`audio\dsp\ofdmframesync_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2130) — Удалить синхронизатор кадров OFDM и освободить всю внутреннюю память.
+- [`audio\dsp\ofdmframesync_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2131) — Обработать отсчёт буфера: обнаружить преамбулу, выполнить синхронизацию и связанные действия.
+- [`audio\dsp\ofdmframesync_get_cfo`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2132) — Получить текущую оценку смещения несущей.
+- [`audio\dsp\ofdmframesync_get_rssi`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2133) — Получить показатель мощности принятого сигнала RSSI.
+- [`audio\dsp\ofdmframesync_is_frame_open`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2134)
+- [`audio\dsp\ofdmframesync_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2135) — Вывести данные синхронизатора кадров OFDM в `stdout`.
+- [`audio\dsp\ofdmframesync_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2136) — Сбросить синхронизатор кадров OFDM.
+- [`audio\dsp\ofdmframesync_set_cfo`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2137) — Задать оценку смещения несущей.
+- [`audio\dsp\packetizer_compute_dec_msg_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2151) — Вычислить число декодированных байтов перед формированием пакета.
+- [`audio\dsp\packetizer_compute_enc_msg_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2152) — Вычислить число закодированных байтов после формирования пакета.
+- [`audio\dsp\packetizer_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2153) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\packetizer_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2154)
+- [`audio\dsp\packetizer_decode`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2155) — Декодировать входное сообщение пакетизатором и вернуть результат проверки данных.
+- [`audio\dsp\packetizer_decode_soft`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2156) — Декодировать входное сообщение пакетизатором и вернуть результат проверки данных.
+- [`audio\dsp\packetizer_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2157)
+- [`audio\dsp\packetizer_encode`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2158) — Закодировать входное сообщение пакетизатором.
+- [`audio\dsp\packetizer_get_crc`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2159) — Получить выбранную схему проверки целостности.
+- [`audio\dsp\packetizer_get_dec_msg_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2160) — Получить длину декодированного сообщения.
+- [`audio\dsp\packetizer_get_enc_msg_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2161) — Получить длину закодированного сообщения.
+- [`audio\dsp\packetizer_get_fec0`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2162) — Получить выбранную внутреннюю схему коррекции ошибок.
+- [`audio\dsp\packetizer_get_fec1`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2163) — Получить выбранную внешнюю схему коррекции ошибок.
+- [`audio\dsp\packetizer_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2164) — Вывести внутренние данные пакетизатора.
+- [`audio\dsp\packetizer_recreate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2165)
+- [`audio\dsp\qpilot_frame_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2304) — Получить длину кадра по длине полезных данных и интервалу пилотных символов.
+- [`audio\dsp\qpilotgen_get_frame_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2310) — Получить длину кадра в символах, включая пилотные символы.
+- [`audio\dsp\qpilotsync_get_frame_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2320) — Получить длину кадра в символах, включая пилотные символы.
+
+[Все группы операторов](../operators.ru.md) · [Обработка сигналов](audio-dsp.ru.md)

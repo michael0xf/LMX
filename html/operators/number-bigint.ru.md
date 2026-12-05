@@ -4,216 +4,140 @@
 
 Группа: `number\bigint`.
 
-## Библиотеки
+| Адаптеры LMX | Справка | Каталог операций |
+| --- | --- | --- |
+| [`base_libtommath.lm3`](../../docs/core_catalog/bindings/base_libtommath.lm3) | [Справка](../../docs/core_catalog/bindings/base_libtommath.help.lmx) | [Каталог](../../docs/core_catalog/catalog/base_libtommath.lmx) |
+| [`numeric_extra_imath.lm3`](../../docs/core_catalog/bindings/numeric_extra_imath.lm3) | [Справка](../../docs/core_catalog/bindings/numeric_extra_imath.help.lmx) | [Каталог](../../docs/core_catalog/catalog/numeric_extra_imath.lmx) |
 
-- [libtommath](#library-base-libtommath)
-- [imath](#library-numeric-extra-imath)
+## Содержание
 
-<a id="library-base-libtommath"></a>
-## libtommath
+- [Преобразование и форматирование](#purpose-conversion)
+- [Сравнение и классификация чисел](#purpose-comparison)
+- [Арифметика](#purpose-arithmetic)
+- [Битовые операции и сдвиги](#purpose-bits)
+- [Округление и точность](#purpose-rounding)
+- [Степени, корни и специальные функции](#purpose-transcendental)
+- [Делимость, простые числа и комбинаторика](#purpose-number-theory)
+- [Случайные числа и распределения](#purpose-random)
+- [Контексты, память и диагностика](#purpose-context)
 
-Знаковые целые произвольной точности с явной инициализацией и освобождением. Буферы преобразования и объекты результатов принадлежат вызывающему.
+<a id="purpose-conversion"></a>
+## Преобразование и форматирование
 
-[Справка библиотеки](../../docs/core_catalog/bindings/base_libtommath.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/base_libtommath.lm3) · [Каталог операций](../../docs/core_catalog/catalog/base_libtommath.lmx)
+- [`number\bigint\MP_DENOM_P`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L46)
+- [`number\bigint\MP_NUMER_P`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L48)
+- [`number\bigint\mp_error_string`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L51)
+- [`number\bigint\mp_error_to_string`](../../docs/core_catalog/catalog/base_libtommath.lmx#L89)
+- [`number\bigint\mp_export`](../../docs/core_catalog/catalog/base_libtommath.lmx#L91)
+- [`number\bigint\mp_fread`](../../docs/core_catalog/catalog/base_libtommath.lmx#L98)
+- [`number\bigint\mp_from_sbin`](../../docs/core_catalog/catalog/base_libtommath.lmx#L99)
+- [`number\bigint\mp_from_ubin`](../../docs/core_catalog/catalog/base_libtommath.lmx#L100)
+- [`number\bigint\mp_fwrite`](../../docs/core_catalog/catalog/base_libtommath.lmx#L101)
+- [`number\bigint\mp_get_bit`](../../docs/core_catalog/catalog/base_libtommath.lmx#L103)
+- [`number\bigint\mp_get_double`](../../docs/core_catalog/catalog/base_libtommath.lmx#L104)
+- [`number\bigint\mp_get_i32`](../../docs/core_catalog/catalog/base_libtommath.lmx#L105)
+- [`number\bigint\mp_get_i64`](../../docs/core_catalog/catalog/base_libtommath.lmx#L106)
+- [`number\bigint\mp_get_int`](../../docs/core_catalog/catalog/base_libtommath.lmx#L107)
+- [`number\bigint\mp_get_l`](../../docs/core_catalog/catalog/base_libtommath.lmx#L108)
+- [`number\bigint\mp_get_ll`](../../docs/core_catalog/catalog/base_libtommath.lmx#L109)
+- [`number\bigint\mp_get_long`](../../docs/core_catalog/catalog/base_libtommath.lmx#L110)
+- [`number\bigint\mp_get_long_long`](../../docs/core_catalog/catalog/base_libtommath.lmx#L111)
+- [`number\bigint\mp_get_mag_u32`](../../docs/core_catalog/catalog/base_libtommath.lmx#L112)
+- [`number\bigint\mp_get_mag_u64`](../../docs/core_catalog/catalog/base_libtommath.lmx#L113)
+- [`number\bigint\mp_get_mag_ul`](../../docs/core_catalog/catalog/base_libtommath.lmx#L114)
+- [`number\bigint\mp_get_mag_ull`](../../docs/core_catalog/catalog/base_libtommath.lmx#L115)
+- [`number\bigint\mp_import`](../../docs/core_catalog/catalog/base_libtommath.lmx#L121)
+- [`number\bigint\mp_int_binary_len`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L56)
+- [`number\bigint\mp_int_read_binary`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L97) — Прочитать из `buf` длиной `len` двоичное число в дополнительном коде и записать в `z`.
+- [`number\bigint\mp_int_read_cstring`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L98) — Прочитать в `z` ASCII-цифры с основанием `radix` из строки `str` с завершающим нулём.
+- [`number\bigint\mp_int_read_string`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L99) — Прочитать в `z` ASCII-цифры с основанием `radix` из строки `str` с завершающим нулём.
+- [`number\bigint\mp_int_read_unsigned`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L100) — Прочитать из `buf` длиной `len` беззнаковое двоичное число и записать в `z`.
+- [`number\bigint\mp_int_set_uvalue`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L103) — Записать в `z` заданное беззнаковое `value`.
+- [`number\bigint\mp_int_set_value`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L104) — Записать в `z` заданное знаковое `value`.
+- [`number\bigint\mp_int_string_len`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L107) — Получить минимальное число символов для записи `z` строкой с основанием `radix` и завершающим нулём.
+- [`number\bigint\mp_int_to_binary`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L111) — Преобразовать `z` в двоичное представление в дополнительном коде, записав в `buf` не более `limit` байтов.
+- [`number\bigint\mp_int_to_int`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L112)
+- [`number\bigint\mp_int_to_string`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L113) — Преобразовать `z` в строку с основанием `radix`, записав в `str` не более `limit` символов, включая завершающий `NUL`.
+- [`number\bigint\mp_int_to_uint`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L114)
+- [`number\bigint\mp_int_to_unsigned`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L115) — Преобразовать модуль `z` в беззнаковое двоичное представление, записав в `buf` не более `limit` байтов.
+- [`number\bigint\mp_int_unsigned_len`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L116)
+- [`number\bigint\mp_pack`](../../docs/core_catalog/catalog/base_libtommath.lmx#L165)
+- [`number\bigint\mp_pack_count`](../../docs/core_catalog/catalog/base_libtommath.lmx#L166)
+- [`number\bigint\mp_rat_decimal_len`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L128) — Получить требуемый размер буфера в байтах для преобразования `r` через `mp_rat_to_decimal()` с заданными `radix` и `prec`.
+- [`number\bigint\mp_rat_decompose`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L129) — Записать в `ipart` целую часть `r`, а в `fpart` — разность `r - ipart`.
+- [`number\bigint\mp_rat_denom`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L130) — Записать в `z` копию знаменателя `r`.
+- [`number\bigint\mp_rat_denom_ref`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L131)
+- [`number\bigint\mp_rat_numer`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L143) — Записать в `z` копию числителя `r`.
+- [`number\bigint\mp_rat_numer_ref`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L144)
+- [`number\bigint\mp_rat_read_cdecimal`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L145) — Прочитать в `r` число из строки `str` с завершающим нулём в формате `"z.ffff"`, включая знак.
+- [`number\bigint\mp_rat_read_cstring`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L146) — Прочитать в `r` число из строки `str` с завершающим нулём в формате `"n/d"`, включая знак.
+- [`number\bigint\mp_rat_read_decimal`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L147) — Прочитать в `r` число из строки `str` с завершающим нулём в формате `"z.ffff"`, включая знак.
+- [`number\bigint\mp_rat_read_string`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L148) — Прочитать в `r` число из строки `str` с завершающим нулём в формате `"n/d"`, включая знак.
+- [`number\bigint\mp_rat_read_ustring`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L149) — Прочитать в `r` число из строки `str` с завершающим нулём: целое `n`, дробь `n/d` или число `z.ffff`; перед числом допустим знак.
+- [`number\bigint\mp_rat_set`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L152) — Записать в `r` отношение знаковых `numer` и `denom`.
+- [`number\bigint\mp_rat_set_uvalue`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L153) — Записать в `r` отношение беззнаковых `numer` и `denom`.
+- [`number\bigint\mp_rat_set_value`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L154) — Записать в `r` отношение знаковых `numer` и `denom`.
+- [`number\bigint\mp_rat_string_len`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L156) — Получить минимальное число символов для записи `r` строкой с основанием `radix` и завершающим нулём.
+- [`number\bigint\mp_rat_to_decimal`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L159) — Преобразовать `r` в позиционную запись с дробной частью и заданным основанием, записав в выходной буфер не более `limit` байтов.
+- [`number\bigint\mp_rat_to_ints`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L160) — Проверить, представимы ли числитель и знаменатель `r` малыми знаковыми целыми; если да, записать их в `num` и `den`.
+- [`number\bigint\mp_rat_to_string`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L161) — Преобразовать `r` в строку `"n/d"` с завершающим нулём, записав в `str` не более `limit` байтов; `n` и `d` записываются в заданной системе счисления.
+- [`number\bigint\mp_read_radix`](../../docs/core_catalog/catalog/base_libtommath.lmx#L184)
+- [`number\bigint\mp_read_signed_bin`](../../docs/core_catalog/catalog/base_libtommath.lmx#L186)
+- [`number\bigint\mp_read_unsigned_bin`](../../docs/core_catalog/catalog/base_libtommath.lmx#L187)
+- [`number\bigint\mp_set`](../../docs/core_catalog/catalog/base_libtommath.lmx#L200)
+- [`number\bigint\mp_set_double`](../../docs/core_catalog/catalog/base_libtommath.lmx#L201)
+- [`number\bigint\mp_set_i32`](../../docs/core_catalog/catalog/base_libtommath.lmx#L202)
+- [`number\bigint\mp_set_i64`](../../docs/core_catalog/catalog/base_libtommath.lmx#L203)
+- [`number\bigint\mp_set_int`](../../docs/core_catalog/catalog/base_libtommath.lmx#L204)
+- [`number\bigint\mp_set_l`](../../docs/core_catalog/catalog/base_libtommath.lmx#L205)
+- [`number\bigint\mp_set_ll`](../../docs/core_catalog/catalog/base_libtommath.lmx#L206)
+- [`number\bigint\mp_set_long`](../../docs/core_catalog/catalog/base_libtommath.lmx#L207)
+- [`number\bigint\mp_set_long_long`](../../docs/core_catalog/catalog/base_libtommath.lmx#L208)
+- [`number\bigint\mp_set_u32`](../../docs/core_catalog/catalog/base_libtommath.lmx#L209)
+- [`number\bigint\mp_set_u64`](../../docs/core_catalog/catalog/base_libtommath.lmx#L210)
+- [`number\bigint\mp_set_ul`](../../docs/core_catalog/catalog/base_libtommath.lmx#L211)
+- [`number\bigint\mp_set_ull`](../../docs/core_catalog/catalog/base_libtommath.lmx#L212)
+- [`number\bigint\mp_to_radix`](../../docs/core_catalog/catalog/base_libtommath.lmx#L231)
+- [`number\bigint\mp_to_sbin`](../../docs/core_catalog/catalog/base_libtommath.lmx#L232)
+- [`number\bigint\mp_to_signed_bin`](../../docs/core_catalog/catalog/base_libtommath.lmx#L233)
+- [`number\bigint\mp_to_signed_bin_n`](../../docs/core_catalog/catalog/base_libtommath.lmx#L234)
+- [`number\bigint\mp_to_ubin`](../../docs/core_catalog/catalog/base_libtommath.lmx#L235)
+- [`number\bigint\mp_to_unsigned_bin`](../../docs/core_catalog/catalog/base_libtommath.lmx#L236)
+- [`number\bigint\mp_to_unsigned_bin_n`](../../docs/core_catalog/catalog/base_libtommath.lmx#L237)
+- [`number\bigint\mp_toradix`](../../docs/core_catalog/catalog/base_libtommath.lmx#L243)
+- [`number\bigint\mp_toradix_n`](../../docs/core_catalog/catalog/base_libtommath.lmx#L244)
+- [`number\bigint\mp_unpack`](../../docs/core_catalog/catalog/base_libtommath.lmx#L247)
 
-### Пример
+<a id="purpose-comparison"></a>
+## Сравнение и классификация чисел
 
-Чтение рекомендуемого числа проверок Миллера — Рабина для 2048-битного числа.
+- [`number\bigint\MP_SIGN`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L49)
+- [`number\bigint\mp_clamp`](../../docs/core_catalog/catalog/base_libtommath.lmx#L70)
+- [`number\bigint\mp_cmp`](../../docs/core_catalog/catalog/base_libtommath.lmx#L73)
+- [`number\bigint\mp_cmp_d`](../../docs/core_catalog/catalog/base_libtommath.lmx#L74)
+- [`number\bigint\mp_cmp_mag`](../../docs/core_catalog/catalog/base_libtommath.lmx#L75)
+- [`number\bigint\mp_int_compare`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L58)
+- [`number\bigint\mp_int_compare_unsigned`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L59)
+- [`number\bigint\mp_int_compare_uvalue`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L60)
+- [`number\bigint\mp_int_compare_value`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L61)
+- [`number\bigint\mp_int_compare_zero`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L62)
+- [`number\bigint\mp_int_is_even`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L86) — Проверить, является ли `z` чётным: остаток от деления на 2 равен 0.
+- [`number\bigint\mp_int_is_odd`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L87) — Проверить, является ли `z` нечётным: остаток от деления на 2 равен 1.
+- [`number\bigint\mp_int_is_pow2`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L88)
+- [`number\bigint\mp_is_square`](../../docs/core_catalog/catalog/base_libtommath.lmx#L138)
+- [`number\bigint\mp_iseven`](../../docs/core_catalog/catalog/base_libtommath.lmx#L139)
+- [`number\bigint\mp_isodd`](../../docs/core_catalog/catalog/base_libtommath.lmx#L141)
+- [`number\bigint\mp_rat_compare`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L123)
+- [`number\bigint\mp_rat_compare_unsigned`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L124)
+- [`number\bigint\mp_rat_compare_value`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L125)
+- [`number\bigint\mp_rat_compare_zero`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L126)
+- [`number\bigint\mp_rat_is_integer`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L139) — Проверить, является ли `r` целым числом с каноническим знаменателем 1.
+- [`number\bigint\mp_rat_sign`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L155) — Получить знак `r`.
+- [`number\bigint\mp_signed_bin_size`](../../docs/core_catalog/catalog/base_libtommath.lmx#L214)
+- [`number\bigint\mp_signed_rsh`](../../docs/core_catalog/catalog/base_libtommath.lmx#L215)
 
-```lmx
-Examples:
-    usage:
-        int: size 2048
-        return: int
-        run:
-            return: C99Direct_capi_b86a2b9115a978ef\invoke(size := size)
-```
-
-В проверке примера ожидается: `6`.
-
-[Пример, проверка результата и источники](../../docs/core_catalog/bindings/base_libtommath.help.lmx)
-
-### Операции
-
-В первом столбце указан путь из каталога; сигнатура описывает интерфейс C.
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`number\bigint\mp_2expt`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L418) | `mp_err mp_2expt ( mp_int * a , int b ) MP_WUR` |
-| [`number\bigint\mp_abs`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L475) | `mp_err mp_abs ( const mp_int * a , mp_int * b ) MP_WUR` |
-| [`number\bigint\mp_add`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L484) | `mp_err mp_add ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR` |
-| [`number\bigint\mp_add_d`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L513) | `mp_err mp_add_d ( const mp_int * a , mp_digit b , mp_int * c ) MP_WUR` |
-| [`number\bigint\mp_addmod`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L530) | `mp_err mp_addmod ( const mp_int * a , const mp_int * b , const mp_int * c , mp_int * d ) MP_WUR` |
-| [`number\bigint\mp_and`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L460) | `mp_err mp_and ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR` |
-| [`number\bigint\mp_clamp`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L370) | `void mp_clamp ( mp_int * a )` |
-| [`number\bigint\mp_clear`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L271) | `void mp_clear ( mp_int * a )` |
-| [`number\bigint\mp_clear_multi`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L277) | `void mp_clear_multi ( mp_int * mp , ... ) MP_NULL_TERMINATED` |
-| [`number\bigint\mp_cmp`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L478) | `mp_ord mp_cmp ( const mp_int * a , const mp_int * b ) MP_WUR` |
-| [`number\bigint\mp_cmp_d`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L510) | `mp_ord mp_cmp_d ( const mp_int * a , mp_digit b ) MP_WUR` |
-| [`number\bigint\mp_cmp_mag`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L481) | `mp_ord mp_cmp_mag ( const mp_int * a , const mp_int * b ) MP_WUR` |
-| [`number\bigint\mp_cnt_lsb`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L421) | `int mp_cnt_lsb ( const mp_int * a ) MP_WUR` |
-| [`number\bigint\mp_complement`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L463) | `mp_err mp_complement ( const mp_int * a , mp_int * b ) MP_WUR` |
-| [`number\bigint\mp_copy`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L364) | `mp_err mp_copy ( const mp_int * a , mp_int * b ) MP_WUR` |
-| [`number\bigint\mp_count_bits`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L731) | `int mp_count_bits ( const mp_int * a ) MP_WUR` |
-| [`number\bigint\mp_decr`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L505) | `mp_err mp_decr ( mp_int * a ) MP_WUR` |
-| [`number\bigint\mp_div`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L496) | `mp_err mp_div ( const mp_int * a , const mp_int * b , mp_int * c , mp_int * d ) MP_WUR` |
-| [`number\bigint\mp_div_2`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L403) | `mp_err mp_div_2 ( const mp_int * a , mp_int * b ) MP_WUR` |
-| [`number\bigint\mp_div_2d`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L400) | `mp_err mp_div_2d ( const mp_int * a , int b , mp_int * c , mp_int * d ) MP_WUR` |
-| [`number\bigint\mp_div_3`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L406) | `MP_DEPRECATED ( mp_div_d ) mp_err mp_div_3 ( const mp_int * a , mp_int * c , mp_digit * d ) MP_WUR` |
-| [`number\bigint\mp_div_d`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L522) | `mp_err mp_div_d ( const mp_int * a , mp_digit b , mp_int * c , mp_digit * d ) MP_WUR` |
-| [`number\bigint\mp_dr_is_modulus`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L609) | `mp_bool mp_dr_is_modulus ( const mp_int * a ) MP_WUR` |
-| [`number\bigint\mp_dr_reduce`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L615) | `mp_err mp_dr_reduce ( mp_int * x , const mp_int * n , mp_digit k ) MP_WUR` |
-| [`number\bigint\mp_dr_setup`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L612) | `void mp_dr_setup ( const mp_int * a , mp_digit * d )` |
-| [`number\bigint\mp_error_to_string`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L264) | `const char * mp_error_to_string ( mp_err code ) MP_WUR` |
-| [`number\bigint\mp_exch`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L280) | `void mp_exch ( mp_int * a , mp_int * b )` |
-| [`number\bigint\mp_export`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L374) | `MP_DEPRECATED ( mp_pack ) mp_err mp_export ( void * rop , size_t * countp , int order , size_t size , int endian , size_t nails , const mp_int * op ) MP_WUR` |
-| [`number\bigint\mp_expt_d`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L560) | `MP_DEPRECATED ( mp_expt_n ) mp_err mp_expt_d ( const mp_int * a , mp_digit b , mp_int * c ) MP_WUR` |
-| [`number\bigint\mp_expt_d_ex`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L561) | `MP_DEPRECATED ( mp_expt_n ) mp_err mp_expt_d_ex ( const mp_int * a , mp_digit b , mp_int * c , int fast ) MP_WUR` |
-| [`number\bigint\mp_expt_n`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L558) | `mp_err mp_expt_n ( const mp_int * a , int b , mp_int * c ) MP_WUR` |
-| [`number\bigint\mp_expt_u32`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L559) | `MP_DEPRECATED ( mp_expt_n ) mp_err mp_expt_u32 ( const mp_int * a , uint32_t b , mp_int * c ) MP_WUR` |
-| [`number\bigint\mp_exptmod`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L636) | `mp_err mp_exptmod ( const mp_int * G , const mp_int * X , const mp_int * P , mp_int * Y ) MP_WUR` |
-| [`number\bigint\mp_exteuclid`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L548) | `mp_err mp_exteuclid ( const mp_int * a , const mp_int * b , mp_int * U1 , mp_int * U2 , mp_int * U3 ) MP_WUR` |
-| [`number\bigint\mp_fread`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L759) | `mp_err mp_fread ( mp_int * a , int radix , FILE * stream ) MP_WUR` |
-| [`number\bigint\mp_from_sbin`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L749) | `mp_err mp_from_sbin ( mp_int * a , const unsigned char * buf , size_t size ) MP_WUR` |
-| [`number\bigint\mp_from_ubin`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L745) | `mp_err mp_from_ubin ( mp_int * a , const unsigned char * buf , size_t size ) MP_WUR` |
-| [`number\bigint\mp_fwrite`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L760) | `mp_err mp_fwrite ( const mp_int * a , int radix , FILE * stream ) MP_WUR` |
-| [`number\bigint\mp_gcd`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L545) | `mp_err mp_gcd ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR` |
-| [`number\bigint\mp_get_bit`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L448) | `MP_DEPRECATED ( s_mp_get_bit ) int mp_get_bit ( const mp_int * a , int b ) MP_WUR` |
-| [`number\bigint\mp_get_double`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L301) | `double mp_get_double ( const mp_int * a ) MP_WUR` |
-| [`number\bigint\mp_get_i32`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L305) | `int32_t mp_get_i32 ( const mp_int * a ) MP_WUR` |
-| [`number\bigint\mp_get_i64`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L315) | `int64_t mp_get_i64 ( const mp_int * a ) MP_WUR` |
-| [`number\bigint\mp_get_int`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L355) | `MP_DEPRECATED ( mp_get_mag_u32 / mp_get_u32 ) unsigned long mp_get_int ( const mp_int * a ) MP_WUR` |
-| [`number\bigint\mp_get_l`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L331) | `long mp_get_l ( const mp_int * a ) MP_WUR` |
-| [`number\bigint\mp_get_ll`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L341) | `MP_DEPRECATED ( mp_get_i64 ) long long mp_get_ll ( const mp_int * a ) MP_WUR` |
-| [`number\bigint\mp_get_long`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L356) | `MP_DEPRECATED ( mp_get_mag_ul / mp_get_ul ) unsigned long mp_get_long ( const mp_int * a ) MP_WUR` |
-| [`number\bigint\mp_get_long_long`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L357) | `MP_DEPRECATED ( mp_get_mag_u64 / mp_get_u64 ) unsigned long long mp_get_long_long ( const mp_int * a ) MP_WUR` |
-| [`number\bigint\mp_get_mag_u32`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L325) | `uint32_t mp_get_mag_u32 ( const mp_int * a ) MP_WUR` |
-| [`number\bigint\mp_get_mag_u64`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L326) | `uint64_t mp_get_mag_u64 ( const mp_int * a ) MP_WUR` |
-| [`number\bigint\mp_get_mag_ul`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L327) | `unsigned long mp_get_mag_ul ( const mp_int * a ) MP_WUR` |
-| [`number\bigint\mp_get_mag_ull`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L328) | `MP_DEPRECATED ( mp_get_mag_u64 ) unsigned long long mp_get_mag_ull ( const mp_int * a ) MP_WUR` |
-| [`number\bigint\mp_grow`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L286) | `mp_err mp_grow ( mp_int * a , int size ) MP_WUR` |
-| [`number\bigint\mp_import`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L378) | `MP_DEPRECATED ( mp_unpack ) mp_err mp_import ( mp_int * rop , size_t count , int order , size_t size , int endian , size_t nails , const void * op ) MP_WUR` |
-| [`number\bigint\mp_incr`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L502) | `mp_err mp_incr ( mp_int * a ) MP_WUR` |
-| [`number\bigint\mp_init`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L268) | `mp_err mp_init ( mp_int * a ) MP_WUR` |
-| [`number\bigint\mp_init_copy`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L367) | `mp_err mp_init_copy ( mp_int * a , const mp_int * b ) MP_WUR` |
-| [`number\bigint\mp_init_i32`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L307) | `mp_err mp_init_i32 ( mp_int * a , int32_t b ) MP_WUR` |
-| [`number\bigint\mp_init_i64`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L317) | `mp_err mp_init_i64 ( mp_int * a , int64_t b ) MP_WUR` |
-| [`number\bigint\mp_init_l`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L333) | `mp_err mp_init_l ( mp_int * a , long b ) MP_WUR` |
-| [`number\bigint\mp_init_ll`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L343) | `MP_DEPRECATED ( mp_init_i64 ) mp_err mp_init_ll ( mp_int * a , long long b ) MP_WUR` |
-| [`number\bigint\mp_init_multi`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L274) | `mp_err mp_init_multi ( mp_int * mp , ... ) MP_NULL_TERMINATED MP_WUR` |
-| [`number\bigint\mp_init_set`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L352) | `mp_err mp_init_set ( mp_int * a , mp_digit b ) MP_WUR` |
-| [`number\bigint\mp_init_set_int`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L361) | `MP_DEPRECATED ( mp_init_ul ) mp_err mp_init_set_int ( mp_int * a , unsigned long b ) MP_WUR` |
-| [`number\bigint\mp_init_size`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L289) | `mp_err mp_init_size ( mp_int * a , int size ) MP_WUR` |
-| [`number\bigint\mp_init_u32`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L312) | `mp_err mp_init_u32 ( mp_int * a , uint32_t b ) MP_WUR` |
-| [`number\bigint\mp_init_u64`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L322) | `mp_err mp_init_u64 ( mp_int * a , uint64_t b ) MP_WUR` |
-| [`number\bigint\mp_init_ul`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L338) | `mp_err mp_init_ul ( mp_int * a , unsigned long b ) MP_WUR` |
-| [`number\bigint\mp_init_ull`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L348) | `MP_DEPRECATED ( mp_init_u64 ) mp_err mp_init_ull ( mp_int * a , unsigned long long b ) MP_WUR` |
-| [`number\bigint\mp_invmod`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L542) | `mp_err mp_invmod ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR` |
-| [`number\bigint\mp_is_square`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L579) | `mp_err mp_is_square ( const mp_int * arg , mp_bool * ret ) MP_WUR` |
-| [`number\bigint\mp_iseven`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L293) | `mp_bool mp_iseven ( const mp_int * a ) MP_WUR` |
-| [`number\bigint\mp_isodd`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L294) | `mp_bool mp_isodd ( const mp_int * a ) MP_WUR` |
-| [`number\bigint\mp_jacobi`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L582) | `MP_DEPRECATED ( mp_kronecker ) mp_err mp_jacobi ( const mp_int * a , const mp_int * n , int * c ) MP_WUR` |
-| [`number\bigint\mp_kronecker`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L585) | `mp_err mp_kronecker ( const mp_int * a , const mp_int * p , int * c ) MP_WUR` |
-| [`number\bigint\mp_lcm`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L551) | `mp_err mp_lcm ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR` |
-| [`number\bigint\mp_log_n`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L554) | `mp_err mp_log_n ( const mp_int * a , int base , int * c ) MP_WUR` |
-| [`number\bigint\mp_log_u32`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L555) | `MP_DEPRECATED ( mp_log_n ) mp_err mp_log_u32 ( const mp_int * a , uint32_t base , uint32_t * c ) MP_WUR` |
-| [`number\bigint\mp_lshd`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L397) | `mp_err mp_lshd ( mp_int * a , int b ) MP_WUR` |
-| [`number\bigint\mp_mod`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L499) | `mp_err mp_mod ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR` |
-| [`number\bigint\mp_mod_2d`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L415) | `mp_err mp_mod_2d ( const mp_int * a , int b , mp_int * c ) MP_WUR` |
-| [`number\bigint\mp_mod_d`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L525) | `mp_err mp_mod_d ( const mp_int * a , mp_digit b , mp_digit * c ) MP_WUR` |
-| [`number\bigint\mp_montgomery_calc_normalization`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L603) | `mp_err mp_montgomery_calc_normalization ( mp_int * a , const mp_int * b ) MP_WUR` |
-| [`number\bigint\mp_montgomery_reduce`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L606) | `mp_err mp_montgomery_reduce ( mp_int * x , const mp_int * n , mp_digit rho ) MP_WUR` |
-| [`number\bigint\mp_montgomery_setup`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L598) | `mp_err mp_montgomery_setup ( const mp_int * n , mp_digit * rho ) MP_WUR` |
-| [`number\bigint\mp_mul`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L490) | `mp_err mp_mul ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR` |
-| [`number\bigint\mp_mul_2`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L412) | `mp_err mp_mul_2 ( const mp_int * a , mp_int * b ) MP_WUR` |
-| [`number\bigint\mp_mul_2d`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L409) | `mp_err mp_mul_2d ( const mp_int * a , int b , mp_int * c ) MP_WUR` |
-| [`number\bigint\mp_mul_d`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L519) | `mp_err mp_mul_d ( const mp_int * a , mp_digit b , mp_int * c ) MP_WUR` |
-| [`number\bigint\mp_mulmod`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L536) | `mp_err mp_mulmod ( const mp_int * a , const mp_int * b , const mp_int * c , mp_int * d ) MP_WUR` |
-| [`number\bigint\mp_n_root`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L569) | `MP_DEPRECATED ( mp_root_n ) mp_err mp_n_root ( const mp_int * a , mp_digit b , mp_int * c ) MP_WUR` |
-| [`number\bigint\mp_n_root_ex`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L570) | `MP_DEPRECATED ( mp_root_n ) mp_err mp_n_root_ex ( const mp_int * a , mp_digit b , mp_int * c , int fast ) MP_WUR` |
-| [`number\bigint\mp_neg`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L472) | `mp_err mp_neg ( const mp_int * a , mp_int * b ) MP_WUR` |
-| [`number\bigint\mp_or`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L456) | `mp_err mp_or ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR` |
-| [`number\bigint\mp_pack`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L388) | `mp_err mp_pack ( void * rop , size_t maxcount , size_t * written , mp_order order , size_t size , mp_endian endian , size_t nails , const mp_int * op ) MP_WUR` |
-| [`number\bigint\mp_pack_count`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L387) | `size_t mp_pack_count ( const mp_int * a , size_t nails , size_t size ) MP_WUR` |
-| [`number\bigint\mp_prime_fermat`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L657) | `mp_err mp_prime_fermat ( const mp_int * a , const mp_int * b , mp_bool * result ) MP_WUR` |
-| [`number\bigint\mp_prime_frobenius_underwood`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L677) | `mp_err mp_prime_frobenius_underwood ( const mp_int * N , mp_bool * result ) MP_WUR` |
-| [`number\bigint\mp_prime_is_divisible`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L652) | `MP_DEPRECATED ( mp_prime_is_prime ) mp_err mp_prime_is_divisible ( const mp_int * a , mp_bool * result ) MP_WUR` |
-| [`number\bigint\mp_prime_is_prime`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L693) | `mp_err mp_prime_is_prime ( const mp_int * a , int t , mp_bool * result ) MP_WUR` |
-| [`number\bigint\mp_prime_miller_rabin`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L662) | `mp_err mp_prime_miller_rabin ( const mp_int * a , const mp_int * b , mp_bool * result ) MP_WUR` |
-| [`number\bigint\mp_prime_next_prime`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L700) | `mp_err mp_prime_next_prime ( mp_int * a , int t , int bbs_style ) MP_WUR` |
-| [`number\bigint\mp_prime_rabin_miller_trials`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L667) | `int mp_prime_rabin_miller_trials ( int size ) MP_WUR` |
-| [`number\bigint\mp_prime_rand`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L728) | `mp_err mp_prime_rand ( mp_int * a , int t , int size , int flags ) MP_WUR` |
-| [`number\bigint\mp_prime_random_ex`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L726) | `MP_DEPRECATED ( mp_prime_rand ) mp_err mp_prime_random_ex ( mp_int * a , int t , int size , int flags , private_mp_prime_callback cb , void * dat ) MP_WUR` |
-| [`number\bigint\mp_prime_strong_lucas_selfridge`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L672) | `mp_err mp_prime_strong_lucas_selfridge ( const mp_int * a , mp_bool * result ) MP_WUR` |
-| [`number\bigint\mp_radix_size`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L756) | `mp_err mp_radix_size ( const mp_int * a , int radix , int * size ) MP_WUR` |
-| [`number\bigint\mp_rand`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L426) | `mp_err mp_rand ( mp_int * a , int digits ) MP_WUR` |
-| [`number\bigint\mp_rand_digit`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L428) | `MP_DEPRECATED ( mp_rand ) mp_err mp_rand_digit ( mp_digit * r ) MP_WUR` |
-| [`number\bigint\mp_rand_source`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L430) | `void mp_rand_source ( mp_err ( * source ) ( void * out , size_t size ) )` |
-| [`number\bigint\mp_read_radix`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L752) | `mp_err mp_read_radix ( mp_int * a , const char * str , int radix ) MP_WUR` |
-| [`number\bigint\mp_read_signed_bin`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L740) | `MP_DEPRECATED ( mp_from_sbin ) mp_err mp_read_signed_bin ( mp_int * a , const unsigned char * b , int c ) MP_WUR` |
-| [`number\bigint\mp_read_unsigned_bin`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L735) | `MP_DEPRECATED ( mp_from_ubin ) mp_err mp_read_unsigned_bin ( mp_int * a , const unsigned char * b , int c ) MP_WUR` |
-| [`number\bigint\mp_reduce`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L595) | `mp_err mp_reduce ( mp_int * x , const mp_int * m , const mp_int * mu ) MP_WUR` |
-| [`number\bigint\mp_reduce_2k`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L624) | `mp_err mp_reduce_2k ( mp_int * a , const mp_int * n , mp_digit d ) MP_WUR` |
-| [`number\bigint\mp_reduce_2k_l`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L633) | `mp_err mp_reduce_2k_l ( mp_int * a , const mp_int * n , const mp_int * d ) MP_WUR` |
-| [`number\bigint\mp_reduce_2k_setup`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L621) | `mp_err mp_reduce_2k_setup ( const mp_int * a , mp_digit * d ) MP_WUR` |
-| [`number\bigint\mp_reduce_2k_setup_l`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L630) | `mp_err mp_reduce_2k_setup_l ( const mp_int * a , mp_int * d ) MP_WUR` |
-| [`number\bigint\mp_reduce_is_2k`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L618) | `mp_bool mp_reduce_is_2k ( const mp_int * a ) MP_WUR` |
-| [`number\bigint\mp_reduce_is_2k_l`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L627) | `mp_bool mp_reduce_is_2k_l ( const mp_int * a ) MP_WUR` |
-| [`number\bigint\mp_reduce_setup`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L588) | `mp_err mp_reduce_setup ( mp_int * a , const mp_int * b ) MP_WUR` |
-| [`number\bigint\mp_root_n`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L567) | `mp_err mp_root_n ( const mp_int * a , int b , mp_int * c ) MP_WUR` |
-| [`number\bigint\mp_root_u32`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L568) | `MP_DEPRECATED ( mp_root_n ) mp_err mp_root_u32 ( const mp_int * a , uint32_t b , mp_int * c ) MP_WUR` |
-| [`number\bigint\mp_rshd`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L394) | `void mp_rshd ( mp_int * a , int b )` |
-| [`number\bigint\mp_sbin_size`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L748) | `size_t mp_sbin_size ( const mp_int * a ) MP_WUR` |
-| [`number\bigint\mp_set`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L351) | `void mp_set ( mp_int * a , mp_digit b )` |
-| [`number\bigint\mp_set_double`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L302) | `mp_err mp_set_double ( mp_int * a , double b ) MP_WUR` |
-| [`number\bigint\mp_set_i32`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L306) | `void mp_set_i32 ( mp_int * a , int32_t b )` |
-| [`number\bigint\mp_set_i64`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L316) | `void mp_set_i64 ( mp_int * a , int64_t b )` |
-| [`number\bigint\mp_set_int`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L358) | `MP_DEPRECATED ( mp_set_ul ) mp_err mp_set_int ( mp_int * a , unsigned long b )` |
-| [`number\bigint\mp_set_l`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L332) | `void mp_set_l ( mp_int * a , long b )` |
-| [`number\bigint\mp_set_ll`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L342) | `MP_DEPRECATED ( mp_set_i64 ) void mp_set_ll ( mp_int * a , long long b )` |
-| [`number\bigint\mp_set_long`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L359) | `MP_DEPRECATED ( mp_set_ul ) mp_err mp_set_long ( mp_int * a , unsigned long b )` |
-| [`number\bigint\mp_set_long_long`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L360) | `MP_DEPRECATED ( mp_set_ull ) mp_err mp_set_long_long ( mp_int * a , unsigned long long b )` |
-| [`number\bigint\mp_set_u32`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L311) | `void mp_set_u32 ( mp_int * a , uint32_t b )` |
-| [`number\bigint\mp_set_u64`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L321) | `void mp_set_u64 ( mp_int * a , uint64_t b )` |
-| [`number\bigint\mp_set_ul`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L337) | `void mp_set_ul ( mp_int * a , unsigned long b )` |
-| [`number\bigint\mp_set_ull`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L347) | `MP_DEPRECATED ( mp_set_u64 ) void mp_set_ull ( mp_int * a , unsigned long long b )` |
-| [`number\bigint\mp_shrink`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L283) | `mp_err mp_shrink ( mp_int * a ) MP_WUR` |
-| [`number\bigint\mp_signed_bin_size`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L739) | `MP_DEPRECATED ( mp_sbin_size ) int mp_signed_bin_size ( const mp_int * a ) MP_WUR` |
-| [`number\bigint\mp_signed_rsh`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L467) | `mp_err mp_signed_rsh ( const mp_int * a , int b , mp_int * c ) MP_WUR` |
-| [`number\bigint\mp_sqr`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L493) | `mp_err mp_sqr ( const mp_int * a , mp_int * b ) MP_WUR` |
-| [`number\bigint\mp_sqrmod`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L539) | `mp_err mp_sqrmod ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR` |
-| [`number\bigint\mp_sqrt`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L573) | `mp_err mp_sqrt ( const mp_int * arg , mp_int * ret ) MP_WUR` |
-| [`number\bigint\mp_sqrtmod_prime`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L576) | `mp_err mp_sqrtmod_prime ( const mp_int * n , const mp_int * prime , mp_int * ret ) MP_WUR` |
-| [`number\bigint\mp_sub`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L487) | `mp_err mp_sub ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR` |
-| [`number\bigint\mp_sub_d`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L516) | `mp_err mp_sub_d ( const mp_int * a , mp_digit b , mp_int * c ) MP_WUR` |
-| [`number\bigint\mp_submod`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L533) | `mp_err mp_submod ( const mp_int * a , const mp_int * b , const mp_int * c , mp_int * d ) MP_WUR` |
-| [`number\bigint\mp_tc_and`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L459) | `MP_DEPRECATED ( mp_and ) mp_err mp_tc_and ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR` |
-| [`number\bigint\mp_tc_div_2d`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L466) | `MP_DEPRECATED ( mp_signed_rsh ) mp_err mp_tc_div_2d ( const mp_int * a , int b , mp_int * c ) MP_WUR` |
-| [`number\bigint\mp_tc_or`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L455) | `MP_DEPRECATED ( mp_or ) mp_err mp_tc_or ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR` |
-| [`number\bigint\mp_tc_xor`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L451) | `MP_DEPRECATED ( mp_xor ) mp_err mp_tc_xor ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR` |
-| [`number\bigint\mp_to_radix`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L755) | `mp_err mp_to_radix ( const mp_int * a , char * str , size_t maxlen , size_t * written , int radix ) MP_WUR` |
-| [`number\bigint\mp_to_sbin`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L750) | `mp_err mp_to_sbin ( const mp_int * a , unsigned char * buf , size_t maxlen , size_t * written ) MP_WUR` |
-| [`number\bigint\mp_to_signed_bin`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L741) | `MP_DEPRECATED ( mp_to_sbin ) mp_err mp_to_signed_bin ( const mp_int * a , unsigned char * b ) MP_WUR` |
-| [`number\bigint\mp_to_signed_bin_n`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L742) | `MP_DEPRECATED ( mp_to_sbin ) mp_err mp_to_signed_bin_n ( const mp_int * a , unsigned char * b , unsigned long * outlen ) MP_WUR` |
-| [`number\bigint\mp_to_ubin`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L746) | `mp_err mp_to_ubin ( const mp_int * a , unsigned char * buf , size_t maxlen , size_t * written ) MP_WUR` |
-| [`number\bigint\mp_to_unsigned_bin`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L736) | `MP_DEPRECATED ( mp_to_ubin ) mp_err mp_to_unsigned_bin ( const mp_int * a , unsigned char * b ) MP_WUR` |
-| [`number\bigint\mp_to_unsigned_bin_n`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L737) | `MP_DEPRECATED ( mp_to_ubin ) mp_err mp_to_unsigned_bin_n ( const mp_int * a , unsigned char * b , unsigned long * outlen ) MP_WUR` |
-| [`number\bigint\mp_toradix`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L753) | `MP_DEPRECATED ( mp_to_radix ) mp_err mp_toradix ( const mp_int * a , char * str , int radix ) MP_WUR` |
-| [`number\bigint\mp_toradix_n`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L754) | `MP_DEPRECATED ( mp_to_radix ) mp_err mp_toradix_n ( const mp_int * a , char * str , int radix , int maxlen ) MP_WUR` |
-| [`number\bigint\mp_ubin_size`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L744) | `size_t mp_ubin_size ( const mp_int * a ) MP_WUR` |
-| [`number\bigint\mp_unpack`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L383) | `mp_err mp_unpack ( mp_int * rop , size_t count , mp_order order , size_t size , mp_endian endian , size_t nails , const void * op ) MP_WUR` |
-| [`number\bigint\mp_unsigned_bin_size`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L734) | `MP_DEPRECATED ( mp_ubin_size ) int mp_unsigned_bin_size ( const mp_int * a ) MP_WUR` |
-| [`number\bigint\mp_xor`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L452) | `mp_err mp_xor ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR` |
-| [`number\bigint\mp_zero`](../../third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L298) | `void mp_zero ( mp_int * a )` |
-
-<a id="library-numeric-extra-imath"></a>
-## imath
-
-Целая и рациональная арифметика произвольной точности с явной C-инициализацией и освобождением.
-
-[Справка библиотеки](../../docs/core_catalog/bindings/numeric_extra_imath.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/numeric_extra_imath.lm3) · [Каталог операций](../../docs/core_catalog/catalog/numeric_extra_imath.lmx)
-
-### Пример
+<a id="example-capi_c005a5e48cc4df6e"></a>
+### Пример: `number\bigint\mp_int_compare_zero`
 
 Сравнение инициализированного целого произвольной точности со значением 42 с нулём.
 
@@ -233,146 +157,237 @@ Examples:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `arg_z` | An initialized mp\_int whose numeric value is +42, for example from successful mp\_int\_init\_value. |
+| `arg_z` | Инициализированный `mp_int` с числовым значением `+42`, например после успешного `mp_int_init_value`. |
 
 Условия примера:
 
-- The fixture owns the initialized mpz\_t and clears it after the borrowed comparison; an mp\_int is not a raw machine integer.
+- Пример владеет инициализированным `mpz_t` и очищает его после сравнения с заимствованием. `mp_int` не является простым машинным целым.
 
 В проверке примера ожидается: `1`.
 
-[Пример, проверка результата и источники](../../docs/core_catalog/bindings/numeric_extra_imath.help.lmx)
+[Пример и проверка результата](../../docs/core_catalog/bindings/numeric_extra_imath.help.lmx)
 
-### Операции
+<a id="purpose-arithmetic"></a>
+## Арифметика
 
-В первом столбце указан путь из каталога; сигнатура описывает интерфейс C.
+- [`number\bigint\mp_abs`](../../docs/core_catalog/catalog/base_libtommath.lmx#L65)
+- [`number\bigint\mp_add`](../../docs/core_catalog/catalog/base_libtommath.lmx#L66)
+- [`number\bigint\mp_add_d`](../../docs/core_catalog/catalog/base_libtommath.lmx#L67)
+- [`number\bigint\mp_addmod`](../../docs/core_catalog/catalog/base_libtommath.lmx#L68)
+- [`number\bigint\mp_decr`](../../docs/core_catalog/catalog/base_libtommath.lmx#L80)
+- [`number\bigint\mp_div`](../../docs/core_catalog/catalog/base_libtommath.lmx#L81)
+- [`number\bigint\mp_div_2`](../../docs/core_catalog/catalog/base_libtommath.lmx#L82)
+- [`number\bigint\mp_div_2d`](../../docs/core_catalog/catalog/base_libtommath.lmx#L83)
+- [`number\bigint\mp_div_3`](../../docs/core_catalog/catalog/base_libtommath.lmx#L84)
+- [`number\bigint\mp_div_d`](../../docs/core_catalog/catalog/base_libtommath.lmx#L85)
+- [`number\bigint\mp_incr`](../../docs/core_catalog/catalog/base_libtommath.lmx#L122)
+- [`number\bigint\mp_int_abs`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L52) — Записать в `c` модуль `a`.
+- [`number\bigint\mp_int_add`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L53) — Записать в `c` сумму `a` и `b`.
+- [`number\bigint\mp_int_add_value`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L54) — Записать в `c` сумму `a` и `value`.
+- [`number\bigint\mp_int_div`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L66) — Записать в `q` и `r` частное и остаток от `a / b`, так что `a == b*q + r` и `0 <= \|r\| < \|b\|`.
+- [`number\bigint\mp_int_div_pow2`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L67) — Записать в `q` и `r` частное и остаток от `a / 2^p2`.
+- [`number\bigint\mp_int_div_value`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L68) — Записать в `q` и `*r` частное и остаток от `a / value`.
+- [`number\bigint\mp_int_mod`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L90) — Записать в `c` остаток от `a / m`.
+- [`number\bigint\mp_int_mod_value`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L91) — Записать в `*r` остаток от `a / value`.
+- [`number\bigint\mp_int_mul`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L92) — Записать в `c` произведение `a` и `b`.
+- [`number\bigint\mp_int_mul_pow2`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L93) — Записать в `c` произведение `a` и `2^p2`.
+- [`number\bigint\mp_int_mul_value`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L94) — Записать в `c` произведение `a` и `value`.
+- [`number\bigint\mp_int_multiply_threshold`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L95)
+- [`number\bigint\mp_int_neg`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L96) — Записать в `c` значение `a` с противоположным знаком.
+- [`number\bigint\mp_int_sqr`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L105) — Записать в `c` квадрат `a`.
+- [`number\bigint\mp_int_sub`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L108) — Записать в `c` разность `a` и `b`.
+- [`number\bigint\mp_int_sub_value`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L109) — Записать в `c` разность `a` и `value`.
+- [`number\bigint\mp_int_zero`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L117) — Установить `z` в ноль.
+- [`number\bigint\mp_mod`](../../docs/core_catalog/catalog/base_libtommath.lmx#L150)
+- [`number\bigint\mp_mod_2d`](../../docs/core_catalog/catalog/base_libtommath.lmx#L151)
+- [`number\bigint\mp_mod_d`](../../docs/core_catalog/catalog/base_libtommath.lmx#L152)
+- [`number\bigint\mp_mul`](../../docs/core_catalog/catalog/base_libtommath.lmx#L156)
+- [`number\bigint\mp_mul_2`](../../docs/core_catalog/catalog/base_libtommath.lmx#L157)
+- [`number\bigint\mp_mul_2d`](../../docs/core_catalog/catalog/base_libtommath.lmx#L158)
+- [`number\bigint\mp_mul_d`](../../docs/core_catalog/catalog/base_libtommath.lmx#L159)
+- [`number\bigint\mp_mulmod`](../../docs/core_catalog/catalog/base_libtommath.lmx#L160)
+- [`number\bigint\mp_neg`](../../docs/core_catalog/catalog/base_libtommath.lmx#L163)
+- [`number\bigint\mp_rat_abs`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L118) — Записать в `c` модуль `a`.
+- [`number\bigint\mp_rat_add`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L119) — Записать в `c` сумму `a` и `b`.
+- [`number\bigint\mp_rat_add_int`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L120) — Записать в `c` сумму `a` и целого `b`.
+- [`number\bigint\mp_rat_div`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L132) — Записать в `c` отношение `a / b`, если оно определено.
+- [`number\bigint\mp_rat_div_int`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L133) — Записать в `c` отношение `a / b`, если оно определено.
+- [`number\bigint\mp_rat_mul`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L140) — Записать в `c` произведение `a` и `b`.
+- [`number\bigint\mp_rat_mul_int`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L141) — Записать в `c` произведение `a` и целого `b`.
+- [`number\bigint\mp_rat_neg`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L142) — Записать в `c` модуль `a`.
+- [`number\bigint\mp_rat_recip`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L150) — Записать в `c` величину, обратную `a`, если она определена.
+- [`number\bigint\mp_rat_sub`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L157) — Записать в `c` разность `a` и `b`.
+- [`number\bigint\mp_rat_sub_int`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L158) — Записать в `c` разность `a` и целого `b`.
+- [`number\bigint\mp_rat_zero`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L162) — Установить `r` в ноль.
+- [`number\bigint\mp_sqr`](../../docs/core_catalog/catalog/base_libtommath.lmx#L216)
+- [`number\bigint\mp_sub`](../../docs/core_catalog/catalog/base_libtommath.lmx#L220)
+- [`number\bigint\mp_sub_d`](../../docs/core_catalog/catalog/base_libtommath.lmx#L221)
+- [`number\bigint\mp_submod`](../../docs/core_catalog/catalog/base_libtommath.lmx#L222)
+- [`number\bigint\mp_tc_div_2d`](../../docs/core_catalog/catalog/base_libtommath.lmx#L224)
+- [`number\bigint\mp_zero`](../../docs/core_catalog/catalog/base_libtommath.lmx#L250)
 
-#### `imath/imath.h`
+<a id="purpose-bits"></a>
+## Битовые операции и сдвиги
 
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`number\bigint\MP_ALLOC`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L67) | `static inline mp_size MP_ALLOC ( mp_int Z )` |
-| [`number\bigint\MP_DIGITS`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L66) | `static inline mp_digit * MP_DIGITS ( mp_int Z )` |
-| [`number\bigint\MP_SIGN`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L69) | `static inline mp_sign MP_SIGN ( mp_int Z )` |
-| [`number\bigint\MP_USED`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L68) | `static inline mp_size MP_USED ( mp_int Z )` |
-| [`number\bigint\mp_error_string`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L417) | `const char * mp_error_string ( mp_result res )` |
-| [`number\bigint\mp_int_abs`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L160) | Sets \`c\` to the absolute value of \`a\`. `mp_result mp_int_abs ( mp_int a , mp_int c )` |
-| [`number\bigint\mp_int_add`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L166) | Sets \`c\` to the sum of \`a\` and \`b\`. `mp_result mp_int_add ( mp_int a , mp_int b , mp_int c )` |
-| [`number\bigint\mp_int_add_value`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L169) | Sets \`c\` to the sum of \`a\` and \`value\`. `mp_result mp_int_add_value ( mp_int a , mp_small value , mp_int c )` |
-| [`number\bigint\mp_int_alloc`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L119) | Allocates a fresh zero-valued \`mpz\_t\` on the heap, returning NULL in case of error. `mp_int mp_int_alloc ( void )` |
-| [`number\bigint\mp_int_binary_len`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L392) | `mp_size mp_int_binary_len ( mp_int z )` |
-| [`number\bigint\mp_int_clear`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L143) | Releases the storage used by \`z\`. `void mp_int_clear ( mp_int z )` |
-| [`number\bigint\mp_int_compare`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L233) | `int mp_int_compare ( mp_int a , mp_int b )` |
-| [`number\bigint\mp_int_compare_unsigned`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L237) | `int mp_int_compare_unsigned ( mp_int a , mp_int b )` |
-| [`number\bigint\mp_int_compare_uvalue`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L246) | `int mp_int_compare_uvalue ( mp_int z , mp_usmall uv )` |
-| [`number\bigint\mp_int_compare_value`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L243) | `int mp_int_compare_value ( mp_int z , mp_small v )` |
-| [`number\bigint\mp_int_compare_zero`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L240) | `int mp_int_compare_zero ( mp_int z )` |
-| [`number\bigint\mp_int_copy`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L151) | Replaces the value of \`c\` with a copy of the value of \`a\`. `mp_result mp_int_copy ( mp_int a , mp_int c )` |
-| [`number\bigint\mp_int_count_bits`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L369) | `mp_size mp_int_count_bits ( mp_int z )` |
-| [`number\bigint\mp_int_default_precision`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L94) | Sets the default number of digits allocated to an \`mp\_int\` constructed by \`mp\_int\_init\_size()\` with \`prec == 0\`. `void mp_int_default_precision ( mp_size ndigits )` |
-| [`number\bigint\mp_int_div`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L195) | Sets \`q\` and \`r\` to the quotient and remainder of \`a / b\`, so that the equation \`a == b\*q + r\` is satisfied and \`0 <= \|r\| < \|b\|\`. `mp_result mp_int_div ( mp_int a , mp_int b , mp_int q , mp_int r )` |
-| [`number\bigint\mp_int_div_pow2`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L206) | Sets \`q\` and \`r\` to the quotient and remainder of \`a / 2^p2\`. `mp_result mp_int_div_pow2 ( mp_int a , mp_small p2 , mp_int q , mp_int r )` |
-| [`number\bigint\mp_int_div_value`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L200) | Sets \`q\` and \`\*r\` to the quotient and remainder of \`a / value\`. `mp_result mp_int_div_value ( mp_int a , mp_small value , mp_int q , mp_small * r )` |
-| [`number\bigint\mp_int_divisible_value`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L249) | Reports whether \`a\` is divisible by \`v\`. `bool mp_int_divisible_value ( mp_int a , mp_small v )` |
-| [`number\bigint\mp_int_egcd`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L296) | Sets \`c\` to the greatest common divisor of \`a\` and \`b\`, and sets \`x\` and \`y\` to values satisfying Bezout's identity \`gcd(a, b) = ax + by\`. `mp_result mp_int_egcd ( mp_int a , mp_int b , mp_int c , mp_int x , mp_int y )` |
-| [`number\bigint\mp_int_expt`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L215) | Sets \`c\` to the value of \`a\` raised to the \`b\` power. `mp_result mp_int_expt ( mp_int a , mp_small b , mp_int c )` |
-| [`number\bigint\mp_int_expt_full`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L223) | Sets \`c\` to the value of \`a\` raised to the \`b\` power. `mp_result mp_int_expt_full ( mp_int a , mp_int b , mp_int c )` |
-| [`number\bigint\mp_int_expt_value`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L219) | Sets \`c\` to the value of \`a\` raised to the \`b\` power. `mp_result mp_int_expt_value ( mp_small a , mp_small b , mp_int c )` |
-| [`number\bigint\mp_int_exptmod`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L257) | Sets \`c\` to the value of \`a\` raised to the \`b\` power, reduced modulo \`m\`. `mp_result mp_int_exptmod ( mp_int a , mp_int b , mp_int m , mp_int c )` |
-| [`number\bigint\mp_int_exptmod_bvalue`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L265) | Sets \`c\` to the value of \`value\` raised to the \`b\` power, modulo \`m\`. `mp_result mp_int_exptmod_bvalue ( mp_small value , mp_int b , mp_int m , mp_int c )` |
-| [`number\bigint\mp_int_exptmod_evalue`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L261) | Sets \`c\` to the value of \`a\` raised to the \`value\` power, modulo \`m\`. `mp_result mp_int_exptmod_evalue ( mp_int a , mp_small value , mp_int m , mp_int c )` |
-| [`number\bigint\mp_int_exptmod_known`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L272) | Sets \`c\` to the value of \`a\` raised to the \`b\` power, reduced modulo \`m\`, given a precomputed reduction constant \`mu\` defined for Barrett's modular reduction algorithm. `mp_result mp_int_exptmod_known ( mp_int a , mp_int b , mp_int m , mp_int mu , mp_int c )` |
-| [`number\bigint\mp_int_free`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L147) | Releases the storage used by \`z\` and also \`z\` itself. `void mp_int_free ( mp_int z )` |
-| [`number\bigint\mp_int_gcd`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L289) | Sets \`c\` to the greatest common divisor of \`a\` and \`b\`. `mp_result mp_int_gcd ( mp_int a , mp_int b , mp_int c )` |
-| [`number\bigint\mp_int_init`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L115) | Initializes \`z\` with 1-digit precision and sets it to zero. `mp_result mp_int_init ( mp_int z )` |
-| [`number\bigint\mp_int_init_copy`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L128) | Initializes \`z\` to be a copy of an already-initialized value in \`old\`. `mp_result mp_int_init_copy ( mp_int z , mp_int old )` |
-| [`number\bigint\mp_int_init_size`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L124) | Initializes \`z\` with at least \`prec\` digits of storage, and sets it to zero. `mp_result mp_int_init_size ( mp_int z , mp_size prec )` |
-| [`number\bigint\mp_int_init_uvalue`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L134) | Initializes \`z\` to the specified unsigned \`value\` at default precision. `mp_result mp_int_init_uvalue ( mp_int z , mp_usmall uvalue )` |
-| [`number\bigint\mp_int_init_value`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L131) | Initializes \`z\` to the specified signed \`value\` at default precision. `mp_result mp_int_init_value ( mp_int z , mp_small value )` |
-| [`number\bigint\mp_int_invmod`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L283) | Sets \`c\` to the multiplicative inverse of \`a\` modulo \`m\`, if it exists. `mp_result mp_int_invmod ( mp_int a , mp_int m , mp_int c )` |
-| [`number\bigint\mp_int_is_even`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L111) | Reports whether \`z\` is even, having remainder 0 when divided by 2. `static inline bool mp_int_is_even ( mp_int z )` |
-| [`number\bigint\mp_int_is_odd`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L108) | Reports whether \`z\` is odd, having remainder 1 when divided by 2. `static inline bool mp_int_is_odd ( mp_int z )` |
-| [`number\bigint\mp_int_is_pow2`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L253) | `int mp_int_is_pow2 ( mp_int z )` |
-| [`number\bigint\mp_int_lcm`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L302) | Sets \`c\` to the least common multiple of \`a\` and \`b\`. `mp_result mp_int_lcm ( mp_int a , mp_int b , mp_int c )` |
-| [`number\bigint\mp_int_mod`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L211) | Sets \`c\` to the remainder of \`a / m\`. `mp_result mp_int_mod ( mp_int a , mp_int m , mp_int c )` |
-| [`number\bigint\mp_int_mod_value`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L228) | Sets \`\*r\` to the remainder of \`a / value\`. `static inline mp_result mp_int_mod_value ( mp_int a , mp_small value , mp_small * r )` |
-| [`number\bigint\mp_int_mul`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L178) | Sets \`c\` to the product of \`a\` and \`b\`. `mp_result mp_int_mul ( mp_int a , mp_int b , mp_int c )` |
-| [`number\bigint\mp_int_mul_pow2`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L184) | Sets \`c\` to the product of \`a\` and \`2^p2\`. `mp_result mp_int_mul_pow2 ( mp_int a , mp_small p2 , mp_int c )` |
-| [`number\bigint\mp_int_mul_value`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L181) | Sets \`c\` to the product of \`a\` and \`value\`. `mp_result mp_int_mul_value ( mp_int a , mp_small value , mp_int c )` |
-| [`number\bigint\mp_int_multiply_threshold`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L99) | `void mp_int_multiply_threshold ( mp_size ndigits )` |
-| [`number\bigint\mp_int_neg`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L163) | Sets \`c\` to the additive inverse (negation) of \`a\`. `mp_result mp_int_neg ( mp_int a , mp_int c )` |
-| [`number\bigint\mp_int_read_binary`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L389) | Reads a 2's complement binary value from \`buf\` into \`z\`, where \`len\` is the length of the buffer. `mp_result mp_int_read_binary ( mp_int z , unsigned char * buf , int len )` |
-| [`number\bigint\mp_int_read_cstring`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L366) | Reads a string of ASCII digits in the specified \`radix\` from the zero terminated \`str\` provided into \`z\`. `mp_result mp_int_read_cstring ( mp_int z , mp_size radix , const char * str , char * * end )` |
-| [`number\bigint\mp_int_read_string`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L348) | Reads a string of ASCII digits in the specified \`radix\` from the zero terminated \`str\` provided into \`z\`. `mp_result mp_int_read_string ( mp_int z , mp_size radix , const char * str )` |
-| [`number\bigint\mp_int_read_unsigned`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L408) | Reads an unsigned binary value from \`buf\` into \`z\`, where \`len\` is the length of the buffer. `mp_result mp_int_read_unsigned ( mp_int z , unsigned char * buf , int len )` |
-| [`number\bigint\mp_int_redux_const`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L276) | Sets \`c\` to the reduction constant for Barrett reduction by modulus \`m\`. `mp_result mp_int_redux_const ( mp_int m , mp_int c )` |
-| [`number\bigint\mp_int_root`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L307) | Sets \`c\` to the greatest integer not less than the \`b\`th root of \`a\`, using Newton's root-finding algorithm. `mp_result mp_int_root ( mp_int a , mp_small b , mp_int c )` |
-| [`number\bigint\mp_int_set_uvalue`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L140) | Sets \`z\` to the value of the specified unsigned \`value\`. `mp_result mp_int_set_uvalue ( mp_int z , mp_usmall uvalue )` |
-| [`number\bigint\mp_int_set_value`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L137) | Sets \`z\` to the value of the specified signed \`value\`. `mp_result mp_int_set_value ( mp_int z , mp_small value )` |
-| [`number\bigint\mp_int_sqr`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L187) | Sets \`c\` to the square of \`a\`. `mp_result mp_int_sqr ( mp_int a , mp_int c )` |
-| [`number\bigint\mp_int_sqrt`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L312) | Sets \`c\` to the greatest integer not less than the square root of \`a\`. `static inline mp_result mp_int_sqrt ( mp_int a , mp_int c )` |
-| [`number\bigint\mp_int_string_len`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L333) | Reports the minimum number of characters required to represent \`z\` as a zero-terminated string in the given \`radix\`. `mp_size mp_int_string_len ( mp_int z , mp_size radix )` |
-| [`number\bigint\mp_int_sub`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L172) | Sets \`c\` to the difference of \`a\` less \`b\`. `mp_result mp_int_sub ( mp_int a , mp_int b , mp_int c )` |
-| [`number\bigint\mp_int_sub_value`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L175) | Sets \`c\` to the difference of \`a\` less \`value\`. `mp_result mp_int_sub_value ( mp_int a , mp_small value , mp_int c )` |
-| [`number\bigint\mp_int_swap`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L154) | Swaps the values and storage between \`a\` and \`c\`. `void mp_int_swap ( mp_int a , mp_int c )` |
-| [`number\bigint\mp_int_to_binary`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L384) | Converts \`z\` to 2's complement binary, writing at most \`limit\` bytes into the given \`buf\`. `mp_result mp_int_to_binary ( mp_int z , unsigned char * buf , int limit )` |
-| [`number\bigint\mp_int_to_int`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L316) | `mp_result mp_int_to_int ( mp_int z , mp_small * out )` |
-| [`number\bigint\mp_int_to_string`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L328) | Converts \`z\` to a zero-terminated string of characters in the specified \`radix\`, writing at most \`limit\` characters to \`str\` including the terminating NUL value. `mp_result mp_int_to_string ( mp_int z , mp_size radix , char * str , int limit )` |
-| [`number\bigint\mp_int_to_uint`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L320) | `mp_result mp_int_to_uint ( mp_int z , mp_usmall * out )` |
-| [`number\bigint\mp_int_to_unsigned`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L403) | Converts the magnitude of \`z\` to unsigned binary, writing at most \`limit\` bytes into the given \`buf\`. `mp_result mp_int_to_unsigned ( mp_int z , unsigned char * buf , int limit )` |
-| [`number\bigint\mp_int_unsigned_len`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L412) | `mp_size mp_int_unsigned_len ( mp_int z )` |
-| [`number\bigint\mp_int_zero`](../../third_party/lmx_c99_compact/vendor/imath/imath.h#L157) | Sets \`z\` to zero. `void mp_int_zero ( mp_int z )` |
+- [`number\bigint\mp_and`](../../docs/core_catalog/catalog/base_libtommath.lmx#L69)
+- [`number\bigint\mp_cnt_lsb`](../../docs/core_catalog/catalog/base_libtommath.lmx#L76)
+- [`number\bigint\mp_complement`](../../docs/core_catalog/catalog/base_libtommath.lmx#L77)
+- [`number\bigint\mp_count_bits`](../../docs/core_catalog/catalog/base_libtommath.lmx#L79)
+- [`number\bigint\mp_int_count_bits`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L64)
+- [`number\bigint\mp_lshd`](../../docs/core_catalog/catalog/base_libtommath.lmx#L148)
+- [`number\bigint\mp_or`](../../docs/core_catalog/catalog/base_libtommath.lmx#L164)
+- [`number\bigint\mp_rshd`](../../docs/core_catalog/catalog/base_libtommath.lmx#L198)
+- [`number\bigint\mp_tc_and`](../../docs/core_catalog/catalog/base_libtommath.lmx#L223)
+- [`number\bigint\mp_tc_or`](../../docs/core_catalog/catalog/base_libtommath.lmx#L225)
+- [`number\bigint\mp_tc_xor`](../../docs/core_catalog/catalog/base_libtommath.lmx#L226)
+- [`number\bigint\mp_xor`](../../docs/core_catalog/catalog/base_libtommath.lmx#L249)
 
-#### `imath/imrat.h`
+<a id="purpose-rounding"></a>
+## Округление и точность
 
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`number\bigint\MP_DENOM_P`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L47) | `static inline mp_int MP_DENOM_P ( mp_rat Q )` |
-| [`number\bigint\MP_NUMER_P`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L44) | `static inline mp_int MP_NUMER_P ( mp_rat Q )` |
-| [`number\bigint\mp_rat_abs`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L129) | Sets \`c\` to the absolute value of \`a\`. `mp_result mp_rat_abs ( mp_rat a , mp_rat c )` |
-| [`number\bigint\mp_rat_add`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L139) | Sets \`c\` to the sum of \`a\` and \`b\`. `mp_result mp_rat_add ( mp_rat a , mp_rat b , mp_rat c )` |
-| [`number\bigint\mp_rat_add_int`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L152) | Sets \`c\` to the sum of \`a\` and integer \`b\`. `mp_result mp_rat_add_int ( mp_rat a , mp_int b , mp_rat c )` |
-| [`number\bigint\mp_rat_alloc`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L63) | Allocates a fresh zero-valued \`mpq\_t\` on the heap, returning NULL in case of error. `mp_rat mp_rat_alloc ( void )` |
-| [`number\bigint\mp_rat_clear`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L99) | Releases the storage used by \`r\`. `void mp_rat_clear ( mp_rat r )` |
-| [`number\bigint\mp_rat_compare`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L178) | `int mp_rat_compare ( mp_rat a , mp_rat b )` |
-| [`number\bigint\mp_rat_compare_unsigned`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L182) | `int mp_rat_compare_unsigned ( mp_rat a , mp_rat b )` |
-| [`number\bigint\mp_rat_compare_value`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L189) | `int mp_rat_compare_value ( mp_rat r , mp_small n , mp_small d )` |
-| [`number\bigint\mp_rat_compare_zero`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L185) | `int mp_rat_compare_zero ( mp_rat r )` |
-| [`number\bigint\mp_rat_copy`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L123) | Sets \`c\` to a copy of the value of \`a\`. `mp_result mp_rat_copy ( mp_rat a , mp_rat c )` |
-| [`number\bigint\mp_rat_decimal_len`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L243) | Reports the length in bytes of the buffer needed to convert \`r\` using the \`mp\_rat\_to\_decimal()\` function with the specified \`radix\` and \`prec\`. `mp_size mp_rat_decimal_len ( mp_rat r , mp_size radix , mp_size prec )` |
-| [`number\bigint\mp_rat_decompose`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L175) | Sets \`ipart\` to the integer part of \`r\` and \`fpart\` to the difference of \`r - ipart\`. `mp_result mp_rat_decompose ( mp_rat r , mp_int ipart , mp_rat fpart )` |
-| [`number\bigint\mp_rat_denom`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L112) | Sets \`z\` to a copy of the denominator of \`r\`. `mp_result mp_rat_denom ( mp_rat r , mp_int z )` |
-| [`number\bigint\mp_rat_denom_ref`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L115) | `mp_int mp_rat_denom_ref ( mp_rat r )` |
-| [`number\bigint\mp_rat_div`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L149) | Sets \`c\` to the ratio \`a / b\` if that ratio is defined. `mp_result mp_rat_div ( mp_rat a , mp_rat b , mp_rat c )` |
-| [`number\bigint\mp_rat_div_int`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L162) | Sets \`c\` to the ratio \`a / b\` if that ratio is defined. `mp_result mp_rat_div_int ( mp_rat a , mp_int b , mp_rat c )` |
-| [`number\bigint\mp_rat_expt`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L166) | Sets \`c\` to the value of \`a\` raised to the \`b\` power. `mp_result mp_rat_expt ( mp_rat a , mp_small b , mp_rat c )` |
-| [`number\bigint\mp_rat_free`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L103) | Releases the storage used by \`r\` and also \`r\` itself. `void mp_rat_free ( mp_rat r )` |
-| [`number\bigint\mp_rat_init`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L59) | Initializes \`r\` with 1-digit precision and sets it to zero. `mp_result mp_rat_init ( mp_rat r )` |
-| [`number\bigint\mp_rat_init_copy`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L80) | Initializes \`r\` to be a copy of an already-initialized value in \`old\`. `mp_result mp_rat_init_copy ( mp_rat r , mp_rat old )` |
-| [`number\bigint\mp_rat_init_size`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L76) | Initializes \`r\` with at least \`n\_prec\` digits of storage for the numerator and \`d\_prec\` digits of storage for the denominator, and value zero. `mp_result mp_rat_init_size ( mp_rat r , mp_size n_prec , mp_size d_prec )` |
-| [`number\bigint\mp_rat_is_integer`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L192) | Reports whether \`r\` is an integer, having canonical denominator 1. `bool mp_rat_is_integer ( mp_rat r )` |
-| [`number\bigint\mp_rat_mul`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L145) | Sets \`c\` to the product of \`a\` and \`b\`. `mp_result mp_rat_mul ( mp_rat a , mp_rat b , mp_rat c )` |
-| [`number\bigint\mp_rat_mul_int`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L158) | Sets \`c\` to the product of \`a\` and integer \`b\`. `mp_result mp_rat_mul_int ( mp_rat a , mp_int b , mp_rat c )` |
-| [`number\bigint\mp_rat_neg`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L132) | Sets \`c\` to the absolute value of \`a\`. `mp_result mp_rat_neg ( mp_rat a , mp_rat c )` |
-| [`number\bigint\mp_rat_numer`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L106) | Sets \`z\` to a copy of the numerator of \`r\`. `mp_result mp_rat_numer ( mp_rat r , mp_int z )` |
-| [`number\bigint\mp_rat_numer_ref`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L109) | `mp_int mp_rat_numer_ref ( mp_rat r )` |
-| [`number\bigint\mp_rat_read_cdecimal`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L282) | Sets \`r\` to the value represented by a zero-terminated string \`str\` in the format \`"z.ffff"\` including a sign flag. `mp_result mp_rat_read_cdecimal ( mp_rat r , mp_size radix , const char * str , char * * end )` |
-| [`number\bigint\mp_rat_read_cstring`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L255) | Sets \`r\` to the value represented by a zero-terminated string \`str\` in the format \`"n/d"\` including a sign flag. `mp_result mp_rat_read_cstring ( mp_rat r , mp_size radix , const char * str , char * * end )` |
-| [`number\bigint\mp_rat_read_decimal`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L275) | Sets \`r\` to the value represented by a zero-terminated string \`str\` in the format \`"z.ffff"\` including a sign flag. `mp_result mp_rat_read_decimal ( mp_rat r , mp_size radix , const char * str )` |
-| [`number\bigint\mp_rat_read_string`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L248) | Sets \`r\` to the value represented by a zero-terminated string \`str\` in the format \`"n/d"\` including a sign flag. `mp_result mp_rat_read_string ( mp_rat r , mp_size radix , const char * str )` |
-| [`number\bigint\mp_rat_read_ustring`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L269) | Sets \`r\` to the value represented by a zero-terminated string \`str\` having one of the following formats, each with an optional leading sign flag: `mp_result mp_rat_read_ustring ( mp_rat r , mp_size radix , const char * str , char * * end )` |
-| [`number\bigint\mp_rat_recip`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L136) | Sets \`c\` to the reciprocal of \`a\` if the reciprocal is defined. `mp_result mp_rat_recip ( mp_rat a , mp_rat c )` |
-| [`number\bigint\mp_rat_reduce`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L69) | Reduces \`r\` in-place to lowest terms and canonical form. `mp_result mp_rat_reduce ( mp_rat r )` |
-| [`number\bigint\mp_rat_set`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L88) | Sets the value of \`r\` to the ratio of signed \`numer\` to signed \`denom\`. `mp_result mp_rat_set ( mp_rat r , mp_int numer , mp_int denom )` |
-| [`number\bigint\mp_rat_set_uvalue`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L96) | Sets the value of \`r\` to the ratio of unsigned \`numer\` to unsigned \`denom\`. `mp_result mp_rat_set_uvalue ( mp_rat r , mp_usmall numer , mp_usmall denom )` |
-| [`number\bigint\mp_rat_set_value`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L92) | Sets the value of \`r\` to the ratio of signed \`numer\` to signed \`denom\`. `mp_result mp_rat_set_value ( mp_rat r , mp_small numer , mp_small denom )` |
-| [`number\bigint\mp_rat_sign`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L118) | Reports the sign of \`r\`. `mp_sign mp_rat_sign ( mp_rat r )` |
-| [`number\bigint\mp_rat_string_len`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L238) | Reports the minimum number of characters required to represent \`r\` as a zero-terminated string in the given \`radix\`. `mp_size mp_rat_string_len ( mp_rat r , mp_size radix )` |
-| [`number\bigint\mp_rat_sub`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L142) | Sets \`c\` to the difference of \`a\` less \`b\`. `mp_result mp_rat_sub ( mp_rat a , mp_rat b , mp_rat c )` |
-| [`number\bigint\mp_rat_sub_int`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L155) | Sets \`c\` to the difference of \`a\` less integer \`b\`. `mp_result mp_rat_sub_int ( mp_rat a , mp_int b , mp_rat c )` |
-| [`number\bigint\mp_rat_to_decimal`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L232) | Converts the value of \`r\` to a string in decimal-point notation with the specified radix, writing no more than \`limit\` bytes of data to the given output buffer. `mp_result mp_rat_to_decimal ( mp_rat r , mp_size radix , mp_size prec , mp_round_mode round , char * str , int limit )` |
-| [`number\bigint\mp_rat_to_ints`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L197) | Reports whether the numerator and denominator of \`r\` can be represented as small signed integers, and if so stores the corresponding values to \`num\` and \`den\`. `mp_result mp_rat_to_ints ( mp_rat r , mp_small * num , mp_small * den )` |
-| [`number\bigint\mp_rat_to_string`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L203) | Converts \`r\` to a zero-terminated string of the format \`"n/d"\` with \`n\` and \`d\` in the specified radix and writing no more than \`limit\` bytes to the given output buffer \`str\`. `mp_result mp_rat_to_string ( mp_rat r , mp_size radix , char * str , int limit )` |
-| [`number\bigint\mp_rat_zero`](../../third_party/lmx_c99_compact/vendor/imath/imrat.h#L126) | Sets \`r\` to zero. `void mp_rat_zero ( mp_rat r )` |
+- [`number\bigint\mp_int_default_precision`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L65) — Задать число разрядов, выделяемых по умолчанию для `mp_int`, создаваемого через `mp_int_init_size()` при `prec == 0`.
+
+<a id="purpose-transcendental"></a>
+## Степени, корни и специальные функции
+
+- [`number\bigint\mp_2expt`](../../docs/core_catalog/catalog/base_libtommath.lmx#L64)
+- [`number\bigint\mp_expt_d`](../../docs/core_catalog/catalog/base_libtommath.lmx#L92)
+- [`number\bigint\mp_expt_d_ex`](../../docs/core_catalog/catalog/base_libtommath.lmx#L93)
+- [`number\bigint\mp_expt_n`](../../docs/core_catalog/catalog/base_libtommath.lmx#L94)
+- [`number\bigint\mp_expt_u32`](../../docs/core_catalog/catalog/base_libtommath.lmx#L95)
+- [`number\bigint\mp_int_expt`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L71) — Записать в `c` значение `a` в степени `b`.
+- [`number\bigint\mp_int_expt_full`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L72) — Записать в `c` значение `a` в степени `b`.
+- [`number\bigint\mp_int_expt_value`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L73) — Записать в `c` значение `a` в степени `b`.
+- [`number\bigint\mp_int_root`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L102) — Вычислить корень степени `b` из `a` методом Ньютона и записать в `c` результат с отсечением дробной части к нулю.
+- [`number\bigint\mp_int_sqrt`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L106) — Записать в `c` целую часть квадратного корня из `a`.
+- [`number\bigint\mp_log_n`](../../docs/core_catalog/catalog/base_libtommath.lmx#L146)
+- [`number\bigint\mp_log_u32`](../../docs/core_catalog/catalog/base_libtommath.lmx#L147)
+- [`number\bigint\mp_n_root`](../../docs/core_catalog/catalog/base_libtommath.lmx#L161)
+- [`number\bigint\mp_n_root_ex`](../../docs/core_catalog/catalog/base_libtommath.lmx#L162)
+- [`number\bigint\mp_rat_expt`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L134) — Записать в `c` значение `a` в степени `b`.
+- [`number\bigint\mp_root_n`](../../docs/core_catalog/catalog/base_libtommath.lmx#L196)
+- [`number\bigint\mp_root_u32`](../../docs/core_catalog/catalog/base_libtommath.lmx#L197)
+- [`number\bigint\mp_sqrt`](../../docs/core_catalog/catalog/base_libtommath.lmx#L218)
+
+<a id="purpose-number-theory"></a>
+## Делимость, простые числа и комбинаторика
+
+- [`number\bigint\mp_dr_is_modulus`](../../docs/core_catalog/catalog/base_libtommath.lmx#L86)
+- [`number\bigint\mp_dr_reduce`](../../docs/core_catalog/catalog/base_libtommath.lmx#L87)
+- [`number\bigint\mp_dr_setup`](../../docs/core_catalog/catalog/base_libtommath.lmx#L88)
+- [`number\bigint\mp_exptmod`](../../docs/core_catalog/catalog/base_libtommath.lmx#L96)
+- [`number\bigint\mp_exteuclid`](../../docs/core_catalog/catalog/base_libtommath.lmx#L97)
+- [`number\bigint\mp_gcd`](../../docs/core_catalog/catalog/base_libtommath.lmx#L102)
+- [`number\bigint\mp_int_divisible_value`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L69) — Проверить, делится ли `a` на `v` без остатка.
+- [`number\bigint\mp_int_egcd`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L70) — Записать в `c` наибольший общий делитель `a` и `b`, а в `x` и `y` — коэффициенты тождества Безу `gcd(a, b) = ax + by`.
+- [`number\bigint\mp_int_exptmod`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L74) — Записать в `c` значение `a` в степени `b` по модулю `m`.
+- [`number\bigint\mp_int_exptmod_bvalue`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L75) — Записать в `c` значение `value` в степени `b` по модулю `m`.
+- [`number\bigint\mp_int_exptmod_evalue`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L76) — Записать в `c` значение `a` в степени `value` по модулю `m`.
+- [`number\bigint\mp_int_exptmod_known`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L77) — Записать в `c` значение `a` в степени `b` по модулю `m`, используя заранее вычисленную константу редукции Барретта `mu`.
+- [`number\bigint\mp_int_gcd`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L79) — Записать в `c` наибольший общий делитель `a` и `b`.
+- [`number\bigint\mp_int_invmod`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L85) — Записать в `c` мультипликативную обратную величину для `a` по модулю `m`, если она существует.
+- [`number\bigint\mp_int_lcm`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L89) — Записать в `c` наименьшее общее кратное `a` и `b`.
+- [`number\bigint\mp_int_redux_const`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L101) — Записать в `c` константу редукции Барретта для модуля `m`.
+- [`number\bigint\mp_invmod`](../../docs/core_catalog/catalog/base_libtommath.lmx#L137)
+- [`number\bigint\mp_jacobi`](../../docs/core_catalog/catalog/base_libtommath.lmx#L143)
+- [`number\bigint\mp_kronecker`](../../docs/core_catalog/catalog/base_libtommath.lmx#L144)
+- [`number\bigint\mp_lcm`](../../docs/core_catalog/catalog/base_libtommath.lmx#L145)
+- [`number\bigint\mp_montgomery_calc_normalization`](../../docs/core_catalog/catalog/base_libtommath.lmx#L153)
+- [`number\bigint\mp_montgomery_reduce`](../../docs/core_catalog/catalog/base_libtommath.lmx#L154)
+- [`number\bigint\mp_montgomery_setup`](../../docs/core_catalog/catalog/base_libtommath.lmx#L155)
+- [`number\bigint\mp_prime_fermat`](../../docs/core_catalog/catalog/base_libtommath.lmx#L167)
+- [`number\bigint\mp_prime_frobenius_underwood`](../../docs/core_catalog/catalog/base_libtommath.lmx#L168)
+- [`number\bigint\mp_prime_is_divisible`](../../docs/core_catalog/catalog/base_libtommath.lmx#L169)
+- [`number\bigint\mp_prime_is_prime`](../../docs/core_catalog/catalog/base_libtommath.lmx#L170)
+- [`number\bigint\mp_prime_miller_rabin`](../../docs/core_catalog/catalog/base_libtommath.lmx#L171)
+- [`number\bigint\mp_prime_next_prime`](../../docs/core_catalog/catalog/base_libtommath.lmx#L172)
+- [`number\bigint\mp_prime_rabin_miller_trials`](../../docs/core_catalog/catalog/base_libtommath.lmx#L173)
+- [`number\bigint\mp_prime_rand`](../../docs/core_catalog/catalog/base_libtommath.lmx#L174)
+- [`number\bigint\mp_prime_random_ex`](../../docs/core_catalog/catalog/base_libtommath.lmx#L176)
+- [`number\bigint\mp_prime_strong_lucas_selfridge`](../../docs/core_catalog/catalog/base_libtommath.lmx#L177)
+- [`number\bigint\mp_rat_reduce`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L151) — Сократить дробь `r` на месте и привести к каноническому виду.
+- [`number\bigint\mp_reduce`](../../docs/core_catalog/catalog/base_libtommath.lmx#L188)
+- [`number\bigint\mp_reduce_2k`](../../docs/core_catalog/catalog/base_libtommath.lmx#L189)
+- [`number\bigint\mp_reduce_2k_l`](../../docs/core_catalog/catalog/base_libtommath.lmx#L190)
+- [`number\bigint\mp_reduce_2k_setup`](../../docs/core_catalog/catalog/base_libtommath.lmx#L191)
+- [`number\bigint\mp_reduce_2k_setup_l`](../../docs/core_catalog/catalog/base_libtommath.lmx#L192)
+- [`number\bigint\mp_reduce_is_2k`](../../docs/core_catalog/catalog/base_libtommath.lmx#L193)
+- [`number\bigint\mp_reduce_is_2k_l`](../../docs/core_catalog/catalog/base_libtommath.lmx#L194)
+- [`number\bigint\mp_reduce_setup`](../../docs/core_catalog/catalog/base_libtommath.lmx#L195)
+- [`number\bigint\mp_sqrmod`](../../docs/core_catalog/catalog/base_libtommath.lmx#L217)
+- [`number\bigint\mp_sqrtmod_prime`](../../docs/core_catalog/catalog/base_libtommath.lmx#L219)
+
+<a id="example-capi_b86a2b9115a978ef"></a>
+### Пример: `number\bigint\mp_prime_rabin_miller_trials`
+
+Чтение рекомендуемого числа проверок Миллера — Рабина для 2048-битного числа.
+
+```lmx
+Examples:
+    usage:
+        int: size 2048
+        return: int
+        run:
+            return: C99Direct_capi_b86a2b9115a978ef\invoke(size := size)
+```
+
+В проверке примера ожидается: `6`.
+
+[Пример и проверка результата](../../docs/core_catalog/bindings/base_libtommath.help.lmx)
+
+<a id="purpose-random"></a>
+## Случайные числа и распределения
+
+- [`number\bigint\mp_rand`](../../docs/core_catalog/catalog/base_libtommath.lmx#L179)
+- [`number\bigint\mp_rand_digit`](../../docs/core_catalog/catalog/base_libtommath.lmx#L180)
+- [`number\bigint\mp_rand_source`](../../docs/core_catalog/catalog/base_libtommath.lmx#L181)
+
+<a id="purpose-context"></a>
+## Контексты, память и диагностика
+
+- [`number\bigint\MP_ALLOC`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L45)
+- [`number\bigint\MP_DIGITS`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L47)
+- [`number\bigint\MP_USED`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L50)
+- [`number\bigint\mp_clear`](../../docs/core_catalog/catalog/base_libtommath.lmx#L71)
+- [`number\bigint\mp_clear_multi`](../../docs/core_catalog/catalog/base_libtommath.lmx#L72)
+- [`number\bigint\mp_copy`](../../docs/core_catalog/catalog/base_libtommath.lmx#L78)
+- [`number\bigint\mp_exch`](../../docs/core_catalog/catalog/base_libtommath.lmx#L90)
+- [`number\bigint\mp_grow`](../../docs/core_catalog/catalog/base_libtommath.lmx#L120)
+- [`number\bigint\mp_init`](../../docs/core_catalog/catalog/base_libtommath.lmx#L123)
+- [`number\bigint\mp_init_copy`](../../docs/core_catalog/catalog/base_libtommath.lmx#L124)
+- [`number\bigint\mp_init_i32`](../../docs/core_catalog/catalog/base_libtommath.lmx#L125)
+- [`number\bigint\mp_init_i64`](../../docs/core_catalog/catalog/base_libtommath.lmx#L126)
+- [`number\bigint\mp_init_l`](../../docs/core_catalog/catalog/base_libtommath.lmx#L127)
+- [`number\bigint\mp_init_ll`](../../docs/core_catalog/catalog/base_libtommath.lmx#L128)
+- [`number\bigint\mp_init_multi`](../../docs/core_catalog/catalog/base_libtommath.lmx#L129)
+- [`number\bigint\mp_init_set`](../../docs/core_catalog/catalog/base_libtommath.lmx#L130)
+- [`number\bigint\mp_init_set_int`](../../docs/core_catalog/catalog/base_libtommath.lmx#L131)
+- [`number\bigint\mp_init_size`](../../docs/core_catalog/catalog/base_libtommath.lmx#L132)
+- [`number\bigint\mp_init_u32`](../../docs/core_catalog/catalog/base_libtommath.lmx#L133)
+- [`number\bigint\mp_init_u64`](../../docs/core_catalog/catalog/base_libtommath.lmx#L134)
+- [`number\bigint\mp_init_ul`](../../docs/core_catalog/catalog/base_libtommath.lmx#L135)
+- [`number\bigint\mp_init_ull`](../../docs/core_catalog/catalog/base_libtommath.lmx#L136)
+- [`number\bigint\mp_int_alloc`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L55) — Выделить в куче новый `mpz_t` с нулевым значением; при ошибке вернуть `NULL`.
+- [`number\bigint\mp_int_clear`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L57) — Освободить память, используемую `z`.
+- [`number\bigint\mp_int_copy`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L63) — Заменить `c` копией значения `a`.
+- [`number\bigint\mp_int_free`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L78) — Освободить память `z` и сам объект `z`.
+- [`number\bigint\mp_int_init`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L80) — Инициализировать `z` с точностью в 1 разряд и нулевым значением.
+- [`number\bigint\mp_int_init_copy`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L81) — Инициализировать `z` копией уже инициализированного `old`.
+- [`number\bigint\mp_int_init_size`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L82) — Инициализировать `z` нулём, выделив не менее `prec` разрядов.
+- [`number\bigint\mp_int_init_uvalue`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L83) — Инициализировать `z` указанным беззнаковым `value` с точностью по умолчанию.
+- [`number\bigint\mp_int_init_value`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L84) — Инициализировать `z` указанным знаковым `value` с точностью по умолчанию.
+- [`number\bigint\mp_int_swap`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L110) — Обменять значения и память `a` и `c`.
+- [`number\bigint\mp_radix_size`](../../docs/core_catalog/catalog/base_libtommath.lmx#L178)
+- [`number\bigint\mp_rat_alloc`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L121) — Выделить в куче новый `mpq_t` с нулевым значением; при ошибке вернуть `NULL`.
+- [`number\bigint\mp_rat_clear`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L122) — Освободить память, используемую `r`.
+- [`number\bigint\mp_rat_copy`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L127) — Записать в `c` копию значения `a`.
+- [`number\bigint\mp_rat_free`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L135) — Освободить память `r` и сам объект `r`.
+- [`number\bigint\mp_rat_init`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L136) — Инициализировать `r` с точностью в 1 разряд и нулевым значением.
+- [`number\bigint\mp_rat_init_copy`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L137) — Инициализировать `r` копией уже инициализированного `old`.
+- [`number\bigint\mp_rat_init_size`](../../docs/core_catalog/catalog/numeric_extra_imath.lmx#L138) — Инициализировать `r` нулём, выделив не менее `n_prec` разрядов для числителя и `d_prec` для знаменателя.
+- [`number\bigint\mp_sbin_size`](../../docs/core_catalog/catalog/base_libtommath.lmx#L199)
+- [`number\bigint\mp_shrink`](../../docs/core_catalog/catalog/base_libtommath.lmx#L213)
+- [`number\bigint\mp_ubin_size`](../../docs/core_catalog/catalog/base_libtommath.lmx#L246)
+- [`number\bigint\mp_unsigned_bin_size`](../../docs/core_catalog/catalog/base_libtommath.lmx#L248)
 
 [Все группы операторов](../operators.ru.md)

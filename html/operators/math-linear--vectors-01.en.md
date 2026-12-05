@@ -1,0 +1,315 @@
+# Vectors — 1
+
+[All operator groups](../operators.en.md) · [Linear algebra](math-linear.en.md)
+
+Group: `math\linear`.
+
+[Library help](../../docs/core_catalog/bindings/extras_cglm.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/extras_cglm.lm3) · [Operation catalog](../../docs/core_catalog/catalog/extras_cglm.lmx)
+
+<a id="purpose-vectors"></a>
+## Vectors
+
+Vector components, arithmetic, norms, directions and products.
+
+- [`math\linear\glm_cross`](../../docs/core_catalog/catalog/extras_cglm.lmx#L344)
+- [`math\linear\glm_dot`](../../docs/core_catalog/catalog/extras_cglm.lmx#L350)
+- [`math\linear\glm_ivec2`](../../docs/core_catalog/catalog/extras_cglm.lmx#L428) — init ivec2 using vec3 or vec4
+- [`math\linear\glm_ivec2_abs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L429) — absolute value of v
+- [`math\linear\glm_ivec2_add`](../../docs/core_catalog/catalog/extras_cglm.lmx#L430) — add vector [a] to vector [b] and store result in [dest]
+- [`math\linear\glm_ivec2_addadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L431) — add vector [a] with vector [b] and add result to vector [dest]
+- [`math\linear\glm_ivec2_addadds`](../../docs/core_catalog/catalog/extras_cglm.lmx#L432) — add scalar [s] onto vector [a] and add result to vector [dest]
+- [`math\linear\glm_ivec2_adds`](../../docs/core_catalog/catalog/extras_cglm.lmx#L433) — add scalar s to vector [v] and store result in [dest]
+- [`math\linear\glm_ivec2_addsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L434) — add vector [a] to vector [b] and subtract the result from [dest]
+- [`math\linear\glm_ivec2_addsubs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L435) — add scalar [s] to vector [a] and subtract the result from [dest]
+- [`math\linear\glm_ivec2_clamp`](../../docs/core_catalog/catalog/extras_cglm.lmx#L436) — clamp each member of [v] between minVal and maxVal (inclusive)
+- [`math\linear\glm_ivec2_copy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L437) — copy all members of [a] to [dest]
+- [`math\linear\glm_ivec2_cross`](../../docs/core_catalog/catalog/extras_cglm.lmx#L438)
+- [`math\linear\glm_ivec2_distance`](../../docs/core_catalog/catalog/extras_cglm.lmx#L439) — distance between two vectors
+- [`math\linear\glm_ivec2_distance2`](../../docs/core_catalog/catalog/extras_cglm.lmx#L440) — squared distance between two vectors
+- [`math\linear\glm_ivec2_div`](../../docs/core_catalog/catalog/extras_cglm.lmx#L441) — div vector with another component-wise division: d = a / b
+- [`math\linear\glm_ivec2_divs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L442) — div vector with scalar: d = v / s
+- [`math\linear\glm_ivec2_dot`](../../docs/core_catalog/catalog/extras_cglm.lmx#L443)
+- [`math\linear\glm_ivec2_eq`](../../docs/core_catalog/catalog/extras_cglm.lmx#L444) — check if vector is equal to value
+- [`math\linear\glm_ivec2_eqv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L445) — check if vector is equal to another
+- [`math\linear\glm_ivec2_fill`](../../docs/core_catalog/catalog/extras_cglm.lmx#L446) — fill a vector with specified value
+- [`math\linear\glm_ivec2_maxadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L447) — add maximum of vector [a] and vector [b] to vector [dest]
+- [`math\linear\glm_ivec2_maxsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L448) — subtract maximum of vector [a] and vector [b] from vector [dest]
+- [`math\linear\glm_ivec2_maxv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L449) — set each member of dest to greater of vector a and b
+- [`math\linear\glm_ivec2_minadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L450) — add minimum of vector [a] and vector [b] to vector [dest]
+- [`math\linear\glm_ivec2_minsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L451) — subtract minimum of vector [a] and vector [b] from vector [dest]
+- [`math\linear\glm_ivec2_minv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L452) — set each member of dest to lesser of vector a and b
+- [`math\linear\glm_ivec2_mod`](../../docs/core_catalog/catalog/extras_cglm.lmx#L453) — mod vector with another component-wise modulo: d = a % b
+- [`math\linear\glm_ivec2_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L454) — multiply vector [a] with vector [b] and store result in [dest]
+- [`math\linear\glm_ivec2_muladd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L455) — multiply vector [a] with vector [b] and add result to [dest]
+- [`math\linear\glm_ivec2_muladds`](../../docs/core_catalog/catalog/extras_cglm.lmx#L456) — multiply vector [a] with scalar [s] and add result to [dest]
+- [`math\linear\glm_ivec2_mulsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L457) — multiply vector [a] and vector [b] and subtract the result from [dest]
+- [`math\linear\glm_ivec2_mulsubs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L458) — multiply vector [a] with scalar [s] and subtract the result from [dest]
+- [`math\linear\glm_ivec2_one`](../../docs/core_catalog/catalog/extras_cglm.lmx#L459) — set all members of [v] to one
+- [`math\linear\glm_ivec2_print`](../../docs/core_catalog/catalog/extras_cglm.lmx#L461)
+- [`math\linear\glm_ivec2_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L462) — multiply vector [a] with scalar s and store result in [dest]
+- [`math\linear\glm_ivec2_sub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L463) — subtract vector [b] from vector [a] and store result in [dest]
+- [`math\linear\glm_ivec2_subadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L464) — subtract vector [a] from vector [b] and add result to [dest]
+- [`math\linear\glm_ivec2_subadds`](../../docs/core_catalog/catalog/extras_cglm.lmx#L465) — subtract scalar [s] from vector [a] and add result to [dest]
+- [`math\linear\glm_ivec2_subs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L466) — subtract scalar s from vector [v] and store result in [dest]
+- [`math\linear\glm_ivec2_subsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L467) — subtract vector [a] from vector [b] and subtract result from [dest]
+- [`math\linear\glm_ivec2_subsubs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L468) — subtract scalar [s] from vector [a] and subtract result from [dest]
+- [`math\linear\glm_ivec2_zero`](../../docs/core_catalog/catalog/extras_cglm.lmx#L469) — set all members of [v] to zero
+- [`math\linear\glm_ivec3`](../../docs/core_catalog/catalog/extras_cglm.lmx#L470) — init ivec3 using ivec4
+- [`math\linear\glm_ivec3_abs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L471) — absolute value of v
+- [`math\linear\glm_ivec3_add`](../../docs/core_catalog/catalog/extras_cglm.lmx#L472) — add vector [a] to vector [b] and store result in [dest]
+- [`math\linear\glm_ivec3_addadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L473) — add vector [a] with vector [b] and add result to vector [dest]
+- [`math\linear\glm_ivec3_addadds`](../../docs/core_catalog/catalog/extras_cglm.lmx#L474) — add scalar [s] onto vector [a] and add result to vector [dest]
+- [`math\linear\glm_ivec3_adds`](../../docs/core_catalog/catalog/extras_cglm.lmx#L475) — add scalar s to vector [v] and store result in [dest]
+- [`math\linear\glm_ivec3_addsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L476) — add vector [a] to vector [b] and subtract the result from [dest]
+- [`math\linear\glm_ivec3_addsubs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L477) — add scalar [s] to vector [a] and subtract the result from [dest]
+- [`math\linear\glm_ivec3_clamp`](../../docs/core_catalog/catalog/extras_cglm.lmx#L478) — clamp each member of [v] between minVal and maxVal (inclusive)
+- [`math\linear\glm_ivec3_copy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L479) — copy all members of [a] to [dest]
+- [`math\linear\glm_ivec3_distance`](../../docs/core_catalog/catalog/extras_cglm.lmx#L480) — distance between two vectors
+- [`math\linear\glm_ivec3_distance2`](../../docs/core_catalog/catalog/extras_cglm.lmx#L481) — squared distance between two vectors
+- [`math\linear\glm_ivec3_div`](../../docs/core_catalog/catalog/extras_cglm.lmx#L482) — div vector with another component-wise division: d = a / b
+- [`math\linear\glm_ivec3_divs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L483) — div vector with scalar: d = v / s
+- [`math\linear\glm_ivec3_dot`](../../docs/core_catalog/catalog/extras_cglm.lmx#L484)
+- [`math\linear\glm_ivec3_eq`](../../docs/core_catalog/catalog/extras_cglm.lmx#L485) — check if vector is equal to value
+- [`math\linear\glm_ivec3_eqv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L486) — check if vector is equal to another
+- [`math\linear\glm_ivec3_fill`](../../docs/core_catalog/catalog/extras_cglm.lmx#L487) — fill a vector with specified value
+- [`math\linear\glm_ivec3_maxadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L488) — add maximum of vector [a] and vector [b] to vector [dest]
+- [`math\linear\glm_ivec3_maxsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L489) — subtract maximum of vector [a] and vector [b] from vector [dest]
+- [`math\linear\glm_ivec3_maxv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L490) — set each member of dest to greater of vector a and b
+- [`math\linear\glm_ivec3_minadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L491) — add minimum of vector [a] and vector [b] to vector [dest]
+- [`math\linear\glm_ivec3_minsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L492) — subtract minimum of vector [a] and vector [b] from vector [dest]
+- [`math\linear\glm_ivec3_minv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L493) — set each member of dest to lesser of vector a and b
+- [`math\linear\glm_ivec3_mod`](../../docs/core_catalog/catalog/extras_cglm.lmx#L494) — Element-wise modulo operation on ivec3 vectors: dest = a % b
+- [`math\linear\glm_ivec3_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L495) — multiply vector [a] with vector [b] and store result in [dest]
+- [`math\linear\glm_ivec3_muladd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L496) — multiply vector [a] with vector [b] and add result to [dest]
+- [`math\linear\glm_ivec3_muladds`](../../docs/core_catalog/catalog/extras_cglm.lmx#L497) — multiply vector [a] with scalar [s] and add result to [dest]
+- [`math\linear\glm_ivec3_mulsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L498) — multiply vector [a] and vector [b] and subtract the result from [dest]
+- [`math\linear\glm_ivec3_mulsubs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L499) — multiply vector [a] with scalar [s] and subtract the result from [dest]
+- [`math\linear\glm_ivec3_norm`](../../docs/core_catalog/catalog/extras_cglm.lmx#L500) — euclidean norm (magnitude), also called L2 norm this will give magnitude of vector in euclidean space
+- [`math\linear\glm_ivec3_norm2`](../../docs/core_catalog/catalog/extras_cglm.lmx#L501) — norm * norm (magnitude) of vec
+- [`math\linear\glm_ivec3_one`](../../docs/core_catalog/catalog/extras_cglm.lmx#L502) — set all members of [v] to one
+- [`math\linear\glm_ivec3_print`](../../docs/core_catalog/catalog/extras_cglm.lmx#L504)
+- [`math\linear\glm_ivec3_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L505) — multiply vector [a] with scalar s and store result in [dest]
+- [`math\linear\glm_ivec3_sub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L506) — subtract vector [b] from vector [a] and store result in [dest]
+- [`math\linear\glm_ivec3_subadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L507) — subtract vector [a] from vector [b] and add result to [dest]
+- [`math\linear\glm_ivec3_subadds`](../../docs/core_catalog/catalog/extras_cglm.lmx#L508) — subtract scalar [s] from vector [a] and add result to [dest]
+- [`math\linear\glm_ivec3_subs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L509) — subtract scalar s from vector [v] and store result in [dest]
+- [`math\linear\glm_ivec3_subsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L510) — subtract vector [a] from vector [b] and subtract result from [dest]
+- [`math\linear\glm_ivec3_subsubs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L511) — subtract scalar [s] from vector [a] and subtract result from [dest]
+- [`math\linear\glm_ivec3_zero`](../../docs/core_catalog/catalog/extras_cglm.lmx#L512) — set all members of [v] to zero
+- [`math\linear\glm_ivec4`](../../docs/core_catalog/catalog/extras_cglm.lmx#L513) — init ivec4 using ivec3
+- [`math\linear\glm_ivec4_abs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L514) — absolute value of v
+- [`math\linear\glm_ivec4_add`](../../docs/core_catalog/catalog/extras_cglm.lmx#L515) — add vector [a] to vector [b] and store result in [dest]
+- [`math\linear\glm_ivec4_addadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L516) — add vector [a] with vector [b] and add result to vector [dest]
+- [`math\linear\glm_ivec4_addadds`](../../docs/core_catalog/catalog/extras_cglm.lmx#L517) — add scalar [s] onto vector [a] and add result to vector [dest]
+- [`math\linear\glm_ivec4_adds`](../../docs/core_catalog/catalog/extras_cglm.lmx#L518) — add scalar s to vector [v] and store result in [dest]
+- [`math\linear\glm_ivec4_addsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L519) — add vector [a] to vector [b] and subtract the result from [dest]
+- [`math\linear\glm_ivec4_addsubs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L520) — add scalar [s] to vector [a] and subtract the result from [dest]
+- [`math\linear\glm_ivec4_clamp`](../../docs/core_catalog/catalog/extras_cglm.lmx#L521) — clamp each member of [v] between minVal and maxVal (inclusive)
+- [`math\linear\glm_ivec4_copy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L522) — copy all members of [a] to [dest]
+- [`math\linear\glm_ivec4_distance`](../../docs/core_catalog/catalog/extras_cglm.lmx#L523) — distance between two vectors
+- [`math\linear\glm_ivec4_distance2`](../../docs/core_catalog/catalog/extras_cglm.lmx#L524) — squared distance between two vectors
+- [`math\linear\glm_ivec4_maxadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L525) — add maximum of vector [a] and vector [b] to vector [dest]
+- [`math\linear\glm_ivec4_maxsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L526) — subtract maximum of vector [a] and vector [b] from vector [dest]
+- [`math\linear\glm_ivec4_maxv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L527) — set each member of dest to greater of vector a and b
+- [`math\linear\glm_ivec4_minadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L528) — add minimum of vector [a] and vector [b] to vector [dest]
+- [`math\linear\glm_ivec4_minsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L529) — subtract minimum of vector [a] and vector [b] from vector [dest]
+- [`math\linear\glm_ivec4_minv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L530) — set each member of dest to lesser of vector a and b
+- [`math\linear\glm_ivec4_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L531) — multiply vector [a] with vector [b] and store result in [dest]
+- [`math\linear\glm_ivec4_muladd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L532) — multiply vector [a] with vector [b] and add result to [dest]
+- [`math\linear\glm_ivec4_muladds`](../../docs/core_catalog/catalog/extras_cglm.lmx#L533) — multiply vector [a] with scalar [s] and add result to [dest]
+- [`math\linear\glm_ivec4_mulsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L534) — multiply vector [a] and vector [b] and subtract the result from [dest]
+- [`math\linear\glm_ivec4_mulsubs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L535) — multiply vector [a] with scalar [s] and subtract the result from [dest]
+- [`math\linear\glm_ivec4_one`](../../docs/core_catalog/catalog/extras_cglm.lmx#L536) — set all members of [v] to one
+- [`math\linear\glm_ivec4_print`](../../docs/core_catalog/catalog/extras_cglm.lmx#L538)
+- [`math\linear\glm_ivec4_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L539) — multiply vector [a] with scalar s and store result in [dest]
+- [`math\linear\glm_ivec4_sub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L540) — subtract vector [b] from vector [a] and store result in [dest]
+- [`math\linear\glm_ivec4_subadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L541) — subtract vector [a] from vector [b] and add result to [dest]
+- [`math\linear\glm_ivec4_subadds`](../../docs/core_catalog/catalog/extras_cglm.lmx#L542) — subtract scalar [s] from vector [a] and add result to [dest]
+- [`math\linear\glm_ivec4_subs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L543) — subtract scalar s from vector [v] and store result in [dest]
+- [`math\linear\glm_ivec4_subsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L544) — subtract vector [a] from vector [b] and subtract result from [dest]
+- [`math\linear\glm_ivec4_subsubs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L545) — subtract scalar [s] from vector [a] and subtract result from [dest]
+- [`math\linear\glm_ivec4_zero`](../../docs/core_catalog/catalog/extras_cglm.lmx#L546) — set all members of [v] to zero
+- [`math\linear\glm_normalize`](../../docs/core_catalog/catalog/extras_cglm.lmx#L731) — normalize vec3 and store result in same vec
+- [`math\linear\glm_normalize_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L732) — normalize vec3 to dest
+- [`math\linear\glm_perlin_vec2`](../../docs/core_catalog/catalog/extras_cglm.lmx#L765)
+- [`math\linear\glm_perlin_vec3`](../../docs/core_catalog/catalog/extras_cglm.lmx#L766)
+- [`math\linear\glm_perlin_vec4`](../../docs/core_catalog/catalog/extras_cglm.lmx#L767)
+- [`math\linear\glm_plane_normalize`](../../docs/core_catalog/catalog/extras_cglm.lmx#L849)
+- [`math\linear\glm_vec2`](../../docs/core_catalog/catalog/extras_cglm.lmx#L969) — init vec2 using another vector
+- [`math\linear\glm_vec2_abs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L970) — absolute value of v
+- [`math\linear\glm_vec2_add`](../../docs/core_catalog/catalog/extras_cglm.lmx#L971) — add a vector to b vector store result in dest
+- [`math\linear\glm_vec2_addadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L972) — add two vectors and add result to sum
+- [`math\linear\glm_vec2_adds`](../../docs/core_catalog/catalog/extras_cglm.lmx#L973) — add scalar to v vector store result in dest (d = v + s)
+- [`math\linear\glm_vec2_addsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L974) — add two vectors and sub result to dest
+- [`math\linear\glm_vec2_center`](../../docs/core_catalog/catalog/extras_cglm.lmx#L975) — find center point of two vector
+- [`math\linear\glm_vec2_clamp`](../../docs/core_catalog/catalog/extras_cglm.lmx#L976) — clamp vector's individual members between min and max values
+- [`math\linear\glm_vec2_complex_conjugate`](../../docs/core_catalog/catalog/extras_cglm.lmx#L977) — treat the vector as a complex number and conjugate it as such.
+- [`math\linear\glm_vec2_complex_div`](../../docs/core_catalog/catalog/extras_cglm.lmx#L978) — treat vectors as complex numbers and divide them as such.
+- [`math\linear\glm_vec2_complex_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L979) — treat vectors as complex numbers and multiply them as such.
+- [`math\linear\glm_vec2_copy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L980) — copy all members of [a] to [dest]
+- [`math\linear\glm_vec2_cross`](../../docs/core_catalog/catalog/extras_cglm.lmx#L981)
+- [`math\linear\glm_vec2_distance`](../../docs/core_catalog/catalog/extras_cglm.lmx#L982) — distance between two vectors
+- [`math\linear\glm_vec2_distance2`](../../docs/core_catalog/catalog/extras_cglm.lmx#L983) — squared distance between two vectors
+- [`math\linear\glm_vec2_div`](../../docs/core_catalog/catalog/extras_cglm.lmx#L984) — div vector with another component-wise division: d = a / b
+- [`math\linear\glm_vec2_divs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L985) — div vector with scalar: d = v / s
+- [`math\linear\glm_vec2_dot`](../../docs/core_catalog/catalog/extras_cglm.lmx#L986)
+- [`math\linear\glm_vec2_eq`](../../docs/core_catalog/catalog/extras_cglm.lmx#L987) — check if vector is equal to value (without epsilon)
+- [`math\linear\glm_vec2_eq_all`](../../docs/core_catalog/catalog/extras_cglm.lmx#L988) — check if vector members are equal (without epsilon)
+- [`math\linear\glm_vec2_eq_eps`](../../docs/core_catalog/catalog/extras_cglm.lmx#L989) — check if vector is equal to value (with epsilon)
+- [`math\linear\glm_vec2_eqv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L990) — check if vector is equal to another (without epsilon)
+- [`math\linear\glm_vec2_eqv_eps`](../../docs/core_catalog/catalog/extras_cglm.lmx#L991) — check if vector is equal to another (with epsilon)
+- [`math\linear\glm_vec2_fill`](../../docs/core_catalog/catalog/extras_cglm.lmx#L992) — fill a vector with specified value
+- [`math\linear\glm_vec2_floor`](../../docs/core_catalog/catalog/extras_cglm.lmx#L993) — floor of each vector item
+- [`math\linear\glm_vec2_fract`](../../docs/core_catalog/catalog/extras_cglm.lmx#L994) — fractional part of each vector item
+- [`math\linear\glm_vec2_isinf`](../../docs/core_catalog/catalog/extras_cglm.lmx#L995) — check if one of items is INFINITY you should only use this in DEBUG mode or very critical asserts
+- [`math\linear\glm_vec2_isnan`](../../docs/core_catalog/catalog/extras_cglm.lmx#L996) — check if one of items is NaN (not a number) you should only use this in DEBUG mode or very critical asserts
+- [`math\linear\glm_vec2_isvalid`](../../docs/core_catalog/catalog/extras_cglm.lmx#L997) — check if all items are valid number you should only use this in DEBUG mode or very critical asserts
+- [`math\linear\glm_vec2_lerp`](../../docs/core_catalog/catalog/extras_cglm.lmx#L998) — linear interpolation between two vector
+- [`math\linear\glm_vec2_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L999) — Create two dimensional vector from pointer
+- [`math\linear\glm_vec2_max`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1000) — max value of vector
+- [`math\linear\glm_vec2_maxadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1001) — add max of two vectors to result/dest
+- [`math\linear\glm_vec2_maxsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1002) — sub max of two vectors to result/dest
+- [`math\linear\glm_vec2_maxv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1003) — max values of vectors
+- [`math\linear\glm_vec2_min`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1004) — min value of vector
+- [`math\linear\glm_vec2_minadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1005) — add min of two vectors to result/dest
+- [`math\linear\glm_vec2_minsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1006) — sub min of two vectors to result/dest
+- [`math\linear\glm_vec2_minv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1007) — min values of vectors
+- [`math\linear\glm_vec2_mods`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1008) — mod of each vector item, result is written to dest (dest = v % s)
+- [`math\linear\glm_vec2_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1009) — multiply two vectors (component-wise multiplication)
+- [`math\linear\glm_vec2_muladd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1010) — mul two vectors and add result to dest
+- [`math\linear\glm_vec2_muladds`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1011) — mul vector with scalar and add result to sum
+- [`math\linear\glm_vec2_mulsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1012) — mul two vectors and sub result to dest
+- [`math\linear\glm_vec2_mulsubs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1013) — mul vector with scalar and sub result to sum
+- [`math\linear\glm_vec2_negate`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1014)
+- [`math\linear\glm_vec2_negate_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1015) — negate vector components and store result in dest
+- [`math\linear\glm_vec2_norm`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1016) — norm (magnitude) of vec2
+- [`math\linear\glm_vec2_norm2`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1017) — norm * norm (magnitude) of vec
+- [`math\linear\glm_vec2_normalize`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1018) — normalize vector and store result in same vec
+- [`math\linear\glm_vec2_normalize_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1019) — normalize vector to dest
+- [`math\linear\glm_vec2_one`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1020)
+- [`math\linear\glm_vec2_print`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1022)
+- [`math\linear\glm_vec2_reflect`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1023) — reflection vector using an incident ray and a surface normal
+- [`math\linear\glm_vec2_refract`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1024) — computes refraction vector for an incident vector and a surface normal.
+- [`math\linear\glm_vec2_rotate`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1025) — rotate vec2 around origin by angle (CCW: counterclockwise)
+- [`math\linear\glm_vec2_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1026) — multiply/scale vector with scalar: result = v * s
+- [`math\linear\glm_vec2_scale_as`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1027) — scale as vector specified: result = unit(v) * s
+- [`math\linear\glm_vec2_sign`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1028) — get sign of 32 bit float as +1, -1, 0
+- [`math\linear\glm_vec2_sqrt`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1029) — square root of each vector item
+- [`math\linear\glm_vec2_step`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1030)
+- [`math\linear\glm_vec2_stepr`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1031) — threshold a value with *vector* as the threshold condition is: (x < edge[i]) ? 0.0 : 1.0
+- [`math\linear\glm_vec2_steps`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1032) — threshold each vector item with scalar condition is: (x[i] < edge) ? 0.0 : 1.0
+- [`math\linear\glm_vec2_sub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1033) — subtract b vector from a vector store result in dest
+- [`math\linear\glm_vec2_subadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1034) — sub two vectors and add result to dest
+- [`math\linear\glm_vec2_subs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1035) — subtract scalar from v vector store result in dest (d = v - s)
+- [`math\linear\glm_vec2_subsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1036) — sub two vectors and sub result to dest
+- [`math\linear\glm_vec2_swap`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1037)
+- [`math\linear\glm_vec2_swizzle`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1038)
+- [`math\linear\glm_vec2_zero`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1039)
+- [`math\linear\glm_vec3`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1040) — init vec3 using vec4
+- [`math\linear\glm_vec3_abs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1041) — absolute value of each vector item
+- [`math\linear\glm_vec3_add`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1042) — add a vector to b vector store result in dest
+- [`math\linear\glm_vec3_addadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1043) — add two vectors and add result to sum
+- [`math\linear\glm_vec3_adds`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1044) — add scalar to v vector store result in dest (d = v + s)
+- [`math\linear\glm_vec3_addsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1045) — add two vectors and sub result to dest
+- [`math\linear\glm_vec3_angle`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1046) — angle between two vector
+- [`math\linear\glm_vec3_applesimd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1047) — converts vec3 to Apple's simd type simd_float3
+- [`math\linear\glm_vec3_broadcast`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1048) — fill a vector with specified value
+- [`math\linear\glm_vec3_center`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1049) — find center point of two vector
+- [`math\linear\glm_vec3_clamp`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1050) — clamp vector's individual members between min and max values
+- [`math\linear\glm_vec3_copy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1051) — copy all members of [a] to [dest]
+- [`math\linear\glm_vec3_cross`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1052) — cross product of two vector (RH)
+- [`math\linear\glm_vec3_crossn`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1053) — cross product of two vector (RH) and normalize the result
+- [`math\linear\glm_vec3_distance`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1054) — distance between two vectors
+- [`math\linear\glm_vec3_distance2`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1055) — squared distance between two vectors
+- [`math\linear\glm_vec3_div`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1056) — div vector with another component-wise division: d = a / b
+- [`math\linear\glm_vec3_divs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1057) — div vector with scalar: d = v / s
+- [`math\linear\glm_vec3_dot`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1058)
+- [`math\linear\glm_vec3_eq`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1060) — check if vector is equal to value (without epsilon)
+- [`math\linear\glm_vec3_eq_all`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1061) — check if vector members are equal (without epsilon)
+- [`math\linear\glm_vec3_eq_eps`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1062) — check if vector is equal to value (with epsilon)
+- [`math\linear\glm_vec3_eqv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1063) — check if vector is equal to another (without epsilon)
+- [`math\linear\glm_vec3_eqv_eps`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1064) — check if vector is equal to another (with epsilon)
+- [`math\linear\glm_vec3_faceforward`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1065) — a vector pointing in the same direction as another
+- [`math\linear\glm_vec3_fill`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1066) — fill a vector with specified value
+- [`math\linear\glm_vec3_floor`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1069) — floor of each vector item
+- [`math\linear\glm_vec3_fract`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1070) — fractional part of each vector item
+- [`math\linear\glm_vec3_hadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1071) — vector reduction by summation
+- [`math\linear\glm_vec3_isinf`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1074) — check if one of items is INFINITY you should only use this in DEBUG mode or very critical asserts
+- [`math\linear\glm_vec3_isnan`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1075) — check if one of items is NaN (not a number) you should only use this in DEBUG mode or very critical asserts
+- [`math\linear\glm_vec3_isvalid`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1076) — check if all items are valid number you should only use this in DEBUG mode or very critical asserts
+- [`math\linear\glm_vec3_lerp`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1077) — linear interpolation between two vectors
+- [`math\linear\glm_vec3_lerpc`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1078) — linear interpolation between two vectors (clamped)
+- [`math\linear\glm_vec3_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1079) — Create three dimensional vector from pointer
+- [`math\linear\glm_vec3_max`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1080) — max value of vector
+- [`math\linear\glm_vec3_maxadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1081) — add max of two vectors to result/dest
+- [`math\linear\glm_vec3_maxsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1082) — sub max of two vectors to result/dest
+- [`math\linear\glm_vec3_maxv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1083) — max values of vectors
+- [`math\linear\glm_vec3_min`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1084) — min value of vector
+- [`math\linear\glm_vec3_minadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1085) — add min of two vectors to result/dest
+- [`math\linear\glm_vec3_minsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1086) — sub min of two vectors to result/dest
+- [`math\linear\glm_vec3_minv`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1087) — min values of vectors
+- [`math\linear\glm_vec3_mix`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1088) — linear interpolation between two vectors
+- [`math\linear\glm_vec3_mixc`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1089) — linear interpolation between two vectors (clamped)
+- [`math\linear\glm_vec3_mods`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1090) — mod of each vector item, result is written to dest (dest = v % s)
+- [`math\linear\glm_vec3_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1091) — multiply two vectors (component-wise multiplication)
+- [`math\linear\glm_vec3_muladd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1092) — mul two vectors and add result to dest
+- [`math\linear\glm_vec3_muladds`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1093) — mul vector with scalar and add result to sum
+- [`math\linear\glm_vec3_mulsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1094) — mul two vectors and sub result to dest
+- [`math\linear\glm_vec3_mulsubs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1095) — mul vector with scalar and sub result to dest
+- [`math\linear\glm_vec3_negate`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1097)
+- [`math\linear\glm_vec3_negate_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1098) — negate vector components and store result in dest
+- [`math\linear\glm_vec3_norm`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1099) — euclidean norm (magnitude), also called L2 norm this will give magnitude of vector in euclidean space
+- [`math\linear\glm_vec3_norm2`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1100) — norm * norm (magnitude) of vec
+- [`math\linear\glm_vec3_norm_inf`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1101) — infinity norm of vec3 Also known as Maximum norm.
+- [`math\linear\glm_vec3_norm_one`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1102) — L1 norm of vec3 Also known as Manhattan Distance or Taxicab norm.
+- [`math\linear\glm_vec3_normalize`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1103) — normalize vec3 and store result in same vec
+- [`math\linear\glm_vec3_normalize_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1104) — normalize vec3 to dest
+- [`math\linear\glm_vec3_one`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1105)
+- [`math\linear\glm_vec3_ortho`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1106) — possible orthogonal/perpendicular vector
+- [`math\linear\glm_vec3_print`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1108)
+- [`math\linear\glm_vec3_proj`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1109) — project a vector onto b vector
+- [`math\linear\glm_vec3_reflect`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1110) — reflection vector using an incident ray and a surface normal
+- [`math\linear\glm_vec3_refract`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1111) — computes refraction vector for an incident vector and a surface normal.
+- [`math\linear\glm_vec3_rotate`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1112) — rotate vec3 around axis by angle using Rodrigues' rotation formula
+- [`math\linear\glm_vec3_rotate_m3`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1113) — apply rotation matrix to vector
+- [`math\linear\glm_vec3_rotate_m4`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1114) — apply rotation matrix to vector
+- [`math\linear\glm_vec3_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1115) — multiply/scale vec3 vector with scalar: result = v * s
+- [`math\linear\glm_vec3_scale_as`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1116) — make vec3 vector scale as specified: result = unit(v) * s
+- [`math\linear\glm_vec3_sign`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1117) — get sign of 32 bit float as +1, -1, 0
+- [`math\linear\glm_vec3_smoothinterp`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1118) — smooth Hermite interpolation between two vectors
+- [`math\linear\glm_vec3_smoothinterpc`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1119) — smooth Hermite interpolation between two vectors (clamped)
+- [`math\linear\glm_vec3_smoothstep`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1120) — threshold function with a smooth transition
+- [`math\linear\glm_vec3_smoothstep_uni`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1121) — threshold function with a smooth transition (unidimensional)
+- [`math\linear\glm_vec3_sqrt`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1122) — square root of each vector item
+- [`math\linear\glm_vec3_step`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1123)
+- [`math\linear\glm_vec3_stepr`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1125) — threshold a value with *vector* as the threshold condition is: (x < edge[i]) ? 0.0 : 1.0
+- [`math\linear\glm_vec3_steps`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1126) — threshold each vector item with scalar condition is: (x[i] < edge) ? 0.0 : 1.0
+- [`math\linear\glm_vec3_sub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1127) — subtract b vector from a vector store result in dest
+- [`math\linear\glm_vec3_subadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1128) — sub two vectors and add result to dest
+- [`math\linear\glm_vec3_subs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1129) — subtract scalar from v vector store result in dest (d = v - s)
+- [`math\linear\glm_vec3_subsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1130) — sub two vectors and sub result to dest
+- [`math\linear\glm_vec3_swap`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1131)
+- [`math\linear\glm_vec3_swizzle`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1132)
+- [`math\linear\glm_vec3_zero`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1133)
+- [`math\linear\glm_vec4`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1134) — init vec4 using vec3
+- [`math\linear\glm_vec4_abs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1135) — absolute value of each vector item
+- [`math\linear\glm_vec4_add`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1136) — add b vector to a vector store result in dest
+- [`math\linear\glm_vec4_addadd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1137) — add two vectors and add result to sum
+- [`math\linear\glm_vec4_adds`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1138) — add scalar to v vector store result in dest (d = v + vec(s))
+- [`math\linear\glm_vec4_addsub`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1139) — add two vectors and sub result to dest
+- [`math\linear\glm_vec4_applesimd`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1140) — converts vec4 to Apple's simd type simd_float4
+- [`math\linear\glm_vec4_broadcast`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1141) — fill a vector with specified value
+- [`math\linear\glm_vec4_clamp`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1142) — clamp vector's individual members between min and max values
+- [`math\linear\glm_vec4_copy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1143) — copy all members of [a] to [dest]
+- [`math\linear\glm_vec4_copy3`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1144) — copy first 3 members of [a] to [dest]
+- [`math\linear\glm_vec4_cubic`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1145) — helper to fill vec4 as [S^3, S^2, S, 1]
+- [`math\linear\glm_vec4_distance`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1146) — distance between two vectors
+- [`math\linear\glm_vec4_distance2`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1147) — squared distance between two vectors
+- [`math\linear\glm_vec4_div`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1148) — div vector with another component-wise division: d = a / b
+- [`math\linear\glm_vec4_divs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1149) — div vec4 vector with scalar: d = v / s
+- [`math\linear\glm_vec4_dot`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1150)
+- [`math\linear\glm_vec4_eq`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1153) — check if vector is equal to value (without epsilon)
+- [`math\linear\glm_vec4_eq_all`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1154) — check if vector members are equal (without epsilon)
+- [`math\linear\glm_vec4_eq_eps`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1155) — check if vector is equal to value (with epsilon)
+
+[All operator groups](../operators.en.md) · [Linear algebra](math-linear.en.md)

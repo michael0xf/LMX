@@ -1,0 +1,315 @@
+# Текстуры, изображения и sampler — 1
+
+[Все группы операторов](../operators.ru.md) · [Графика и GPU](image-gpu.ru.md)
+
+Группа: `image\gpu`.
+
+[Справка библиотеки](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) · [Каталог операций](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx)
+
+<a id="purpose-textures"></a>
+## Текстуры, изображения и sampler
+
+Хранение изображений, выборка текстур и настройка sampler.
+
+- [`image\gpu\SDL_BindGPUComputeSamplers`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4700) — Привязать пары текстура–сэмплер к вычислительному шейдеру.
+- [`image\gpu\SDL_BindGPUComputeStorageTextures`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4702) — Привязать текстуры хранения к вычислительному конвейеру только для чтения.
+- [`image\gpu\SDL_BindGPUFragmentSamplers`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4703) — Привязать пары текстура–сэмплер к фрагментному шейдеру.
+- [`image\gpu\SDL_BindGPUFragmentStorageTextures`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4705) — Привязать текстуры хранения к фрагментному шейдеру.
+- [`image\gpu\SDL_BindGPUVertexSamplers`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4709) — Привязать пары текстура–сэмплер к вершинному шейдеру.
+- [`image\gpu\SDL_BindGPUVertexStorageTextures`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4711) — Привязать текстуры хранения к вершинному шейдеру.
+- [`image\gpu\SDL_BlitGPUTexture`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4712) — Перенести область исходной текстуры в область целевой текстуры.
+- [`image\gpu\SDL_CalculateGPUTextureFormatSize`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4733) — Вычислить размер текстуры в байтах по формату и размерам.
+- [`image\gpu\SDL_CopyGPUTextureToTexture`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4778) — Скопировать данные из одной текстуры в другую.
+- [`image\gpu\SDL_CreateGPUSampler`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4797) — Создать сэмплер для привязки текстур в графическом конвейере.
+- [`image\gpu\SDL_CreateGPUTexture`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4799) — Создать текстуру для графики или вычислений.
+- [`image\gpu\SDL_CreateTexture`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4818) — Создать текстуру для контекста отрисовки.
+- [`image\gpu\SDL_CreateTextureFromSurface`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4819) — Создать текстуру из существующей поверхности.
+- [`image\gpu\SDL_CreateTextureWithProperties`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4820) — Создать текстуру для контекста отрисовки с указанными свойствами.
+- [`image\gpu\SDL_DestroyTexture`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4874) — Уничтожить указанную текстуру.
+- [`image\gpu\SDL_DownloadFromGPUTexture`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4886) — Запланировать на GPU копирование данных из текстуры в буфер передачи.
+- [`image\gpu\SDL_GPUTextureFormatTexelBlockSize`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4962) — Получить размер блока текселей для указанного формата текстуры.
+- [`image\gpu\SDL_GPUTextureSupportsFormat`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4963) — Проверить поддержку формата текстуры для указанного типа и назначения.
+- [`image\gpu\SDL_GPUTextureSupportsSampleCount`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4964) — Проверить поддержку числа отсчётов для указанного формата текстуры.
+- [`image\gpu\SDL_GenerateMipmapsForGPUTexture`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5019) — Создать уровни mipmap для текстуры.
+- [`image\gpu\SDL_GetDefaultTextureScaleMode`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5091) — Получить режим масштабирования текстур по умолчанию.
+- [`image\gpu\SDL_GetGPUTextureFormatFromPixelFormat`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5120) — Получить формат текстуры GPU, соответствующий формату пикселей SDL.
+- [`image\gpu\SDL_GetPixelFormatFromGPUTextureFormat`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5254) — Получить формат пикселей SDL, соответствующий формату текстуры GPU.
+- [`image\gpu\SDL_GetRenderTextureAddressMode`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5296) — Получить режим адресации текстур, используемый SDL_RenderGeometry().
+- [`image\gpu\SDL_GetTextureAlphaMod`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5342) — Получить дополнительный множитель альфа-канала при копировании текстуры.
+- [`image\gpu\SDL_GetTextureAlphaModFloat`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5343) — Получить дополнительный множитель альфа-канала при копировании текстуры.
+- [`image\gpu\SDL_GetTextureBlendMode`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5344) — Получить режим смешивания при копировании текстуры.
+- [`image\gpu\SDL_GetTextureColorMod`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5345) — Получить дополнительный цветовой множитель при копировании текстуры.
+- [`image\gpu\SDL_GetTextureColorModFloat`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5346) — Получить дополнительный цветовой множитель при копировании текстуры.
+- [`image\gpu\SDL_GetTexturePalette`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5347) — Получить палитру текстуры.
+- [`image\gpu\SDL_GetTextureProperties`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5348) — Получить свойства текстуры.
+- [`image\gpu\SDL_GetTextureScaleMode`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5349) — Получить режим масштабирования текстуры.
+- [`image\gpu\SDL_GetTextureSize`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5350) — Получить размеры текстуры как числа с плавающей точкой.
+- [`image\gpu\SDL_LockTexture`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5583) — Заблокировать область текстуры только для записи пикселей.
+- [`image\gpu\SDL_LockTextureToSurface`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5584) — Заблокировать область текстуры для записи пикселей и представить её как поверхность SDL.
+- [`image\gpu\SDL_ReleaseGPUSampler`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5750) — Освободить сэмплер после завершения использующих его операций.
+- [`image\gpu\SDL_ReleaseGPUTexture`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5752) — Освободить текстуру после завершения использующих её операций.
+- [`image\gpu\SDL_RenderTexture`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5816) — Скопировать часть текстуры в текущую цель отрисовки с субпиксельной точностью.
+- [`image\gpu\SDL_RenderTexture9Grid`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5817) — Скопировать с масштабированием по сетке 3×3 в текущую цель рендеринга с субпиксельной точностью.
+- [`image\gpu\SDL_RenderTexture9GridTiled`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5818) — Скопировать с масштабированием по сетке 3×3 в текущую цель рендеринга с субпиксельной точностью.
+- [`image\gpu\SDL_RenderTextureAffine`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5819) — Скопировать часть текстуры в текущую цель отрисовки с аффинным преобразованием и субпиксельной точностью.
+- [`image\gpu\SDL_RenderTextureRotated`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5820) — Скопировать часть текстуры в текущую цель отрисовки с поворотом, отражением и субпиксельной точностью.
+- [`image\gpu\SDL_RenderTextureTiled`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5821) — Повторить часть текстуры плиткой в текущей цели рендеринга с субпиксельной точностью.
+- [`image\gpu\SDL_SetDefaultTextureScaleMode`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5903) — Задать режим масштабирования новых текстур по умолчанию для данного рендерера.
+- [`image\gpu\SDL_SetGPUTextureName`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5918) — Задать произвольную строковую метку текстуры.
+- [`image\gpu\SDL_SetRenderTextureAddressMode`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5961) — Задать режим адресации текстуры для `SDL_RenderGeometry()`.
+- [`image\gpu\SDL_SetTextureAlphaMod`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5976) — Задать дополнительный множитель альфа-канала для операций копирования при рендеринге.
+- [`image\gpu\SDL_SetTextureAlphaModFloat`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5977) — Задать дополнительный множитель альфа-канала для операций копирования при рендеринге.
+- [`image\gpu\SDL_SetTextureBlendMode`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5978) — Задать режим смешивания текстуры для `SDL_RenderTexture()`.
+- [`image\gpu\SDL_SetTextureColorMod`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5979) — Задать дополнительный цветовой множитель для копирования при рендеринге.
+- [`image\gpu\SDL_SetTextureColorModFloat`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5980) — Задать дополнительный цветовой множитель для копирования при рендеринге.
+- [`image\gpu\SDL_SetTexturePalette`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5981) — Задать палитру текстуры.
+- [`image\gpu\SDL_SetTextureScaleMode`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5982) — Задать режим масштабирования текстуры.
+- [`image\gpu\SDL_UnlockTexture`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6105) — Разблокировать текстуру, при необходимости загрузив изменения в видеопамять.
+- [`image\gpu\SDL_UpdateNVTexture`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6113) — Обновить пиксели прямоугольной области плоскостной текстуры NV12 или NV21.
+- [`image\gpu\SDL_UpdateTexture`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6115) — Обновить пиксели заданной прямоугольной области текстуры.
+- [`image\gpu\SDL_UpdateYUVTexture`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6119) — Обновить пиксели прямоугольной области плоскостной текстуры YV12 или IYUV.
+- [`image\gpu\SDL_UploadToGPUTexture`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6121) — Загрузить данные из передаточного буфера в текстуру.
+- [`image\gpu\glActiveTexture`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6597)
+- [`image\gpu\glActiveTextureARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6598)
+- [`image\gpu\glApplyTextureEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6608)
+- [`image\gpu\glAreTexturesResident`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6610)
+- [`image\gpu\glAreTexturesResidentEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6611)
+- [`image\gpu\glBindImageTexture`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6658)
+- [`image\gpu\glBindImageTextureEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6659)
+- [`image\gpu\glBindImageTextures`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6660)
+- [`image\gpu\glBindMultiTextureEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6663)
+- [`image\gpu\glBindSampler`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6671)
+- [`image\gpu\glBindSamplers`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6672)
+- [`image\gpu\glBindTexGenParameterEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6674)
+- [`image\gpu\glBindTexture`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6675)
+- [`image\gpu\glBindTextureEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6676)
+- [`image\gpu\glBindTextureUnit`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6677)
+- [`image\gpu\glBindTextureUnitParameterEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6678)
+- [`image\gpu\glBindTextures`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6679)
+- [`image\gpu\glClearPixelLocalStorageuiEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6791)
+- [`image\gpu\glClearTexImage`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6793)
+- [`image\gpu\glClearTexImageEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6794)
+- [`image\gpu\glClearTexSubImage`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6795)
+- [`image\gpu\glClearTexSubImageEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6796)
+- [`image\gpu\glClientActiveTexture`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6797)
+- [`image\gpu\glClientActiveTextureARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6798)
+- [`image\gpu\glCompressedMultiTexImage1DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6896)
+- [`image\gpu\glCompressedMultiTexImage2DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6897)
+- [`image\gpu\glCompressedMultiTexImage3DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6898)
+- [`image\gpu\glCompressedMultiTexSubImage1DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6899)
+- [`image\gpu\glCompressedMultiTexSubImage2DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6900)
+- [`image\gpu\glCompressedMultiTexSubImage3DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6901)
+- [`image\gpu\glCompressedTexImage1D`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6902)
+- [`image\gpu\glCompressedTexImage1DARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6903)
+- [`image\gpu\glCompressedTexImage2D`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6904)
+- [`image\gpu\glCompressedTexImage2DARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6905)
+- [`image\gpu\glCompressedTexImage3D`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6906)
+- [`image\gpu\glCompressedTexImage3DARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6907)
+- [`image\gpu\glCompressedTexImage3DOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6908)
+- [`image\gpu\glCompressedTexSubImage1D`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6909)
+- [`image\gpu\glCompressedTexSubImage1DARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6910)
+- [`image\gpu\glCompressedTexSubImage2D`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6911)
+- [`image\gpu\glCompressedTexSubImage2DARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6912)
+- [`image\gpu\glCompressedTexSubImage3D`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6913)
+- [`image\gpu\glCompressedTexSubImage3DARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6914)
+- [`image\gpu\glCompressedTexSubImage3DOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6915)
+- [`image\gpu\glCompressedTextureImage1DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6916)
+- [`image\gpu\glCompressedTextureImage2DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6917)
+- [`image\gpu\glCompressedTextureImage3DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6918)
+- [`image\gpu\glCompressedTextureSubImage1D`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6919)
+- [`image\gpu\glCompressedTextureSubImage1DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6920)
+- [`image\gpu\glCompressedTextureSubImage2D`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6921)
+- [`image\gpu\glCompressedTextureSubImage2DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6922)
+- [`image\gpu\glCompressedTextureSubImage3D`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6923)
+- [`image\gpu\glCompressedTextureSubImage3DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6924)
+- [`image\gpu\glCopyImageSubData`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6951)
+- [`image\gpu\glCopyImageSubDataEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6952)
+- [`image\gpu\glCopyImageSubDataNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6953)
+- [`image\gpu\glCopyImageSubDataOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6954)
+- [`image\gpu\glCopyMultiTexImage1DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6955)
+- [`image\gpu\glCopyMultiTexImage2DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6956)
+- [`image\gpu\glCopyMultiTexSubImage1DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6957)
+- [`image\gpu\glCopyMultiTexSubImage2DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6958)
+- [`image\gpu\glCopyMultiTexSubImage3DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6959)
+- [`image\gpu\glCopyTexImage1D`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6963)
+- [`image\gpu\glCopyTexImage1DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6964)
+- [`image\gpu\glCopyTexImage2D`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6965)
+- [`image\gpu\glCopyTexImage2DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6966)
+- [`image\gpu\glCopyTexSubImage1D`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6967)
+- [`image\gpu\glCopyTexSubImage1DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6968)
+- [`image\gpu\glCopyTexSubImage2D`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6969)
+- [`image\gpu\glCopyTexSubImage2DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6970)
+- [`image\gpu\glCopyTexSubImage3D`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6971)
+- [`image\gpu\glCopyTexSubImage3DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6972)
+- [`image\gpu\glCopyTexSubImage3DOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6973)
+- [`image\gpu\glCopyTextureImage1DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6974)
+- [`image\gpu\glCopyTextureImage2DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6975)
+- [`image\gpu\glCopyTextureLevelsAPPLE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6976)
+- [`image\gpu\glCopyTextureSubImage1D`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6977)
+- [`image\gpu\glCopyTextureSubImage1DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6978)
+- [`image\gpu\glCopyTextureSubImage2D`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6979)
+- [`image\gpu\glCopyTextureSubImage2DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6980)
+- [`image\gpu\glCopyTextureSubImage3D`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6981)
+- [`image\gpu\glCopyTextureSubImage3DEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6982)
+- [`image\gpu\glCreateSamplers`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7002)
+- [`image\gpu\glCreateTextures`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7011)
+- [`image\gpu\glDeleteSamplers`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7062)
+- [`image\gpu\glDeleteTextures`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7068)
+- [`image\gpu\glDeleteTexturesEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7069)
+- [`image\gpu\glDetailTexFuncSGIS`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7095)
+- [`image\gpu\glDrawTextureNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7168)
+- [`image\gpu\glDrawVkImageNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7176)
+- [`image\gpu\glEGLImageTargetTexStorageEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7178)
+- [`image\gpu\glEGLImageTargetTexture2DOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7179)
+- [`image\gpu\glEGLImageTargetTextureStorageEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7180)
+- [`image\gpu\glExtGetTexLevelParameterivQCOM`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7251)
+- [`image\gpu\glExtGetTexSubImageQCOM`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7252)
+- [`image\gpu\glExtGetTexturesQCOM`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7253)
+- [`image\gpu\glExtTexObjectStateOverrideiQCOM`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7255)
+- [`image\gpu\glExtrapolateTex2DQCOM`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7257)
+- [`image\gpu\glGenSamplers`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7383)
+- [`image\gpu\glGenTextures`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7386)
+- [`image\gpu\glGenTexturesEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7387)
+- [`image\gpu\glGenerateMipmap`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7394)
+- [`image\gpu\glGenerateMipmapEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7395)
+- [`image\gpu\glGenerateMultiTexMipmapEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7396)
+- [`image\gpu\glGenerateTextureMipmap`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7397)
+- [`image\gpu\glGenerateTextureMipmapEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7398)
+- [`image\gpu\glGetCompressedMultiTexImageEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7448)
+- [`image\gpu\glGetCompressedTexImage`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7449)
+- [`image\gpu\glGetCompressedTexImageARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7450)
+- [`image\gpu\glGetCompressedTextureImage`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7451)
+- [`image\gpu\glGetCompressedTextureImageEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7452)
+- [`image\gpu\glGetCompressedTextureSubImage`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7453)
+- [`image\gpu\glGetDetailTexFuncSGIS`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7466)
+- [`image\gpu\glGetImageHandleARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7514)
+- [`image\gpu\glGetImageHandleNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7515)
+- [`image\gpu\glGetImageTransformParameterfvHP`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7516)
+- [`image\gpu\glGetImageTransformParameterivHP`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7517)
+- [`image\gpu\glGetMultiTexEnvfvEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7564)
+- [`image\gpu\glGetMultiTexEnvivEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7565)
+- [`image\gpu\glGetMultiTexGendvEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7566)
+- [`image\gpu\glGetMultiTexGenfvEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7567)
+- [`image\gpu\glGetMultiTexGenivEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7568)
+- [`image\gpu\glGetMultiTexImageEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7569)
+- [`image\gpu\glGetMultiTexLevelParameterfvEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7570)
+- [`image\gpu\glGetMultiTexLevelParameterivEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7571)
+- [`image\gpu\glGetMultiTexParameterIivEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7572)
+- [`image\gpu\glGetMultiTexParameterIuivEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7573)
+- [`image\gpu\glGetMultiTexParameterfvEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7574)
+- [`image\gpu\glGetMultiTexParameterivEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7575)
+- [`image\gpu\glGetPathTexGenfvNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7625)
+- [`image\gpu\glGetPathTexGenivNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7626)
+- [`image\gpu\glGetPixelTexGenParameterfvSGIS`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7641)
+- [`image\gpu\glGetPixelTexGenParameterivSGIS`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7642)
+- [`image\gpu\glGetSamplerParameterIiv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7705)
+- [`image\gpu\glGetSamplerParameterIivEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7706)
+- [`image\gpu\glGetSamplerParameterIivOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7707)
+- [`image\gpu\glGetSamplerParameterIuiv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7708)
+- [`image\gpu\glGetSamplerParameterIuivEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7709)
+- [`image\gpu\glGetSamplerParameterIuivOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7710)
+- [`image\gpu\glGetSamplerParameterfv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7711)
+- [`image\gpu\glGetSamplerParameteriv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7712)
+- [`image\gpu\glGetSharpenTexFuncSGIS`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7724)
+- [`image\gpu\glGetTexBumpParameterfvATI`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7732)
+- [`image\gpu\glGetTexBumpParameterivATI`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7733)
+- [`image\gpu\glGetTexEnvfv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7734)
+- [`image\gpu\glGetTexEnviv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7735)
+- [`image\gpu\glGetTexEnvxvOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7736)
+- [`image\gpu\glGetTexFilterFuncSGIS`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7737)
+- [`image\gpu\glGetTexGendv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7738)
+- [`image\gpu\glGetTexGenfv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7739)
+- [`image\gpu\glGetTexGeniv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7740)
+- [`image\gpu\glGetTexGenxvOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7741)
+- [`image\gpu\glGetTexImage`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7742)
+- [`image\gpu\glGetTexLevelParameterfv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7743)
+- [`image\gpu\glGetTexLevelParameteriv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7744)
+- [`image\gpu\glGetTexLevelParameterxvOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7745)
+- [`image\gpu\glGetTexParameterIiv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7746)
+- [`image\gpu\glGetTexParameterIivEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7747)
+- [`image\gpu\glGetTexParameterIivOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7748)
+- [`image\gpu\glGetTexParameterIuiv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7749)
+- [`image\gpu\glGetTexParameterIuivEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7750)
+- [`image\gpu\glGetTexParameterIuivOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7751)
+- [`image\gpu\glGetTexParameterPointervAPPLE`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7752)
+- [`image\gpu\glGetTexParameterfv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7753)
+- [`image\gpu\glGetTexParameteriv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7754)
+- [`image\gpu\glGetTexParameterxvOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7755)
+- [`image\gpu\glGetTextureHandleARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7756)
+- [`image\gpu\glGetTextureHandleIMG`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7757)
+- [`image\gpu\glGetTextureHandleNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7758)
+- [`image\gpu\glGetTextureImage`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7759)
+- [`image\gpu\glGetTextureImageEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7760)
+- [`image\gpu\glGetTextureLevelParameterfv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7761)
+- [`image\gpu\glGetTextureLevelParameterfvEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7762)
+- [`image\gpu\glGetTextureLevelParameteriv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7763)
+- [`image\gpu\glGetTextureLevelParameterivEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7764)
+- [`image\gpu\glGetTextureParameterIiv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7765)
+- [`image\gpu\glGetTextureParameterIivEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7766)
+- [`image\gpu\glGetTextureParameterIuiv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7767)
+- [`image\gpu\glGetTextureParameterIuivEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7768)
+- [`image\gpu\glGetTextureParameterfv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7769)
+- [`image\gpu\glGetTextureParameterfvEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7770)
+- [`image\gpu\glGetTextureParameteriv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7771)
+- [`image\gpu\glGetTextureParameterivEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7772)
+- [`image\gpu\glGetTextureSamplerHandleARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7773)
+- [`image\gpu\glGetTextureSamplerHandleIMG`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7774)
+- [`image\gpu\glGetTextureSamplerHandleNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7775)
+- [`image\gpu\glGetTextureSubImage`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7776)
+- [`image\gpu\glGetnCompressedTexImage`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7853)
+- [`image\gpu\glGetnCompressedTexImageARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7854)
+- [`image\gpu\glGetnTexImage`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7877)
+- [`image\gpu\glGetnTexImageARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7878)
+- [`image\gpu\glImageTransformParameterfHP`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7907)
+- [`image\gpu\glImageTransformParameterfvHP`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7908)
+- [`image\gpu\glImageTransformParameteriHP`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7909)
+- [`image\gpu\glImageTransformParameterivHP`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7910)
+- [`image\gpu\glInvalidateTexImage`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7949)
+- [`image\gpu\glInvalidateTexSubImage`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7950)
+- [`image\gpu\glIsImageHandleResidentARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7966)
+- [`image\gpu\glIsImageHandleResidentNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7967)
+- [`image\gpu\glIsSampler`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7988)
+- [`image\gpu\glIsTexture`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7994)
+- [`image\gpu\glIsTextureEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7995)
+- [`image\gpu\glIsTextureHandleResidentARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7996)
+- [`image\gpu\glIsTextureHandleResidentNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L7997)
+- [`image\gpu\glLGPUCopyImageSubDataNVX`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8005)
+- [`image\gpu\glMakeImageHandleNonResidentARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8049)
+- [`image\gpu\glMakeImageHandleNonResidentNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8050)
+- [`image\gpu\glMakeImageHandleResidentARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8051)
+- [`image\gpu\glMakeImageHandleResidentNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8052)
+- [`image\gpu\glMakeTextureHandleNonResidentARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8055)
+- [`image\gpu\glMakeTextureHandleNonResidentNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8056)
+- [`image\gpu\glMakeTextureHandleResidentARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8057)
+- [`image\gpu\glMakeTextureHandleResidentNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8058)
+- [`image\gpu\glMapTexture2DINTEL`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8084)
+- [`image\gpu\glMultiTexBufferEXT`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8170)
+- [`image\gpu\glMultiTexCoord1bOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8171)
+- [`image\gpu\glMultiTexCoord1bvOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8172)
+- [`image\gpu\glMultiTexCoord1d`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8173)
+- [`image\gpu\glMultiTexCoord1dARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8174)
+- [`image\gpu\glMultiTexCoord1dv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8175)
+- [`image\gpu\glMultiTexCoord1dvARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8176)
+- [`image\gpu\glMultiTexCoord1f`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8177)
+- [`image\gpu\glMultiTexCoord1fARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8178)
+- [`image\gpu\glMultiTexCoord1fv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8179)
+- [`image\gpu\glMultiTexCoord1fvARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8180)
+- [`image\gpu\glMultiTexCoord1hNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8181)
+- [`image\gpu\glMultiTexCoord1hvNV`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8182)
+- [`image\gpu\glMultiTexCoord1i`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8183)
+- [`image\gpu\glMultiTexCoord1iARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8184)
+- [`image\gpu\glMultiTexCoord1iv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8185)
+- [`image\gpu\glMultiTexCoord1ivARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8186)
+- [`image\gpu\glMultiTexCoord1s`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8187)
+- [`image\gpu\glMultiTexCoord1sARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8188)
+- [`image\gpu\glMultiTexCoord1sv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8189)
+- [`image\gpu\glMultiTexCoord1svARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8190)
+- [`image\gpu\glMultiTexCoord1xOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8191)
+- [`image\gpu\glMultiTexCoord1xvOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8192)
+- [`image\gpu\glMultiTexCoord2bOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8193)
+- [`image\gpu\glMultiTexCoord2bvOES`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8194)
+- [`image\gpu\glMultiTexCoord2d`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8195)
+- [`image\gpu\glMultiTexCoord2dARB`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8196)
+- [`image\gpu\glMultiTexCoord2dv`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L8197)
+
+[Все группы операторов](../operators.ru.md) · [Графика и GPU](image-gpu.ru.md)

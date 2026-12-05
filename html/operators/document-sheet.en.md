@@ -4,19 +4,46 @@
 
 Group: `document\sheet`.
 
-## Libraries
+| LMX adapters | Help | Operation catalog |
+| --- | --- | --- |
+| [`knowledge_extra_libxls.lm3`](../../docs/core_catalog/bindings/knowledge_extra_libxls.lm3) | [Help](../../docs/core_catalog/bindings/knowledge_extra_libxls.help.lmx) | [Catalog](../../docs/core_catalog/catalog/knowledge_extra_libxls.lmx) |
+| [`xlsxio_xlsxio.lm3`](../../docs/core_catalog/bindings/xlsxio_xlsxio.lm3) | [Help](../../docs/core_catalog/bindings/xlsxio_xlsxio.help.lmx) | [Catalog](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx) |
 
-- [libxls](#library-knowledge-extra-libxls)
-- [xlsxio](#library-xlsxio-xlsxio)
+## Contents
 
-<a id="library-knowledge-extra-libxls"></a>
-## libxls
+- [Cells and rows](#purpose-cells)
+- [Worksheets and workbooks](#purpose-sheets)
+- [Reading, writing and options](#purpose-files)
 
-Read legacy XLS workbooks and interpret their formatting and cell data.
+<a id="purpose-cells"></a>
+## Cells and rows
 
-[Library help](../../docs/core_catalog/bindings/knowledge_extra_libxls.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/knowledge_extra_libxls.lm3) · [Operation catalog](../../docs/core_catalog/catalog/knowledge_extra_libxls.lmx)
+- [`document\sheet\xls_cell`](../../docs/core_catalog/catalog/knowledge_extra_libxls.lmx#L49)
+- [`document\sheet\xls_getColor`](../../docs/core_catalog/catalog/knowledge_extra_libxls.lmx#L55)
+- [`document\sheet\xls_getfcell`](../../docs/core_catalog/catalog/knowledge_extra_libxls.lmx#L59)
+- [`document\sheet\xls_row`](../../docs/core_catalog/catalog/knowledge_extra_libxls.lmx#L65)
+- [`document\sheet\xls_showCell`](../../docs/core_catalog/catalog/knowledge_extra_libxls.lmx#L69)
+- [`document\sheet\xls_showColinfo`](../../docs/core_catalog/catalog/knowledge_extra_libxls.lmx#L70)
+- [`document\sheet\xls_showROW`](../../docs/core_catalog/catalog/knowledge_extra_libxls.lmx#L73)
+- [`document\sheet\xlsxioread_sheet_last_column_index`](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx#L61) — get index of last column read from current row in worksheet (returns 0 if no column was read yet)
+- [`document\sheet\xlsxioread_sheet_last_row_index`](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx#L62) — get index of last row read from worksheet (returns 0 if no row was read yet)
+- [`document\sheet\xlsxioread_sheet_next_cell`](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx#L63) — get next cell from worksheet
+- [`document\sheet\xlsxioread_sheet_next_cell_datetime`](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx#L64) — get next cell from worksheet as date and time data
+- [`document\sheet\xlsxioread_sheet_next_cell_float`](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx#L65) — get next cell from worksheet as a floating point value
+- [`document\sheet\xlsxioread_sheet_next_cell_int`](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx#L66) — get next cell from worksheet as an integer
+- [`document\sheet\xlsxioread_sheet_next_cell_string`](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx#L67) — get next cell from worksheet as a string
+- [`document\sheet\xlsxioread_sheet_next_row`](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx#L68) — get next row from worksheet (to be called before each row)
+- [`document\sheet\xlsxiowrite_add_cell_datetime`](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx#L73) — add a cell with date and time data
+- [`document\sheet\xlsxiowrite_add_cell_float`](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx#L74) — add a cell with floating point data
+- [`document\sheet\xlsxiowrite_add_cell_int`](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx#L75) — add a cell with integer data
+- [`document\sheet\xlsxiowrite_add_cell_string`](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx#L76) — add a cell with string data
+- [`document\sheet\xlsxiowrite_add_column`](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx#L77) — add a column cell
+- [`document\sheet\xlsxiowrite_next_row`](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx#L81) — mark the end of a row (next cell will start on a new row)
+- [`document\sheet\xlsxiowrite_set_detection_rows`](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx#L83) — specify how many initial rows will be buffered in memory to determine column widths
+- [`document\sheet\xlsxiowrite_set_row_height`](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx#L84) — specify the row height to use for the current and next rows
 
-### Example
+<a id="example-capi_ae34785fdcd44863"></a>
+### Example: `document\sheet\xls_getColor`
 
 Map palette index 8 to black RGB value 0.
 
@@ -41,62 +68,10 @@ The prepared request contains these native arguments:
 
 The example check expects: `0`.
 
-[Example, result check and source references](../../docs/core_catalog/bindings/knowledge_extra_libxls.help.lmx)
+[Example and result check](../../docs/core_catalog/bindings/knowledge_extra_libxls.help.lmx)
 
-### Operations
-
-The first column gives the catalog path; the declaration describes the C interface.
-
-#### `libxls/xlstool.h`
-
-| Operation | Reference and C signature |
-| --- | --- |
-| [`document\sheet\codepage_decode`](../../third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L42) | `char * codepage_decode ( const char * s , size_t len , xlsWorkBook * pWB )` |
-| [`document\sheet\get_string`](../../third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L45) | `char * get_string ( const char * s , size_t len , BYTE is2 , xlsWorkBook * pWB )` |
-| [`document\sheet\transcode_utf16_to_utf8`](../../third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L44) | `char * transcode_utf16_to_utf8 ( const char * s , size_t len )` |
-| [`document\sheet\unicode_decode`](../../third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L43) | `char * unicode_decode ( const char * s , size_t len , xlsWorkBook * pWB )` |
-| [`document\sheet\verbose`](../../third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L40) | `void verbose ( char * str )` |
-| [`document\sheet\xls_getCSS`](../../third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L56) | `char * xls_getCSS ( xlsWorkBook * pWB )` |
-| [`document\sheet\xls_getColor`](../../third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L46) | `DWORD xls_getColor ( const WORD color , WORD def )` |
-| [`document\sheet\xls_getfcell`](../../third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L55) | `char * xls_getfcell ( xlsWorkBook * pWB , struct st_cell_data * cell , BYTE * label )` |
-| [`document\sheet\xls_showBOF`](../../third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L57) | `void xls_showBOF ( BOF * bof )` |
-| [`document\sheet\xls_showBookInfo`](../../third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L48) | `void xls_showBookInfo ( xlsWorkBook * pWB )` |
-| [`document\sheet\xls_showCell`](../../third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L51) | `void xls_showCell ( struct st_cell_data * cell )` |
-| [`document\sheet\xls_showColinfo`](../../third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L50) | `void xls_showColinfo ( struct st_colinfo_data * col )` |
-| [`document\sheet\xls_showFont`](../../third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L52) | `void xls_showFont ( struct st_font_data * font )` |
-| [`document\sheet\xls_showFormat`](../../third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L54) | `void xls_showFormat ( struct st_format_data * format )` |
-| [`document\sheet\xls_showROW`](../../third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L49) | `void xls_showROW ( struct st_row_data * row )` |
-| [`document\sheet\xls_showXF`](../../third_party/lmx_c99_compact/vendor/libxls/include/libxls/xlstool.h#L53) | `void xls_showXF ( XF8 * xf )` |
-
-#### `xls.h`
-
-| Operation | Reference and C signature |
-| --- | --- |
-| [`document\sheet\xls`](../../third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L69) | `int xls ( int debug )` |
-| [`document\sheet\xls_cell`](../../third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L94) | `xlsCell * xls_cell ( xlsWorkSheet * pWS , WORD cellRow , WORD cellCol )` |
-| [`document\sheet\xls_close_WB`](../../third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L80) | `void xls_close_WB ( xlsWorkBook * pWB )` |
-| [`document\sheet\xls_close_WS`](../../third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L87) | `void xls_close_WS ( xlsWorkSheet * pWS )` |
-| [`document\sheet\xls_close_summaryInfo`](../../third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L90) | `void xls_close_summaryInfo ( xlsSummaryInfo * pSI )` |
-| [`document\sheet\xls_getError`](../../third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L67) | `const char * xls_getError ( xls_error_t code )` |
-| [`document\sheet\xls_getVersion`](../../third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L66) | `const char * xls_getVersion ( void )` |
-| [`document\sheet\xls_getWorkSheet`](../../third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L86) | `xlsWorkSheet * xls_getWorkSheet ( xlsWorkBook * pWB , int num )` |
-| [`document\sheet\xls_open`](../../third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L83) | `xlsWorkBook * xls_open ( const char * file , const char * charset )` |
-| [`document\sheet\xls_open_buffer`](../../third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L78) | `xlsWorkBook * xls_open_buffer ( const unsigned char * data , size_t data_len , const char * charset , xls_error_t * outError )` |
-| [`document\sheet\xls_open_file`](../../third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L77) | `xlsWorkBook * xls_open_file ( const char * file , const char * charset , xls_error_t * outError )` |
-| [`document\sheet\xls_parseWorkBook`](../../third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L72) | `xls_error_t xls_parseWorkBook ( xlsWorkBook * pWB )` |
-| [`document\sheet\xls_parseWorkSheet`](../../third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L73) | `xls_error_t xls_parseWorkSheet ( xlsWorkSheet * pWS )` |
-| [`document\sheet\xls_row`](../../third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L93) | `xlsRow * xls_row ( xlsWorkSheet * pWS , WORD cellRow )` |
-| [`document\sheet\xls_set_formula_hander`](../../third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L70) | `void xls_set_formula_hander ( xls_formula_handler handler )` |
-| [`document\sheet\xls_summaryInfo`](../../third_party/lmx_c99_compact/vendor/libxls/include/xls.h#L89) | `xlsSummaryInfo * xls_summaryInfo ( xlsWorkBook * pWB )` |
-
-<a id="library-xlsxio-xlsxio"></a>
-## xlsxio
-
-Streaming spreadsheet readers traverse sheets, rows and cells while exposing one-based cell positions.
-
-[Library help](../../docs/core_catalog/bindings/xlsxio_xlsxio.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/xlsxio_xlsxio.lm3) · [Operation catalog](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx)
-
-### Example
+<a id="example-capi_85ce5360743d7f46"></a>
+### Example: `document\sheet\xlsxioread_sheet_last_column_index`
 
 Read two present cells A1 and B1 from the first row of a small workbook, then report current column 2.
 
@@ -122,59 +97,62 @@ Conditions of this example:
 
 - The fixture checks the reader, sheet and cell-read results before this accessor. Both cells are present, so no padding or skip-extra-cell behavior is involved.
 - Use the retained MiniZip/Expat stack and matching XLSXIO character profile.
-- The fixture frees returned cell strings with xlsxioread\_free, keeps the sheet and reader open through the query, then closes the sheet before its reader.
+- The fixture frees returned cell strings with xlsxioread_free, keeps the sheet and reader open through the query, then closes the sheet before its reader.
 
 The example check expects: `2`.
 
-[Example, result check and source references](../../docs/core_catalog/bindings/xlsxio_xlsxio.help.lmx)
+[Example and result check](../../docs/core_catalog/bindings/xlsxio_xlsxio.help.lmx)
 
-### Operations
+<a id="purpose-sheets"></a>
+## Worksheets and workbooks
 
-The first column gives the catalog path; the declaration describes the C interface.
+- [`document\sheet\xls_getWorkSheet`](../../docs/core_catalog/catalog/knowledge_extra_libxls.lmx#L58)
+- [`document\sheet\xls_parseWorkSheet`](../../docs/core_catalog/catalog/knowledge_extra_libxls.lmx#L64)
+- [`document\sheet\xlsxioread_list_sheets`](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx#L51) — list worksheets in .xlsx file
+- [`document\sheet\xlsxioread_sheet_close`](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx#L59)
+- [`document\sheet\xlsxioread_sheet_flags`](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx#L60) — get flags used to open worksheet
+- [`document\sheet\xlsxioread_sheet_open`](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx#L69)
+- [`document\sheet\xlsxioread_sheetlist_close`](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx#L70)
+- [`document\sheet\xlsxioread_sheetlist_next`](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx#L71) — get next worksheet name
+- [`document\sheet\xlsxioread_sheetlist_open`](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx#L72) — open list of worksheet names
 
-#### `xlsxio_read.h`
+<a id="purpose-files"></a>
+## Reading, writing and options
 
-| Operation | Reference and C signature |
-| --- | --- |
-| [`document\sheet\xlsxioread_close`](../../third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L124) | `DLL_EXPORT_XLSXIO void xlsxioread_close ( xlsxioreader handle )` |
-| [`document\sheet\xlsxioread_free`](../../third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L320) | free memory allocated by the library `DLL_EXPORT_XLSXIO void xlsxioread_free ( XLSXIOCHAR * data )` |
-| [`document\sheet\xlsxioread_get_version`](../../third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L86) | `DLL_EXPORT_XLSXIO void xlsxioread_get_version ( int * pmajor , int * pminor , int * pmicro )` |
-| [`document\sheet\xlsxioread_get_version_string`](../../third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L92) | get xlsxio\_write version string `DLL_EXPORT_XLSXIO const XLSXIOCHAR * xlsxioread_get_version_string ( )` |
-| [`document\sheet\xlsxioread_list_sheets`](../../third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L142) | list worksheets in .xlsx file `DLL_EXPORT_XLSXIO void xlsxioread_list_sheets ( xlsxioreader handle , xlsxioread_list_sheets_callback_fn callback , void * callbackdata )` |
-| [`document\sheet\xlsxioread_open`](../../third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L102) | `DLL_EXPORT_XLSXIO xlsxioreader xlsxioread_open ( const char * filename )` |
-| [`document\sheet\xlsxioread_open_filehandle`](../../third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L109) | `DLL_EXPORT_XLSXIO xlsxioreader xlsxioread_open_filehandle ( int filehandle )` |
-| [`document\sheet\xlsxioread_open_memory`](../../third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L118) | open .xlsx from memory buffer `DLL_EXPORT_XLSXIO xlsxioreader xlsxioread_open_memory ( void * data , uint64_t datalen , int freedata )` |
-| [`document\sheet\xlsxioread_process`](../../third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L197) | process all rows and columns of a worksheet in an .xlsx file `DLL_EXPORT_XLSXIO int xlsxioread_process ( xlsxioreader handle , const XLSXIOCHAR * sheetname , unsigned int flags , xlsxioread_process_cell_callback_fn cell_callback , xlsxioread_process_row_callback_fn row_callback , void * callbackdata )` |
-| [`document\sheet\xlsxioread_sheet_close`](../../third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L261) | `DLL_EXPORT_XLSXIO void xlsxioread_sheet_close ( xlsxioreadersheet sheethandle )` |
-| [`document\sheet\xlsxioread_sheet_flags`](../../third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L245) | get flags used to open worksheet `DLL_EXPORT_XLSXIO unsigned int xlsxioread_sheet_flags ( xlsxioreadersheet sheethandle )` |
-| [`document\sheet\xlsxioread_sheet_last_column_index`](../../third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L239) | get index of last column read from current row in worksheet (returns 0 if no column was read yet) `DLL_EXPORT_XLSXIO size_t xlsxioread_sheet_last_column_index ( xlsxioreadersheet sheethandle )` |
-| [`document\sheet\xlsxioread_sheet_last_row_index`](../../third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L233) | get index of last row read from worksheet (returns 0 if no row was read yet) `DLL_EXPORT_XLSXIO size_t xlsxioread_sheet_last_row_index ( xlsxioreadersheet sheethandle )` |
-| [`document\sheet\xlsxioread_sheet_next_cell`](../../third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L276) | get next cell from worksheet `DLL_EXPORT_XLSXIO XLSXIOCHAR * xlsxioread_sheet_next_cell ( xlsxioreadersheet sheethandle )` |
-| [`document\sheet\xlsxioread_sheet_next_cell_datetime`](../../third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L313) | get next cell from worksheet as date and time data `DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_datetime ( xlsxioreadersheet sheethandle , time_t * pvalue )` |
-| [`document\sheet\xlsxioread_sheet_next_cell_float`](../../third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L304) | get next cell from worksheet as a floating point value `DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_float ( xlsxioreadersheet sheethandle , double * pvalue )` |
-| [`document\sheet\xlsxioread_sheet_next_cell_int`](../../third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L295) | get next cell from worksheet as an integer `DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_int ( xlsxioreadersheet sheethandle , int64_t * pvalue )` |
-| [`document\sheet\xlsxioread_sheet_next_cell_string`](../../third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L286) | get next cell from worksheet as a string `DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_string ( xlsxioreadersheet sheethandle , XLSXIOCHAR * * pvalue )` |
-| [`document\sheet\xlsxioread_sheet_next_row`](../../third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L268) | get next row from worksheet (to be called before each row) `DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_row ( xlsxioreadersheet sheethandle )` |
-| [`document\sheet\xlsxioread_sheet_open`](../../third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L255) | `DLL_EXPORT_XLSXIO xlsxioreadersheet xlsxioread_sheet_open ( xlsxioreader handle , const XLSXIOCHAR * sheetname , unsigned int flags )` |
-| [`document\sheet\xlsxioread_sheetlist_close`](../../third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L215) | `DLL_EXPORT_XLSXIO void xlsxioread_sheetlist_close ( xlsxioreadersheetlist sheetlisthandle )` |
-| [`document\sheet\xlsxioread_sheetlist_next`](../../third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L222) | get next worksheet name `DLL_EXPORT_XLSXIO const XLSXIOCHAR * xlsxioread_sheetlist_next ( xlsxioreadersheetlist sheetlisthandle )` |
-| [`document\sheet\xlsxioread_sheetlist_open`](../../third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L209) | open list of worksheet names `DLL_EXPORT_XLSXIO xlsxioreadersheetlist xlsxioread_sheetlist_open ( xlsxioreader handle )` |
-
-#### `xlsxio_write.h`
-
-| Operation | Reference and C signature |
-| --- | --- |
-| [`document\sheet\xlsxiowrite_add_cell_datetime`](../../third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L152) | add a cell with date and time data `DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_datetime ( xlsxiowriter handle , time_t value )` |
-| [`document\sheet\xlsxiowrite_add_cell_float`](../../third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L145) | add a cell with floating point data `DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_float ( xlsxiowriter handle , double value )` |
-| [`document\sheet\xlsxiowrite_add_cell_int`](../../third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L138) | add a cell with integer data `DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_int ( xlsxiowriter handle , int64_t value )` |
-| [`document\sheet\xlsxiowrite_add_cell_string`](../../third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L131) | add a cell with string data `DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_string ( xlsxiowriter handle , const char * value )` |
-| [`document\sheet\xlsxiowrite_add_column`](../../third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L124) | add a column cell `DLL_EXPORT_XLSXIO void xlsxiowrite_add_column ( xlsxiowriter handle , const char * name , int width )` |
-| [`document\sheet\xlsxiowrite_close`](../../third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L95) | `DLL_EXPORT_XLSXIO int xlsxiowrite_close ( xlsxiowriter handle )` |
-| [`document\sheet\xlsxiowrite_get_version`](../../third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L71) | `DLL_EXPORT_XLSXIO void xlsxiowrite_get_version ( int * pmajor , int * pminor , int * pmicro )` |
-| [`document\sheet\xlsxiowrite_get_version_string`](../../third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L77) | get xlsxio\_write version string `DLL_EXPORT_XLSXIO const char * xlsxiowrite_get_version_string ( )` |
-| [`document\sheet\xlsxiowrite_next_row`](../../third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L158) | mark the end of a row (next cell will start on a new row) `DLL_EXPORT_XLSXIO void xlsxiowrite_next_row ( xlsxiowriter handle )` |
-| [`document\sheet\xlsxiowrite_open`](../../third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L88) | create and open .xlsx file `DLL_EXPORT_XLSXIO xlsxiowriter xlsxiowrite_open ( const char * filename , const char * sheetname )` |
-| [`document\sheet\xlsxiowrite_set_detection_rows`](../../third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L104) | specify how many initial rows will be buffered in memory to determine column widths `DLL_EXPORT_XLSXIO void xlsxiowrite_set_detection_rows ( xlsxiowriter handle , size_t rows )` |
-| [`document\sheet\xlsxiowrite_set_row_height`](../../third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L112) | specify the row height to use for the current and next rows `DLL_EXPORT_XLSXIO void xlsxiowrite_set_row_height ( xlsxiowriter handle , size_t height )` |
+- [`document\sheet\codepage_decode`](../../docs/core_catalog/catalog/knowledge_extra_libxls.lmx#L42)
+- [`document\sheet\get_string`](../../docs/core_catalog/catalog/knowledge_extra_libxls.lmx#L43)
+- [`document\sheet\transcode_utf16_to_utf8`](../../docs/core_catalog/catalog/knowledge_extra_libxls.lmx#L44)
+- [`document\sheet\unicode_decode`](../../docs/core_catalog/catalog/knowledge_extra_libxls.lmx#L45)
+- [`document\sheet\verbose`](../../docs/core_catalog/catalog/knowledge_extra_libxls.lmx#L46)
+- [`document\sheet\xls`](../../docs/core_catalog/catalog/knowledge_extra_libxls.lmx#L47)
+- [`document\sheet\xls_close_WB`](../../docs/core_catalog/catalog/knowledge_extra_libxls.lmx#L50)
+- [`document\sheet\xls_close_WS`](../../docs/core_catalog/catalog/knowledge_extra_libxls.lmx#L51)
+- [`document\sheet\xls_close_summaryInfo`](../../docs/core_catalog/catalog/knowledge_extra_libxls.lmx#L52)
+- [`document\sheet\xls_getCSS`](../../docs/core_catalog/catalog/knowledge_extra_libxls.lmx#L54)
+- [`document\sheet\xls_getError`](../../docs/core_catalog/catalog/knowledge_extra_libxls.lmx#L56)
+- [`document\sheet\xls_getVersion`](../../docs/core_catalog/catalog/knowledge_extra_libxls.lmx#L57)
+- [`document\sheet\xls_open`](../../docs/core_catalog/catalog/knowledge_extra_libxls.lmx#L60)
+- [`document\sheet\xls_open_buffer`](../../docs/core_catalog/catalog/knowledge_extra_libxls.lmx#L61)
+- [`document\sheet\xls_open_file`](../../docs/core_catalog/catalog/knowledge_extra_libxls.lmx#L62)
+- [`document\sheet\xls_parseWorkBook`](../../docs/core_catalog/catalog/knowledge_extra_libxls.lmx#L63)
+- [`document\sheet\xls_set_formula_hander`](../../docs/core_catalog/catalog/knowledge_extra_libxls.lmx#L66)
+- [`document\sheet\xls_showBOF`](../../docs/core_catalog/catalog/knowledge_extra_libxls.lmx#L67)
+- [`document\sheet\xls_showBookInfo`](../../docs/core_catalog/catalog/knowledge_extra_libxls.lmx#L68)
+- [`document\sheet\xls_showFont`](../../docs/core_catalog/catalog/knowledge_extra_libxls.lmx#L71)
+- [`document\sheet\xls_showFormat`](../../docs/core_catalog/catalog/knowledge_extra_libxls.lmx#L72)
+- [`document\sheet\xls_showXF`](../../docs/core_catalog/catalog/knowledge_extra_libxls.lmx#L74)
+- [`document\sheet\xls_summaryInfo`](../../docs/core_catalog/catalog/knowledge_extra_libxls.lmx#L75)
+- [`document\sheet\xlsxioread_close`](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx#L47)
+- [`document\sheet\xlsxioread_free`](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx#L48) — free memory allocated by the library
+- [`document\sheet\xlsxioread_get_version`](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx#L49)
+- [`document\sheet\xlsxioread_get_version_string`](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx#L50) — get xlsxio_write version string
+- [`document\sheet\xlsxioread_open`](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx#L53)
+- [`document\sheet\xlsxioread_open_filehandle`](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx#L54)
+- [`document\sheet\xlsxioread_open_memory`](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx#L55) — open .xlsx from memory buffer
+- [`document\sheet\xlsxioread_process`](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx#L56) — process all rows and columns of a worksheet in an .xlsx file
+- [`document\sheet\xlsxiowrite_close`](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx#L78)
+- [`document\sheet\xlsxiowrite_get_version`](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx#L79)
+- [`document\sheet\xlsxiowrite_get_version_string`](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx#L80) — get xlsxio_write version string
+- [`document\sheet\xlsxiowrite_open`](../../docs/core_catalog/catalog/xlsxio_xlsxio.lmx#L82) — create and open .xlsx file
 
 [All operator groups](../operators.en.md)

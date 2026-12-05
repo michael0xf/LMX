@@ -4,14 +4,17 @@
 
 Группа: `db\sql\vector`.
 
-<a id="library-sqlite-vec-sqlite-vec"></a>
-## sqlite_vec
-
-Добавление векторных функций и модулей виртуальных таблиц vec0/vec_each в соединение SQLite.
-
 [Справка библиотеки](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.lm3) · [Каталог операций](../../docs/core_catalog/catalog/sqlite_vec_sqlite_vec.lmx)
 
-### Пример
+<a id="purpose-operations"></a>
+## Векторный поиск в SQL
+
+- [`db\sql\vector\sqlite3_vec_init`](../../docs/core_catalog/catalog/sqlite_vec_sqlite_vec.lmx#L42)
+- [`db\sql\vector\sqlite3_vec_numpy_init`](../../docs/core_catalog/catalog/sqlite_vec_sqlite_vec.lmx#L43)
+- [`db\sql\vector\sqlite3_vec_static_blobs_init`](../../docs/core_catalog/catalog/sqlite_vec_sqlite_vec.lmx#L44)
+
+<a id="example-capi_ed587c8c4b279f1f"></a>
+### Пример: `db\sql\vector\sqlite3_vec_init`
 
 Регистрация sqlite-vec в новом соединении SQLite в памяти с проверкой SQLITE_OK.
 
@@ -31,35 +34,18 @@ Examples:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `arg_db` | A successfully opened, fixture-owned SQLite :memory: connection. |
-| `arg_pzErrMsg` | A writable char\* error-output slot initialized to NULL. |
-| `arg_pApi` | The valid SQLite extension API table for a dynamically loaded extension, or NULL only in the matching SQLITE\_CORE static-link profile. |
+| `arg_db` | Успешно открытое соединение SQLite `:memory:`, принадлежащее примеру. |
+| `arg_pzErrMsg` | Доступная для записи выходная ячейка ошибки `char*`, первоначально равная `NULL`. |
+| `arg_pApi` | Корректная таблица API расширений SQLite для динамически загружаемого расширения. `NULL` допустим только в соответствующем профиле статической компоновки `SQLITE_CORE`. |
 
 Условия примера:
 
-- The fixture must use the same SQLite library instance and ABI as the extension. The pApi contract differs between loadable and SQLITE\_CORE builds.
-- After registration, the fixture also prepares and executes SELECT vec\_distance\_l2('\[0,0\]','\[3,4\]') through the SQLite adapter.
-- SQLite retains registered function/module implementations until the connection closes. Free any allocated initialization error message with sqlite3\_free.
+- Пример должен использовать тот же экземпляр библиотеки SQLite и тот же ABI, что и расширение. Контракт `pApi` различается для загружаемых сборок и `SQLITE_CORE`.
+- После регистрации пример также подготавливает и выполняет `SELECT vec_distance_l2('[0,0]','[3,4]')` через адаптер SQLite.
+- SQLite сохраняет зарегистрированные реализации функций и модулей до закрытия соединения. Выделенное сообщение об ошибке инициализации освобождается через `sqlite3_free`.
 
 В проверке примера ожидается: `0`.
 
-[Пример, проверка результата и источники](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lmx)
-
-### Операции
-
-В первом столбце указан путь из каталога; сигнатура описывает интерфейс C.
-
-#### `sqlite_vec_amalgamation/sqlite-vec.c`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`db\sql\vector\sqlite3_vec_numpy_init`](../../third_party/lmx_c99_compact/vendor/sqlite_vec_amalgamation/sqlite-vec.c#L10149) | `SQLITE_VEC_API int sqlite3_vec_numpy_init ( sqlite3 * db , char * * pzErrMsg , const sqlite3_api_routines * pApi )` |
-| [`db\sql\vector\sqlite3_vec_static_blobs_init`](../../third_party/lmx_c99_compact/vendor/sqlite_vec_amalgamation/sqlite-vec.c#L10167) | `SQLITE_VEC_API int sqlite3_vec_static_blobs_init ( sqlite3 * db , char * * pzErrMsg , const sqlite3_api_routines * pApi )` |
-
-#### `sqlite_vec_amalgamation/sqlite-vec.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`db\sql\vector\sqlite3_vec_init`](../../third_party/lmx_c99_compact/vendor/sqlite_vec_amalgamation/sqlite-vec.h#L34) | `SQLITE_VEC_API int sqlite3_vec_init ( sqlite3 * db , char * * pzErrMsg , const sqlite3_api_routines * pApi )` |
+[Пример и проверка результата](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lmx)
 
 [Все группы операторов](../operators.ru.md)

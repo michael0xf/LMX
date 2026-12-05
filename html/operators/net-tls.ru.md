@@ -4,200 +4,194 @@
 
 Группа: `net\tls`.
 
-<a id="library-base-mbedtls"></a>
-## Mbed TLS
-
-TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. Запрос версии не требует сети или ключей.
-
 [Справка библиотеки](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/base_mbedtls.lm3) · [Каталог операций](../../docs/core_catalog/catalog/base_mbedtls.lmx)
 
-### Операции
+## Содержание
 
-В первом столбце указан путь из каталога; сигнатура описывает интерфейс C.
+- [Контексты, протоколы и настройки](#purpose-configuration)
+- [Сертификаты и проверка узла](#purpose-identity)
+- [Установление защищённого соединения](#purpose-handshake)
+- [Сессии и возобновление](#purpose-sessions)
+- [Защищённая передача данных](#purpose-io)
 
-#### `mbedtls/ssl.h`
+<a id="purpose-configuration"></a>
+## Контексты, протоколы и настройки
 
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`net\tls\mbedtls_ssl_check_pending`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4850) | Check if there is data already read from the underlying transport but not yet processed. `int mbedtls_ssl_check_pending ( const mbedtls_ssl_context * ssl )` |
-| [`net\tls\mbedtls_ssl_check_record`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2640) | Check whether a buffer contains a valid and authentic record that has not been seen before. (DTLS only). `int mbedtls_ssl_check_record ( mbedtls_ssl_context const * ssl , unsigned char * buf , size_t buflen )` |
-| [`net\tls\mbedtls_ssl_close_notify`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5421) | Notify the peer that the connection is being closed `int mbedtls_ssl_close_notify ( mbedtls_ssl_context * ssl )` |
-| [`net\tls\mbedtls_ssl_conf_alpn_protocols`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4314) | Set the supported Application Layer Protocols. `int mbedtls_ssl_conf_alpn_protocols ( mbedtls_ssl_config * conf , const char * * protos )` |
-| [`net\tls\mbedtls_ssl_conf_async_private_cb`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3006) | `void mbedtls_ssl_conf_async_private_cb ( mbedtls_ssl_config * conf , mbedtls_ssl_async_sign_t * f_async_sign , mbedtls_ssl_async_decrypt_t * f_async_decrypt , mbedtls_ssl_async_resume_t * f_async_resume , mbedtls_ssl_async_cancel_t * f_async_cancel , void * config_data )` |
-| [`net\tls\mbedtls_ssl_conf_authmode`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2171) | Set the certificate verification mode `void mbedtls_ssl_conf_authmode ( mbedtls_ssl_config * conf , int authmode )` |
-| [`net\tls\mbedtls_ssl_conf_ca_cb`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3692) | Set the trusted certificate callback. `void mbedtls_ssl_conf_ca_cb ( mbedtls_ssl_config * conf , mbedtls_x509_crt_ca_cb_t f_ca_cb , void * p_ca_cb )` |
-| [`net\tls\mbedtls_ssl_conf_ca_chain`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3616) | Set the data required to verify peer certificate `void mbedtls_ssl_conf_ca_chain ( mbedtls_ssl_config * conf , mbedtls_x509_crt * ca_chain , mbedtls_x509_crl * ca_crl )` |
-| [`net\tls\mbedtls_ssl_conf_cert_cb`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2680) | Set the certificate selection callback (server-side only). `static inline void mbedtls_ssl_conf_cert_cb ( mbedtls_ssl_config * conf , mbedtls_ssl_hs_cb_t f_cert_cb )` |
-| [`net\tls\mbedtls_ssl_conf_cert_profile`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3602) | Set the X.509 security profile used for verification `void mbedtls_ssl_conf_cert_profile ( mbedtls_ssl_config * conf , const mbedtls_x509_crt_profile * profile )` |
-| [`net\tls\mbedtls_ssl_conf_cert_req_ca_list`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4563) | Whether to send a list of acceptable CAs in CertificateRequest messages. (Default: do send) `void mbedtls_ssl_conf_cert_req_ca_list ( mbedtls_ssl_config * conf , char cert_req_ca_list )` |
-| [`net\tls\mbedtls_ssl_conf_cid`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3587) | Specify the length of Connection IDs for incoming encrypted DTLS records, as well as the behaviour on unexpected CIDs. `int mbedtls_ssl_conf_cid ( mbedtls_ssl_config * conf , size_t len , int ignore_other_cids )` |
-| [`net\tls\mbedtls_ssl_conf_ciphersuites`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3502) | Set the list of allowed ciphersuites and the preference order. `void mbedtls_ssl_conf_ciphersuites ( mbedtls_ssl_config * conf , const int * ciphersuites )` |
-| [`net\tls\mbedtls_ssl_conf_curves`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3995) | `void MBEDTLS_DEPRECATED mbedtls_ssl_conf_curves ( mbedtls_ssl_config * conf , const mbedtls_ecp_group_id * curves )` |
-| [`net\tls\mbedtls_ssl_conf_dbg`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2284) | Set the debug callback `void mbedtls_ssl_conf_dbg ( mbedtls_ssl_config * conf , void ( * f_dbg ) ( void * , int , const char * , int , const char * ) , void * p_dbg )` |
-| [`net\tls\mbedtls_ssl_conf_dh_param_bin`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3923) | Set the Diffie-Hellman public P and G values from big-endian binary presentations. (Default values: MBEDTLS\_DHM\_RFC3526\_MODP\_2048\_\[PG\]\_BIN) `int mbedtls_ssl_conf_dh_param_bin ( mbedtls_ssl_config * conf , const unsigned char * dhm_P , size_t P_len , const unsigned char * dhm_G , size_t G_len )` |
-| [`net\tls\mbedtls_ssl_conf_dh_param_ctx`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3936) | Set the Diffie-Hellman public P and G values, read from existing context (server-side only) `int mbedtls_ssl_conf_dh_param_ctx ( mbedtls_ssl_config * conf , mbedtls_dhm_context * dhm_ctx )` |
-| [`net\tls\mbedtls_ssl_conf_dhm_min_bitlen`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3948) | Set the minimum length for Diffie-Hellman parameters. (Client-side only.) (Default: 1024 bits.) `void mbedtls_ssl_conf_dhm_min_bitlen ( mbedtls_ssl_config * conf , unsigned int bitlen )` |
-| [`net\tls\mbedtls_ssl_conf_dn_hints`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3633) | Set DN hints sent to client in CertificateRequest message `static inline void mbedtls_ssl_conf_dn_hints ( mbedtls_ssl_config * conf , const mbedtls_x509_crt * crt )` |
-| [`net\tls\mbedtls_ssl_conf_dtls_anti_replay`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3164) | Enable or disable anti-replay protection for DTLS. (DTLS only, no effect on TLS.) `void mbedtls_ssl_conf_dtls_anti_replay ( mbedtls_ssl_config * conf , char mode )` |
-| [`net\tls\mbedtls_ssl_conf_dtls_badmac_limit`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3190) | Set a limit on the number of records with a bad MAC before terminating the connection. (DTLS only, no effect on TLS.) `void mbedtls_ssl_conf_dtls_badmac_limit ( mbedtls_ssl_config * conf , unsigned limit )` |
-| [`net\tls\mbedtls_ssl_conf_dtls_cookies`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3118) | Register callbacks for DTLS cookies (Server only. DTLS only.) `void mbedtls_ssl_conf_dtls_cookies ( mbedtls_ssl_config * conf , mbedtls_ssl_cookie_write_t * f_cookie_write , mbedtls_ssl_cookie_check_t * f_cookie_check , void * p_cookie )` |
-| [`net\tls\mbedtls_ssl_conf_dtls_srtp_protection_profiles`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4381) | `int mbedtls_ssl_conf_dtls_srtp_protection_profiles ( mbedtls_ssl_config * conf , const mbedtls_ssl_srtp_profile * profiles )` |
-| [`net\tls\mbedtls_ssl_conf_early_data`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2200) | Set the early data mode `void mbedtls_ssl_conf_early_data ( mbedtls_ssl_config * conf , int early_data_enabled )` |
-| [`net\tls\mbedtls_ssl_conf_encrypt_then_mac`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4535) | Enable or disable Encrypt-then-MAC (Default: MBEDTLS\_SSL\_ETM\_ENABLED) `void mbedtls_ssl_conf_encrypt_then_mac ( mbedtls_ssl_config * conf , char etm )` |
-| [`net\tls\mbedtls_ssl_conf_endpoint`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2114) | Set the current endpoint type `void mbedtls_ssl_conf_endpoint ( mbedtls_ssl_config * conf , int endpoint )` |
-| [`net\tls\mbedtls_ssl_conf_extended_master_secret`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4550) | Enable or disable Extended Master Secret negotiation. (Default: MBEDTLS\_SSL\_EXTENDED\_MS\_ENABLED) `void mbedtls_ssl_conf_extended_master_secret ( mbedtls_ssl_config * conf , char ems )` |
-| [`net\tls\mbedtls_ssl_conf_get_async_config_data`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3021) | Retrieve the configuration data set by mbedtls\_ssl\_conf\_async\_private\_cb(). `void * mbedtls_ssl_conf_get_async_config_data ( const mbedtls_ssl_config * conf )` |
-| [`net\tls\mbedtls_ssl_conf_get_endpoint`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2124) | Get the current endpoint type `static inline int mbedtls_ssl_conf_get_endpoint ( const mbedtls_ssl_config * conf )` |
-| [`net\tls\mbedtls_ssl_conf_get_user_data_n`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2906) | Retrieve the user data in an SSL configuration as an integer. `static inline uintptr_t mbedtls_ssl_conf_get_user_data_n ( mbedtls_ssl_config * conf )` |
-| [`net\tls\mbedtls_ssl_conf_get_user_data_p`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2890) | Retrieve the user data in an SSL configuration as a pointer. `static inline void * mbedtls_ssl_conf_get_user_data_p ( mbedtls_ssl_config * conf )` |
-| [`net\tls\mbedtls_ssl_conf_groups`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4037) | `void mbedtls_ssl_conf_groups ( mbedtls_ssl_config * conf , const uint16_t * groups )` |
-| [`net\tls\mbedtls_ssl_conf_handshake_timeout`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3256) | Set retransmit timeout values for the DTLS handshake. (DTLS only, no effect on TLS.) `void mbedtls_ssl_conf_handshake_timeout ( mbedtls_ssl_config * conf , uint32_t min , uint32_t max )` |
-| [`net\tls\mbedtls_ssl_conf_legacy_renegotiation`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4741) | Prevent or allow legacy renegotiation. (Default: MBEDTLS\_SSL\_LEGACY\_NO\_RENEGOTIATION) `void mbedtls_ssl_conf_legacy_renegotiation ( mbedtls_ssl_config * conf , int allow_legacy )` |
-| [`net\tls\mbedtls_ssl_conf_max_early_data_size`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2228) | Set the maximum amount of 0-RTT data in bytes `void mbedtls_ssl_conf_max_early_data_size ( mbedtls_ssl_config * conf , uint32_t max_early_data_size )` |
-| [`net\tls\mbedtls_ssl_conf_max_frag_len`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4606) | Set the maximum fragment length to emit and/or negotiate. (Typical: the smaller of #MBEDTLS\_SSL\_IN\_CONTENT\_LEN and #MBEDTLS\_SSL\_OUT\_CONTENT\_LEN, usually \`2^14\` bytes) (Server: set maximum fragment length to emit, usually negotiated by the client during handshake) (Client: set maximum fragment length to emit \*and\* negotiate with the server during handshake) (Default: #MBEDTLS\_SSL\_MAX\_FRAG\_LEN\_NONE) `int mbedtls_ssl_conf_max_frag_len ( mbedtls_ssl_config * conf , unsigned char mfl_code )` |
-| [`net\tls\mbedtls_ssl_conf_max_tls_version`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4460) | Set the maximum supported version sent from the client side and/or accepted at the server side. `static inline void mbedtls_ssl_conf_max_tls_version ( mbedtls_ssl_config * conf , mbedtls_ssl_protocol_version tls_version )` |
-| [`net\tls\mbedtls_ssl_conf_max_version`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4444) | `void MBEDTLS_DEPRECATED mbedtls_ssl_conf_max_version ( mbedtls_ssl_config * conf , int major , int minor )` |
-| [`net\tls\mbedtls_ssl_conf_min_tls_version`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4517) | Set the minimum supported version sent from the client side and/or accepted at the server side. `static inline void mbedtls_ssl_conf_min_tls_version ( mbedtls_ssl_config * conf , mbedtls_ssl_protocol_version tls_version )` |
-| [`net\tls\mbedtls_ssl_conf_min_version`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4501) | `void MBEDTLS_DEPRECATED mbedtls_ssl_conf_min_version ( mbedtls_ssl_config * conf , int major , int minor )` |
-| [`net\tls\mbedtls_ssl_conf_new_session_tickets`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4687) | Number of NewSessionTicket messages for the server to send after handshake completion. `void mbedtls_ssl_conf_new_session_tickets ( mbedtls_ssl_config * conf , uint16_t num_tickets )` |
-| [`net\tls\mbedtls_ssl_conf_own_cert`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3733) | `int mbedtls_ssl_conf_own_cert ( mbedtls_ssl_config * conf , mbedtls_x509_crt * own_cert , mbedtls_pk_context * pk_key )` |
-| [`net\tls\mbedtls_ssl_conf_preference_order`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4619) | Pick the ciphersuites order according to the second parameter in the SSL Server module (MBEDTLS\_SSL\_SRV\_C). (Default, if never called: MBEDTLS\_SSL\_SRV\_CIPHERSUITE\_ORDER\_SERVER) `void mbedtls_ssl_conf_preference_order ( mbedtls_ssl_config * conf , int order )` |
-| [`net\tls\mbedtls_ssl_conf_psk`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3771) | Configure pre-shared keys (PSKs) and their identities to be used in PSK-based ciphersuites. `int mbedtls_ssl_conf_psk ( mbedtls_ssl_config * conf , const unsigned char * psk , size_t psk_len , const unsigned char * psk_identity , size_t psk_identity_len )` |
-| [`net\tls\mbedtls_ssl_conf_psk_cb`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3902) | Set the PSK callback (server-side only). `void mbedtls_ssl_conf_psk_cb ( mbedtls_ssl_config * conf , int ( * f_psk ) ( void * , mbedtls_ssl_context * , const unsigned char * , size_t ) , void * p_psk )` |
-| [`net\tls\mbedtls_ssl_conf_psk_opaque`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3813) | Configure one or more opaque pre-shared keys (PSKs) and their identities to be used in PSK-based ciphersuites. `int mbedtls_ssl_conf_psk_opaque ( mbedtls_ssl_config * conf , mbedtls_svc_key_id_t psk , const unsigned char * psk_identity , size_t psk_identity_len )` |
-| [`net\tls\mbedtls_ssl_conf_read_timeout`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2594) | Set the timeout period for mbedtls\_ssl\_read() (Default: no timeout.) `void mbedtls_ssl_conf_read_timeout ( mbedtls_ssl_config * conf , uint32_t timeout )` |
-| [`net\tls\mbedtls_ssl_conf_renegotiation`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4711) | Enable / Disable renegotiation support for connection when initiated by peer (Default: MBEDTLS\_SSL\_RENEGOTIATION\_DISABLED) `void mbedtls_ssl_conf_renegotiation ( mbedtls_ssl_config * conf , int renegotiation )` |
-| [`net\tls\mbedtls_ssl_conf_renegotiation_enforced`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4781) | Enforce renegotiation requests. (Default: enforced, max\_records = 16) `void mbedtls_ssl_conf_renegotiation_enforced ( mbedtls_ssl_config * conf , int max_records )` |
-| [`net\tls\mbedtls_ssl_conf_renegotiation_period`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4808) | Set record counter threshold for periodic renegotiation. (Default: 2^48 - 1) `void mbedtls_ssl_conf_renegotiation_period ( mbedtls_ssl_config * conf , const unsigned char period [ 8 ] )` |
-| [`net\tls\mbedtls_ssl_conf_rng`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2266) | Set the random number generator callback `void mbedtls_ssl_conf_rng ( mbedtls_ssl_config * conf , mbedtls_f_rng_t * f_rng , void * p_rng )` |
-| [`net\tls\mbedtls_ssl_conf_session_cache`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3297) | Set the session cache callbacks (server-side only) If not set, no session resuming is done (except if session tickets are enabled too). `void mbedtls_ssl_conf_session_cache ( mbedtls_ssl_config * conf , void * p_cache , mbedtls_ssl_cache_get_t * f_get_cache , mbedtls_ssl_cache_set_t * f_set_cache )` |
-| [`net\tls\mbedtls_ssl_conf_session_tickets`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4633) | Enable / Disable TLS 1.2 session tickets (client only, TLS 1.2 only). `void mbedtls_ssl_conf_session_tickets ( mbedtls_ssl_config * conf , int use_tickets )` |
-| [`net\tls\mbedtls_ssl_conf_session_tickets_cb`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2756) | Configure SSL session ticket callbacks (server only). (Default: none.) `void mbedtls_ssl_conf_session_tickets_cb ( mbedtls_ssl_config * conf , mbedtls_ssl_ticket_write_t * f_ticket_write , mbedtls_ssl_ticket_parse_t * f_ticket_parse , void * p_ticket )` |
-| [`net\tls\mbedtls_ssl_conf_set_user_data_n`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2873) | Set the user data in an SSL configuration to an integer. `static inline void mbedtls_ssl_conf_set_user_data_n ( mbedtls_ssl_config * conf , uintptr_t n )` |
-| [`net\tls\mbedtls_ssl_conf_set_user_data_p`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2859) | Set the user data in an SSL configuration to a pointer. `static inline void mbedtls_ssl_conf_set_user_data_p ( mbedtls_ssl_config * conf , void * p )` |
-| [`net\tls\mbedtls_ssl_conf_sig_algs`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4094) | Configure allowed signature algorithms for use in TLS key exchange. `void mbedtls_ssl_conf_sig_algs ( mbedtls_ssl_config * conf , const uint16_t * sig_algs )` |
-| [`net\tls\mbedtls_ssl_conf_sig_hashes`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4073) | `void MBEDTLS_DEPRECATED mbedtls_ssl_conf_sig_hashes ( mbedtls_ssl_config * conf , const int * hashes )` |
-| [`net\tls\mbedtls_ssl_conf_sni`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4254) | Set server side ServerName TLS extension callback (optional, server-side only). `void mbedtls_ssl_conf_sni ( mbedtls_ssl_config * conf , int ( * f_sni ) ( void * , mbedtls_ssl_context * , const unsigned char * , size_t ) , void * p_sni )` |
-| [`net\tls\mbedtls_ssl_conf_srtp_mki_value_supported`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4359) | Manage support for mki(master key id) value in use\_srtp extension. `void mbedtls_ssl_conf_srtp_mki_value_supported ( mbedtls_ssl_config * conf , int support_mki_value )` |
-| [`net\tls\mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4661) | Enable / Disable handling of TLS 1.3 NewSessionTicket messages (client only, TLS 1.3 only). `void mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets ( mbedtls_ssl_config * conf , int signal_new_session_tickets )` |
-| [`net\tls\mbedtls_ssl_conf_tls13_key_exchange_modes`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3548) | Set the supported key exchange modes for TLS 1.3 connections. `void mbedtls_ssl_conf_tls13_key_exchange_modes ( mbedtls_ssl_config * conf , const int kex_modes )` |
-| [`net\tls\mbedtls_ssl_conf_transport`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2143) | Set the transport type (TLS or DTLS). `void mbedtls_ssl_conf_transport ( mbedtls_ssl_config * conf , int transport )` |
-| [`net\tls\mbedtls_ssl_conf_verify`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2250) | Set the verification callback (Optional). `void mbedtls_ssl_conf_verify ( mbedtls_ssl_config * conf , int ( * f_vrfy ) ( void * , mbedtls_x509_crt * , int , uint32_t * ) , void * p_vrfy )` |
-| [`net\tls\mbedtls_ssl_config_defaults`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5799) | Load reasonable default SSL configuration values. (You need to call mbedtls\_ssl\_config\_init() first.) `int mbedtls_ssl_config_defaults ( mbedtls_ssl_config * conf , int endpoint , int transport , int preset )` |
-| [`net\tls\mbedtls_ssl_config_free`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5807) | Free an SSL configuration context `void mbedtls_ssl_config_free ( mbedtls_ssl_config * conf )` |
-| [`net\tls\mbedtls_ssl_config_init`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5782) | Initialize an SSL configuration context Just makes the context ready for mbedtls\_ssl\_config\_defaults() or mbedtls\_ssl\_config\_free(). `void mbedtls_ssl_config_init ( mbedtls_ssl_config * conf )` |
-| [`net\tls\mbedtls_ssl_context_get_config`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2298) | Return the SSL configuration structure associated with the given SSL context. `static inline const mbedtls_ssl_config * mbedtls_ssl_context_get_config ( const mbedtls_ssl_context * ssl )` |
-| [`net\tls\mbedtls_ssl_context_load`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5767) | Load serialized connection data to an SSL context. `int mbedtls_ssl_context_load ( mbedtls_ssl_context * ssl , const unsigned char * buf , size_t len )` |
-| [`net\tls\mbedtls_ssl_context_save`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5673) | Save an active connection as serialized data in a buffer. `int mbedtls_ssl_context_save ( mbedtls_ssl_context * ssl , unsigned char * buf , size_t buf_len , size_t * olen )` |
-| [`net\tls\mbedtls_ssl_dtls_srtp_set_mki_value`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4401) | Set the mki\_value for the current DTLS-SRTP session. `int mbedtls_ssl_dtls_srtp_set_mki_value ( mbedtls_ssl_context * ssl , unsigned char * mki_value , uint16_t mki_len )` |
-| [`net\tls\mbedtls_ssl_export_keying_material`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5877) | TLS-Exporter to derive shared symmetric keys between server and client. `int mbedtls_ssl_export_keying_material ( mbedtls_ssl_context * ssl , uint8_t * out , const size_t key_len , const char * label , const size_t label_len , const unsigned char * context , const size_t context_len , const int use_context )` |
-| [`net\tls\mbedtls_ssl_free`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5601) | Free referenced items in an SSL context and clear memory `void mbedtls_ssl_free ( mbedtls_ssl_context * ssl )` |
-| [`net\tls\mbedtls_ssl_get_alpn_protocol`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4325) | Get the name of the negotiated Application Layer Protocol. `const char * mbedtls_ssl_get_alpn_protocol ( const mbedtls_ssl_context * ssl )` |
-| [`net\tls\mbedtls_ssl_get_async_operation_data`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3037) | Retrieve the asynchronous operation user context. `void * mbedtls_ssl_get_async_operation_data ( const mbedtls_ssl_context * ssl )` |
-| [`net\tls\mbedtls_ssl_get_bytes_avail`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4867) | Return the number of application data bytes remaining to be read from the current record. `size_t mbedtls_ssl_get_bytes_avail ( const mbedtls_ssl_context * ssl )` |
-| [`net\tls\mbedtls_ssl_get_ciphersuite`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4899) | Return the name of the current ciphersuite `const char * mbedtls_ssl_get_ciphersuite ( const mbedtls_ssl_context * ssl )` |
-| [`net\tls\mbedtls_ssl_get_ciphersuite_id`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2051) | Return the ID of the ciphersuite associated with the given name `int mbedtls_ssl_get_ciphersuite_id ( const char * ciphersuite_name )` |
-| [`net\tls\mbedtls_ssl_get_ciphersuite_id_from_ssl`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4890) | Return the id of the current ciphersuite `int mbedtls_ssl_get_ciphersuite_id_from_ssl ( const mbedtls_ssl_context * ssl )` |
-| [`net\tls\mbedtls_ssl_get_ciphersuite_name`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2041) | Return the name of the ciphersuite associated with the given ID `const char * mbedtls_ssl_get_ciphersuite_name ( const int ciphersuite_id )` |
-| [`net\tls\mbedtls_ssl_get_dtls_srtp_negotiation_result`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4422) | Get the negotiated DTLS-SRTP information: Protection profile and MKI value. `void mbedtls_ssl_get_dtls_srtp_negotiation_result ( const mbedtls_ssl_context * ssl , mbedtls_dtls_srtp_info * dtls_srtp_info )` |
-| [`net\tls\mbedtls_ssl_get_early_data_status`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5591) | Get the status of the negotiation of the use of early data. `int mbedtls_ssl_get_early_data_status ( mbedtls_ssl_context * ssl )` |
-| [`net\tls\mbedtls_ssl_get_hostname`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4142) | Get the hostname that checked against the received server certificate. `static inline const char * mbedtls_ssl_get_hostname ( mbedtls_ssl_context * ssl )` |
-| [`net\tls\mbedtls_ssl_get_hs_sni`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4167) | Retrieve SNI extension value for the current handshake. `const unsigned char * mbedtls_ssl_get_hs_sni ( mbedtls_ssl_context * ssl , size_t * name_len )` |
-| [`net\tls\mbedtls_ssl_get_max_in_record_payload`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4983) | Return the current maximum incoming record payload in bytes. `int mbedtls_ssl_get_max_in_record_payload ( const mbedtls_ssl_context * ssl )` |
-| [`net\tls\mbedtls_ssl_get_max_out_record_payload`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4963) | Return the current maximum outgoing record payload in bytes. `int mbedtls_ssl_get_max_out_record_payload ( const mbedtls_ssl_context * ssl )` |
-| [`net\tls\mbedtls_ssl_get_own_cid`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2463) | Get information about our request for usage of the CID extension in the current connection. `int mbedtls_ssl_get_own_cid ( mbedtls_ssl_context * ssl , int * enabled , unsigned char own_cid [ MBEDTLS_SSL_CID_IN_LEN_MAX ] , size_t * own_cid_len )` |
-| [`net\tls\mbedtls_ssl_get_peer_cert`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5016) | Return the peer certificate from the current connection. `const mbedtls_x509_crt * mbedtls_ssl_get_peer_cert ( const mbedtls_ssl_context * ssl )` |
-| [`net\tls\mbedtls_ssl_get_peer_cid`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2505) | Get information about the use of the CID extension in the current connection. `int mbedtls_ssl_get_peer_cid ( mbedtls_ssl_context * ssl , int * enabled , unsigned char peer_cid [ MBEDTLS_SSL_CID_OUT_LEN_MAX ] , size_t * peer_cid_len )` |
-| [`net\tls\mbedtls_ssl_get_record_expansion`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4936) | Return the (maximum) number of bytes added by the record `int mbedtls_ssl_get_record_expansion ( const mbedtls_ssl_context * ssl )` |
-| [`net\tls\mbedtls_ssl_get_session`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5047) | Export a session in order to resume it later. `int mbedtls_ssl_get_session ( const mbedtls_ssl_context * ssl , mbedtls_ssl_session * session )` |
-| [`net\tls\mbedtls_ssl_get_srtp_profile_as_string`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4330) | `static inline const char * mbedtls_ssl_get_srtp_profile_as_string ( mbedtls_ssl_srtp_profile profile )` |
-| [`net\tls\mbedtls_ssl_get_user_data_n`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2969) | Retrieve the user data in an SSL context as an integer. `static inline uintptr_t mbedtls_ssl_get_user_data_n ( mbedtls_ssl_context * ssl )` |
-| [`net\tls\mbedtls_ssl_get_user_data_p`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2953) | Retrieve the user data in an SSL context as a pointer. `static inline void * mbedtls_ssl_get_user_data_p ( mbedtls_ssl_context * ssl )` |
-| [`net\tls\mbedtls_ssl_get_verify_result`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4881) | Return the result of the certificate verification `uint32_t mbedtls_ssl_get_verify_result ( const mbedtls_ssl_context * ssl )` |
-| [`net\tls\mbedtls_ssl_get_version`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4926) | Return the current TLS version `const char * mbedtls_ssl_get_version ( const mbedtls_ssl_context * ssl )` |
-| [`net\tls\mbedtls_ssl_get_version_number`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4913) | Return the (D)TLS protocol version negotiated in the given connection. `static inline mbedtls_ssl_protocol_version mbedtls_ssl_get_version_number ( const mbedtls_ssl_context * ssl )` |
-| [`net\tls\mbedtls_ssl_handshake`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5133) | Perform the SSL handshake `int mbedtls_ssl_handshake ( mbedtls_ssl_context * ssl )` |
-| [`net\tls\mbedtls_ssl_handshake_step`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5186) | `int mbedtls_ssl_handshake_step ( mbedtls_ssl_context * ssl )` |
-| [`net\tls\mbedtls_ssl_init`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2060) | Initialize an SSL context Just makes the context ready for mbedtls\_ssl\_setup() or mbedtls\_ssl\_free() `void mbedtls_ssl_init ( mbedtls_ssl_context * ssl )` |
-| [`net\tls\mbedtls_ssl_is_handshake_over`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5146) | After calling mbedtls\_ssl\_handshake() to start the SSL handshake you can call this function to check whether the handshake is over for a given SSL context. `static inline int mbedtls_ssl_is_handshake_over ( mbedtls_ssl_context * ssl )` |
-| [`net\tls\mbedtls_ssl_read`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5312) | Read at most 'len' application data bytes `int mbedtls_ssl_read ( mbedtls_ssl_context * ssl , unsigned char * buf , size_t len )` |
-| [`net\tls\mbedtls_ssl_read_early_data`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5473) | Read at most 'len' bytes of early data `int mbedtls_ssl_read_early_data ( mbedtls_ssl_context * ssl , unsigned char * buf , size_t len )` |
-| [`net\tls\mbedtls_ssl_renegotiate`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5212) | Initiate an SSL renegotiation on the running connection. `int mbedtls_ssl_renegotiate ( mbedtls_ssl_context * ssl )` |
-| [`net\tls\mbedtls_ssl_send_alert_message`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5405) | Send an alert message `int mbedtls_ssl_send_alert_message ( mbedtls_ssl_context * ssl , unsigned char level , unsigned char message )` |
-| [`net\tls\mbedtls_ssl_session_free`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5825) | Free referenced items in an SSL session including the peer certificate and clear memory `void mbedtls_ssl_session_free ( mbedtls_ssl_session * session )` |
-| [`net\tls\mbedtls_ssl_session_get_ciphersuite_id`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2822) | `static inline int mbedtls_ssl_session_get_ciphersuite_id ( const mbedtls_ssl_session * session )` |
-| [`net\tls\mbedtls_ssl_session_get_id_len`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2810) | Get the size of the session-id. `static inline size_t mbedtls_ssl_session_get_id_len ( const mbedtls_ssl_session * session )` |
-| [`net\tls\mbedtls_ssl_session_get_ticket_creation_time`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2775) | Get the creation time of a session ticket. `static inline int mbedtls_ssl_session_get_ticket_creation_time ( mbedtls_ssl_session * session , mbedtls_ms_time_t * ticket_creation_time )` |
-| [`net\tls\mbedtls_ssl_session_init`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5814) | Initialize SSL session structure `void mbedtls_ssl_session_init ( mbedtls_ssl_session * session )` |
-| [`net\tls\mbedtls_ssl_session_load`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3406) | Load serialized session data into a session structure. `int mbedtls_ssl_session_load ( mbedtls_ssl_session * session , const unsigned char * buf , size_t len )` |
-| [`net\tls\mbedtls_ssl_session_reset`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2106) | Reset an already initialized SSL context for re-use while retaining application-set variables, function pointers and data. `int mbedtls_ssl_session_reset ( mbedtls_ssl_context * ssl )` |
-| [`net\tls\mbedtls_ssl_session_save`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3456) | Save session structure as serialized data in a buffer. `int mbedtls_ssl_session_save ( const mbedtls_ssl_session * session , unsigned char * buf , size_t buf_len , size_t * olen )` |
-| [`net\tls\mbedtls_ssl_set_async_operation_data`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3050) | Retrieve the asynchronous operation user context. `void mbedtls_ssl_set_async_operation_data ( mbedtls_ssl_context * ssl , void * ctx )` |
-| [`net\tls\mbedtls_ssl_set_bio`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2334) | Set the underlying BIO callbacks for write, read and read-with-timeout. `void mbedtls_ssl_set_bio ( mbedtls_ssl_context * ssl , void * p_bio , mbedtls_ssl_send_t * f_send , mbedtls_ssl_recv_t * f_recv , mbedtls_ssl_recv_timeout_t * f_recv_timeout )` |
-| [`net\tls\mbedtls_ssl_set_cid`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2429) | Configure the use of the Connection ID (CID) extension in subsequent handshakes. `int mbedtls_ssl_set_cid ( mbedtls_ssl_context * ssl , int enable , unsigned char const * own_cid , size_t own_cid_len )` |
-| [`net\tls\mbedtls_ssl_set_client_transport_id`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3142) | Set client's transport-level identification info. (Server only. DTLS only.) `int mbedtls_ssl_set_client_transport_id ( mbedtls_ssl_context * ssl , const unsigned char * info , size_t ilen )` |
-| [`net\tls\mbedtls_ssl_set_datagram_packing`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3222) | Allow or disallow packing of multiple handshake records within a single datagram. `void mbedtls_ssl_set_datagram_packing ( mbedtls_ssl_context * ssl , unsigned allow_packing )` |
-| [`net\tls\mbedtls_ssl_set_export_keys_cb`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2845) | Configure a key export callback. (Default: none.) `void mbedtls_ssl_set_export_keys_cb ( mbedtls_ssl_context * ssl , mbedtls_ssl_export_keys_t * f_export_keys , void * p_export_keys )` |
-| [`net\tls\mbedtls_ssl_set_hostname`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4130) | Set or reset the hostname to check against the received peer certificate. `int mbedtls_ssl_set_hostname ( mbedtls_ssl_context * ssl , const char * hostname )` |
-| [`net\tls\mbedtls_ssl_set_hs_authmode`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4229) | Set authmode for the current handshake. `void mbedtls_ssl_set_hs_authmode ( mbedtls_ssl_context * ssl , int authmode )` |
-| [`net\tls\mbedtls_ssl_set_hs_ca_chain`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4200) | Set the data required to verify peer certificate for the current handshake `void mbedtls_ssl_set_hs_ca_chain ( mbedtls_ssl_context * ssl , mbedtls_x509_crt * ca_chain , mbedtls_x509_crl * ca_crl )` |
-| [`net\tls\mbedtls_ssl_set_hs_dn_hints`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4215) | Set DN hints sent to client in CertificateRequest message `void mbedtls_ssl_set_hs_dn_hints ( mbedtls_ssl_context * ssl , const mbedtls_x509_crt * crt )` |
-| [`net\tls\mbedtls_ssl_set_hs_ecjpake_password`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4279) | Set the EC J-PAKE password for current handshake. `int mbedtls_ssl_set_hs_ecjpake_password ( mbedtls_ssl_context * ssl , const unsigned char * pw , size_t pw_len )` |
-| [`net\tls\mbedtls_ssl_set_hs_ecjpake_password_opaque`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4297) | Set the EC J-PAKE opaque password for current handshake. `int mbedtls_ssl_set_hs_ecjpake_password_opaque ( mbedtls_ssl_context * ssl , mbedtls_svc_key_id_t pwd )` |
-| [`net\tls\mbedtls_ssl_set_hs_own_cert`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4185) | `int mbedtls_ssl_set_hs_own_cert ( mbedtls_ssl_context * ssl , mbedtls_x509_crt * own_cert , mbedtls_pk_context * pk_key )` |
-| [`net\tls\mbedtls_ssl_set_hs_psk`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3835) | Set the pre-shared Key (PSK) for the current handshake. `int mbedtls_ssl_set_hs_psk ( mbedtls_ssl_context * ssl , const unsigned char * psk , size_t psk_len )` |
-| [`net\tls\mbedtls_ssl_set_hs_psk_opaque`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3859) | Set an opaque pre-shared Key (PSK) for the current handshake. `int mbedtls_ssl_set_hs_psk_opaque ( mbedtls_ssl_context * ssl , mbedtls_svc_key_id_t psk )` |
-| [`net\tls\mbedtls_ssl_set_mtu`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2551) | Set the Maximum Transport Unit (MTU). `void mbedtls_ssl_set_mtu ( mbedtls_ssl_context * ssl , uint16_t mtu )` |
-| [`net\tls\mbedtls_ssl_set_session`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3350) | Load a session for session resumption. `int mbedtls_ssl_set_session ( mbedtls_ssl_context * ssl , const mbedtls_ssl_session * session )` |
-| [`net\tls\mbedtls_ssl_set_timer_cb`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2664) | Set the timer callbacks (Mandatory for DTLS.) `void mbedtls_ssl_set_timer_cb ( mbedtls_ssl_context * ssl , void * p_timer , mbedtls_ssl_set_timer_t * f_set_timer , mbedtls_ssl_get_timer_t * f_get_timer )` |
-| [`net\tls\mbedtls_ssl_set_user_data_n`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2936) | Set the user data in an SSL context to an integer. `static inline void mbedtls_ssl_set_user_data_n ( mbedtls_ssl_context * ssl , uintptr_t n )` |
-| [`net\tls\mbedtls_ssl_set_user_data_p`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2922) | Set the user data in an SSL context to a pointer. `static inline void mbedtls_ssl_set_user_data_p ( mbedtls_ssl_context * ssl , void * p )` |
-| [`net\tls\mbedtls_ssl_set_verify`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2573) | Set a connection-specific verification callback (optional). `void mbedtls_ssl_set_verify ( mbedtls_ssl_context * ssl , int ( * f_vrfy ) ( void * , mbedtls_x509_crt * , int , uint32_t * ) , void * p_vrfy )` |
-| [`net\tls\mbedtls_ssl_setup`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2094) | Set up an SSL context for use `int mbedtls_ssl_setup ( mbedtls_ssl_context * ssl , const mbedtls_ssl_config * conf )` |
-| [`net\tls\mbedtls_ssl_tls_prf`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5842) | TLS-PRF function for key derivation. `int mbedtls_ssl_tls_prf ( const mbedtls_tls_prf_types prf , const unsigned char * secret , size_t slen , const char * label , const unsigned char * random , size_t rlen , unsigned char * dstbuf , size_t dlen )` |
-| [`net\tls\mbedtls_ssl_write`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5387) | Try to write exactly 'len' application data bytes `int mbedtls_ssl_write ( mbedtls_ssl_context * ssl , const unsigned char * buf , size_t len )` |
-| [`net\tls\mbedtls_ssl_write_early_data`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5562) | Try to write exactly 'len' application data bytes while performing the handshake (early data). `int mbedtls_ssl_write_early_data ( mbedtls_ssl_context * ssl , const unsigned char * buf , size_t len )` |
+- [`net\tls\mbedtls_ssl_ciphersuite_from_id`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1078)
+- [`net\tls\mbedtls_ssl_ciphersuite_from_string`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1079)
+- [`net\tls\mbedtls_ssl_ciphersuite_get_id`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1081)
+- [`net\tls\mbedtls_ssl_ciphersuite_get_name`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1082)
+- [`net\tls\mbedtls_ssl_conf_alpn_protocols`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1084) — Задать поддерживаемые протоколы прикладного уровня.
+- [`net\tls\mbedtls_ssl_conf_async_private_cb`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1085)
+- [`net\tls\mbedtls_ssl_conf_ca_cb`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1087) — Задать callback доверенных сертификатов.
+- [`net\tls\mbedtls_ssl_conf_ca_chain`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1088) — Задать данные для проверки сертификата другой стороны.
+- [`net\tls\mbedtls_ssl_conf_cid`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1092) — Задать длину идентификаторов соединения во входящих зашифрованных записях DTLS и поведение при неожиданном CID.
+- [`net\tls\mbedtls_ssl_conf_ciphersuites`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1093) — Задать допустимые наборы шифров и порядок предпочтения.
+- [`net\tls\mbedtls_ssl_conf_curves`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1094)
+- [`net\tls\mbedtls_ssl_conf_dbg`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1095) — Задать отладочный callback.
+- [`net\tls\mbedtls_ssl_conf_dh_param_bin`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1096) — Задать открытые параметры Диффи — Хеллмана P и G из двоичного представления big-endian. По умолчанию `MBEDTLS_DHM_RFC3526_MODP_2048_[PG]_BIN`.
+- [`net\tls\mbedtls_ssl_conf_dh_param_ctx`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1097) — Задать открытые параметры Диффи — Хеллмана P и G из существующего контекста; только на сервере.
+- [`net\tls\mbedtls_ssl_conf_dhm_min_bitlen`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1098) — Задать минимальную длину параметров Диффи — Хеллмана на клиенте; по умолчанию 1024 бита.
+- [`net\tls\mbedtls_ssl_conf_dn_hints`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1099) — Задать подсказки DN, отправляемые клиенту в `CertificateRequest`.
+- [`net\tls\mbedtls_ssl_conf_dtls_anti_replay`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1100) — Включить или выключить защиту DTLS от повторного воспроизведения; на TLS не влияет.
+- [`net\tls\mbedtls_ssl_conf_dtls_badmac_limit`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1101) — Задать предел числа записей с неверным MAC до завершения соединения; только DTLS, на TLS не влияет.
+- [`net\tls\mbedtls_ssl_conf_dtls_cookies`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1102) — Зарегистрировать callback cookie для сервера DTLS.
+- [`net\tls\mbedtls_ssl_conf_dtls_srtp_protection_profiles`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1103)
+- [`net\tls\mbedtls_ssl_conf_early_data`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1104) — Задать режим ранних данных.
+- [`net\tls\mbedtls_ssl_conf_endpoint`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1106) — Задать текущий тип конечной точки.
+- [`net\tls\mbedtls_ssl_conf_extended_master_secret`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1107) — Включить или выключить согласование Extended Master Secret; по умолчанию `MBEDTLS_SSL_EXTENDED_MS_ENABLED`.
+- [`net\tls\mbedtls_ssl_conf_get_async_config_data`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1108) — Получить конфигурацию, заданную `mbedtls_ssl_conf_async_private_cb()`.
+- [`net\tls\mbedtls_ssl_conf_get_endpoint`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1109) — Получить текущий тип конечной точки.
+- [`net\tls\mbedtls_ssl_conf_get_user_data_n`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1110) — Получить пользовательские данные конфигурации SSL как целое.
+- [`net\tls\mbedtls_ssl_conf_get_user_data_p`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1111) — Получить пользовательские данные конфигурации SSL как указатель.
+- [`net\tls\mbedtls_ssl_conf_groups`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1112)
+- [`net\tls\mbedtls_ssl_conf_max_early_data_size`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1115) — Задать максимальное число байтов данных 0-RTT.
+- [`net\tls\mbedtls_ssl_conf_max_frag_len`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1116) — Задать максимальную длину исходящего или согласуемого фрагмента. Обычно это минимум `MBEDTLS_SSL_IN_CONTENT_LEN` и `MBEDTLS_SSL_OUT_CONTENT_LEN`, часто `2^14` байтов. Сервер задаёт предел отправки, клиент также согласует его при установлении соединения. По умолчанию `MBEDTLS_SSL_MAX_FRAG_LEN_NONE`.
+- [`net\tls\mbedtls_ssl_conf_max_tls_version`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1117) — Задать максимальную поддерживаемую версию, отправляемую клиентом или принимаемую сервером.
+- [`net\tls\mbedtls_ssl_conf_max_version`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1118)
+- [`net\tls\mbedtls_ssl_conf_min_tls_version`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1119) — Задать минимальную поддерживаемую версию, отправляемую клиентом или принимаемую сервером.
+- [`net\tls\mbedtls_ssl_conf_min_version`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1120)
+- [`net\tls\mbedtls_ssl_conf_preference_order`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1123) — Выбрать порядок наборов шифров по второму параметру модуля SSL-сервера `MBEDTLS_SSL_SRV_C`. По умолчанию `MBEDTLS_SSL_SRV_CIPHERSUITE_ORDER_SERVER`.
+- [`net\tls\mbedtls_ssl_conf_rng`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1131) — Задать callback генератора случайных чисел.
+- [`net\tls\mbedtls_ssl_conf_set_user_data_n`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1135) — Сохранить целое число в пользовательских данных конфигурации SSL.
+- [`net\tls\mbedtls_ssl_conf_set_user_data_p`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1136) — Сохранить указатель в пользовательских данных конфигурации SSL.
+- [`net\tls\mbedtls_ssl_conf_sig_algs`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1137) — Настроить допустимые алгоритмы подписи для обмена ключами TLS.
+- [`net\tls\mbedtls_ssl_conf_sig_hashes`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1138)
+- [`net\tls\mbedtls_ssl_conf_srtp_mki_value_supported`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1140) — Настроить поддержку идентификатора главного ключа `mki` в расширении `use_srtp`.
+- [`net\tls\mbedtls_ssl_conf_transport`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1143) — Задать тип транспорта: TLS или DTLS.
+- [`net\tls\mbedtls_ssl_config_defaults`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1145) — Загрузить настройки SSL по умолчанию; предварительно требуется `mbedtls_ssl_config_init()`.
+- [`net\tls\mbedtls_ssl_config_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1146) — Освободить контекст конфигурации SSL.
+- [`net\tls\mbedtls_ssl_config_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1147) — Инициализировать контекст конфигурации SSL для `mbedtls_ssl_config_defaults()` или `mbedtls_ssl_config_free()`.
+- [`net\tls\mbedtls_ssl_context_get_config`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1148) — Получить структуру конфигурации SSL, связанную с SSL-контекстом.
+- [`net\tls\mbedtls_ssl_context_load`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1149) — Загрузить сериализованные данные соединения в SSL-контекст.
+- [`net\tls\mbedtls_ssl_context_save`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1150) — Сериализовать действующее соединение в буфер.
+- [`net\tls\mbedtls_ssl_cookie_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1152)
+- [`net\tls\mbedtls_ssl_cookie_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1153)
+- [`net\tls\mbedtls_ssl_cookie_set_timeout`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1154) — Задать срок действия cookie; по умолчанию `MBEDTLS_SSL_COOKIE_TIMEOUT`.
+- [`net\tls\mbedtls_ssl_cookie_setup`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1155) — Подготовить контекст cookie и сгенерировать ключи.
+- [`net\tls\mbedtls_ssl_dtls_srtp_set_mki_value`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1157) — Задать `mki_value` текущей сессии DTLS-SRTP.
+- [`net\tls\mbedtls_ssl_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1160) — Освободить объекты, на которые ссылается SSL-контекст, и очистить память.
+- [`net\tls\mbedtls_ssl_get_alpn_protocol`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1161) — Получить имя согласованного протокола прикладного уровня.
+- [`net\tls\mbedtls_ssl_get_async_operation_data`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1162) — Получить пользовательский контекст асинхронной операции.
+- [`net\tls\mbedtls_ssl_get_bytes_avail`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1163) — Получить число байтов прикладных данных, оставшихся для чтения в текущей записи.
+- [`net\tls\mbedtls_ssl_get_ciphersuite`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1164) — Получить имя текущего набора шифров.
+- [`net\tls\mbedtls_ssl_get_ciphersuite_id`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1165) — Получить идентификатор набора шифров по имени.
+- [`net\tls\mbedtls_ssl_get_ciphersuite_id_from_ssl`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1166) — Получить идентификатор текущего набора шифров.
+- [`net\tls\mbedtls_ssl_get_ciphersuite_name`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1167) — Получить имя набора шифров по идентификатору.
+- [`net\tls\mbedtls_ssl_get_early_data_status`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1169) — Получить состояние согласования ранних данных.
+- [`net\tls\mbedtls_ssl_get_own_cid`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1174) — Получить сведения о нашем запросе использования расширения CID в текущем соединении.
+- [`net\tls\mbedtls_ssl_get_srtp_profile_as_string`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1179)
+- [`net\tls\mbedtls_ssl_get_user_data_n`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1181) — Получить пользовательские данные SSL-контекста как целое.
+- [`net\tls\mbedtls_ssl_get_user_data_p`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1182) — Получить пользовательские данные SSL-контекста как указатель.
+- [`net\tls\mbedtls_ssl_get_version`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1184) — Получить текущую версию TLS.
+- [`net\tls\mbedtls_ssl_get_version_number`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1185) — Получить версию протокола TLS или DTLS, согласованную в соединении.
+- [`net\tls\mbedtls_ssl_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1189) — Инициализировать SSL-контекст для `mbedtls_ssl_setup()` или `mbedtls_ssl_free()`.
+- [`net\tls\mbedtls_ssl_list_ciphersuites`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1191)
+- [`net\tls\mbedtls_ssl_set_async_operation_data`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1207) — Получить пользовательский контекст асинхронной операции.
+- [`net\tls\mbedtls_ssl_set_bio`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1208) — Задать callback BIO для записи, чтения и чтения с тайм-аутом.
+- [`net\tls\mbedtls_ssl_set_cid`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1209) — Настроить использование расширения Connection ID, CID, в последующих согласованиях.
+- [`net\tls\mbedtls_ssl_set_client_transport_id`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1210) — Задать сведения идентификации клиента транспортного уровня; только для сервера DTLS.
+- [`net\tls\mbedtls_ssl_set_datagram_packing`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1211) — Разрешить или запретить упаковку нескольких записей согласования в одну датаграмму.
+- [`net\tls\mbedtls_ssl_set_hs_ca_chain`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1215) — Задать данные для проверки сертификата другой стороны в текущем согласовании.
+- [`net\tls\mbedtls_ssl_set_hs_dn_hints`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1216) — Задать подсказки DN, отправляемые клиенту в `CertificateRequest`.
+- [`net\tls\mbedtls_ssl_set_hs_ecjpake_password`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1217) — Задать пароль EC J-PAKE для текущего согласования.
+- [`net\tls\mbedtls_ssl_set_hs_ecjpake_password_opaque`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1218) — Задать непрозрачный пароль EC J-PAKE для текущего согласования.
+- [`net\tls\mbedtls_ssl_set_mtu`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1222) — Задать максимальную единицу передачи MTU.
+- [`net\tls\mbedtls_ssl_set_timer_cb`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1224) — Задать callback таймера; для DTLS это обязательно.
+- [`net\tls\mbedtls_ssl_set_user_data_n`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1226) — Сохранить целое число в пользовательских данных контекста SSL.
+- [`net\tls\mbedtls_ssl_set_user_data_p`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1227) — Сохранить указатель в пользовательских данных контекста SSL.
+- [`net\tls\mbedtls_ssl_setup`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1229) — Подготовить контекст SSL к использованию.
+- [`net\tls\mbedtls_ssl_tls_prf`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1236) — Вывести ключи с помощью TLS-PRF.
 
-#### `mbedtls/ssl_cache.h`
+<a id="purpose-identity"></a>
+## Сертификаты и проверка узла
 
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`net\tls\mbedtls_ssl_cache_free`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L181) | Free referenced items in a cache context and clear memory `void mbedtls_ssl_cache_free ( mbedtls_ssl_cache_context * cache )` |
-| [`net\tls\mbedtls_ssl_cache_get`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L99) | Cache get callback implementation (Thread-safe if MBEDTLS\_THREADING\_C is enabled) `int mbedtls_ssl_cache_get ( void * data , unsigned char const * session_id , size_t session_id_len , mbedtls_ssl_session * session )` |
-| [`net\tls\mbedtls_ssl_cache_get_timeout`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L161) | Get the cache timeout `static inline int mbedtls_ssl_cache_get_timeout ( mbedtls_ssl_cache_context * cache )` |
-| [`net\tls\mbedtls_ssl_cache_init`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L81) | Initialize an SSL cache context `void mbedtls_ssl_cache_init ( mbedtls_ssl_cache_context * cache )` |
-| [`net\tls\mbedtls_ssl_cache_remove`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L136) | Remove the cache entry by the session ID (Thread-safe if MBEDTLS\_THREADING\_C is enabled) `int mbedtls_ssl_cache_remove ( void * data , unsigned char const * session_id , size_t session_id_len )` |
-| [`net\tls\mbedtls_ssl_cache_set`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L117) | Cache set callback implementation (Thread-safe if MBEDTLS\_THREADING\_C is enabled) `int mbedtls_ssl_cache_set ( void * data , unsigned char const * session_id , size_t session_id_len , const mbedtls_ssl_session * session )` |
-| [`net\tls\mbedtls_ssl_cache_set_max_entries`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L174) | Set the maximum number of cache entries (Default: MBEDTLS\_SSL\_CACHE\_DEFAULT\_MAX\_ENTRIES (50)) `void mbedtls_ssl_cache_set_max_entries ( mbedtls_ssl_cache_context * cache , int max )` |
-| [`net\tls\mbedtls_ssl_cache_set_timeout`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L150) | Set the cache timeout (Default: MBEDTLS\_SSL\_CACHE\_DEFAULT\_TIMEOUT (1 day)) `void mbedtls_ssl_cache_set_timeout ( mbedtls_ssl_cache_context * cache , int timeout )` |
+- [`net\tls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1080)
+- [`net\tls\mbedtls_ssl_conf_authmode`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1086) — Задать режим проверки сертификата.
+- [`net\tls\mbedtls_ssl_conf_cert_cb`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1089) — Задать серверный callback выбора сертификата.
+- [`net\tls\mbedtls_ssl_conf_cert_profile`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1090) — Задать профиль безопасности X.509 для проверки.
+- [`net\tls\mbedtls_ssl_conf_cert_req_ca_list`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1091) — Задать отправку списка допустимых CA в сообщениях `CertificateRequest`; по умолчанию список отправляется.
+- [`net\tls\mbedtls_ssl_conf_own_cert`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1122)
+- [`net\tls\mbedtls_ssl_conf_psk`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1124) — Настроить предварительно согласованные ключи PSK и их идентификаторы для наборов шифров на основе PSK.
+- [`net\tls\mbedtls_ssl_conf_psk_cb`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1125) — Задать callback PSK на сервере.
+- [`net\tls\mbedtls_ssl_conf_psk_opaque`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1126) — Настроить один или несколько непрозрачных предварительно согласованных ключей PSK и их идентификаторы для наборов шифров на основе PSK.
+- [`net\tls\mbedtls_ssl_conf_sni`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1139) — Задать необязательный серверный callback расширения TLS `ServerName`.
+- [`net\tls\mbedtls_ssl_conf_tls13_key_exchange_modes`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1142) — Задать поддерживаемые режимы обмена ключами соединений TLS 1.3.
+- [`net\tls\mbedtls_ssl_conf_verify`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1144) — Задать необязательный callback проверки.
+- [`net\tls\mbedtls_ssl_export_keying_material`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1158) — Вывести общие симметричные ключи сервера и клиента с помощью TLS-Exporter.
+- [`net\tls\mbedtls_ssl_get_hostname`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1170) — Получить имя узла, сверяемое с принятым сертификатом сервера.
+- [`net\tls\mbedtls_ssl_get_hs_sni`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1171) — Получить значение расширения SNI для текущего согласования.
+- [`net\tls\mbedtls_ssl_get_peer_cert`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1175) — Получить сертификат другой стороны текущего соединения.
+- [`net\tls\mbedtls_ssl_get_peer_cid`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1176) — Получить сведения об использовании расширения CID в текущем соединении.
+- [`net\tls\mbedtls_ssl_get_verify_result`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1183) — Получить результат проверки сертификата.
+- [`net\tls\mbedtls_ssl_set_export_keys_cb`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1212) — Настроить callback экспорта ключей; по умолчанию отсутствует.
+- [`net\tls\mbedtls_ssl_set_hostname`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1213) — Задать или сбросить имя узла для сверки с принятым сертификатом другой стороны.
+- [`net\tls\mbedtls_ssl_set_hs_authmode`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1214) — Задать `authmode` текущего согласования.
+- [`net\tls\mbedtls_ssl_set_hs_own_cert`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1219)
+- [`net\tls\mbedtls_ssl_set_hs_psk`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1220) — Задать предварительно согласованный ключ PSK для текущего согласования.
+- [`net\tls\mbedtls_ssl_set_hs_psk_opaque`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1221) — Задать непрозрачный предварительно согласованный ключ PSK для текущего согласования.
+- [`net\tls\mbedtls_ssl_set_verify`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1228) — Задать необязательный callback проверки для конкретного соединения.
 
-#### `mbedtls/ssl_ciphersuites.h`
+<a id="purpose-handshake"></a>
+## Установление защищённого соединения
 
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`net\tls\mbedtls_ssl_ciphersuite_from_id`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ciphersuites.h#L464) | `const mbedtls_ssl_ciphersuite_t * mbedtls_ssl_ciphersuite_from_id ( int ciphersuite_id )` |
-| [`net\tls\mbedtls_ssl_ciphersuite_from_string`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ciphersuites.h#L463) | `const mbedtls_ssl_ciphersuite_t * mbedtls_ssl_ciphersuite_from_string ( const char * ciphersuite_name )` |
-| [`net\tls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ciphersuites.h#L476) | `size_t mbedtls_ssl_ciphersuite_get_cipher_key_bitlen ( const mbedtls_ssl_ciphersuite_t * info )` |
-| [`net\tls\mbedtls_ssl_ciphersuite_get_id`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ciphersuites.h#L471) | `static inline int mbedtls_ssl_ciphersuite_get_id ( const mbedtls_ssl_ciphersuite_t * info )` |
-| [`net\tls\mbedtls_ssl_ciphersuite_get_name`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ciphersuites.h#L466) | `static inline const char * mbedtls_ssl_ciphersuite_get_name ( const mbedtls_ssl_ciphersuite_t * info )` |
-| [`net\tls\mbedtls_ssl_list_ciphersuites`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ciphersuites.h#L461) | `const int * mbedtls_ssl_list_ciphersuites ( void )` |
+- [`net\tls\mbedtls_ssl_conf_handshake_timeout`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1113) — Задать тайм-ауты повторной передачи при согласовании DTLS; на TLS не влияет.
+- [`net\tls\mbedtls_ssl_conf_legacy_renegotiation`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1114) — Разрешить или запретить устаревший протокол повторного согласования; по умолчанию `MBEDTLS_SSL_LEGACY_NO_RENEGOTIATION`.
+- [`net\tls\mbedtls_ssl_conf_renegotiation`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1128) — Включить или выключить повторное согласование по инициативе другой стороны; по умолчанию `MBEDTLS_SSL_RENEGOTIATION_DISABLED`.
+- [`net\tls\mbedtls_ssl_conf_renegotiation_enforced`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1129) — Настроить обязательность повторного согласования; по умолчанию обязательно, `max_records = 16`.
+- [`net\tls\mbedtls_ssl_conf_renegotiation_period`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1130) — Задать порог счётчика записей для периодического повторного согласования; по умолчанию `2^48 - 1`.
+- [`net\tls\mbedtls_ssl_get_dtls_srtp_negotiation_result`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1168) — Получить согласованные параметры DTLS-SRTP: профиль защиты и значение MKI.
+- [`net\tls\mbedtls_ssl_handshake`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1186) — Выполнить согласование SSL.
+- [`net\tls\mbedtls_ssl_handshake_step`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1187)
+- [`net\tls\mbedtls_ssl_is_handshake_over`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1190) — Проверить завершение согласования SSL-контекста, начатого через `mbedtls_ssl_handshake()`.
+- [`net\tls\mbedtls_ssl_renegotiate`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1196) — Начать повторное согласование SSL на действующем соединении.
 
-#### `mbedtls/ssl_cookie.h`
+<a id="purpose-sessions"></a>
+## Сессии и возобновление
 
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`net\tls\mbedtls_ssl_cookie_free`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cookie.h#L90) | `void mbedtls_ssl_cookie_free ( mbedtls_ssl_cookie_ctx * ctx )` |
-| [`net\tls\mbedtls_ssl_cookie_init`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cookie.h#L67) | `void mbedtls_ssl_cookie_init ( mbedtls_ssl_cookie_ctx * ctx )` |
-| [`net\tls\mbedtls_ssl_cookie_set_timeout`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cookie.h#L85) | Set expiration delay for cookies (Default MBEDTLS\_SSL\_COOKIE\_TIMEOUT) `void mbedtls_ssl_cookie_set_timeout ( mbedtls_ssl_cookie_ctx * ctx , unsigned long delay )` |
-| [`net\tls\mbedtls_ssl_cookie_setup`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cookie.h#L72) | Setup cookie context (generate keys) `int mbedtls_ssl_cookie_setup ( mbedtls_ssl_cookie_ctx * ctx , mbedtls_f_rng_t * f_rng , void * p_rng )` |
+- [`net\tls\mbedtls_ssl_cache_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1066) — Освободить объекты, на которые ссылается контекст кеша, и очистить память.
+- [`net\tls\mbedtls_ssl_cache_get`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1067) — Callback чтения кеша; потокобезопасен при включённом `MBEDTLS_THREADING_C`.
+- [`net\tls\mbedtls_ssl_cache_get_timeout`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1069) — Получить тайм-аут кеша.
+- [`net\tls\mbedtls_ssl_cache_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1070) — Инициализировать контекст SSL-кеша.
+- [`net\tls\mbedtls_ssl_cache_remove`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1071) — Удалить запись кеша по идентификатору сессии; потокобезопасно при включённом `MBEDTLS_THREADING_C`.
+- [`net\tls\mbedtls_ssl_cache_set`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1072) — Callback записи кеша; потокобезопасен при включённом `MBEDTLS_THREADING_C`.
+- [`net\tls\mbedtls_ssl_cache_set_max_entries`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1073) — Задать максимальное число записей кеша; по умолчанию `MBEDTLS_SSL_CACHE_DEFAULT_MAX_ENTRIES`, 50.
+- [`net\tls\mbedtls_ssl_cache_set_timeout`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1075) — Задать тайм-аут кеша; по умолчанию `MBEDTLS_SSL_CACHE_DEFAULT_TIMEOUT`, 1 день.
+- [`net\tls\mbedtls_ssl_conf_new_session_tickets`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1121) — Задать число сообщений `NewSessionTicket`, отправляемых сервером после согласования.
+- [`net\tls\mbedtls_ssl_conf_session_cache`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1132) — Задать серверные callback кеша сессий. Без них возобновление сессий доступно только при включённых билетах сессий.
+- [`net\tls\mbedtls_ssl_conf_session_tickets`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1133) — Включить или выключить билеты сессии TLS 1.2; только для клиента TLS 1.2.
+- [`net\tls\mbedtls_ssl_conf_session_tickets_cb`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1134) — Настроить callback билетов SSL-сессии на сервере; по умолчанию отсутствуют.
+- [`net\tls\mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1141) — Включить или выключить обработку `NewSessionTicket`; только для клиента TLS 1.3.
+- [`net\tls\mbedtls_ssl_get_session`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1178) — Экспортировать сессию для последующего возобновления.
+- [`net\tls\mbedtls_ssl_session_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1199) — Освободить объекты SSL-сессии, включая сертификат другой стороны, и очистить память.
+- [`net\tls\mbedtls_ssl_session_get_ciphersuite_id`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1200)
+- [`net\tls\mbedtls_ssl_session_get_id_len`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1201) — Получить размер идентификатора сессии.
+- [`net\tls\mbedtls_ssl_session_get_ticket_creation_time`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1202) — Получить время создания билета сессии.
+- [`net\tls\mbedtls_ssl_session_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1203) — Инициализировать структуру SSL-сессии.
+- [`net\tls\mbedtls_ssl_session_load`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1204) — Загрузить сериализованные данные сессии в структуру сессии.
+- [`net\tls\mbedtls_ssl_session_reset`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1205) — Сбросить инициализированный SSL-контекст для повторного использования, сохранив заданные приложением переменные, указатели функций и данные.
+- [`net\tls\mbedtls_ssl_session_save`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1206) — Сериализовать структуру сессии в буфер.
+- [`net\tls\mbedtls_ssl_set_session`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1223) — Загрузить сессию для возобновления.
+- [`net\tls\mbedtls_ssl_ticket_free`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1230) — Освободить содержимое контекста и обнулить его.
+- [`net\tls\mbedtls_ssl_ticket_init`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1231) — Инициализировать контекст билетов для `mbedtls_ssl_ticket_setup()` или `mbedtls_ssl_ticket_free()`.
+- [`net\tls\mbedtls_ssl_ticket_rotate`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1233) — Сменить ключ шифрования билетов сессии на указанный новый ключ.
+- [`net\tls\mbedtls_ssl_ticket_setup`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1234) — Подготовить контекст к непосредственному использованию.
 
-#### `mbedtls/ssl_ticket.h`
+<a id="purpose-io"></a>
+## Защищённая передача данных
 
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`net\tls\mbedtls_ssl_ticket_free`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ticket.h#L193) | Free a context's content and zeroize it. `void mbedtls_ssl_ticket_free ( mbedtls_ssl_ticket_context * ctx )` |
-| [`net\tls\mbedtls_ssl_ticket_init`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ticket.h#L94) | Initialize a ticket context. (Just make it ready for mbedtls\_ssl\_ticket\_setup() or mbedtls\_ssl\_ticket\_free().) `void mbedtls_ssl_ticket_init ( mbedtls_ssl_ticket_context * ctx )` |
-| [`net\tls\mbedtls_ssl_ticket_rotate`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ticket.h#L169) | Rotate session ticket encryption key to new specified key. `int mbedtls_ssl_ticket_rotate ( mbedtls_ssl_ticket_context * ctx , const unsigned char * name , size_t nlength , const unsigned char * k , size_t klength , uint32_t lifetime )` |
-| [`net\tls\mbedtls_ssl_ticket_setup`](../../third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_ticket.h#L126) | Prepare context to be actually used `int mbedtls_ssl_ticket_setup ( mbedtls_ssl_ticket_context * ctx , mbedtls_f_rng_t * f_rng , void * p_rng , mbedtls_cipher_type_t cipher , uint32_t lifetime )` |
+- [`net\tls\mbedtls_ssl_check_pending`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1076) — Проверить наличие данных, уже прочитанных из транспорта, но ещё не обработанных.
+- [`net\tls\mbedtls_ssl_check_record`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1077) — Проверить, содержит ли буфер корректную подлинную запись, которая ещё не встречалась; только DTLS.
+- [`net\tls\mbedtls_ssl_close_notify`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1083) — Уведомить другую сторону о закрытии соединения.
+- [`net\tls\mbedtls_ssl_conf_encrypt_then_mac`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1105) — Включить или выключить Encrypt-then-MAC; по умолчанию `MBEDTLS_SSL_ETM_ENABLED`.
+- [`net\tls\mbedtls_ssl_conf_read_timeout`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1127) — Задать тайм-аут `mbedtls_ssl_read()`. По умолчанию время ожидания не ограничено.
+- [`net\tls\mbedtls_ssl_get_max_in_record_payload`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1172) — Получить текущий максимальный размер полезных данных входящей записи в байтах.
+- [`net\tls\mbedtls_ssl_get_max_out_record_payload`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1173) — Получить текущий максимальный размер полезных данных исходящей записи в байтах.
+- [`net\tls\mbedtls_ssl_get_record_expansion`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1177) — Получить максимальное число байтов, добавляемых записью.
+- [`net\tls\mbedtls_ssl_read`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1192) — Прочитать не более `len` байтов прикладных данных.
+- [`net\tls\mbedtls_ssl_read_early_data`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1193) — Прочитать не более `len` байтов ранних данных.
+- [`net\tls\mbedtls_ssl_send_alert_message`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1197) — Отправить сообщение предупреждения.
+- [`net\tls\mbedtls_ssl_write`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1237) — Попытаться записать ровно `len` байтов данных приложения.
+- [`net\tls\mbedtls_ssl_write_early_data`](../../docs/core_catalog/catalog/base_mbedtls.lmx#L1238) — Попытаться записать ровно `len` байтов ранних данных приложения во время согласования соединения.
 
 [Все группы операторов](../operators.ru.md)

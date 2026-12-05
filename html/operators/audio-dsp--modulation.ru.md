@@ -1,0 +1,193 @@
+# Модуляция и демодуляция
+
+[Все группы операторов](../operators.ru.md) · [Обработка сигналов](audio-dsp.ru.md)
+
+Группа: `audio\dsp`.
+
+[Справка библиотеки](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3) · [Каталог операций](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx)
+
+<a id="purpose-modulation"></a>
+## Модуляция и демодуляция
+
+Преобразование символов в сигнал и восстановление символов из принятого сигнала.
+
+- [`audio\dsp\ampmodem_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L496)
+- [`audio\dsp\ampmodem_demodulate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L497) — Демодулировать один отсчёт.
+- [`audio\dsp\ampmodem_demodulate_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L498) — Демодулировать блок отсчётов.
+- [`audio\dsp\ampmodem_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L499)
+- [`audio\dsp\ampmodem_get_delay_demod`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L500) — Получить задержку демодуляции.
+- [`audio\dsp\ampmodem_get_delay_mod`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L501) — Получить задержку модуляции.
+- [`audio\dsp\ampmodem_modulate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L502) — Модулировать один отсчёт.
+- [`audio\dsp\ampmodem_modulate_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L503) — Модулировать блок отсчётов.
+- [`audio\dsp\ampmodem_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L504) — Вывести внутренние данные амплитудного модема.
+- [`audio\dsp\ampmodem_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L505) — Сбросить состояние амплитудного модема.
+- [`audio\dsp\cpfskdem_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L673) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\cpfskdem_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L674)
+- [`audio\dsp\cpfskdem_create_gmsk`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L675) — Создать демодулятор гауссовской манипуляции с минимальным сдвигом GMSK.
+- [`audio\dsp\cpfskdem_create_msk`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L676) — Создать демодулятор манипуляции с минимальным сдвигом MSK.
+- [`audio\dsp\cpfskdem_demodulate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L677) — Демодулировать массив отсчётов при точной временной синхронизации.
+- [`audio\dsp\cpfskdem_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L678) — Удалить демодулятор и освободить всю внутреннюю память.
+- [`audio\dsp\cpfskdem_get_beta`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L679) — Получить параметр ширины полосы демодулятора.
+- [`audio\dsp\cpfskdem_get_bits_per_symbol`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L680) — Получить число битов на символ демодулятора.
+- [`audio\dsp\cpfskdem_get_delay`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L681) — Получить задержку передачи демодулятора в символах.
+- [`audio\dsp\cpfskdem_get_modulation_index`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L682) — Получить индекс модуляции демодулятора.
+- [`audio\dsp\cpfskdem_get_samples_per_symbol`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L683) — Получить число отсчётов на символ демодулятора.
+- [`audio\dsp\cpfskdem_get_type`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L684) — Получить тип фильтра демодулятора.
+- [`audio\dsp\cpfskdem_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L685) — Вывести внутренние данные демодулятора.
+- [`audio\dsp\cpfskdem_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L686) — Сбросить внутреннее состояние объекта.
+- [`audio\dsp\cpfskmod_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L687) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\cpfskmod_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L688) — Создать частотный модулятор CPFSK.
+- [`audio\dsp\cpfskmod_create_gmsk`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L689) — Создать модулятор гауссовской манипуляции с минимальным сдвигом GMSK.
+- [`audio\dsp\cpfskmod_create_msk`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L690) — Создать модулятор манипуляции с минимальным сдвигом MSK.
+- [`audio\dsp\cpfskmod_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L691) — Удалить модулятор и освободить всю выделенную память.
+- [`audio\dsp\cpfskmod_get_beta`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L692) — Получить параметр ширины полосы модулятора.
+- [`audio\dsp\cpfskmod_get_bits_per_symbol`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L693) — Получить число битов на символ модулятора.
+- [`audio\dsp\cpfskmod_get_delay`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L694) — Получить задержку фильтра модулятора в символах.
+- [`audio\dsp\cpfskmod_get_modulation_index`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L695) — Получить индекс модуляции модулятора.
+- [`audio\dsp\cpfskmod_get_samples_per_symbol`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L696) — Получить число отсчётов на символ модулятора.
+- [`audio\dsp\cpfskmod_get_type`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L697) — Получить тип фильтра модулятора.
+- [`audio\dsp\cpfskmod_modulate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L698) — Модулировать символ в последовательность отсчётов с учётом текущего состояния внутреннего фильтра.
+- [`audio\dsp\cpfskmod_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L699) — Вывести состояние модулятора в `stdout`.
+- [`audio\dsp\cpfskmod_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L700) — Сбросить внутреннее состояние модулятора.
+- [`audio\dsp\freqdem_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1318) — Создать частотный демодулятор `freqdem`.
+- [`audio\dsp\freqdem_demodulate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1319) — Демодулировать комплексный входной отсчёт в вещественный.
+- [`audio\dsp\freqdem_demodulate_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1320) — Демодулировать блок отсчётов.
+- [`audio\dsp\freqdem_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1321)
+- [`audio\dsp\freqdem_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1322) — Вывести внутренние данные частотного демодулятора.
+- [`audio\dsp\freqdem_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1323) — Сбросить внутреннее состояние объекта.
+- [`audio\dsp\freqmod_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1324) — Создать частотный модулятор с заданным коэффициентом модуляции.
+- [`audio\dsp\freqmod_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1325) — Удалить частотный модулятор и освободить всю внутреннюю память.
+- [`audio\dsp\freqmod_modulate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1326) — Модулировать один отсчёт в один комплексный базовый отсчёт.
+- [`audio\dsp\freqmod_modulate_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1327) — Модулировать блок отсчётов.
+- [`audio\dsp\freqmod_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1328) — Вывести внутренние данные частотного модулятора в `stdout`.
+- [`audio\dsp\freqmod_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1329) — Сбросить внутреннее состояние объекта.
+- [`audio\dsp\fskdem_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1330) — Рекурсивно скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\fskdem_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1331) — Создать частотный демодулятор FSK.
+- [`audio\dsp\fskdem_demodulate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1332) — Демодулировать символ при точной символьной синхронизации.
+- [`audio\dsp\fskdem_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1333)
+- [`audio\dsp\fskdem_get_frequency_error`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1334) — Получить частотную ошибку демодулятора.
+- [`audio\dsp\fskdem_get_symbol_energy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1335) — Получить энергию выбранного символа в заданном диапазоне.
+- [`audio\dsp\fskdem_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1336) — Вывести внутренние данные FSK-демодулятора.
+- [`audio\dsp\fskdem_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1337) — Сбросить внутреннее состояние объекта.
+- [`audio\dsp\fskframegen_assemble`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1338) — Собрать полезные данные кадра FSK.
+- [`audio\dsp\fskframegen_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1339) — Создать генератор кадров M-FSK.
+- [`audio\dsp\fskframegen_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1340) — Удалить генератор кадров FSK и освободить всю внутреннюю память.
+- [`audio\dsp\fskframegen_getframelen`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1341) — Получить длину собранного кадра в отсчётах.
+- [`audio\dsp\fskframegen_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1342) — Вывести внутренние данные генератора кадров FSK в `stdout`.
+- [`audio\dsp\fskframegen_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1343) — Сбросить генератор кадров FSK.
+- [`audio\dsp\fskframegen_write_samples`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1344) — Записать блок отсчётов в выходной буфер.
+- [`audio\dsp\fskframesync_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1345) — Создать синхронизатор кадров M-FSK.
+- [`audio\dsp\fskframesync_debug_disable`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1346) — Отключить отладку синхронизатора кадров.
+- [`audio\dsp\fskframesync_debug_enable`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1347) — Включить отладку синхронизатора кадров.
+- [`audio\dsp\fskframesync_debug_export`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1348) — Выгрузить отладочные данные синхронизатора кадров в файл.
+- [`audio\dsp\fskframesync_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1349) — Удалить синхронизатор кадров и освободить всю внутреннюю память.
+- [`audio\dsp\fskframesync_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1350) — Применить синхронизатор кадров к одному отсчёту.
+- [`audio\dsp\fskframesync_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1351) — Применить синхронизатор кадров к блоку отсчётов.
+- [`audio\dsp\fskframesync_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1352) — Вывести сведения о синхронизаторе кадров в `stdout`.
+- [`audio\dsp\fskframesync_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1353) — Сбросить синхронизатор кадров FSK.
+- [`audio\dsp\fskmod_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1354) — Рекурсивно скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\fskmod_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1355) — Создать частотный модулятор FSK.
+- [`audio\dsp\fskmod_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1356)
+- [`audio\dsp\fskmod_modulate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1357) — Модулировать один входной отсчёт в выходной буфер.
+- [`audio\dsp\fskmod_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1358) — Вывести внутренние данные FSK-модулятора в `stdout`.
+- [`audio\dsp\fskmod_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1359) — Сбросить внутреннее состояние объекта.
+- [`audio\dsp\gmskdem_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1370) — Рекурсивно скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\gmskdem_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1371)
+- [`audio\dsp\gmskdem_demodulate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1372) — Демодулировать символ при точной символьной синхронизации.
+- [`audio\dsp\gmskdem_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1373) — Удалить демодулятор и освободить всю внутреннюю память.
+- [`audio\dsp\gmskdem_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1374) — Вывести данные демодулятора в `stdout`.
+- [`audio\dsp\gmskdem_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1375) — Сбросить внутреннее состояние демодулятора.
+- [`audio\dsp\gmskdem_set_eq_bw`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1376) — Задать ширину полосы эквализации демодулятора.
+- [`audio\dsp\gmskframegen_assemble`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1377)
+- [`audio\dsp\gmskframegen_assemble_default`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1378) — Собрать стандартный кадр с заданным размером полезных данных.
+- [`audio\dsp\gmskframegen_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1379) — Создать генератор кадров GMSK с параметрами `k = 2`, `m = 3`, `BT = 0.5`.
+- [`audio\dsp\gmskframegen_create_set`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1380) — Создать генератор кадров GMSK с заданными параметрами.
+- [`audio\dsp\gmskframegen_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1381)
+- [`audio\dsp\gmskframegen_getframelen`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1382)
+- [`audio\dsp\gmskframegen_is_assembled`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1383)
+- [`audio\dsp\gmskframegen_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1384)
+- [`audio\dsp\gmskframegen_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1385)
+- [`audio\dsp\gmskframegen_set_header_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1386)
+- [`audio\dsp\gmskframegen_write`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1387) — Записать отсчёты собранного кадра.
+- [`audio\dsp\gmskframegen_write_samples`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1388)
+- [`audio\dsp\gmskframesync_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1389) — Создать синхронизатор кадров GMSK с параметрами `k = 2`, `m = 3`, `BT = 0.5`.
+- [`audio\dsp\gmskframesync_create_set`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1390) — Создать синхронизатор кадров GMSK.
+- [`audio\dsp\gmskframesync_debug_disable`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1391)
+- [`audio\dsp\gmskframesync_debug_enable`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1392)
+- [`audio\dsp\gmskframesync_debug_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1393)
+- [`audio\dsp\gmskframesync_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1394)
+- [`audio\dsp\gmskframesync_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1395)
+- [`audio\dsp\gmskframesync_get_framedatastats`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1396)
+- [`audio\dsp\gmskframesync_is_frame_open`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1397)
+- [`audio\dsp\gmskframesync_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1398)
+- [`audio\dsp\gmskframesync_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1399)
+- [`audio\dsp\gmskframesync_reset_framedatastats`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1400)
+- [`audio\dsp\gmskframesync_set_header_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1401)
+- [`audio\dsp\gmskmod_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1402) — Рекурсивно скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\gmskmod_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1403)
+- [`audio\dsp\gmskmod_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1404) — Удалить модулятор и освободить всю внутреннюю память.
+- [`audio\dsp\gmskmod_modulate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1405) — Модулировать один отсчёт в выходной буфер.
+- [`audio\dsp\gmskmod_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1406) — Вывести данные модулятора в `stdout`.
+- [`audio\dsp\gmskmod_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1407) — Сбросить внутреннее состояние модулятора.
+- [`audio\dsp\liquid_modem_is_apsk`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1726)
+- [`audio\dsp\liquid_modem_is_ask`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1727)
+- [`audio\dsp\liquid_modem_is_dpsk`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1728)
+- [`audio\dsp\liquid_modem_is_psk`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1729) — Определить базовый тип модуляции.
+- [`audio\dsp\liquid_modem_is_qam`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1730)
+- [`audio\dsp\modem_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1926) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\modem_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1927) — Создать линейный модулятор-демодулятор.
+- [`audio\dsp\modem_create_arbitrary`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1928) — Создать линейный цифровой модем с произвольным созвездием из внешней таблицы символов.
+- [`audio\dsp\modem_demodulate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1929) — Демодулировать отсчёт и оценить породивший его символ по максимуму правдоподобия.
+- [`audio\dsp\modem_demodulate_soft`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1930) — Демодулировать отсчёт и вернуть приближённое логарифмическое отношение правдоподобия LLR.
+- [`audio\dsp\modem_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1931) — Удалить модем и освободить всю выделенную память.
+- [`audio\dsp\modem_get_bps`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1933) — Получить число битов на символ модема.
+- [`audio\dsp\modem_get_demodulator_evm`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1934) — Получить модуль вектора ошибки демодулятора.
+- [`audio\dsp\modem_get_demodulator_phase_error`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1935) — Получить фазовую ошибку демодулятора.
+- [`audio\dsp\modem_get_demodulator_sample`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1936) — Получить оценку переданного отсчёта демодулятором.
+- [`audio\dsp\modem_get_scheme`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1937) — Получить схему модуляции модема.
+- [`audio\dsp\modem_modulate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1938) — Модулировать входной символ из битов в комплексный отсчёт.
+- [`audio\dsp\modem_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1939) — Вывести состояние модема в `stdout`.
+- [`audio\dsp\modem_recreate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1940) — Пересоздать схему модуляции, перевыделив память при необходимости.
+- [`audio\dsp\modem_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1941) — Сбросить внутреннее состояние модема; это влияет на схемы с сохраняемым состоянием, например `LIQUID_MODEM_DPSK4`.
+- [`audio\dsp\modemcf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1942) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\modemcf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1943) — Создать линейный модулятор-демодулятор.
+- [`audio\dsp\modemcf_create_arbitrary`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1944) — Создать линейный цифровой модем с произвольным созвездием из внешней таблицы символов.
+- [`audio\dsp\modemcf_demodulate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1945) — Демодулировать отсчёт и оценить породивший его символ по максимуму правдоподобия.
+- [`audio\dsp\modemcf_demodulate_soft`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1946) — Демодулировать отсчёт и вернуть приближённое логарифмическое отношение правдоподобия LLR.
+- [`audio\dsp\modemcf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1947) — Удалить модем и освободить всю выделенную память.
+- [`audio\dsp\modemcf_get_bps`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1949) — Получить число битов на символ модема.
+- [`audio\dsp\modemcf_get_demodulator_evm`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1950) — Получить модуль вектора ошибки демодулятора.
+- [`audio\dsp\modemcf_get_demodulator_phase_error`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1951) — Получить фазовую ошибку демодулятора.
+- [`audio\dsp\modemcf_get_demodulator_sample`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1952) — Получить оценку переданного отсчёта демодулятором.
+- [`audio\dsp\modemcf_get_scheme`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1953) — Получить схему модуляции модема.
+- [`audio\dsp\modemcf_modulate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1954) — Модулировать входной символ из битов в комплексный отсчёт.
+- [`audio\dsp\modemcf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1955) — Вывести состояние модема в `stdout`.
+- [`audio\dsp\modemcf_recreate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1956) — Пересоздать схему модуляции, перевыделив память при необходимости.
+- [`audio\dsp\modemcf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1957) — Сбросить внутреннее состояние модема; это влияет на схемы с сохраняемым состоянием, например `LIQUID_MODEM_DPSK4`.
+- [`audio\dsp\qdetector_cccf_create_cpfsk`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2232) — Создать детектор по последовательности CP-FSK с одним битом на символ.
+- [`audio\dsp\qdetector_cccf_create_gmsk`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2233) — Создать детектор по последовательности символов GMSK.
+- [`audio\dsp\qdsync_cccf_create_cpfsk`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2254) — Создать детектор по последовательности символов CP-FSK.
+- [`audio\dsp\qpacketmodem_configure`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2282) — Настроить объект заданными параметрами.
+- [`audio\dsp\qpacketmodem_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2283) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\qpacketmodem_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2284)
+- [`audio\dsp\qpacketmodem_decode`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2285)
+- [`audio\dsp\qpacketmodem_decode_bits`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2286) — Декодировать пакет из демодулированных битов кадра с мягким решением.
+- [`audio\dsp\qpacketmodem_decode_soft`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2287)
+- [`audio\dsp\qpacketmodem_decode_soft_payload`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2288) — Декодировать пакет целиком после получения всего кадра.
+- [`audio\dsp\qpacketmodem_decode_soft_sym`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2289) — Декодировать символ по модулированным отсчётам кадра и вернуть признак получения всех символов.
+- [`audio\dsp\qpacketmodem_decode_syms`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2290) — Декодировать пакет из индексов символов кадра с жёстким решением.
+- [`audio\dsp\qpacketmodem_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2291) — Удалить объект и освободить всю выделенную память.
+- [`audio\dsp\qpacketmodem_encode`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2292) — Закодировать и модулировать пакет в отсчёты кадра.
+- [`audio\dsp\qpacketmodem_encode_syms`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2293) — Закодировать пакет в немодулированные индексы символов кадра.
+- [`audio\dsp\qpacketmodem_get_crc`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2294) — Получить схему проверки целостности, например `LIQUID_CRC_32`.
+- [`audio\dsp\qpacketmodem_get_demodulator_evm`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2295) — Получить модуль вектора ошибки демодулятора после приёма кадра.
+- [`audio\dsp\qpacketmodem_get_demodulator_phase_error`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2296) — Получить мгновенную фазовую ошибку демодулятора в радианах.
+- [`audio\dsp\qpacketmodem_get_fec0`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2297) — Получить внутреннюю схему коррекции ошибок, например `LIQUID_GOLAY_2412`.
+- [`audio\dsp\qpacketmodem_get_fec1`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2298) — Получить внешнюю схему коррекции ошибок, например `LIQUID_GOLAY_2412`.
+- [`audio\dsp\qpacketmodem_get_frame_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2299) — Получить длину закодированного кадра в символах.
+- [`audio\dsp\qpacketmodem_get_modscheme`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2300) — Получить схему модуляции, например `LIQUID_MODEM_QPSK`.
+- [`audio\dsp\qpacketmodem_get_payload_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2301) — Получить длину исходных или декодированных полезных данных в байтах.
+- [`audio\dsp\qpacketmodem_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2302) — Вывести состояние модема в `stdout`.
+- [`audio\dsp\qpacketmodem_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2303) — Сбросить внутреннее состояние модема.
+
+[Все группы операторов](../operators.ru.md) · [Обработка сигналов](audio-dsp.ru.md)

@@ -1,0 +1,187 @@
+# Translation, rotation and scale
+
+[All operator groups](../operators.en.md) · [Linear algebra](math-linear.en.md)
+
+Group: `math\linear`.
+
+[Library help](../../docs/core_catalog/bindings/extras_cglm.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/extras_cglm.lm3) · [Operation catalog](../../docs/core_catalog/catalog/extras_cglm.lmx)
+
+<a id="purpose-transforms"></a>
+## Translation, rotation and scale
+
+Affine transformations and their translation, rotation and scale components.
+
+- [`math\linear\glm_decompose`](../../docs/core_catalog/catalog/extras_cglm.lmx#L346) — decompose affine transform.
+- [`math\linear\glm_decompose_rs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L347) — decompose rotation matrix (mat4) and scale vector [Sx, Sy, Sz] DON'T pass projected matrix here
+- [`math\linear\glm_decompose_scalev`](../../docs/core_catalog/catalog/extras_cglm.lmx#L348)
+- [`math\linear\glm_euler`](../../docs/core_catalog/catalog/extras_cglm.lmx#L383) — build rotation matrix from euler angles
+- [`math\linear\glm_euler_angles`](../../docs/core_catalog/catalog/extras_cglm.lmx#L384) — extract euler angles (in radians) using xyz order
+- [`math\linear\glm_euler_by_order`](../../docs/core_catalog/catalog/extras_cglm.lmx#L385) — build rotation matrix from euler angles
+- [`math\linear\glm_euler_order`](../../docs/core_catalog/catalog/extras_cglm.lmx#L386)
+- [`math\linear\glm_euler_xyz`](../../docs/core_catalog/catalog/extras_cglm.lmx#L387) — build rotation matrix from euler angles
+- [`math\linear\glm_euler_xzy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L391) — build rotation matrix from euler angles
+- [`math\linear\glm_euler_yxz`](../../docs/core_catalog/catalog/extras_cglm.lmx#L395) — build rotation matrix from euler angles
+- [`math\linear\glm_euler_yzx`](../../docs/core_catalog/catalog/extras_cglm.lmx#L399) — build rotation matrix from euler angles
+- [`math\linear\glm_euler_zxy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L403) — build rotation matrix from euler angles
+- [`math\linear\glm_euler_zyx`](../../docs/core_catalog/catalog/extras_cglm.lmx#L407) — build rotation matrix from euler angles
+- [`math\linear\glm_inv_tr`](../../docs/core_catalog/catalog/extras_cglm.lmx#L424) — inverse orthonormal rotation + translation matrix (ridig-body)
+- [`math\linear\glm_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L722) — this is similar to glm_mat4_mul but specialized to affine transform
+- [`math\linear\glm_mul_rot`](../../docs/core_catalog/catalog/extras_cglm.lmx#L725) — this is similar to glm_mat4_mul but specialized to affine transform
+- [`math\linear\glm_rotate`](../../docs/core_catalog/catalog/extras_cglm.lmx#L903) — rotate existing transform matrix around given axis by angle at ORIGIN (0,0,0)
+- [`math\linear\glm_rotate2d`](../../docs/core_catalog/catalog/extras_cglm.lmx#L904) — rotate existing 2d transform matrix around Z axis by angle and store result in same matrix
+- [`math\linear\glm_rotate2d_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L905) — creates NEW rotation matrix by angle around Z axis
+- [`math\linear\glm_rotate2d_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L906) — rotate existing 2d transform matrix around Z axis by angle and store result in dest
+- [`math\linear\glm_rotate_at`](../../docs/core_catalog/catalog/extras_cglm.lmx#L907) — rotate existing transform around given axis by angle at given pivot point (rotation center)
+- [`math\linear\glm_rotate_atm`](../../docs/core_catalog/catalog/extras_cglm.lmx#L908) — creates NEW rotation matrix by angle and axis at given point
+- [`math\linear\glm_rotate_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L909) — creates NEW rotation matrix by angle and axis
+- [`math\linear\glm_rotate_x`](../../docs/core_catalog/catalog/extras_cglm.lmx#L910) — rotate existing transform matrix around X axis by angle and store result in dest
+- [`math\linear\glm_rotate_y`](../../docs/core_catalog/catalog/extras_cglm.lmx#L911) — rotate existing transform matrix around Y axis by angle and store result in dest
+- [`math\linear\glm_rotate_z`](../../docs/core_catalog/catalog/extras_cglm.lmx#L912) — rotate existing transform matrix around Z axis by angle and store result in dest
+- [`math\linear\glm_rotated`](../../docs/core_catalog/catalog/extras_cglm.lmx#L913) — rotate existing transform matrix around given axis by angle
+- [`math\linear\glm_rotated2d`](../../docs/core_catalog/catalog/extras_cglm.lmx#L914) — rotate existing transform matrix by angle
+- [`math\linear\glm_rotated_at`](../../docs/core_catalog/catalog/extras_cglm.lmx#L915) — rotate existing transform around given axis by angle at given pivot point (rotation center)
+- [`math\linear\glm_rotated_x`](../../docs/core_catalog/catalog/extras_cglm.lmx#L916) — rotate existing transform matrix around X axis by angle and store result in dest
+- [`math\linear\glm_rotated_y`](../../docs/core_catalog/catalog/extras_cglm.lmx#L917) — rotate existing transform matrix around Y axis by angle and store result in dest
+- [`math\linear\glm_rotated_z`](../../docs/core_catalog/catalog/extras_cglm.lmx#L918) — rotate existing transform matrix around Z axis by angle and store result in dest
+- [`math\linear\glm_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L919) — scales existing transform matrix by v vector and stores result in same matrix
+- [`math\linear\glm_scale2d`](../../docs/core_catalog/catalog/extras_cglm.lmx#L920) — scales existing 2d transform matrix by v vector and stores result in same matrix
+- [`math\linear\glm_scale2d_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L921) — creates NEW 2d scale matrix by v vector
+- [`math\linear\glm_scale2d_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L922) — scale existing 2d transform matrix by v vector and store result in dest
+- [`math\linear\glm_scale2d_uni`](../../docs/core_catalog/catalog/extras_cglm.lmx#L923) — applies uniform scale to existing 2d transform matrix v = [s, s] and stores result in same matrix
+- [`math\linear\glm_scale_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L924) — creates NEW scale matrix by v vector
+- [`math\linear\glm_scale_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L925) — scale existing transform matrix by v vector and store result in dest
+- [`math\linear\glm_scale_uni`](../../docs/core_catalog/catalog/extras_cglm.lmx#L926) — applies uniform scale to existing transform matrix v = [s, s, s] and stores result in same matrix
+- [`math\linear\glm_scaled2d`](../../docs/core_catalog/catalog/extras_cglm.lmx#L927) — scale existing 2d transform matrix by v vector
+- [`math\linear\glm_scaled2d_uni`](../../docs/core_catalog/catalog/extras_cglm.lmx#L928) — applies uniform scale to existing 2d transform matrix v = [s, s]
+- [`math\linear\glm_spin`](../../docs/core_catalog/catalog/extras_cglm.lmx#L941) — rotate existing transform matrix around given axis by angle around self (doesn't affected by position)
+- [`math\linear\glm_spinned`](../../docs/core_catalog/catalog/extras_cglm.lmx#L942) — rotate existing transform matrix around given axis by angle around self (doesn't affected by position)
+- [`math\linear\glm_translate`](../../docs/core_catalog/catalog/extras_cglm.lmx#L945) — translate existing transform matrix by v vector and stores result in same matrix
+- [`math\linear\glm_translate2d`](../../docs/core_catalog/catalog/extras_cglm.lmx#L946) — translate existing 2d transform matrix by v vector and stores result in same matrix
+- [`math\linear\glm_translate2d_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L947) — creates NEW translate 2d transform matrix by v vector
+- [`math\linear\glm_translate2d_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L948) — translate existing 2d transform matrix by v vector and store result in dest
+- [`math\linear\glm_translate2d_x`](../../docs/core_catalog/catalog/extras_cglm.lmx#L949) — translate existing 2d transform matrix by x factor
+- [`math\linear\glm_translate2d_y`](../../docs/core_catalog/catalog/extras_cglm.lmx#L950) — translate existing 2d transform matrix by y factor
+- [`math\linear\glm_translate_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L951) — creates NEW translate transform matrix by v vector
+- [`math\linear\glm_translate_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L952) — translate existing transform matrix by v vector and store result in dest
+- [`math\linear\glm_translate_x`](../../docs/core_catalog/catalog/extras_cglm.lmx#L953) — translate existing transform matrix by x factor
+- [`math\linear\glm_translate_y`](../../docs/core_catalog/catalog/extras_cglm.lmx#L954) — translate existing transform matrix by y factor
+- [`math\linear\glm_translate_z`](../../docs/core_catalog/catalog/extras_cglm.lmx#L955) — translate existing transform matrix by z factor
+- [`math\linear\glm_translated`](../../docs/core_catalog/catalog/extras_cglm.lmx#L956) — translate existing transform matrix by v vector and stores result in same matrix
+- [`math\linear\glm_translated2d`](../../docs/core_catalog/catalog/extras_cglm.lmx#L957) — translate existing transform matrix by v vector and store result in same matrix
+- [`math\linear\glm_translated2d_x`](../../docs/core_catalog/catalog/extras_cglm.lmx#L958) — translate existing transform matrix by x factor
+- [`math\linear\glm_translated2d_y`](../../docs/core_catalog/catalog/extras_cglm.lmx#L959) — translate existing transform matrix by y factor
+- [`math\linear\glm_translated_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L960) — translate existing transform matrix by v vector and store result in dest
+- [`math\linear\glm_translated_x`](../../docs/core_catalog/catalog/extras_cglm.lmx#L961) — translate existing transform matrix by x factor
+- [`math\linear\glm_translated_y`](../../docs/core_catalog/catalog/extras_cglm.lmx#L962) — translate existing transform matrix by y factor
+- [`math\linear\glm_translated_z`](../../docs/core_catalog/catalog/extras_cglm.lmx#L963) — translate existing transform matrix by z factor
+- [`math\linear\glm_uniscaled`](../../docs/core_catalog/catalog/extras_cglm.lmx#L964) — returns true if matrix is uniform scaled.
+- [`math\linear\glmc_decompose`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1257)
+- [`math\linear\glmc_decompose_rs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1258)
+- [`math\linear\glmc_decompose_scalev`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1259)
+- [`math\linear\glmc_euler`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1291)
+- [`math\linear\glmc_euler_angles`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1292)
+- [`math\linear\glmc_euler_by_order`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1293)
+- [`math\linear\glmc_euler_xyz`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1294)
+- [`math\linear\glmc_euler_xzy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1296)
+- [`math\linear\glmc_euler_yxz`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1298)
+- [`math\linear\glmc_euler_yzx`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1300)
+- [`math\linear\glmc_euler_zxy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1302)
+- [`math\linear\glmc_euler_zyx`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1304)
+- [`math\linear\glmc_inv_tr`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1317)
+- [`math\linear\glmc_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1555)
+- [`math\linear\glmc_mul_rot`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1556)
+- [`math\linear\glmc_rotate`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1708)
+- [`math\linear\glmc_rotate2d`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1709)
+- [`math\linear\glmc_rotate2d_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1710)
+- [`math\linear\glmc_rotate2d_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1711)
+- [`math\linear\glmc_rotate_at`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1712)
+- [`math\linear\glmc_rotate_atm`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1713)
+- [`math\linear\glmc_rotate_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1714)
+- [`math\linear\glmc_rotate_x`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1715)
+- [`math\linear\glmc_rotate_y`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1716)
+- [`math\linear\glmc_rotate_z`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1717)
+- [`math\linear\glmc_rotated`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1718)
+- [`math\linear\glmc_rotated_at`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1719)
+- [`math\linear\glmc_rotated_x`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1720)
+- [`math\linear\glmc_rotated_y`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1721)
+- [`math\linear\glmc_rotated_z`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1722)
+- [`math\linear\glmc_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1723)
+- [`math\linear\glmc_scale2d`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1724)
+- [`math\linear\glmc_scale2d_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1725)
+- [`math\linear\glmc_scale2d_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1726)
+- [`math\linear\glmc_scale2d_uni`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1727)
+- [`math\linear\glmc_scale_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1728)
+- [`math\linear\glmc_scale_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1729)
+- [`math\linear\glmc_scale_uni`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1730)
+- [`math\linear\glmc_spin`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1737)
+- [`math\linear\glmc_spinned`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1738)
+- [`math\linear\glmc_translate`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1739)
+- [`math\linear\glmc_translate2d`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1740)
+- [`math\linear\glmc_translate2d_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1741)
+- [`math\linear\glmc_translate2d_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1742)
+- [`math\linear\glmc_translate2d_x`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1743)
+- [`math\linear\glmc_translate2d_y`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1744)
+- [`math\linear\glmc_translate_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1745)
+- [`math\linear\glmc_translate_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1746)
+- [`math\linear\glmc_translate_x`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1747)
+- [`math\linear\glmc_translate_y`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1748)
+- [`math\linear\glmc_translate_z`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1749)
+- [`math\linear\glmc_translated`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1750)
+- [`math\linear\glmc_translated_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1751)
+- [`math\linear\glmc_translated_x`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1752)
+- [`math\linear\glmc_translated_y`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1753)
+- [`math\linear\glmc_translated_z`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1754)
+- [`math\linear\glmc_uniscaled`](../../docs/core_catalog/catalog/extras_cglm.lmx#L1755)
+- [`math\linear\glms_decompose`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2069) — decompose affine transform.
+- [`math\linear\glms_decompose_rs`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2070) — decompose rotation matrix (mat4) and scale vector [Sx, Sy, Sz] DON'T pass projected matrix here
+- [`math\linear\glms_decompose_scalev`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2071)
+- [`math\linear\glms_euler_angles`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2073) — extract euler angles (in radians) using xyz order
+- [`math\linear\glms_euler_by_order`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2074) — build rotation matrix from euler angles
+- [`math\linear\glms_euler_xyz`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2075) — build rotation matrix from euler angles
+- [`math\linear\glms_euler_xzy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2079) — build rotation matrix from euler angles
+- [`math\linear\glms_euler_yxz`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2083) — build rotation matrix from euler angles
+- [`math\linear\glms_euler_yzx`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2087) — build rotation matrix from euler angles
+- [`math\linear\glms_euler_zxy`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2091) — build rotation matrix from euler angles
+- [`math\linear\glms_euler_zyx`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2095) — build rotation matrix from euler angles
+- [`math\linear\glms_inv_tr`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2109) — inverse orthonormal rotation + translation matrix (ridig-body)
+- [`math\linear\glms_mul`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2364) — this is similar to glms_mat4_mul but specialized to affine transform
+- [`math\linear\glms_mul_rot`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2365) — this is similar to glm_mat4_mul but specialized to affine transform
+- [`math\linear\glms_rotate`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2520) — rotate existing transform matrix around given axis by angle
+- [`math\linear\glms_rotate2d`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2521) — rotate existing 2d transform matrix around given axis by angle
+- [`math\linear\glms_rotate2d_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2522) — Create a 2D rotation matrix from an angle.
+- [`math\linear\glms_rotate2d_to`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2523) — rotate existing 2d transform matrix around given axis by angle
+- [`math\linear\glms_rotate_at`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2524) — rotate existing transform around given axis by angle at given pivot point (rotation center)
+- [`math\linear\glms_rotate_atm`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2525) — creates NEW rotation matrix by angle and axis at given point
+- [`math\linear\glms_rotate_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2526) — creates NEW rotation matrix by angle and axis
+- [`math\linear\glms_rotate_x`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2527) — rotate existing transform matrix around X axis by angle and store result in dest
+- [`math\linear\glms_rotate_y`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2528) — rotate existing transform matrix around Y axis by angle and store result in dest
+- [`math\linear\glms_rotate_z`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2529) — rotate existing transform matrix around Z axis by angle and store result in dest
+- [`math\linear\glms_rotated`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2530) — rotate existing transform matrix around given axis by angle
+- [`math\linear\glms_rotated_at`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2531) — rotate existing transform around given axis by angle at given pivot point (rotation center)
+- [`math\linear\glms_rotated_x`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2532) — rotate existing transform matrix around X axis by angle and store result in dest
+- [`math\linear\glms_rotated_y`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2533) — rotate existing transform matrix around Y axis by angle and store result in dest
+- [`math\linear\glms_rotated_z`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2534) — rotate existing transform matrix around Z axis by angle and store result in dest
+- [`math\linear\glms_scale`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2535) — scales existing transform matrix by v vector and stores result in same matrix
+- [`math\linear\glms_scale2d`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2536) — scales existing 2d transform matrix by v vector and stores result in same matrix
+- [`math\linear\glms_scale2d_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2537) — creates NEW 2d scale matrix by v vector
+- [`math\linear\glms_scale2d_uni`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2538) — Apply uniform scaling to a 2D transform matrix and return the result.
+- [`math\linear\glms_scale_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2539) — creates NEW scale matrix by v vector
+- [`math\linear\glms_scale_uni`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2540) — applies uniform scale to existing transform matrix v = [s, s, s] and stores result in same matrix
+- [`math\linear\glms_spin`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2547) — rotate existing transform matrix around given axis by angle around self (doesn't affected by position)
+- [`math\linear\glms_spinned`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2548) — rotate existing transform matrix around given axis by angle around self (doesn't affected by position)
+- [`math\linear\glms_translate`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2549) — translate existing transform matrix by v vector and stores result in same matrix
+- [`math\linear\glms_translate2d`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2550) — translate existing 2d transform matrix by v vector and stores result in same matrix
+- [`math\linear\glms_translate2d_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2551) — creates NEW translate 2d transform matrix by v vector
+- [`math\linear\glms_translate2d_x`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2552) — translate existing 2d transform matrix by x factor
+- [`math\linear\glms_translate2d_y`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2553) — translate existing 2d transform matrix by y factor
+- [`math\linear\glms_translate_make`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2554) — creates NEW translate transform matrix by v vector
+- [`math\linear\glms_translate_x`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2555) — translate existing transform matrix by x factor
+- [`math\linear\glms_translate_y`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2556) — translate existing transform matrix by y factor
+- [`math\linear\glms_translate_z`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2557) — translate existing transform matrix by z factor
+- [`math\linear\glms_translated`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2558) — translate existing transform matrix by v vector and stores result in same matrix
+- [`math\linear\glms_translated_x`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2559) — translate existing transform matrix by x factor
+- [`math\linear\glms_translated_y`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2560) — translate existing transform matrix by y factor
+- [`math\linear\glms_translated_z`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2561) — translate existing transform matrix by z factor
+- [`math\linear\glms_uniscaled`](../../docs/core_catalog/catalog/extras_cglm.lmx#L2562) — returns true if matrix is uniform scaled.
+
+[All operator groups](../operators.en.md) · [Linear algebra](math-linear.en.md)

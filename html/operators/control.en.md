@@ -4,14 +4,16 @@
 
 Group: `control`.
 
-<a id="library-control-extra-pid"></a>
-## pid
-
-Discrete PID control with derivative filtering, integration limits and output clamps. Each caller-owned controller retains prior error, measurement and integrator state.
-
 [Library help](../../docs/core_catalog/bindings/control_extra_pid.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/control_extra_pid.lm3) · [Operation catalog](../../docs/core_catalog/catalog/control_extra_pid.lmx)
 
-### Example
+<a id="purpose-operations"></a>
+## Feedback control
+
+- [`control\PIDController_Init`](../../docs/core_catalog/catalog/control_extra_pid.lmx#L41)
+- [`control\PIDController_Update`](../../docs/core_catalog/catalog/control_extra_pid.lmx#L42)
+
+<a id="example-capi_939f3e869425716a"></a>
+### Example: `control\PIDController_Update`
 
 Update a proportional-only controller with gain 2, setpoint 3 and measurement 1.
 
@@ -31,7 +33,7 @@ The prepared request contains these native arguments:
 
 | Argument | Value and meaning |
 | --- | --- |
-| `pid` | A PIDController with Kp = 2, Ki = 0, Kd = 0, tau = 1, T = 1, output/integral limits \[-10, 10\], initialized by PIDController\_Init before each test. |
+| `pid` | A PIDController with Kp = 2, Ki = 0, Kd = 0, tau = 1, T = 1, output/integral limits [-10, 10], initialized by PIDController_Init before each test. |
 | `setpoint` | `3.0` — Desired setpoint. |
 | `measurement` | `1.0` — Measured value. |
 
@@ -39,17 +41,8 @@ Conditions of this example:
 
 - Reset controller state before repeating the test; T and tau keep the derivative denominator nonzero.
 
-Expected value used by the example check: `4.0`.
+The example check expects: `4.0`.
 
-[Example, result check and source references](../../docs/core_catalog/bindings/control_extra_pid.help.lmx)
-
-### Operations
-
-The first column gives the catalog path; the declaration describes the C interface.
-
-| Operation | Reference and C signature |
-| --- | --- |
-| [`control\PIDController_Init`](../../third_party/lmx_c99_compact/vendor/pid/PID.h#L36) | `void PIDController_Init ( PIDController * pid )` |
-| [`control\PIDController_Update`](../../third_party/lmx_c99_compact/vendor/pid/PID.h#L37) | `float PIDController_Update ( PIDController * pid , float setpoint , float measurement )` |
+[Example and result check](../../docs/core_catalog/bindings/control_extra_pid.help.lmx)
 
 [All operator groups](../operators.en.md)

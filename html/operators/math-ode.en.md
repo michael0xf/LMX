@@ -4,14 +4,34 @@
 
 Group: `math\ode`.
 
-<a id="library-science-extra-liblsoda"></a>
-## liblsoda
-
-Adaptive integration of ordinary differential equations with automatic stiff/nonstiff method selection.
+Adaptive integration of ordinary differential equations with automatic selection between stiff and nonstiff methods.
 
 [Library help](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/science_extra_liblsoda.lm3) · [Operation catalog](../../docs/core_catalog/catalog/science_extra_liblsoda.lmx)
 
-### Example
+## Contents
+
+- [Problem creation and preparation](#purpose-setup)
+- [Differential equation integration](#purpose-integration)
+- [Resetting and resource release](#purpose-cleanup)
+
+<a id="purpose-setup"></a>
+## Problem creation and preparation
+
+Create the context, configure its options and prepare the integration problem.
+
+- [`math\ode\lsoda_create_ctx`](../../docs/core_catalog/catalog/science_extra_liblsoda.lmx#L43) — Allocate a solver context.
+- [`math\ode\lsoda_create_opt`](../../docs/core_catalog/catalog/science_extra_liblsoda.lmx#L44) — Allocate a solver option block.
+- [`math\ode\lsoda_prepare`](../../docs/core_catalog/catalog/science_extra_liblsoda.lmx#L47) — Check options and allocate solver working storage.
+
+<a id="purpose-integration"></a>
+## Differential equation integration
+
+Advance the solution of an ordinary differential equation system to a specified time.
+
+- [`math\ode\lsoda`](../../docs/core_catalog/catalog/science_extra_liblsoda.lmx#L42) — Numerically integrate a system of ordinary differential equations to the specified time.
+
+<a id="example-capi_beaed5e4b0c57a46"></a>
+### Example: `math\ode\lsoda`
 
 Integrate y'=-y from y(0)=1 to t=1 with one equation; check the native completion state 2.
 
@@ -31,33 +51,28 @@ The prepared request contains these native arguments:
 
 | Argument | Value and meaning |
 | --- | --- |
-| `arg_ctx` | A prepared lsoda\_context\_t with neq=1, state=1, synchronous derivative callback ydot\[0\]=-y\[0\], and a successfully prepared option block. |
+| `arg_ctx` | A prepared lsoda_context_t with neq=1, state=1, synchronous derivative callback ydot[0]=-y[0], and a successfully prepared option block. |
 | `arg_y` | A writable one-double array initially containing 1.0. |
 | `arg_t` | A writable native double initially containing 0.0. |
 | `arg_tout` | `1.0` — Requested endpoint. |
 
 Conditions of this example:
 
-- Set itask=1, rtol\[0\]=1e-9 and atol\[0\]=1e-12 in live arrays; zero-initialize remaining option fields and check lsoda\_prepare.
-- The derivative callback writes its output and returns during the C call; it cannot depend on an asynchronous Message result.
-- The fixture keeps the context, callback, option block and arrays live, then calls lsoda\_free. The callback receives borrowed y and ydot arrays.
+- Set itask=1, rtol[0]=1e-9 and atol[0]=1e-12 in live arrays; zero-initialize remaining option fields and check lsoda_prepare.
+- The callback synchronously computes the derivative and writes its result during the native function call.
+- The fixture keeps the context, callback, option block and arrays live, then calls lsoda_free. The callback receives borrowed y and ydot arrays.
 
 The example check expects: `2`.
 
-[Example, result check and source references](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lmx)
+[Example and result check](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lmx)
 
-### Operations
+<a id="purpose-cleanup"></a>
+## Resetting and resource release
 
-The first column gives the catalog path; the declaration describes the C interface.
+Reset the integrator and release its context and options.
 
-| Operation | Reference and C signature |
-| --- | --- |
-| [`math\ode\lsoda`](../../third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h#L39) | `int lsoda ( struct lsoda_context_t * ctx , double * y , double * t , double tout )` |
-| [`math\ode\lsoda_create_ctx`](../../third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h#L43) | `struct lsoda_context_t * lsoda_create_ctx ( )` |
-| [`math\ode\lsoda_create_opt`](../../third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h#L44) | `struct lsoda_opt_t * lsoda_create_opt ( )` |
-| [`math\ode\lsoda_free`](../../third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h#L40) | `void lsoda_free ( struct lsoda_context_t * ctx )` |
-| [`math\ode\lsoda_free_opt`](../../third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h#L41) | `void lsoda_free_opt ( struct lsoda_opt_t * opt )` |
-| [`math\ode\lsoda_prepare`](../../third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h#L37) | `int lsoda_prepare ( struct lsoda_context_t * ctx , struct lsoda_opt_t * opt )` |
-| [`math\ode\lsoda_reset`](../../third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h#L38) | `void lsoda_reset ( struct lsoda_context_t * ctx )` |
+- [`math\ode\lsoda_free`](../../docs/core_catalog/catalog/science_extra_liblsoda.lmx#L45) — Release solver working storage; the caller retains the context object itself.
+- [`math\ode\lsoda_free_opt`](../../docs/core_catalog/catalog/science_extra_liblsoda.lmx#L46) — Release the `atol` and `rtol` arrays and the option block.
+- [`math\ode\lsoda_reset`](../../docs/core_catalog/catalog/science_extra_liblsoda.lmx#L48) — Reset the context for a new problem while retaining options and allocated storage.
 
 [All operator groups](../operators.en.md)

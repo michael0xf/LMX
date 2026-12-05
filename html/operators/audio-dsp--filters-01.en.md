@@ -1,0 +1,315 @@
+# Filters — 1
+
+[All operator groups](../operators.en.md) · [Signal processing](audio-dsp.en.md)
+
+Group: `audio\dsp`.
+
+[Library help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3) · [Operation catalog](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx)
+
+<a id="purpose-filters"></a>
+## Filters
+
+Design filters and process sample sequences.
+
+- [`audio\dsp\bessel_azpkf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L549)
+- [`audio\dsp\bilinear_nd`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L550) — compute bilinear z-transform using polynomial expansion in numerator and denominator
+- [`audio\dsp\bilinear_zpkf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L551) — convert analog z/p/k form to discrete z/p/k form (bilinear z-transform)
+- [`audio\dsp\butter_azpkf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L605) — compute analog zeros, poles, gain for specific filter types
+- [`audio\dsp\cheby1_azpkf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L651)
+- [`audio\dsp\cheby2_azpkf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L652)
+- [`audio\dsp\ellip_azpkf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L812)
+- [`audio\dsp\estimate_req_filter_As`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L883) — estimate filter stop-band attenuation given
+- [`audio\dsp\estimate_req_filter_df`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L884) — estimate filter transition bandwidth given
+- [`audio\dsp\estimate_req_filter_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L885) — estimate required filter length given
+- [`audio\dsp\fir_group_delay`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L967) — Compute group delay for an FIR filter
+- [`audio\dsp\firdecim_cccf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L968) — Copy object including all internal objects and state
+- [`audio\dsp\firdecim_cccf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L969) — Create decimator from external coefficients
+- [`audio\dsp\firdecim_cccf_create_kaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L970) — Create decimator from filter prototype prototype (Kaiser-Bessel windowed-sinc function)
+- [`audio\dsp\firdecim_cccf_create_prototype`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L971) — Create decimator object from filter prototype
+- [`audio\dsp\firdecim_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L972) — Destroy decimator object, freeing all internal memory
+- [`audio\dsp\firdecim_cccf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L973) — Execute decimator on _M input samples
+- [`audio\dsp\firdecim_cccf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L974) — Execute decimator on block of _n*_M input samples
+- [`audio\dsp\firdecim_cccf_freqresp`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L975) — Compute complex frequency response \(H\) of decimator on prototype filter coefficients at a specific frequency \(f_c\)
+- [`audio\dsp\firdecim_cccf_get_decim_rate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L976) — Get decimation rate as an integer value
+- [`audio\dsp\firdecim_cccf_get_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L977) — Get output scaling for decimator
+- [`audio\dsp\firdecim_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L978) — Print decimator object properties to stdout
+- [`audio\dsp\firdecim_cccf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L979) — Reset decimator object internal state
+- [`audio\dsp\firdecim_cccf_set_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L980) — Set output scaling for decimator
+- [`audio\dsp\firdecim_crcf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L981) — Copy object including all internal objects and state
+- [`audio\dsp\firdecim_crcf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L982) — Create decimator from external coefficients
+- [`audio\dsp\firdecim_crcf_create_kaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L983) — Create decimator from filter prototype prototype (Kaiser-Bessel windowed-sinc function)
+- [`audio\dsp\firdecim_crcf_create_prototype`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L984) — Create decimator object from filter prototype
+- [`audio\dsp\firdecim_crcf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L985) — Destroy decimator object, freeing all internal memory
+- [`audio\dsp\firdecim_crcf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L986) — Execute decimator on _M input samples
+- [`audio\dsp\firdecim_crcf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L987) — Execute decimator on block of _n*_M input samples
+- [`audio\dsp\firdecim_crcf_freqresp`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L988) — Compute complex frequency response \(H\) of decimator on prototype filter coefficients at a specific frequency \(f_c\)
+- [`audio\dsp\firdecim_crcf_get_decim_rate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L989) — Get decimation rate as an integer value
+- [`audio\dsp\firdecim_crcf_get_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L990) — Get output scaling for decimator
+- [`audio\dsp\firdecim_crcf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L991) — Print decimator object properties to stdout
+- [`audio\dsp\firdecim_crcf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L992) — Reset decimator object internal state
+- [`audio\dsp\firdecim_crcf_set_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L993) — Set output scaling for decimator
+- [`audio\dsp\firdecim_rrrf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L994) — Copy object including all internal objects and state
+- [`audio\dsp\firdecim_rrrf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L995) — Create decimator from external coefficients
+- [`audio\dsp\firdecim_rrrf_create_kaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L996) — Create decimator from filter prototype prototype (Kaiser-Bessel windowed-sinc function)
+- [`audio\dsp\firdecim_rrrf_create_prototype`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L997) — Create decimator object from filter prototype
+- [`audio\dsp\firdecim_rrrf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L998) — Destroy decimator object, freeing all internal memory
+- [`audio\dsp\firdecim_rrrf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L999) — Execute decimator on _M input samples
+- [`audio\dsp\firdecim_rrrf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1000) — Execute decimator on block of _n*_M input samples
+- [`audio\dsp\firdecim_rrrf_freqresp`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1001) — Compute complex frequency response \(H\) of decimator on prototype filter coefficients at a specific frequency \(f_c\)
+- [`audio\dsp\firdecim_rrrf_get_decim_rate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1002) — Get decimation rate as an integer value
+- [`audio\dsp\firdecim_rrrf_get_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1003) — Get output scaling for decimator
+- [`audio\dsp\firdecim_rrrf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1004) — Print decimator object properties to stdout
+- [`audio\dsp\firdecim_rrrf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1005) — Reset decimator object internal state
+- [`audio\dsp\firdecim_rrrf_set_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1006) — Set output scaling for decimator
+- [`audio\dsp\firdespm_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1008) — Copy object including all internal objects and state
+- [`audio\dsp\firdespm_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1009)
+- [`audio\dsp\firdespm_create_callback`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1010) — create firdespm object with user-defined callback
+- [`audio\dsp\firdespm_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1011)
+- [`audio\dsp\firdespm_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1012) — execute filter design, storing result in _h
+- [`audio\dsp\firdespm_lowpass`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1013) — run filter design for basic low-pass filter
+- [`audio\dsp\firdespm_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1014) — print firdespm object internals
+- [`audio\dsp\firdespm_run`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1015) — run filter design (full life cycle of object)
+- [`audio\dsp\firfarrow_crcf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1016)
+- [`audio\dsp\firfarrow_crcf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1017) — Destroy firfarrow object, freeing all internal memory
+- [`audio\dsp\firfarrow_crcf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1018) — Execute firfarrow internal dot product
+- [`audio\dsp\firfarrow_crcf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1019) — Execute firfarrow filter on block of samples.
+- [`audio\dsp\firfarrow_crcf_freqresponse`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1020) — Compute complex frequency response
+- [`audio\dsp\firfarrow_crcf_get_coefficients`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1021) — Get coefficients of firfarrow object
+- [`audio\dsp\firfarrow_crcf_get_length`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1022) — Get length of firfarrow object (number of filter taps)
+- [`audio\dsp\firfarrow_crcf_groupdelay`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1023) — Compute group delay [samples]
+- [`audio\dsp\firfarrow_crcf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1024) — Print firfarrow object's internal properties
+- [`audio\dsp\firfarrow_crcf_push`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1025) — Push sample into firfarrow object
+- [`audio\dsp\firfarrow_crcf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1026) — Reset firfarrow object's internal state
+- [`audio\dsp\firfarrow_crcf_set_delay`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1027) — Set fractional delay of firfarrow object
+- [`audio\dsp\firfarrow_rrrf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1028)
+- [`audio\dsp\firfarrow_rrrf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1029) — Destroy firfarrow object, freeing all internal memory
+- [`audio\dsp\firfarrow_rrrf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1030) — Execute firfarrow internal dot product
+- [`audio\dsp\firfarrow_rrrf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1031) — Execute firfarrow filter on block of samples.
+- [`audio\dsp\firfarrow_rrrf_freqresponse`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1032) — Compute complex frequency response
+- [`audio\dsp\firfarrow_rrrf_get_coefficients`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1033) — Get coefficients of firfarrow object
+- [`audio\dsp\firfarrow_rrrf_get_length`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1034) — Get length of firfarrow object (number of filter taps)
+- [`audio\dsp\firfarrow_rrrf_groupdelay`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1035) — Compute group delay [samples]
+- [`audio\dsp\firfarrow_rrrf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1036) — Print firfarrow object's internal properties
+- [`audio\dsp\firfarrow_rrrf_push`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1037) — Push sample into firfarrow object
+- [`audio\dsp\firfarrow_rrrf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1038) — Reset firfarrow object's internal state
+- [`audio\dsp\firfarrow_rrrf_set_delay`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1039) — Set fractional delay of firfarrow object
+- [`audio\dsp\firfilt_cccf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1040) — Copy object including all internal objects and state
+- [`audio\dsp\firfilt_cccf_copy_coefficients`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1041) — Copy internal coefficients to external buffer
+- [`audio\dsp\firfilt_cccf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1042) — Create a finite impulse response filter (firfilt) object by directly specifying the filter coefficients in an array
+- [`audio\dsp\firfilt_cccf_create_dc_blocker`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1043) — Create DC blocking filter from prototype
+- [`audio\dsp\firfilt_cccf_create_firdespm`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1044) — Create object from Parks-McClellan algorithm prototype
+- [`audio\dsp\firfilt_cccf_create_kaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1045) — Create object using Kaiser-Bessel windowed sinc method
+- [`audio\dsp\firfilt_cccf_create_notch`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1046) — Create notch filter from prototype
+- [`audio\dsp\firfilt_cccf_create_rect`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1047) — Create rectangular filter prototype; that is \( \vec{h} = \{ 1, 1, 1, \ldots 1 \} \)
+- [`audio\dsp\firfilt_cccf_create_rnyquist`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1048) — Create object from square-root Nyquist prototype.
+- [`audio\dsp\firfilt_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1049) — Destroy filter object and free all internal memory
+- [`audio\dsp\firfilt_cccf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1050) — Execute vector dot product on the filter's internal buffer and coefficients
+- [`audio\dsp\firfilt_cccf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1051) — Execute the filter on a block of input samples; in-place operation is permitted (_x and _y may point to the same place in memory)
+- [`audio\dsp\firfilt_cccf_execute_one`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1052) — Execute filter on one sample, equivalent to push() and execute()
+- [`audio\dsp\firfilt_cccf_freqresponse`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1053) — Compute complex frequency response of filter object
+- [`audio\dsp\firfilt_cccf_get_coefficients`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1054) — Get pointer to coefficients array
+- [`audio\dsp\firfilt_cccf_get_length`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1055) — Get length of filter object (number of internal coefficients)
+- [`audio\dsp\firfilt_cccf_get_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1056) — Get output scaling for filter
+- [`audio\dsp\firfilt_cccf_groupdelay`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1057) — Compute and return group delay of filter object
+- [`audio\dsp\firfilt_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1058) — Print filter object information to stdout
+- [`audio\dsp\firfilt_cccf_push`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1059) — Push sample into filter object's internal buffer
+- [`audio\dsp\firfilt_cccf_recreate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1060) — Re-create filter object of potentially a different length with different coefficients.
+- [`audio\dsp\firfilt_cccf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1061) — Reset filter object's internal buffer
+- [`audio\dsp\firfilt_cccf_set_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1062) — Set output scaling for filter
+- [`audio\dsp\firfilt_cccf_write`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1063) — Write block of samples into filter object's internal buffer
+- [`audio\dsp\firfilt_crcf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1064) — Copy object including all internal objects and state
+- [`audio\dsp\firfilt_crcf_copy_coefficients`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1065) — Copy internal coefficients to external buffer
+- [`audio\dsp\firfilt_crcf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1066) — Create a finite impulse response filter (firfilt) object by directly specifying the filter coefficients in an array
+- [`audio\dsp\firfilt_crcf_create_dc_blocker`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1067) — Create DC blocking filter from prototype
+- [`audio\dsp\firfilt_crcf_create_firdespm`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1068) — Create object from Parks-McClellan algorithm prototype
+- [`audio\dsp\firfilt_crcf_create_kaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1069) — Create object using Kaiser-Bessel windowed sinc method
+- [`audio\dsp\firfilt_crcf_create_notch`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1070) — Create notch filter from prototype
+- [`audio\dsp\firfilt_crcf_create_rect`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1071) — Create rectangular filter prototype; that is \( \vec{h} = \{ 1, 1, 1, \ldots 1 \} \)
+- [`audio\dsp\firfilt_crcf_create_rnyquist`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1072) — Create object from square-root Nyquist prototype.
+- [`audio\dsp\firfilt_crcf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1073) — Destroy filter object and free all internal memory
+- [`audio\dsp\firfilt_crcf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1074) — Execute vector dot product on the filter's internal buffer and coefficients
+- [`audio\dsp\firfilt_crcf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1075) — Execute the filter on a block of input samples; in-place operation is permitted (_x and _y may point to the same place in memory)
+- [`audio\dsp\firfilt_crcf_execute_one`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1076) — Execute filter on one sample, equivalent to push() and execute()
+- [`audio\dsp\firfilt_crcf_freqresponse`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1077) — Compute complex frequency response of filter object
+- [`audio\dsp\firfilt_crcf_get_coefficients`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1078) — Get pointer to coefficients array
+- [`audio\dsp\firfilt_crcf_get_length`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1079) — Get length of filter object (number of internal coefficients)
+- [`audio\dsp\firfilt_crcf_get_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1080) — Get output scaling for filter
+- [`audio\dsp\firfilt_crcf_groupdelay`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1081) — Compute and return group delay of filter object
+- [`audio\dsp\firfilt_crcf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1082) — Print filter object information to stdout
+- [`audio\dsp\firfilt_crcf_push`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1083) — Push sample into filter object's internal buffer
+- [`audio\dsp\firfilt_crcf_recreate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1084) — Re-create filter object of potentially a different length with different coefficients.
+- [`audio\dsp\firfilt_crcf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1085) — Reset filter object's internal buffer
+- [`audio\dsp\firfilt_crcf_set_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1086) — Set output scaling for filter
+- [`audio\dsp\firfilt_crcf_write`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1087) — Write block of samples into filter object's internal buffer
+- [`audio\dsp\firfilt_rrrf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1088) — Copy object including all internal objects and state
+- [`audio\dsp\firfilt_rrrf_copy_coefficients`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1089) — Copy internal coefficients to external buffer
+- [`audio\dsp\firfilt_rrrf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1090) — Create a finite impulse response filter (firfilt) object by directly specifying the filter coefficients in an array
+- [`audio\dsp\firfilt_rrrf_create_dc_blocker`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1091) — Create DC blocking filter from prototype
+- [`audio\dsp\firfilt_rrrf_create_firdespm`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1092) — Create object from Parks-McClellan algorithm prototype
+- [`audio\dsp\firfilt_rrrf_create_kaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1093) — Create object using Kaiser-Bessel windowed sinc method
+- [`audio\dsp\firfilt_rrrf_create_notch`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1094) — Create notch filter from prototype
+- [`audio\dsp\firfilt_rrrf_create_rect`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1095) — Create rectangular filter prototype; that is \( \vec{h} = \{ 1, 1, 1, \ldots 1 \} \)
+- [`audio\dsp\firfilt_rrrf_create_rnyquist`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1096) — Create object from square-root Nyquist prototype.
+- [`audio\dsp\firfilt_rrrf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1097) — Destroy filter object and free all internal memory
+- [`audio\dsp\firfilt_rrrf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1098) — Execute vector dot product on the filter's internal buffer and coefficients
+- [`audio\dsp\firfilt_rrrf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1099) — Execute the filter on a block of input samples; in-place operation is permitted (_x and _y may point to the same place in memory)
+- [`audio\dsp\firfilt_rrrf_execute_one`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1100) — Execute filter on one sample, equivalent to push() and execute()
+- [`audio\dsp\firfilt_rrrf_freqresponse`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1101) — Compute complex frequency response of filter object
+- [`audio\dsp\firfilt_rrrf_get_coefficients`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1102) — Get pointer to coefficients array
+- [`audio\dsp\firfilt_rrrf_get_length`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1103) — Get length of filter object (number of internal coefficients)
+- [`audio\dsp\firfilt_rrrf_get_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1104) — Get output scaling for filter
+- [`audio\dsp\firfilt_rrrf_groupdelay`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1105) — Compute and return group delay of filter object
+- [`audio\dsp\firfilt_rrrf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1106) — Print filter object information to stdout
+- [`audio\dsp\firfilt_rrrf_push`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1107) — Push sample into filter object's internal buffer
+- [`audio\dsp\firfilt_rrrf_recreate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1108) — Re-create filter object of potentially a different length with different coefficients.
+- [`audio\dsp\firfilt_rrrf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1109) — Reset filter object's internal buffer
+- [`audio\dsp\firfilt_rrrf_set_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1110) — Set output scaling for filter
+- [`audio\dsp\firfilt_rrrf_write`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1111) — Write block of samples into filter object's internal buffer
+- [`audio\dsp\firhilbf_c2r_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1112) — Execute Hilbert transform (complex to real)
+- [`audio\dsp\firhilbf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1113) — Copy object including all internal objects and state
+- [`audio\dsp\firhilbf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1114) — Create a firhilb object with a particular filter semi-length and desired stop-band attenuation.
+- [`audio\dsp\firhilbf_decim_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1115) — Execute Hilbert transform decimator (real to complex)
+- [`audio\dsp\firhilbf_decim_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1116) — Execute Hilbert transform decimator (real to complex) on a block of samples
+- [`audio\dsp\firhilbf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1117) — Destroy finite impulse response Hilbert transform, freeing all internally-allocated memory and objects.
+- [`audio\dsp\firhilbf_interp_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1118) — Run the Hilbert interpolator, converting one complex input sample into two real output samples.
+- [`audio\dsp\firhilbf_interp_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1119) — Execute Hilbert transform interpolator (complex to real) on a block of samples
+- [`audio\dsp\firhilbf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1120) — Print firhilb object internals to stdout
+- [`audio\dsp\firhilbf_r2c_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1121) — Execute Hilbert transform (real to complex)
+- [`audio\dsp\firhilbf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1122) — Reset firhilb object internal state
+- [`audio\dsp\firinterp_cccf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1123) — Copy object including all internal objects and state
+- [`audio\dsp\firinterp_cccf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1124) — Create interpolator from external coefficients.
+- [`audio\dsp\firinterp_cccf_create_kaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1125) — Create interpolator from filter prototype prototype (Kaiser-Bessel windowed-sinc function)
+- [`audio\dsp\firinterp_cccf_create_linear`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1126) — Create linear interpolator object
+- [`audio\dsp\firinterp_cccf_create_prototype`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1127) — Create interpolator object from filter prototype
+- [`audio\dsp\firinterp_cccf_create_window`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1128) — Create window interpolator object
+- [`audio\dsp\firinterp_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1129) — Destroy firinterp object, freeing all internal memory
+- [`audio\dsp\firinterp_cccf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1130) — Execute interpolation on single input sample and write \(M\) output samples (\(M\) is the interpolation factor)
+- [`audio\dsp\firinterp_cccf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1131) — Execute interpolation on block of input samples, increasing the sample rate of the input by the interpolation factor \(M\).
+- [`audio\dsp\firinterp_cccf_flush`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1132) — Execute interpolation with zero-valued input (e.g. flush internal state)
+- [`audio\dsp\firinterp_cccf_get_interp_rate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1133)
+- [`audio\dsp\firinterp_cccf_get_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1134) — Get output scaling for interpolator
+- [`audio\dsp\firinterp_cccf_get_sub_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1135) — Get sub-filter length (length of each poly-phase filter)
+- [`audio\dsp\firinterp_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1136) — Print firinterp object's internal properties to stdout
+- [`audio\dsp\firinterp_cccf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1137)
+- [`audio\dsp\firinterp_cccf_set_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1138) — Set output scaling for interpolator
+- [`audio\dsp\firinterp_crcf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1139) — Copy object including all internal objects and state
+- [`audio\dsp\firinterp_crcf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1140) — Create interpolator from external coefficients.
+- [`audio\dsp\firinterp_crcf_create_kaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1141) — Create interpolator from filter prototype prototype (Kaiser-Bessel windowed-sinc function)
+- [`audio\dsp\firinterp_crcf_create_linear`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1142) — Create linear interpolator object
+- [`audio\dsp\firinterp_crcf_create_prototype`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1143) — Create interpolator object from filter prototype
+- [`audio\dsp\firinterp_crcf_create_window`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1144) — Create window interpolator object
+- [`audio\dsp\firinterp_crcf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1145) — Destroy firinterp object, freeing all internal memory
+- [`audio\dsp\firinterp_crcf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1146) — Execute interpolation on single input sample and write \(M\) output samples (\(M\) is the interpolation factor)
+- [`audio\dsp\firinterp_crcf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1147) — Execute interpolation on block of input samples, increasing the sample rate of the input by the interpolation factor \(M\).
+- [`audio\dsp\firinterp_crcf_flush`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1148) — Execute interpolation with zero-valued input (e.g. flush internal state)
+- [`audio\dsp\firinterp_crcf_get_interp_rate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1149)
+- [`audio\dsp\firinterp_crcf_get_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1150) — Get output scaling for interpolator
+- [`audio\dsp\firinterp_crcf_get_sub_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1151) — Get sub-filter length (length of each poly-phase filter)
+- [`audio\dsp\firinterp_crcf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1152) — Print firinterp object's internal properties to stdout
+- [`audio\dsp\firinterp_crcf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1153)
+- [`audio\dsp\firinterp_crcf_set_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1154) — Set output scaling for interpolator
+- [`audio\dsp\firinterp_rrrf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1155) — Copy object including all internal objects and state
+- [`audio\dsp\firinterp_rrrf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1156) — Create interpolator from external coefficients.
+- [`audio\dsp\firinterp_rrrf_create_kaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1157) — Create interpolator from filter prototype prototype (Kaiser-Bessel windowed-sinc function)
+- [`audio\dsp\firinterp_rrrf_create_linear`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1158) — Create linear interpolator object
+- [`audio\dsp\firinterp_rrrf_create_prototype`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1159) — Create interpolator object from filter prototype
+- [`audio\dsp\firinterp_rrrf_create_window`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1160) — Create window interpolator object
+- [`audio\dsp\firinterp_rrrf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1161) — Destroy firinterp object, freeing all internal memory
+- [`audio\dsp\firinterp_rrrf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1162) — Execute interpolation on single input sample and write \(M\) output samples (\(M\) is the interpolation factor)
+- [`audio\dsp\firinterp_rrrf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1163) — Execute interpolation on block of input samples, increasing the sample rate of the input by the interpolation factor \(M\).
+- [`audio\dsp\firinterp_rrrf_flush`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1164) — Execute interpolation with zero-valued input (e.g. flush internal state)
+- [`audio\dsp\firinterp_rrrf_get_interp_rate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1165)
+- [`audio\dsp\firinterp_rrrf_get_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1166) — Get output scaling for interpolator
+- [`audio\dsp\firinterp_rrrf_get_sub_len`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1167) — Get sub-filter length (length of each poly-phase filter)
+- [`audio\dsp\firinterp_rrrf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1168) — Print firinterp object's internal properties to stdout
+- [`audio\dsp\firinterp_rrrf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1169)
+- [`audio\dsp\firinterp_rrrf_set_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1170) — Set output scaling for interpolator
+- [`audio\dsp\firpfb_cccf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1171) — Copy object including all internal objects and state
+- [`audio\dsp\firpfb_cccf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1172) — Create firpfb object with _num_filters sub-filters each having exactly _h_len/_num_filters coefficients from an external array of coefficients
+- [`audio\dsp\firpfb_cccf_create_default`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1173)
+- [`audio\dsp\firpfb_cccf_create_drnyquist`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1174) — Create from square-root derivative Nyquist prototype
+- [`audio\dsp\firpfb_cccf_create_kaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1175)
+- [`audio\dsp\firpfb_cccf_create_rnyquist`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1176) — Create firpfb from square-root Nyquist prototype
+- [`audio\dsp\firpfb_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1177) — Destroy firpfb object, freeing all internal memory and destroying all internal objects
+- [`audio\dsp\firpfb_cccf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1178) — Execute vector dot product on the filter's internal buffer and coefficients using the coefficients from sub-filter at index _i
+- [`audio\dsp\firpfb_cccf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1179) — Execute the filter on a block of input samples, all using index _i.
+- [`audio\dsp\firpfb_cccf_get_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1180) — Get output scaling for filter
+- [`audio\dsp\firpfb_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1181) — Print firpfb object's parameters to stdout
+- [`audio\dsp\firpfb_cccf_push`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1182) — Push sample into filter object's internal buffer
+- [`audio\dsp\firpfb_cccf_recreate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1183) — Re-create firpfb object of potentially a different length with different coefficients.
+- [`audio\dsp\firpfb_cccf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1184) — Reset firpfb object's internal buffer
+- [`audio\dsp\firpfb_cccf_set_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1185) — Set output scaling for filter
+- [`audio\dsp\firpfb_cccf_write`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1186) — Write a block of samples into object's internal buffer
+- [`audio\dsp\firpfb_crcf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1187) — Copy object including all internal objects and state
+- [`audio\dsp\firpfb_crcf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1188) — Create firpfb object with _num_filters sub-filters each having exactly _h_len/_num_filters coefficients from an external array of coefficients
+- [`audio\dsp\firpfb_crcf_create_default`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1189)
+- [`audio\dsp\firpfb_crcf_create_drnyquist`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1190) — Create from square-root derivative Nyquist prototype
+- [`audio\dsp\firpfb_crcf_create_kaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1191)
+- [`audio\dsp\firpfb_crcf_create_rnyquist`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1192) — Create firpfb from square-root Nyquist prototype
+- [`audio\dsp\firpfb_crcf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1193) — Destroy firpfb object, freeing all internal memory and destroying all internal objects
+- [`audio\dsp\firpfb_crcf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1194) — Execute vector dot product on the filter's internal buffer and coefficients using the coefficients from sub-filter at index _i
+- [`audio\dsp\firpfb_crcf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1195) — Execute the filter on a block of input samples, all using index _i.
+- [`audio\dsp\firpfb_crcf_get_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1196) — Get output scaling for filter
+- [`audio\dsp\firpfb_crcf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1197) — Print firpfb object's parameters to stdout
+- [`audio\dsp\firpfb_crcf_push`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1198) — Push sample into filter object's internal buffer
+- [`audio\dsp\firpfb_crcf_recreate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1199) — Re-create firpfb object of potentially a different length with different coefficients.
+- [`audio\dsp\firpfb_crcf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1200) — Reset firpfb object's internal buffer
+- [`audio\dsp\firpfb_crcf_set_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1201) — Set output scaling for filter
+- [`audio\dsp\firpfb_crcf_write`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1202) — Write a block of samples into object's internal buffer
+- [`audio\dsp\firpfb_rrrf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1203) — Copy object including all internal objects and state
+- [`audio\dsp\firpfb_rrrf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1204) — Create firpfb object with _num_filters sub-filters each having exactly _h_len/_num_filters coefficients from an external array of coefficients
+- [`audio\dsp\firpfb_rrrf_create_default`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1205)
+- [`audio\dsp\firpfb_rrrf_create_drnyquist`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1206) — Create from square-root derivative Nyquist prototype
+- [`audio\dsp\firpfb_rrrf_create_kaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1207)
+- [`audio\dsp\firpfb_rrrf_create_rnyquist`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1208) — Create firpfb from square-root Nyquist prototype
+- [`audio\dsp\firpfb_rrrf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1209) — Destroy firpfb object, freeing all internal memory and destroying all internal objects
+- [`audio\dsp\firpfb_rrrf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1210) — Execute vector dot product on the filter's internal buffer and coefficients using the coefficients from sub-filter at index _i
+- [`audio\dsp\firpfb_rrrf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1211) — Execute the filter on a block of input samples, all using index _i.
+- [`audio\dsp\firpfb_rrrf_get_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1212) — Get output scaling for filter
+- [`audio\dsp\firpfb_rrrf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1213) — Print firpfb object's parameters to stdout
+- [`audio\dsp\firpfb_rrrf_push`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1214) — Push sample into filter object's internal buffer
+- [`audio\dsp\firpfb_rrrf_recreate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1215) — Re-create firpfb object of potentially a different length with different coefficients.
+- [`audio\dsp\firpfb_rrrf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1216) — Reset firpfb object's internal buffer
+- [`audio\dsp\firpfb_rrrf_set_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1217) — Set output scaling for filter
+- [`audio\dsp\firpfb_rrrf_write`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1218) — Write a block of samples into object's internal buffer
+- [`audio\dsp\firpfbch2_crcf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1219) — Copy object recursively including all internal objects and state
+- [`audio\dsp\firpfbch2_crcf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1220) — Create firpfbch2 object with prototype filter from external coefficients
+- [`audio\dsp\firpfbch2_crcf_create_kaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1221) — Create firpfbch2 object using Kaiser window prototype
+- [`audio\dsp\firpfbch2_crcf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1222) — Destroy firpfbch2 object, freeing internal memory
+- [`audio\dsp\firpfbch2_crcf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1223)
+- [`audio\dsp\firpfbch2_crcf_get_M`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1224) — Get number of channels, M
+- [`audio\dsp\firpfbch2_crcf_get_m`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1225) — Get prototype filter semi-length, m
+- [`audio\dsp\firpfbch2_crcf_get_type`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1226) — Get type, either LIQUID_ANALYZER or LIQUID_SYNTHESIZER
+- [`audio\dsp\firpfbch2_crcf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1227) — Print firpfbch2 object internals
+- [`audio\dsp\firpfbch2_crcf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1228) — Reset firpfbch2 object internals
+- [`audio\dsp\firpfbch_cccf_analyzer_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1229) — Execute filterbank as analyzer on block of samples
+- [`audio\dsp\firpfbch_cccf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1230) — Create finite impulse response polyphase filter-bank channelizer object from external coefficients
+- [`audio\dsp\firpfbch_cccf_create_kaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1231)
+- [`audio\dsp\firpfbch_cccf_create_rnyquist`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1232)
+- [`audio\dsp\firpfbch_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1233)
+- [`audio\dsp\firpfbch_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1234) — Print firpfbch internal parameters to stdout
+- [`audio\dsp\firpfbch_cccf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1235) — Clear/reset firpfbch internal state
+- [`audio\dsp\firpfbch_cccf_synthesizer_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1236) — Execute filterbank as synthesizer on block of samples
+- [`audio\dsp\firpfbch_crcf_analyzer_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1237) — Execute filterbank as analyzer on block of samples
+- [`audio\dsp\firpfbch_crcf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1238) — Create finite impulse response polyphase filter-bank channelizer object from external coefficients
+- [`audio\dsp\firpfbch_crcf_create_kaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1239)
+- [`audio\dsp\firpfbch_crcf_create_rnyquist`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1240)
+- [`audio\dsp\firpfbch_crcf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1241)
+- [`audio\dsp\firpfbch_crcf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1242) — Print firpfbch internal parameters to stdout
+- [`audio\dsp\firpfbch_crcf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1243) — Clear/reset firpfbch internal state
+- [`audio\dsp\firpfbch_crcf_synthesizer_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1244) — Execute filterbank as synthesizer on block of samples
+- [`audio\dsp\firpfbchr_crcf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1245)
+- [`audio\dsp\firpfbchr_crcf_create_kaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1246)
+- [`audio\dsp\firpfbchr_crcf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1247) — Destroy firpfbchr object, freeing internal memory
+- [`audio\dsp\firpfbchr_crcf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1248) — Execute filterbank channelizer, writing complex baseband samples for each channel into output array
+- [`audio\dsp\firpfbchr_crcf_get_M`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1249)
+- [`audio\dsp\firpfbchr_crcf_get_P`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1250)
+- [`audio\dsp\firpfbchr_crcf_get_decim_rate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1251)
+- [`audio\dsp\firpfbchr_crcf_get_m`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1252) — get semi-length to channelizer filter prototype
+- [`audio\dsp\firpfbchr_crcf_get_num_channels`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1253)
+- [`audio\dsp\firpfbchr_crcf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1254) — Print firpfbchr object internals to stdout
+- [`audio\dsp\firpfbchr_crcf_push`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1255) — Push buffer of samples into filter bank
+- [`audio\dsp\firpfbchr_crcf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1256) — Reset firpfbchr object internal state and buffers
+- [`audio\dsp\iir_group_delay`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1417) — Compute group delay for an IIR filter
+
+[All operator groups](../operators.en.md) · [Signal processing](audio-dsp.en.md)

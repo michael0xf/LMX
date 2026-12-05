@@ -4,14 +4,16 @@
 
 Группа: `control`.
 
-<a id="library-control-extra-pid"></a>
-## pid
-
-Дискретное PID-регулирование с фильтрацией производной и ограничениями интегратора и выхода. Контроллер вызывающего сохраняет предыдущую ошибку, измерение и состояние интегратора.
-
 [Справка библиотеки](../../docs/core_catalog/bindings/control_extra_pid.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/control_extra_pid.lm3) · [Каталог операций](../../docs/core_catalog/catalog/control_extra_pid.lmx)
 
-### Пример
+<a id="purpose-operations"></a>
+## Регулирование и управление
+
+- [`control\PIDController_Init`](../../docs/core_catalog/catalog/control_extra_pid.lmx#L41)
+- [`control\PIDController_Update`](../../docs/core_catalog/catalog/control_extra_pid.lmx#L42)
+
+<a id="example-capi_939f3e869425716a"></a>
+### Пример: `control\PIDController_Update`
 
 Шаг пропорционального регулятора с коэффициентом 2, уставкой 3 и измерением 1.
 
@@ -31,25 +33,16 @@ Examples:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `pid` | A PIDController with Kp = 2, Ki = 0, Kd = 0, tau = 1, T = 1, output/integral limits \[-10, 10\], initialized by PIDController\_Init before each test. |
-| `setpoint` | `3.0` — Desired setpoint. |
-| `measurement` | `1.0` — Measured value. |
+| `pid` | `PIDController` с `Kp = 2`, `Ki = 0`, `Kd = 0`, `tau = 1`, `T = 1` и границами выхода и интеграла `[-10, 10]`. Перед каждой проверкой инициализируется через `PIDController_Init`. |
+| `setpoint` | `3.0` — Заданное целевое значение. |
+| `measurement` | `1.0` — Измеренное значение. |
 
 Условия примера:
 
-- Reset controller state before repeating the test; T and tau keep the derivative denominator nonzero.
+- Перед повторной проверкой сбросьте состояние регулятора. Значения `T` и `tau` сохраняют ненулевой знаменатель производной.
 
-Ожидаемое значение в проверке примера: `4.0`.
+В проверке примера ожидается: `4.0`.
 
-[Пример, проверка результата и источники](../../docs/core_catalog/bindings/control_extra_pid.help.lmx)
-
-### Операции
-
-В первом столбце указан путь из каталога; сигнатура описывает интерфейс C.
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`control\PIDController_Init`](../../third_party/lmx_c99_compact/vendor/pid/PID.h#L36) | `void PIDController_Init ( PIDController * pid )` |
-| [`control\PIDController_Update`](../../third_party/lmx_c99_compact/vendor/pid/PID.h#L37) | `float PIDController_Update ( PIDController * pid , float setpoint , float measurement )` |
+[Пример и проверка результата](../../docs/core_catalog/bindings/control_extra_pid.help.lmx)
 
 [Все группы операторов](../operators.ru.md)

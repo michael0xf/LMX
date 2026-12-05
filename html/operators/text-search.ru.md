@@ -4,35 +4,33 @@
 
 Группа: `text\search`.
 
-## Библиотеки
+| Адаптеры LMX | Справка | Каталог операций |
+| --- | --- | --- |
+| [`platform_extra_apr_util.lm3`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
+| [`text_hash_extra_libdivsufsort.lm3`](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.lm3) | [Справка](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lmx) | [Каталог](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx) |
 
-- [APR-util](#library-platform-extra-apr-util)
-- [libdivsufsort](#library-text-hash-extra-libdivsufsort)
+## Содержание
 
-<a id="library-platform-extra-apr-util"></a>
-## APR-util
+- [Подготовка поискового шаблона](#purpose-patterns)
+- [Поиск совпадений](#purpose-search)
+- [Результаты и ресурсы](#purpose-resources)
 
-Дополнительные утилиты APR, включая Base64 с явным расчётом выходного буфера.
+<a id="purpose-patterns"></a>
+## Подготовка поискового шаблона
 
-[Справка библиотеки](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) · [Каталог операций](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx)
+- [`text\search\apr_strmatch_precompile`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L424) — Подготовить шаблон для поиска алгоритмом Boyer–Moore–Horspool.
 
-### Операции
+<a id="purpose-search"></a>
+## Поиск совпадений
 
-В первом столбце указан путь из каталога; сигнатура описывает интерфейс C.
+- [`text\search\apr_strmatch`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L422) — Найти в строке заранее подготовленный шаблон.
+- [`text\search\sa_search`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L51) — Найти шаблон `P` в строке `T`.
+- [`text\search\sa_search64`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L52) — Найти шаблон `P` в строке `T`.
+- [`text\search\sa_simplesearch`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L53) — Найти символ `c` в строке `T`.
+- [`text\search\sa_simplesearch64`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L54) — Найти символ `c` в строке `T`.
 
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`text\search\apr_strmatch`](../../third_party/lmx_c99_compact/vendor/apr-util/include/apr_strmatch.h#L61) | Search for a precompiled pattern within a string `APU_DECLARE ( const char * ) apr_strmatch ( const apr_strmatch_pattern * pattern , const char * s , apr_size_t slen )` |
-| [`text\search\apr_strmatch_precompile`](../../third_party/lmx_c99_compact/vendor/apr-util/include/apr_strmatch.h#L74) | Precompile a pattern for matching using the Boyer-Moore-Horspool algorithm `APU_DECLARE ( const apr_strmatch_pattern * ) apr_strmatch_precompile ( apr_pool_t * p , const char * s , int case_sensitive )` |
-
-<a id="library-text-hash-extra-libdivsufsort"></a>
-## libdivsufsort
-
-Построение суффиксных массивов и поиск по точным массивам индексов для строк байтов.
-
-[Справка библиотеки](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.lm3) · [Каталог операций](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx)
-
-### Пример
+<a id="example-capi_c8c7c525f1a33517"></a>
+### Пример: `text\search\sa_search`
 
 Поиск ana в banana через суффиксный массив: два вхождения.
 
@@ -52,51 +50,37 @@ Examples:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `arg_T` | A readable six-byte text buffer containing banana. |
-| `arg_Tsize` | `6` — Text byte count. |
-| `arg_P` | A readable three-byte pattern containing ana. |
-| `arg_Psize` | `3` — Pattern byte count. |
-| `arg_SA` | A readable native saidx\_t array \[5,3,1,0,4,2\], the suffix array of banana. |
-| `arg_SAsize` | `6` — Suffix-array entry count. |
-| `arg_left` | A writable native saidx\_t output slot for the left search boundary. |
+| `arg_T` | Доступный для чтения шестибайтовый текстовый буфер `banana`. |
+| `arg_Tsize` | `6` — Число байтов текста. |
+| `arg_P` | Доступный для чтения трёхбайтовый шаблон `ana`. |
+| `arg_Psize` | `3` — Число байтов шаблона. |
+| `arg_SA` | Доступный для чтения нативный массив `saidx_t` `[5,3,1,0,4,2]` — суффиксный массив `banana`. |
+| `arg_SAsize` | `6` — Число элементов суффиксного массива. |
+| `arg_left` | Доступная для записи выходная ячейка нативного `saidx_t` для левой границы поиска. |
 
 Условия примера:
 
-- Use the 32-bit index API and the same byte ordering used to construct this suffix array; lengths exclude terminators.
-- Text, pattern and suffix array are borrowed; the left output remains caller-owned.
+- Используйте 32-битный API индексов и тот же порядок байтов, что при построении этого суффиксного массива. Длины не включают завершающие символы.
+- Текст, шаблон и суффиксный массив заимствуются; выход левой границы остаётся во владении вызывающего.
 
 В проверке примера ожидается: `2`.
 
-[Пример, проверка результата и источники](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lmx)
+[Пример и проверка результата](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lmx)
 
-### Операции
+<a id="purpose-resources"></a>
+## Результаты и ресурсы
 
-В первом столбце указан путь из каталога; сигнатура описывает интерфейс C.
-
-#### `divsufsort.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`text\search\bw_transform`](../../third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h#L112) | Constructs the burrows-wheeler transformed string of a given string and suffix array. `DIVSUFSORT_API saint_t bw_transform ( const sauchar_t * T , sauchar_t * U , saidx_t * SA , saidx_t n , saidx_t * idx )` |
-| [`text\search\divbwt`](../../third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h#L90) | Constructs the burrows-wheeler transformed string of a given string. `DIVSUFSORT_API saidx_t divbwt ( const sauchar_t * T , sauchar_t * U , saidx_t * A , saidx_t n )` |
-| [`text\search\divsufsort`](../../third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h#L78) | Constructs the suffix array of a given string. `DIVSUFSORT_API saint_t divsufsort ( const sauchar_t * T , saidx_t * SA , saidx_t n )` |
-| [`text\search\divsufsort_version`](../../third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h#L98) | `DIVSUFSORT_API const char * divsufsort_version ( void )` |
-| [`text\search\inverse_bw_transform`](../../third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h#L127) | Inverse BW-transforms a given BWTed string. `DIVSUFSORT_API saint_t inverse_bw_transform ( const sauchar_t * T , sauchar_t * U , saidx_t * A , saidx_t n , saidx_t idx )` |
-| [`text\search\sa_search`](../../third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h#L156) | Search for the pattern P in the string T. `DIVSUFSORT_API saidx_t sa_search ( const sauchar_t * T , saidx_t Tsize , const sauchar_t * P , saidx_t Psize , const saidx_t * SA , saidx_t SAsize , saidx_t * left )` |
-| [`text\search\sa_simplesearch`](../../third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h#L173) | Search for the character c in the string T. `DIVSUFSORT_API saidx_t sa_simplesearch ( const sauchar_t * T , saidx_t Tsize , const saidx_t * SA , saidx_t SAsize , saint_t c , saidx_t * left )` |
-| [`text\search\sufcheck`](../../third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h#L141) | Checks the correctness of a given suffix array. `DIVSUFSORT_API saint_t sufcheck ( const sauchar_t * T , const saidx_t * SA , saidx_t n , saint_t verbose )` |
-
-#### `divsufsort64.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`text\search\bw_transform64`](../../third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort64.h#L112) | Constructs the burrows-wheeler transformed string of a given string and suffix array. `DIVSUFSORT_API saint_t bw_transform64 ( const sauchar_t * T , sauchar_t * U , saidx64_t * SA , saidx64_t n , saidx64_t * idx )` |
-| [`text\search\divbwt64`](../../third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort64.h#L90) | Constructs the burrows-wheeler transformed string of a given string. `DIVSUFSORT_API saidx64_t divbwt64 ( const sauchar_t * T , sauchar_t * U , saidx64_t * A , saidx64_t n )` |
-| [`text\search\divsufsort64`](../../third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort64.h#L78) | Constructs the suffix array of a given string. `DIVSUFSORT_API saint_t divsufsort64 ( const sauchar_t * T , saidx64_t * SA , saidx64_t n )` |
-| [`text\search\divsufsort64_version`](../../third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort64.h#L98) | `DIVSUFSORT_API const char * divsufsort64_version ( void )` |
-| [`text\search\inverse_bw_transform64`](../../third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort64.h#L127) | Inverse BW-transforms a given BWTed string. `DIVSUFSORT_API saint_t inverse_bw_transform64 ( const sauchar_t * T , sauchar_t * U , saidx64_t * A , saidx64_t n , saidx64_t idx )` |
-| [`text\search\sa_search64`](../../third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort64.h#L156) | Search for the pattern P in the string T. `DIVSUFSORT_API saidx64_t sa_search64 ( const sauchar_t * T , saidx64_t Tsize , const sauchar_t * P , saidx64_t Psize , const saidx64_t * SA , saidx64_t SAsize , saidx64_t * left )` |
-| [`text\search\sa_simplesearch64`](../../third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort64.h#L173) | Search for the character c in the string T. `DIVSUFSORT_API saidx64_t sa_simplesearch64 ( const sauchar_t * T , saidx64_t Tsize , const saidx64_t * SA , saidx64_t SAsize , saint_t c , saidx64_t * left )` |
-| [`text\search\sufcheck64`](../../third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort64.h#L141) | Checks the correctness of a given suffix array. `DIVSUFSORT_API saint_t sufcheck64 ( const sauchar_t * T , const saidx64_t * SA , saidx64_t n , saint_t verbose )` |
+- [`text\search\bw_transform`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L41) — Построить преобразование Барроуза–Уилера для строки и её суффиксного массива.
+- [`text\search\bw_transform64`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L42) — Построить преобразование Барроуза–Уилера для строки и её суффиксного массива.
+- [`text\search\divbwt`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L43) — Построить преобразование Барроуза–Уилера для строки.
+- [`text\search\divbwt64`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L44) — Построить преобразование Барроуза–Уилера для строки.
+- [`text\search\divsufsort`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L45) — Построить суффиксный массив строки.
+- [`text\search\divsufsort64`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L46) — Построить суффиксный массив строки.
+- [`text\search\divsufsort64_version`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L47)
+- [`text\search\divsufsort_version`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L48)
+- [`text\search\inverse_bw_transform`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L49) — Выполнить обратное преобразование Burrows–Wheeler над строкой.
+- [`text\search\inverse_bw_transform64`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L50) — Выполнить обратное преобразование Burrows–Wheeler над строкой.
+- [`text\search\sufcheck`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L55) — Проверить корректность указанного суффиксного массива.
+- [`text\search\sufcheck64`](../../docs/core_catalog/catalog/text_hash_extra_libdivsufsort.lmx#L56) — Проверить корректность указанного суффиксного массива.
 
 [Все группы операторов](../operators.ru.md)

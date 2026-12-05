@@ -1,0 +1,275 @@
+# Векторные и матричные вычисления
+
+[Все группы операторов](../operators.ru.md) · [Обработка сигналов](audio-dsp.ru.md)
+
+Группа: `audio\dsp`.
+
+[Справка библиотеки](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3) · [Каталог операций](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx)
+
+<a id="purpose-vector-math"></a>
+## Векторные и матричные вычисления
+
+- [`audio\dsp\dotprod_cccf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L732) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\dotprod_cccf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L733) — Создать объект скалярного произведения векторов.
+- [`audio\dsp\dotprod_cccf_create_rev`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L734) — Создать объект скалярного произведения с обратным порядком коэффициентов.
+- [`audio\dsp\dotprod_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L735) — Удалить объект скалярного произведения и освободить всю внутреннюю память.
+- [`audio\dsp\dotprod_cccf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L736) — Вычислить скалярное произведение для входного массива.
+- [`audio\dsp\dotprod_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L737) — Вывести внутренние данные объекта скалярного произведения в стандартный вывод.
+- [`audio\dsp\dotprod_cccf_recreate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L738)
+- [`audio\dsp\dotprod_cccf_recreate_rev`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L739)
+- [`audio\dsp\dotprod_cccf_run`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L740) — Вычислить скалярное произведение без создания объекта.
+- [`audio\dsp\dotprod_cccf_run4`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L741)
+- [`audio\dsp\dotprod_cccf_runtime_select`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L742) — Выбрать способ выполнения во время работы.
+- [`audio\dsp\dotprod_crcf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L743) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\dotprod_crcf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L744) — Создать объект скалярного произведения векторов.
+- [`audio\dsp\dotprod_crcf_create_rev`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L745) — Создать объект скалярного произведения с обратным порядком коэффициентов.
+- [`audio\dsp\dotprod_crcf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L746) — Удалить объект скалярного произведения и освободить всю внутреннюю память.
+- [`audio\dsp\dotprod_crcf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L747) — Вычислить скалярное произведение для входного массива.
+- [`audio\dsp\dotprod_crcf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L748) — Вывести внутренние данные объекта скалярного произведения в стандартный вывод.
+- [`audio\dsp\dotprod_crcf_recreate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L749)
+- [`audio\dsp\dotprod_crcf_recreate_rev`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L750)
+- [`audio\dsp\dotprod_crcf_run`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L751) — Вычислить скалярное произведение без создания объекта.
+- [`audio\dsp\dotprod_crcf_run4`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L752)
+- [`audio\dsp\dotprod_crcf_runtime_select`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L753) — Выбрать способ выполнения во время работы.
+- [`audio\dsp\dotprod_rrrf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L754) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\dotprod_rrrf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L755) — Создать объект скалярного произведения векторов.
+- [`audio\dsp\dotprod_rrrf_create_rev`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L756) — Создать объект скалярного произведения с обратным порядком коэффициентов.
+- [`audio\dsp\dotprod_rrrf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L757) — Удалить объект скалярного произведения и освободить всю внутреннюю память.
+- [`audio\dsp\dotprod_rrrf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L758) — Вычислить скалярное произведение для входного массива.
+- [`audio\dsp\dotprod_rrrf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L759) — Вывести внутренние данные объекта скалярного произведения в стандартный вывод.
+- [`audio\dsp\dotprod_rrrf_recreate`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L760)
+- [`audio\dsp\dotprod_rrrf_recreate_rev`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L761)
+- [`audio\dsp\dotprod_rrrf_run`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L762) — Вычислить скалярное произведение без создания объекта.
+- [`audio\dsp\dotprod_rrrf_run4`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L763)
+- [`audio\dsp\dotprod_rrrf_runtime_select`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L764) — Выбрать способ выполнения во время работы.
+- [`audio\dsp\liquid_bdotprod`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1608) — Вычислить двоичное скалярное произведение двух целых чисел.
+- [`audio\dsp\liquid_bdotprod_uint16`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1609) — Вычислить двоичные скалярные произведения 16-битных слов.
+- [`audio\dsp\liquid_bdotprod_uint32`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1610) — Вычислить двоичные скалярные произведения 32-битных слов.
+- [`audio\dsp\liquid_bdotprod_uint8`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1611) — Вычислить двоичные скалярные произведения 8-битных слов.
+- [`audio\dsp\liquid_compare_float`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1619) — Сравнить два значения `float`, например для `qsort`.
+- [`audio\dsp\liquid_sumsqcf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1762)
+- [`audio\dsp\liquid_sumsqf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1763)
+- [`audio\dsp\liquid_vectorcf_abs`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1780) — Вычислить модуль каждого элемента: `y[i] = \|x[i]\|`.
+- [`audio\dsp\liquid_vectorcf_add`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1781) — Сложить элементы попарно: `z[i] = x[i] + y[i]`.
+- [`audio\dsp\liquid_vectorcf_addscalar`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1782) — Прибавить скаляр к каждому элементу: `y[i] = x[i] + c`.
+- [`audio\dsp\liquid_vectorcf_carg`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1783) — Вычислить фазу каждого элемента: `theta[i] = arg(x[i])`.
+- [`audio\dsp\liquid_vectorcf_cexpj`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1784) — Вычислить комплексное вращение фазы: `x[i] = exp(j theta[i])`.
+- [`audio\dsp\liquid_vectorcf_init`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1785) — Заполнить вектор скаляром: `x[i] = c`.
+- [`audio\dsp\liquid_vectorcf_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1786) — Перемножить элементы попарно: `z[i] = x[i] * y[i]`.
+- [`audio\dsp\liquid_vectorcf_mulscalar`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1787) — Умножить каждый элемент на скаляр: `y[i] = x[i] * c`.
+- [`audio\dsp\liquid_vectorcf_norm`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1788) — Вычислить норму l₂: `sqrt(sum(\|x\|²))`.
+- [`audio\dsp\liquid_vectorcf_normalize`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1789) — Нормировать вектор по норме l₂: `y[i] = x[i]/norm(x)`.
+- [`audio\dsp\liquid_vectorcf_pnorm`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1790) — Вычислить норму lₚ: `sum(\|x\|ᵖ)^(1/p)`.
+- [`audio\dsp\liquid_vectorcf_sumsq`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1791) — Вычислить сумму квадратов модулей: `sum(\|x\|²)`.
+- [`audio\dsp\liquid_vectorf_abs`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1792) — Вычислить модуль каждого элемента: `y[i] = \|x[i]\|`.
+- [`audio\dsp\liquid_vectorf_add`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1793) — Сложить элементы попарно: `z[i] = x[i] + y[i]`.
+- [`audio\dsp\liquid_vectorf_addscalar`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1794) — Прибавить скаляр к каждому элементу: `y[i] = x[i] + c`.
+- [`audio\dsp\liquid_vectorf_carg`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1795) — Вычислить фазу каждого элемента: `theta[i] = arg(x[i])`.
+- [`audio\dsp\liquid_vectorf_cexpj`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1796) — Вычислить комплексное вращение фазы: `x[i] = exp(j theta[i])`.
+- [`audio\dsp\liquid_vectorf_init`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1797) — Заполнить вектор скаляром: `x[i] = c`.
+- [`audio\dsp\liquid_vectorf_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1798) — Перемножить элементы попарно: `z[i] = x[i] * y[i]`.
+- [`audio\dsp\liquid_vectorf_mulscalar`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1799) — Умножить каждый элемент на скаляр: `y[i] = x[i] * c`.
+- [`audio\dsp\liquid_vectorf_norm`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1800) — Вычислить норму l₂: `sqrt(sum(\|x\|²))`.
+- [`audio\dsp\liquid_vectorf_normalize`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1801) — Нормировать вектор по норме l₂: `y[i] = x[i]/norm(x)`.
+- [`audio\dsp\liquid_vectorf_pnorm`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1802) — Вычислить норму lₚ: `sum(\|x\|ᵖ)^(1/p)`.
+- [`audio\dsp\liquid_vectorf_sumsq`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1803) — Вычислить сумму квадратов модулей: `sum(\|x\|²)`.
+- [`audio\dsp\liquid_vlog`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1804) — Добавить сообщение с переменным числом аргументов в журнал.
+- [`audio\dsp\matrix_add`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1807) — Поэлементно сложить матрицы `X` и `Y`, записав результат в `Z`.
+- [`audio\dsp\matrix_aug`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1808) — Объединить матрицы `X` и `Y`, сохранив результат в `Z`.
+- [`audio\dsp\matrix_cgsolve`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1809) — Решить систему линейных уравнений методом сопряжённых градиентов.
+- [`audio\dsp\matrix_chol`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1810) — Вычислить разложение Cholesky симметричной или эрмитовой положительно определённой матрицы.
+- [`audio\dsp\matrix_det`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1811) — Вычислить определитель квадратной матрицы `X`.
+- [`audio\dsp\matrix_div`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1812) — Решить `X = Y Z` относительно `Z` для квадратных матриц размера `n`.
+- [`audio\dsp\matrix_eye`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1813) — Создать единичную квадратную матрицу размера `n`.
+- [`audio\dsp\matrix_gjelim`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1814) — Выполнить исключение Gauss–Jordan для матрицы `X`.
+- [`audio\dsp\matrix_gramschmidt`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1815) — Ортонормировать векторы алгоритмом Gram–Schmidt.
+- [`audio\dsp\matrix_hermitian`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1816) — Выполнить эрмитово сопряжение матрицы `X` на месте.
+- [`audio\dsp\matrix_hermitian_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1817) — Вычислить `Xᴴ X` для матрицы размера `m × n`.
+- [`audio\dsp\matrix_inv`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1818) — Вычислить обратную квадратную матрицу `X`.
+- [`audio\dsp\matrix_linsolve`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1819) — Решить систему `n` линейных уравнений `A x = b`.
+- [`audio\dsp\matrix_ludecomp_crout`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1820) — Выполнить разложение L/U/P методом Crout.
+- [`audio\dsp\matrix_ludecomp_doolittle`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1821) — Выполнить разложение L/U/P методом Doolittle.
+- [`audio\dsp\matrix_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1822) — Перемножить матрицы `X` и `Y`, записав результат в `Z`.
+- [`audio\dsp\matrix_mul_hermitian`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1823) — Вычислить `X Xᴴ` для матрицы размера `m × n`.
+- [`audio\dsp\matrix_mul_transpose`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1824) — Вычислить `X Xᵀ` для матрицы размера `m × n`.
+- [`audio\dsp\matrix_ones`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1825) — Создать матрицу размера `n`, заполненную единицами.
+- [`audio\dsp\matrix_pdiv`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1826) — Поэлементно разделить матрицы: `Z[i,j] = X[i,j] / Y[i,j]`.
+- [`audio\dsp\matrix_pivot`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1827) — Выполнить преобразование с опорным элементом `X[i,j]`.
+- [`audio\dsp\matrix_pmul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1828) — Поэлементно перемножить матрицы: `Z[i,j] = X[i,j] * Y[i,j]`.
+- [`audio\dsp\matrix_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1829) — Вывести массив как матрицу в `stdout`.
+- [`audio\dsp\matrix_qrdecomp_gramschmidt`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1830) — Выполнить QR-разложение алгоритмом Gram–Schmidt: `A = Q R`.
+- [`audio\dsp\matrix_sub`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1831) — Поэлементно вычесть матрицы: `Z[i,j] = X[i,j] - Y[i,j]`.
+- [`audio\dsp\matrix_swaprows`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1832) — Поменять местами строки `_r1` и `_r2` матрицы `X`.
+- [`audio\dsp\matrix_trans`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1833) — Транспонировать матрицу `X` на месте.
+- [`audio\dsp\matrix_transpose_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1834) — Вычислить `Xᵀ X` для матрицы размера `m × n`.
+- [`audio\dsp\matrix_zeros`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1835) — Создать нулевую матрицу размера `n`.
+- [`audio\dsp\matrixc_add`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1837) — Поэлементно сложить матрицы `X` и `Y`, записав результат в `Z`.
+- [`audio\dsp\matrixc_aug`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1838) — Объединить матрицы `X` и `Y`, сохранив результат в `Z`.
+- [`audio\dsp\matrixc_cgsolve`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1839) — Решить систему линейных уравнений методом сопряжённых градиентов.
+- [`audio\dsp\matrixc_chol`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1840) — Вычислить разложение Cholesky симметричной или эрмитовой положительно определённой матрицы.
+- [`audio\dsp\matrixc_det`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1841) — Вычислить определитель квадратной матрицы `X`.
+- [`audio\dsp\matrixc_div`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1842) — Решить `X = Y Z` относительно `Z` для квадратных матриц размера `n`.
+- [`audio\dsp\matrixc_eye`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1843) — Создать единичную квадратную матрицу размера `n`.
+- [`audio\dsp\matrixc_gjelim`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1844) — Выполнить исключение Gauss–Jordan для матрицы `X`.
+- [`audio\dsp\matrixc_gramschmidt`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1845) — Ортонормировать векторы алгоритмом Gram–Schmidt.
+- [`audio\dsp\matrixc_hermitian`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1846) — Выполнить эрмитово сопряжение матрицы `X` на месте.
+- [`audio\dsp\matrixc_hermitian_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1847) — Вычислить `Xᴴ X` для матрицы размера `m × n`.
+- [`audio\dsp\matrixc_inv`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1848) — Вычислить обратную квадратную матрицу `X`.
+- [`audio\dsp\matrixc_linsolve`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1849) — Решить систему `n` линейных уравнений `A x = b`.
+- [`audio\dsp\matrixc_ludecomp_crout`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1850) — Выполнить разложение L/U/P методом Crout.
+- [`audio\dsp\matrixc_ludecomp_doolittle`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1851) — Выполнить разложение L/U/P методом Doolittle.
+- [`audio\dsp\matrixc_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1852) — Перемножить матрицы `X` и `Y`, записав результат в `Z`.
+- [`audio\dsp\matrixc_mul_hermitian`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1853) — Вычислить `X Xᴴ` для матрицы размера `m × n`.
+- [`audio\dsp\matrixc_mul_transpose`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1854) — Вычислить `X Xᵀ` для матрицы размера `m × n`.
+- [`audio\dsp\matrixc_ones`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1855) — Создать матрицу размера `n`, заполненную единицами.
+- [`audio\dsp\matrixc_pdiv`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1856) — Поэлементно разделить матрицы: `Z[i,j] = X[i,j] / Y[i,j]`.
+- [`audio\dsp\matrixc_pivot`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1857) — Выполнить преобразование с опорным элементом `X[i,j]`.
+- [`audio\dsp\matrixc_pmul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1858) — Поэлементно перемножить матрицы: `Z[i,j] = X[i,j] * Y[i,j]`.
+- [`audio\dsp\matrixc_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1859) — Вывести массив как матрицу в `stdout`.
+- [`audio\dsp\matrixc_qrdecomp_gramschmidt`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1860) — Выполнить QR-разложение алгоритмом Gram–Schmidt: `A = Q R`.
+- [`audio\dsp\matrixc_sub`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1861) — Поэлементно вычесть матрицы: `Z[i,j] = X[i,j] - Y[i,j]`.
+- [`audio\dsp\matrixc_swaprows`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1862) — Поменять местами строки `_r1` и `_r2` матрицы `X`.
+- [`audio\dsp\matrixc_trans`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1863) — Транспонировать матрицу `X` на месте.
+- [`audio\dsp\matrixc_transpose_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1864) — Вычислить `Xᵀ X` для матрицы размера `m × n`.
+- [`audio\dsp\matrixc_zeros`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1865) — Создать нулевую матрицу размера `n`.
+- [`audio\dsp\matrixcf_add`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1867) — Поэлементно сложить матрицы `X` и `Y`, записав результат в `Z`.
+- [`audio\dsp\matrixcf_aug`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1868) — Объединить матрицы `X` и `Y`, сохранив результат в `Z`.
+- [`audio\dsp\matrixcf_cgsolve`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1869) — Решить систему линейных уравнений методом сопряжённых градиентов.
+- [`audio\dsp\matrixcf_chol`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1870) — Вычислить разложение Cholesky симметричной или эрмитовой положительно определённой матрицы.
+- [`audio\dsp\matrixcf_det`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1871) — Вычислить определитель квадратной матрицы `X`.
+- [`audio\dsp\matrixcf_div`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1872) — Решить `X = Y Z` относительно `Z` для квадратных матриц размера `n`.
+- [`audio\dsp\matrixcf_eye`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1873) — Создать единичную квадратную матрицу размера `n`.
+- [`audio\dsp\matrixcf_gjelim`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1874) — Выполнить исключение Gauss–Jordan для матрицы `X`.
+- [`audio\dsp\matrixcf_gramschmidt`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1875) — Ортонормировать векторы алгоритмом Gram–Schmidt.
+- [`audio\dsp\matrixcf_hermitian`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1876) — Выполнить эрмитово сопряжение матрицы `X` на месте.
+- [`audio\dsp\matrixcf_hermitian_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1877) — Вычислить `Xᴴ X` для матрицы размера `m × n`.
+- [`audio\dsp\matrixcf_inv`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1878) — Вычислить обратную квадратную матрицу `X`.
+- [`audio\dsp\matrixcf_linsolve`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1879) — Решить систему `n` линейных уравнений `A x = b`.
+- [`audio\dsp\matrixcf_ludecomp_crout`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1880) — Выполнить разложение L/U/P методом Crout.
+- [`audio\dsp\matrixcf_ludecomp_doolittle`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1881) — Выполнить разложение L/U/P методом Doolittle.
+- [`audio\dsp\matrixcf_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1882) — Перемножить матрицы `X` и `Y`, записав результат в `Z`.
+- [`audio\dsp\matrixcf_mul_hermitian`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1883) — Вычислить `X Xᴴ` для матрицы размера `m × n`.
+- [`audio\dsp\matrixcf_mul_transpose`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1884) — Вычислить `X Xᵀ` для матрицы размера `m × n`.
+- [`audio\dsp\matrixcf_ones`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1885) — Создать матрицу размера `n`, заполненную единицами.
+- [`audio\dsp\matrixcf_pdiv`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1886) — Поэлементно разделить матрицы: `Z[i,j] = X[i,j] / Y[i,j]`.
+- [`audio\dsp\matrixcf_pivot`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1887) — Выполнить преобразование с опорным элементом `X[i,j]`.
+- [`audio\dsp\matrixcf_pmul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1888) — Поэлементно перемножить матрицы: `Z[i,j] = X[i,j] * Y[i,j]`.
+- [`audio\dsp\matrixcf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1889) — Вывести массив как матрицу в `stdout`.
+- [`audio\dsp\matrixcf_qrdecomp_gramschmidt`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1890) — Выполнить QR-разложение алгоритмом Gram–Schmidt: `A = Q R`.
+- [`audio\dsp\matrixcf_sub`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1891) — Поэлементно вычесть матрицы: `Z[i,j] = X[i,j] - Y[i,j]`.
+- [`audio\dsp\matrixcf_swaprows`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1892) — Поменять местами строки `_r1` и `_r2` матрицы `X`.
+- [`audio\dsp\matrixcf_trans`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1893) — Транспонировать матрицу `X` на месте.
+- [`audio\dsp\matrixcf_transpose_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1894) — Вычислить `Xᵀ X` для матрицы размера `m × n`.
+- [`audio\dsp\matrixcf_zeros`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1895) — Создать нулевую матрицу размера `n`.
+- [`audio\dsp\matrixf_add`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1897) — Поэлементно сложить матрицы `X` и `Y`, записав результат в `Z`.
+- [`audio\dsp\matrixf_aug`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1898) — Объединить матрицы `X` и `Y`, сохранив результат в `Z`.
+- [`audio\dsp\matrixf_cgsolve`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1899) — Решить систему линейных уравнений методом сопряжённых градиентов.
+- [`audio\dsp\matrixf_chol`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1900) — Вычислить разложение Cholesky симметричной или эрмитовой положительно определённой матрицы.
+- [`audio\dsp\matrixf_det`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1901) — Вычислить определитель квадратной матрицы `X`.
+- [`audio\dsp\matrixf_div`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1902) — Решить `X = Y Z` относительно `Z` для квадратных матриц размера `n`.
+- [`audio\dsp\matrixf_eye`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1903) — Создать единичную квадратную матрицу размера `n`.
+- [`audio\dsp\matrixf_gjelim`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1904) — Выполнить исключение Gauss–Jordan для матрицы `X`.
+- [`audio\dsp\matrixf_gramschmidt`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1905) — Ортонормировать векторы алгоритмом Gram–Schmidt.
+- [`audio\dsp\matrixf_hermitian`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1906) — Выполнить эрмитово сопряжение матрицы `X` на месте.
+- [`audio\dsp\matrixf_hermitian_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1907) — Вычислить `Xᴴ X` для матрицы размера `m × n`.
+- [`audio\dsp\matrixf_inv`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1908) — Вычислить обратную квадратную матрицу `X`.
+- [`audio\dsp\matrixf_linsolve`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1909) — Решить систему `n` линейных уравнений `A x = b`.
+- [`audio\dsp\matrixf_ludecomp_crout`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1910) — Выполнить разложение L/U/P методом Crout.
+- [`audio\dsp\matrixf_ludecomp_doolittle`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1911) — Выполнить разложение L/U/P методом Doolittle.
+- [`audio\dsp\matrixf_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1912) — Перемножить матрицы `X` и `Y`, записав результат в `Z`.
+- [`audio\dsp\matrixf_mul_hermitian`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1913) — Вычислить `X Xᴴ` для матрицы размера `m × n`.
+- [`audio\dsp\matrixf_mul_transpose`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1914) — Вычислить `X Xᵀ` для матрицы размера `m × n`.
+- [`audio\dsp\matrixf_ones`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1915) — Создать матрицу размера `n`, заполненную единицами.
+- [`audio\dsp\matrixf_pdiv`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1916) — Поэлементно разделить матрицы: `Z[i,j] = X[i,j] / Y[i,j]`.
+- [`audio\dsp\matrixf_pivot`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1917) — Выполнить преобразование с опорным элементом `X[i,j]`.
+- [`audio\dsp\matrixf_pmul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1918) — Поэлементно перемножить матрицы: `Z[i,j] = X[i,j] * Y[i,j]`.
+- [`audio\dsp\matrixf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1919) — Вывести массив как матрицу в `stdout`.
+- [`audio\dsp\matrixf_qrdecomp_gramschmidt`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1920) — Выполнить QR-разложение алгоритмом Gram–Schmidt: `A = Q R`.
+- [`audio\dsp\matrixf_sub`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1921) — Поэлементно вычесть матрицы: `Z[i,j] = X[i,j] - Y[i,j]`.
+- [`audio\dsp\matrixf_swaprows`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1922) — Поменять местами строки `_r1` и `_r2` матрицы `X`.
+- [`audio\dsp\matrixf_trans`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1923) — Транспонировать матрицу `X` на месте.
+- [`audio\dsp\matrixf_transpose_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1924) — Вычислить `Xᵀ X` для матрицы размера `m × n`.
+- [`audio\dsp\matrixf_zeros`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1925) — Создать нулевую матрицу размера `n`.
+- [`audio\dsp\optim_sort`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2138) — Отсортировать значения кандидатов по индексу.
+- [`audio\dsp\optim_threshold_switch`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2139)
+- [`audio\dsp\poly_findroots`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2172) — Найти комплексные корни полинома.
+- [`audio\dsp\poly_findroots_bairstow`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2173) — Найти комплексные корни полинома методом Bairstow.
+- [`audio\dsp\poly_fit`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2175) — Подобрать полином по данным методом наименьших квадратов.
+- [`audio\dsp\poly_fit_lagrange`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2176) — Построить точный интерполяционный полином Lagrange по набору данных.
+- [`audio\dsp\poly_fit_lagrange_barycentric`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2177) — Построить интерполяционный полином Lagrange в барицентрической форме.
+- [`audio\dsp\poly_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2179) — Перемножить полиномы `a` и `b`; длина массива коэффициентов результата равна `length(a) + length(b) - 1`.
+- [`audio\dsp\poly_val`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2180) — Вычислить полином `_p` в точке `_x`.
+- [`audio\dsp\poly_val_lagrange_barycentric`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2181) — Выполнить интерполяцию Lagrange с барицентрическими весами.
+- [`audio\dsp\polyc_findroots`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2186) — Найти комплексные корни полинома.
+- [`audio\dsp\polyc_findroots_bairstow`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2187) — Найти комплексные корни полинома методом Bairstow.
+- [`audio\dsp\polyc_fit`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2189) — Подобрать полином по данным методом наименьших квадратов.
+- [`audio\dsp\polyc_fit_lagrange`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2190) — Построить точный интерполяционный полином Lagrange по набору данных.
+- [`audio\dsp\polyc_fit_lagrange_barycentric`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2191) — Построить интерполяционный полином Lagrange в барицентрической форме.
+- [`audio\dsp\polyc_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2193) — Перемножить полиномы `a` и `b`; длина массива коэффициентов результата равна `length(a) + length(b) - 1`.
+- [`audio\dsp\polyc_val`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2194) — Вычислить полином `_p` в точке `_x`.
+- [`audio\dsp\polyc_val_lagrange_barycentric`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2195) — Выполнить интерполяцию Lagrange с барицентрическими весами.
+- [`audio\dsp\polycf_findroots`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2200) — Найти комплексные корни полинома.
+- [`audio\dsp\polycf_findroots_bairstow`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2201) — Найти комплексные корни полинома методом Bairstow.
+- [`audio\dsp\polycf_fit`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2203) — Подобрать полином по данным методом наименьших квадратов.
+- [`audio\dsp\polycf_fit_lagrange`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2204) — Построить точный интерполяционный полином Lagrange по набору данных.
+- [`audio\dsp\polycf_fit_lagrange_barycentric`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2205) — Построить интерполяционный полином Lagrange в барицентрической форме.
+- [`audio\dsp\polycf_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2207) — Перемножить полиномы `a` и `b`; длина массива коэффициентов результата равна `length(a) + length(b) - 1`.
+- [`audio\dsp\polycf_val`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2208) — Вычислить полином `_p` в точке `_x`.
+- [`audio\dsp\polycf_val_lagrange_barycentric`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2209) — Выполнить интерполяцию Lagrange с барицентрическими весами.
+- [`audio\dsp\polyf_findroots`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2214) — Найти комплексные корни полинома.
+- [`audio\dsp\polyf_findroots_bairstow`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2215) — Найти комплексные корни полинома методом Bairstow.
+- [`audio\dsp\polyf_fit`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2217) — Подобрать полином по данным методом наименьших квадратов.
+- [`audio\dsp\polyf_fit_lagrange`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2218) — Построить точный интерполяционный полином Lagrange по набору данных.
+- [`audio\dsp\polyf_fit_lagrange_barycentric`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2219) — Построить интерполяционный полином Lagrange в барицентрической форме.
+- [`audio\dsp\polyf_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2221) — Перемножить полиномы `a` и `b`; длина массива коэффициентов результата равна `length(a) + length(b) - 1`.
+- [`audio\dsp\polyf_val`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2222) — Вычислить полином `_p` в точке `_x`.
+- [`audio\dsp\polyf_val_lagrange_barycentric`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2223) — Выполнить интерполяцию Lagrange с барицентрическими весами.
+- [`audio\dsp\smatrixb_clear`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2530) — Обнулить элементы, сохранив выделенную память.
+- [`audio\dsp\smatrixb_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2531) — Создать нулевую разреженную матрицу `M × N`.
+- [`audio\dsp\smatrixb_create_array`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2532) — Создать разреженную матрицу `M × N` из массива.
+- [`audio\dsp\smatrixb_delete`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2533) — Удалить элемент по индексу и освободить его память.
+- [`audio\dsp\smatrixb_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2534) — Удалить объект и освободить всю внутреннюю память.
+- [`audio\dsp\smatrixb_eye`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2535) — Сделать матрицу единичной: установить диагональные элементы в `1`, остальные — в `0`.
+- [`audio\dsp\smatrixb_get`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2536) — Получить элемент матрицы по строке и столбцу.
+- [`audio\dsp\smatrixb_insert`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2537) — Вставить элемент по индексу, выделив память при необходимости.
+- [`audio\dsp\smatrixb_isset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2538) — Проверить, задано ли значение и выделена ли для него память.
+- [`audio\dsp\smatrixb_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2539) — Перемножить разреженные матрицы: `Z = X Y`.
+- [`audio\dsp\smatrixb_mulf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2540) — Умножить разреженную двоичную матрицу на матрицу с плавающей точкой.
+- [`audio\dsp\smatrixb_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2541) — Вывести разреженную матрицу в компактном виде в `stdout`.
+- [`audio\dsp\smatrixb_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2543) — Обнулить элементы и освободить память.
+- [`audio\dsp\smatrixb_set`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2544) — Записать элемент матрицы по строке и столбцу, выделив память при необходимости.
+- [`audio\dsp\smatrixb_size`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2545) — Получить число строк и столбцов разреженной матрицы.
+- [`audio\dsp\smatrixb_vmul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2546) — Умножить разреженную матрицу на вектор.
+- [`audio\dsp\smatrixb_vmulf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2547) — Умножить разреженную двоичную матрицу на вектор с плавающей точкой.
+- [`audio\dsp\smatrixf_clear`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2548) — Обнулить элементы, сохранив выделенную память.
+- [`audio\dsp\smatrixf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2549) — Создать нулевую разреженную матрицу `M × N`.
+- [`audio\dsp\smatrixf_create_array`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2550) — Создать разреженную матрицу `M × N` из массива.
+- [`audio\dsp\smatrixf_delete`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2551) — Удалить элемент по индексу и освободить его память.
+- [`audio\dsp\smatrixf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2552) — Удалить объект и освободить всю внутреннюю память.
+- [`audio\dsp\smatrixf_eye`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2553) — Сделать матрицу единичной: установить диагональные элементы в `1`, остальные — в `0`.
+- [`audio\dsp\smatrixf_get`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2554) — Получить элемент матрицы по строке и столбцу.
+- [`audio\dsp\smatrixf_insert`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2555) — Вставить элемент по индексу, выделив память при необходимости.
+- [`audio\dsp\smatrixf_isset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2556) — Проверить, задано ли значение и выделена ли для него память.
+- [`audio\dsp\smatrixf_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2557) — Перемножить разреженные матрицы: `Z = X Y`.
+- [`audio\dsp\smatrixf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2558) — Вывести разреженную матрицу в компактном виде в `stdout`.
+- [`audio\dsp\smatrixf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2560) — Обнулить элементы и освободить память.
+- [`audio\dsp\smatrixf_set`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2561) — Записать элемент матрицы по строке и столбцу, выделив память при необходимости.
+- [`audio\dsp\smatrixf_size`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2562) — Получить число строк и столбцов разреженной матрицы.
+- [`audio\dsp\smatrixf_vmul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2563) — Умножить разреженную матрицу на вектор.
+- [`audio\dsp\smatrixi_clear`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2564) — Обнулить элементы, сохранив выделенную память.
+- [`audio\dsp\smatrixi_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2565) — Создать нулевую разреженную матрицу `M × N`.
+- [`audio\dsp\smatrixi_create_array`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2566) — Создать разреженную матрицу `M × N` из массива.
+- [`audio\dsp\smatrixi_delete`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2567) — Удалить элемент по индексу и освободить его память.
+- [`audio\dsp\smatrixi_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2568) — Удалить объект и освободить всю внутреннюю память.
+- [`audio\dsp\smatrixi_eye`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2569) — Сделать матрицу единичной: установить диагональные элементы в `1`, остальные — в `0`.
+- [`audio\dsp\smatrixi_get`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2570) — Получить элемент матрицы по строке и столбцу.
+- [`audio\dsp\smatrixi_insert`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2571) — Вставить элемент по индексу, выделив память при необходимости.
+- [`audio\dsp\smatrixi_isset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2572) — Проверить, задано ли значение и выделена ли для него память.
+- [`audio\dsp\smatrixi_mul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2573) — Перемножить разреженные матрицы: `Z = X Y`.
+- [`audio\dsp\smatrixi_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2574) — Вывести разреженную матрицу в компактном виде в `stdout`.
+- [`audio\dsp\smatrixi_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2576) — Обнулить элементы и освободить память.
+- [`audio\dsp\smatrixi_set`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2577) — Записать элемент матрицы по строке и столбцу, выделив память при необходимости.
+- [`audio\dsp\smatrixi_size`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2578) — Получить число строк и столбцов разреженной матрицы.
+- [`audio\dsp\smatrixi_vmul`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2579) — Умножить разреженную матрицу на вектор.
+
+[Все группы операторов](../operators.ru.md) · [Обработка сигналов](audio-dsp.ru.md)

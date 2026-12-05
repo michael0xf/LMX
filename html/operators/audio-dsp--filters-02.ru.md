@@ -1,0 +1,235 @@
+# Фильтры — 2
+
+[Все группы операторов](../operators.ru.md) · [Обработка сигналов](audio-dsp.ru.md)
+
+Группа: `audio\dsp`.
+
+[Справка библиотеки](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/acoustic_liquid_dsp.lm3) · [Каталог операций](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx)
+
+<a id="purpose-filters"></a>
+## Фильтры
+
+Проектирование фильтров и обработка последовательностей отсчётов.
+
+- [`audio\dsp\iirdecim_cccf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1418) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\iirdecim_cccf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1419) — Создать IIR-дециматор с внешними коэффициентами.
+- [`audio\dsp\iirdecim_cccf_create_default`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1420) — Создать дециматор с прототипом Butterworth по умолчанию.
+- [`audio\dsp\iirdecim_cccf_create_prototype`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1421) — Создать IIR-дециматор по прототипу.
+- [`audio\dsp\iirdecim_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1422) — Удалить дециматор и освободить внутреннюю память.
+- [`audio\dsp\iirdecim_cccf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1423) — Выполнить децимацию `_M` входных отсчётов.
+- [`audio\dsp\iirdecim_cccf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1424) — Выполнить децимацию блока из `_n*_M` входных отсчётов.
+- [`audio\dsp\iirdecim_cccf_groupdelay`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1425) — Вычислить и вернуть групповую задержку объекта.
+- [`audio\dsp\iirdecim_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1426) — Вывести внутренние данные дециматора.
+- [`audio\dsp\iirdecim_cccf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1427)
+- [`audio\dsp\iirdecim_crcf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1428) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\iirdecim_crcf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1429) — Создать IIR-дециматор с внешними коэффициентами.
+- [`audio\dsp\iirdecim_crcf_create_default`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1430) — Создать дециматор с прототипом Butterworth по умолчанию.
+- [`audio\dsp\iirdecim_crcf_create_prototype`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1431) — Создать IIR-дециматор по прототипу.
+- [`audio\dsp\iirdecim_crcf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1432) — Удалить дециматор и освободить внутреннюю память.
+- [`audio\dsp\iirdecim_crcf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1433) — Выполнить децимацию `_M` входных отсчётов.
+- [`audio\dsp\iirdecim_crcf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1434) — Выполнить децимацию блока из `_n*_M` входных отсчётов.
+- [`audio\dsp\iirdecim_crcf_groupdelay`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1435) — Вычислить и вернуть групповую задержку объекта.
+- [`audio\dsp\iirdecim_crcf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1436) — Вывести внутренние данные дециматора.
+- [`audio\dsp\iirdecim_crcf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1437)
+- [`audio\dsp\iirdecim_rrrf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1438) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\iirdecim_rrrf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1439) — Создать IIR-дециматор с внешними коэффициентами.
+- [`audio\dsp\iirdecim_rrrf_create_default`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1440) — Создать дециматор с прототипом Butterworth по умолчанию.
+- [`audio\dsp\iirdecim_rrrf_create_prototype`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1441) — Создать IIR-дециматор по прототипу.
+- [`audio\dsp\iirdecim_rrrf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1442) — Удалить дециматор и освободить внутреннюю память.
+- [`audio\dsp\iirdecim_rrrf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1443) — Выполнить децимацию `_M` входных отсчётов.
+- [`audio\dsp\iirdecim_rrrf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1444) — Выполнить децимацию блока из `_n*_M` входных отсчётов.
+- [`audio\dsp\iirdecim_rrrf_groupdelay`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1445) — Вычислить и вернуть групповую задержку объекта.
+- [`audio\dsp\iirdecim_rrrf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1446) — Вывести внутренние данные дециматора.
+- [`audio\dsp\iirdecim_rrrf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1447)
+- [`audio\dsp\iirdes_dzpk2sosf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1448) — Преобразовать дискретные нули, полюса и усиление в секции второго порядка.
+- [`audio\dsp\iirdes_dzpk2tff`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1449) — Преобразовать дискретные нули, полюса и усиление в передаточную функцию.
+- [`audio\dsp\iirdes_dzpk_lp2bp`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1450) — Преобразовать цифровой фильтр нижних частот в полосовой в представлении нулей, полюсов и усиления.
+- [`audio\dsp\iirdes_dzpk_lp2hp`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1451) — Преобразовать цифровой фильтр нижних частот в фильтр верхних частот в представлении нулей, полюсов и усиления.
+- [`audio\dsp\iirdes_freqprewarp`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1452) — Вычислить коэффициент предварительной коррекции частоты.
+- [`audio\dsp\iirdes_isstable`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1453) — Проверить устойчивость IIR-фильтра.
+- [`audio\dsp\iirdes_pll_active_PI`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1454)
+- [`audio\dsp\iirdes_pll_active_lag`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1455)
+- [`audio\dsp\iirfilt_cccf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1456) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\iirfilt_cccf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1457) — Создать IIR-фильтр с внешними коэффициентами.
+- [`audio\dsp\iirfilt_cccf_create_dc_blocker`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1458) — Создать фильтр подавления постоянной составляющей первого порядка: `H(z) = (1 - z⁻¹)/(1 - (1-α)z⁻¹)`.
+- [`audio\dsp\iirfilt_cccf_create_differentiator`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1459) — Создать дифференцирующий фильтр восьмого порядка.
+- [`audio\dsp\iirfilt_cccf_create_integrator`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1460) — Создать интегрирующий фильтр восьмого порядка.
+- [`audio\dsp\iirfilt_cccf_create_lowpass`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1461) — Создать простой IIR-фильтр нижних частот Butterworth.
+- [`audio\dsp\iirfilt_cccf_create_pll`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1462) — Создать фильтр интегрирующей петли фазовой синхронизации второго порядка с активным запаздыванием.
+- [`audio\dsp\iirfilt_cccf_create_prototype`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1463) — Создать IIR-фильтр по шаблону проектирования.
+- [`audio\dsp\iirfilt_cccf_create_sos`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1464) — Создать IIR-фильтр из секций второго порядка с внешними коэффициентами.
+- [`audio\dsp\iirfilt_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1465) — Удалить IIR-фильтр и освободить всю внутреннюю память.
+- [`audio\dsp\iirfilt_cccf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1466) — Вычислить выход фильтра по одному входному отсчёту.
+- [`audio\dsp\iirfilt_cccf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1467) — Обработать блок отсчётов; входной и выходной буферы могут совпадать.
+- [`audio\dsp\iirfilt_cccf_freqresponse`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1468) — Вычислить комплексную частотную характеристику фильтра.
+- [`audio\dsp\iirfilt_cccf_get_length`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1469)
+- [`audio\dsp\iirfilt_cccf_get_psd`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1470) — Вычислить спектральную плотность мощности фильтра в децибелах.
+- [`audio\dsp\iirfilt_cccf_get_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1471) — Получить масштаб выходных данных фильтра.
+- [`audio\dsp\iirfilt_cccf_groupdelay`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1472) — Вычислить и вернуть групповую задержку фильтра.
+- [`audio\dsp\iirfilt_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1473) — Вывести свойства IIR-фильтра в `stdout`.
+- [`audio\dsp\iirfilt_cccf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1474) — Сбросить внутреннее состояние IIR-фильтра.
+- [`audio\dsp\iirfilt_cccf_set_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1475) — Задать масштаб выходных данных фильтра.
+- [`audio\dsp\iirfilt_crcf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1476) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\iirfilt_crcf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1477) — Создать IIR-фильтр с внешними коэффициентами.
+- [`audio\dsp\iirfilt_crcf_create_dc_blocker`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1478) — Создать фильтр подавления постоянной составляющей первого порядка: `H(z) = (1 - z⁻¹)/(1 - (1-α)z⁻¹)`.
+- [`audio\dsp\iirfilt_crcf_create_differentiator`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1479) — Создать дифференцирующий фильтр восьмого порядка.
+- [`audio\dsp\iirfilt_crcf_create_integrator`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1480) — Создать интегрирующий фильтр восьмого порядка.
+- [`audio\dsp\iirfilt_crcf_create_lowpass`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1481) — Создать простой IIR-фильтр нижних частот Butterworth.
+- [`audio\dsp\iirfilt_crcf_create_pll`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1482) — Создать фильтр интегрирующей петли фазовой синхронизации второго порядка с активным запаздыванием.
+- [`audio\dsp\iirfilt_crcf_create_prototype`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1483) — Создать IIR-фильтр по шаблону проектирования.
+- [`audio\dsp\iirfilt_crcf_create_sos`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1484) — Создать IIR-фильтр из секций второго порядка с внешними коэффициентами.
+- [`audio\dsp\iirfilt_crcf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1485) — Удалить IIR-фильтр и освободить всю внутреннюю память.
+- [`audio\dsp\iirfilt_crcf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1486) — Вычислить выход фильтра по одному входному отсчёту.
+- [`audio\dsp\iirfilt_crcf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1487) — Обработать блок отсчётов; входной и выходной буферы могут совпадать.
+- [`audio\dsp\iirfilt_crcf_freqresponse`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1488) — Вычислить комплексную частотную характеристику фильтра.
+- [`audio\dsp\iirfilt_crcf_get_length`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1489)
+- [`audio\dsp\iirfilt_crcf_get_psd`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1490) — Вычислить спектральную плотность мощности фильтра в децибелах.
+- [`audio\dsp\iirfilt_crcf_get_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1491) — Получить масштаб выходных данных фильтра.
+- [`audio\dsp\iirfilt_crcf_groupdelay`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1492) — Вычислить и вернуть групповую задержку фильтра.
+- [`audio\dsp\iirfilt_crcf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1493) — Вывести свойства IIR-фильтра в `stdout`.
+- [`audio\dsp\iirfilt_crcf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1494) — Сбросить внутреннее состояние IIR-фильтра.
+- [`audio\dsp\iirfilt_crcf_set_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1495) — Задать масштаб выходных данных фильтра.
+- [`audio\dsp\iirfilt_rrrf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1496) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\iirfilt_rrrf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1497) — Создать IIR-фильтр с внешними коэффициентами.
+- [`audio\dsp\iirfilt_rrrf_create_dc_blocker`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1498) — Создать фильтр подавления постоянной составляющей первого порядка: `H(z) = (1 - z⁻¹)/(1 - (1-α)z⁻¹)`.
+- [`audio\dsp\iirfilt_rrrf_create_differentiator`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1499) — Создать дифференцирующий фильтр восьмого порядка.
+- [`audio\dsp\iirfilt_rrrf_create_integrator`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1500) — Создать интегрирующий фильтр восьмого порядка.
+- [`audio\dsp\iirfilt_rrrf_create_lowpass`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1501) — Создать простой IIR-фильтр нижних частот Butterworth.
+- [`audio\dsp\iirfilt_rrrf_create_pll`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1502) — Создать фильтр интегрирующей петли фазовой синхронизации второго порядка с активным запаздыванием.
+- [`audio\dsp\iirfilt_rrrf_create_prototype`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1503) — Создать IIR-фильтр по шаблону проектирования.
+- [`audio\dsp\iirfilt_rrrf_create_sos`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1504) — Создать IIR-фильтр из секций второго порядка с внешними коэффициентами.
+- [`audio\dsp\iirfilt_rrrf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1505) — Удалить IIR-фильтр и освободить всю внутреннюю память.
+- [`audio\dsp\iirfilt_rrrf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1506) — Вычислить выход фильтра по одному входному отсчёту.
+- [`audio\dsp\iirfilt_rrrf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1507) — Обработать блок отсчётов; входной и выходной буферы могут совпадать.
+- [`audio\dsp\iirfilt_rrrf_freqresponse`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1508) — Вычислить комплексную частотную характеристику фильтра.
+- [`audio\dsp\iirfilt_rrrf_get_length`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1509)
+- [`audio\dsp\iirfilt_rrrf_get_psd`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1510) — Вычислить спектральную плотность мощности фильтра в децибелах.
+- [`audio\dsp\iirfilt_rrrf_get_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1511) — Получить масштаб выходных данных фильтра.
+- [`audio\dsp\iirfilt_rrrf_groupdelay`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1512) — Вычислить и вернуть групповую задержку фильтра.
+- [`audio\dsp\iirfilt_rrrf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1513) — Вывести свойства IIR-фильтра в `stdout`.
+- [`audio\dsp\iirfilt_rrrf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1514) — Сбросить внутреннее состояние IIR-фильтра.
+- [`audio\dsp\iirfilt_rrrf_set_scale`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1515) — Задать масштаб выходных данных фильтра.
+- [`audio\dsp\iirfiltsos_cccf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1516) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\iirfiltsos_cccf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1517) — Создать IIR-фильтр второго порядка.
+- [`audio\dsp\iirfiltsos_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1518) — Удалить IIR-секцию второго порядка и освободить всю внутреннюю память.
+- [`audio\dsp\iirfiltsos_cccf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1519)
+- [`audio\dsp\iirfiltsos_cccf_execute_df1`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1520) — Вычислить выход фильтра прямой формой I.
+- [`audio\dsp\iirfiltsos_cccf_execute_df2`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1521) — Вычислить выход фильтра прямой формой II.
+- [`audio\dsp\iirfiltsos_cccf_groupdelay`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1522) — Вычислить и вернуть групповую задержку фильтра.
+- [`audio\dsp\iirfiltsos_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1523) — Вывести свойства IIR-секции второго порядка в `stdout`.
+- [`audio\dsp\iirfiltsos_cccf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1524) — Сбросить внутреннее состояние IIR-секции второго порядка.
+- [`audio\dsp\iirfiltsos_cccf_set_coefficients`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1525) — Явно задать коэффициенты IIR-фильтра второго порядка.
+- [`audio\dsp\iirfiltsos_crcf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1526) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\iirfiltsos_crcf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1527) — Создать IIR-фильтр второго порядка.
+- [`audio\dsp\iirfiltsos_crcf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1528) — Удалить IIR-секцию второго порядка и освободить всю внутреннюю память.
+- [`audio\dsp\iirfiltsos_crcf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1529)
+- [`audio\dsp\iirfiltsos_crcf_execute_df1`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1530) — Вычислить выход фильтра прямой формой I.
+- [`audio\dsp\iirfiltsos_crcf_execute_df2`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1531) — Вычислить выход фильтра прямой формой II.
+- [`audio\dsp\iirfiltsos_crcf_groupdelay`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1532) — Вычислить и вернуть групповую задержку фильтра.
+- [`audio\dsp\iirfiltsos_crcf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1533) — Вывести свойства IIR-секции второго порядка в `stdout`.
+- [`audio\dsp\iirfiltsos_crcf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1534) — Сбросить внутреннее состояние IIR-секции второго порядка.
+- [`audio\dsp\iirfiltsos_crcf_set_coefficients`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1535) — Явно задать коэффициенты IIR-фильтра второго порядка.
+- [`audio\dsp\iirfiltsos_rrrf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1536) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\iirfiltsos_rrrf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1537) — Создать IIR-фильтр второго порядка.
+- [`audio\dsp\iirfiltsos_rrrf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1538) — Удалить IIR-секцию второго порядка и освободить всю внутреннюю память.
+- [`audio\dsp\iirfiltsos_rrrf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1539)
+- [`audio\dsp\iirfiltsos_rrrf_execute_df1`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1540) — Вычислить выход фильтра прямой формой I.
+- [`audio\dsp\iirfiltsos_rrrf_execute_df2`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1541) — Вычислить выход фильтра прямой формой II.
+- [`audio\dsp\iirfiltsos_rrrf_groupdelay`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1542) — Вычислить и вернуть групповую задержку фильтра.
+- [`audio\dsp\iirfiltsos_rrrf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1543) — Вывести свойства IIR-секции второго порядка в `stdout`.
+- [`audio\dsp\iirfiltsos_rrrf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1544) — Сбросить внутреннее состояние IIR-секции второго порядка.
+- [`audio\dsp\iirfiltsos_rrrf_set_coefficients`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1545) — Явно задать коэффициенты IIR-фильтра второго порядка.
+- [`audio\dsp\iirhilbf_c2r_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1546) — Выполнить преобразование Hilbert из комплексного сигнала в вещественный.
+- [`audio\dsp\iirhilbf_c2r_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1547) — Преобразовать блок отсчётов Hilbert из комплексных в вещественные.
+- [`audio\dsp\iirhilbf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1548) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\iirhilbf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1549) — Создать `iirhilb` с заданными типом, порядком и затуханием в полосах пропускания и задерживания.
+- [`audio\dsp\iirhilbf_create_default`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1550) — Создать `iirhilb` с заданным порядком фильтра и остальными параметрами по умолчанию.
+- [`audio\dsp\iirhilbf_decim_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1551) — Выполнить преобразование Hilbert с децимацией из вещественного сигнала в комплексный.
+- [`audio\dsp\iirhilbf_decim_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1552) — Выполнить преобразование Hilbert с децимацией блока вещественных отсчётов в комплексные.
+- [`audio\dsp\iirhilbf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1553) — Удалить FIR-преобразователь Hilbert и освободить все внутренние объекты и память.
+- [`audio\dsp\iirhilbf_interp_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1554) — Выполнить интерполяцию Hilbert: из одного комплексного отсчёта получить два вещественных.
+- [`audio\dsp\iirhilbf_interp_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1555) — Выполнить преобразование Hilbert с интерполяцией блока комплексных отсчётов в вещественные.
+- [`audio\dsp\iirhilbf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1556) — Вывести внутренние данные IIR-преобразователя Hilbert в `stdout`.
+- [`audio\dsp\iirhilbf_r2c_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1557) — Выполнить преобразование Hilbert из вещественного сигнала в комплексный.
+- [`audio\dsp\iirhilbf_r2c_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1558) — Преобразовать блок отсчётов Hilbert из вещественных в комплексные.
+- [`audio\dsp\iirhilbf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1559) — Сбросить внутреннее состояние IIR-преобразователя Hilbert.
+- [`audio\dsp\iirinterp_cccf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1560) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\iirinterp_cccf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1561) — Создать IIR-интерполятор с внешними коэффициентами.
+- [`audio\dsp\iirinterp_cccf_create_default`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1562) — Создать интерполятор с прототипом Butterworth по умолчанию.
+- [`audio\dsp\iirinterp_cccf_create_prototype`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1563) — Создать IIR-интерполятор по прототипу.
+- [`audio\dsp\iirinterp_cccf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1564) — Удалить интерполятор и освободить внутреннюю память.
+- [`audio\dsp\iirinterp_cccf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1565) — По одному входному отсчёту получить `M` выходных, где `M` — коэффициент интерполяции.
+- [`audio\dsp\iirinterp_cccf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1566) — Интерполировать блок входных отсчётов.
+- [`audio\dsp\iirinterp_cccf_groupdelay`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1567) — Вычислить и вернуть групповую задержку объекта.
+- [`audio\dsp\iirinterp_cccf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1568) — Вывести внутренние данные интерполятора в `stdout`.
+- [`audio\dsp\iirinterp_cccf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1569)
+- [`audio\dsp\iirinterp_crcf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1570) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\iirinterp_crcf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1571) — Создать IIR-интерполятор с внешними коэффициентами.
+- [`audio\dsp\iirinterp_crcf_create_default`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1572) — Создать интерполятор с прототипом Butterworth по умолчанию.
+- [`audio\dsp\iirinterp_crcf_create_prototype`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1573) — Создать IIR-интерполятор по прототипу.
+- [`audio\dsp\iirinterp_crcf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1574) — Удалить интерполятор и освободить внутреннюю память.
+- [`audio\dsp\iirinterp_crcf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1575) — По одному входному отсчёту получить `M` выходных, где `M` — коэффициент интерполяции.
+- [`audio\dsp\iirinterp_crcf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1576) — Интерполировать блок входных отсчётов.
+- [`audio\dsp\iirinterp_crcf_groupdelay`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1577) — Вычислить и вернуть групповую задержку объекта.
+- [`audio\dsp\iirinterp_crcf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1578) — Вывести внутренние данные интерполятора в `stdout`.
+- [`audio\dsp\iirinterp_crcf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1579)
+- [`audio\dsp\iirinterp_rrrf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1580) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\iirinterp_rrrf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1581) — Создать IIR-интерполятор с внешними коэффициентами.
+- [`audio\dsp\iirinterp_rrrf_create_default`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1582) — Создать интерполятор с прототипом Butterworth по умолчанию.
+- [`audio\dsp\iirinterp_rrrf_create_prototype`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1583) — Создать IIR-интерполятор по прототипу.
+- [`audio\dsp\iirinterp_rrrf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1584) — Удалить интерполятор и освободить внутреннюю память.
+- [`audio\dsp\iirinterp_rrrf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1585) — По одному входному отсчёту получить `M` выходных, где `M` — коэффициент интерполяции.
+- [`audio\dsp\iirinterp_rrrf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1586) — Интерполировать блок входных отсчётов.
+- [`audio\dsp\iirinterp_rrrf_groupdelay`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1587) — Вычислить и вернуть групповую задержку объекта.
+- [`audio\dsp\iirinterp_rrrf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1588) — Вывести внутренние данные интерполятора в `stdout`.
+- [`audio\dsp\iirinterp_rrrf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1589)
+- [`audio\dsp\liquid_besseli0f`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1612)
+- [`audio\dsp\liquid_besselif`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1613)
+- [`audio\dsp\liquid_besselj0f`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1614)
+- [`audio\dsp\liquid_besseljf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1615)
+- [`audio\dsp\liquid_filter_autocorr`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1636)
+- [`audio\dsp\liquid_filter_crosscorr`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1637)
+- [`audio\dsp\liquid_filter_energy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1638) — Вычислить относительную энергию вне полосы.
+- [`audio\dsp\liquid_filter_isi`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1639)
+- [`audio\dsp\liquid_firdes_arkaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1640) — Рассчитать приближённый корневой фильтр Nyquist–Kaiser.
+- [`audio\dsp\liquid_firdes_doppler`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1641) — Рассчитать FIR-фильтр Doppler.
+- [`audio\dsp\liquid_firdes_farcsech`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1642) — Рассчитать фильтры Nyquist и root-Nyquist с обращённым ареасекансным профилем.
+- [`audio\dsp\liquid_firdes_fexp`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1643) — Рассчитать фильтры Nyquist и root-Nyquist с обращённым экспоненциальным профилем.
+- [`audio\dsp\liquid_firdes_fsech`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1644) — Рассчитать фильтры Nyquist и root-Nyquist с обращённым гиперболическим секансом.
+- [`audio\dsp\liquid_firdes_gmskrx`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1645)
+- [`audio\dsp\liquid_firdes_gmsktx`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1646) — Рассчитать передающий и приёмный фильтры GMSK.
+- [`audio\dsp\liquid_firdes_hM3`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1647) — Рассчитать корневой фильтр Nyquist harris–Moerder.
+- [`audio\dsp\liquid_firdes_kaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1648) — Рассчитать FIR-фильтр с окном Kaiser.
+- [`audio\dsp\liquid_firdes_notch`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1649) — Рассчитать режекторный FIR-фильтр.
+- [`audio\dsp\liquid_firdes_prototype`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1650) — Рассчитать фильтр Nyquist или корневой фильтр Nyquist по прототипу.
+- [`audio\dsp\liquid_firdes_rcos`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1651) — Рассчитать фильтр Nyquist с приподнятым косинусом.
+- [`audio\dsp\liquid_firdes_rfarcsech`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1652)
+- [`audio\dsp\liquid_firdes_rfexp`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1653)
+- [`audio\dsp\liquid_firdes_rfsech`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1654)
+- [`audio\dsp\liquid_firdes_rkaiser`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1655) — Рассчитать корневой фильтр Nyquist–Kaiser.
+- [`audio\dsp\liquid_firdes_rrcos`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1656) — Рассчитать корневой фильтр Nyquist с приподнятым косинусом.
+- [`audio\dsp\liquid_firdes_windowf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1657) — Рассчитать FIR-фильтр общим оконным методом.
+- [`audio\dsp\liquid_firdespm_halfband_as`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1658) — Рассчитать полуполосный фильтр Parks–McClellan по длине и подавлению в полосе задерживания.
+- [`audio\dsp\liquid_firdespm_halfband_ft`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1659) — Рассчитать полуполосный фильтр Parks–McClellan по длине и ширине переходной полосы.
+- [`audio\dsp\liquid_freqrespcf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1661) — Получить частотную характеристику на заданной частоте по комплексным коэффициентам фильтра.
+- [`audio\dsp\liquid_freqrespf`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1662) — Получить частотную характеристику на заданной частоте по вещественным коэффициентам фильтра.
+- [`audio\dsp\liquid_iirdes`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1674) — Рассчитать IIR-фильтр по шаблону.
+- [`audio\dsp\liquid_levinson`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1684) — Решить уравнения Yule–Walker рекурсией Levinson–Durbin для симметричной автокорреляции.
+- [`audio\dsp\liquid_lnbesselif`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1687) — Вычислить логарифм модифицированной функции Bessel первого рода `ln(I_v(z))`.
+- [`audio\dsp\liquid_lpc`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L1723) — Вычислить коэффициенты линейного предсказания для входного сигнала `_x`.
+- [`audio\dsp\ordfilt_rrrf_copy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2140) — Скопировать объект со всеми внутренними объектами и состоянием.
+- [`audio\dsp\ordfilt_rrrf_create`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2141) — Создать фильтр порядковой статистики с заданными размером буфера и индексом выбираемого отсчёта.
+- [`audio\dsp\ordfilt_rrrf_create_medfilt`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2142) — Создать медианный фильтр с заданной полудлиной буфера.
+- [`audio\dsp\ordfilt_rrrf_destroy`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2143) — Удалить фильтр и освободить всю внутреннюю память.
+- [`audio\dsp\ordfilt_rrrf_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2144) — Выполнить фильтрацию внутреннего буфера.
+- [`audio\dsp\ordfilt_rrrf_execute_block`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2145) — Обработать блок отсчётов; допускается совпадение входного и выходного массивов `_x` и `_y`.
+- [`audio\dsp\ordfilt_rrrf_execute_one`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2146) — Обработать один отсчёт фильтром; эквивалентно `push()` и `execute()`.
+- [`audio\dsp\ordfilt_rrrf_print`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2147) — Вывести сведения о фильтре в `stdout`.
+- [`audio\dsp\ordfilt_rrrf_push`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2148) — Добавить отсчёт во внутренний буфер фильтра.
+- [`audio\dsp\ordfilt_rrrf_reset`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2149) — Сбросить внутренний буфер фильтра.
+- [`audio\dsp\ordfilt_rrrf_write`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2150) — Записать блок отсчётов во внутренний буфер объекта.
+- [`audio\dsp\resamp2_cccf_filter_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2380) — Обработать один отсчёт `x` полуполосным фильтром: `y₀` — выход нижних частот, `y₁` — верхних.
+- [`audio\dsp\resamp2_crcf_filter_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2394) — Обработать один отсчёт `x` полуполосным фильтром: `y₀` — выход нижних частот, `y₁` — верхних.
+- [`audio\dsp\resamp2_rrrf_filter_execute`](../../docs/core_catalog/catalog/acoustic_liquid_dsp.lmx#L2408) — Обработать один отсчёт `x` полуполосным фильтром: `y₀` — выход нижних частот, `y₁` — верхних.
+
+[Все группы операторов](../operators.ru.md) · [Обработка сигналов](audio-dsp.ru.md)

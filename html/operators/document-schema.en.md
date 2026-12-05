@@ -4,139 +4,128 @@
 
 Group: `document\schema`.
 
-<a id="library-scientific-formats-libxml2"></a>
-## libxml2
-
-XML parsing and tree manipulation use xmlChar strings, normally UTF-8 bytes.
-
 [Library help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/scientific_formats_libxml2.lm3) · [Operation catalog](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx)
 
-### Operations
+## Contents
 
-The first column gives the catalog path; the declaration describes the C interface.
+- [Schema parsing and preparation](#purpose-parsing)
+- [Document and value validation](#purpose-validation)
+- [Types and constraints](#purpose-types)
+- [Contexts and diagnostics](#purpose-resources)
 
-#### `libxml/relaxng.h`
+<a id="purpose-parsing"></a>
+## Schema parsing and preparation
 
-| Operation | Reference and C signature |
-| --- | --- |
-| [`document\schema\xmlRelaxNGCleanupTypes`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h#L122) | `XML_DEPRECATED XMLPUBFUN void xmlRelaxNGCleanupTypes ( void )` |
-| [`document\schema\xmlRelaxNGDump`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h#L170) | `XMLPUBFUN void xmlRelaxNGDump ( FILE * output , xmlRelaxNG * schema )` |
-| [`document\schema\xmlRelaxNGDumpTree`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h#L175) | `XMLPUBFUN void xmlRelaxNGDumpTree ( FILE * output , xmlRelaxNG * schema )` |
-| [`document\schema\xmlRelaxNGFree`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h#L167) | `XMLPUBFUN void xmlRelaxNGFree ( xmlRelaxNG * schema )` |
-| [`document\schema\xmlRelaxNGFreeParserCtxt`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h#L144) | `XMLPUBFUN void xmlRelaxNGFreeParserCtxt ( xmlRelaxNGParserCtxt * ctxt )` |
-| [`document\schema\xmlRelaxNGFreeValidCtxt`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h#L197) | `XMLPUBFUN void xmlRelaxNGFreeValidCtxt ( xmlRelaxNGValidCtxt * ctxt )` |
-| [`document\schema\xmlRelaxNGGetParserErrors`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h#L151) | `XMLPUBFUN int xmlRelaxNGGetParserErrors ( xmlRelaxNGParserCtxt * ctxt , xmlRelaxNGValidityErrorFunc * err , xmlRelaxNGValidityWarningFunc * warn , void * * ctx )` |
-| [`document\schema\xmlRelaxNGGetValidErrors`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h#L187) | `XMLPUBFUN int xmlRelaxNGGetValidErrors ( xmlRelaxNGValidCtxt * ctxt , xmlRelaxNGValidityErrorFunc * err , xmlRelaxNGValidityWarningFunc * warn , void * * ctx )` |
-| [`document\schema\xmlRelaxNGInitTypes`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h#L119) | `XMLPUBFUN int xmlRelaxNGInitTypes ( void )` |
-| [`document\schema\xmlRelaxNGNewDocParserCtxt`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h#L133) | `XMLPUBFUN xmlRelaxNGParserCtxt * xmlRelaxNGNewDocParserCtxt ( xmlDoc * doc )` |
-| [`document\schema\xmlRelaxNGNewMemParserCtxt`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h#L130) | `XMLPUBFUN xmlRelaxNGParserCtxt * xmlRelaxNGNewMemParserCtxt ( const char * buffer , int size )` |
-| [`document\schema\xmlRelaxNGNewParserCtxt`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h#L128) | `XMLPUBFUN xmlRelaxNGParserCtxt * xmlRelaxNGNewParserCtxt ( const char * URL )` |
-| [`document\schema\xmlRelaxNGNewValidCtxt`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h#L195) | `XMLPUBFUN xmlRelaxNGValidCtxt * xmlRelaxNGNewValidCtxt ( xmlRelaxNG * schema )` |
-| [`document\schema\xmlRelaxNGParse`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h#L165) | `XMLPUBFUN xmlRelaxNG * xmlRelaxNGParse ( xmlRelaxNGParserCtxt * ctxt )` |
-| [`document\schema\xmlRelaxNGSetParserErrors`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h#L146) | `XMLPUBFUN void xmlRelaxNGSetParserErrors ( xmlRelaxNGParserCtxt * ctxt , xmlRelaxNGValidityErrorFunc err , xmlRelaxNGValidityWarningFunc warn , void * ctx )` |
-| [`document\schema\xmlRelaxNGSetParserStructuredErrors`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h#L156) | `XMLPUBFUN void xmlRelaxNGSetParserStructuredErrors ( xmlRelaxNGParserCtxt * ctxt , xmlStructuredErrorFunc serror , void * ctx )` |
-| [`document\schema\xmlRelaxNGSetResourceLoader`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h#L161) | `XMLPUBFUN void xmlRelaxNGSetResourceLoader ( xmlRelaxNGParserCtxt * ctxt , xmlResourceLoader loader , void * vctxt )` |
-| [`document\schema\xmlRelaxNGSetValidErrors`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h#L182) | `XMLPUBFUN void xmlRelaxNGSetValidErrors ( xmlRelaxNGValidCtxt * ctxt , xmlRelaxNGValidityErrorFunc err , xmlRelaxNGValidityWarningFunc warn , void * ctx )` |
-| [`document\schema\xmlRelaxNGSetValidStructuredErrors`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h#L192) | `XMLPUBFUN void xmlRelaxNGSetValidStructuredErrors ( xmlRelaxNGValidCtxt * ctxt , xmlStructuredErrorFunc serror , void * ctx )` |
-| [`document\schema\xmlRelaxNGValidCtxtClearErrors`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h#L221) | `XMLPUBFUN void xmlRelaxNGValidCtxtClearErrors ( xmlRelaxNGValidCtxt * ctxt )` |
-| [`document\schema\xmlRelaxNGValidateDoc`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h#L199) | `XMLPUBFUN int xmlRelaxNGValidateDoc ( xmlRelaxNGValidCtxt * ctxt , xmlDoc * doc )` |
-| [`document\schema\xmlRelaxNGValidateFullElement`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h#L217) | `XMLPUBFUN int xmlRelaxNGValidateFullElement ( xmlRelaxNGValidCtxt * ctxt , xmlDoc * doc , xmlNode * elem )` |
-| [`document\schema\xmlRelaxNGValidatePopElement`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h#L213) | `XMLPUBFUN int xmlRelaxNGValidatePopElement ( xmlRelaxNGValidCtxt * ctxt , xmlDoc * doc , xmlNode * elem )` |
-| [`document\schema\xmlRelaxNGValidatePushCData`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h#L209) | `XMLPUBFUN int xmlRelaxNGValidatePushCData ( xmlRelaxNGValidCtxt * ctxt , const xmlChar * data , int len )` |
-| [`document\schema\xmlRelaxNGValidatePushElement`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h#L205) | `XMLPUBFUN int xmlRelaxNGValidatePushElement ( xmlRelaxNGValidCtxt * ctxt , xmlDoc * doc , xmlNode * elem )` |
+- [`document\schema\xmlRelaxNGFreeParserCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1068)
+- [`document\schema\xmlRelaxNGGetParserErrors`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1070)
+- [`document\schema\xmlRelaxNGNewDocParserCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1073)
+- [`document\schema\xmlRelaxNGNewMemParserCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1074)
+- [`document\schema\xmlRelaxNGNewParserCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1075)
+- [`document\schema\xmlRelaxNGParse`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1077)
+- [`document\schema\xmlRelaxNGSetParserErrors`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1078)
+- [`document\schema\xmlRelaxNGSetParserStructuredErrors`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1079)
+- [`document\schema\xmlSchemaFreeParserCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1171)
+- [`document\schema\xmlSchemaGetParserErrors`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1181)
+- [`document\schema\xmlSchemaNewDocParserCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1188)
+- [`document\schema\xmlSchemaNewMemParserCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1190)
+- [`document\schema\xmlSchemaNewParserCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1192)
+- [`document\schema\xmlSchemaParse`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1196)
+- [`document\schema\xmlSchemaSetParserErrors`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1199)
+- [`document\schema\xmlSchemaSetParserStructuredErrors`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1200)
+- [`document\schema\xmlSchemaValidCtxtGetParserCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1208)
+- [`document\schema\xmlSchematronFreeParserCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1230)
+- [`document\schema\xmlSchematronNewDocParserCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1232)
+- [`document\schema\xmlSchematronNewMemParserCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1233)
+- [`document\schema\xmlSchematronNewParserCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1234)
+- [`document\schema\xmlSchematronParse`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1236)
 
-#### `libxml/schemasInternals.h`
+<a id="purpose-validation"></a>
+## Document and value validation
 
-| Operation | Reference and C signature |
-| --- | --- |
-| [`document\schema\xmlSchemaFreeType`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/schemasInternals.h#L797) | `XMLPUBFUN void xmlSchemaFreeType ( xmlSchemaType * type )` |
-| [`document\schema\xmlSchemaFreeWildcard`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/schemasInternals.h#L798) | `XMLPUBFUN void xmlSchemaFreeWildcard ( xmlSchemaWildcard * wildcard )` |
+- [`document\schema\xmlRelaxNGFreeValidCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1069)
+- [`document\schema\xmlRelaxNGGetValidErrors`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1071)
+- [`document\schema\xmlRelaxNGNewValidCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1076)
+- [`document\schema\xmlRelaxNGSetValidErrors`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1081)
+- [`document\schema\xmlRelaxNGSetValidStructuredErrors`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1082)
+- [`document\schema\xmlRelaxNGValidCtxtClearErrors`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1083)
+- [`document\schema\xmlRelaxNGValidateDoc`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1084)
+- [`document\schema\xmlRelaxNGValidateFullElement`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1085)
+- [`document\schema\xmlRelaxNGValidatePopElement`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1086)
+- [`document\schema\xmlRelaxNGValidatePushCData`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1087)
+- [`document\schema\xmlRelaxNGValidatePushElement`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1088)
+- [`document\schema\xmlSchemaCheckFacet`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1162)
+- [`document\schema\xmlSchemaFreeFacet`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1170)
+- [`document\schema\xmlSchemaFreeValidCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1173)
+- [`document\schema\xmlSchemaGetFacetValueAsULong`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1180)
+- [`document\schema\xmlSchemaGetValidErrors`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1184)
+- [`document\schema\xmlSchemaIsBuiltInTypeFacet`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1186)
+- [`document\schema\xmlSchemaIsValid`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1187)
+- [`document\schema\xmlSchemaNewFacet`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1189)
+- [`document\schema\xmlSchemaNewValidCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1195)
+- [`document\schema\xmlSchemaSetValidErrors`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1202)
+- [`document\schema\xmlSchemaSetValidOptions`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1203)
+- [`document\schema\xmlSchemaSetValidStructuredErrors`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1204)
+- [`document\schema\xmlSchemaValidCtxtGetOptions`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1207)
+- [`document\schema\xmlSchemaValidateDoc`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1209)
+- [`document\schema\xmlSchemaValidateFacet`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1210)
+- [`document\schema\xmlSchemaValidateFacetWhtsp`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1211)
+- [`document\schema\xmlSchemaValidateFile`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1212)
+- [`document\schema\xmlSchemaValidateLengthFacet`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1213)
+- [`document\schema\xmlSchemaValidateLengthFacetWhtsp`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1214)
+- [`document\schema\xmlSchemaValidateListSimpleTypeFacet`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1215)
+- [`document\schema\xmlSchemaValidateOneElement`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1216)
+- [`document\schema\xmlSchemaValidatePredefinedType`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1217)
+- [`document\schema\xmlSchemaValidateSetFilename`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1218)
+- [`document\schema\xmlSchemaValidateSetLocator`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1219)
+- [`document\schema\xmlSchemaValidateStream`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1220)
+- [`document\schema\xmlSchematronFreeValidCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1231)
+- [`document\schema\xmlSchematronNewValidCtxt`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1235)
+- [`document\schema\xmlSchematronSetValidStructuredErrors`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1237)
+- [`document\schema\xmlSchematronValidateDoc`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1238)
 
-#### `libxml/schematron.h`
+<a id="purpose-types"></a>
+## Types and constraints
 
-| Operation | Reference and C signature |
-| --- | --- |
-| [`document\schema\xmlSchematronFree`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/schematron.h#L107) | `XMLPUBFUN void xmlSchematronFree ( xmlSchematron * schema )` |
-| [`document\schema\xmlSchematronFreeParserCtxt`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/schematron.h#L89) | `XMLPUBFUN void xmlSchematronFreeParserCtxt ( xmlSchematronParserCtxt * ctxt )` |
-| [`document\schema\xmlSchematronFreeValidCtxt`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/schematron.h#L141) | `XMLPUBFUN void xmlSchematronFreeValidCtxt ( xmlSchematronValidCtxt * ctxt )` |
-| [`document\schema\xmlSchematronNewDocParserCtxt`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/schematron.h#L87) | `XMLPUBFUN xmlSchematronParserCtxt * xmlSchematronNewDocParserCtxt ( xmlDoc * doc )` |
-| [`document\schema\xmlSchematronNewMemParserCtxt`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/schematron.h#L84) | `XMLPUBFUN xmlSchematronParserCtxt * xmlSchematronNewMemParserCtxt ( const char * buffer , int size )` |
-| [`document\schema\xmlSchematronNewParserCtxt`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/schematron.h#L82) | `XMLPUBFUN xmlSchematronParserCtxt * xmlSchematronNewParserCtxt ( const char * URL )` |
-| [`document\schema\xmlSchematronNewValidCtxt`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/schematron.h#L138) | `XMLPUBFUN xmlSchematronValidCtxt * xmlSchematronNewValidCtxt ( xmlSchematron * schema , int options )` |
-| [`document\schema\xmlSchematronParse`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/schematron.h#L105) | XMLPUBFUN void xmlSchematronSetParserErrors(xmlSchematronParserCtxt \*ctxt, xmlSchematronValidityErrorFunc err, xmlSchematronValidityWarningFunc warn, void \*ctx); XMLPUBFUN int xmlSchematronGetParserErrors(xmlSchematronParserCtxt \*ctxt, xmlSchematronValidityErrorFunc \* err, xmlSchematronValidityWarningFunc \* warn, void \*\*ctx); XMLPUBFUN int xmlSchematronIsValid (xmlSchematronValidCtxt \*ctxt); `XMLPUBFUN xmlSchematron * xmlSchematronParse ( xmlSchematronParserCtxt * ctxt )` |
-| [`document\schema\xmlSchematronSetValidStructuredErrors`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/schematron.h#L112) | `XMLPUBFUN void xmlSchematronSetValidStructuredErrors ( xmlSchematronValidCtxt * ctxt , xmlStructuredErrorFunc serror , void * ctx )` |
-| [`document\schema\xmlSchematronValidateDoc`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/schematron.h#L143) | `XMLPUBFUN int xmlSchematronValidateDoc ( xmlSchematronValidCtxt * ctxt , xmlDoc * instance )` |
+- [`document\schema\xmlRelaxNGCleanupTypes`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1064)
+- [`document\schema\xmlRelaxNGInitTypes`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1072)
+- [`document\schema\xmlSchemaCleanupTypes`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1163)
+- [`document\schema\xmlSchemaCollapseString`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1164)
+- [`document\schema\xmlSchemaCompareValues`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1165)
+- [`document\schema\xmlSchemaCompareValuesWhtsp`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1166)
+- [`document\schema\xmlSchemaCopyValue`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1167)
+- [`document\schema\xmlSchemaFreeType`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1172)
+- [`document\schema\xmlSchemaFreeValue`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1174)
+- [`document\schema\xmlSchemaGetBuiltInListSimpleTypeItemType`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1176)
+- [`document\schema\xmlSchemaGetBuiltInType`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1177)
+- [`document\schema\xmlSchemaGetCanonValue`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1178)
+- [`document\schema\xmlSchemaGetCanonValueWhtsp`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1179)
+- [`document\schema\xmlSchemaGetPredefinedType`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1182)
+- [`document\schema\xmlSchemaGetValType`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1183)
+- [`document\schema\xmlSchemaInitTypes`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1185)
+- [`document\schema\xmlSchemaNewNOTATIONValue`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1191)
+- [`document\schema\xmlSchemaNewQNameValue`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1193)
+- [`document\schema\xmlSchemaNewStringValue`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1194)
+- [`document\schema\xmlSchemaValPredefTypeNode`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1205)
+- [`document\schema\xmlSchemaValPredefTypeNodeNoNorm`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1206)
+- [`document\schema\xmlSchemaValueAppend`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1224)
+- [`document\schema\xmlSchemaValueGetAsBoolean`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1225)
+- [`document\schema\xmlSchemaValueGetAsString`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1226)
+- [`document\schema\xmlSchemaValueGetNext`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1227)
+- [`document\schema\xmlSchemaWhiteSpaceReplace`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1228)
 
-#### `libxml/xmlschemas.h`
+<a id="purpose-resources"></a>
+## Contexts and diagnostics
 
-| Operation | Reference and C signature |
-| --- | --- |
-| [`document\schema\xmlSchemaDump`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h#L171) | `XMLPUBFUN void xmlSchemaDump ( FILE * output , xmlSchema * schema )` |
-| [`document\schema\xmlSchemaFree`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h#L168) | `XMLPUBFUN void xmlSchemaFree ( xmlSchema * schema )` |
-| [`document\schema\xmlSchemaFreeParserCtxt`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h#L143) | `XMLPUBFUN void xmlSchemaFreeParserCtxt ( xmlSchemaParserCtxt * ctxt )` |
-| [`document\schema\xmlSchemaFreeValidCtxt`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h#L203) | `XMLPUBFUN void xmlSchemaFreeValidCtxt ( xmlSchemaValidCtxt * ctxt )` |
-| [`document\schema\xmlSchemaGetParserErrors`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h#L154) | `XMLPUBFUN int xmlSchemaGetParserErrors ( xmlSchemaParserCtxt * ctxt , xmlSchemaValidityErrorFunc * err , xmlSchemaValidityWarningFunc * warn , void * * ctx )` |
-| [`document\schema\xmlSchemaGetValidErrors`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h#L187) | `XMLPUBFUN int xmlSchemaGetValidErrors ( xmlSchemaValidCtxt * ctxt , xmlSchemaValidityErrorFunc * err , xmlSchemaValidityWarningFunc * warn , void * * ctx )` |
-| [`document\schema\xmlSchemaIsValid`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h#L163) | `XMLPUBFUN int xmlSchemaIsValid ( xmlSchemaValidCtxt * ctxt )` |
-| [`document\schema\xmlSchemaNewDocParserCtxt`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h#L141) | `XMLPUBFUN xmlSchemaParserCtxt * xmlSchemaNewDocParserCtxt ( xmlDoc * doc )` |
-| [`document\schema\xmlSchemaNewMemParserCtxt`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h#L138) | `XMLPUBFUN xmlSchemaParserCtxt * xmlSchemaNewMemParserCtxt ( const char * buffer , int size )` |
-| [`document\schema\xmlSchemaNewParserCtxt`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h#L136) | `XMLPUBFUN xmlSchemaParserCtxt * xmlSchemaNewParserCtxt ( const char * URL )` |
-| [`document\schema\xmlSchemaNewValidCtxt`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h#L201) | `XMLPUBFUN xmlSchemaValidCtxt * xmlSchemaNewValidCtxt ( xmlSchema * schema )` |
-| [`document\schema\xmlSchemaParse`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h#L166) | `XMLPUBFUN xmlSchema * xmlSchemaParse ( xmlSchemaParserCtxt * ctxt )` |
-| [`document\schema\xmlSchemaSAXPlug`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h#L231) | `XMLPUBFUN xmlSchemaSAXPlugStruct * xmlSchemaSAXPlug ( xmlSchemaValidCtxt * ctxt , xmlSAXHandler * * sax , void * * user_data )` |
-| [`document\schema\xmlSchemaSAXUnplug`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h#L235) | `XMLPUBFUN int xmlSchemaSAXUnplug ( xmlSchemaSAXPlugStruct * plug )` |
-| [`document\schema\xmlSchemaSetParserErrors`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h#L145) | `XMLPUBFUN void xmlSchemaSetParserErrors ( xmlSchemaParserCtxt * ctxt , xmlSchemaValidityErrorFunc err , xmlSchemaValidityWarningFunc warn , void * ctx )` |
-| [`document\schema\xmlSchemaSetParserStructuredErrors`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h#L150) | `XMLPUBFUN void xmlSchemaSetParserStructuredErrors ( xmlSchemaParserCtxt * ctxt , xmlStructuredErrorFunc serror , void * ctx )` |
-| [`document\schema\xmlSchemaSetResourceLoader`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h#L159) | `XMLPUBFUN void xmlSchemaSetResourceLoader ( xmlSchemaParserCtxt * ctxt , xmlResourceLoader loader , void * data )` |
-| [`document\schema\xmlSchemaSetValidErrors`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h#L178) | `XMLPUBFUN void xmlSchemaSetValidErrors ( xmlSchemaValidCtxt * ctxt , xmlSchemaValidityErrorFunc err , xmlSchemaValidityWarningFunc warn , void * ctx )` |
-| [`document\schema\xmlSchemaSetValidOptions`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h#L192) | `XMLPUBFUN int xmlSchemaSetValidOptions ( xmlSchemaValidCtxt * ctxt , int options )` |
-| [`document\schema\xmlSchemaSetValidStructuredErrors`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h#L183) | `XMLPUBFUN void xmlSchemaSetValidStructuredErrors ( xmlSchemaValidCtxt * ctxt , xmlStructuredErrorFunc serror , void * ctx )` |
-| [`document\schema\xmlSchemaValidCtxtGetOptions`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h#L198) | `XMLPUBFUN int xmlSchemaValidCtxtGetOptions ( xmlSchemaValidCtxt * ctxt )` |
-| [`document\schema\xmlSchemaValidCtxtGetParserCtxt`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h#L222) | `XMLPUBFUN xmlParserCtxt * xmlSchemaValidCtxtGetParserCtxt ( xmlSchemaValidCtxt * ctxt )` |
-| [`document\schema\xmlSchemaValidateDoc`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h#L205) | `XMLPUBFUN int xmlSchemaValidateDoc ( xmlSchemaValidCtxt * ctxt , xmlDoc * instance )` |
-| [`document\schema\xmlSchemaValidateFile`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h#L217) | `XMLPUBFUN int xmlSchemaValidateFile ( xmlSchemaValidCtxt * ctxt , const char * filename , int options )` |
-| [`document\schema\xmlSchemaValidateOneElement`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h#L208) | `XMLPUBFUN int xmlSchemaValidateOneElement ( xmlSchemaValidCtxt * ctxt , xmlNode * elem )` |
-| [`document\schema\xmlSchemaValidateSetFilename`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h#L195) | `XMLPUBFUN void xmlSchemaValidateSetFilename ( xmlSchemaValidCtxt * vctxt , const char * filename )` |
-| [`document\schema\xmlSchemaValidateSetLocator`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h#L239) | `XMLPUBFUN void xmlSchemaValidateSetLocator ( xmlSchemaValidCtxt * vctxt , xmlSchemaValidityLocatorFunc f , void * ctxt )` |
-| [`document\schema\xmlSchemaValidateStream`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h#L211) | `XMLPUBFUN int xmlSchemaValidateStream ( xmlSchemaValidCtxt * ctxt , xmlParserInputBuffer * input , xmlCharEncoding enc , const xmlSAXHandler * sax , void * user_data )` |
-
-#### `libxml/xmlschemastypes.h`
-
-| Operation | Reference and C signature |
-| --- | --- |
-| [`document\schema\xmlSchemaCheckFacet`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemastypes.h#L73) | `XMLPUBFUN int xmlSchemaCheckFacet ( xmlSchemaFacet * facet , xmlSchemaType * typeDecl , xmlSchemaParserCtxt * ctxt , const xmlChar * name )` |
-| [`document\schema\xmlSchemaCleanupTypes`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemastypes.h#L43) | `XML_DEPRECATED XMLPUBFUN void xmlSchemaCleanupTypes ( void )` |
-| [`document\schema\xmlSchemaCollapseString`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemastypes.h#L95) | `XMLPUBFUN xmlChar * xmlSchemaCollapseString ( const xmlChar * value )` |
-| [`document\schema\xmlSchemaCompareValues`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemastypes.h#L80) | `XMLPUBFUN int xmlSchemaCompareValues ( xmlSchemaVal * x , xmlSchemaVal * y )` |
-| [`document\schema\xmlSchemaCompareValuesWhtsp`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemastypes.h#L144) | `XMLPUBFUN int xmlSchemaCompareValuesWhtsp ( xmlSchemaVal * x , xmlSchemaWhitespaceValueType xws , xmlSchemaVal * y , xmlSchemaWhitespaceValueType yws )` |
-| [`document\schema\xmlSchemaCopyValue`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemastypes.h#L149) | `XMLPUBFUN xmlSchemaVal * xmlSchemaCopyValue ( xmlSchemaVal * val )` |
-| [`document\schema\xmlSchemaFreeFacet`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemastypes.h#L78) | `XMLPUBFUN void xmlSchemaFreeFacet ( xmlSchemaFacet * facet )` |
-| [`document\schema\xmlSchemaFreeValue`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemastypes.h#L69) | `XMLPUBFUN void xmlSchemaFreeValue ( xmlSchemaVal * val )` |
-| [`document\schema\xmlSchemaGetBuiltInListSimpleTypeItemType`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemastypes.h#L83) | `XMLPUBFUN xmlSchemaType * xmlSchemaGetBuiltInListSimpleTypeItemType ( xmlSchemaType * type )` |
-| [`document\schema\xmlSchemaGetBuiltInType`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemastypes.h#L90) | `XMLPUBFUN xmlSchemaType * xmlSchemaGetBuiltInType ( xmlSchemaValType type )` |
-| [`document\schema\xmlSchemaGetCanonValue`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemastypes.h#L119) | `XMLPUBFUN int xmlSchemaGetCanonValue ( xmlSchemaVal * val , const xmlChar * * retValue )` |
-| [`document\schema\xmlSchemaGetCanonValueWhtsp`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemastypes.h#L122) | `XMLPUBFUN int xmlSchemaGetCanonValueWhtsp ( xmlSchemaVal * val , const xmlChar * * retValue , xmlSchemaWhitespaceValueType ws )` |
-| [`document\schema\xmlSchemaGetFacetValueAsULong`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemastypes.h#L99) | `XMLPUBFUN unsigned long xmlSchemaGetFacetValueAsULong ( xmlSchemaFacet * facet )` |
-| [`document\schema\xmlSchemaGetPredefinedType`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemastypes.h#L45) | `XMLPUBFUN xmlSchemaType * xmlSchemaGetPredefinedType ( const xmlChar * name , const xmlChar * ns )` |
-| [`document\schema\xmlSchemaGetValType`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemastypes.h#L151) | `XMLPUBFUN xmlSchemaValType xmlSchemaGetValType ( xmlSchemaVal * val )` |
-| [`document\schema\xmlSchemaInitTypes`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemastypes.h#L40) | `XMLPUBFUN int xmlSchemaInitTypes ( void )` |
-| [`document\schema\xmlSchemaIsBuiltInTypeFacet`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemastypes.h#L92) | `XMLPUBFUN int xmlSchemaIsBuiltInTypeFacet ( xmlSchemaType * type , int facetType )` |
-| [`document\schema\xmlSchemaNewFacet`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemastypes.h#L71) | `XMLPUBFUN xmlSchemaFacet * xmlSchemaNewFacet ( void )` |
-| [`document\schema\xmlSchemaNewNOTATIONValue`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemastypes.h#L138) | `XMLPUBFUN xmlSchemaVal * xmlSchemaNewNOTATIONValue ( const xmlChar * name , const xmlChar * ns )` |
-| [`document\schema\xmlSchemaNewQNameValue`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemastypes.h#L141) | `XMLPUBFUN xmlSchemaVal * xmlSchemaNewQNameValue ( const xmlChar * namespaceName , const xmlChar * localName )` |
-| [`document\schema\xmlSchemaNewStringValue`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemastypes.h#L135) | `XMLPUBFUN xmlSchemaVal * xmlSchemaNewStringValue ( xmlSchemaValType type , const xmlChar * value )` |
-| [`document\schema\xmlSchemaValPredefTypeNode`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemastypes.h#L52) | `XMLPUBFUN int xmlSchemaValPredefTypeNode ( xmlSchemaType * type , const xmlChar * value , xmlSchemaVal * * val , xmlNode * node )` |
-| [`document\schema\xmlSchemaValPredefTypeNodeNoNorm`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemastypes.h#L114) | `XMLPUBFUN int xmlSchemaValPredefTypeNodeNoNorm ( xmlSchemaType * type , const xmlChar * value , xmlSchemaVal * * val , xmlNode * node )` |
-| [`document\schema\xmlSchemaValidateFacet`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemastypes.h#L57) | `XMLPUBFUN int xmlSchemaValidateFacet ( xmlSchemaType * base , xmlSchemaFacet * facet , const xmlChar * value , xmlSchemaVal * val )` |
-| [`document\schema\xmlSchemaValidateFacetWhtsp`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemastypes.h#L62) | `XMLPUBFUN int xmlSchemaValidateFacetWhtsp ( xmlSchemaFacet * facet , xmlSchemaWhitespaceValueType fws , xmlSchemaValType valType , const xmlChar * value , xmlSchemaVal * val , xmlSchemaWhitespaceValueType ws )` |
-| [`document\schema\xmlSchemaValidateLengthFacet`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemastypes.h#L101) | `XMLPUBFUN int xmlSchemaValidateLengthFacet ( xmlSchemaType * type , xmlSchemaFacet * facet , const xmlChar * value , xmlSchemaVal * val , unsigned long * length )` |
-| [`document\schema\xmlSchemaValidateLengthFacetWhtsp`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemastypes.h#L107) | `XMLPUBFUN int xmlSchemaValidateLengthFacetWhtsp ( xmlSchemaFacet * facet , xmlSchemaValType valType , const xmlChar * value , xmlSchemaVal * val , unsigned long * length , xmlSchemaWhitespaceValueType ws )` |
-| [`document\schema\xmlSchemaValidateListSimpleTypeFacet`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemastypes.h#L85) | `XMLPUBFUN int xmlSchemaValidateListSimpleTypeFacet ( xmlSchemaFacet * facet , const xmlChar * value , unsigned long actualLen , unsigned long * expectedLen )` |
-| [`document\schema\xmlSchemaValidatePredefinedType`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemastypes.h#L48) | `XMLPUBFUN int xmlSchemaValidatePredefinedType ( xmlSchemaType * type , const xmlChar * value , xmlSchemaVal * * val )` |
-| [`document\schema\xmlSchemaValueAppend`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemastypes.h#L126) | `XMLPUBFUN int xmlSchemaValueAppend ( xmlSchemaVal * prev , xmlSchemaVal * cur )` |
-| [`document\schema\xmlSchemaValueGetAsBoolean`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemastypes.h#L133) | `XMLPUBFUN int xmlSchemaValueGetAsBoolean ( xmlSchemaVal * val )` |
-| [`document\schema\xmlSchemaValueGetAsString`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemastypes.h#L131) | `XMLPUBFUN const xmlChar * xmlSchemaValueGetAsString ( xmlSchemaVal * val )` |
-| [`document\schema\xmlSchemaValueGetNext`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemastypes.h#L129) | `XMLPUBFUN xmlSchemaVal * xmlSchemaValueGetNext ( xmlSchemaVal * cur )` |
-| [`document\schema\xmlSchemaWhiteSpaceReplace`](../../third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemastypes.h#L97) | `XMLPUBFUN xmlChar * xmlSchemaWhiteSpaceReplace ( const xmlChar * value )` |
+- [`document\schema\xmlRelaxNGDump`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1065)
+- [`document\schema\xmlRelaxNGDumpTree`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1066)
+- [`document\schema\xmlRelaxNGFree`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1067)
+- [`document\schema\xmlRelaxNGSetResourceLoader`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1080)
+- [`document\schema\xmlSchemaDump`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1168)
+- [`document\schema\xmlSchemaFree`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1169)
+- [`document\schema\xmlSchemaFreeWildcard`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1175)
+- [`document\schema\xmlSchemaSAXPlug`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1197)
+- [`document\schema\xmlSchemaSAXUnplug`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1198)
+- [`document\schema\xmlSchemaSetResourceLoader`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1201)
+- [`document\schema\xmlSchematronFree`](../../docs/core_catalog/catalog/scientific_formats_libxml2.lmx#L1229)
 
 [All operator groups](../operators.en.md)

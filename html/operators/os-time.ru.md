@@ -4,109 +4,64 @@
 
 Группа: `os\time`.
 
-## Библиотеки
+| Адаптеры LMX | Справка | Каталог операций |
+| --- | --- | --- |
+| [`bundles_extra_gb.lm3`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_gb.lmx) |
+| [`platform_extra_apr.lm3`](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr.lmx) |
+| [`platform_extra_apr_util.lm3`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
+| [`platform_extra_sdl3.lm3`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Каталог](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
 
-- [gb](#library-bundles-extra-gb)
-- [APR](#library-platform-extra-apr)
-- [APR-util](#library-platform-extra-apr-util)
-- [SDL3](#library-platform-extra-sdl3)
+## Содержание
 
-<a id="library-bundles-extra-gb"></a>
-## gb
+- [Часы и измерение времени](#purpose-clock)
+- [Календарь и преобразования](#purpose-calendar)
+- [Ожидание и интервалы](#purpose-waiting)
 
-C-утилиты памяти, строк, контейнеров и платформенных служб. Учитываются точный профиль платформы и владелец каждой выделенной области.
+<a id="purpose-clock"></a>
+## Часы и измерение времени
 
-[Справка библиотеки](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) · [Каталог операций](../../docs/core_catalog/catalog/bundles_extra_gb.lmx)
+- [`os\time\SDL_AddTimer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4643)
+- [`os\time\SDL_AddTimerNS`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4644)
+- [`os\time\SDL_Delay`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4854) — Подождать указанное число миллисекунд перед возвратом.
+- [`os\time\SDL_DelayNS`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4855) — Подождать указанное число наносекунд перед возвратом.
+- [`os\time\SDL_DelayPrecise`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4856) — Подождать указанное число наносекунд перед возвратом.
+- [`os\time\SDL_GetPerformanceCounter`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5250) — Получить текущее значение высокоточного счётчика.
+- [`os\time\SDL_GetPerformanceFrequency`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5251) — Получить число тиков высокоточного счётчика в секунду.
+- [`os\time\SDL_GetTicks`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5354) — Получить число миллисекунд с момента инициализации SDL.
+- [`os\time\SDL_GetTicksNS`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5356) — Получить число наносекунд с момента инициализации SDL.
+- [`os\time\SDL_RemoveTimer`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5761) — Удалить таймер, созданный через `SDL_AddTimer()`.
+- [`os\time\apr_time_clock_hires`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L835) — Повысить разрешение часов на время жизни указанного пула.
+- [`os\time\apr_time_now`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L845)
+- [`os\time\gb_time_now`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L676)
 
-### Операции
+<a id="purpose-calendar"></a>
+## Календарь и преобразования
 
-В первом столбце указан путь из каталога; сигнатура описывает интерфейс C.
+- [`os\time\SDL_DateTimeToTime`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4851) — Преобразовать календарное время в `SDL_Time`: число наносекунд от начала эпохи.
+- [`os\time\SDL_GetDateTimeLocalePreferences`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5084) — Получить предпочтительный формат даты и времени для текущей системной локали.
+- [`os\time\SDL_TimeToDateTime`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6080) — Преобразовать `SDL_Time` в наносекундах от начала эпохи в календарное время `SDL_DateTime`.
+- [`os\time\apr_ctime`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L307) — Отформатировать дату через `apr_ctime` в формате `ctime()`.
+- [`os\time\apr_date_checkmask`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L239) — Сравнить строку с маской.
+- [`os\time\apr_date_parse_http`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L240)
+- [`os\time\apr_date_parse_rfc`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L241)
+- [`os\time\apr_rfc822_date`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L671) — Отформатировать дату через `apr_rfc822_date` в формате RFC822.
+- [`os\time\apr_strftime`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L764) — Отформатировать календарные компоненты времени по указанному формату.
+- [`os\time\apr_time_exp_gmt`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L837) — Разложить время на календарные компоненты в GMT.
+- [`os\time\apr_time_exp_gmt_get`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L838) — Преобразовать календарные компоненты времени в `apr_time_t`, всегда представляющий GMT.
 
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`os\time\gb_time_now`](../../third_party/lmx_c99_compact/vendor/gb/gb.h#L2119) | `GB_DEF f64 gb_time_now ( void )` |
+<a id="purpose-waiting"></a>
+## Ожидание и интервалы
 
-<a id="library-platform-extra-apr"></a>
-## APR
-
-Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. Хеш-таблицы принадлежат пулу.
-
-[Справка библиотеки](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/platform_extra_apr.lm3) · [Каталог операций](../../docs/core_catalog/catalog/platform_extra_apr.lmx)
-
-### Операции
-
-В первом столбце указан путь из каталога; сигнатура описывает интерфейс C.
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`os\time\apr_ctime`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L209) | apr\_ctime formats dates in the ctime() format in an efficient manner. `APR_DECLARE ( apr_status_t ) apr_ctime ( char * date_str , apr_time_t t )` |
-| [`os\time\apr_rfc822_date`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L195) | apr\_rfc822\_date formats dates in the RFC822 format in an efficient manner. `APR_DECLARE ( apr_status_t ) apr_rfc822_date ( char * date_str , apr_time_t t )` |
-| [`os\time\apr_sleep`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L183) | Sleep for the specified number of micro-seconds. `APR_DECLARE ( void ) apr_sleep ( apr_interval_time_t t )` |
-| [`os\time\apr_strftime`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L219) | Formats the exploded time according to the format specified `APR_DECLARE ( apr_status_t ) apr_strftime ( char * s , apr_size_t * retsize , apr_size_t max , const char * format , apr_time_exp_t * tm )` |
-| [`os\time\apr_time_ansi_put`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L130) | Convert an ansi time\_t to an apr\_time\_t `APR_DECLARE ( apr_status_t ) apr_time_ansi_put ( apr_time_t * result , time_t input )` |
-| [`os\time\apr_time_clock_hires`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L229) | Improve the clock resolution for the lifetime of the given pool. `APR_DECLARE ( void ) apr_time_clock_hires ( apr_pool_t * p )` |
-| [`os\time\apr_time_exp_get`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L166) | Convert time value from human readable format to a numeric apr\_time\_t (elapsed microseconds since the epoch). `APR_DECLARE ( apr_status_t ) apr_time_exp_get ( apr_time_t * result , apr_time_exp_t * input )` |
-| [`os\time\apr_time_exp_gmt`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L149) | Convert a time to its human readable components (GMT). `APR_DECLARE ( apr_status_t ) apr_time_exp_gmt ( apr_time_exp_t * result , apr_time_t input )` |
-| [`os\time\apr_time_exp_gmt_get`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L175) | Convert time value from human readable format to a numeric apr\_time\_t that always represents GMT. `APR_DECLARE ( apr_status_t ) apr_time_exp_gmt_get ( apr_time_t * result , apr_time_exp_t * input )` |
-| [`os\time\apr_time_exp_lt`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L157) | Convert a time to its human readable components in the local timezone. `APR_DECLARE ( apr_status_t ) apr_time_exp_lt ( apr_time_exp_t * result , apr_time_t input )` |
-| [`os\time\apr_time_exp_tz`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L140) | Convert a time to its human readable components using an offset from GMT. `APR_DECLARE ( apr_status_t ) apr_time_exp_tz ( apr_time_exp_t * result , apr_time_t input , apr_int32_t offs )` |
-| [`os\time\apr_time_now`](../../third_party/lmx_c99_compact/vendor/apr/include/apr_time.h#L87) | `APR_DECLARE ( apr_time_t ) apr_time_now ( void )` |
-
-<a id="library-platform-extra-apr-util"></a>
-## APR-util
-
-Дополнительные утилиты APR, включая Base64 с явным расчётом выходного буфера.
-
-[Справка библиотеки](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) · [Каталог операций](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx)
-
-### Операции
-
-В первом столбце указан путь из каталога; сигнатура описывает интерфейс C.
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`os\time\apr_date_checkmask`](../../third_party/lmx_c99_compact/vendor/apr-util/include/apr_date.h#L60) | Compare a string to a mask `APU_DECLARE ( int ) apr_date_checkmask ( const char * data , const char * mask )` |
-| [`os\time\apr_date_parse_http`](../../third_party/lmx_c99_compact/vendor/apr-util/include/apr_date.h#L73) | `APU_DECLARE ( apr_time_t ) apr_date_parse_http ( const char * date )` |
-| [`os\time\apr_date_parse_rfc`](../../third_party/lmx_c99_compact/vendor/apr-util/include/apr_date.h#L99) | `APU_DECLARE ( apr_time_t ) apr_date_parse_rfc ( const char * date )` |
-
-<a id="library-platform-extra-sdl3"></a>
-## SDL3
-
-Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки.
-
-[Справка библиотеки](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) · [Каталог операций](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx)
-
-### Операции
-
-В первом столбце указан путь из каталога; сигнатура описывает интерфейс C.
-
-#### `SDL3/SDL_time.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`os\time\SDL_DateTimeToTime`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L162) | Converts a calendar time to an SDL\_Time in nanoseconds since the epoch. `extern SDL_DECLSPEC bool SDLCALL SDL_DateTimeToTime ( const SDL_DateTime * dt , SDL_Time * ticks )` |
-| [`os\time\SDL_GetCurrentTime`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L127) | Gets the current value of the system realtime clock in nanoseconds since Jan 1, 1970 in Universal Coordinated Time (UTC). `extern SDL_DECLSPEC bool SDLCALL SDL_GetCurrentTime ( SDL_Time * ticks )` |
-| [`os\time\SDL_GetDateTimeLocalePreferences`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L113) | Gets the current preferred date and time format for the system locale. `extern SDL_DECLSPEC bool SDLCALL SDL_GetDateTimeLocalePreferences ( SDL_DateFormat * dateFormat , SDL_TimeFormat * timeFormat )` |
-| [`os\time\SDL_GetDayOfWeek`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L241) | Get the day of week for a calendar date. `extern SDL_DECLSPEC int SDLCALL SDL_GetDayOfWeek ( int year , int month , int day )` |
-| [`os\time\SDL_GetDayOfYear`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L226) | Get the day of year for a calendar date. `extern SDL_DECLSPEC int SDLCALL SDL_GetDayOfYear ( int year , int month , int day )` |
-| [`os\time\SDL_GetDaysInMonth`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L211) | Get the number of days in a month for a given year. `extern SDL_DECLSPEC int SDLCALL SDL_GetDaysInMonth ( int year , int month )` |
-| [`os\time\SDL_TimeFromWindows`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L197) | Converts a Windows FILETIME (100-nanosecond intervals since January 1, 1601) to an SDL time. `extern SDL_DECLSPEC SDL_Time SDLCALL SDL_TimeFromWindows ( Uint32 dwLowDateTime , Uint32 dwHighDateTime )` |
-| [`os\time\SDL_TimeToDateTime`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L145) | Converts an SDL\_Time in nanoseconds since the epoch to a calendar time in the SDL\_DateTime format. `extern SDL_DECLSPEC bool SDLCALL SDL_TimeToDateTime ( SDL_Time ticks , SDL_DateTime * dt , bool localTime )` |
-| [`os\time\SDL_TimeToWindows`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L180) | Converts an SDL time into a Windows FILETIME (100-nanosecond intervals since January 1, 1601). `extern SDL_DECLSPEC void SDLCALL SDL_TimeToWindows ( SDL_Time ticks , Uint32 * dwLowDateTime , Uint32 * dwHighDateTime )` |
-
-#### `SDL3/SDL_timer.h`
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`os\time\SDL_AddTimer`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L368) | `extern SDL_DECLSPEC SDL_TimerID SDLCALL SDL_AddTimer ( Uint32 interval , SDL_TimerCallback callback , void * userdata )` |
-| [`os\time\SDL_AddTimerNS`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L430) | `extern SDL_DECLSPEC SDL_TimerID SDLCALL SDL_AddTimerNS ( Uint64 interval , SDL_NSTimerCallback callback , void * userdata )` |
-| [`os\time\SDL_Delay`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L263) | Wait a specified number of milliseconds before returning. `extern SDL_DECLSPEC void SDLCALL SDL_Delay ( Uint32 ms )` |
-| [`os\time\SDL_DelayNS`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L281) | Wait a specified number of nanoseconds before returning. `extern SDL_DECLSPEC void SDLCALL SDL_DelayNS ( Uint64 ns )` |
-| [`os\time\SDL_DelayPrecise`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L299) | Wait a specified number of nanoseconds before returning. `extern SDL_DECLSPEC void SDLCALL SDL_DelayPrecise ( Uint64 ns )` |
-| [`os\time\SDL_GetPerformanceCounter`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L232) | Get the current value of the high resolution counter. `extern SDL_DECLSPEC Uint64 SDLCALL SDL_GetPerformanceCounter ( void )` |
-| [`os\time\SDL_GetPerformanceFrequency`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L245) | Get the count per second of the high resolution counter. `extern SDL_DECLSPEC Uint64 SDLCALL SDL_GetPerformanceFrequency ( void )` |
-| [`os\time\SDL_GetTicks`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L201) | Get the number of milliseconds that have elapsed since the SDL library initialization. `extern SDL_DECLSPEC Uint64 SDLCALL SDL_GetTicks ( void )` |
-| [`os\time\SDL_GetTicksNS`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L213) | Get the number of nanoseconds since SDL library initialization. `extern SDL_DECLSPEC Uint64 SDLCALL SDL_GetTicksNS ( void )` |
-| [`os\time\SDL_RemoveTimer`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L445) | Remove a timer created with SDL\_AddTimer(). `extern SDL_DECLSPEC bool SDLCALL SDL_RemoveTimer ( SDL_TimerID id )` |
+- [`os\time\SDL_GetCurrentTime`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5080) — Получить текущее системное время в наносекундах с 1 января 1970 года по UTC.
+- [`os\time\SDL_GetDayOfWeek`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5085) — Получить день недели для календарной даты.
+- [`os\time\SDL_GetDayOfYear`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5086) — Получить номер дня года для календарной даты.
+- [`os\time\SDL_GetDaysInMonth`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5087) — Получить число дней в месяце указанного года.
+- [`os\time\SDL_TimeFromWindows`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6079) — Преобразовать Windows `FILETIME` — число 100-наносекундных интервалов с 1 января 1601 года — во время SDL.
+- [`os\time\SDL_TimeToWindows`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6081) — Преобразовать время SDL в Windows `FILETIME`: число 100-наносекундных интервалов с 1 января 1601 года.
+- [`os\time\apr_sleep`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L726) — Приостановить выполнение на указанное число микросекунд.
+- [`os\time\apr_time_ansi_put`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L833) — Преобразовать ANSI `time_t` в `apr_time_t`.
+- [`os\time\apr_time_exp_get`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L836) — Преобразовать календарные компоненты времени в `apr_time_t`: число микросекунд от начала эпохи.
+- [`os\time\apr_time_exp_lt`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L839) — Разложить время на календарные компоненты в местном часовом поясе.
+- [`os\time\apr_time_exp_tz`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L840) — Разложить время на календарные компоненты с заданным смещением от GMT.
 
 [Все группы операторов](../operators.ru.md)

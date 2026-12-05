@@ -4,6 +4,15 @@
 
 Group: `math`.
 
+[Basic mathematical operators](#base-operators).
+
+| LMX adapters | Help | Operation catalog |
+| --- | --- | --- |
+| [`base_cephes.lm3`](../../docs/core_catalog/bindings/base_cephes.lm3) | [Help](../../docs/core_catalog/bindings/base_cephes.help.lmx) | [Catalog](../../docs/core_catalog/catalog/base_cephes.lmx) |
+| [`base_stb.lm3`](../../docs/core_catalog/bindings/base_stb.lm3) | [Help](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Catalog](../../docs/core_catalog/catalog/base_stb.lmx) |
+| [`bundles_extra_ea_libc.lm3`](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3) | [Help](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lmx) | [Catalog](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx) |
+| [`platform_extra_sdl3.lm3`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+
 ## Related groups
 
 - [Filters](math-filter.en.md) — `math\filter`.
@@ -37,208 +46,65 @@ Group: `math`.
 
 [Complete method contracts](../../docs/core_catalog/core/inventory.lmx)
 
-## Libraries
+## Contents
 
-- [Cephes](#library-base-cephes)
-- [stb](#library-base-stb)
-- [Embedded Artistry libc](#library-bundles-extra-ea-libc)
-- [SDL3](#library-platform-extra-sdl3)
+- [Conversion and formatting](#purpose-conversion)
+- [Comparison and number classification](#purpose-comparison)
+- [Arithmetic](#purpose-arithmetic)
+- [Bit operations and shifts](#purpose-bits)
+- [Rounding and precision](#purpose-rounding)
+- [Trigonometric functions](#purpose-trigonometry)
+- [Powers, roots and special functions](#purpose-transcendental)
+- [Complex arithmetic](#purpose-complex)
+- [Polynomial evaluation](#purpose-polynomials)
+- [Random numbers and distributions](#purpose-random)
+- [Procedural noise](#purpose-noise)
+- [Contexts, memory and diagnostics](#purpose-context)
 
-<a id="library-base-cephes"></a>
-## Cephes
+<a id="purpose-conversion"></a>
+## Conversion and formatting
 
-Real-valued elementary, probability and special functions through the collection namespace. Respect each function domain and numerical error behavior.
+- [`math\lmx_cephes_struve`](../../docs/core_catalog/catalog/base_cephes.lmx#L172)
 
-[Library help](../../docs/core_catalog/bindings/base_cephes.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/base_cephes.lm3) · [Operation catalog](../../docs/core_catalog/catalog/base_cephes.lmx)
+<a id="purpose-comparison"></a>
+## Comparison and number classification
 
-### Example
+- [`math\SDL_copysign`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6216) — Copy the sign of one floating-point value to another.
+- [`math\SDL_copysignf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6217) — Copy the sign of one floating-point value to another.
+- [`math\SDL_isinf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6278)
+- [`math\SDL_isinff`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6279)
+- [`math\SDL_isnan`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6281)
+- [`math\SDL_isnanf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6282)
+- [`math\lmx_cephes_isfinite`](../../docs/core_catalog/catalog/base_cephes.lmx#L125)
+- [`math\lmx_cephes_isnan`](../../docs/core_catalog/catalog/base_cephes.lmx#L126)
+- [`math\lmx_cephes_signbit`](../../docs/core_catalog/catalog/base_cephes.lmx#L163)
 
-Evaluate the odd error function at zero.
+<a id="purpose-arithmetic"></a>
+## Arithmetic
 
-```lmx
-Examples:
-    usage:
-        double: x 0.0
-        return: double
-        run:
-            return: C99Direct_capi_24f08cafb8396540\invoke(x := x)
-```
+- [`math\SDL_abs`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6188) — Compute the absolute value of `x`.
+- [`math\SDL_fabs`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6226) — Compute the absolute value of `x`
+- [`math\SDL_fabsf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6227) — Compute the absolute value of `x`
+- [`math\SDL_fmod`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6230)
+- [`math\SDL_fmodf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6231)
+- [`math\SDL_modf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6308) — Split `x` into integer and fractional parts
+- [`math\SDL_modff`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6309) — Split `x` into integer and fractional parts
+- [`math\lmx_cephes_fabs`](../../docs/core_catalog/catalog/base_cephes.lmx#L103)
+- [`math\lmx_cephes_incbet`](../../docs/core_catalog/catalog/base_cephes.lmx#L123)
+- [`math\lmx_cephes_incbi`](../../docs/core_catalog/catalog/base_cephes.lmx#L124)
+- [`math\lmx_ea_abs`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L44)
+- [`math\lmx_ea_div`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L47)
+- [`math\lmx_ea_fabs`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L48)
+- [`math\lmx_ea_fabsf`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L49)
+- [`math\lmx_ea_imaxabs`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L55)
+- [`math\lmx_ea_imaxdiv`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L56)
+- [`math\lmx_ea_labs`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L82)
+- [`math\lmx_ea_ldiv`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L83)
+- [`math\lmx_ea_llabs`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L84)
+- [`math\lmx_ea_lldiv`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L85)
 
-The example check expects: `0.0`.
-
-[Example, result check and source references](../../docs/core_catalog/bindings/base_cephes.help.lmx)
-
-### Operations
-
-The first column gives the catalog path; the declaration describes the C interface.
-
-| Operation | Reference and C signature |
-| --- | --- |
-| [`math\lmx_cephes_acos`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L12) | `extern double lmx_cephes_acos ( double x )` |
-| [`math\lmx_cephes_acosh`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L13) | `extern double lmx_cephes_acosh ( double x )` |
-| [`math\lmx_cephes_airy`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L14) | `extern int lmx_cephes_airy ( double x , double * ai , double * aip , double * bi , double * bip )` |
-| [`math\lmx_cephes_asin`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L15) | `extern double lmx_cephes_asin ( double x )` |
-| [`math\lmx_cephes_asinh`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L16) | `extern double lmx_cephes_asinh ( double xx )` |
-| [`math\lmx_cephes_atan`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L17) | `extern double lmx_cephes_atan ( double x )` |
-| [`math\lmx_cephes_atan2`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L18) | `extern double lmx_cephes_atan2 ( double y , double x )` |
-| [`math\lmx_cephes_atanh`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L19) | `extern double lmx_cephes_atanh ( double x )` |
-| [`math\lmx_cephes_bdtr`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L20) | `extern double lmx_cephes_bdtr ( int k , int n , double p )` |
-| [`math\lmx_cephes_bdtrc`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L21) | `extern double lmx_cephes_bdtrc ( int k , int n , double p )` |
-| [`math\lmx_cephes_bdtri`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L22) | `extern double lmx_cephes_bdtri ( int k , int n , double y )` |
-| [`math\lmx_cephes_beta`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L23) | `extern double lmx_cephes_beta ( double a , double b )` |
-| [`math\lmx_cephes_btdtr`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L24) | `extern double lmx_cephes_btdtr ( double a , double b , double x )` |
-| [`math\lmx_cephes_cabs`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L25) | `extern double lmx_cephes_cabs ( lmx_cephes_complex * z )` |
-| [`math\lmx_cephes_cacos`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L26) | `extern void lmx_cephes_cacos ( lmx_cephes_complex * z , lmx_cephes_complex * w )` |
-| [`math\lmx_cephes_cacosh`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L27) | `extern void lmx_cephes_cacosh ( lmx_cephes_complex * z , lmx_cephes_complex * w )` |
-| [`math\lmx_cephes_cadd`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L28) | `extern void lmx_cephes_cadd ( lmx_cephes_complex * a , lmx_cephes_complex * b , lmx_cephes_complex * c )` |
-| [`math\lmx_cephes_casin`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L29) | `extern void lmx_cephes_casin ( lmx_cephes_complex * z , lmx_cephes_complex * w )` |
-| [`math\lmx_cephes_casinh`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L30) | `extern void lmx_cephes_casinh ( lmx_cephes_complex * z , lmx_cephes_complex * w )` |
-| [`math\lmx_cephes_catan`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L31) | `extern void lmx_cephes_catan ( lmx_cephes_complex * z , lmx_cephes_complex * w )` |
-| [`math\lmx_cephes_catanh`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L32) | `extern void lmx_cephes_catanh ( lmx_cephes_complex * z , lmx_cephes_complex * w )` |
-| [`math\lmx_cephes_cbrt`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L33) | `extern double lmx_cephes_cbrt ( double x )` |
-| [`math\lmx_cephes_ccos`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L34) | `extern void lmx_cephes_ccos ( lmx_cephes_complex * z , lmx_cephes_complex * w )` |
-| [`math\lmx_cephes_ccosh`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L35) | `extern void lmx_cephes_ccosh ( lmx_cephes_complex * z , lmx_cephes_complex * w )` |
-| [`math\lmx_cephes_ccot`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L36) | `extern void lmx_cephes_ccot ( lmx_cephes_complex * z , lmx_cephes_complex * w )` |
-| [`math\lmx_cephes_cdiv`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L37) | `extern void lmx_cephes_cdiv ( lmx_cephes_complex * a , lmx_cephes_complex * b , lmx_cephes_complex * c )` |
-| [`math\lmx_cephes_ceil`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L38) | `extern double lmx_cephes_ceil ( double x )` |
-| [`math\lmx_cephes_cexp`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L39) | `extern void lmx_cephes_cexp ( lmx_cephes_complex * z , lmx_cephes_complex * w )` |
-| [`math\lmx_cephes_chbevl`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L40) | `extern double lmx_cephes_chbevl ( double x , double * array , int n )` |
-| [`math\lmx_cephes_chdtr`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L41) | `extern double lmx_cephes_chdtr ( double df , double x )` |
-| [`math\lmx_cephes_chdtrc`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L42) | `extern double lmx_cephes_chdtrc ( double df , double x )` |
-| [`math\lmx_cephes_chdtri`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L43) | `extern double lmx_cephes_chdtri ( double df , double y )` |
-| [`math\lmx_cephes_clog`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L44) | `extern void lmx_cephes_clog ( lmx_cephes_complex * z , lmx_cephes_complex * w )` |
-| [`math\lmx_cephes_cmov`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L45) | `extern void lmx_cephes_cmov ( void * a , void * b )` |
-| [`math\lmx_cephes_cmul`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L46) | `extern void lmx_cephes_cmul ( lmx_cephes_complex * a , lmx_cephes_complex * b , lmx_cephes_complex * c )` |
-| [`math\lmx_cephes_cneg`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L47) | `extern void lmx_cephes_cneg ( lmx_cephes_complex * a )` |
-| [`math\lmx_cephes_cos`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L48) | `extern double lmx_cephes_cos ( double x )` |
-| [`math\lmx_cephes_cosdg`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L49) | `extern double lmx_cephes_cosdg ( double x )` |
-| [`math\lmx_cephes_cosh`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L50) | `extern double lmx_cephes_cosh ( double x )` |
-| [`math\lmx_cephes_cosm1`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L51) | `extern double lmx_cephes_cosm1 ( double x )` |
-| [`math\lmx_cephes_cot`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L52) | `extern double lmx_cephes_cot ( double x )` |
-| [`math\lmx_cephes_cotdg`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L53) | `extern double lmx_cephes_cotdg ( double x )` |
-| [`math\lmx_cephes_cpow`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L54) | `extern void lmx_cephes_cpow ( lmx_cephes_complex * a , lmx_cephes_complex * z , lmx_cephes_complex * w )` |
-| [`math\lmx_cephes_csin`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L55) | `extern void lmx_cephes_csin ( lmx_cephes_complex * z , lmx_cephes_complex * w )` |
-| [`math\lmx_cephes_csinh`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L56) | `extern void lmx_cephes_csinh ( lmx_cephes_complex * z , lmx_cephes_complex * w )` |
-| [`math\lmx_cephes_csqrt`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L57) | `extern void lmx_cephes_csqrt ( lmx_cephes_complex * z , lmx_cephes_complex * w )` |
-| [`math\lmx_cephes_csub`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L58) | `extern void lmx_cephes_csub ( lmx_cephes_complex * a , lmx_cephes_complex * b , lmx_cephes_complex * c )` |
-| [`math\lmx_cephes_ctan`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L59) | `extern void lmx_cephes_ctan ( lmx_cephes_complex * z , lmx_cephes_complex * w )` |
-| [`math\lmx_cephes_ctanh`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L60) | `extern void lmx_cephes_ctanh ( lmx_cephes_complex * z , lmx_cephes_complex * w )` |
-| [`math\lmx_cephes_drand`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L61) | `extern int lmx_cephes_drand ( double * a )` |
-| [`math\lmx_cephes_erf`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L62) | `extern double lmx_cephes_erf ( double x )` |
-| [`math\lmx_cephes_erfc`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L63) | `extern double lmx_cephes_erfc ( double a )` |
-| [`math\lmx_cephes_exp`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L64) | `extern double lmx_cephes_exp ( double x )` |
-| [`math\lmx_cephes_exp10`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L65) | `extern double lmx_cephes_exp10 ( double x )` |
-| [`math\lmx_cephes_exp2`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L66) | `extern double lmx_cephes_exp2 ( double x )` |
-| [`math\lmx_cephes_expm1`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L67) | `extern double lmx_cephes_expm1 ( double x )` |
-| [`math\lmx_cephes_expx2`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L68) | `extern double lmx_cephes_expx2 ( double x , int sign )` |
-| [`math\lmx_cephes_fabs`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L69) | `extern double lmx_cephes_fabs ( double x )` |
-| [`math\lmx_cephes_fdtr`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L70) | `extern double lmx_cephes_fdtr ( int ia , int ib , double x )` |
-| [`math\lmx_cephes_fdtrc`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L71) | `extern double lmx_cephes_fdtrc ( int ia , int ib , double x )` |
-| [`math\lmx_cephes_fdtri`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L72) | `extern double lmx_cephes_fdtri ( int ia , int ib , double y )` |
-| [`math\lmx_cephes_floor`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L73) | `extern double lmx_cephes_floor ( double x )` |
-| [`math\lmx_cephes_frexp`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L74) | `extern double lmx_cephes_frexp ( double x , int * pw2 )` |
-| [`math\lmx_cephes_gamma`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L75) | `extern double lmx_cephes_gamma ( double x )` |
-| [`math\lmx_cephes_gdtr`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L76) | `extern double lmx_cephes_gdtr ( double a , double b , double x )` |
-| [`math\lmx_cephes_gdtrc`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L77) | `extern double lmx_cephes_gdtrc ( double a , double b , double x )` |
-| [`math\lmx_cephes_hyp2f0`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L78) | `extern double lmx_cephes_hyp2f0 ( double a , double b , double x , int type , double * err )` |
-| [`math\lmx_cephes_hyp2f1`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L79) | `extern double lmx_cephes_hyp2f1 ( double a , double b , double c , double x )` |
-| [`math\lmx_cephes_hyperg`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L80) | `extern double lmx_cephes_hyperg ( double a , double b , double x )` |
-| [`math\lmx_cephes_hypot`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L81) | `extern double lmx_cephes_hypot ( double x , double y )` |
-| [`math\lmx_cephes_i0`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L82) | `extern double lmx_cephes_i0 ( double x )` |
-| [`math\lmx_cephes_i0e`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L83) | `extern double lmx_cephes_i0e ( double x )` |
-| [`math\lmx_cephes_i1`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L84) | `extern double lmx_cephes_i1 ( double x )` |
-| [`math\lmx_cephes_i1e`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L85) | `extern double lmx_cephes_i1e ( double x )` |
-| [`math\lmx_cephes_igam`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L86) | `extern double lmx_cephes_igam ( double a , double x )` |
-| [`math\lmx_cephes_igamc`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L87) | `extern double lmx_cephes_igamc ( double a , double x )` |
-| [`math\lmx_cephes_igami`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L88) | `extern double lmx_cephes_igami ( double a , double y0 )` |
-| [`math\lmx_cephes_incbet`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L89) | `extern double lmx_cephes_incbet ( double aa , double bb , double xx )` |
-| [`math\lmx_cephes_incbi`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L90) | `extern double lmx_cephes_incbi ( double aa , double bb , double yy0 )` |
-| [`math\lmx_cephes_isfinite`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L91) | `extern int lmx_cephes_isfinite ( double x )` |
-| [`math\lmx_cephes_isnan`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L92) | `extern int lmx_cephes_isnan ( double x )` |
-| [`math\lmx_cephes_iv`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L93) | `extern double lmx_cephes_iv ( double v , double x )` |
-| [`math\lmx_cephes_j0`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L94) | `extern double lmx_cephes_j0 ( double x )` |
-| [`math\lmx_cephes_j1`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L95) | `extern double lmx_cephes_j1 ( double x )` |
-| [`math\lmx_cephes_jn`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L96) | `extern double lmx_cephes_jn ( int n , double x )` |
-| [`math\lmx_cephes_jv`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L97) | `extern double lmx_cephes_jv ( double n , double x )` |
-| [`math\lmx_cephes_k0`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L98) | `extern double lmx_cephes_k0 ( double x )` |
-| [`math\lmx_cephes_k0e`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L99) | `extern double lmx_cephes_k0e ( double x )` |
-| [`math\lmx_cephes_k1`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L100) | `extern double lmx_cephes_k1 ( double x )` |
-| [`math\lmx_cephes_k1e`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L101) | `extern double lmx_cephes_k1e ( double x )` |
-| [`math\lmx_cephes_kn`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L102) | `extern double lmx_cephes_kn ( int nn , double x )` |
-| [`math\lmx_cephes_kolmogi`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L103) | `extern double lmx_cephes_kolmogi ( double p )` |
-| [`math\lmx_cephes_kolmogorov`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L104) | `extern double lmx_cephes_kolmogorov ( double y )` |
-| [`math\lmx_cephes_lbeta`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L105) | `extern double lmx_cephes_lbeta ( double a , double b )` |
-| [`math\lmx_cephes_ldexp`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L106) | `extern double lmx_cephes_ldexp ( double x , int pw2 )` |
-| [`math\lmx_cephes_lgam`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L107) | `extern double lmx_cephes_lgam ( double x )` |
-| [`math\lmx_cephes_log`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L108) | `extern double lmx_cephes_log ( double x )` |
-| [`math\lmx_cephes_log10`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L109) | `extern double lmx_cephes_log10 ( double x )` |
-| [`math\lmx_cephes_log1p`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L110) | `extern double lmx_cephes_log1p ( double x )` |
-| [`math\lmx_cephes_log2`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L111) | `extern double lmx_cephes_log2 ( double x )` |
-| [`math\lmx_cephes_mtherr`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L112) | `extern int lmx_cephes_mtherr ( char * name , int code )` |
-| [`math\lmx_cephes_nbdtr`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L113) | `extern double lmx_cephes_nbdtr ( int k , int n , double p )` |
-| [`math\lmx_cephes_nbdtrc`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L114) | `extern double lmx_cephes_nbdtrc ( int k , int n , double p )` |
-| [`math\lmx_cephes_nbdtri`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L115) | `extern double lmx_cephes_nbdtri ( int k , int n , double p )` |
-| [`math\lmx_cephes_ndtr`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L116) | `extern double lmx_cephes_ndtr ( double a )` |
-| [`math\lmx_cephes_ndtri`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L117) | `extern double lmx_cephes_ndtri ( double y0 )` |
-| [`math\lmx_cephes_onef2`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L118) | `extern double lmx_cephes_onef2 ( double a , double b , double c , double x , double * err )` |
-| [`math\lmx_cephes_p1evl`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L119) | `extern double lmx_cephes_p1evl ( double x , double * coef , int N )` |
-| [`math\lmx_cephes_pdtr`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L120) | `extern double lmx_cephes_pdtr ( int k , double m )` |
-| [`math\lmx_cephes_pdtrc`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L121) | `extern double lmx_cephes_pdtrc ( int k , double m )` |
-| [`math\lmx_cephes_pdtri`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L122) | `extern double lmx_cephes_pdtri ( int k , double y )` |
-| [`math\lmx_cephes_polevl`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L123) | `extern double lmx_cephes_polevl ( double x , double * coef , int N )` |
-| [`math\lmx_cephes_pow`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L124) | `extern double lmx_cephes_pow ( double x , double y )` |
-| [`math\lmx_cephes_powi`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L125) | `extern double lmx_cephes_powi ( double x , int nn )` |
-| [`math\lmx_cephes_psi`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L126) | `extern double lmx_cephes_psi ( double x )` |
-| [`math\lmx_cephes_radian`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L127) | `extern double lmx_cephes_radian ( double d , double m , double s )` |
-| [`math\lmx_cephes_round`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L128) | `extern double lmx_cephes_round ( double x )` |
-| [`math\lmx_cephes_signbit`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L129) | `extern int lmx_cephes_signbit ( double x )` |
-| [`math\lmx_cephes_sin`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L130) | `extern double lmx_cephes_sin ( double x )` |
-| [`math\lmx_cephes_sindg`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L131) | `extern double lmx_cephes_sindg ( double x )` |
-| [`math\lmx_cephes_sinh`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L132) | `extern double lmx_cephes_sinh ( double x )` |
-| [`math\lmx_cephes_smirnov`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L133) | `extern double lmx_cephes_smirnov ( int n , double e )` |
-| [`math\lmx_cephes_smirnovi`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L134) | `extern double lmx_cephes_smirnovi ( int n , double p )` |
-| [`math\lmx_cephes_sqrt`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L135) | `extern double lmx_cephes_sqrt ( double x )` |
-| [`math\lmx_cephes_stdtr`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L136) | `extern double lmx_cephes_stdtr ( int k , double t )` |
-| [`math\lmx_cephes_stdtri`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L137) | `extern double lmx_cephes_stdtri ( int k , double p )` |
-| [`math\lmx_cephes_struve`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L138) | `extern double lmx_cephes_struve ( double v , double x )` |
-| [`math\lmx_cephes_tan`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L139) | `extern double lmx_cephes_tan ( double x )` |
-| [`math\lmx_cephes_tandg`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L140) | `extern double lmx_cephes_tandg ( double x )` |
-| [`math\lmx_cephes_tanh`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L141) | `extern double lmx_cephes_tanh ( double x )` |
-| [`math\lmx_cephes_threef0`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L142) | `extern double lmx_cephes_threef0 ( double a , double b , double c , double x , double * err )` |
-| [`math\lmx_cephes_y0`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L143) | `extern double lmx_cephes_y0 ( double x )` |
-| [`math\lmx_cephes_y1`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L144) | `extern double lmx_cephes_y1 ( double x )` |
-| [`math\lmx_cephes_yn`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L145) | `extern double lmx_cephes_yn ( int n , double x )` |
-| [`math\lmx_cephes_yv`](../../third_party/lmx_c99_compact/include/lmx_cephes.h#L146) | `extern double lmx_cephes_yv ( double v , double x )` |
-
-<a id="library-base-stb"></a>
-## stb
-
-A collection of image, text, geometry and support utilities with separate implementation macros. Each adapter must use the implementation and ownership rules of its particular header.
-
-[Library help](../../docs/core_catalog/bindings/base_stb.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/base_stb.lm3) · [Operation catalog](../../docs/core_catalog/catalog/base_stb.lmx)
-
-### Operations
-
-The first column gives the catalog path; the declaration describes the C interface.
-
-| Operation | Reference and C signature |
-| --- | --- |
-| [`math\stb_perlin_fbm_noise3`](../../third_party/lmx_c99_compact/vendor/stb/stb_perlin.h#L121) | `extern float stb_perlin_fbm_noise3 ( float x , float y , float z , float lacunarity , float gain , int octaves )` |
-| [`math\stb_perlin_noise3`](../../third_party/lmx_c99_compact/vendor/stb/stb_perlin.h#L111) | `extern float stb_perlin_noise3 ( float x , float y , float z , int x_wrap , int y_wrap , int z_wrap )` |
-| [`math\stb_perlin_noise3_derivatives`](../../third_party/lmx_c99_compact/vendor/stb/stb_perlin.h#L119) | `extern float stb_perlin_noise3_derivatives ( float x , float y , float z , int x_wrap , int y_wrap , int z_wrap , int seed , float * dx , float * dy , float * dz )` |
-| [`math\stb_perlin_noise3_seed`](../../third_party/lmx_c99_compact/vendor/stb/stb_perlin.h#L117) | `extern float stb_perlin_noise3_seed ( float x , float y , float z , int x_wrap , int y_wrap , int z_wrap , int seed )` |
-| [`math\stb_perlin_noise3_wrap_nonpow2`](../../third_party/lmx_c99_compact/vendor/stb/stb_perlin.h#L118) | `extern float stb_perlin_noise3_wrap_nonpow2 ( float x , float y , float z , int x_wrap , int y_wrap , int z_wrap , unsigned char seed )` |
-| [`math\stb_perlin_ridge_noise3`](../../third_party/lmx_c99_compact/vendor/stb/stb_perlin.h#L120) | `extern float stb_perlin_ridge_noise3 ( float x , float y , float z , float lacunarity , float gain , float offset , int octaves )` |
-| [`math\stb_perlin_turbulence_noise3`](../../third_party/lmx_c99_compact/vendor/stb/stb_perlin.h#L122) | `extern float stb_perlin_turbulence_noise3 ( float x , float y , float z , float lacunarity , float gain , int octaves )` |
-
-<a id="library-bundles-extra-ea-libc"></a>
-## Embedded Artistry libc
-
-Portable libc-style helpers behind the lmx_ea_ namespace, avoiding collisions with host libc exports. Each allocation, stream and formatting helper retains its specific ownership contract.
-
-[Library help](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3) · [Operation catalog](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx)
-
-### Example
+<a id="example-capi_611d815c6d5a9e84"></a>
+### Example: `math\lmx_ea_abs`
 
 Compute the absolute value of -17.
 
@@ -253,36 +119,162 @@ Examples:
 
 The example check expects: `17`.
 
-[Example, result check and source references](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lmx)
+[Example and result check](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lmx)
 
-### Operations
+<a id="purpose-bits"></a>
+## Bit operations and shifts
 
-The first column gives the catalog path; the declaration describes the C interface.
+- [`math\SDL_HasExactlyOneBitSet32`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5442) — Determine if a unsigned 32-bit value has exactly one bit set.
+- [`math\SDL_MostSignificantBitIndex32`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5624) — Get the index of the most significant (set) bit in a 32-bit number.
+- [`math\lmx_ea_fls`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L50)
+- [`math\lmx_ea_flsl`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L51)
+- [`math\lmx_ea_flsll`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L52)
 
-| Operation | Reference and C signature |
-| --- | --- |
-| [`math\lmx_ea_abs`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L64) | `int lmx_ea_abs ( int value )` |
-| [`math\lmx_ea_div`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L68) | `div_t lmx_ea_div ( int a , int b )` |
-| [`math\lmx_ea_fabs`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L81) | `double lmx_ea_fabs ( double value )` |
-| [`math\lmx_ea_fabsf`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L80) | `float lmx_ea_fabsf ( float value )` |
-| [`math\lmx_ea_fls`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L77) | `int lmx_ea_fls ( int value )` |
-| [`math\lmx_ea_flsl`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L78) | `int lmx_ea_flsl ( long value )` |
-| [`math\lmx_ea_flsll`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L79) | `int lmx_ea_flsll ( long long value )` |
-| [`math\lmx_ea_imaxabs`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L67) | `intmax_t lmx_ea_imaxabs ( intmax_t value )` |
-| [`math\lmx_ea_imaxdiv`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L71) | `imaxdiv_t lmx_ea_imaxdiv ( intmax_t a , intmax_t b )` |
-| [`math\lmx_ea_labs`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L65) | `long lmx_ea_labs ( long value )` |
-| [`math\lmx_ea_ldiv`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L69) | `ldiv_t lmx_ea_ldiv ( long a , long b )` |
-| [`math\lmx_ea_llabs`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L66) | `long long lmx_ea_llabs ( long long value )` |
-| [`math\lmx_ea_lldiv`](../../third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h#L70) | `lldiv_t lmx_ea_lldiv ( long long a , long long b )` |
+<a id="purpose-rounding"></a>
+## Rounding and precision
 
-<a id="library-platform-extra-sdl3"></a>
-## SDL3
+- [`math\SDL_ceil`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6211) — Compute the ceiling of `x`.
+- [`math\SDL_ceilf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6212) — Compute the ceiling of `x`.
+- [`math\SDL_floor`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6228) — Compute the floor of `x`.
+- [`math\SDL_floorf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6229) — Compute the floor of `x`.
+- [`math\SDL_lround`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6294) — Round `x` to the nearest integer representable as a long
+- [`math\SDL_lroundf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6295) — Round `x` to the nearest integer representable as a long
+- [`math\SDL_round`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6324) — Round `x` to the nearest integer.
+- [`math\SDL_roundf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6325) — Round `x` to the nearest integer.
+- [`math\SDL_scalbn`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6326) — Scale `x` by an integer power of two.
+- [`math\SDL_scalbnf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6327) — Scale `x` by an integer power of two.
+- [`math\SDL_trunc`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6382) — Truncate `x` to an integer.
+- [`math\SDL_truncf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6383) — Truncate `x` to an integer.
+- [`math\lmx_cephes_ceil`](../../docs/core_catalog/catalog/base_cephes.lmx#L72)
+- [`math\lmx_cephes_floor`](../../docs/core_catalog/catalog/base_cephes.lmx#L107)
+- [`math\lmx_cephes_frexp`](../../docs/core_catalog/catalog/base_cephes.lmx#L108)
+- [`math\lmx_cephes_ldexp`](../../docs/core_catalog/catalog/base_cephes.lmx#L140)
+- [`math\lmx_cephes_round`](../../docs/core_catalog/catalog/base_cephes.lmx#L162)
 
-SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities.
+<a id="purpose-trigonometry"></a>
+## Trigonometric functions
 
-[Library help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) · [Operation catalog](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx)
+- [`math\SDL_acos`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6189) — Compute the arc cosine of `x`.
+- [`math\SDL_acosf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6190) — Compute the arc cosine of `x`.
+- [`math\SDL_asin`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6194) — Compute the arc sine of `x`.
+- [`math\SDL_asinf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6195) — Compute the arc sine of `x`.
+- [`math\SDL_atan`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6201) — Compute the arc tangent of `x`.
+- [`math\SDL_atan2`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6202) — Compute the arc tangent of `y / x`, using the signs of x and y to adjust the result's quadrant.
+- [`math\SDL_atan2f`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6203) — Compute the arc tangent of `y / x`, using the signs of x and y to adjust the result's quadrant.
+- [`math\SDL_atanf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6204) — Compute the arc tangent of `x`.
+- [`math\SDL_cos`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6218) — Compute the cosine of `x`.
+- [`math\SDL_cosf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6219) — Compute the cosine of `x`.
+- [`math\SDL_sin`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6329) — Compute the sine of `x`.
+- [`math\SDL_sinf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6330) — Compute the sine of `x`.
+- [`math\SDL_tan`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6378) — Compute the tangent of `x`.
+- [`math\SDL_tanf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6379) — Compute the tangent of `x`.
+- [`math\lmx_cephes_acos`](../../docs/core_catalog/catalog/base_cephes.lmx#L46)
+- [`math\lmx_cephes_acosh`](../../docs/core_catalog/catalog/base_cephes.lmx#L47)
+- [`math\lmx_cephes_asin`](../../docs/core_catalog/catalog/base_cephes.lmx#L49)
+- [`math\lmx_cephes_asinh`](../../docs/core_catalog/catalog/base_cephes.lmx#L50)
+- [`math\lmx_cephes_atan`](../../docs/core_catalog/catalog/base_cephes.lmx#L51)
+- [`math\lmx_cephes_atan2`](../../docs/core_catalog/catalog/base_cephes.lmx#L52)
+- [`math\lmx_cephes_atanh`](../../docs/core_catalog/catalog/base_cephes.lmx#L53)
+- [`math\lmx_cephes_cos`](../../docs/core_catalog/catalog/base_cephes.lmx#L82)
+- [`math\lmx_cephes_cosdg`](../../docs/core_catalog/catalog/base_cephes.lmx#L83)
+- [`math\lmx_cephes_cosh`](../../docs/core_catalog/catalog/base_cephes.lmx#L84)
+- [`math\lmx_cephes_cosm1`](../../docs/core_catalog/catalog/base_cephes.lmx#L85)
+- [`math\lmx_cephes_cot`](../../docs/core_catalog/catalog/base_cephes.lmx#L86)
+- [`math\lmx_cephes_cotdg`](../../docs/core_catalog/catalog/base_cephes.lmx#L87)
+- [`math\lmx_cephes_hypot`](../../docs/core_catalog/catalog/base_cephes.lmx#L115)
+- [`math\lmx_cephes_radian`](../../docs/core_catalog/catalog/base_cephes.lmx#L161)
+- [`math\lmx_cephes_sin`](../../docs/core_catalog/catalog/base_cephes.lmx#L164)
+- [`math\lmx_cephes_sindg`](../../docs/core_catalog/catalog/base_cephes.lmx#L165)
+- [`math\lmx_cephes_sinh`](../../docs/core_catalog/catalog/base_cephes.lmx#L166)
+- [`math\lmx_cephes_tan`](../../docs/core_catalog/catalog/base_cephes.lmx#L173)
+- [`math\lmx_cephes_tandg`](../../docs/core_catalog/catalog/base_cephes.lmx#L174)
+- [`math\lmx_cephes_tanh`](../../docs/core_catalog/catalog/base_cephes.lmx#L175)
 
-### Example
+<a id="purpose-transcendental"></a>
+## Powers, roots and special functions
+
+- [`math\SDL_exp`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6224) — Compute the exponential of `x`.
+- [`math\SDL_expf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6225) — Compute the exponential of `x`.
+- [`math\SDL_log`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6290) — Compute the natural logarithm of `x`.
+- [`math\SDL_log10`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6291) — Compute the base-10 logarithm of `x`.
+- [`math\SDL_log10f`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6292) — Compute the base-10 logarithm of `x`.
+- [`math\SDL_logf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6293) — Compute the natural logarithm of `x`.
+- [`math\SDL_pow`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6311) — Raise `x` to the power `y`
+- [`math\SDL_powf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6312) — Raise `x` to the power `y`
+- [`math\SDL_size_add_check_overflow`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6332) — Add two integers, checking for overflow.
+- [`math\SDL_size_add_check_overflow_builtin`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6333)
+- [`math\SDL_size_mul_check_overflow`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6336) — Multiply two integers, checking for overflow.
+- [`math\SDL_size_mul_check_overflow_builtin`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6337)
+- [`math\SDL_sqrt`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6340) — Compute the square root of `x`.
+- [`math\SDL_sqrtf`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6341) — Compute the square root of `x`.
+- [`math\lmx_cephes_airy`](../../docs/core_catalog/catalog/base_cephes.lmx#L48)
+- [`math\lmx_cephes_beta`](../../docs/core_catalog/catalog/base_cephes.lmx#L57)
+- [`math\lmx_cephes_cbrt`](../../docs/core_catalog/catalog/base_cephes.lmx#L67)
+- [`math\lmx_cephes_erf`](../../docs/core_catalog/catalog/base_cephes.lmx#L96)
+- [`math\lmx_cephes_erfc`](../../docs/core_catalog/catalog/base_cephes.lmx#L97)
+- [`math\lmx_cephes_exp`](../../docs/core_catalog/catalog/base_cephes.lmx#L98)
+- [`math\lmx_cephes_exp10`](../../docs/core_catalog/catalog/base_cephes.lmx#L99)
+- [`math\lmx_cephes_exp2`](../../docs/core_catalog/catalog/base_cephes.lmx#L100)
+- [`math\lmx_cephes_expm1`](../../docs/core_catalog/catalog/base_cephes.lmx#L101)
+- [`math\lmx_cephes_expx2`](../../docs/core_catalog/catalog/base_cephes.lmx#L102)
+- [`math\lmx_cephes_gamma`](../../docs/core_catalog/catalog/base_cephes.lmx#L109)
+- [`math\lmx_cephes_hyp2f0`](../../docs/core_catalog/catalog/base_cephes.lmx#L112)
+- [`math\lmx_cephes_hyp2f1`](../../docs/core_catalog/catalog/base_cephes.lmx#L113)
+- [`math\lmx_cephes_hyperg`](../../docs/core_catalog/catalog/base_cephes.lmx#L114)
+- [`math\lmx_cephes_i0`](../../docs/core_catalog/catalog/base_cephes.lmx#L116)
+- [`math\lmx_cephes_i0e`](../../docs/core_catalog/catalog/base_cephes.lmx#L117)
+- [`math\lmx_cephes_i1`](../../docs/core_catalog/catalog/base_cephes.lmx#L118)
+- [`math\lmx_cephes_i1e`](../../docs/core_catalog/catalog/base_cephes.lmx#L119)
+- [`math\lmx_cephes_igam`](../../docs/core_catalog/catalog/base_cephes.lmx#L120)
+- [`math\lmx_cephes_igamc`](../../docs/core_catalog/catalog/base_cephes.lmx#L121)
+- [`math\lmx_cephes_igami`](../../docs/core_catalog/catalog/base_cephes.lmx#L122)
+- [`math\lmx_cephes_iv`](../../docs/core_catalog/catalog/base_cephes.lmx#L127)
+- [`math\lmx_cephes_j0`](../../docs/core_catalog/catalog/base_cephes.lmx#L128)
+- [`math\lmx_cephes_j1`](../../docs/core_catalog/catalog/base_cephes.lmx#L129)
+- [`math\lmx_cephes_jn`](../../docs/core_catalog/catalog/base_cephes.lmx#L130)
+- [`math\lmx_cephes_jv`](../../docs/core_catalog/catalog/base_cephes.lmx#L131)
+- [`math\lmx_cephes_k0`](../../docs/core_catalog/catalog/base_cephes.lmx#L132)
+- [`math\lmx_cephes_k0e`](../../docs/core_catalog/catalog/base_cephes.lmx#L133)
+- [`math\lmx_cephes_k1`](../../docs/core_catalog/catalog/base_cephes.lmx#L134)
+- [`math\lmx_cephes_k1e`](../../docs/core_catalog/catalog/base_cephes.lmx#L135)
+- [`math\lmx_cephes_kn`](../../docs/core_catalog/catalog/base_cephes.lmx#L136)
+- [`math\lmx_cephes_lbeta`](../../docs/core_catalog/catalog/base_cephes.lmx#L139)
+- [`math\lmx_cephes_lgam`](../../docs/core_catalog/catalog/base_cephes.lmx#L141)
+- [`math\lmx_cephes_log`](../../docs/core_catalog/catalog/base_cephes.lmx#L142)
+- [`math\lmx_cephes_log10`](../../docs/core_catalog/catalog/base_cephes.lmx#L143)
+- [`math\lmx_cephes_log1p`](../../docs/core_catalog/catalog/base_cephes.lmx#L144)
+- [`math\lmx_cephes_log2`](../../docs/core_catalog/catalog/base_cephes.lmx#L145)
+- [`math\lmx_cephes_onef2`](../../docs/core_catalog/catalog/base_cephes.lmx#L152)
+- [`math\lmx_cephes_pow`](../../docs/core_catalog/catalog/base_cephes.lmx#L158)
+- [`math\lmx_cephes_powi`](../../docs/core_catalog/catalog/base_cephes.lmx#L159)
+- [`math\lmx_cephes_psi`](../../docs/core_catalog/catalog/base_cephes.lmx#L160)
+- [`math\lmx_cephes_sqrt`](../../docs/core_catalog/catalog/base_cephes.lmx#L169)
+- [`math\lmx_cephes_threef0`](../../docs/core_catalog/catalog/base_cephes.lmx#L176)
+- [`math\lmx_cephes_y0`](../../docs/core_catalog/catalog/base_cephes.lmx#L177)
+- [`math\lmx_cephes_y1`](../../docs/core_catalog/catalog/base_cephes.lmx#L178)
+- [`math\lmx_cephes_yn`](../../docs/core_catalog/catalog/base_cephes.lmx#L179)
+- [`math\lmx_cephes_yv`](../../docs/core_catalog/catalog/base_cephes.lmx#L180)
+
+<a id="example-capi_24f08cafb8396540"></a>
+### Example: `math\lmx_cephes_erf`
+
+Evaluate the odd error function at zero.
+
+```lmx
+Examples:
+    usage:
+        double: x 0.0
+        return: double
+        run:
+            return: C99Direct_capi_24f08cafb8396540\invoke(x := x)
+```
+
+The example check expects: `0.0`.
+
+[Example and result check](../../docs/core_catalog/bindings/base_cephes.help.lmx)
+
+<a id="example-capi_7cd9ed001749fd0e"></a>
+### Example: `math\SDL_sqrt`
 
 Compute the square root of 81 without initializing a display or an audio device.
 
@@ -297,79 +289,170 @@ Examples:
 
 Conditions of this example:
 
-- SDL\_sqrt is a utility function and does not require SDL\_Init; the native library must still be admitted for the selected platform profile.
+- SDL_sqrt is a utility function and does not require SDL_Init; the native library must still be admitted for the selected platform profile.
 
 The example check expects: `9.0`.
 
-[Example, result check and source references](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx)
+[Example and result check](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx)
 
-### Operations
+<a id="purpose-complex"></a>
+## Complex arithmetic
 
-The first column gives the catalog path; the declaration describes the C interface.
+- [`math\lmx_cephes_cabs`](../../docs/core_catalog/catalog/base_cephes.lmx#L59)
+- [`math\lmx_cephes_cacos`](../../docs/core_catalog/catalog/base_cephes.lmx#L60)
+- [`math\lmx_cephes_cacosh`](../../docs/core_catalog/catalog/base_cephes.lmx#L61)
+- [`math\lmx_cephes_cadd`](../../docs/core_catalog/catalog/base_cephes.lmx#L62)
+- [`math\lmx_cephes_casin`](../../docs/core_catalog/catalog/base_cephes.lmx#L63)
+- [`math\lmx_cephes_casinh`](../../docs/core_catalog/catalog/base_cephes.lmx#L64)
+- [`math\lmx_cephes_catan`](../../docs/core_catalog/catalog/base_cephes.lmx#L65)
+- [`math\lmx_cephes_catanh`](../../docs/core_catalog/catalog/base_cephes.lmx#L66)
+- [`math\lmx_cephes_ccos`](../../docs/core_catalog/catalog/base_cephes.lmx#L68)
+- [`math\lmx_cephes_ccosh`](../../docs/core_catalog/catalog/base_cephes.lmx#L69)
+- [`math\lmx_cephes_ccot`](../../docs/core_catalog/catalog/base_cephes.lmx#L70)
+- [`math\lmx_cephes_cdiv`](../../docs/core_catalog/catalog/base_cephes.lmx#L71)
+- [`math\lmx_cephes_cexp`](../../docs/core_catalog/catalog/base_cephes.lmx#L73)
+- [`math\lmx_cephes_clog`](../../docs/core_catalog/catalog/base_cephes.lmx#L78)
+- [`math\lmx_cephes_cmov`](../../docs/core_catalog/catalog/base_cephes.lmx#L79)
+- [`math\lmx_cephes_cmul`](../../docs/core_catalog/catalog/base_cephes.lmx#L80)
+- [`math\lmx_cephes_cneg`](../../docs/core_catalog/catalog/base_cephes.lmx#L81)
+- [`math\lmx_cephes_cpow`](../../docs/core_catalog/catalog/base_cephes.lmx#L88)
+- [`math\lmx_cephes_csin`](../../docs/core_catalog/catalog/base_cephes.lmx#L89)
+- [`math\lmx_cephes_csinh`](../../docs/core_catalog/catalog/base_cephes.lmx#L90)
+- [`math\lmx_cephes_csqrt`](../../docs/core_catalog/catalog/base_cephes.lmx#L91)
+- [`math\lmx_cephes_csub`](../../docs/core_catalog/catalog/base_cephes.lmx#L92)
+- [`math\lmx_cephes_ctan`](../../docs/core_catalog/catalog/base_cephes.lmx#L93)
+- [`math\lmx_cephes_ctanh`](../../docs/core_catalog/catalog/base_cephes.lmx#L94)
 
-#### `SDL3/SDL_bits.h`
+<a id="purpose-polynomials"></a>
+## Polynomial evaluation
 
-| Operation | Reference and C signature |
+- [`math\lmx_cephes_chbevl`](../../docs/core_catalog/catalog/base_cephes.lmx#L74)
+- [`math\lmx_cephes_p1evl`](../../docs/core_catalog/catalog/base_cephes.lmx#L153)
+- [`math\lmx_cephes_polevl`](../../docs/core_catalog/catalog/base_cephes.lmx#L157)
+
+<a id="purpose-random"></a>
+## Random numbers and distributions
+
+- [`math\lmx_cephes_bdtr`](../../docs/core_catalog/catalog/base_cephes.lmx#L54)
+- [`math\lmx_cephes_bdtrc`](../../docs/core_catalog/catalog/base_cephes.lmx#L55)
+- [`math\lmx_cephes_bdtri`](../../docs/core_catalog/catalog/base_cephes.lmx#L56)
+- [`math\lmx_cephes_btdtr`](../../docs/core_catalog/catalog/base_cephes.lmx#L58)
+- [`math\lmx_cephes_chdtr`](../../docs/core_catalog/catalog/base_cephes.lmx#L75)
+- [`math\lmx_cephes_chdtrc`](../../docs/core_catalog/catalog/base_cephes.lmx#L76)
+- [`math\lmx_cephes_chdtri`](../../docs/core_catalog/catalog/base_cephes.lmx#L77)
+- [`math\lmx_cephes_drand`](../../docs/core_catalog/catalog/base_cephes.lmx#L95)
+- [`math\lmx_cephes_fdtr`](../../docs/core_catalog/catalog/base_cephes.lmx#L104)
+- [`math\lmx_cephes_fdtrc`](../../docs/core_catalog/catalog/base_cephes.lmx#L105)
+- [`math\lmx_cephes_fdtri`](../../docs/core_catalog/catalog/base_cephes.lmx#L106)
+- [`math\lmx_cephes_gdtr`](../../docs/core_catalog/catalog/base_cephes.lmx#L110)
+- [`math\lmx_cephes_gdtrc`](../../docs/core_catalog/catalog/base_cephes.lmx#L111)
+- [`math\lmx_cephes_kolmogi`](../../docs/core_catalog/catalog/base_cephes.lmx#L137)
+- [`math\lmx_cephes_kolmogorov`](../../docs/core_catalog/catalog/base_cephes.lmx#L138)
+- [`math\lmx_cephes_nbdtr`](../../docs/core_catalog/catalog/base_cephes.lmx#L147)
+- [`math\lmx_cephes_nbdtrc`](../../docs/core_catalog/catalog/base_cephes.lmx#L148)
+- [`math\lmx_cephes_nbdtri`](../../docs/core_catalog/catalog/base_cephes.lmx#L149)
+- [`math\lmx_cephes_ndtr`](../../docs/core_catalog/catalog/base_cephes.lmx#L150)
+- [`math\lmx_cephes_ndtri`](../../docs/core_catalog/catalog/base_cephes.lmx#L151)
+- [`math\lmx_cephes_pdtr`](../../docs/core_catalog/catalog/base_cephes.lmx#L154)
+- [`math\lmx_cephes_pdtrc`](../../docs/core_catalog/catalog/base_cephes.lmx#L155)
+- [`math\lmx_cephes_pdtri`](../../docs/core_catalog/catalog/base_cephes.lmx#L156)
+- [`math\lmx_cephes_smirnov`](../../docs/core_catalog/catalog/base_cephes.lmx#L167)
+- [`math\lmx_cephes_smirnovi`](../../docs/core_catalog/catalog/base_cephes.lmx#L168)
+- [`math\lmx_cephes_stdtr`](../../docs/core_catalog/catalog/base_cephes.lmx#L170)
+- [`math\lmx_cephes_stdtri`](../../docs/core_catalog/catalog/base_cephes.lmx#L171)
+
+<a id="purpose-noise"></a>
+## Procedural noise
+
+- [`math\stb_perlin_fbm_noise3`](../../docs/core_catalog/catalog/base_stb.lmx#L556)
+- [`math\stb_perlin_noise3`](../../docs/core_catalog/catalog/base_stb.lmx#L557)
+- [`math\stb_perlin_noise3_derivatives`](../../docs/core_catalog/catalog/base_stb.lmx#L558)
+- [`math\stb_perlin_noise3_seed`](../../docs/core_catalog/catalog/base_stb.lmx#L560)
+- [`math\stb_perlin_noise3_wrap_nonpow2`](../../docs/core_catalog/catalog/base_stb.lmx#L561)
+- [`math\stb_perlin_ridge_noise3`](../../docs/core_catalog/catalog/base_stb.lmx#L562)
+- [`math\stb_perlin_turbulence_noise3`](../../docs/core_catalog/catalog/base_stb.lmx#L563)
+
+<a id="purpose-context"></a>
+## Contexts, memory and diagnostics
+
+- [`math\lmx_cephes_mtherr`](../../docs/core_catalog/catalog/base_cephes.lmx#L146)
+
+<a id="base-operators"></a>
+## Basic mathematical operators
+
+<a id="base-arithmetic"></a>
+### Expressions and numeric operations
+
+A binary operator receives one left and one right operand. Either may be a whole group or Array. Operators with C counterparts retain the same relative precedence and associativity; additional and user-defined operations extend that table.
+
+| Form | Action |
 | --- | --- |
-| [`math\SDL_HasExactlyOneBitSet32`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_bits.h#L132) | Determine if a unsigned 32-bit value has exactly one bit set. `SDL_FORCE_INLINE bool SDL_HasExactlyOneBitSet32 ( Uint32 x )` |
-| [`math\SDL_MostSignificantBitIndex32`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_bits.h#L65) | Get the index of the most significant (set) bit in a 32-bit number. `SDL_FORCE_INLINE int SDL_MostSignificantBitIndex32 ( Uint32 x )` |
+| `a + b`, `a - b` | Addition and subtraction. |
+| `+a`, `-a` | Unary plus and negation. |
+| `a * b`, `a / b` | Multiplication and division under the operands' numeric contract. |
+| `a % b` | Remainder. |
+| `a ** b` | Power; a chain groups to the right: `2 ** 3 ** 2` is 512. |
+| `a = b`, `a != b` | Equality and inequality. |
+| `a < b`, `a <= b`, `a > b`, `a >= b` | Ordering comparisons. |
+| `a & b`, `a \| b`, `a ^ b` | Bitwise AND, OR and XOR. |
+| `~a` | Bitwise inversion. |
+| `a << n`, `a >> n` | Bit shifts. |
+| `!a` | Logical negation. |
+| `a && b` | Logical AND; the right side is needed when the left side is true. |
+| `a \|\| b` | Logical OR; the right side is needed when the left side is false. |
+| `linear(expression)` | Evaluate operations from left to right at the current grouping level. |
 
-#### `SDL3/SDL_stdinc.h`
+Power binds more tightly than a unary sign on its left and accepts one on its right: `-2 ** 2` means `-(2 ** 2)`, while `2 ** -2` means `2 ** (-2)`. Ordinary operations on Arrays work elementwise.
 
-| Operation | Reference and C signature |
+```lmx
+int: normal 2 + 3 * 4
+int: sequential linear(2 + 3 * 4)
+```
+
+Here `normal = 14` and `sequential = 20`. Nested groups retain their own boundaries in both cases.
+
+[Expression and precedence](../LMX_semantics.en.md#assignment-inside-expression) · [Operation-form contracts](../../docs/spec/OPERATION_FORMS.md)
+
+<a id="base-updates"></a>
+### Updating operations
+
+| Form | Action |
 | --- | --- |
-| [`math\SDL_abs`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2121) | Compute the absolute value of \`x\`. `extern SDL_DECLSPEC int SDLCALL SDL_abs ( int x )` |
-| [`math\SDL_acos`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4523) | Compute the arc cosine of \`x\`. `extern SDL_DECLSPEC double SDLCALL SDL_acos ( double x )` |
-| [`math\SDL_acosf`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4553) | Compute the arc cosine of \`x\`. `extern SDL_DECLSPEC float SDLCALL SDL_acosf ( float x )` |
-| [`math\SDL_asin`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4583) | Compute the arc sine of \`x\`. `extern SDL_DECLSPEC double SDLCALL SDL_asin ( double x )` |
-| [`math\SDL_asinf`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4613) | Compute the arc sine of \`x\`. `extern SDL_DECLSPEC float SDLCALL SDL_asinf ( float x )` |
-| [`math\SDL_atan`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4645) | Compute the arc tangent of \`x\`. `extern SDL_DECLSPEC double SDLCALL SDL_atan ( double x )` |
-| [`math\SDL_atan2`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4713) | Compute the arc tangent of \`y / x\`, using the signs of x and y to adjust the result's quadrant. `extern SDL_DECLSPEC double SDLCALL SDL_atan2 ( double y , double x )` |
-| [`math\SDL_atan2f`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4749) | Compute the arc tangent of \`y / x\`, using the signs of x and y to adjust the result's quadrant. `extern SDL_DECLSPEC float SDLCALL SDL_atan2f ( float y , float x )` |
-| [`math\SDL_atanf`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4677) | Compute the arc tangent of \`x\`. `extern SDL_DECLSPEC float SDLCALL SDL_atanf ( float x )` |
-| [`math\SDL_ceil`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4777) | Compute the ceiling of \`x\`. `extern SDL_DECLSPEC double SDLCALL SDL_ceil ( double x )` |
-| [`math\SDL_ceilf`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4805) | Compute the ceiling of \`x\`. `extern SDL_DECLSPEC float SDLCALL SDL_ceilf ( float x )` |
-| [`math\SDL_copysign`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4831) | Copy the sign of one floating-point value to another. `extern SDL_DECLSPEC double SDLCALL SDL_copysign ( double x , double y )` |
-| [`math\SDL_copysignf`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4857) | Copy the sign of one floating-point value to another. `extern SDL_DECLSPEC float SDLCALL SDL_copysignf ( float x , float y )` |
-| [`math\SDL_cos`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4885) | Compute the cosine of \`x\`. `extern SDL_DECLSPEC double SDLCALL SDL_cos ( double x )` |
-| [`math\SDL_cosf`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4913) | Compute the cosine of \`x\`. `extern SDL_DECLSPEC float SDLCALL SDL_cosf ( float x )` |
-| [`math\SDL_exp`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4945) | Compute the exponential of \`x\`. `extern SDL_DECLSPEC double SDLCALL SDL_exp ( double x )` |
-| [`math\SDL_expf`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4977) | Compute the exponential of \`x\`. `extern SDL_DECLSPEC float SDLCALL SDL_expf ( float x )` |
-| [`math\SDL_fabs`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4998) | Compute the absolute value of \`x\` `extern SDL_DECLSPEC double SDLCALL SDL_fabs ( double x )` |
-| [`math\SDL_fabsf`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5019) | Compute the absolute value of \`x\` `extern SDL_DECLSPEC float SDLCALL SDL_fabsf ( float x )` |
-| [`math\SDL_floor`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5047) | Compute the floor of \`x\`. `extern SDL_DECLSPEC double SDLCALL SDL_floor ( double x )` |
-| [`math\SDL_floorf`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5075) | Compute the floor of \`x\`. `extern SDL_DECLSPEC float SDLCALL SDL_floorf ( float x )` |
-| [`math\SDL_fmod`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5163) | `extern SDL_DECLSPEC double SDLCALL SDL_fmod ( double x , double y )` |
-| [`math\SDL_fmodf`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5193) | `extern SDL_DECLSPEC float SDLCALL SDL_fmodf ( float x , float y )` |
-| [`math\SDL_isinf`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5207) | `extern SDL_DECLSPEC int SDLCALL SDL_isinf ( double x )` |
-| [`math\SDL_isinff`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5221) | `extern SDL_DECLSPEC int SDLCALL SDL_isinff ( float x )` |
-| [`math\SDL_isnan`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5235) | `extern SDL_DECLSPEC int SDLCALL SDL_isnan ( double x )` |
-| [`math\SDL_isnanf`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5249) | `extern SDL_DECLSPEC int SDLCALL SDL_isnanf ( float x )` |
-| [`math\SDL_log`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5279) | Compute the natural logarithm of \`x\`. `extern SDL_DECLSPEC double SDLCALL SDL_log ( double x )` |
-| [`math\SDL_log10`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5338) | Compute the base-10 logarithm of \`x\`. `extern SDL_DECLSPEC double SDLCALL SDL_log10 ( double x )` |
-| [`math\SDL_log10f`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5368) | Compute the base-10 logarithm of \`x\`. `extern SDL_DECLSPEC float SDLCALL SDL_log10f ( float x )` |
-| [`math\SDL_logf`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5308) | Compute the natural logarithm of \`x\`. `extern SDL_DECLSPEC float SDLCALL SDL_logf ( float x )` |
-| [`math\SDL_lround`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5559) | Round \`x\` to the nearest integer representable as a long `extern SDL_DECLSPEC long SDLCALL SDL_lround ( double x )` |
-| [`math\SDL_lroundf`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5588) | Round \`x\` to the nearest integer representable as a long `extern SDL_DECLSPEC long SDLCALL SDL_lroundf ( float x )` |
-| [`math\SDL_modf`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5388) | Split \`x\` into integer and fractional parts `extern SDL_DECLSPEC double SDLCALL SDL_modf ( double x , double * y )` |
-| [`math\SDL_modff`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5408) | Split \`x\` into integer and fractional parts `extern SDL_DECLSPEC float SDLCALL SDL_modff ( float x , float * y )` |
-| [`math\SDL_pow`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5440) | Raise \`x\` to the power \`y\` `extern SDL_DECLSPEC double SDLCALL SDL_pow ( double x , double y )` |
-| [`math\SDL_powf`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5472) | Raise \`x\` to the power \`y\` `extern SDL_DECLSPEC float SDLCALL SDL_powf ( float x , float y )` |
-| [`math\SDL_round`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5501) | Round \`x\` to the nearest integer. `extern SDL_DECLSPEC double SDLCALL SDL_round ( double x )` |
-| [`math\SDL_roundf`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5530) | Round \`x\` to the nearest integer. `extern SDL_DECLSPEC float SDLCALL SDL_roundf ( float x )` |
-| [`math\SDL_scalbn`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5613) | Scale \`x\` by an integer power of two. `extern SDL_DECLSPEC double SDLCALL SDL_scalbn ( double x , int n )` |
-| [`math\SDL_scalbnf`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5638) | Scale \`x\` by an integer power of two. `extern SDL_DECLSPEC float SDLCALL SDL_scalbnf ( float x , int n )` |
-| [`math\SDL_sin`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5666) | Compute the sine of \`x\`. `extern SDL_DECLSPEC double SDLCALL SDL_sin ( double x )` |
-| [`math\SDL_sinf`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5694) | Compute the sine of \`x\`. `extern SDL_DECLSPEC float SDLCALL SDL_sinf ( float x )` |
-| [`math\SDL_size_add_check_overflow`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L6134) | Add two integers, checking for overflow. `SDL_FORCE_INLINE bool SDL_size_add_check_overflow ( size_t a , size_t b , size_t * ret )` |
-| [`math\SDL_size_add_check_overflow_builtin`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L6147) | `SDL_FORCE_INLINE bool SDL_size_add_check_overflow_builtin ( size_t a , size_t b , size_t * ret )` |
-| [`math\SDL_size_mul_check_overflow`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L6095) | Multiply two integers, checking for overflow. `SDL_FORCE_INLINE bool SDL_size_mul_check_overflow ( size_t a , size_t b , size_t * ret )` |
-| [`math\SDL_size_mul_check_overflow_builtin`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L6109) | `SDL_FORCE_INLINE bool SDL_size_mul_check_overflow_builtin ( size_t a , size_t b , size_t * ret )` |
-| [`math\SDL_sqrt`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5720) | Compute the square root of \`x\`. `extern SDL_DECLSPEC double SDLCALL SDL_sqrt ( double x )` |
-| [`math\SDL_sqrtf`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5746) | Compute the square root of \`x\`. `extern SDL_DECLSPEC float SDLCALL SDL_sqrtf ( float x )` |
-| [`math\SDL_tan`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5776) | Compute the tangent of \`x\`. `extern SDL_DECLSPEC double SDLCALL SDL_tan ( double x )` |
-| [`math\SDL_tanf`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5806) | Compute the tangent of \`x\`. `extern SDL_DECLSPEC float SDLCALL SDL_tanf ( float x )` |
-| [`math\SDL_trunc`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5104) | Truncate \`x\` to an integer. `extern SDL_DECLSPEC double SDLCALL SDL_trunc ( double x )` |
-| [`math\SDL_truncf`](../../third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5133) | Truncate \`x\` to an integer. `extern SDL_DECLSPEC float SDLCALL SDL_truncf ( float x )` |
+| `+=`, `-=`, `*=`, `/=`, `%=`, `**=` | Apply the corresponding numeric operation and write the result to the left place. |
+| `<<=`, `>>=`, `&=`, `^=`, `\|=` | Apply a shift or bitwise operation and write to the left place. |
+| `++place`, `--place` | Change the place by one and return its new value. |
+| `place++`, `place--` | Change the place by one and return its previous value. |
+
+Compound assignment and increment select their place once.
+
+<a id="base-array-operations"></a>
+### Array and matrix forms
+
+| Form | Action |
+| --- | --- |
+| `A [+] B`, `A [-] B` | Add or subtract whole matrices. |
+| `[-] A` | Negate a matrix. |
+| `A [*] B` | Vector, matrix or batch product. |
+| `A [\] B` | Solve `A X = B` for X. |
+| `A [/] B` | Solve `X B = A` for X. |
+| `A [**] p` | Integer power of a square matrix. |
+| `A [=] B`, `A [!=] B` | Compare whole matrices and return one Boolean value. |
+| `A [* ()] B` | Outer product: the linked-axis list is explicitly empty. |
+| `A [* i:j] B` | Link axes i and j and sum over their shared coordinate. |
+| `A [op i=j] B` | Retain the linked axes' shared coordinate in the result. |
+| `A [op i*j] B` | Combine two independent coordinates into one axis. |
+| `[+ axis:] A`, `[* axis:] A` | Sum or product along the selected axis. |
+| `[+ :] A` | Sum over all axes. |
+| `[+ i:j] A`, `[* i:j] A` | Sum or product along the diagonal of the selected axes. |
+| `[* i=j] A` | Select a diagonal without reduction. |
+| `[* -> axes] A` | Permute axes. |
+| `A .(d)op B` | Pass the `depth` parameter to the operation. |
+| `fuse(expression)` | Execute the expression through a selected supported fused-evaluation plan. |
+
+Here `op` is the selected method and `axes` is a list of axis numbers. For standard Map, positive depth d traverses d outer axes; explicit 0 selects maximum depth. An absent modifier preserves the operation's default: `A * B` multiplies elements, while `A [*] B` multiplies matrices.
+
+Axis indices start at zero. `[\]` requires A to be square and nonsingular; `[/]` requires that of B. Factorization, inverse-matrix and matrix-function methods belong to [`math\linear`](math-linear.en.md).
+
+[Array operations](../LMX_semantics.en.md#array-operations) · [Full matrix contracts](../../docs/spec/TENSOR_EXPRESSIONS.md#matrix-contracts) · [Depth](../../docs/spec/OPERATOR_DEPTH.en.md)
 
 [All operator groups](../operators.en.md)

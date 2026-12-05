@@ -4,19 +4,27 @@
 
 Group: `math\fit`.
 
-## Libraries
+| LMX adapters | Help | Operation catalog |
+| --- | --- | --- |
+| [`base_cmpfit.lm3`](../../docs/core_catalog/bindings/base_cmpfit.lm3) | [Help](../../docs/core_catalog/bindings/base_cmpfit.help.lmx) | [Catalog](../../docs/core_catalog/catalog/base_cmpfit.lmx) |
+| [`numeric_extra_cminpack.lm3`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3) | [Help](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lmx) | [Catalog](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx) |
 
-- [cmpfit](#library-base-cmpfit)
-- [cminpack](#library-numeric-extra-cminpack)
+## Contents
 
-<a id="library-base-cmpfit"></a>
-## cmpfit
+- [Model parameter fitting](#purpose-fit)
+- [Parameters and workspace](#purpose-configuration)
 
-Levenberg-Marquardt fitting of residual functions with parameter bounds and fit diagnostics. The residual callback returns synchronously and must remain registered for the complete fit.
+<a id="purpose-fit"></a>
+## Model parameter fitting
 
-[Library help](../../docs/core_catalog/bindings/base_cmpfit.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/base_cmpfit.lm3) · [Operation catalog](../../docs/core_catalog/catalog/base_cmpfit.lmx)
+- [`math\fit\lmder`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L67)
+- [`math\fit\lmder1`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L68)
+- [`math\fit\lmdif`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L69)
+- [`math\fit\lmdif1`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L70)
+- [`math\fit\mpfit`](../../docs/core_catalog/catalog/base_cmpfit.lmx#L45)
 
-### Example
+<a id="example-capi_093ab4309a828439"></a>
+### Example: `math\fit\mpfit`
 
 Check the explicit missing-callback error before a fit can start.
 
@@ -36,7 +44,7 @@ The prepared request contains these native arguments:
 
 | Argument | Value and meaning |
 | --- | --- |
-| `funct` | `0` — A native null callback; this deliberately exercises MP\_ERR\_FUNC. |
+| `funct` | `0` — A native null callback; this deliberately exercises MP_ERR_FUNC. |
 | `m` | `1` — One residual slot, unused because callback validation fails first. |
 | `npar` | `1` — One parameter slot, unused because callback validation fails first. |
 | `xall` | `0` — Native null, unused on this early error path. |
@@ -51,24 +59,35 @@ Conditions of this example:
 
 The example check expects: `-17`.
 
-[Example, result check and source references](../../docs/core_catalog/bindings/base_cmpfit.help.lmx)
+[Example and result check](../../docs/core_catalog/bindings/base_cmpfit.help.lmx)
 
-### Operations
+<a id="purpose-configuration"></a>
+## Parameters and workspace
 
-The first column gives the catalog path; the declaration describes the C interface.
+- [`math\fit\chkder`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L50)
+- [`math\fit\covar`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L56)
+- [`math\fit\covar1`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L57)
+- [`math\fit\dogleg`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L58)
+- [`math\fit\dpmpar`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L59)
+- [`math\fit\enorm`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L60)
+- [`math\fit\fdjac1`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L61)
+- [`math\fit\fdjac2`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L62)
+- [`math\fit\hybrd`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L63)
+- [`math\fit\hybrd1`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L64)
+- [`math\fit\hybrj`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L65)
+- [`math\fit\hybrj1`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L66)
+- [`math\fit\lmpar`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L71)
+- [`math\fit\lmstr`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L72)
+- [`math\fit\lmstr1`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L73)
+- [`math\fit\qform`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L74)
+- [`math\fit\qrfac`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L75)
+- [`math\fit\qrsolv`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L76)
+- [`math\fit\r1mpyq`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L77)
+- [`math\fit\r1updt`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L78)
+- [`math\fit\rwupdt`](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx#L79)
 
-| Operation | Reference and C signature |
-| --- | --- |
-| [`math\fit\mpfit`](../../third_party/lmx_c99_compact/vendor/cmpfit/mpfit.h#L172) | `extern int mpfit ( mp_func funct , int m , int npar , double * xall , mp_par * pars , mp_config * config , void * private_data , mp_result * result )` |
-
-<a id="library-numeric-extra-cminpack"></a>
-## cminpack
-
-MINPACK nonlinear least-squares and root-finding routines, including a scaled norm that avoids unnecessary floating-point overflow and underflow.
-
-[Library help](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lmx) · [LMX adapters](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3) · [Operation catalog](../../docs/core_catalog/catalog/numeric_extra_cminpack.lmx)
-
-### Example
+<a id="example-capi_a3b86c2a6774e584"></a>
+### Example: `math\fit\enorm`
 
 Measure the Euclidean norm of the double-precision residual vector [3,4].
 
@@ -98,38 +117,6 @@ Conditions of this example:
 
 The example check expects: `5.0`.
 
-[Example, result check and source references](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lmx)
-
-### Operations
-
-The first column gives the catalog path; the declaration describes the C interface.
-
-| Operation | Reference and C signature |
-| --- | --- |
-| [`math\fit\chkder`](../../third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h#L311) | `void chkder ( int m , int n , const double * x , double * fvec , double * fjac , int ldfjac , double * xp , double * fvecp , int mode , double * err )` |
-| [`math\fit\covar`](../../third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h#L343) | `void covar ( int n , double * r , int ldr , const int * ipvt , double tol , double * wa )` |
-| [`math\fit\covar1`](../../third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h#L354) | `int covar1 ( int m , int n , double fsumsq , double * r , int ldr , const int * ipvt , double tol , double * wa )` |
-| [`math\fit\dogleg`](../../third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h#L359) | `void dogleg ( int n , const double * r , int lr , const double * diag , const double * qtb , double delta , double * x , double * wa1 , double * wa2 )` |
-| [`math\fit\dpmpar`](../../third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h#L316) | `double dpmpar ( int i )` |
-| [`math\fit\enorm`](../../third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h#L319) | `double enorm ( int n , const double * x )` |
-| [`math\fit\fdjac1`](../../third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h#L334) | `int fdjac1 ( cminpack_func_nn fcn_nn , void * p , int n , double * x , const double * fvec , double * fjac , int ldfjac , int ml , int mu , double epsfcn , double * wa1 , double * wa2 )` |
-| [`math\fit\fdjac2`](../../third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h#L325) | `int fdjac2 ( cminpack_func_mn fcn_mn , void * p , int m , int n , double * x , const double * fvec , double * fjac , int ldfjac , double epsfcn , double * wa )` |
-| [`math\fit\hybrd`](../../third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h#L223) | `int hybrd ( cminpack_func_nn fcn_nn , void * p , int n , double * x , double * fvec , double xtol , int maxfev , int ml , int mu , double epsfcn , double * diag , int mode , double factor , int nprint , int * nfev , double * fjac , int ldfjac , double * r , int lr , double * qtf , double * wa1 , double * wa2 , double * wa3 , double * wa4 )` |
-| [`math\fit\hybrd1`](../../third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h#L215) | `int hybrd1 ( cminpack_func_nn fcn_nn , void * p , int n , double * x , double * fvec , double tol , double * wa , int lwa )` |
-| [`math\fit\hybrj`](../../third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h#L241) | `int hybrj ( cminpack_funcder_nn fcnder_nn , void * p , int n , double * x , double * fvec , double * fjac , int ldfjac , double xtol , int maxfev , double * diag , int mode , double factor , int nprint , int * nfev , int * njev , double * r , int lr , double * qtf , double * wa1 , double * wa2 , double * wa3 , double * wa4 )` |
-| [`math\fit\hybrj1`](../../third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h#L233) | `int hybrj1 ( cminpack_funcder_nn fcnder_nn , void * p , int n , double * x , double * fvec , double * fjac , int ldfjac , double tol , double * wa , int lwa )` |
-| [`math\fit\lmder`](../../third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h#L282) | `int lmder ( cminpack_funcder_mn fcnder_mn , void * p , int m , int n , double * x , double * fvec , double * fjac , int ldfjac , double ftol , double xtol , double gtol , int maxfev , double * diag , int mode , double factor , int nprint , int * nfev , int * njev , int * ipvt , double * qtf , double * wa1 , double * wa2 , double * wa3 , double * wa4 )` |
-| [`math\fit\lmder1`](../../third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h#L273) | `int lmder1 ( cminpack_funcder_mn fcnder_mn , void * p , int m , int n , double * x , double * fvec , double * fjac , int ldfjac , double tol , int * ipvt , double * wa , int lwa )` |
-| [`math\fit\lmdif`](../../third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h#L261) | `int lmdif ( cminpack_func_mn fcn_mn , void * p , int m , int n , double * x , double * fvec , double ftol , double xtol , double gtol , int maxfev , double epsfcn , double * diag , int mode , double factor , int nprint , int * nfev , double * fjac , int ldfjac , int * ipvt , double * qtf , double * wa1 , double * wa2 , double * wa3 , double * wa4 )` |
-| [`math\fit\lmdif1`](../../third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h#L252) | `int lmdif1 ( cminpack_func_mn fcn_mn , void * p , int m , int n , double * x , double * fvec , double tol , int * iwa , double * wa , int lwa )` |
-| [`math\fit\lmpar`](../../third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h#L380) | `void lmpar ( int n , double * r , int ldr , const int * ipvt , const double * diag , const double * qtb , double delta , double * par , double * x , double * sdiag , double * wa1 , double * wa2 )` |
-| [`math\fit\lmstr`](../../third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h#L302) | `int lmstr ( cminpack_funcderstr_mn fcnderstr_mn , void * p , int m , int n , double * x , double * fvec , double * fjac , int ldfjac , double ftol , double xtol , double gtol , int maxfev , double * diag , int mode , double factor , int nprint , int * nfev , int * njev , int * ipvt , double * qtf , double * wa1 , double * wa2 , double * wa3 , double * wa4 )` |
-| [`math\fit\lmstr1`](../../third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h#L294) | `int lmstr1 ( cminpack_funcderstr_mn fcnderstr_mn , void * p , int m , int n , double * x , double * fvec , double * fjac , int ldfjac , double tol , int * ipvt , double * wa , int lwa )` |
-| [`math\fit\qform`](../../third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h#L371) | `void qform ( int m , int n , double * q , int ldq , double * wa )` |
-| [`math\fit\qrfac`](../../third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h#L363) | `void qrfac ( int m , int n , double * a , int lda , int pivot , int * ipvt , int lipvt , double * rdiag , double * acnorm , double * wa )` |
-| [`math\fit\qrsolv`](../../third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h#L367) | `void qrsolv ( int n , double * r , int ldr , const int * ipvt , const double * diag , const double * qtb , double * x , double * sdiag , double * wa )` |
-| [`math\fit\r1mpyq`](../../third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h#L377) | `void r1mpyq ( int m , int n , double * a , int lda , const double * v , const double * w )` |
-| [`math\fit\r1updt`](../../third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h#L374) | `void r1updt ( int m , int n , double * s , int ls , const double * u , double * v , double * w , int * sing )` |
-| [`math\fit\rwupdt`](../../third_party/lmx_c99_compact/vendor/cminpack/include/cminpack.h#L385) | `void rwupdt ( int n , double * r , int ldr , const double * w , double * b , double * alpha , double * cos , double * sin )` |
+[Example and result check](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lmx)
 
 [All operator groups](../operators.en.md)

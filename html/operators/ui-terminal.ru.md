@@ -4,137 +4,93 @@
 
 Группа: `ui\terminal`.
 
-## Библиотеки
+| Адаптеры LMX | Справка | Каталог операций |
+| --- | --- | --- |
+| [`systems_libvterm.lm3`](../../docs/core_catalog/bindings/systems_libvterm.lm3) | [Справка](../../docs/core_catalog/bindings/systems_libvterm.help.lmx) | [Каталог](../../docs/core_catalog/catalog/systems_libvterm.lmx) |
+| [`text_hash_extra_isocline.lm3`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3) | [Справка](../../docs/core_catalog/bindings/text_hash_extra_isocline.help.lmx) | [Каталог](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx) |
 
-- [libvterm](#library-systems-libvterm)
-- [isocline](#library-text-hash-extra-isocline)
+## Содержание
 
-<a id="library-systems-libvterm"></a>
-## libvterm
+- [Редактирование строки, подсказки и история](#purpose-completion)
+- [Цвета и атрибуты](#purpose-styles)
+- [Текст и символы](#purpose-text)
+- [Экран и вывод](#purpose-screen)
+- [Ввод и события](#purpose-input)
+- [Курсор и перемещение](#purpose-cursor)
+- [Сеанс терминала и размеры](#purpose-session)
 
-Parser виртуального терминала обрабатывает байтовые последовательности без реального окна терминала.
+<a id="purpose-completion"></a>
+## Редактирование строки, подсказки и история
 
-[Справка библиотеки](../../docs/core_catalog/bindings/systems_libvterm.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/systems_libvterm.lm3) · [Каталог операций](../../docs/core_catalog/catalog/systems_libvterm.lmx)
+- [`ui\terminal\ic_add_completion`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L45)
+- [`ui\terminal\ic_add_completion_ex`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L46)
+- [`ui\terminal\ic_add_completion_prim`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L47)
+- [`ui\terminal\ic_add_completions`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L48)
+- [`ui\terminal\ic_complete_filename`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L59)
+- [`ui\terminal\ic_complete_qword`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L60)
+- [`ui\terminal\ic_complete_qword_ex`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L61)
+- [`ui\terminal\ic_complete_word`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L62)
+- [`ui\terminal\ic_completion_arg`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L64)
+- [`ui\terminal\ic_completion_input`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L65)
+- [`ui\terminal\ic_enable_history_duplicates`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L74)
+- [`ui\terminal\ic_history_add`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L87)
+- [`ui\terminal\ic_history_clear`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L88)
+- [`ui\terminal\ic_history_remove_last`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L89)
+- [`ui\terminal\ic_match_any_token`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L96)
+- [`ui\terminal\ic_readline`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L103) — Прочитать пользовательский ввод с расширенными возможностями редактирования.
+- [`ui\terminal\ic_readline_ex`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L104)
+- [`ui\terminal\ic_set_hint_delay`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L108)
+- [`ui\terminal\ic_set_history`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L109)
 
-### Пример
+<a id="purpose-styles"></a>
+## Цвета и атрибуты
 
-Передача трёх ASCII-байтов ABC новому виртуальному терминалу 2 × 4 и проверка обработки всех трёх байтов.
+- [`ui\terminal\ic_enable_color`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L70)
+- [`ui\terminal\ic_style_close`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L117)
+- [`ui\terminal\ic_style_def`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L118) — Определить или переопределить стиль.
+- [`ui\terminal\ic_style_open`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L119)
+- [`ui\terminal\ic_term_color_ansi`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L121)
+- [`ui\terminal\ic_term_color_rgb`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L122)
+- [`ui\terminal\ic_term_get_color_bits`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L125)
+- [`ui\terminal\ic_term_style`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L130)
+- [`ui\terminal\vterm_color_indexed`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L90) — Создать `VTermColor` для цвета с заданным индексом палитры.
+- [`ui\terminal\vterm_color_is_equal`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L91)
+- [`ui\terminal\vterm_color_rgb`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L92) — Создать `VTermColor` для заданных компонентов RGB.
+- [`ui\terminal\vterm_get_attr_type`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L95)
+- [`ui\terminal\vterm_screen_convert_color_to_rgb`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L121) — Преобразовать цвет как `vterm_state_convert_color_to_rgb()`, передав `screen` вместо `state`.
+- [`ui\terminal\vterm_screen_get_attrs_extent`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L125)
+- [`ui\terminal\vterm_screen_set_default_colors`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L135) — Установить цвета по умолчанию как `vterm_state_set_default_colors()` и сбросить цвета в экранных буферах.
+- [`ui\terminal\vterm_state_convert_color_to_rgb`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L141) — Привести цвет `col` к представлению RGB.
+- [`ui\terminal\vterm_state_get_default_colors`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L146)
+- [`ui\terminal\vterm_state_get_palette_color`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L148)
+- [`ui\terminal\vterm_state_get_penattr`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L149)
+- [`ui\terminal\vterm_state_set_default_colors`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L155)
+- [`ui\terminal\vterm_state_set_palette_color`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L156)
 
-```lmx
-Examples:
-    usage:
-        @BridgeData\CallRequest: request
-        required: request
-        return: @BridgeData\CallResult
-        run:
-            throws: BridgeLowerError
-            @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_systems_libvterm\capi_1c04d5e5b12cc7e6(request := activeRequest)
-```
+<a id="purpose-text"></a>
+## Текст и символы
 
-Подготовленный request содержит следующие нативные аргументы:
+- [`ui\terminal\ic_char_is_digit`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L50)
+- [`ui\terminal\ic_char_is_filename_letter`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L51)
+- [`ui\terminal\ic_char_is_hexdigit`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L52)
+- [`ui\terminal\ic_char_is_idletter`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L53)
+- [`ui\terminal\ic_char_is_letter`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L54)
+- [`ui\terminal\ic_char_is_nonseparator`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L55)
+- [`ui\terminal\ic_char_is_nonwhite`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L56)
+- [`ui\terminal\ic_char_is_separator`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L57)
+- [`ui\terminal\ic_char_is_white`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L58)
+- [`ui\terminal\ic_is_token`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L92)
+- [`ui\terminal\ic_match_token`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L97)
+- [`ui\terminal\ic_next_char`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L98)
+- [`ui\terminal\ic_prev_char`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L99)
+- [`ui\terminal\vterm_get_utf8`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L98)
+- [`ui\terminal\vterm_keyboard_unichar`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L103)
+- [`ui\terminal\vterm_screen_get_chars`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L128)
+- [`ui\terminal\vterm_screen_get_text`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L129)
+- [`ui\terminal\vterm_set_utf8`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L140)
 
-| Аргумент | Значение и смысл |
-| --- | --- |
-| `arg_vt` | A valid VTerm created with two rows and four columns, with its state obtained and hard-reset so the cursor begins at row zero, column zero. |
-| `arg_bytes` | A readable buffer containing the bytes A, B, C. |
-| `arg_len` | `3` — Input byte count. |
-
-Условия примера:
-
-- Any installed parser/state callbacks complete synchronously and consume their supplied text; this fixture can use the library's normal state layer.
-- The fixture owns the VTerm and frees it with vterm\_free. The input buffer is borrowed only during the call.
-
-В проверке примера ожидается: `3`.
-
-[Пример, проверка результата и источники](../../docs/core_catalog/bindings/systems_libvterm.help.lmx)
-
-### Операции
-
-В первом столбце указан путь из каталога; сигнатура описывает интерфейс C.
-
-| Операция | Краткая справка и сигнатура C |
-| --- | --- |
-| [`ui\terminal\vterm_build`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L338) | `VTerm * vterm_build ( const struct VTermBuilder * builder )` |
-| [`ui\terminal\vterm_check_version`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L323) | `void vterm_check_version ( int major , int minor )` |
-| [`ui\terminal\vterm_color_indexed`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L199) | Construct a new VTermColor instance representing an indexed color with the given index. `static inline void vterm_color_indexed ( VTermColor * col , uint8_t idx )` |
-| [`ui\terminal\vterm_color_is_equal`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L208) | `int vterm_color_is_equal ( const VTermColor * a , const VTermColor * b )` |
-| [`ui\terminal\vterm_color_rgb`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L186) | Constructs a new VTermColor instance representing the given RGB values. `static inline void vterm_color_rgb ( VTermColor * col , uint8_t red , uint8_t green , uint8_t blue )` |
-| [`ui\terminal\vterm_copy_cells`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L628) | `void vterm_copy_cells ( VTermRect dest , VTermRect src , void ( * copycell ) ( VTermPos dest , VTermPos src , void * user ) , void * user )` |
-| [`ui\terminal\vterm_free`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L345) | `void vterm_free ( VTerm * vt )` |
-| [`ui\terminal\vterm_get_attr_type`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L618) | `VTermValueType vterm_get_attr_type ( VTermAttr attr )` |
-| [`ui\terminal\vterm_get_prop_type`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L619) | `VTermValueType vterm_get_prop_type ( VTermProp prop )` |
-| [`ui\terminal\vterm_get_size`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L347) | `void vterm_get_size ( const VTerm * vt , int * rowsp , int * colsp )` |
-| [`ui\terminal\vterm_get_utf8`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L350) | `int vterm_get_utf8 ( const VTerm * vt )` |
-| [`ui\terminal\vterm_input_write`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L353) | `size_t vterm_input_write ( VTerm * vt , const char * bytes , size_t len )` |
-| [`ui\terminal\vterm_keyboard_end_paste`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L372) | `void vterm_keyboard_end_paste ( VTerm * vt )` |
-| [`ui\terminal\vterm_keyboard_key`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L369) | `void vterm_keyboard_key ( VTerm * vt , VTermKey key , VTermModifier mod )` |
-| [`ui\terminal\vterm_keyboard_start_paste`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L371) | `void vterm_keyboard_start_paste ( VTerm * vt )` |
-| [`ui\terminal\vterm_keyboard_unichar`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L368) | `void vterm_keyboard_unichar ( VTerm * vt , uint32_t c , VTermModifier mod )` |
-| [`ui\terminal\vterm_mouse_button`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L375) | `void vterm_mouse_button ( VTerm * vt , int button , bool pressed , VTermModifier mod )` |
-| [`ui\terminal\vterm_mouse_move`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L374) | `void vterm_mouse_move ( VTerm * vt , int row , int col , VTermModifier mod )` |
-| [`ui\terminal\vterm_new`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L341) | `VTerm * vterm_new ( int rows , int cols )` |
-| [`ui\terminal\vterm_new_with_allocator`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L343) | `VTerm * vterm_new_with_allocator ( int rows , int cols , VTermAllocatorFunctions * funcs , void * allocdata )` |
-| [`ui\terminal\vterm_obtain_screen`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L546) | `VTermScreen * vterm_obtain_screen ( VTerm * vt )` |
-| [`ui\terminal\vterm_obtain_state`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L457) | `VTermState * vterm_obtain_state ( VTerm * vt )` |
-| [`ui\terminal\vterm_output_get_buffer_current`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L362) | `size_t vterm_output_get_buffer_current ( const VTerm * vt )` |
-| [`ui\terminal\vterm_output_get_buffer_remaining`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L363) | `size_t vterm_output_get_buffer_remaining ( const VTerm * vt )` |
-| [`ui\terminal\vterm_output_get_buffer_size`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L361) | `size_t vterm_output_get_buffer_size ( const VTerm * vt )` |
-| [`ui\terminal\vterm_output_read`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L366) | `size_t vterm_output_read ( VTerm * vt , char * buffer , size_t len )` |
-| [`ui\terminal\vterm_output_set_callback`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L357) | `void vterm_output_set_callback ( VTerm * vt , VTermOutputCallback * func , void * user )` |
-| [`ui\terminal\vterm_parser_get_cbdata`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L416) | `void * vterm_parser_get_cbdata ( VTerm * vt )` |
-| [`ui\terminal\vterm_parser_set_callbacks`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L415) | `void vterm_parser_set_callbacks ( VTerm * vt , const VTermParserCallbacks * callbacks , void * user )` |
-| [`ui\terminal\vterm_parser_set_emit_nul`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L421) | `void vterm_parser_set_emit_nul ( VTerm * vt , bool emit )` |
-| [`ui\terminal\vterm_pos_cmp`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L38) | `static inline int vterm_pos_cmp ( VTermPos a , VTermPos b )` |
-| [`ui\terminal\vterm_rect_contains`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L51) | `static inline int vterm_rect_contains ( VTermRect r , VTermPos p )` |
-| [`ui\terminal\vterm_rect_move`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L58) | `static inline void vterm_rect_move ( VTermRect * rect , int row_delta , int col_delta )` |
-| [`ui\terminal\vterm_screen_convert_color_to_rgb`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L606) | Same as vterm\_state\_convert\_color\_to\_rgb(), but takes a \`screen\` instead of a \`state\` instance. `void vterm_screen_convert_color_to_rgb ( const VTermScreen * screen , VTermColor * col )` |
-| [`ui\terminal\vterm_screen_enable_altscreen`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L559) | `void vterm_screen_enable_altscreen ( VTermScreen * screen , int altscreen )` |
-| [`ui\terminal\vterm_screen_enable_reflow`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L554) | `void vterm_screen_enable_reflow ( VTermScreen * screen , bool reflow )` |
-| [`ui\terminal\vterm_screen_flush_damage`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L570) | `void vterm_screen_flush_damage ( VTermScreen * screen )` |
-| [`ui\terminal\vterm_screen_get_attrs_extent`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L596) | `int vterm_screen_get_attrs_extent ( const VTermScreen * screen , VTermRect * extent , VTermPos pos , VTermAttrMask attrs )` |
-| [`ui\terminal\vterm_screen_get_cbdata`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L549) | `void * vterm_screen_get_cbdata ( VTermScreen * screen )` |
-| [`ui\terminal\vterm_screen_get_cell`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L598) | `int vterm_screen_get_cell ( const VTermScreen * screen , VTermPos pos , VTermScreenCell * cell )` |
-| [`ui\terminal\vterm_screen_get_chars`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L576) | `size_t vterm_screen_get_chars ( const VTermScreen * screen , uint32_t * chars , size_t len , const VTermRect rect )` |
-| [`ui\terminal\vterm_screen_get_text`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L577) | `size_t vterm_screen_get_text ( const VTermScreen * screen , char * str , size_t len , const VTermRect rect )` |
-| [`ui\terminal\vterm_screen_get_unrecognised_fbdata`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L552) | `void * vterm_screen_get_unrecognised_fbdata ( VTermScreen * screen )` |
-| [`ui\terminal\vterm_screen_is_eol`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L600) | `int vterm_screen_is_eol ( const VTermScreen * screen , VTermPos pos )` |
-| [`ui\terminal\vterm_screen_reset`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L573) | `void vterm_screen_reset ( VTermScreen * screen , int hard )` |
-| [`ui\terminal\vterm_screen_set_callbacks`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L548) | `void vterm_screen_set_callbacks ( VTermScreen * screen , const VTermScreenCallbacks * callbacks , void * user )` |
-| [`ui\terminal\vterm_screen_set_damage_merge`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L571) | `void vterm_screen_set_damage_merge ( VTermScreen * screen , VTermDamageSize size )` |
-| [`ui\terminal\vterm_screen_set_default_colors`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L612) | Similar to vterm\_state\_set\_default\_colors(), but also resets colours in the screen buffer(s) `void vterm_screen_set_default_colors ( VTermScreen * screen , const VTermColor * default_fg , const VTermColor * default_bg )` |
-| [`ui\terminal\vterm_screen_set_unrecognised_fallbacks`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L551) | `void vterm_screen_set_unrecognised_fallbacks ( VTermScreen * screen , const VTermStateFallbacks * fallbacks , void * user )` |
-| [`ui\terminal\vterm_scroll_rect`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L621) | `void vterm_scroll_rect ( VTermRect rect , int downward , int rightward , int ( * moverect ) ( VTermRect src , VTermRect dest , void * user ) , int ( * eraserect ) ( VTermRect rect , int selective , void * user ) , void * user )` |
-| [`ui\terminal\vterm_set_size`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L348) | `void vterm_set_size ( VTerm * vt , int rows , int cols )` |
-| [`ui\terminal\vterm_set_utf8`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L351) | `void vterm_set_utf8 ( VTerm * vt , int is_utf8 )` |
-| [`ui\terminal\vterm_state_convert_color_to_rgb`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L488) | Makes sure that the given color \`col\` is indeed an RGB colour. `void vterm_state_convert_color_to_rgb ( const VTermState * state , VTermColor * col )` |
-| [`ui\terminal\vterm_state_focus_in`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L474) | `void vterm_state_focus_in ( VTermState * state )` |
-| [`ui\terminal\vterm_state_focus_out`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L475) | `void vterm_state_focus_out ( VTermState * state )` |
-| [`ui\terminal\vterm_state_get_cbdata`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L460) | `void * vterm_state_get_cbdata ( VTermState * state )` |
-| [`ui\terminal\vterm_state_get_cursorpos`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L466) | `void vterm_state_get_cursorpos ( const VTermState * state , VTermPos * cursorpos )` |
-| [`ui\terminal\vterm_state_get_default_colors`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L467) | `void vterm_state_get_default_colors ( const VTermState * state , VTermColor * default_fg , VTermColor * default_bg )` |
-| [`ui\terminal\vterm_state_get_lineinfo`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L476) | `const VTermLineInfo * vterm_state_get_lineinfo ( const VTermState * state , int row )` |
-| [`ui\terminal\vterm_state_get_palette_color`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L468) | `void vterm_state_get_palette_color ( const VTermState * state , int index , VTermColor * col )` |
-| [`ui\terminal\vterm_state_get_penattr`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L472) | `int vterm_state_get_penattr ( const VTermState * state , VTermAttr attr , VTermValue * val )` |
-| [`ui\terminal\vterm_state_get_unrecognised_fbdata`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L463) | `void * vterm_state_get_unrecognised_fbdata ( VTermState * state )` |
-| [`ui\terminal\vterm_state_reset`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L465) | `void vterm_state_reset ( VTermState * state , int hard )` |
-| [`ui\terminal\vterm_state_send_selection`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L493) | `void vterm_state_send_selection ( VTermState * state , VTermSelectionMask mask , VTermStringFragment frag )` |
-| [`ui\terminal\vterm_state_set_bold_highbright`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L471) | `void vterm_state_set_bold_highbright ( VTermState * state , int bold_is_highbright )` |
-| [`ui\terminal\vterm_state_set_callbacks`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L459) | `void vterm_state_set_callbacks ( VTermState * state , const VTermStateCallbacks * callbacks , void * user )` |
-| [`ui\terminal\vterm_state_set_default_colors`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L469) | `void vterm_state_set_default_colors ( VTermState * state , const VTermColor * default_fg , const VTermColor * default_bg )` |
-| [`ui\terminal\vterm_state_set_palette_color`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L470) | `void vterm_state_set_palette_color ( VTermState * state , int index , const VTermColor * col )` |
-| [`ui\terminal\vterm_state_set_selection_callbacks`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L490) | `void vterm_state_set_selection_callbacks ( VTermState * state , const VTermSelectionCallbacks * callbacks , void * user , char * buffer , size_t buflen )` |
-| [`ui\terminal\vterm_state_set_termprop`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L473) | `int vterm_state_set_termprop ( VTermState * state , VTermProp prop , VTermValue * val )` |
-| [`ui\terminal\vterm_state_set_unrecognised_fallbacks`](../../third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L462) | `void vterm_state_set_unrecognised_fallbacks ( VTermState * state , const VTermStateFallbacks * fallbacks , void * user )` |
-
-<a id="library-text-hash-extra-isocline"></a>
-## isocline
-
-Интерактивное редактирование строк и компактные предикаты символов для дополнения и синтаксической классификации.
-
-[Справка библиотеки](../../docs/core_catalog/bindings/text_hash_extra_isocline.help.lmx) · [Адаптеры LMX](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3) · [Каталог операций](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx)
-
-### Пример
+<a id="example-capi_431c8368cb0a34c1"></a>
+### Пример: `ui\terminal\ic_char_is_digit`
 
 Распознавание однобайтового символа 7 как ASCII-цифры.
 
@@ -154,108 +110,164 @@ Examples:
 
 | Аргумент | Значение и смысл |
 | --- | --- |
-| `arg_s` | A readable one-byte character span beginning with ASCII 7. |
-| `arg_len` | `1` — Byte length of the character span. |
+| `arg_s` | Доступный для чтения односимвольный байтовый диапазон, начинающийся ASCII-символом `7`. |
+| `arg_len` | `1` — Длина символьного диапазона в байтах. |
 
 Условия примера:
 
-- The predicate expects exactly one byte for its ASCII digit class; it is not a general Unicode numeric-category query.
-- The input is borrowed only for this call. No terminal initialization or line-read operation is needed.
+- Предикат ожидает ровно один байт для класса ASCII-цифр; это не общий запрос числовой категории Unicode.
+- Вход заимствуется только на этот вызов. Инициализация терминала и чтение строки не требуются.
 
 В проверке примера ожидается: `1`.
 
-[Пример, проверка результата и источники](../../docs/core_catalog/bindings/text_hash_extra_isocline.help.lmx)
+[Пример и проверка результата](../../docs/core_catalog/bindings/text_hash_extra_isocline.help.lmx)
 
-### Операции
+<a id="purpose-screen"></a>
+## Экран и вывод
 
-В первом столбце указан путь из каталога; сигнатура описывает интерфейс C.
+- [`ui\terminal\ic_print`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L100)
+- [`ui\terminal\ic_printf`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L101)
+- [`ui\terminal\ic_println`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L102)
+- [`ui\terminal\ic_term_flush`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L124)
+- [`ui\terminal\ic_term_vwritef`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L132)
+- [`ui\terminal\ic_term_write`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L133)
+- [`ui\terminal\ic_term_writef`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L134)
+- [`ui\terminal\ic_term_writeln`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L135)
+- [`ui\terminal\ic_vprintf`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L136)
+- [`ui\terminal\vterm_copy_cells`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L93)
+- [`ui\terminal\vterm_input_write`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L99)
+- [`ui\terminal\vterm_output_get_buffer_current`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L110)
+- [`ui\terminal\vterm_output_get_buffer_remaining`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L111)
+- [`ui\terminal\vterm_output_get_buffer_size`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L112)
+- [`ui\terminal\vterm_output_read`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L113)
+- [`ui\terminal\vterm_output_set_callback`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L114)
+- [`ui\terminal\vterm_screen_flush_damage`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L124)
+- [`ui\terminal\vterm_screen_get_cell`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L127)
 
-| Операция | Краткая справка и сигнатура C |
+<a id="example-capi_1c04d5e5b12cc7e6"></a>
+### Пример: `ui\terminal\vterm_input_write`
+
+Передача трёх ASCII-байтов ABC новому виртуальному терминалу 2 × 4 и проверка обработки всех трёх байтов.
+
+```lmx
+Examples:
+    usage:
+        @BridgeData\CallRequest: request
+        required: request
+        return: @BridgeData\CallResult
+        run:
+            throws: BridgeLowerError
+            @BridgeData\CallRequest: activeRequest request
+            return: C99Calls_systems_libvterm\capi_1c04d5e5b12cc7e6(request := activeRequest)
+```
+
+Подготовленный request содержит следующие нативные аргументы:
+
+| Аргумент | Значение и смысл |
 | --- | --- |
-| [`ui\terminal\ic_add_completion`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L180) | `bool ic_add_completion ( ic_completion_env_t * cenv , const char * completion )` |
-| [`ui\terminal\ic_add_completion_ex`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L189) | `bool ic_add_completion_ex ( ic_completion_env_t * cenv , const char * completion , const char * display , const char * help )` |
-| [`ui\terminal\ic_add_completion_prim`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L436) | `bool ic_add_completion_prim ( ic_completion_env_t * cenv , const char * completion , const char * display , const char * help , long delete_before , long delete_after )` |
-| [`ui\terminal\ic_add_completions`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L197) | `bool ic_add_completions ( ic_completion_env_t * cenv , const char * prefix , const char * * completions )` |
-| [`ui\terminal\ic_async_stop`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L595) | `bool ic_async_stop ( void )` |
-| [`ui\terminal\ic_char_is_digit`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L480) | `bool ic_char_is_digit ( const char * s , long len )` |
-| [`ui\terminal\ic_char_is_filename_letter`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L489) | `bool ic_char_is_filename_letter ( const char * s , long len )` |
-| [`ui\terminal\ic_char_is_hexdigit`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L483) | `bool ic_char_is_hexdigit ( const char * s , long len )` |
-| [`ui\terminal\ic_char_is_idletter`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L486) | `bool ic_char_is_idletter ( const char * s , long len )` |
-| [`ui\terminal\ic_char_is_letter`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L477) | `bool ic_char_is_letter ( const char * s , long len )` |
-| [`ui\terminal\ic_char_is_nonseparator`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L474) | `bool ic_char_is_nonseparator ( const char * s , long len )` |
-| [`ui\terminal\ic_char_is_nonwhite`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L466) | `bool ic_char_is_nonwhite ( const char * s , long len )` |
-| [`ui\terminal\ic_char_is_separator`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L471) | `bool ic_char_is_separator ( const char * s , long len )` |
-| [`ui\terminal\ic_char_is_white`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L463) | `bool ic_char_is_white ( const char * s , long len )` |
-| [`ui\terminal\ic_complete_filename`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L213) | `void ic_complete_filename ( ic_completion_env_t * cenv , const char * prefix , char dir_separator , const char * roots , const char * extensions )` |
-| [`ui\terminal\ic_complete_qword`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L251) | `void ic_complete_qword ( ic_completion_env_t * cenv , const char * prefix , ic_completer_fun_t * fun , ic_is_char_class_fun_t * is_word_char )` |
-| [`ui\terminal\ic_complete_qword_ex`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L262) | `void ic_complete_qword_ex ( ic_completion_env_t * cenv , const char * prefix , ic_completer_fun_t fun , ic_is_char_class_fun_t * is_word_char , char escape_char , const char * quote_chars )` |
-| [`ui\terminal\ic_complete_word`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L231) | `void ic_complete_word ( ic_completion_env_t * cenv , const char * prefix , ic_completer_fun_t * fun , ic_is_char_class_fun_t * is_word_char )` |
-| [`ui\terminal\ic_completion_arg`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L418) | `void * ic_completion_arg ( const ic_completion_env_t * cenv )` |
-| [`ui\terminal\ic_completion_input`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L415) | `const char * ic_completion_input ( ic_completion_env_t * cenv , long * cursor )` |
-| [`ui\terminal\ic_enable_auto_tab`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L353) | `bool ic_enable_auto_tab ( bool enable )` |
-| [`ui\terminal\ic_enable_beep`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L340) | `bool ic_enable_beep ( bool enable )` |
-| [`ui\terminal\ic_enable_brace_insertion`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L396) | `bool ic_enable_brace_insertion ( bool enable )` |
-| [`ui\terminal\ic_enable_brace_matching`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L389) | `bool ic_enable_brace_matching ( bool enable )` |
-| [`ui\terminal\ic_enable_color`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L344) | `bool ic_enable_color ( bool enable )` |
-| [`ui\terminal\ic_enable_completion_preview`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L357) | `bool ic_enable_completion_preview ( bool enable )` |
-| [`ui\terminal\ic_enable_highlight`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L380) | `bool ic_enable_highlight ( bool enable )` |
-| [`ui\terminal\ic_enable_hint`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L372) | `bool ic_enable_hint ( bool enable )` |
-| [`ui\terminal\ic_enable_history_duplicates`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L348) | `bool ic_enable_history_duplicates ( bool enable )` |
-| [`ui\terminal\ic_enable_inline_help`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L367) | `bool ic_enable_inline_help ( bool enable )` |
-| [`ui\terminal\ic_enable_multiline`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L335) | `bool ic_enable_multiline ( bool enable )` |
-| [`ui\terminal\ic_enable_multiline_indent`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L362) | `bool ic_enable_multiline_indent ( bool enable )` |
-| [`ui\terminal\ic_free`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L613) | `void ic_free ( void * p )` |
-| [`ui\terminal\ic_get_continuation_prompt_marker`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L331) | `const char * ic_get_continuation_prompt_marker ( void )` |
-| [`ui\terminal\ic_get_prompt_marker`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L328) | `const char * ic_get_prompt_marker ( void )` |
-| [`ui\terminal\ic_has_completions`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L421) | `bool ic_has_completions ( const ic_completion_env_t * cenv )` |
-| [`ui\terminal\ic_highlight`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L284) | `void ic_highlight ( ic_highlight_env_t * henv , long pos , long count , const char * style )` |
-| [`ui\terminal\ic_highlight_formatted`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L294) | `void ic_highlight_formatted ( ic_highlight_env_t * henv , const char * input , const char * formatted )` |
-| [`ui\terminal\ic_history_add`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L141) | `void ic_history_add ( const char * entry )` |
-| [`ui\terminal\ic_history_clear`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L138) | `void ic_history_clear ( void )` |
-| [`ui\terminal\ic_history_remove_last`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L135) | `void ic_history_remove_last ( void )` |
-| [`ui\terminal\ic_init_custom_alloc`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L610) | `void ic_init_custom_alloc ( ic_malloc_fun_t * _malloc , ic_realloc_fun_t * _realloc , ic_free_fun_t * _free )` |
-| [`ui\terminal\ic_is_token`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L493) | `long ic_is_token ( const char * s , long pos , ic_is_char_class_fun_t * is_token_char )` |
-| [`ui\terminal\ic_istarts_with`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L459) | `bool ic_istarts_with ( const char * s , const char * prefix )` |
-| [`ui\terminal\ic_malloc`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L616) | `void * ic_malloc ( size_t sz )` |
-| [`ui\terminal\ic_match_any_token`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L506) | `long ic_match_any_token ( const char * s , long pos , ic_is_char_class_fun_t * is_token_char , const char * * tokens )` |
-| [`ui\terminal\ic_match_token`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L499) | `long ic_match_token ( const char * s , long pos , ic_is_char_class_fun_t * is_token_char , const char * token )` |
-| [`ui\terminal\ic_next_char`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L453) | `long ic_next_char ( const char * s , long pos )` |
-| [`ui\terminal\ic_prev_char`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L449) | `long ic_prev_char ( const char * s , long pos )` |
-| [`ui\terminal\ic_print`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L92) | `void ic_print ( const char * s )` |
-| [`ui\terminal\ic_printf`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L100) | `void ic_printf ( const char * fmt , ... )` |
-| [`ui\terminal\ic_println`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L96) | `void ic_println ( const char * s )` |
-| [`ui\terminal\ic_readline`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L64) | Read input from the user using rich editing abilities. `char * ic_readline ( const char * prompt_text )` |
-| [`ui\terminal\ic_readline_ex`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L309) | `char * ic_readline_ex ( const char * prompt_text , ic_completer_fun_t * completer , void * completer_arg , ic_highlight_fun_t * highlighter , void * highlighter_arg )` |
-| [`ui\terminal\ic_set_default_completer`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L172) | Set the default completion handler. `void ic_set_default_completer ( ic_completer_fun_t * completer , void * arg )` |
-| [`ui\terminal\ic_set_default_highlighter`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L281) | `void ic_set_default_highlighter ( ic_highlight_fun_t * highlighter , void * arg )` |
-| [`ui\terminal\ic_set_hint_delay`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L375) | `long ic_set_hint_delay ( long delay_ms )` |
-| [`ui\terminal\ic_set_history`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L131) | `void ic_set_history ( const char * fname , long max_entries )` |
-| [`ui\terminal\ic_set_insertion_braces`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L400) | `void ic_set_insertion_braces ( const char * brace_pairs )` |
-| [`ui\terminal\ic_set_matching_braces`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L393) | `void ic_set_matching_braces ( const char * brace_pairs )` |
-| [`ui\terminal\ic_set_prompt_marker`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L325) | `void ic_set_prompt_marker ( const char * prompt_marker , const char * continuation_prompt_marker )` |
-| [`ui\terminal\ic_set_tty_esc_delay`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L386) | `void ic_set_tty_esc_delay ( long initial_delay_ms , long followup_delay_ms )` |
-| [`ui\terminal\ic_starts_with`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L456) | `bool ic_starts_with ( const char * s , const char * prefix )` |
-| [`ui\terminal\ic_stop_completing`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L424) | `bool ic_stop_completing ( const ic_completion_env_t * cenv )` |
-| [`ui\terminal\ic_strdup`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L619) | `const char * ic_strdup ( const char * s )` |
-| [`ui\terminal\ic_style_close`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L117) | `void ic_style_close ( void )` |
-| [`ui\terminal\ic_style_def`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L111) | Define or redefine a style. `void ic_style_def ( const char * style_name , const char * fmt )` |
-| [`ui\terminal\ic_style_open`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L114) | `void ic_style_open ( const char * fmt )` |
-| [`ui\terminal\ic_term_bold`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L549) | `void ic_term_bold ( bool enable )` |
-| [`ui\terminal\ic_term_color_ansi`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L562) | `void ic_term_color_ansi ( bool foreground , int color )` |
-| [`ui\terminal\ic_term_color_rgb`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L566) | `void ic_term_color_rgb ( bool foreground , uint32_t color )` |
-| [`ui\terminal\ic_term_done`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L525) | `void ic_term_done ( void )` |
-| [`ui\terminal\ic_term_flush`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L529) | `void ic_term_flush ( void )` |
-| [`ui\terminal\ic_term_get_color_bits`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L580) | `int ic_term_get_color_bits ( void )` |
-| [`ui\terminal\ic_term_init`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L522) | `void ic_term_init ( void )` |
-| [`ui\terminal\ic_term_italic`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L555) | `void ic_term_italic ( bool enable )` |
-| [`ui\terminal\ic_term_reset`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L569) | `void ic_term_reset ( void )` |
-| [`ui\terminal\ic_term_reverse`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L558) | `void ic_term_reverse ( bool enable )` |
-| [`ui\terminal\ic_term_style`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L546) | `void ic_term_style ( const char * style )` |
-| [`ui\terminal\ic_term_underline`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L552) | `void ic_term_underline ( bool enable )` |
-| [`ui\terminal\ic_term_vwritef`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L543) | `void ic_term_vwritef ( const char * fmt , va_list args )` |
-| [`ui\terminal\ic_term_write`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L532) | `void ic_term_write ( const char * s )` |
-| [`ui\terminal\ic_term_writef`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L540) | `void ic_term_writef ( const char * fmt , ... )` |
-| [`ui\terminal\ic_term_writeln`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L536) | `void ic_term_writeln ( const char * s )` |
-| [`ui\terminal\ic_vprintf`](../../third_party/lmx_c99_compact/vendor/isocline/include/isocline.h#L104) | `void ic_vprintf ( const char * fmt , va_list args )` |
+| `arg_vt` | Корректный `VTerm` с двумя строками и четырьмя столбцами. Его состояние получено и полностью сброшено, поэтому курсор начинается в строке 0, столбце 0. |
+| `arg_bytes` | Доступный для чтения буфер с байтами `A`, `B`, `C`. |
+| `arg_len` | `3` — Число входных байтов. |
+
+Условия примера:
+
+- Все установленные callback парсера и состояния завершаются синхронно и потребляют переданный текст. Пример может использовать обычный слой состояния библиотеки.
+- Пример владеет `VTerm` и освобождает его через `vterm_free`. Входной буфер заимствуется только на время вызова.
+
+В проверке примера ожидается: `3`.
+
+[Пример и проверка результата](../../docs/core_catalog/bindings/systems_libvterm.help.lmx)
+
+<a id="purpose-input"></a>
+## Ввод и события
+
+- [`ui\terminal\vterm_keyboard_end_paste`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L100)
+- [`ui\terminal\vterm_keyboard_key`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L101)
+- [`ui\terminal\vterm_keyboard_start_paste`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L102)
+- [`ui\terminal\vterm_mouse_button`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L104)
+- [`ui\terminal\vterm_mouse_move`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L105)
+
+<a id="purpose-cursor"></a>
+## Курсор и перемещение
+
+- [`ui\terminal\vterm_rect_move`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L120)
+- [`ui\terminal\vterm_scroll_rect`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L138)
+- [`ui\terminal\vterm_state_get_cursorpos`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L145)
+
+<a id="purpose-session"></a>
+## Сеанс терминала и размеры
+
+- [`ui\terminal\ic_async_stop`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L49)
+- [`ui\terminal\ic_enable_auto_tab`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L66)
+- [`ui\terminal\ic_enable_beep`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L67)
+- [`ui\terminal\ic_enable_brace_insertion`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L68)
+- [`ui\terminal\ic_enable_brace_matching`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L69)
+- [`ui\terminal\ic_enable_completion_preview`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L71)
+- [`ui\terminal\ic_enable_highlight`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L72)
+- [`ui\terminal\ic_enable_hint`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L73)
+- [`ui\terminal\ic_enable_inline_help`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L75)
+- [`ui\terminal\ic_enable_multiline`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L76)
+- [`ui\terminal\ic_enable_multiline_indent`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L77)
+- [`ui\terminal\ic_free`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L78)
+- [`ui\terminal\ic_get_continuation_prompt_marker`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L80)
+- [`ui\terminal\ic_get_prompt_marker`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L81)
+- [`ui\terminal\ic_has_completions`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L82)
+- [`ui\terminal\ic_highlight`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L83)
+- [`ui\terminal\ic_highlight_formatted`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L85)
+- [`ui\terminal\ic_init_custom_alloc`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L90)
+- [`ui\terminal\ic_istarts_with`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L93)
+- [`ui\terminal\ic_malloc`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L94)
+- [`ui\terminal\ic_set_default_completer`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L106) — Установить обработчик дополнения ввода по умолчанию.
+- [`ui\terminal\ic_set_default_highlighter`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L107)
+- [`ui\terminal\ic_set_insertion_braces`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L110)
+- [`ui\terminal\ic_set_matching_braces`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L111)
+- [`ui\terminal\ic_set_prompt_marker`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L112)
+- [`ui\terminal\ic_set_tty_esc_delay`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L113)
+- [`ui\terminal\ic_starts_with`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L114)
+- [`ui\terminal\ic_stop_completing`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L115)
+- [`ui\terminal\ic_strdup`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L116)
+- [`ui\terminal\ic_term_bold`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L120)
+- [`ui\terminal\ic_term_done`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L123)
+- [`ui\terminal\ic_term_init`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L126)
+- [`ui\terminal\ic_term_italic`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L127)
+- [`ui\terminal\ic_term_reset`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L128)
+- [`ui\terminal\ic_term_reverse`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L129)
+- [`ui\terminal\ic_term_underline`](../../docs/core_catalog/catalog/text_hash_extra_isocline.lmx#L131)
+- [`ui\terminal\vterm_build`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L88)
+- [`ui\terminal\vterm_check_version`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L89)
+- [`ui\terminal\vterm_free`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L94)
+- [`ui\terminal\vterm_get_prop_type`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L96)
+- [`ui\terminal\vterm_get_size`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L97)
+- [`ui\terminal\vterm_new`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L106)
+- [`ui\terminal\vterm_new_with_allocator`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L107)
+- [`ui\terminal\vterm_obtain_screen`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L108)
+- [`ui\terminal\vterm_obtain_state`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L109)
+- [`ui\terminal\vterm_parser_get_cbdata`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L115)
+- [`ui\terminal\vterm_parser_set_callbacks`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L116)
+- [`ui\terminal\vterm_parser_set_emit_nul`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L117)
+- [`ui\terminal\vterm_pos_cmp`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L118)
+- [`ui\terminal\vterm_rect_contains`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L119)
+- [`ui\terminal\vterm_screen_enable_altscreen`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L122)
+- [`ui\terminal\vterm_screen_enable_reflow`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L123)
+- [`ui\terminal\vterm_screen_get_cbdata`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L126)
+- [`ui\terminal\vterm_screen_get_unrecognised_fbdata`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L130)
+- [`ui\terminal\vterm_screen_is_eol`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L131)
+- [`ui\terminal\vterm_screen_reset`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L132)
+- [`ui\terminal\vterm_screen_set_callbacks`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L133)
+- [`ui\terminal\vterm_screen_set_damage_merge`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L134)
+- [`ui\terminal\vterm_screen_set_unrecognised_fallbacks`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L137)
+- [`ui\terminal\vterm_set_size`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L139)
+- [`ui\terminal\vterm_state_focus_in`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L142)
+- [`ui\terminal\vterm_state_focus_out`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L143)
+- [`ui\terminal\vterm_state_get_cbdata`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L144)
+- [`ui\terminal\vterm_state_get_lineinfo`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L147)
+- [`ui\terminal\vterm_state_get_unrecognised_fbdata`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L150)
+- [`ui\terminal\vterm_state_reset`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L151)
+- [`ui\terminal\vterm_state_send_selection`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L152)
+- [`ui\terminal\vterm_state_set_bold_highbright`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L153)
+- [`ui\terminal\vterm_state_set_callbacks`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L154)
+- [`ui\terminal\vterm_state_set_selection_callbacks`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L157)
+- [`ui\terminal\vterm_state_set_termprop`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L158)
+- [`ui\terminal\vterm_state_set_unrecognised_fallbacks`](../../docs/core_catalog/catalog/systems_libvterm.lmx#L159)
 
 [Все группы операторов](../operators.ru.md)

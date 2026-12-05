@@ -4,6 +4,18 @@
 
 Группа: `seq`.
 
+| Адаптеры LMX | Справка | Каталог операций |
+| --- | --- | --- |
+| [`base_klib.lm3`](../../docs/core_catalog/bindings/base_klib.lm3) | [Справка](../../docs/core_catalog/bindings/base_klib.help.lmx) | [Каталог](../../docs/core_catalog/catalog/base_klib.lmx) |
+| [`base_stb.lm3`](../../docs/core_catalog/bindings/base_stb.lm3) | [Справка](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Каталог](../../docs/core_catalog/catalog/base_stb.lmx) |
+| [`base_stc.lm3`](../../docs/core_catalog/bindings/base_stc.lm3) | [Справка](../../docs/core_catalog/bindings/base_stc.help.lmx) | [Каталог](../../docs/core_catalog/catalog/base_stc.lmx) |
+| [`bundles_extra_ea_libc.lm3`](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3) | [Справка](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lmx) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx) |
+| [`bundles_extra_gb.lm3`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Каталог](../../docs/core_catalog/catalog/bundles_extra_gb.lmx) |
+| [`platform_extra_apr.lm3`](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr.lmx) |
+| [`platform_extra_apr_util.lm3`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Каталог](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx) |
+| [`platform_extra_sdl3.lm3`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Каталог](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx) |
+| [`scientific_formats_netcdf.lm3`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3) | [Справка](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lmx) | [Каталог](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx) |
+
 ## Стандартные методы
 
 ### Преобразование последовательностей
@@ -138,20 +150,316 @@
 
 [Полные контракты методов](../../docs/core_catalog/core/inventory.lmx)
 
-## Библиотеки и разделы
-
-Перечни операций вынесены на следующие страницы; у всех имён сохраняется префикс этой группы.
+## Операции по назначению
 
 | Раздел | Операций |
 | --- | ---: |
-| [klib](seq--base-klib.ru.md) | 149 |
-| [stb](seq--base-stb.ru.md) | 16 |
-| [STC](seq--base-stc.ru.md) | 140 |
-| [Embedded Artistry libc](seq--bundles-extra-ea-libc.ru.md) | 5 |
-| [gb](seq--bundles-extra-gb.ru.md) | 5 |
-| [APR](seq--platform-extra-apr.ru.md) | 47 |
-| [APR-util](seq--platform-extra-apr-util.ru.md) | 76 |
-| [SDL3](seq--platform-extra-sdl3.ru.md) | 25 |
-| [netCDF](seq--scientific-formats-netcdf.ru.md) | 9 |
+| [Строковые последовательности](seq--strings.ru.md) | 110 |
+| [Буферы и потоковые блоки](seq--buffers.ru.md) | 55 |
+| [Размеры, память и операции контейнеров](seq--utilities.ru.md) | 94 |
+
+## Содержание
+
+- [Массивы, таблицы и свойства](#purpose-arrays)
+- [Хеш-таблицы и множества](#purpose-hash)
+- [Очереди, списки и пул ресурсов](#purpose-queues)
+- [Сортировка и поиск](#purpose-sorting)
+- [Разбор выражений и преобразования](#purpose-expressions)
+- [Случайные и статистические последовательности](#purpose-statistical)
+
+<a id="purpose-arrays"></a>
+## Массивы, таблицы и свойства
+
+- [`seq\SDL_ClearProperty`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4743) — Удалить свойство из группы свойств.
+- [`seq\SDL_CopyProperties`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4779) — Скопировать группу свойств.
+- [`seq\SDL_CreateProperties`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4807) — Создать группу свойств.
+- [`seq\SDL_DestroyProperties`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4869) — Уничтожить группу свойств.
+- [`seq\SDL_EnumerateProperties`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L4912) — Перечислить свойства в группе.
+- [`seq\SDL_GetBooleanProperty`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5054) — Получить булево свойство из группы.
+- [`seq\SDL_GetFloatProperty`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5110) — Получить свойство с плавающей точкой из группы.
+- [`seq\SDL_GetGlobalProperties`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5168) — Получить глобальные свойства SDL.
+- [`seq\SDL_GetNumberProperty`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5246) — Получить числовое свойство из группы.
+- [`seq\SDL_GetPointerProperty`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5258) — Получить свойство-указатель из группы.
+- [`seq\SDL_GetPropertyType`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5267) — Получить тип свойства в группе.
+- [`seq\SDL_HasProperty`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5454)
+- [`seq\SDL_LockProperties`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5578) — Заблокировать группу свойств.
+- [`seq\SDL_UnlockProperties`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6101) — Разблокировать группу свойств.
+- [`seq\apr_array_append`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L255) — Создать новый массив, добавив один массив в конец другого.
+- [`seq\apr_array_cat`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L256) — Соединить два массива.
+- [`seq\apr_array_clear`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L257) — Удалить все элементы массива.
+- [`seq\apr_array_copy`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L258) — Скопировать весь массив.
+- [`seq\apr_array_copy_hdr`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L259) — Скопировать заголовки массива, отложив копирование элементов до последующего `push` или `arraycat`.
+- [`seq\apr_array_make`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L260)
+- [`seq\apr_array_pop`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L261) — Удалить элемент из массива, используемого как стек: первым вошёл — последним вышел.
+- [`seq\apr_array_push`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L263) — Добавить элемент в массив, используемый как стек: первым вошёл — последним вышел.
+- [`seq\apr_is_empty_array`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L460) — Проверить, пуст ли массив: равен `NULL` или не содержит элементов.
+- [`seq\apr_is_empty_table`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L461) — Проверить, пуста ли таблица: равна `NULL` или не содержит элементов.
+- [`seq\apr_table_add`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L770) — Добавить данные в таблицу независимо от наличия элемента с тем же ключом.
+- [`seq\apr_table_addn`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L771) — Добавить данные в таблицу независимо от наличия элемента с тем же ключом.
+- [`seq\apr_table_clear`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L772) — Удалить все элементы таблицы.
+- [`seq\apr_table_clone`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L773) — Создать новую таблицу с глубокой копией содержимого указанной таблицы.
+- [`seq\apr_table_compress`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L774) — Удалить избыточные записи таблицы, перезаписав или объединив дубликаты.
+- [`seq\apr_table_copy`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L775) — Создать новую таблицу и скопировать в неё другую таблицу.
+- [`seq\apr_table_do`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L776) — Обойти таблицу, вызвав указанную функцию один раз для каждого элемента.
+- [`seq\apr_table_elts`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L778) — Получить элементы таблицы.
+- [`seq\apr_table_get`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L779) — Получить значение по указанному ключу из таблицы.
+- [`seq\apr_table_getm`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L780) — Получить значения по указанному ключу из таблицы.
+- [`seq\apr_table_make`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L781) — Создать новую таблицу.
+- [`seq\apr_table_merge`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L782) — Добавить данные в таблицу, объединив значение с уже сохранёнными данными.
+- [`seq\apr_table_mergen`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L783) — Добавить данные в таблицу, объединив значение с уже сохранёнными данными.
+- [`seq\apr_table_overlap`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L784) — Добавить элементы таблицы `b` в `a`: объединить значения при `APR_OVERLAP_TABLES_MERGE`, сохранить дубликаты при `APR_OVERLAP_TABLES_ADD`, иначе заменить значения совпадающих ключей.
+- [`seq\apr_table_overlay`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L785) — Объединить две таблицы в новую.
+- [`seq\apr_table_set`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L786) — Добавить пару ключ–значение в таблицу.
+- [`seq\apr_table_setn`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L787) — Добавить пару ключ–значение в таблицу.
+- [`seq\apr_table_unset`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L788) — Удалить данные из таблицы.
+- [`seq\apr_table_vdo`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L789) — Обойти таблицу, вызвав указанную функцию один раз для каждого элемента.
+
+<a id="purpose-hash"></a>
+## Хеш-таблицы и множества
+
+- [`seq\SDL_SetBooleanProperty`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5896) — Задать булево свойство в группе.
+- [`seq\SDL_SetFloatProperty`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5909) — Задать свойство с плавающей точкой в группе.
+- [`seq\SDL_SetNumberProperty`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5947) — Задать целочисленное свойство в группе.
+- [`seq\SDL_SetPointerProperty`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5949) — Задать свойство-указатель в группе.
+- [`seq\SDL_SetPointerPropertyWithCleanup`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5950) — Задать свойство-указатель в группе и функцию очистки, вызываемую при удалении свойства.
+- [`seq\SDL_SetStringProperty`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L5965) — Задать строковое свойство в группе.
+- [`seq\apr_bucket_file_set_buf_size`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L188) — Задать размер буфера чтения bucket типа `FILE` при выключенном отображении памяти; по умолчанию `APR_BUCKET_BUFF_SIZE`.
+- [`seq\apr_hash_clear`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L438) — Удалить все пары ключ–значение из хеш-таблицы.
+- [`seq\apr_hash_copy`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L439) — Скопировать хеш-таблицу.
+- [`seq\apr_hash_count`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L440) — Получить число пар ключ–значение в хеш-таблице.
+- [`seq\apr_hash_do`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L441) — Обойти хеш-таблицу, вызвав указанную функцию один раз для каждого элемента.
+- [`seq\apr_hash_first`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L443) — Начать обход записей хеш-таблицы.
+- [`seq\apr_hash_get`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L444) — Найти значение по ключу в хеш-таблице.
+- [`seq\apr_hash_make`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L445) — Создать хеш-таблицу.
+- [`seq\apr_hash_make_custom`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L446) — Создать хеш-таблицу с пользовательской хеш-функцией.
+- [`seq\apr_hash_merge`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L447) — Объединить две хеш-таблицы в новую.
+- [`seq\apr_hash_next`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L448) — Продолжить обход записей хеш-таблицы.
+- [`seq\apr_hash_overlay`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L449) — Объединить две хеш-таблицы в новую.
+- [`seq\apr_hash_set`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L450) — Связать значение с ключом в хеш-таблице.
+- [`seq\apr_hash_this`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L451) — Получить сведения о текущей записи из состояния обхода.
+- [`seq\apr_hash_this_key`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L452) — Получить ключ текущей записи из состояния обхода.
+- [`seq\apr_hash_this_key_len`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L453) — Получить длину ключа текущей записи из состояния обхода.
+- [`seq\apr_hash_this_val`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L454) — Получить значение текущей записи из состояния обхода.
+- [`seq\apr_hashfunc_default`](../../docs/core_catalog/catalog/platform_extra_apr.lmx#L455) — Вычислить хеш функцией по умолчанию.
+- [`seq\bgzf_set_cache_size`](../../docs/core_catalog/catalog/base_klib.lmx#L221) — Задать размер кеша.
+- [`seq\c_basehash_n`](../../docs/core_catalog/catalog/base_stc.lmx#L220)
+- [`seq\c_hash_n`](../../docs/core_catalog/catalog/base_stc.lmx#L269)
+- [`seq\c_hash_str`](../../docs/core_catalog/catalog/base_stc.lmx#L270)
+- [`seq\cbits_set_all`](../../docs/core_catalog/catalog/base_stc.lmx#L323)
+- [`seq\cbits_set_pattern`](../../docs/core_catalog/catalog/base_stc.lmx#L324)
+- [`seq\csview_hash`](../../docs/core_catalog/catalog/base_stc.lmx#L582)
+- [`seq\ke_set_default_func`](../../docs/core_catalog/catalog/base_klib.lmx#L314)
+- [`seq\ke_set_int`](../../docs/core_catalog/catalog/base_klib.lmx#L315)
+- [`seq\ke_set_real`](../../docs/core_catalog/catalog/base_klib.lmx#L316)
+- [`seq\ke_set_real_func1`](../../docs/core_catalog/catalog/base_klib.lmx#L317)
+- [`seq\ke_set_real_func2`](../../docs/core_catalog/catalog/base_klib.lmx#L318)
+- [`seq\ke_set_str`](../../docs/core_catalog/catalog/base_klib.lmx#L319)
+- [`seq\kh_hash_bytes`](../../docs/core_catalog/catalog/base_klib.lmx#L352)
+- [`seq\kh_hash_str`](../../docs/core_catalog/catalog/base_klib.lmx#L354)
+- [`seq\kh_hash_uint32`](../../docs/core_catalog/catalog/base_klib.lmx#L355)
+- [`seq\kh_hash_uint64`](../../docs/core_catalog/catalog/base_klib.lmx#L356)
+- [`seq\stbds_hash_bytes`](../../docs/core_catalog/catalog/base_stb.lmx#L641)
+- [`seq\stbds_hash_string`](../../docs/core_catalog/catalog/base_stb.lmx#L642)
+- [`seq\zsview_hash`](../../docs/core_catalog/catalog/base_stc.lmx#L671)
+
+<a id="example-capi_3abbbeae1e474cb4"></a>
+### Пример: `seq\apr_hash_count`
+
+Подсчёт двух разных ключей после вставки alpha и beta в новую хеш-таблицу APR.
+
+```lmx
+Examples:
+    usage:
+        @BridgeData\CallRequest: request
+        required: request
+        return: @BridgeData\CallResult
+        run:
+            throws: BridgeLowerError
+            @BridgeData\CallRequest: activeRequest request
+            return: C99Calls_platform_extra_apr\capi_3abbbeae1e474cb4(request := activeRequest)
+```
+
+Подготовленный request содержит следующие нативные аргументы:
+
+| Аргумент | Значение и смысл |
+| --- | --- |
+| `arg_ht` | `apr_hash_t` из живого пула APR с различными ключами `alpha` и `beta` и ненулевыми значениями. |
+
+Условия примера:
+
+- Инициализируйте APR и пул, создайте хеш-таблицу и используйте `APR_HASH_KEY_STRING` либо корректные явные длины ключей. Строки ключей и значения должны оставаться живыми.
+- Вставка в хеш-таблицу APR заимствует хранилища ключа и значения; уничтожение владеющего пула освобождает таблицу. Нулевое значение означает удаление, поэтому пример использует ненулевые значения.
+
+В проверке примера ожидается: `2`.
+
+[Пример и проверка результата](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx)
+
+<a id="purpose-queues"></a>
+## Очереди, списки и пул ресурсов
+
+- [`seq\apr_bucket_heap_create`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L192) — Создать bucket со ссылкой на память в куче.
+- [`seq\apr_bucket_heap_make`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L193) — Установить в переданном bucket ссылку на данные в куче.
+- [`seq\apr_bucket_pool_create`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L200) — Создать bucket со ссылкой на память, выделенную из пула.
+- [`seq\apr_bucket_pool_make`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L201) — Установить в переданном bucket ссылку на данные в пуле.
+- [`seq\apr_queue_create`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L347) — Создать очередь FIFO.
+- [`seq\apr_queue_interrupt_all`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L348) — Прервать все потоки, ожидающие в этой очереди.
+- [`seq\apr_queue_pop`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L349) — Извлечь объект из очереди, ожидая, если она пуста.
+- [`seq\apr_queue_push`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L350) — Добавить объект в очередь, ожидая, если она заполнена.
+- [`seq\apr_queue_size`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L351)
+- [`seq\apr_queue_term`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L352) — Завершить работу очереди, отправив прерывание всем ожидающим потокам.
+- [`seq\apr_queue_trypop`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L353) — Извлечь объект из очереди, немедленно вернувшись, если она пуста.
+- [`seq\apr_queue_trypush`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L354) — Добавить объект в очередь, немедленно вернувшись, если она заполнена.
+- [`seq\apr_reslist_acquire`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L379) — Получить ресурс из списка, при необходимости создав новый.
+- [`seq\apr_reslist_acquired_count`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L380)
+- [`seq\apr_reslist_cleanup_order_set`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L381) — Задать порядок очистки `reslist`.
+- [`seq\apr_reslist_create`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L383) — Создать новый список ресурсов с заданными параметрами.
+- [`seq\apr_reslist_destroy`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L384) — Уничтожить указанный список ресурсов и все ресурсы, которыми он управляет.
+- [`seq\apr_reslist_invalidate`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L386) — Пометить ресурс пула как непригодный, например безвозвратно потерянное соединение с базой данных.
+- [`seq\apr_reslist_maintain`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L387) — Выполнить регулярное обслуживание списка ресурсов.
+- [`seq\apr_reslist_release`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L388)
+- [`seq\apr_reslist_timeout_set`](../../docs/core_catalog/catalog/platform_extra_apr_util.lmx#L389) — Задать тайм-аут ожидания свободного ресурса при достижении максимального числа ресурсов.
+- [`seq\kmp_alloc`](../../docs/core_catalog/catalog/base_klib.lmx#L397)
+- [`seq\kmp_destroy`](../../docs/core_catalog/catalog/base_klib.lmx#L399)
+- [`seq\kmp_free`](../../docs/core_catalog/catalog/base_klib.lmx#L401)
+- [`seq\kmp_init`](../../docs/core_catalog/catalog/base_klib.lmx#L403)
+- [`seq\kt_forpool`](../../docs/core_catalog/catalog/base_klib.lmx#L492)
+- [`seq\kt_forpool_destroy`](../../docs/core_catalog/catalog/base_klib.lmx#L493)
+- [`seq\kt_forpool_init`](../../docs/core_catalog/catalog/base_klib.lmx#L494)
+- [`seq\ncproplistadd`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L638)
+- [`seq\ncproplistaddbytes`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L639)
+- [`seq\ncproplistaddx`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L641)
+- [`seq\ncproplistclone`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L642)
+- [`seq\ncproplistfree`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L643)
+- [`seq\ncproplistget`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L644)
+- [`seq\ncproplistith`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L645)
+- [`seq\ncproplistnew`](../../docs/core_catalog/catalog/scientific_formats_netcdf.lmx#L647)
+
+<a id="purpose-sorting"></a>
+## Сортировка и поиск
+
+- [`seq\SDL_bsearch`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6207) — Выполнить двоичный поиск в отсортированном массиве.
+- [`seq\SDL_bsearch_r`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6208) — Выполнить двоичный поиск в отсортированном массиве, передавая функции сравнения указатель `userdata`.
+- [`seq\SDL_qsort`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6313)
+- [`seq\SDL_qsort_r`](../../docs/core_catalog/catalog/platform_extra_sdl3.lmx#L6314) — Отсортировать массив, передавая функции сравнения указатель `userdata`.
+- [`seq\gb_radix_sort_u16`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L583)
+- [`seq\gb_radix_sort_u32`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L584)
+- [`seq\gb_radix_sort_u64`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L585)
+- [`seq\gb_radix_sort_u8`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L586)
+- [`seq\gb_sort`](../../docs/core_catalog/catalog/bundles_extra_gb.lmx#L617)
+- [`seq\kson_by_index`](../../docs/core_catalog/catalog/base_klib.lmx#L478)
+- [`seq\kson_by_key`](../../docs/core_catalog/catalog/base_klib.lmx#L479)
+- [`seq\kson_by_path`](../../docs/core_catalog/catalog/base_klib.lmx#L480)
+- [`seq\kson_destroy`](../../docs/core_catalog/catalog/base_klib.lmx#L481)
+- [`seq\kson_format`](../../docs/core_catalog/catalog/base_klib.lmx#L482)
+- [`seq\kson_parse`](../../docs/core_catalog/catalog/base_klib.lmx#L484)
+- [`seq\lmx_ea_bsearch`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L45)
+- [`seq\lmx_ea_heapsort`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L53)
+- [`seq\lmx_ea_heapsort_r`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L54)
+- [`seq\lmx_ea_qsort`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L93)
+- [`seq\lmx_ea_qsort_r`](../../docs/core_catalog/catalog/bundles_extra_ea_libc.lmx#L94)
+
+<a id="purpose-expressions"></a>
+## Разбор выражений и преобразования
+
+- [`seq\cco_make_timer_sec`](../../docs/core_catalog/catalog/base_stc.lmx#L350)
+- [`seq\kbi_DNAcount64`](../../docs/core_catalog/catalog/base_klib.lmx#L284)
+- [`seq\kbi_popcount64`](../../docs/core_catalog/catalog/base_klib.lmx#L285)
+- [`seq\ke_core_sstq`](../../docs/core_catalog/catalog/base_klib.lmx#L305) — Вычислить собственные значения и векторы трёхдиагональной матрицы.
+- [`seq\ke_core_strq`](../../docs/core_catalog/catalog/base_klib.lmx#L306) — Преобразовать вещественную симметричную матрицу в трёхдиагональную.
+- [`seq\ke_destroy`](../../docs/core_catalog/catalog/base_klib.lmx#L307)
+- [`seq\ke_eigen_sd`](../../docs/core_catalog/catalog/base_klib.lmx#L308) — Вычислить собственные значения и векторы плотной симметричной матрицы.
+- [`seq\ke_eval`](../../docs/core_catalog/catalog/base_klib.lmx#L309)
+- [`seq\ke_eval_int`](../../docs/core_catalog/catalog/base_klib.lmx#L310)
+- [`seq\ke_eval_real`](../../docs/core_catalog/catalog/base_klib.lmx#L311)
+- [`seq\ke_parse`](../../docs/core_catalog/catalog/base_klib.lmx#L312)
+- [`seq\ke_print`](../../docs/core_catalog/catalog/base_klib.lmx#L313)
+- [`seq\ke_unset`](../../docs/core_catalog/catalog/base_klib.lmx#L320)
+- [`seq\kurl_buflen`](../../docs/core_catalog/catalog/base_klib.lmx#L496)
+- [`seq\kurl_close`](../../docs/core_catalog/catalog/base_klib.lmx#L497)
+- [`seq\kurl_destroy`](../../docs/core_catalog/catalog/base_klib.lmx#L498)
+- [`seq\kurl_dopen`](../../docs/core_catalog/catalog/base_klib.lmx#L499)
+- [`seq\kurl_eof`](../../docs/core_catalog/catalog/base_klib.lmx#L500)
+- [`seq\kurl_error`](../../docs/core_catalog/catalog/base_klib.lmx#L501)
+- [`seq\kurl_fileno`](../../docs/core_catalog/catalog/base_klib.lmx#L502)
+- [`seq\kurl_init`](../../docs/core_catalog/catalog/base_klib.lmx#L503)
+- [`seq\kurl_open`](../../docs/core_catalog/catalog/base_klib.lmx#L504)
+- [`seq\kurl_read`](../../docs/core_catalog/catalog/base_klib.lmx#L505)
+- [`seq\kurl_seek`](../../docs/core_catalog/catalog/base_klib.lmx#L506)
+- [`seq\kurl_tell`](../../docs/core_catalog/catalog/base_klib.lmx#L507)
+
+<a id="purpose-statistical"></a>
+## Случайные и статистические последовательности
+
+- [`seq\calloc2`](../../docs/core_catalog/catalog/base_klib.lmx#L224)
+- [`seq\crand32_from`](../../docs/core_catalog/catalog/base_stc.lmx#L379)
+- [`seq\crand32_make_uniform`](../../docs/core_catalog/catalog/base_stc.lmx#L380)
+- [`seq\crand32_real`](../../docs/core_catalog/catalog/base_stc.lmx#L381)
+- [`seq\crand32_real_r`](../../docs/core_catalog/catalog/base_stc.lmx#L382)
+- [`seq\crand32_seed`](../../docs/core_catalog/catalog/base_stc.lmx#L383)
+- [`seq\crand32_seed_r`](../../docs/core_catalog/catalog/base_stc.lmx#L384)
+- [`seq\crand32_uint`](../../docs/core_catalog/catalog/base_stc.lmx#L385)
+- [`seq\crand32_uint_r`](../../docs/core_catalog/catalog/base_stc.lmx#L386)
+- [`seq\crand32_uniform`](../../docs/core_catalog/catalog/base_stc.lmx#L387)
+- [`seq\crand32_uniform_r`](../../docs/core_catalog/catalog/base_stc.lmx#L388)
+- [`seq\crand64_from`](../../docs/core_catalog/catalog/base_stc.lmx#L389)
+- [`seq\crand64_make_uniform`](../../docs/core_catalog/catalog/base_stc.lmx#L390)
+- [`seq\crand64_normal`](../../docs/core_catalog/catalog/base_stc.lmx#L391)
+- [`seq\crand64_normal_r`](../../docs/core_catalog/catalog/base_stc.lmx#L392)
+- [`seq\crand64_real`](../../docs/core_catalog/catalog/base_stc.lmx#L393)
+- [`seq\crand64_real_r`](../../docs/core_catalog/catalog/base_stc.lmx#L394)
+- [`seq\crand64_seed`](../../docs/core_catalog/catalog/base_stc.lmx#L395)
+- [`seq\crand64_seed_r`](../../docs/core_catalog/catalog/base_stc.lmx#L396)
+- [`seq\crand64_uint`](../../docs/core_catalog/catalog/base_stc.lmx#L397)
+- [`seq\crand64_uint_r`](../../docs/core_catalog/catalog/base_stc.lmx#L398)
+- [`seq\crand64_uniform`](../../docs/core_catalog/catalog/base_stc.lmx#L399)
+- [`seq\crand64_uniform_r`](../../docs/core_catalog/catalog/base_stc.lmx#L400)
+- [`seq\hmm_Q`](../../docs/core_catalog/catalog/base_klib.lmx#L225)
+- [`seq\hmm_Q0`](../../docs/core_catalog/catalog/base_klib.lmx#L226)
+- [`seq\hmm_Viterbi`](../../docs/core_catalog/catalog/base_klib.lmx#L227)
+- [`seq\hmm_add_expect`](../../docs/core_catalog/catalog/base_klib.lmx#L228)
+- [`seq\hmm_backward`](../../docs/core_catalog/catalog/base_klib.lmx#L229)
+- [`seq\hmm_delete_data`](../../docs/core_catalog/catalog/base_klib.lmx#L230)
+- [`seq\hmm_delete_exp`](../../docs/core_catalog/catalog/base_klib.lmx#L231)
+- [`seq\hmm_delete_par`](../../docs/core_catalog/catalog/base_klib.lmx#L232)
+- [`seq\hmm_expect`](../../docs/core_catalog/catalog/base_klib.lmx#L233)
+- [`seq\hmm_forward`](../../docs/core_catalog/catalog/base_klib.lmx#L234)
+- [`seq\hmm_lk`](../../docs/core_catalog/catalog/base_klib.lmx#L235)
+- [`seq\hmm_new_data`](../../docs/core_catalog/catalog/base_klib.lmx#L236)
+- [`seq\hmm_new_exp`](../../docs/core_catalog/catalog/base_klib.lmx#L237)
+- [`seq\hmm_new_par`](../../docs/core_catalog/catalog/base_klib.lmx#L238)
+- [`seq\hmm_post_decode`](../../docs/core_catalog/catalog/base_klib.lmx#L239)
+- [`seq\hmm_post_state`](../../docs/core_catalog/catalog/base_klib.lmx#L240)
+- [`seq\hmm_pre_backward`](../../docs/core_catalog/catalog/base_klib.lmx#L241)
+- [`seq\hmm_simulate`](../../docs/core_catalog/catalog/base_klib.lmx#L242)
+- [`seq\kr_drand_r`](../../docs/core_catalog/catalog/base_klib.lmx#L432)
+- [`seq\kr_rand_r`](../../docs/core_catalog/catalog/base_klib.lmx#L434)
+- [`seq\kr_srand_r`](../../docs/core_catalog/catalog/base_klib.lmx#L436)
+- [`seq\stbds_rand_seed`](../../docs/core_catalog/catalog/base_stb.lmx#L691)
+
+<a id="base-array-access"></a>
+## Индексирование, срезы и broadcasting
+
+| Запись | Действие |
+| --- | --- |
+| `array[i]`, `array[i][j]` | Выбрать элемент по индексам массива. |
+| `array[start:stop:step]` | Выбрать срез; конечная граница не включается. |
+| `slice .: values` | Присваивание срезу с broadcasting. |
+
+При `destination := source` массив сохраняет свой дескриптор, а элементы копируются в его хранилище. При broadcasting оси правой части выравниваются справа: соответствующий размер должен совпадать с размером назначения или равняться 1.
+
+```lmx
+ScalarFill:
+    return: @
+    run:
+        throws: copy(@`.:`\throws) copy(@slice\throws) copy(@`:=`\throws) ReceiverIndex
+        []int: values [3 4 5]
+        values[:] .: [7]
+        values[1] := 8
+        return: values
+```
+
+`ScalarFill\run()` возвращает `[7 8 7]`. [Исходный пример](../../docs/spec/examples/assignment_forms/005_scalar_fill.lm3).
+
+[Массивы](../LMX_semantics.ru.md#arrays) · [Срезы](../../docs/spec/TERNARY_AND_SLICES.ru.md#slice-values)
 
 [Все группы операторов](../operators.ru.md)

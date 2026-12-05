@@ -79,4 +79,13 @@ Group: `pattern`.
 
 [Complete method contracts](../../docs/core_catalog/core/inventory.lmx)
 
+<a id="base-match"></a>
+## Selecting a branch with Pattern
+
+| Method | Action |
+| --- | --- |
+| `match` | Select a branch under the chosen Pattern family's contract. |
+
+[Branch selection](../LMX_semantics.en.md#branches)
+
 [All operator groups](../operators.en.md)

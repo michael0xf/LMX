@@ -1,0 +1,31 @@
+# Typed LMX callback adapters; identical complete DATA is shared.
+# Native registration requires the admitted provider; this is not a C trampoline.
+
+C99CallbackAdapters_numeric_extra_libbf:
+    Callbacks:
+        DynBufReallocFunc:
+            @C99Signatures_numeric_extra_libbf\Callbacks\DynBufReallocFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_numeric_extra_libbf\Callbacks\DynBufReallocFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_numeric_extra_libbf\capi_20de95f7139c6485; sourceId := "capi_20de95f7139c6485"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        bf_realloc_func_t:
+            @C99Signatures_numeric_extra_libbf\Callbacks\bf_realloc_func_t: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_numeric_extra_libbf\Callbacks\bf_realloc_func_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_numeric_extra_libbf\capi_4329694af0b8091d; sourceId := "capi_4329694af0b8091d"; context := context; owner := owner; lifetime := lifetime)
+
+C99CallbackBuilderSignatures_numeric_extra_libbf:
+    Callbacks:
+        DynBufReallocFunc :: C99CallbackAdapters_numeric_extra_libbf\Callbacks\DynBufReallocFunc
+        bf_realloc_func_t :: C99CallbackAdapters_numeric_extra_libbf\Callbacks\bf_realloc_func_t

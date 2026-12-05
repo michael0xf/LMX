@@ -1,5 +1,5 @@
 {
-  "edition": "2026-12-02",
+  "edition": "2026-12-05",
   "metric": "Full nonwhitespace Unicode source; all declarations and Throws included",
   "style_policy": "Для функциональных клиентских сценариев опубликованы оба варианта LMX: процедурный с явным алгоритмом и функциональный с общими операциями и композицией. Они сохраняют один наблюдаемый договор. Выбор единственного варианта по краткости не производится. Общие реализации библиотеки учитываются отдельно и не размножаются по стилям.",
   "winner_policy": "Green underline on every equal minimum among comparable full listings",
@@ -407,11 +407,11 @@
           "role": "Реализация",
           "metrics": {
             "LMX": {
-              "characters": 390,
-              "characters_with_whitespace": 597,
-              "nonblank_lines": 19,
-              "utf8_bytes": 597,
-              "sha256": "1d06223a80e6e4d8dd5e6e8c16d07c2228e1f47283f3f54e5be327c4cd3bf7b1"
+              "characters": 370,
+              "characters_with_whitespace": 570,
+              "nonblank_lines": 18,
+              "utf8_bytes": 570,
+              "sha256": "1a58d35379c001eb88de5088cdddb050fe441e827dce2fa4c79685d76d07ced1"
             },
             "Java": {
               "characters": 215,
@@ -579,11 +579,11 @@
           "role": "Реализация",
           "metrics": {
             "LMX": {
-              "characters": 414,
-              "characters_with_whitespace": 639,
-              "nonblank_lines": 21,
-              "utf8_bytes": 639,
-              "sha256": "ed75a96006412d9c2af510a7b1f4648b2c32ca1d6ad4dbd6942a54dd92a276c3"
+              "characters": 393,
+              "characters_with_whitespace": 611,
+              "nonblank_lines": 20,
+              "utf8_bytes": 611,
+              "sha256": "f12261ed3a3b56df771733796c399180980ffe96f9c39e4f2d68a1c8bbe7761d"
             },
             "Python": {
               "characters": 68,
@@ -1011,11 +1011,11 @@
           "role": "Реализация",
           "metrics": {
             "LMX": {
-              "characters": 1580,
-              "characters_with_whitespace": 2361,
-              "nonblank_lines": 65,
-              "utf8_bytes": 2361,
-              "sha256": "df9ed2e49c4c878dfe208e9aecad621ff1ca4d1963a068fff751632ab9a705ad"
+              "characters": 1561,
+              "characters_with_whitespace": 2336,
+              "nonblank_lines": 64,
+              "utf8_bytes": 2336,
+              "sha256": "196999fd6e81f30d10d2dcd7aab0663e7f7ca0e3a88b5a924f7048c8c1e337bf"
             },
             "Python": {
               "characters": 83,
@@ -1065,11 +1065,11 @@
           "role": "Реализация",
           "metrics": {
             "LMX": {
-              "characters": 319,
-              "characters_with_whitespace": 454,
-              "nonblank_lines": 16,
-              "utf8_bytes": 454,
-              "sha256": "bdaad60c51f2c06ef44ad31598a3b11be0b19a6bbbdd889fca812816feb188b0"
+              "characters": 299,
+              "characters_with_whitespace": 427,
+              "nonblank_lines": 15,
+              "utf8_bytes": 427,
+              "sha256": "1f7dd028c6f5a9f59eb4fbac416d2ef6b7cea5a97c021362fe9899e9029e5134"
             },
             "Python": {
               "characters": 268,
@@ -1463,11 +1463,11 @@
           "role": "Реализация",
           "metrics": {
             "LMX": {
-              "characters": 747,
-              "characters_with_whitespace": 1146,
-              "nonblank_lines": 37,
-              "utf8_bytes": 1146,
-              "sha256": "ae7d3b501d4de77962909ae1886bfd741e322920b865fe2566016ce17c36cc12"
+              "characters": 717,
+              "characters_with_whitespace": 1108,
+              "nonblank_lines": 36,
+              "utf8_bytes": 1108,
+              "sha256": "58e4b19f78a03121efffddf14fdabfc51da2f6c8e5331fc0fb9f7d979eccd4f5"
             },
             "Go": {
               "characters": 276,
@@ -1959,11 +1959,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 288,
-              "characters_with_whitespace": 473,
+              "characters": 268,
+              "characters_with_whitespace": 451,
               "nonblank_lines": 21,
-              "utf8_bytes": 473,
-              "sha256": "55d39bec1e4dc9190fca78ba07641d14471ec390f893d88c2c39d7392a5fee1b"
+              "utf8_bytes": 451,
+              "sha256": "2ea827638b00cb005448be8b2110fff045364ad48f1b9f66749b85646b265235"
             },
             "Go": {
               "characters": 256,
@@ -2266,11 +2266,11 @@
           "role": "Сценарий",
           "metrics": {
             "LMX": {
-              "characters": 273,
-              "characters_with_whitespace": 433,
+              "characters": 253,
+              "characters_with_whitespace": 411,
               "nonblank_lines": 19,
-              "utf8_bytes": 433,
-              "sha256": "8e3292d093f6786d13782c999e73addb3fc26bddfa93ba96a3057a162ae7df6c"
+              "utf8_bytes": 411,
+              "sha256": "02b0a99d22e953c2ee2bd1d6dbfafd8198c86e3508c0be14fbe51629180a3841"
             },
             "Java": {
               "characters": 208,
@@ -2687,11 +2687,11 @@
           },
           "lmx_variants": {
             "procedural": {
-              "characters": 192,
-              "characters_with_whitespace": 322,
+              "characters": 191,
+              "characters_with_whitespace": 321,
               "nonblank_lines": 14,
-              "utf8_bytes": 322,
-              "sha256": "723daec94dd5267075580c646c9e759ffe227e56c1d5d2d5bd2c05671e783d46"
+              "utf8_bytes": 321,
+              "sha256": "195003b424801af56b425d8bb0480cb708b72eca768e79433768ac61b73d27e5"
             },
             "functional": {
               "characters": 183,
@@ -2707,11 +2707,11 @@
           "role": "Реализация",
           "metrics": {
             "LMX": {
-              "characters": 421,
-              "characters_with_whitespace": 638,
-              "nonblank_lines": 28,
-              "utf8_bytes": 638,
-              "sha256": "b9f5a0963000fada175f4399afe2338ff34a0377c2e3c0e22dd6d58112929cf6"
+              "characters": 389,
+              "characters_with_whitespace": 593,
+              "nonblank_lines": 26,
+              "utf8_bytes": 593,
+              "sha256": "4847886cea861294a8d8af768b8362102472efbe971f6d915c57ca7b6450069f"
             },
             "Haskell": {
               "characters": 271,
@@ -2777,11 +2777,11 @@
           "role": "Реализация",
           "metrics": {
             "LMX": {
-              "characters": 574,
-              "characters_with_whitespace": 875,
-              "nonblank_lines": 34,
-              "utf8_bytes": 875,
-              "sha256": "2dfb5f1e60609f77bb1daf5c4c3e74ac834845301658f71c26fcf8ae661d8ae2"
+              "characters": 560,
+              "characters_with_whitespace": 855,
+              "nonblank_lines": 33,
+              "utf8_bytes": 855,
+              "sha256": "04961ba59a79c71971a966d60e51c8d747c72af04f16a7a66844befdbbf171f8"
             },
             "Haskell": {
               "characters": 198,
@@ -2804,11 +2804,11 @@
           "role": "Клиент",
           "metrics": {
             "LMX": {
-              "characters": 626,
-              "characters_with_whitespace": 1147,
+              "characters": 625,
+              "characters_with_whitespace": 1146,
               "nonblank_lines": 47,
-              "utf8_bytes": 1147,
-              "sha256": "4d7886f589cd4a0d04566f0e3f13232f575528f692d587f8f157ef5f577fd0f6"
+              "utf8_bytes": 1146,
+              "sha256": "0d771080ced6c2ac980bcda3c2d148af4f32a7125e97642157975a7b5b476ba6"
             },
             "Haskell": {
               "characters": 642,
@@ -2827,18 +2827,18 @@
           },
           "lmx_variants": {
             "procedural": {
-              "characters": 748,
-              "characters_with_whitespace": 1325,
+              "characters": 747,
+              "characters_with_whitespace": 1324,
               "nonblank_lines": 56,
-              "utf8_bytes": 1325,
-              "sha256": "0946ee6185816740fc11bd7946ec6925040252209876deef8aa4c0254229b2f4"
+              "utf8_bytes": 1324,
+              "sha256": "5f94d1bf2063e3f591e35febcd3068fea8b77941be66fb82c2295bcb0ebc570b"
             },
             "functional": {
-              "characters": 626,
-              "characters_with_whitespace": 1147,
+              "characters": 625,
+              "characters_with_whitespace": 1146,
               "nonblank_lines": 47,
-              "utf8_bytes": 1147,
-              "sha256": "4d7886f589cd4a0d04566f0e3f13232f575528f692d587f8f157ef5f577fd0f6"
+              "utf8_bytes": 1146,
+              "sha256": "0d771080ced6c2ac980bcda3c2d148af4f32a7125e97642157975a7b5b476ba6"
             }
           }
         },
@@ -2980,11 +2980,11 @@
           },
           "lmx_variants": {
             "procedural": {
-              "characters": 532,
-              "characters_with_whitespace": 827,
-              "nonblank_lines": 26,
-              "utf8_bytes": 827,
-              "sha256": "db3569bc8ddd74fed2ce286c265dbf9ac56d08d26642389339e93583644b4dad"
+              "characters": 508,
+              "characters_with_whitespace": 795,
+              "nonblank_lines": 25,
+              "utf8_bytes": 795,
+              "sha256": "ea3073392078492aa0d258b704cead93968a1a44a5eb60690a52d1c6ad374a1b"
             },
             "functional": {
               "characters": 820,
@@ -3396,8 +3396,8 @@
       "language": "Haskell",
       "cases": 24,
       "paired": 9,
-      "procedural": 2587,
-      "functional": 2134,
+      "procedural": 2569,
+      "functional": 2116,
       "foreign": 2794
     },
     {
@@ -3414,8 +3414,8 @@
       "language": "Perl",
       "cases": 24,
       "paired": 24,
-      "procedural": 11034,
-      "functional": 6409,
+      "procedural": 11033,
+      "functional": 6408,
       "foreign": 3963
     },
     {
@@ -3435,11 +3435,11 @@
       "title": "Monad",
       "lmx_variants": {
         "procedural": {
-          "characters": 192,
-          "characters_with_whitespace": 322,
+          "characters": 191,
+          "characters_with_whitespace": 321,
           "nonblank_lines": 14,
-          "utf8_bytes": 322,
-          "sha256": "723daec94dd5267075580c646c9e759ffe227e56c1d5d2d5bd2c05671e783d46"
+          "utf8_bytes": 321,
+          "sha256": "195003b424801af56b425d8bb0480cb708b72eca768e79433768ac61b73d27e5"
         },
         "functional": {
           "characters": 183,
@@ -3511,18 +3511,18 @@
       "title": "Execute Around",
       "lmx_variants": {
         "procedural": {
-          "characters": 748,
-          "characters_with_whitespace": 1325,
+          "characters": 747,
+          "characters_with_whitespace": 1324,
           "nonblank_lines": 56,
-          "utf8_bytes": 1325,
-          "sha256": "0946ee6185816740fc11bd7946ec6925040252209876deef8aa4c0254229b2f4"
+          "utf8_bytes": 1324,
+          "sha256": "5f94d1bf2063e3f591e35febcd3068fea8b77941be66fb82c2295bcb0ebc570b"
         },
         "functional": {
-          "characters": 626,
-          "characters_with_whitespace": 1147,
+          "characters": 625,
+          "characters_with_whitespace": 1146,
           "nonblank_lines": 47,
-          "utf8_bytes": 1147,
-          "sha256": "4d7886f589cd4a0d04566f0e3f13232f575528f692d587f8f157ef5f577fd0f6"
+          "utf8_bytes": 1146,
+          "sha256": "0d771080ced6c2ac980bcda3c2d148af4f32a7125e97642157975a7b5b476ba6"
         }
       },
       "foreign": {
@@ -3587,11 +3587,11 @@
       "title": "Lower bound / двоичный поиск границы",
       "lmx_variants": {
         "procedural": {
-          "characters": 532,
-          "characters_with_whitespace": 827,
-          "nonblank_lines": 26,
-          "utf8_bytes": 827,
-          "sha256": "db3569bc8ddd74fed2ce286c265dbf9ac56d08d26642389339e93583644b4dad"
+          "characters": 508,
+          "characters_with_whitespace": 795,
+          "nonblank_lines": 25,
+          "utf8_bytes": 795,
+          "sha256": "ea3073392078492aa0d258b704cead93968a1a44a5eb60690a52d1c6ad374a1b"
         },
         "functional": {
           "characters": 820,
@@ -4518,18 +4518,18 @@
       "title": "Inject a read dependency and check interaction counts",
       "lmx_variants": {
         "procedural": {
-          "characters": 327,
-          "characters_with_whitespace": 525,
+          "characters": 309,
+          "characters_with_whitespace": 505,
           "nonblank_lines": 24,
-          "utf8_bytes": 525,
-          "sha256": "01bc10819056eb333207967392962fc1061a0878f3dd477390fb6910d6b2c1e5"
+          "utf8_bytes": 505,
+          "sha256": "a258c1fd3af2e73c6b8ef37bdbd5dd877bc96acfacbf6113e85bca86e796573c"
         },
         "functional": {
-          "characters": 317,
-          "characters_with_whitespace": 493,
+          "characters": 299,
+          "characters_with_whitespace": 473,
           "nonblank_lines": 22,
-          "utf8_bytes": 493,
-          "sha256": "1fc42673e5026eb905c7ee9842546943039d0209e2f118eade88c9db73477339"
+          "utf8_bytes": 473,
+          "sha256": "e8bd80ba43be8d3915e7b909667301159007dc009fcee5f90ae47cae69d120e4"
         }
       },
       "foreign": {
@@ -6223,18 +6223,18 @@
       "title": "Освобождение ресурса при успехе и исключении",
       "lmx_variants": {
         "procedural": {
-          "characters": 804,
-          "characters_with_whitespace": 1324,
+          "characters": 803,
+          "characters_with_whitespace": 1323,
           "nonblank_lines": 54,
-          "utf8_bytes": 1324,
-          "sha256": "71884e5229e6806f9db7f425185f431ee6be8a7a07b36a15ddb7145c9be45533"
+          "utf8_bytes": 1323,
+          "sha256": "fc75977f5ff123c6c768f1cf23b6a65be97d0401620ac681ff442c6cc9e9d87a"
         },
         "functional": {
-          "characters": 683,
-          "characters_with_whitespace": 1150,
+          "characters": 682,
+          "characters_with_whitespace": 1149,
           "nonblank_lines": 47,
-          "utf8_bytes": 1150,
-          "sha256": "e46818f071a87fe08a58e48180f0c8e2a54fe283461d16f9a8d9c958e59b2c77"
+          "utf8_bytes": 1149,
+          "sha256": "a1e03683e9414055ddf9029b1c9a38445e5c740993e7bf59525b5765ce9c02dc"
         }
       },
       "foreign": {
@@ -7108,7 +7108,7 @@
     {
       "stem": "02_architecture_and_boundaries/LMX_Comparison_02_architecture_and_boundaries",
       "title": "Архитектура и границы компонентов",
-      "edition": "2026-12-01",
+      "edition": "2026-12-05",
       "sheets": [
         {
           "name": "Сравнение",
@@ -7184,7 +7184,7 @@
                 [
                   "093",
                   "Pipe — implementation",
-                  390,
+                  370,
                   215,
                   111,
                   "Реализация"
@@ -7264,7 +7264,7 @@
     {
       "stem": "03_domain_and_persistence/LMX_Comparison_03_domain_and_persistence",
       "title": "Доменная модель и хранение данных",
-      "edition": "2026-12-02",
+      "edition": "2026-12-05",
       "sheets": [
         {
           "name": "Сравнение",
@@ -7292,7 +7292,7 @@
                 [
                   "094",
                   "FindById — implementation",
-                  414,
+                  393,
                   68,
                   266,
                   "Реализация"
@@ -7420,7 +7420,7 @@
                 [
                   "095",
                   "Specification combinator — implementation",
-                  1580,
+                  1561,
                   83,
                   176,
                   "Реализация"
@@ -7436,7 +7436,7 @@
                 [
                   "096",
                   "Money value equality — implementation",
-                  319,
+                  299,
                   268,
                   335,
                   "Реализация"
@@ -7639,7 +7639,7 @@
     {
       "stem": "05_cloud_and_resilience/LMX_Comparison_05_cloud_and_resilience",
       "title": "Облако, HTTP и отказоустойчивость",
-      "edition": "2026-12-02",
+      "edition": "2026-12-05",
       "sheets": [
         {
           "name": "Сравнение",
@@ -7675,7 +7675,7 @@
                 [
                   "097",
                   "Retry Library — Implementation",
-                  747,
+                  717,
                   276,
                   420,
                   "Реализация"
@@ -7813,7 +7813,7 @@
     {
       "stem": "06_async_and_messages/LMX_Comparison_06_async_and_messages",
       "title": "Асинхронность, исполнители и Message",
-      "edition": "2026-12-01",
+      "edition": "2026-12-05",
       "sheets": [
         {
           "name": "Сравнение",
@@ -7881,7 +7881,7 @@
                 [
                   "064",
                   "Future / Promise",
-                  288,
+                  268,
                   256,
                   292,
                   "Сценарий"
@@ -7996,7 +7996,7 @@
     {
       "stem": "07_state_coordination/LMX_Comparison_07_state_coordination",
       "title": "Координация состояния: Message и общая память",
-      "edition": "2026-11-29",
+      "edition": "2026-12-05",
       "sheets": [
         {
           "name": "Сравнение",
@@ -8032,7 +8032,7 @@
                 [
                   "067",
                   "Guarded Suspension",
-                  273,
+                  253,
                   208,
                   386,
                   "Сценарий"
@@ -8236,7 +8236,7 @@
     {
       "stem": "09_functional_computation/LMX_Comparison_09_functional_computation",
       "title": "Функциональные вычисления",
-      "edition": "2026-12-02",
+      "edition": "2026-12-05",
       "sheets": [
         {
           "name": "Сравнение",
@@ -8256,7 +8256,7 @@
                 [
                   "082",
                   "Monad",
-                  192,
+                  191,
                   183,
                   125,
                   135
@@ -8272,8 +8272,8 @@
                 [
                   "084",
                   "Execute Around",
-                  748,
-                  626,
+                  747,
+                  625,
                   642,
                   521
                 ],
@@ -8311,8 +8311,8 @@
                 "values": [
                   "Итого",
                   null,
-                  1524,
-                  1373,
+                  1522,
+                  1372,
                   1205,
                   1090
                 ],
@@ -8344,14 +8344,14 @@
                 [
                   "091",
                   "Maybe container and bind implementation",
-                  421,
+                  389,
                   271,
                   265
                 ],
                 [
                   "092",
                   "Trampoline container and runner implementation",
-                  574,
+                  560,
                   198,
                   303
                 ],
@@ -8404,7 +8404,7 @@
     {
       "stem": "10_algorithms/LMX_Comparison_10_algorithms",
       "title": "Распространённые алгоритмы",
-      "edition": "2026-12-02",
+      "edition": "2026-12-05",
       "sheets": [
         {
           "name": "Сравнение",
@@ -8426,7 +8426,7 @@
                 [
                   "100",
                   "Lower bound / двоичный поиск границы",
-                  532,
+                  508,
                   820,
                   "Python",
                   182,
@@ -8611,7 +8611,7 @@
     {
       "stem": "LMX_Comparison_2026-11-20",
       "title": "LMX: паттерны 1–9",
-      "edition": "2026-12-01",
+      "edition": "2026-12-05",
       "sheets": [
         {
           "name": "Сравнение",
@@ -8647,7 +8647,7 @@
                 [
                   "02",
                   "Strategy: LMX и семь других языков",
-                  206,
+                  209,
                   204,
                   428,
                   304,
@@ -8659,7 +8659,7 @@
                 [
                   "03",
                   "Factory: LMX и семь других языков",
-                  313,
+                  324,
                   328,
                   411,
                   297,
@@ -8683,7 +8683,7 @@
                 [
                   "05",
                   "Observer: LMX и семь других языков",
-                  230,
+                  232,
                   425,
                   565,
                   469,
@@ -8707,7 +8707,7 @@
                 [
                   "07",
                   "Command: LMX и семь других языков",
-                  210,
+                  204,
                   185,
                   317,
                   252,
@@ -8719,7 +8719,7 @@
                 [
                   "08",
                   "Template Method: LMX и семь других языков",
-                  243,
+                  247,
                   305,
                   543,
                   376,
@@ -8731,7 +8731,7 @@
                 [
                   "09",
                   "Visitor: LMX и семь других языков",
-                  462,
+                  463,
                   482,
                   717,
                   627,
@@ -8779,7 +8779,7 @@
                 "values": [
                   "Итого",
                   null,
-                  2252,
+                  2267,
                   2592,
                   3905,
                   3018,
@@ -8823,7 +8823,7 @@
     {
       "stem": "LMX_Comparison_10-18",
       "title": "LMX: паттерны 10–18",
-      "edition": "2026-11-30",
+      "edition": "2026-12-05",
       "sheets": [
         {
           "name": "Шаблоны 10–18",
@@ -8847,7 +8847,7 @@
                 [
                   "10",
                   "State: LMX и семь других языков",
-                  264,
+                  273,
                   250,
                   326,
                   307,
@@ -8859,7 +8859,7 @@
                 [
                   "11",
                   "Chain of Responsibility: LMX и семь других языков",
-                  305,
+                  309,
                   297,
                   549,
                   361,
@@ -8871,7 +8871,7 @@
                 [
                   "12",
                   "Composite: LMX и семь других языков",
-                  296,
+                  301,
                   295,
                   480,
                   453,
@@ -8883,7 +8883,7 @@
                 [
                   "13",
                   "Proxy: LMX и семь других языков",
-                  196,
+                  198,
                   181,
                   346,
                   209,
@@ -8907,7 +8907,7 @@
                 [
                   "15",
                   "Builder: LMX и семь других языков",
-                  355,
+                  360,
                   499,
                   574,
                   436,
@@ -8919,7 +8919,7 @@
                 [
                   "16",
                   "Prototype: LMX и семь других языков",
-                  180,
+                  181,
                   209,
                   280,
                   165,
@@ -8931,7 +8931,7 @@
                 [
                   "17",
                   "Memento: LMX и семь других языков",
-                  338,
+                  343,
                   396,
                   460,
                   381,
@@ -8943,7 +8943,7 @@
                 [
                   "18",
                   "Bridge: LMX и семь других языков",
-                  314,
+                  319,
                   320,
                   645,
                   399,
@@ -8991,7 +8991,7 @@
                 "values": [
                   "Итого",
                   null,
-                  2457,
+                  2493,
                   2651,
                   3934,
                   2947,
@@ -9035,7 +9035,7 @@
     {
       "stem": "LMX_Comparison_19-23",
       "title": "LMX: паттерны 19–23",
-      "edition": "2026-11-29",
+      "edition": "2026-12-05",
       "sheets": [
         {
           "name": "Шаблоны 19–23",
@@ -9071,7 +9071,7 @@
                 [
                   "20",
                   "Abstract Factory: LMX и семь других языков",
-                  428,
+                  433,
                   468,
                   591,
                   470,
@@ -9095,7 +9095,7 @@
                 [
                   "22",
                   "Mediator: LMX и семь других языков",
-                  350,
+                  355,
                   538,
                   406,
                   529,
@@ -9107,7 +9107,7 @@
                 [
                   "23",
                   "Interpreter: LMX и семь других языков",
-                  159,
+                  156,
                   185,
                   406,
                   312,
@@ -9151,7 +9151,7 @@
                 "values": [
                   "Итого",
                   null,
-                  1359,
+                  1366,
                   1627,
                   1970,
                   1778,
@@ -9191,7 +9191,7 @@
     {
       "stem": "examples/STATISTICS",
       "title": "LMX: все примеры",
-      "edition": "2026-12-02",
+      "edition": "2026-12-05",
       "sheets": [
         {
           "name": "Обзор",
@@ -9212,8 +9212,8 @@
                   "Haskell",
                   24,
                   9,
-                  2587,
-                  2134,
+                  2569,
+                  2116,
                   2794
                 ],
                 [
@@ -9228,8 +9228,8 @@
                   "Perl",
                   24,
                   24,
-                  11034,
-                  6409,
+                  11033,
+                  6408,
                   3963
                 ],
                 [
@@ -9439,8 +9439,8 @@
                 [
                   "V03",
                   "Inject a read dependency and check interaction counts",
-                  327,
-                  317,
+                  309,
+                  299,
                   459,
                   "Полная пара"
                 ],
@@ -9521,8 +9521,8 @@
                 "values": [
                   "Итого",
                   null,
-                  2587,
-                  2134,
+                  2569,
+                  2116,
                   2794,
                   null
                 ],
@@ -10082,8 +10082,8 @@
                 [
                   "P24",
                   "Освобождение ресурса при успехе и исключении",
-                  804,
-                  683,
+                  803,
+                  682,
                   365,
                   "Полная пара"
                 ]
@@ -10132,8 +10132,8 @@
                 "values": [
                   "Итого",
                   null,
-                  11034,
-                  6409,
+                  11033,
+                  6408,
                   3963,
                   null
                 ],
@@ -10194,49 +10194,49 @@
                 [
                   "Julia / JI01",
                   "Упорядоченные обходы, предикаты и свёртки",
-                  5356,
+                  5074,
                   2758
                 ],
                 [
                   "Julia / JI02",
                   "Границы, маски и устройство массивов",
-                  3747,
+                  3645,
                   2529
                 ],
                 [
                   "Julia / JI03",
                   "Изменение диапазона с сохранением target",
-                  2512,
+                  2433,
                   1230
                 ],
                 [
                   "Julia / JI04",
                   "Сортировка, уникальность и группировка",
-                  2418,
+                  2369,
                   1614
                 ],
                 [
                   "Perl / PI01",
                   "Общие последовательные коллекции",
-                  3105,
+                  2957,
                   1387
                 ],
                 [
                   "Perl / PI02",
                   "Срез и изменение диапазона",
-                  3554,
+                  3405,
                   1168
                 ],
                 [
                   "Perl / PI03",
                   "Стабильная сортировка и unique",
-                  1656,
+                  1621,
                   1174
                 ],
                 [
                   "Perl / PI04",
                   "Группировка с произвольным ключом",
-                  762,
+                  748,
                   568
                 ],
                 [
@@ -10254,31 +10254,31 @@
                 [
                   "Perl / PI07",
                   "Построение шаблонов и операции над regex-движком",
-                  8943,
+                  8546,
                   3999
                 ],
                 [
                   "Common Lisp (SBCL) / SI01",
                   "Обходы, фильтрация и свёртка",
-                  2537,
+                  2425,
                   1503
                 ],
                 [
                   "Common Lisp (SBCL) / SI02",
                   "Короткие предикаты, первый индекс и запись значения",
-                  1499,
+                  1409,
                   674
                 ],
                 [
                   "Common Lisp (SBCL) / SI03",
                   "Устойчивая сортировка и первые уникальные элементы",
-                  1656,
+                  1621,
                   1218
                 ],
                 [
                   "Common Lisp (SBCL) / SI04",
                   "Замена диапазона и сохранение target",
-                  1749,
+                  1720,
                   1262
                 ],
                 [
@@ -10290,7 +10290,7 @@
                 [
                   "Common Lisp (SBCL) / SI06",
                   "Мемоизация с явным равенством полного ключа",
-                  1152,
+                  1134,
                   508
                 ],
                 [
@@ -10302,19 +10302,19 @@
                 [
                   "Haskell / H03",
                   "partial",
-                  15750,
+                  15473,
                   699
                 ],
                 [
                   "Haskell / H06",
                   "compose",
-                  13823,
+                  13575,
                   389
                 ],
                 [
                   "Haskell / H07",
                   "lazy, once",
-                  14104,
+                  13856,
                   1309
                 ],
                 [
@@ -10682,7 +10682,7 @@
     {
       "stem": "examples/haskell_comparision/LMX_Comparison_Haskell",
       "title": "LMX / Haskell",
-      "edition": "2026-12-02",
+      "edition": "2026-12-05",
       "sheets": [
         {
           "name": "Примеры",
@@ -10854,8 +10854,8 @@
                 [
                   "V03",
                   "Inject a read dependency and check interaction counts",
-                  327,
-                  317,
+                  309,
+                  299,
                   459,
                   "Полная пара"
                 ],
@@ -10936,8 +10936,8 @@
                 "values": [
                   "Итого",
                   null,
-                  2587,
-                  2134,
+                  2569,
+                  2116,
                   2794,
                   null
                 ],
@@ -10989,19 +10989,19 @@
                 [
                   "H03",
                   "partial",
-                  15750,
+                  15473,
                   699
                 ],
                 [
                   "H06",
                   "compose",
-                  13823,
+                  13575,
                   389
                 ],
                 [
                   "H07",
                   "lazy, once",
-                  14104,
+                  13856,
                   1309
                 ],
                 [
@@ -11055,7 +11055,7 @@
     {
       "stem": "examples/julia_comparison/LMX_Comparison_Julia",
       "title": "LMX / Julia",
-      "edition": "2026-12-02",
+      "edition": "2026-12-05",
       "sheets": [
         {
           "name": "Примеры",
@@ -11401,25 +11401,25 @@
                 [
                   "JI01",
                   "Упорядоченные обходы, предикаты и свёртки",
-                  5356,
+                  5074,
                   2758
                 ],
                 [
                   "JI02",
                   "Границы, маски и устройство массивов",
-                  3747,
+                  3645,
                   2529
                 ],
                 [
                   "JI03",
                   "Изменение диапазона с сохранением target",
-                  2512,
+                  2433,
                   1230
                 ],
                 [
                   "JI04",
                   "Сортировка, уникальность и группировка",
-                  2418,
+                  2369,
                   1614
                 ]
               ],
@@ -11452,7 +11452,7 @@
     {
       "stem": "examples/perl_comparison/LMX_Comparison_Perl",
       "title": "LMX / Perl",
-      "edition": "2026-12-02",
+      "edition": "2026-12-05",
       "sheets": [
         {
           "name": "Примеры",
@@ -11656,8 +11656,8 @@
                 [
                   "P24",
                   "Освобождение ресурса при успехе и исключении",
-                  804,
-                  683,
+                  803,
+                  682,
                   365,
                   "Полная пара"
                 ]
@@ -11706,8 +11706,8 @@
                 "values": [
                   "Итого",
                   null,
-                  11034,
-                  6409,
+                  11033,
+                  6408,
                   3963,
                   null
                 ],
@@ -11768,25 +11768,25 @@
                 [
                   "PI01",
                   "Общие последовательные коллекции",
-                  3105,
+                  2957,
                   1387
                 ],
                 [
                   "PI02",
                   "Срез и изменение диапазона",
-                  3554,
+                  3405,
                   1168
                 ],
                 [
                   "PI03",
                   "Стабильная сортировка и unique",
-                  1656,
+                  1621,
                   1174
                 ],
                 [
                   "PI04",
                   "Группировка с произвольным ключом",
-                  762,
+                  748,
                   568
                 ],
                 [
@@ -11804,7 +11804,7 @@
                 [
                   "PI07",
                   "Построение шаблонов и операции над regex-движком",
-                  8943,
+                  8546,
                   3999
                 ]
               ],
@@ -11840,7 +11840,7 @@
     {
       "stem": "examples/SBCL_comparison/LMX_Comparison_SBCL",
       "title": "LMX / Common Lisp (SBCL)",
-      "edition": "2026-12-02",
+      "edition": "2026-12-05",
       "sheets": [
         {
           "name": "Сравнения",
@@ -12155,25 +12155,25 @@
                 [
                   "SI01",
                   "Обходы, фильтрация и свёртка",
-                  2537,
+                  2425,
                   1503
                 ],
                 [
                   "SI02",
                   "Короткие предикаты, первый индекс и запись значения",
-                  1499,
+                  1409,
                   674
                 ],
                 [
                   "SI03",
                   "Устойчивая сортировка и первые уникальные элементы",
-                  1656,
+                  1621,
                   1218
                 ],
                 [
                   "SI04",
                   "Замена диапазона и сохранение target",
-                  1749,
+                  1720,
                   1262
                 ],
                 [
@@ -12185,7 +12185,7 @@
                 [
                   "SI06",
                   "Мемоизация с явным равенством полного ключа",
-                  1152,
+                  1134,
                   508
                 ]
               ],
@@ -12220,7 +12220,7 @@
     {
       "stem": "STATISTICS_2026-11-22",
       "title": "LMX: сводная статистика",
-      "edition": "2026-12-02",
+      "edition": "2026-12-05",
       "sheets": [
         {
           "name": "Группы",
@@ -12281,7 +12281,7 @@
                   "Архитектура и границы компонентов",
                   "Реализация",
                   1,
-                  390,
+                  370,
                   null,
                   null,
                   "Java",
@@ -12305,7 +12305,7 @@
                   "Доменная модель и хранение данных",
                   "Реализация",
                   3,
-                  2313,
+                  2253,
                   null,
                   null,
                   "Python",
@@ -12365,7 +12365,7 @@
                   "Облако, HTTP и отказоустойчивость",
                   "Реализация",
                   1,
-                  747,
+                  717,
                   null,
                   null,
                   "Go",
@@ -12377,7 +12377,7 @@
                   "Асинхронность, исполнители и Message",
                   "Сценарий",
                   15,
-                  6438,
+                  6418,
                   null,
                   null,
                   "Go",
@@ -12389,7 +12389,7 @@
                   "Координация состояния: Message и общая память",
                   "Сценарий",
                   6,
-                  816,
+                  796,
                   null,
                   null,
                   "Java",
@@ -12414,7 +12414,7 @@
                   "Сценарии",
                   2,
                   null,
-                  2124,
+                  2100,
                   2503,
                   "Python",
                   625,
@@ -12537,7 +12537,7 @@
               "rows": [
                 [
                   "82",
-                  192,
+                  191,
                   183,
                   125,
                   135
@@ -12551,8 +12551,8 @@
                 ],
                 [
                   "84",
-                  748,
-                  626,
+                  747,
+                  625,
                   642,
                   521
                 ],
@@ -12587,8 +12587,8 @@
               "total": {
                 "values": [
                   "Итого",
-                  1524,
-                  1373,
+                  1522,
+                  1372,
                   1205,
                   1090
                 ],
@@ -12618,13 +12618,13 @@
               "rows": [
                 [
                   "91",
-                  421,
+                  389,
                   271,
                   265
                 ],
                 [
                   "92",
-                  574,
+                  560,
                   198,
                   303
                 ],
@@ -12837,8 +12837,8 @@
                 [
                   "V03",
                   "Inject a read dependency and check interaction counts",
-                  327,
-                  317,
+                  309,
+                  299,
                   459,
                   "Полная пара"
                 ],
@@ -12919,8 +12919,8 @@
                 "values": [
                   "Итого",
                   null,
-                  2587,
-                  2134,
+                  2569,
+                  2116,
                   2794,
                   null
                 ],
@@ -12970,7 +12970,7 @@
               "rows": [
                 [
                   "23 сценария",
-                  6068,
+                  6126,
                   6870,
                   9809,
                   7743,
@@ -13161,8 +13161,8 @@
                 ],
                 [
                   "V03",
-                  327,
-                  317,
+                  309,
+                  299,
                   "Два алгоритмических подхода",
                   "Процедурный вариант ветвится по результату; функциональный соединяет проверки выражением. Сам candidate вызывается ровно один раз, счётчик чтений сохраняется."
                 ],

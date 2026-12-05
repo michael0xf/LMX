@@ -3,7 +3,6 @@
 PythonText:
     []char: left
     []char: right
-    required: left right
     return: int
     equal:
         if: length(left) != length(right)
@@ -18,7 +17,6 @@ PythonText:
 PythonIdentity:
     @PythonRuntimeIdentity: expected
     @PythonRuntimeIdentity: actual
-    required: expected actual
     check:
         throws: copy(PythonBridgeThrows)
         if: PythonText\equal(expected\implementation; actual\implementation) = 0
@@ -41,7 +39,6 @@ PythonIdentity:
 PythonWheelAdmission:
     @PythonWheel: wheel
     @PythonRuntimeIdentity: runtime
-    required: wheel runtime
     check:
         throws: copy(PythonBridgeThrows)
         private: size_t: i 0
@@ -57,7 +54,6 @@ PythonWheelAdmission:
 PythonInstall:
     @PythonInstallerPort: port
     @PythonInstallPlan: plan
-    required: port plan
     return: @PythonInstallation
     apply:
         throws: copy(PythonBridgeThrows)

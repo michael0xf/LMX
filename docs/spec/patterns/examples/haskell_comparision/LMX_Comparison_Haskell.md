@@ -1,6 +1,6 @@
 # LMX / Haskell
 
-Редакция 2 декабря 2026 года. Полные размеры листингов.
+Редакция 5 декабря 2026 года. Полные размеры листингов.
 
 ## LMX / Haskell
 
@@ -27,12 +27,12 @@
 | R09 | Uninitialized payload and local versus graph write | 189 | 189 | 454 | Аналогия |
 | A01 | Shared structural slots and replacement field identity | 128 | 128 | 486 | Аналогия |
 | V02 | Whole ASCII ticket-code predicate | 226 | 161 | <span style="color:#176233"><u>146</u></span> | Полная пара |
-| V03 | Inject a read dependency and check interaction counts | 327 | <span style="color:#176233"><u>317</u></span> | 459 | Полная пара |
+| V03 | Inject a read dependency and check interaction counts | 309 | <span style="color:#176233"><u>299</u></span> | 459 | Полная пара |
 | V04 | Distinguish a named failure from a numeric result | <span style="color:#176233"><u>159</u></span> | <span style="color:#176233"><u>159</u></span> | 257 | Полная пара |
 | V05 | Command/read integration check and fault modes | <span style="color:#176233"><u>596</u></span> | <span style="color:#176233"><u>596</u></span> | 885 | Полная пара |
 | M01 | Serial state updates at one Message owner | <span style="color:#176233"><u>93</u></span> | <span style="color:#176233"><u>93</u></span> | 425 | Полная пара |
 | M05 | Void Message procedure without a fabricated reply | 49 | 49 | 289 | Аналогия |
-| Итого | — | 2587 | <span style="color:#176233"><u>2134</u></span> | 2794 | — |
+| Итого | — | 2569 | <span style="color:#176233"><u>2116</u></span> | 2794 | — |
 
 Итоги включают только полные пары. Аналогии и отсутствие контрольного листинга не считаются нулём.
 
@@ -49,9 +49,9 @@ LMX parser/runtime: NOT_RUN для изменённых листингов. Пр
 | ID | Операции | LMX — реализация | Контроль |
 | --- | --- | --- | --- |
 | H01 | apply | 2053 | <span style="color:#176233"><u>79</u></span> |
-| H03 | partial | 15750 | <span style="color:#176233"><u>699</u></span> |
-| H06 | compose | 13823 | <span style="color:#176233"><u>389</u></span> |
-| H07 | lazy, once | 14104 | <span style="color:#176233"><u>1309</u></span> |
+| H03 | partial | 15473 | <span style="color:#176233"><u>699</u></span> |
+| H06 | compose | 13575 | <span style="color:#176233"><u>389</u></span> |
+| H07 | lazy, once | 13856 | <span style="color:#176233"><u>1309</u></span> |
 | H09 | Cycles\iterate | <span style="color:#176233"><u>75</u></span> | 644 |
 | V02 | between | <span style="color:#176233"><u>240</u></span> | 315 |
 | R01 | derive / record composition | <span style="color:#176233"><u>71</u></span> | 108 |

@@ -6,7 +6,6 @@
 LmxServerApply:
     @LmxServerRuntimePort: runtime
     @LmxServerStage: stage
-    required: runtime stage
     return: @LmxServerReceipt
     apply:
         throws: copy(@LmxServerPortThrows)
@@ -21,7 +20,6 @@ LmxServerDispatch:
     @: scope
     int: sourceKind
     @: source
-    required: runtime scope sourceKind source
     return: @LmxServerReceipt
     execute:
         throws: copy(@LmxServerPortThrows)
@@ -50,17 +48,14 @@ LmxServerService:
     return: @LmxServerReceipt
     submitText:
         throws: copy(@LmxServerPortThrows)
-        required: source
         @LmxServerHandlerAPI: selected node\handler
         return: selected(runtime := node\runtime; scope := node\scope; sourceKind := 0; source := source)
     submitGraph:
         throws: copy(@LmxServerPortThrows)
-        required: graph
         @LmxServerHandlerAPI: selected node\handler
         return: selected(runtime := node\runtime; scope := node\scope; sourceKind := 1; source := graph)
     replaceHandler:
         throws: copy(@LmxServerPortThrows)
-        required: replacement
         @LmxServerHandlerAPI: admitted node\runtime\admitHandler(candidate := replacement; scope := node\scope)
         node\handler := admitted
         return: LmxServerReceiptMake\make(ok := 1; payload := node\handler)
@@ -68,7 +63,6 @@ LmxServerService:
 LmxServerCreate:
     @LmxServerRuntimePort: runtime
     @: scope
-    required: runtime scope
     return: @LmxServerService
     create:
         throws: copy(@LmxServerPortThrows)
@@ -87,7 +81,6 @@ LmxServerInspect:
     @: scope
     @: target
     @: projection
-    required: runtime scope target projection
     return: @LmxServerReceipt
     inspect:
         throws: copy(@runtime\inspect\throws)
@@ -98,7 +91,6 @@ LmxServerInsert:
     @: scope
     @: target
     @: source
-    required: runtime scope target source
     return: @LmxServerReceipt
     insert:
         throws: copy(@runtime\insert\throws)
@@ -109,7 +101,6 @@ LmxServerCopyTo:
     @: scope
     @: target
     @: source
-    required: runtime scope target source
     return: @LmxServerReceipt
     copyTo:
         throws: copy(@runtime\copyTo\throws)
@@ -120,7 +111,6 @@ LmxServerStep:
     @: scope
     @: execution
     []char: action
-    required: runtime scope execution action
     return: @LmxServerReceipt
     step:
         throws: copy(@runtime\step\throws)

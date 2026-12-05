@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libssh2 | [Справка](../../docs/core_catalog/bindings/systems_libssh2.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/systems_libssh2.lm3) | Подключения SSH2, удалённые команды и передача файлов по SCP и SFTP. |
+| libssh2 | [Справка](../../docs/core_catalog/bindings/systems_libssh2.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L35373) | Подключения SSH2, удалённые команды и передача файлов по SCP и SFTP. |
 
 ## Содержание
 
@@ -37,14 +37,14 @@
 | `cbtype`, `callback`, `errcode`, `errmsg` | cbtype выбирает назначение callback. Set_last_error записывает в сеанс код errcode и текст errmsg. |
 | `want_reply`, `interval`, `timeout` | want_reply требует ответ на keepalive; interval — секунды между проверками. Set_timeout принимает миллисекунды и 0 отключает тайм-аут. Set_read_timeout принимает секунды; значение ≤ 0 выбирает 60 секунд. |
 
-- [`net\ssh\libssh2_keepalive_config`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1886)
-- [`net\ssh\libssh2_session_banner_set`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2296)
-- [`net\ssh\libssh2_session_callback_set`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2321)
-- [`net\ssh\libssh2_session_callback_set2`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2335)
-- [`net\ssh\libssh2_session_set_blocking`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2522)
-- [`net\ssh\libssh2_session_set_last_error`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2535)
-- [`net\ssh\libssh2_session_set_read_timeout`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2549)
-- [`net\ssh\libssh2_session_set_timeout`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2562)
+- [`net\ssh\keepalive_config`](../../docs/core_catalog/bindings/net.lm2#L38426)
+- [`net\ssh\session_banner_set`](../../docs/core_catalog/bindings/net.lm2#L38454)
+- [`net\ssh\session_callback_set`](../../docs/core_catalog/bindings/net.lm2#L38456)
+- [`net\ssh\session_callback_set2`](../../docs/core_catalog/bindings/net.lm2#L38457)
+- [`net\ssh\session_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L38471)
+- [`net\ssh\session_set_last_error`](../../docs/core_catalog/bindings/net.lm2#L38472)
+- [`net\ssh\session_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L38473)
+- [`net\ssh\session_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L38474)
 
 ### Операции над рабочим состоянием
 
@@ -57,17 +57,17 @@
 | `errmsg`, `errmsg_len`, `want_buf` | Last_error возвращает текст и его байтовую длину; want_buf выбирает выделенную копию вместо внутреннего указателя. Копию освобождают libssh2_free. |
 | `method_type`, `prefs`, `algs` | method_type выбирает категорию алгоритма. prefs задаёт список предпочтений, methods возвращает согласованный алгоритм, supported_algs — массив доступных имён через algs. |
 
-- [`net\ssh\libssh2_keepalive_send`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1900)
-- [`net\ssh\libssh2_session_abstract`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2272)
-- [`net\ssh\libssh2_session_disconnect_ex`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2349)
-- [`net\ssh\libssh2_session_flag`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2364)
-- [`net\ssh\libssh2_session_handshake`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2426)
-- [`net\ssh\libssh2_session_last_errno`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2468)
-- [`net\ssh\libssh2_session_last_error`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2480)
-- [`net\ssh\libssh2_session_method_pref`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2495)
-- [`net\ssh\libssh2_session_methods`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2509)
-- [`net\ssh\libssh2_session_startup`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2575)
-- [`net\ssh\libssh2_session_supported_algs`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2588)
+- [`net\ssh\keepalive_send`](../../docs/core_catalog/bindings/net.lm2#L38427)
+- [`net\ssh\session_abstract`](../../docs/core_catalog/bindings/net.lm2#L38452)
+- [`net\ssh\session_disconnect_ex`](../../docs/core_catalog/bindings/net.lm2#L38458)
+- [`net\ssh\session_flag`](../../docs/core_catalog/bindings/net.lm2#L38459)
+- [`net\ssh\session_handshake`](../../docs/core_catalog/bindings/net.lm2#L38464)
+- [`net\ssh\session_last_errno`](../../docs/core_catalog/bindings/net.lm2#L38467)
+- [`net\ssh\session_last_error`](../../docs/core_catalog/bindings/net.lm2#L38468)
+- [`net\ssh\session_method_pref`](../../docs/core_catalog/bindings/net.lm2#L38469)
+- [`net\ssh\session_methods`](../../docs/core_catalog/bindings/net.lm2#L38470)
+- [`net\ssh\session_startup`](../../docs/core_catalog/bindings/net.lm2#L38475)
+- [`net\ssh\session_supported_algs`](../../docs/core_catalog/bindings/net.lm2#L38476)
 
 ### Чтение состояния и параметров
 
@@ -75,13 +75,13 @@
 
 `session` — существующий сеанс; запрос возвращает его banner, режим блокировки или тайм-аут. Get_timeout возвращает миллисекунды, get_read_timeout — секунды.
 
-- [`net\ssh\libssh2_session_banner_get`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2284)
-- [`net\ssh\libssh2_session_get_blocking`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2390)
-- [`net\ssh\libssh2_session_get_read_timeout`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2402)
-- [`net\ssh\libssh2_session_get_timeout`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2414)
+- [`net\ssh\session_banner_get`](../../docs/core_catalog/bindings/net.lm2#L38453)
+- [`net\ssh\session_get_blocking`](../../docs/core_catalog/bindings/net.lm2#L38461)
+- [`net\ssh\session_get_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L38462)
+- [`net\ssh\session_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L38463)
 
 <a id="example-capi_a6a231b558cfc21e"></a>
-#### Пример: `net\ssh\libssh2_session_get_blocking`
+#### Пример: `net\ssh\session_get_blocking`
 
 Переключение новой сессии в неблокирующий режим и чтение флага режима.
 
@@ -89,12 +89,11 @@
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_systems_libssh2\capi_a6a231b558cfc21e(request := activeRequest)
+            return: net\ssh\libssh2\prepared\session_get_blocking(request := activeRequest)
 ```
 
 Подготовленный request содержит следующие нативные аргументы:
@@ -110,7 +109,7 @@ Examples:
 
 В проверке примера ожидается: `0`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/systems_libssh2.help.lmx#L45) · [Тест на LMX](../../docs/core_catalog/bindings/systems_libssh2.help.lmx#L62)
+[Пример на LMX](../../docs/core_catalog/bindings/systems_libssh2.help.lmx#L47) · [Тест на LMX](../../docs/core_catalog/bindings/systems_libssh2.help.lmx#L63)
 
 
 ### Завершение и освобождение
@@ -119,7 +118,7 @@ Examples:
 
 `session` — освобождаемый сеанс SSH; освобождение завершает его время жизни после успешного возврата.
 
-- [`net\ssh\libssh2_session_free`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2378)
+- [`net\ssh\session_free`](../../docs/core_catalog/bindings/net.lm2#L38460)
 
 ### Подготовка и сброс состояния
 
@@ -130,7 +129,7 @@ Examples:
 | `my_alloc`, `my_free`, `my_realloc` | Необязательные функции выделения, освобождения и изменения размера памяти нового сеанса; NULL выбирает стандартную функцию. |
 | `abstract` | Пользовательский указатель, связанный с сеансом и передаваемый его обработчикам. |
 
-- [`net\ssh\libssh2_session_init_ex`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2453)
+- [`net\ssh\session_init_ex`](../../docs/core_catalog/bindings/net.lm2#L38466)
 
 <a id="purpose-authentication"></a>
 ## Аутентификация и ключи
@@ -152,36 +151,36 @@ Examples:
 | `filename`, `line`, `len`, `type`, `known`, `buffer`, `buflen`, `outlen`, `comment`, `commentlen` | Readfile/writeline читает или пишет записи формата type; line/comment имеют байтовые длины. Writeline форматирует known в buffer ёмкостью buflen и сообщает outlen. У session_hostkey len/type — выходы длины и типа ключа. |
 | `name`, `name_len`, `blob`, `blob_len`, `attrs`, `num_attrs`, `overwrite`, `num_keys`, `pkey_list`, `banner` | Управление открытыми ключами получает имя, двоичные данные и num_attrs атрибутов; overwrite разрешает замену. List_fetch возвращает num_keys записей через pkey_list. Userauth_banner возвращает приветствие через banner. |
 
-- [`net\ssh\libssh2_agent_connect`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1249)
-- [`net\ssh\libssh2_agent_disconnect`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1261)
-- [`net\ssh\libssh2_agent_list_identities`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1323)
-- [`net\ssh\libssh2_agent_sign`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1348)
-- [`net\ssh\libssh2_agent_userauth`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1367)
-- [`net\ssh\libssh2_channel_request_auth_agent`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1664)
-- [`net\ssh\libssh2_hostkey_hash`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1873)
-- [`net\ssh\libssh2_knownhost_add`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1913)
-- [`net\ssh\libssh2_knownhost_addc`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1931)
-- [`net\ssh\libssh2_knownhost_check`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1951)
-- [`net\ssh\libssh2_knownhost_checkp`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1968)
-- [`net\ssh\libssh2_knownhost_del`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1986)
-- [`net\ssh\libssh2_knownhost_readfile`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2037)
-- [`net\ssh\libssh2_knownhost_readline`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2051)
-- [`net\ssh\libssh2_knownhost_writefile`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2066)
-- [`net\ssh\libssh2_knownhost_writeline`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2080)
-- [`net\ssh\libssh2_publickey_add_ex`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2124)
-- [`net\ssh\libssh2_publickey_list_fetch`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2155)
-- [`net\ssh\libssh2_publickey_remove_ex`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2182)
-- [`net\ssh\libssh2_session_hostkey`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2439)
-- [`net\ssh\libssh2_userauth_authenticated`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2999)
-- [`net\ssh\libssh2_userauth_banner`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L3011)
-- [`net\ssh\libssh2_userauth_hostbased_fromfile_ex`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L3024)
-- [`net\ssh\libssh2_userauth_keyboard_interactive_ex`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L3045)
-- [`net\ssh\libssh2_userauth_list`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L3060)
-- [`net\ssh\libssh2_userauth_password_ex`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L3074)
-- [`net\ssh\libssh2_userauth_publickey`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L3091)
-- [`net\ssh\libssh2_userauth_publickey_fromfile_ex`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L3108)
-- [`net\ssh\libssh2_userauth_publickey_frommemory`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L3125)
-- [`net\ssh\libssh2_userauth_publickey_sk`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L3144)
+- [`net\ssh\agent_connect`](../../docs/core_catalog/bindings/net.lm2#L38378)
+- [`net\ssh\agent_disconnect`](../../docs/core_catalog/bindings/net.lm2#L38379)
+- [`net\ssh\agent_list_identities`](../../docs/core_catalog/bindings/net.lm2#L38384)
+- [`net\ssh\agent_sign`](../../docs/core_catalog/bindings/net.lm2#L38386)
+- [`net\ssh\agent_userauth`](../../docs/core_catalog/bindings/net.lm2#L38387)
+- [`net\ssh\channel_request_auth_agent`](../../docs/core_catalog/bindings/net.lm2#L38408)
+- [`net\ssh\hostkey_hash`](../../docs/core_catalog/bindings/net.lm2#L38424)
+- [`net\ssh\knownhost_add`](../../docs/core_catalog/bindings/net.lm2#L38428)
+- [`net\ssh\knownhost_addc`](../../docs/core_catalog/bindings/net.lm2#L38429)
+- [`net\ssh\knownhost_check`](../../docs/core_catalog/bindings/net.lm2#L38430)
+- [`net\ssh\knownhost_checkp`](../../docs/core_catalog/bindings/net.lm2#L38431)
+- [`net\ssh\knownhost_del`](../../docs/core_catalog/bindings/net.lm2#L38432)
+- [`net\ssh\knownhost_readfile`](../../docs/core_catalog/bindings/net.lm2#L38436)
+- [`net\ssh\knownhost_readline`](../../docs/core_catalog/bindings/net.lm2#L38437)
+- [`net\ssh\knownhost_writefile`](../../docs/core_catalog/bindings/net.lm2#L38438)
+- [`net\ssh\knownhost_writeline`](../../docs/core_catalog/bindings/net.lm2#L38439)
+- [`net\ssh\publickey_add_ex`](../../docs/core_catalog/bindings/net.lm2#L38442)
+- [`net\ssh\publickey_list_fetch`](../../docs/core_catalog/bindings/net.lm2#L38444)
+- [`net\ssh\publickey_remove_ex`](../../docs/core_catalog/bindings/net.lm2#L38446)
+- [`net\ssh\session_hostkey`](../../docs/core_catalog/bindings/net.lm2#L38465)
+- [`net\ssh\userauth_authenticated`](../../docs/core_catalog/bindings/net.lm2#L38505)
+- [`net\ssh\userauth_banner`](../../docs/core_catalog/bindings/net.lm2#L38506)
+- [`net\ssh\userauth_hostbased_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L38507)
+- [`net\ssh\userauth_keyboard_interactive_ex`](../../docs/core_catalog/bindings/net.lm2#L38508)
+- [`net\ssh\userauth_list`](../../docs/core_catalog/bindings/net.lm2#L38509)
+- [`net\ssh\userauth_password_ex`](../../docs/core_catalog/bindings/net.lm2#L38510)
+- [`net\ssh\userauth_publickey`](../../docs/core_catalog/bindings/net.lm2#L38511)
+- [`net\ssh\userauth_publickey_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L38512)
+- [`net\ssh\userauth_publickey_frommemory`](../../docs/core_catalog/bindings/net.lm2#L38513)
+- [`net\ssh\userauth_publickey_sk`](../../docs/core_catalog/bindings/net.lm2#L38514)
 
 ### Завершение и освобождение
 
@@ -192,10 +191,10 @@ Examples:
 | `agent`, `hosts` | Объект агента либо набор известных узлов, освобождаемый соответствующей free-функцией. |
 | `pkey`, `pkey_list` | List_free освобождает список pkey_list, полученный у подсистемы pkey; shutdown завершает саму подсистему. |
 
-- [`net\ssh\libssh2_agent_free`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1273)
-- [`net\ssh\libssh2_knownhost_free`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1999)
-- [`net\ssh\libssh2_publickey_list_free`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2169)
-- [`net\ssh\libssh2_publickey_shutdown`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2198)
+- [`net\ssh\agent_free`](../../docs/core_catalog/bindings/net.lm2#L38380)
+- [`net\ssh\knownhost_free`](../../docs/core_catalog/bindings/net.lm2#L38433)
+- [`net\ssh\publickey_list_free`](../../docs/core_catalog/bindings/net.lm2#L38445)
+- [`net\ssh\publickey_shutdown`](../../docs/core_catalog/bindings/net.lm2#L38447)
 
 ### Чтение состояния и параметров
 
@@ -206,9 +205,9 @@ Examples:
 | `agent`, `hosts` | Объект агента или набор известных узлов, записи которого обходятся; get_identity_path возвращает путь сокета агента. |
 | `prev`, `store` | prev — предыдущая запись, NULL начинает обход; store получает следующую запись. |
 
-- [`net\ssh\libssh2_agent_get_identity`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1285)
-- [`net\ssh\libssh2_agent_get_identity_path`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1299)
-- [`net\ssh\libssh2_knownhost_get`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2011)
+- [`net\ssh\agent_get_identity`](../../docs/core_catalog/bindings/net.lm2#L38381)
+- [`net\ssh\agent_get_identity_path`](../../docs/core_catalog/bindings/net.lm2#L38382)
+- [`net\ssh\knownhost_get`](../../docs/core_catalog/bindings/net.lm2#L38434)
 
 ### Подготовка и сброс состояния
 
@@ -216,9 +215,9 @@ Examples:
 
 `session` — сеанс, к которому привязывается новый объект агента, набора известных узлов или подсистемы открытых ключей.
 
-- [`net\ssh\libssh2_agent_init`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1311)
-- [`net\ssh\libssh2_knownhost_init`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2025)
-- [`net\ssh\libssh2_publickey_init`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2143)
+- [`net\ssh\agent_init`](../../docs/core_catalog/bindings/net.lm2#L38383)
+- [`net\ssh\knownhost_init`](../../docs/core_catalog/bindings/net.lm2#L38435)
+- [`net\ssh\publickey_init`](../../docs/core_catalog/bindings/net.lm2#L38443)
 
 ### Настройки и обработчики
 
@@ -226,7 +225,7 @@ Examples:
 
 `agent` — объект агента; `path` задаёт путь его сокета для последующего подключения.
 
-- [`net\ssh\libssh2_agent_set_identity_path`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1335)
+- [`net\ssh\agent_set_identity_path`](../../docs/core_catalog/bindings/net.lm2#L38385)
 
 <a id="purpose-channels"></a>
 ## Каналы и команды
@@ -239,9 +238,9 @@ Examples:
 
 `channel` — канал: close начинает закрытие, wait_closed ожидает его завершения, free освобождает объект канала.
 
-- [`net\ssh\libssh2_channel_close`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1410)
-- [`net\ssh\libssh2_channel_free`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1518)
-- [`net\ssh\libssh2_channel_wait_closed`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1767)
+- [`net\ssh\channel_close`](../../docs/core_catalog/bindings/net.lm2#L38390)
+- [`net\ssh\channel_free`](../../docs/core_catalog/bindings/net.lm2#L38398)
+- [`net\ssh\channel_wait_closed`](../../docs/core_catalog/bindings/net.lm2#L38415)
 
 ### Операции над рабочим состоянием
 
@@ -257,29 +256,29 @@ Examples:
 | `term`, `term_len`, `modes`, `modes_len`, `width`, `height`, `width_px`, `height_px` | PTY получает имя терминала и закодированные режимы с байтовыми длинами; width/height — столбцы/строки, width_px/height_px — пиксели. |
 | `signame`, `signame_len`, `single_connection`, `auth_proto`, `auth_cookie`, `screen_number` | signame задаёт отправляемый сигнал. Для X11 single_connection ограничивает число соединений, auth_proto/auth_cookie задают аутентификацию, screen_number выбирает экран. |
 
-- [`net\ssh\libssh2_channel_direct_streamlocal_ex`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1422)
-- [`net\ssh\libssh2_channel_direct_tcpip_ex`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1437)
-- [`net\ssh\libssh2_channel_eof`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1453)
-- [`net\ssh\libssh2_channel_flush_ex`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1465)
-- [`net\ssh\libssh2_channel_forward_accept`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1478)
-- [`net\ssh\libssh2_channel_forward_cancel`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1490)
-- [`net\ssh\libssh2_channel_forward_listen_ex`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1502)
-- [`net\ssh\libssh2_channel_handle_extended_data`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1560)
-- [`net\ssh\libssh2_channel_handle_extended_data2`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1573)
-- [`net\ssh\libssh2_channel_open_ex`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1586)
-- [`net\ssh\libssh2_channel_process_startup`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1604)
-- [`net\ssh\libssh2_channel_read_ex`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1620)
-- [`net\ssh\libssh2_channel_receive_window_adjust`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1635)
-- [`net\ssh\libssh2_channel_receive_window_adjust2`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1649)
-- [`net\ssh\libssh2_channel_request_pty_ex`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1676)
-- [`net\ssh\libssh2_channel_send_eof`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1712)
-- [`net\ssh\libssh2_channel_signal_ex`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1753)
-- [`net\ssh\libssh2_channel_wait_eof`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1779)
-- [`net\ssh\libssh2_channel_window_read_ex`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1791)
-- [`net\ssh\libssh2_channel_window_write_ex`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1805)
-- [`net\ssh\libssh2_channel_write_ex`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1818)
-- [`net\ssh\libssh2_channel_x11_req_ex`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1833)
-- [`net\ssh\libssh2_poll_channel_read`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2111)
+- [`net\ssh\channel_direct_streamlocal_ex`](../../docs/core_catalog/bindings/net.lm2#L38391)
+- [`net\ssh\channel_direct_tcpip_ex`](../../docs/core_catalog/bindings/net.lm2#L38392)
+- [`net\ssh\channel_eof`](../../docs/core_catalog/bindings/net.lm2#L38393)
+- [`net\ssh\channel_flush_ex`](../../docs/core_catalog/bindings/net.lm2#L38394)
+- [`net\ssh\channel_forward_accept`](../../docs/core_catalog/bindings/net.lm2#L38395)
+- [`net\ssh\channel_forward_cancel`](../../docs/core_catalog/bindings/net.lm2#L38396)
+- [`net\ssh\channel_forward_listen_ex`](../../docs/core_catalog/bindings/net.lm2#L38397)
+- [`net\ssh\channel_handle_extended_data`](../../docs/core_catalog/bindings/net.lm2#L38401)
+- [`net\ssh\channel_handle_extended_data2`](../../docs/core_catalog/bindings/net.lm2#L38402)
+- [`net\ssh\channel_open_ex`](../../docs/core_catalog/bindings/net.lm2#L38403)
+- [`net\ssh\channel_process_startup`](../../docs/core_catalog/bindings/net.lm2#L38404)
+- [`net\ssh\channel_read_ex`](../../docs/core_catalog/bindings/net.lm2#L38405)
+- [`net\ssh\channel_receive_window_adjust`](../../docs/core_catalog/bindings/net.lm2#L38406)
+- [`net\ssh\channel_receive_window_adjust2`](../../docs/core_catalog/bindings/net.lm2#L38407)
+- [`net\ssh\channel_request_pty_ex`](../../docs/core_catalog/bindings/net.lm2#L38409)
+- [`net\ssh\channel_send_eof`](../../docs/core_catalog/bindings/net.lm2#L38411)
+- [`net\ssh\channel_signal_ex`](../../docs/core_catalog/bindings/net.lm2#L38414)
+- [`net\ssh\channel_wait_eof`](../../docs/core_catalog/bindings/net.lm2#L38416)
+- [`net\ssh\channel_window_read_ex`](../../docs/core_catalog/bindings/net.lm2#L38417)
+- [`net\ssh\channel_window_write_ex`](../../docs/core_catalog/bindings/net.lm2#L38418)
+- [`net\ssh\channel_write_ex`](../../docs/core_catalog/bindings/net.lm2#L38419)
+- [`net\ssh\channel_x11_req_ex`](../../docs/core_catalog/bindings/net.lm2#L38420)
+- [`net\ssh\poll_channel_read`](../../docs/core_catalog/bindings/net.lm2#L38441)
 
 ### Чтение состояния и параметров
 
@@ -291,10 +290,10 @@ Examples:
 | `exitsignal`, `exitsignal_len`, `errmsg`, `errmsg_len`, `langtag`, `langtag_len` | Выходы получают сигнал завершения, описание ошибки и язык с отдельными байтовыми длинами. |
 | `width`, `height`, `width_px`, `height_px` | Request_pty_size меняет размер терминала: столбцы/строки и дополнительный размер в пикселях. |
 
-- [`net\ssh\libssh2_channel_get_exit_signal`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1530)
-- [`net\ssh\libssh2_channel_get_exit_status`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1548)
-- [`net\ssh\libssh2_channel_request_pty_size_ex`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1696)
-- [`net\ssh\libssh2_sftp_get_channel`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2653)
+- [`net\ssh\channel_get_exit_signal`](../../docs/core_catalog/bindings/net.lm2#L38399)
+- [`net\ssh\channel_get_exit_status`](../../docs/core_catalog/bindings/net.lm2#L38400)
+- [`net\ssh\channel_request_pty_size_ex`](../../docs/core_catalog/bindings/net.lm2#L38410)
+- [`net\ssh\sftp_get_channel`](../../docs/core_catalog/bindings/net.lm2#L38481)
 
 ### Настройки и обработчики
 
@@ -305,8 +304,8 @@ Examples:
 | `channel`, `blocking` | Канал и флаг блокирующего режима; режим связан с содержащим канал сеансом. |
 | `varname`, `varname_len`, `value`, `value_len` | Имя и значение переменной окружения удалённого процесса, каждое со своей байтовой длиной. |
 
-- [`net\ssh\libssh2_channel_set_blocking`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1724)
-- [`net\ssh\libssh2_channel_setenv_ex`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1737)
+- [`net\ssh\channel_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L38412)
+- [`net\ssh\channel_setenv_ex`](../../docs/core_catalog/bindings/net.lm2#L38413)
 
 <a id="purpose-files"></a>
 ## Передача файлов
@@ -326,32 +325,32 @@ SFTP и SCP задают файловый обмен с собственными
 | `buffer`, `buffer_maxlen`, `count`, `longentry`, `longentry_maxlen`, `offset` | Read/readdir заполняет buffer ёмкостью buffer_maxlen, write читает count байтов. Readdir может вернуть длинную запись в longentry. Seek задаёт абсолютное смещение offset в байтах. |
 | `target`, `target_len`, `link_type` | link_type выбирает создание ссылки, чтение ссылки или разрешение пути; target — входной путь для создания либо выходной буфер ёмкостью target_len для чтения. |
 
-- [`net\ssh\libssh2_scp_recv`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2210)
-- [`net\ssh\libssh2_scp_recv2`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2224)
-- [`net\ssh\libssh2_scp_send64`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2238)
-- [`net\ssh\libssh2_scp_send_ex`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2255)
-- [`net\ssh\libssh2_session_block_directions`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2309)
-- [`net\ssh\libssh2_sftp_fstat_ex`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2614)
-- [`net\ssh\libssh2_sftp_fstatvfs`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2628)
-- [`net\ssh\libssh2_sftp_fsync`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2641)
-- [`net\ssh\libssh2_sftp_last_error`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2677)
-- [`net\ssh\libssh2_sftp_mkdir_ex`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2689)
-- [`net\ssh\libssh2_sftp_open_ex`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2704)
-- [`net\ssh\libssh2_sftp_open_ex_r`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2721)
-- [`net\ssh\libssh2_sftp_posix_rename_ex`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2739)
-- [`net\ssh\libssh2_sftp_read`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2755)
-- [`net\ssh\libssh2_sftp_readdir_ex`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2769)
-- [`net\ssh\libssh2_sftp_rename_ex`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2786)
-- [`net\ssh\libssh2_sftp_rmdir_ex`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2803)
-- [`net\ssh\libssh2_sftp_seek`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2817)
-- [`net\ssh\libssh2_sftp_seek64`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2830)
-- [`net\ssh\libssh2_sftp_stat_ex`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2855)
-- [`net\ssh\libssh2_sftp_statvfs`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2871)
-- [`net\ssh\libssh2_sftp_symlink_ex`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2886)
-- [`net\ssh\libssh2_sftp_tell`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2903)
-- [`net\ssh\libssh2_sftp_tell64`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2915)
-- [`net\ssh\libssh2_sftp_unlink_ex`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2927)
-- [`net\ssh\libssh2_sftp_write`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2941)
+- [`net\ssh\scp_recv`](../../docs/core_catalog/bindings/net.lm2#L38448)
+- [`net\ssh\scp_recv2`](../../docs/core_catalog/bindings/net.lm2#L38449)
+- [`net\ssh\scp_send64`](../../docs/core_catalog/bindings/net.lm2#L38450)
+- [`net\ssh\scp_send_ex`](../../docs/core_catalog/bindings/net.lm2#L38451)
+- [`net\ssh\session_block_directions`](../../docs/core_catalog/bindings/net.lm2#L38455)
+- [`net\ssh\sftp_fstat_ex`](../../docs/core_catalog/bindings/net.lm2#L38478)
+- [`net\ssh\sftp_fstatvfs`](../../docs/core_catalog/bindings/net.lm2#L38479)
+- [`net\ssh\sftp_fsync`](../../docs/core_catalog/bindings/net.lm2#L38480)
+- [`net\ssh\sftp_last_error`](../../docs/core_catalog/bindings/net.lm2#L38483)
+- [`net\ssh\sftp_mkdir_ex`](../../docs/core_catalog/bindings/net.lm2#L38484)
+- [`net\ssh\sftp_open_ex`](../../docs/core_catalog/bindings/net.lm2#L38485)
+- [`net\ssh\sftp_open_ex_r`](../../docs/core_catalog/bindings/net.lm2#L38486)
+- [`net\ssh\sftp_posix_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L38487)
+- [`net\ssh\sftp_read`](../../docs/core_catalog/bindings/net.lm2#L38488)
+- [`net\ssh\sftp_readdir_ex`](../../docs/core_catalog/bindings/net.lm2#L38489)
+- [`net\ssh\sftp_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L38490)
+- [`net\ssh\sftp_rmdir_ex`](../../docs/core_catalog/bindings/net.lm2#L38491)
+- [`net\ssh\sftp_seek`](../../docs/core_catalog/bindings/net.lm2#L38492)
+- [`net\ssh\sftp_seek64`](../../docs/core_catalog/bindings/net.lm2#L38493)
+- [`net\ssh\sftp_stat_ex`](../../docs/core_catalog/bindings/net.lm2#L38495)
+- [`net\ssh\sftp_statvfs`](../../docs/core_catalog/bindings/net.lm2#L38496)
+- [`net\ssh\sftp_symlink_ex`](../../docs/core_catalog/bindings/net.lm2#L38497)
+- [`net\ssh\sftp_tell`](../../docs/core_catalog/bindings/net.lm2#L38498)
+- [`net\ssh\sftp_tell64`](../../docs/core_catalog/bindings/net.lm2#L38499)
+- [`net\ssh\sftp_unlink_ex`](../../docs/core_catalog/bindings/net.lm2#L38500)
+- [`net\ssh\sftp_write`](../../docs/core_catalog/bindings/net.lm2#L38501)
 
 ### Завершение и освобождение
 
@@ -359,8 +358,8 @@ SFTP и SCP задают файловый обмен с собственными
 
 `handle` — закрываемый файл/каталог; `sftp` — завершаемая подсистема передачи файлов.
 
-- [`net\ssh\libssh2_sftp_close_handle`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2602)
-- [`net\ssh\libssh2_sftp_shutdown`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2843)
+- [`net\ssh\sftp_close_handle`](../../docs/core_catalog/bindings/net.lm2#L38477)
+- [`net\ssh\sftp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L38494)
 
 ### Подготовка и сброс состояния
 
@@ -368,7 +367,7 @@ SFTP и SCP задают файловый обмен с собственными
 
 `session` — установленный SSH-сеанс, внутри которого создаётся подсистема SFTP.
 
-- [`net\ssh\libssh2_sftp_init`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2665)
+- [`net\ssh\sftp_init`](../../docs/core_catalog/bindings/net.lm2#L38482)
 
 <a id="purpose-resources"></a>
 ## Настройка, ресурсы и диагностика
@@ -383,16 +382,16 @@ SFTP и SCP задают файловый обмен с собственными
 | `data`, `data_len`, `sig`, `sig_len`, `abstract` | Подпись security key читает data_len байтов data, использует состояние abstract и возвращает подпись и её длину через sig/sig_len. |
 | `bitmask`, `context`, `callback` | bitmask выбирает категории трассировки; callback получает сообщения и пользовательский context. |
 
-- [`net\ssh\libssh2_banner_set`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1381)
-- [`net\ssh\libssh2_base64_decode`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1394)
-- [`net\ssh\libssh2_crypto_engine`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1849)
-- [`net\ssh\libssh2_exit`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1234)
-- [`net\ssh\libssh2_free`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1860)
-- [`net\ssh\libssh2_init`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L1239)
-- [`net\ssh\libssh2_poll`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2097)
-- [`net\ssh\libssh2_sign_sk`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2955)
-- [`net\ssh\libssh2_trace`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2972)
-- [`net\ssh\libssh2_trace_sethandler`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L2985)
-- [`net\ssh\libssh2_version`](../../docs/core_catalog/bindings/systems_libssh2.lm3#L3165)
+- [`net\ssh\banner_set`](../../docs/core_catalog/bindings/net.lm2#L38388)
+- [`net\ssh\base64_decode`](../../docs/core_catalog/bindings/net.lm2#L38389)
+- [`net\ssh\crypto_engine`](../../docs/core_catalog/bindings/net.lm2#L38421)
+- [`net\ssh\exit`](../../docs/core_catalog/bindings/net.lm2#L38422)
+- [`net\ssh\free`](../../docs/core_catalog/bindings/net.lm2#L38423)
+- [`net\ssh\init`](../../docs/core_catalog/bindings/net.lm2#L38425)
+- [`net\ssh\poll`](../../docs/core_catalog/bindings/net.lm2#L38440)
+- [`net\ssh\sign_sk`](../../docs/core_catalog/bindings/net.lm2#L38502)
+- [`net\ssh\trace`](../../docs/core_catalog/bindings/net.lm2#L38503)
+- [`net\ssh\trace_sethandler`](../../docs/core_catalog/bindings/net.lm2#L38504)
+- [`net\ssh\version`](../../docs/core_catalog/bindings/net.lm2#L38515)
 
 [Все группы операторов](../operators.ru.md)

@@ -12,9 +12,9 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_libsodium.lm3) | Аутентифицированное шифрование, хеширование и защищённая память. |
-| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_mbedtls.lm3) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
-| Monocypher | [Справка](../../docs/core_catalog/bindings/systems_monocypher.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/systems_monocypher.lm3) | Шифрование, хеширование, обмен ключами и цифровые подписи. |
+| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L2226) | Аутентифицированное шифрование, хеширование и защищённая память. |
+| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L10650) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
+| Monocypher | [Справка](../../docs/core_catalog/bindings/systems_monocypher.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L26054) | Шифрование, хеширование, обмен ключами и цифровые подписи. |
 
 <a id="purpose-key-exchange"></a>
 ## Согласование ключей
@@ -31,43 +31,43 @@
 
 Буферы key/nonce/`mac` имеют размеры своего семейства. Низкоуровневая padded-форма box/open использует нулевой префикс по ZEROBYTES/BOXZEROBYTES; easy и detached получают сообщение без этого префикса.
 
-- [`crypto\crypto_box_curve25519xchacha20poly1305_beforenm`](../../docs/core_catalog/bindings/base_libsodium.lm3#L6797)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_beforenmbytes`](../../docs/core_catalog/bindings/base_libsodium.lm3#L3986)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_detached`](../../docs/core_catalog/bindings/base_libsodium.lm3#L6811)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_detached_afternm`](../../docs/core_catalog/bindings/base_libsodium.lm3#L6829)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_easy`](../../docs/core_catalog/bindings/base_libsodium.lm3#L6846)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_easy_afternm`](../../docs/core_catalog/bindings/base_libsodium.lm3#L6863)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_keypair`](../../docs/core_catalog/bindings/base_libsodium.lm3#L6879)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_macbytes`](../../docs/core_catalog/bindings/base_libsodium.lm3#L3992)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/base_libsodium.lm3#L3998)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_noncebytes`](../../docs/core_catalog/bindings/base_libsodium.lm3#L4004)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_open_detached`](../../docs/core_catalog/bindings/base_libsodium.lm3#L6892)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_open_detached_afternm`](../../docs/core_catalog/bindings/base_libsodium.lm3#L6910)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_open_easy`](../../docs/core_catalog/bindings/base_libsodium.lm3#L6927)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_open_easy_afternm`](../../docs/core_catalog/bindings/base_libsodium.lm3#L6944)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_publickeybytes`](../../docs/core_catalog/bindings/base_libsodium.lm3#L4010)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_seal`](../../docs/core_catalog/bindings/base_libsodium.lm3#L6960)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_seal_open`](../../docs/core_catalog/bindings/base_libsodium.lm3#L6975)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_sealbytes`](../../docs/core_catalog/bindings/base_libsodium.lm3#L4016)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_secretkeybytes`](../../docs/core_catalog/bindings/base_libsodium.lm3#L4022)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_seed_keypair`](../../docs/core_catalog/bindings/base_libsodium.lm3#L6991)
-- [`crypto\crypto_box_curve25519xchacha20poly1305_seedbytes`](../../docs/core_catalog/bindings/base_libsodium.lm3#L4028)
-- [`crypto\crypto_box_curve25519xsalsa20poly1305`](../../docs/core_catalog/bindings/base_libsodium.lm3#L7005)
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_afternm`](../../docs/core_catalog/bindings/base_libsodium.lm3#L7022)
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_beforenm`](../../docs/core_catalog/bindings/base_libsodium.lm3#L7038)
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_beforenmbytes`](../../docs/core_catalog/bindings/base_libsodium.lm3#L4034)
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_boxzerobytes`](../../docs/core_catalog/bindings/base_libsodium.lm3#L4040)
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_keypair`](../../docs/core_catalog/bindings/base_libsodium.lm3#L7052)
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_macbytes`](../../docs/core_catalog/bindings/base_libsodium.lm3#L4046)
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/base_libsodium.lm3#L4052)
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_noncebytes`](../../docs/core_catalog/bindings/base_libsodium.lm3#L4058)
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_open`](../../docs/core_catalog/bindings/base_libsodium.lm3#L7065)
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_open_afternm`](../../docs/core_catalog/bindings/base_libsodium.lm3#L7082)
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_publickeybytes`](../../docs/core_catalog/bindings/base_libsodium.lm3#L4064)
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_secretkeybytes`](../../docs/core_catalog/bindings/base_libsodium.lm3#L4070)
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_seed_keypair`](../../docs/core_catalog/bindings/base_libsodium.lm3#L7098)
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_seedbytes`](../../docs/core_catalog/bindings/base_libsodium.lm3#L4076)
-- [`crypto\crypto_box_curve25519xsalsa20poly1305_zerobytes`](../../docs/core_catalog/bindings/base_libsodium.lm3#L4082)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L27502)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_beforenmbytes`](../../docs/core_catalog/bindings/crypto.lm2#L27503)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_detached`](../../docs/core_catalog/bindings/crypto.lm2#L27504)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L27505)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_easy`](../../docs/core_catalog/bindings/crypto.lm2#L27506)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L27507)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L27508)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L27509)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L27510)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L27511)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_open_detached`](../../docs/core_catalog/bindings/crypto.lm2#L27512)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_open_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L27513)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_open_easy`](../../docs/core_catalog/bindings/crypto.lm2#L27514)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_open_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L27515)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L27516)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_seal`](../../docs/core_catalog/bindings/crypto.lm2#L27517)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_seal_open`](../../docs/core_catalog/bindings/crypto.lm2#L27518)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_sealbytes`](../../docs/core_catalog/bindings/crypto.lm2#L27519)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L27520)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L27521)
+- [`crypto\crypto_box_curve25519xchacha20poly1305_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L27522)
+- [`crypto\crypto_box_curve25519xsalsa20poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L27523)
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L27524)
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L27525)
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_beforenmbytes`](../../docs/core_catalog/bindings/crypto.lm2#L27526)
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_boxzerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L27527)
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L27528)
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L27529)
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L27530)
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L27531)
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_open`](../../docs/core_catalog/bindings/crypto.lm2#L27532)
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_open_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L27533)
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L27534)
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L27535)
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L27536)
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L27537)
+- [`crypto\crypto_box_curve25519xsalsa20poly1305_zerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L27538)
 
 ### Ключи направлений сеанса
 
@@ -79,15 +79,15 @@
 | `client_pk`, `client_sk`, `server_pk`, `server_sk` | Client/server session keys получает свою пару и открытый ключ другой стороны. |
 | `rx`, `tx` | Выходные ключи приёма и передачи: client `rx` соответствует server `tx`, client `tx` — server `rx`. Размеры ключей возвращают size-функции семейства. |
 
-- [`crypto\crypto_kx_client_session_keys`](../../docs/core_catalog/bindings/base_libsodium.lm3#L8867)
-- [`crypto\crypto_kx_keypair`](../../docs/core_catalog/bindings/base_libsodium.lm3#L8883)
-- [`crypto\crypto_kx_primitive`](../../docs/core_catalog/bindings/base_libsodium.lm3#L8896)
-- [`crypto\crypto_kx_publickeybytes`](../../docs/core_catalog/bindings/base_libsodium.lm3#L4724)
-- [`crypto\crypto_kx_secretkeybytes`](../../docs/core_catalog/bindings/base_libsodium.lm3#L4730)
-- [`crypto\crypto_kx_seed_keypair`](../../docs/core_catalog/bindings/base_libsodium.lm3#L8907)
-- [`crypto\crypto_kx_seedbytes`](../../docs/core_catalog/bindings/base_libsodium.lm3#L4736)
-- [`crypto\crypto_kx_server_session_keys`](../../docs/core_catalog/bindings/base_libsodium.lm3#L8921)
-- [`crypto\crypto_kx_sessionkeybytes`](../../docs/core_catalog/bindings/base_libsodium.lm3#L4742)
+- [`crypto\crypto_kx_client_session_keys`](../../docs/core_catalog/bindings/crypto.lm2#L27802)
+- [`crypto\crypto_kx_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L27803)
+- [`crypto\crypto_kx_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L27804)
+- [`crypto\crypto_kx_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L27805)
+- [`crypto\crypto_kx_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L27806)
+- [`crypto\crypto_kx_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L27807)
+- [`crypto\crypto_kx_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L27808)
+- [`crypto\crypto_kx_server_session_keys`](../../docs/core_catalog/bindings/crypto.lm2#L27809)
+- [`crypto\crypto_kx_sessionkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L27810)
 
 ### Получение общего секрета
 
@@ -104,52 +104,52 @@
 | `alg`, `key`, `peer_key`, `peer_key_length`, `output_length` | В PSA `alg` выбирает алгоритм, `peer_key` содержит открытый ключ другой стороны длиной `peer_key_length` байт, `output_length` получает размер секрета. В ECDH `key` — импортируемая пара ключей Mbed TLS. |
 | `verbose` | Ненулевое значение включает вывод результатов самопроверки. |
 
-- [`crypto\crypto_scalarmult`](../../docs/core_catalog/bindings/base_libsodium.lm3#L9455)
-- [`crypto\crypto_scalarmult_base`](../../docs/core_catalog/bindings/base_libsodium.lm3#L9469)
-- [`crypto\crypto_scalarmult_bytes`](../../docs/core_catalog/bindings/base_libsodium.lm3#L5186)
-- [`crypto\crypto_scalarmult_curve25519`](../../docs/core_catalog/bindings/base_libsodium.lm3#L9482)
-- [`crypto\crypto_scalarmult_curve25519_base`](../../docs/core_catalog/bindings/base_libsodium.lm3#L9496)
-- [`crypto\crypto_scalarmult_curve25519_bytes`](../../docs/core_catalog/bindings/base_libsodium.lm3#L5192)
-- [`crypto\crypto_scalarmult_curve25519_scalarbytes`](../../docs/core_catalog/bindings/base_libsodium.lm3#L5198)
-- [`crypto\crypto_scalarmult_primitive`](../../docs/core_catalog/bindings/base_libsodium.lm3#L9563)
-- [`crypto\crypto_scalarmult_ristretto255`](../../docs/core_catalog/bindings/base_libsodium.lm3#L9574)
-- [`crypto\crypto_scalarmult_ristretto255_base`](../../docs/core_catalog/bindings/base_libsodium.lm3#L9588)
-- [`crypto\crypto_scalarmult_ristretto255_bytes`](../../docs/core_catalog/bindings/base_libsodium.lm3#L5216)
-- [`crypto\crypto_scalarmult_ristretto255_scalarbytes`](../../docs/core_catalog/bindings/base_libsodium.lm3#L5222)
-- [`crypto\crypto_scalarmult_scalarbytes`](../../docs/core_catalog/bindings/base_libsodium.lm3#L5228)
-- [`crypto\crypto_x25519`](../../docs/core_catalog/bindings/systems_monocypher.lm3#L1316)
-- [`crypto\crypto_x25519_dirty_fast`](../../docs/core_catalog/bindings/systems_monocypher.lm3#L1330)
-- [`crypto\crypto_x25519_dirty_small`](../../docs/core_catalog/bindings/systems_monocypher.lm3#L1343)
-- [`crypto\crypto_x25519_inverse`](../../docs/core_catalog/bindings/systems_monocypher.lm3#L1356)
-- [`crypto\crypto_x25519_public_key`](../../docs/core_catalog/bindings/systems_monocypher.lm3#L1370)
-- [`crypto\mbedtls_dhm_calc_secret`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L11907)
-- [`crypto\mbedtls_dhm_free`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L11924) — Освободить и очистить компоненты контекста DHM.
-- [`crypto\mbedtls_dhm_get_bitlen`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L11936) — Получить размер простого модуля в битах.
-- [`crypto\mbedtls_dhm_get_len`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L11948) — Получить размер простого модуля в байтах.
-- [`crypto\mbedtls_dhm_get_value`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L11960) — Скопировать параметр ключа DHM.
-- [`crypto\mbedtls_dhm_init`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L11974) — Инициализировать контекст DHM.
-- [`crypto\mbedtls_dhm_make_params`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L11986) — Создать пару ключей DHM и экспортировать открытую часть с параметрами DHM в формате сообщения TLS `ServerKeyExchange`.
-- [`crypto\mbedtls_dhm_make_public`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L12003)
-- [`crypto\mbedtls_dhm_parse_dhm`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L12020) — Разобрать параметры DHM в формате PEM или DER.
-- [`crypto\mbedtls_dhm_parse_dhmfile`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L12034) — Загрузить и разобрать параметры DHM из файла.
-- [`crypto\mbedtls_dhm_read_params`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L12047) — Разобрать параметры DHM в сообщении TLS `ServerKeyExchange`: модуль, генератор и открытый ключ.
-- [`crypto\mbedtls_dhm_read_public`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L12061)
-- [`crypto\mbedtls_dhm_self_test`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L9209) — Выполнить самопроверку DHM.
-- [`crypto\mbedtls_dhm_set_group`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L12075) — Задать простой модуль и генератор.
-- [`crypto\mbedtls_ecdh_calc_secret`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L12115)
-- [`crypto\mbedtls_ecdh_can_do`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L12132) — Проверить пригодность группы для ECDH.
-- [`crypto\mbedtls_ecdh_compute_shared`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L12144) — Вычислить общий секрет.
-- [`crypto\mbedtls_ecdh_enable_restart`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L12161) — Включить для контекста возможность приостановить и возобновить вычисления EC; по умолчанию она выключена.
-- [`crypto\mbedtls_ecdh_free`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L12173) — Освободить контекст.
-- [`crypto\mbedtls_ecdh_gen_public`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L12185)
-- [`crypto\mbedtls_ecdh_get_grp_id`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L12201) — Получить группу ECP для заданного контекста.
-- [`crypto\mbedtls_ecdh_get_params`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L12213) — Подготовить контекст ECDH на основе ключа EC.
-- [`crypto\mbedtls_ecdh_init`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L12227) — Инициализировать контекст ECDH.
-- [`crypto\mbedtls_ecdh_make_params`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L12239) — Создать пару ключей EC и экспортировать её в формате сообщения TLS `ServerKeyExchange`.
-- [`crypto\mbedtls_ecdh_make_public`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L12256) — Создать открытый ключ и экспортировать его как содержимое TLS `ClientKeyExchange`.
-- [`crypto\mbedtls_ecdh_read_params`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L12273) — Разобрать параметры ECDHE в сообщении TLS `ServerKeyExchange`.
-- [`crypto\mbedtls_ecdh_read_public`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L12287) — Разобрать и обработать содержимое ECDHE сообщения TLS `ClientKeyExchange`.
-- [`crypto\mbedtls_ecdh_setup`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L12301) — Подготовить контекст ECDH по заданным сведениям.
-- [`crypto\psa_raw_key_agreement`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L23128)
+- [`crypto\crypto_scalarmult`](../../docs/core_catalog/bindings/crypto.lm2#L27927)
+- [`crypto\crypto_scalarmult_base`](../../docs/core_catalog/bindings/crypto.lm2#L27928)
+- [`crypto\crypto_scalarmult_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L27929)
+- [`crypto\crypto_scalarmult_curve25519`](../../docs/core_catalog/bindings/crypto.lm2#L27930)
+- [`crypto\crypto_scalarmult_curve25519_base`](../../docs/core_catalog/bindings/crypto.lm2#L27931)
+- [`crypto\crypto_scalarmult_curve25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L27932)
+- [`crypto\crypto_scalarmult_curve25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L27933)
+- [`crypto\crypto_scalarmult_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L27940)
+- [`crypto\crypto_scalarmult_ristretto255`](../../docs/core_catalog/bindings/crypto.lm2#L27941)
+- [`crypto\crypto_scalarmult_ristretto255_base`](../../docs/core_catalog/bindings/crypto.lm2#L27942)
+- [`crypto\crypto_scalarmult_ristretto255_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L27943)
+- [`crypto\crypto_scalarmult_ristretto255_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L27944)
+- [`crypto\crypto_scalarmult_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L27945)
+- [`crypto\crypto_x25519`](../../docs/core_catalog/bindings/crypto.lm2#L28118)
+- [`crypto\crypto_x25519_dirty_fast`](../../docs/core_catalog/bindings/crypto.lm2#L28119)
+- [`crypto\crypto_x25519_dirty_small`](../../docs/core_catalog/bindings/crypto.lm2#L28120)
+- [`crypto\crypto_x25519_inverse`](../../docs/core_catalog/bindings/crypto.lm2#L28121)
+- [`crypto\crypto_x25519_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L28122)
+- [`crypto\mbedtls_dhm_calc_secret`](../../docs/core_catalog/bindings/crypto.lm2#L28345)
+- [`crypto\mbedtls_dhm_free`](../../docs/core_catalog/bindings/crypto.lm2#L28346) — Освободить и очистить компоненты контекста DHM.
+- [`crypto\mbedtls_dhm_get_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L28347) — Получить размер простого модуля в битах.
+- [`crypto\mbedtls_dhm_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L28348) — Получить размер простого модуля в байтах.
+- [`crypto\mbedtls_dhm_get_value`](../../docs/core_catalog/bindings/crypto.lm2#L28349) — Скопировать параметр ключа DHM.
+- [`crypto\mbedtls_dhm_init`](../../docs/core_catalog/bindings/crypto.lm2#L28350) — Инициализировать контекст DHM.
+- [`crypto\mbedtls_dhm_make_params`](../../docs/core_catalog/bindings/crypto.lm2#L28351) — Создать пару ключей DHM и экспортировать открытую часть с параметрами DHM в формате сообщения TLS `ServerKeyExchange`.
+- [`crypto\mbedtls_dhm_make_public`](../../docs/core_catalog/bindings/crypto.lm2#L28352)
+- [`crypto\mbedtls_dhm_parse_dhm`](../../docs/core_catalog/bindings/crypto.lm2#L28353) — Разобрать параметры DHM в формате PEM или DER.
+- [`crypto\mbedtls_dhm_parse_dhmfile`](../../docs/core_catalog/bindings/crypto.lm2#L28354) — Загрузить и разобрать параметры DHM из файла.
+- [`crypto\mbedtls_dhm_read_params`](../../docs/core_catalog/bindings/crypto.lm2#L28355) — Разобрать параметры DHM в сообщении TLS `ServerKeyExchange`: модуль, генератор и открытый ключ.
+- [`crypto\mbedtls_dhm_read_public`](../../docs/core_catalog/bindings/crypto.lm2#L28356)
+- [`crypto\mbedtls_dhm_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L28357) — Выполнить самопроверку DHM.
+- [`crypto\mbedtls_dhm_set_group`](../../docs/core_catalog/bindings/crypto.lm2#L28358) — Задать простой модуль и генератор.
+- [`crypto\mbedtls_ecdh_calc_secret`](../../docs/core_catalog/bindings/crypto.lm2#L28361)
+- [`crypto\mbedtls_ecdh_can_do`](../../docs/core_catalog/bindings/crypto.lm2#L28362) — Проверить пригодность группы для ECDH.
+- [`crypto\mbedtls_ecdh_compute_shared`](../../docs/core_catalog/bindings/crypto.lm2#L28363) — Вычислить общий секрет.
+- [`crypto\mbedtls_ecdh_enable_restart`](../../docs/core_catalog/bindings/crypto.lm2#L28364) — Включить для контекста возможность приостановить и возобновить вычисления EC; по умолчанию она выключена.
+- [`crypto\mbedtls_ecdh_free`](../../docs/core_catalog/bindings/crypto.lm2#L28365) — Освободить контекст.
+- [`crypto\mbedtls_ecdh_gen_public`](../../docs/core_catalog/bindings/crypto.lm2#L28366)
+- [`crypto\mbedtls_ecdh_get_grp_id`](../../docs/core_catalog/bindings/crypto.lm2#L28367) — Получить группу ECP для заданного контекста.
+- [`crypto\mbedtls_ecdh_get_params`](../../docs/core_catalog/bindings/crypto.lm2#L28368) — Подготовить контекст ECDH на основе ключа EC.
+- [`crypto\mbedtls_ecdh_init`](../../docs/core_catalog/bindings/crypto.lm2#L28369) — Инициализировать контекст ECDH.
+- [`crypto\mbedtls_ecdh_make_params`](../../docs/core_catalog/bindings/crypto.lm2#L28370) — Создать пару ключей EC и экспортировать её в формате сообщения TLS `ServerKeyExchange`.
+- [`crypto\mbedtls_ecdh_make_public`](../../docs/core_catalog/bindings/crypto.lm2#L28371) — Создать открытый ключ и экспортировать его как содержимое TLS `ClientKeyExchange`.
+- [`crypto\mbedtls_ecdh_read_params`](../../docs/core_catalog/bindings/crypto.lm2#L28372) — Разобрать параметры ECDHE в сообщении TLS `ServerKeyExchange`.
+- [`crypto\mbedtls_ecdh_read_public`](../../docs/core_catalog/bindings/crypto.lm2#L28373) — Разобрать и обработать содержимое ECDHE сообщения TLS `ClientKeyExchange`.
+- [`crypto\mbedtls_ecdh_setup`](../../docs/core_catalog/bindings/crypto.lm2#L28374) — Подготовить контекст ECDH по заданным сведениям.
+- [`crypto\psa_raw_key_agreement`](../../docs/core_catalog/bindings/crypto.lm2#L28935)
 
 [Все группы операторов](../operators.ru.md) · [Криптография](crypto.ru.md)

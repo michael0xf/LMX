@@ -12,7 +12,7 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 3105 | 4928 | 167 |
+| LMX | 2957 | 4729 | 160 |
 | Perl | <span style="color:#176233"><u>1387</u></span> | 1937 | 85 |
 
 ## LMX
@@ -23,7 +23,6 @@
 FxMap:
     @: items
     @: transform
-    required: items transform
     return: @
     map:
         throws: copy(@FxThrows\traversal)
@@ -44,7 +43,6 @@ FxMap:
 FxFilter:
     @: items
     @: accepts
-    required: items accepts
     return: @
     filter:
         throws: copy(@FxThrows\traversal)
@@ -73,7 +71,6 @@ FxFold:
     @: items
     @: seed
     @: step
-    required: items seed step
     return: @
     fold:
         throws: FxCallFailure FxKernelFailure FxTypeToken ReceiverIndex
@@ -95,7 +92,6 @@ FxScan:
     @: items
     @: seed
     @: step
-    required: items seed step
     return: @
     scan:
         throws: copy(@FxThrows\traversal)
@@ -122,7 +118,6 @@ FxScan:
 FxSeqAny:
     @: items
     @: accepts
-    required: items accepts
     return: int
     any:
         throws: copy(@FxThrows\predicate)
@@ -144,7 +139,6 @@ FxSeqAny:
 FxSeqAll:
     @: items
     @: accepts
-    required: items accepts
     return: int
     all:
         throws: copy(@FxThrows\predicate)
@@ -166,7 +160,6 @@ FxSeqAll:
 FxSeqBind:
     @: items
     @: next
-    required: items next
     return: @
     bind:
         throws: copy(@FxThrows\traversal)

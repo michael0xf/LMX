@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| LibSVGTiny | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.lm3) | Разбор поддерживаемого подмножества SVG в диаграмму путей, текста и цветов с явным владением диаграммой. |
+| LibSVGTiny | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L96747) | Разбор поддерживаемого подмножества SVG в диаграмму путей, текста и цветов с явным владением диаграммой. |
 
 <a id="purpose-operations"></a>
 ## Разбор SVG в векторные фигуры
@@ -26,9 +26,9 @@
 | `buffer`, `size` | Исходные байты SVG и их длина. |
 | `url` | Базовый адрес документа. |
 
-- [`image\svg\svgtiny_create`](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.lm3#L36)
-- [`image\svg\svgtiny_free`](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.lm3#L47)
-- [`image\svg\svgtiny_parse`](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.lm3#L59)
+- [`image\svg\svgtiny_create`](../../docs/core_catalog/bindings/image.lm2#L96822)
+- [`image\svg\svgtiny_free`](../../docs/core_catalog/bindings/image.lm2#L96823)
+- [`image\svg\svgtiny_parse`](../../docs/core_catalog/bindings/image.lm2#L96824)
 
 <a id="example-capi_58bd4a7e8160fa7a"></a>
 ### Пример: `image\svg\svgtiny_parse`
@@ -39,12 +39,11 @@
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_netsurf_extra_libsvgtiny\capi_58bd4a7e8160fa7a(request := activeRequest)
+            return: image\svg\libsvgtiny\prepared\svgtiny_parse(request := activeRequest)
 ```
 
 Подготовленный request содержит следующие нативные аргументы:
@@ -64,6 +63,6 @@ Examples:
 
 В проверке примера ожидается: `0`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lmx#L70) · [Тест на LMX](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lmx#L107)
+[Пример на LMX](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lmx#L72) · [Тест на LMX](../../docs/core_catalog/bindings/netsurf_extra_libsvgtiny.help.lmx#L108)
 
 [Все группы операторов](../operators.ru.md)

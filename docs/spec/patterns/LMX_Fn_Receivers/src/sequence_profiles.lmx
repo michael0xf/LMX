@@ -13,7 +13,6 @@ FxProfileRange:
     @: stop
     @: step
     @FxRangeProfile: profile
-    required: start stop step profile
     return: @
     range:
         throws: copy(@FxThrows\traversal) FxPredicate SequenceElement SequenceStep
@@ -38,7 +37,6 @@ FxCodecApply:
     @: value
     @: operation
     @: arguments ()
-    required: value operation
     return: @
     apply:
         throws: copy(@FxThrows\traversal)
@@ -48,7 +46,6 @@ FxProfileFormat:
     @: value
     @: profile
     @: arguments ()
-    required: value profile
     return: @
     format:
         throws: copy(@FxThrows\traversal)
@@ -58,7 +55,6 @@ FxProfileParse:
     @: source
     @: profile
     @: arguments ()
-    required: source profile
     return: @
     parse:
         throws: copy(@FxThrows\traversal)
@@ -71,7 +67,6 @@ FxTextTrim:
     []char: chars " \t\r\n\v\f"
     @: predicate 0
     @: same 0
-    required: text
     return: []char
     trim:
         throws: copy(@FxThrows\predicate) FxShape SequenceSize
@@ -87,7 +82,6 @@ FxTextPad:
     []char: text
     int: width
     []char: fill " "
-    required: text width
     return: []char
     padLeft:
         throws: copy(@FxThrows\sequence)
@@ -99,7 +93,6 @@ FxTextPad:
 FxTextJoin:
     @: parts
     []char: separator ""
-    required: parts
     return: []char
     join:
         throws: copy(@FxThrows\mutation)
@@ -109,7 +102,6 @@ FxTextCycle:
     []char: items
     int: count
     int: rejectNegative 0
-    required: items count
     return: []char
     cycle:
         throws: copy(@FxThrows\sequence)

@@ -2,7 +2,6 @@ PlainInput:
     int: x
     return: int
     read:
-        required: x
         return: x
 
 RunUnmarkedMissing:

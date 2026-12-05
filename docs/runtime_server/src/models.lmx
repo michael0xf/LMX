@@ -51,7 +51,6 @@ LmxServerExchange:
 LmxServerReceiptMake:
     int: ok
     @: payload
-    required: ok payload
     return: @LmxServerReceipt
     make:
         @: result (merge(@LmxServerReceipt; ()))
@@ -62,7 +61,6 @@ LmxServerReceiptMake:
 LmxServerDecide:
     int: finished
     @: observation
-    required: finished observation
     return: @LmxServerDecision
     make:
         @: result (merge(@LmxServerDecision; ()))
@@ -74,7 +72,6 @@ LmxServerExchangeMake:
     []char: kind
     @: payload
     @: previous
-    required: kind payload previous
     return: @LmxServerExchange
     make:
         @: result (merge(@LmxServerExchange; ()))

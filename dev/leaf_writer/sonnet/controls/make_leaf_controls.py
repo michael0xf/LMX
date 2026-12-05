@@ -239,7 +239,8 @@ for place, held, source, value, name, outcome, rule in (
 
 # Frame reads (Opus, 30 November; Fable's review of draft 2, 7.6): the path read received by a declaration of the same
 # type, no comparison, so the rows prove the restorer without the evaluator. A declaration receiving a record without a
-# value is admitted and declares its place without a value; required refuses such a place. Recorded apart (frame_read/).
+# value is admitted and declares its place without a value. required checks explicit call arguments, not presence.
+# Recorded apart (frame_read/); ordinary path-read controls above check missing values.
 frames, framed = {}, []
 for receiver, key in ([(r[1], r[1].replace("_Bool", "cBool")) for r in rows if r[2] == "1"]
                       + [("@", "pointer"), ("c.int", "c_int"), ("c.long", "c_long")]):
@@ -250,15 +251,15 @@ for receiver, key in ([(r[1], r[1].replace("_Bool", "cBool")) for r in rows if r
         name = "%s_%s_frame" % (key, kind)
         declared = "%s: x %s" % (receiver, first) if ready else "%s: x" % receiver
         if ready:
-            what = "a declaration receives the value read by a path and passes required"
+            what = "a declaration receives the value read by a path"
             outcome, rule = "exit 42", "the restorer reads the leaf into the frame place"
         elif checked:
-            what = "required refuses a place declared from a record without a value"
-            outcome, rule = "refusal", "uninit:T does not pass required (#required-receiver)"
+            what = "a declaration preserves a record without a value"
+            outcome, rule = "exit 42", "the declaration admits absence; a later value consumer checks it (#uninit-zero-payload)"
         else:
             what = "a declaration admits a record without a value"
             outcome, rule = "exit 42", "the declaration is admitted, v has no value (Fable 7.6; #adapter-behavior)"
-        check = "required: v\n" if checked else ""
+        check = ""
         text = "@: S (\n    %s\n)\n%s: v S\\x\n%sint: a 42\n" % (declared, receiver, check) + END
         frames[name] = program(name, "%s (%s)" % (what, receiver), text)
         framed.append((name, receiver, "frame", outcome, "", rule))

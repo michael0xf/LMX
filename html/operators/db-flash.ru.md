@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| FlashDB | [Справка](../../docs/core_catalog/bindings/storage_extra_flashdb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3) | Встраиваемое хранилище ключ/значение и временных рядов с CRC-защитой сохранённых записей. |
+| FlashDB | [Справка](../../docs/core_catalog/bindings/storage_extra_flashdb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L19413) | Встраиваемое хранилище ключ/значение и временных рядов с CRC-защитой сохранённых записей. |
 
 ## Содержание
 
@@ -28,15 +28,15 @@ FlashDB предоставляет поиск значения по ключу �
 | `db`, `key`, `itr`, `blob`, `kv` | База FlashDB, ключ или текущая запись итератора. Blob описывает данные и доступный буфер для значения переменной длины. |
 | `cb`, `cb_arg`, `from`, `to` | Обработчики обхода, блокировки и времени с пользовательскими данными. from/to задают диапазон временных меток, status — состояние журнальной записи; cmd/arg передают управляющий запрос. |
 
-- [`db\flash\fdb_blob_read`](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3#L311)
-- [`db\flash\fdb_kv_get`](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3#L351)
-- [`db\flash\fdb_kv_get_blob`](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3#L364)
-- [`db\flash\fdb_kv_get_obj`](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3#L378)
-- [`db\flash\fdb_kv_iterate`](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3#L392)
-- [`db\flash\fdb_kv_iterator_init`](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3#L405)
-- [`db\flash\fdb_tsl_iter`](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3#L619)
-- [`db\flash\fdb_tsl_iter_by_time`](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3#L633)
-- [`db\flash\fdb_tsl_iter_reverse`](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3#L649)
+- [`db\flash\fdb_blob_read`](../../docs/core_catalog/bindings/db.lm2#L20072)
+- [`db\flash\fdb_kv_get`](../../docs/core_catalog/bindings/db.lm2#L20075)
+- [`db\flash\fdb_kv_get_blob`](../../docs/core_catalog/bindings/db.lm2#L20076)
+- [`db\flash\fdb_kv_get_obj`](../../docs/core_catalog/bindings/db.lm2#L20077)
+- [`db\flash\fdb_kv_iterate`](../../docs/core_catalog/bindings/db.lm2#L20078)
+- [`db\flash\fdb_kv_iterator_init`](../../docs/core_catalog/bindings/db.lm2#L20079)
+- [`db\flash\fdb_tsl_iter`](../../docs/core_catalog/bindings/db.lm2#L20095)
+- [`db\flash\fdb_tsl_iter_by_time`](../../docs/core_catalog/bindings/db.lm2#L20096)
+- [`db\flash\fdb_tsl_iter_reverse`](../../docs/core_catalog/bindings/db.lm2#L20097)
 
 <a id="purpose-write"></a>
 ## Запись и удаление
@@ -49,11 +49,11 @@ FlashDB предоставляет поиск значения по ключу �
 | `value` | Значение и его буфер, начальные пары key/value либо имя и путь хранилища. max_len ограничивает длину записи TSDB. |
 | `lock`, `unlock`, `status` | Обработчики обхода, блокировки и времени с пользовательскими данными. from/to задают диапазон временных меток, status — состояние журнальной записи; cmd/arg передают управляющий запрос. |
 
-- [`db\flash\fdb_kv_set`](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3#L430)
-- [`db\flash\fdb_kv_set_blob`](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3#L444)
-- [`db\flash\fdb_kv_set_default`](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3#L458)
-- [`db\flash\fdb_tsl_set_status`](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3#L690)
-- [`db\flash\lmx_fdb_set_callbacks`](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3#L717)
+- [`db\flash\fdb_kv_set`](../../docs/core_catalog/bindings/db.lm2#L20081)
+- [`db\flash\fdb_kv_set_blob`](../../docs/core_catalog/bindings/db.lm2#L20082)
+- [`db\flash\fdb_kv_set_default`](../../docs/core_catalog/bindings/db.lm2#L20083)
+- [`db\flash\fdb_tsl_set_status`](../../docs/core_catalog/bindings/db.lm2#L20100)
+- [`db\flash\lmx_fdb_set_callbacks`](../../docs/core_catalog/bindings/db.lm2#L20102)
 
 <a id="purpose-storage"></a>
 ## Открытие и параметры хранилища
@@ -66,24 +66,24 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 | `name`, `path`, `value_buf`, `buf_len`, `buf`, `size`, `default_kv`, `max_len` | Значение и его буфер, начальные пары key/value либо имя и путь хранилища. max_len ограничивает длину записи TSDB. |
 | `user_data`, `cmd`, `arg`, `get_time`, `status`, `from`, `to`, `timestamp` | Обработчики обхода, блокировки и времени с пользовательскими данными. from/to задают диапазон временных меток, status — состояние журнальной записи; cmd/arg передают управляющий запрос. |
 
-- [`db\flash\fdb_blob_make`](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3#L297)
-- [`db\flash\fdb_calc_crc32`](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3#L324)
-- [`db\flash\fdb_kv_del`](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3#L338)
-- [`db\flash\fdb_kv_print`](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3#L418)
-- [`db\flash\fdb_kv_to_blob`](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3#L470)
-- [`db\flash\fdb_kvdb_check`](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3#L483)
-- [`db\flash\fdb_kvdb_control`](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3#L495)
-- [`db\flash\fdb_kvdb_deinit`](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3#L509)
-- [`db\flash\fdb_kvdb_init`](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3#L521)
-- [`db\flash\fdb_tsdb_control`](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3#L537)
-- [`db\flash\fdb_tsdb_deinit`](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3#L551)
-- [`db\flash\fdb_tsdb_init`](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3#L563)
-- [`db\flash\fdb_tsl_append`](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3#L580)
-- [`db\flash\fdb_tsl_append_with_ts`](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3#L593)
-- [`db\flash\fdb_tsl_clean`](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3#L607)
-- [`db\flash\fdb_tsl_max_blob_count`](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3#L663)
-- [`db\flash\fdb_tsl_query_count`](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3#L675)
-- [`db\flash\fdb_tsl_to_blob`](../../docs/core_catalog/bindings/storage_extra_flashdb.lm3#L704)
+- [`db\flash\fdb_blob_make`](../../docs/core_catalog/bindings/db.lm2#L20071)
+- [`db\flash\fdb_calc_crc32`](../../docs/core_catalog/bindings/db.lm2#L20073)
+- [`db\flash\fdb_kv_del`](../../docs/core_catalog/bindings/db.lm2#L20074)
+- [`db\flash\fdb_kv_print`](../../docs/core_catalog/bindings/db.lm2#L20080)
+- [`db\flash\fdb_kv_to_blob`](../../docs/core_catalog/bindings/db.lm2#L20084)
+- [`db\flash\fdb_kvdb_check`](../../docs/core_catalog/bindings/db.lm2#L20085)
+- [`db\flash\fdb_kvdb_control`](../../docs/core_catalog/bindings/db.lm2#L20086)
+- [`db\flash\fdb_kvdb_deinit`](../../docs/core_catalog/bindings/db.lm2#L20087)
+- [`db\flash\fdb_kvdb_init`](../../docs/core_catalog/bindings/db.lm2#L20088)
+- [`db\flash\fdb_tsdb_control`](../../docs/core_catalog/bindings/db.lm2#L20089)
+- [`db\flash\fdb_tsdb_deinit`](../../docs/core_catalog/bindings/db.lm2#L20090)
+- [`db\flash\fdb_tsdb_init`](../../docs/core_catalog/bindings/db.lm2#L20091)
+- [`db\flash\fdb_tsl_append`](../../docs/core_catalog/bindings/db.lm2#L20092)
+- [`db\flash\fdb_tsl_append_with_ts`](../../docs/core_catalog/bindings/db.lm2#L20093)
+- [`db\flash\fdb_tsl_clean`](../../docs/core_catalog/bindings/db.lm2#L20094)
+- [`db\flash\fdb_tsl_max_blob_count`](../../docs/core_catalog/bindings/db.lm2#L20098)
+- [`db\flash\fdb_tsl_query_count`](../../docs/core_catalog/bindings/db.lm2#L20099)
+- [`db\flash\fdb_tsl_to_blob`](../../docs/core_catalog/bindings/db.lm2#L20101)
 
 <a id="example-capi_53cb14645e095a52"></a>
 ### Пример: `db\flash\fdb_calc_crc32`
@@ -94,12 +94,11 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_storage_extra_flashdb\capi_53cb14645e095a52(request := activeRequest)
+            return: db\flash\flashdb\prepared\fdb_calc_crc32(request := activeRequest)
 ```
 
 Подготовленный request содержит следующие нативные аргументы:
@@ -116,6 +115,6 @@ Examples:
 
 В проверке примера ожидается: `3421780262`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/storage_extra_flashdb.help.lmx#L52) · [Тест на LMX](../../docs/core_catalog/bindings/storage_extra_flashdb.help.lmx#L69)
+[Пример на LMX](../../docs/core_catalog/bindings/storage_extra_flashdb.help.lmx#L54) · [Тест на LMX](../../docs/core_catalog/bindings/storage_extra_flashdb.help.lmx#L70)
 
 [Все группы операторов](../operators.ru.md)

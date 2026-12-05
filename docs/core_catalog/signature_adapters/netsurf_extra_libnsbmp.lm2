@@ -1,0 +1,55 @@
+# Typed LMX callback adapters; identical complete DATA is shared.
+# Native registration requires the admitted provider; this is not a C trampoline.
+
+C99CallbackAdapters_netsurf_extra_libnsbmp:
+    Callbacks:
+        bmp_bitmap_cb_create:
+            @C99Signatures_netsurf_extra_libnsbmp\Callbacks\bmp_bitmap_cb_create: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libnsbmp\Callbacks\bmp_bitmap_cb_create; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libnsbmp\capi_644f42b2afc2228c; sourceId := "capi_644f42b2afc2228c"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        bmp_bitmap_cb_destroy:
+            @C99Signatures_netsurf_extra_libnsbmp\Callbacks\bmp_bitmap_cb_destroy: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libnsbmp\Callbacks\bmp_bitmap_cb_destroy; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libnsbmp\capi_13f29297b76717e6; sourceId := "capi_13f29297b76717e6"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        bmp_bitmap_cb_get_bpp:
+            @C99Signatures_netsurf_extra_libnsbmp\Callbacks\bmp_bitmap_cb_get_bpp: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libnsbmp\Callbacks\bmp_bitmap_cb_get_bpp; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libnsbmp\capi_f15fbf73c05a2bcb; sourceId := "capi_f15fbf73c05a2bcb"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        bmp_bitmap_cb_get_buffer:
+            @C99Signatures_netsurf_extra_libnsbmp\Callbacks\bmp_bitmap_cb_get_buffer: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_netsurf_extra_libnsbmp\Callbacks\bmp_bitmap_cb_get_buffer; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_netsurf_extra_libnsbmp\capi_491f99e0b1bede0b; sourceId := "capi_491f99e0b1bede0b"; context := context; owner := owner; lifetime := lifetime)
+
+C99CallbackBuilderSignatures_netsurf_extra_libnsbmp:
+    Callbacks:
+        bmp_bitmap_cb_create :: C99CallbackAdapters_netsurf_extra_libnsbmp\Callbacks\bmp_bitmap_cb_create
+        bmp_bitmap_cb_destroy :: C99CallbackAdapters_netsurf_extra_libnsbmp\Callbacks\bmp_bitmap_cb_destroy
+        bmp_bitmap_cb_get_bpp :: C99CallbackAdapters_netsurf_extra_libnsbmp\Callbacks\bmp_bitmap_cb_get_bpp
+        bmp_bitmap_cb_get_buffer :: C99CallbackAdapters_netsurf_extra_libnsbmp\Callbacks\bmp_bitmap_cb_get_buffer

@@ -160,7 +160,7 @@ def main():
         redirect = next(p for p in plans if p["adapter_mode"] == "typed_prepared_gate")
         redirect["prepared_binding_path"] = "C99Calls_base_klib\\different_entry"
         (isolated / "adapter_plans" / (component.ci + ".lmx")).write_text(adapters.encode_component(component, plans))
-        binding = isolated / "bindings" / (component.ci + ".lm3")
+        binding = isolated / "bindings/math.lm2"
         sentinel = b"existing generated CODE must remain unchanged\n"
         binding.write_bytes(sentinel)
         rejected = False
@@ -169,7 +169,7 @@ def main():
         except ValueError as exc:
             rejected = "route mismatch in prepared_binding_path" in str(exc)
         check("bindings_only_rejects_redirect_before_any_write", rejected and binding.read_bytes() == sentinel
-              and not (isolated / "bridge/typed_request.lmx").exists())
+              and not (isolated / "bridge/typed_request.lm2").exists())
 
         emitted = [source] + unproven
         source_text = ['#include "lmx_catalog_bridge.h"', '#include <stdio.h>', '#include <string.h>']

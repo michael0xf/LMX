@@ -4,8 +4,8 @@ C99Help_base_klib:
     int: formatVersion 1
     []char: language "en"
     []char: component "base:klib"
-    []char: revision "2026-11-30"
-    []char: adapterFile "base_klib.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "seq.lm2"
     []char: catalogFile "../catalog/base_klib.lmx"
     []char: plansFile "../adapter_plans/base_klib.lmx"
     []char: signaturesFile "../signatures/components/base_klib.lmx"
@@ -29,10 +29,12 @@ C99Help_base_klib:
             []char: operation "Вычисление дополнительной функции ошибок в нуле."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
     ---
     Fixture:
         []char: entry "capi_1d8797c65cb29796"
+        []char: adapter "seq\\kf_erfc"
+        []char: call "seq\\kf_erfc"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         []char: arguments "No external argument fixture is needed for the shown literal calls."
     ---
@@ -41,7 +43,7 @@ C99Help_base_klib:
             double: x 0.0
             return: double
             run:
-                return: C99Direct_capi_1d8797c65cb29796\invoke(x := x)
+                return: seq\kf_erfc(x := x)
     ---
     Tests:
         []char: file "base_klib.help.lmx"

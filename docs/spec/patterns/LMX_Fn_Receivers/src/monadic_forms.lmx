@@ -3,14 +3,12 @@
 
 FxMaybeActive:
     @FxMaybe: input
-    required: input
     return: int
     active:
         return: input\present
 
 FxResultActive:
     @FxResult: input
-    required: input
     return: int
     active:
         return: input\ok
@@ -20,7 +18,6 @@ FxBindChain:
     []@: steps
     @: step
     @: active
-    required: current steps step active
     return: @
     run:
         throws: copy(@FxThrows\call) FxArity
@@ -37,13 +34,11 @@ FxBindChain:
 FxBindOperandTail:
     int: depth
     @: right
-    required: right
     const: int: PRIORITY sys\priority("+")
 
 FxMaybeBindOperand:
     @@FxMaybe: left
     copy: FxBindOperandTail
-    required: left
     return: @FxMaybe
     bind:
         throws: copy(@FxThrows\call) FxArity
@@ -52,7 +47,6 @@ FxMaybeBindOperand:
 FxResultBindOperand:
     @@FxResult: left
     copy: FxBindOperandTail
-    required: left
     return: @FxResult
     bind:
         throws: copy(@FxThrows\call) FxArity

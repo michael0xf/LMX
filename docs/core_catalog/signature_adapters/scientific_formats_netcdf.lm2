@@ -1,0 +1,1027 @@
+# Typed LMX callback adapters; identical complete DATA is shared.
+# Native registration requires the admitted provider; this is not a C trampoline.
+
+C99CallbackAdapters_scientific_formats_netcdf:
+    Callbacks:
+        NCPtypefcn:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\NCPtypefcn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\NCPtypefcn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_6ee6a45f412f1d67; sourceId := "capi_6ee6a45f412f1d67"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        NCZ_codec_finalize:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\NCZ_codec_finalize: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\NCZ_codec_finalize; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_163c63ee4bfb498c; sourceId := "capi_163c63ee4bfb498c"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        NCZ_codec_info_defaults_proto:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\NCZ_codec_info_defaults_proto: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\NCZ_codec_info_defaults_proto; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_ff616350b598a665; sourceId := "capi_ff616350b598a665"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        NCZ_codec_initialize:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\NCZ_codec_initialize: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\NCZ_codec_initialize; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_7abea9d757e0a63f; sourceId := "capi_7abea9d757e0a63f"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        NCZ_codec_to_hdf5:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\NCZ_codec_to_hdf5: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\NCZ_codec_to_hdf5; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_97201cda85f153cc; sourceId := "capi_97201cda85f153cc"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        NCZ_get_codec_info_proto:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\NCZ_get_codec_info_proto: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\NCZ_get_codec_info_proto; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_f1d2250246487254; sourceId := "capi_f1d2250246487254"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        NCZ_hdf5_to_codec:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\NCZ_hdf5_to_codec: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\NCZ_hdf5_to_codec; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_d18ffc30e8df4bde; sourceId := "capi_d18ffc30e8df4bde"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        NCZ_modify_parameters:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\NCZ_modify_parameters: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\NCZ_modify_parameters; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_4ef9fd6278734a53; sourceId := "capi_4ef9fd6278734a53"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        _enddef:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\_enddef: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\_enddef; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_94eca50310e8e1f0; sourceId := "capi_94eca50310e8e1f0"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        abort:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\abort: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\abort; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_83e63d791ebb139e; sourceId := "capi_83e63d791ebb139e"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        close:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\close: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\close; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_3b60e1b802710624; sourceId := "capi_3b60e1b802710624"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        create:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\create: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\create; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_cea486225faac20d; sourceId := "capi_cea486225faac20d"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        def_compound:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\def_compound: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\def_compound; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_f531a4dd992e1bf5; sourceId := "capi_f531a4dd992e1bf5"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        def_dim:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\def_dim: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\def_dim; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_61694e1b40bd1a29; sourceId := "capi_61694e1b40bd1a29"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        def_enum:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\def_enum: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\def_enum; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_d52a701bd969509f; sourceId := "capi_d52a701bd969509f"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        def_grp:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\def_grp: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\def_grp; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_c06d48acd71e780b; sourceId := "capi_c06d48acd71e780b"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        def_opaque:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\def_opaque: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\def_opaque; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_ec7171bc894a3a29; sourceId := "capi_ec7171bc894a3a29"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        def_var:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\def_var: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\def_var; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_b2c902f3a41a02ad; sourceId := "capi_b2c902f3a41a02ad"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        def_var_chunking:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\def_var_chunking: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\def_var_chunking; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_f1593095ffa5b7f2; sourceId := "capi_f1593095ffa5b7f2"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        def_var_deflate:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\def_var_deflate: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\def_var_deflate; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_9212450f0b4c5fd8; sourceId := "capi_9212450f0b4c5fd8"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        def_var_endian:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\def_var_endian: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\def_var_endian; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_08e93222b5fe7bac; sourceId := "capi_08e93222b5fe7bac"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        def_var_fill:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\def_var_fill: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\def_var_fill; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_5fab429612ad75a2; sourceId := "capi_5fab429612ad75a2"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        def_var_filter:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\def_var_filter: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\def_var_filter; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_80702aaf35d2d7db; sourceId := "capi_80702aaf35d2d7db"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        def_var_fletcher32:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\def_var_fletcher32: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\def_var_fletcher32; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_b19173512bbbf254; sourceId := "capi_b19173512bbbf254"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        def_var_quantize:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\def_var_quantize: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\def_var_quantize; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_07842e24050de223; sourceId := "capi_07842e24050de223"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        def_vlen:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\def_vlen: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\def_vlen; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_5ea0c4455a2946cb; sourceId := "capi_5ea0c4455a2946cb"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        del_att:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\del_att: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\del_att; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_862310fdf7ae67db; sourceId := "capi_862310fdf7ae67db"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        get_att:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\get_att: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\get_att; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_4b5cf622ae840112; sourceId := "capi_4b5cf622ae840112"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        get_var_chunk_cache:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\get_var_chunk_cache: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\get_var_chunk_cache; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_83e8d3f2ab3ab5d0; sourceId := "capi_83e8d3f2ab3ab5d0"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        get_vara:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\get_vara: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\get_vara; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_638837aa95276bdc; sourceId := "capi_638837aa95276bdc"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        get_varm:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\get_varm: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\get_varm; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_0a9aa70e75eb935e; sourceId := "capi_0a9aa70e75eb935e"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        get_vars:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\get_vars: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\get_vars; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_b6cd0b26a8868ce8; sourceId := "capi_b6cd0b26a8868ce8"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        get_vlen_element:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\get_vlen_element: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\get_vlen_element; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_5b6669ddf41eea03; sourceId := "capi_5b6669ddf41eea03"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        inq:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\inq: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\inq; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_d38fa6241a7e68a8; sourceId := "capi_d38fa6241a7e68a8"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        inq_att:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\inq_att: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\inq_att; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_a24a8589eb53540e; sourceId := "capi_a24a8589eb53540e"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        inq_attid:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\inq_attid: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\inq_attid; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_b0c2e6dea734844b; sourceId := "capi_b0c2e6dea734844b"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        inq_attname:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\inq_attname: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\inq_attname; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_a164efd8a4cae527; sourceId := "capi_a164efd8a4cae527"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        inq_compound_field:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\inq_compound_field: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\inq_compound_field; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_3d147c3c1c2ec512; sourceId := "capi_3d147c3c1c2ec512"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        inq_compound_fieldindex:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\inq_compound_fieldindex: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\inq_compound_fieldindex; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_0a6bdb1b493aacbe; sourceId := "capi_0a6bdb1b493aacbe"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        inq_dim:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\inq_dim: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\inq_dim; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_59214a8e3848459d; sourceId := "capi_59214a8e3848459d"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        inq_dimid:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\inq_dimid: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\inq_dimid; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_77b3eebbcfbeec3c; sourceId := "capi_77b3eebbcfbeec3c"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        inq_dimids:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\inq_dimids: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\inq_dimids; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_109b1ce738859fc0; sourceId := "capi_109b1ce738859fc0"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        inq_enum_ident:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\inq_enum_ident: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\inq_enum_ident; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_14ec58a8ae98d63f; sourceId := "capi_14ec58a8ae98d63f"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        inq_enum_member:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\inq_enum_member: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\inq_enum_member; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_08bdd8a78e311be7; sourceId := "capi_08bdd8a78e311be7"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        inq_filter_avail:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\inq_filter_avail: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\inq_filter_avail; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_fc31dc4d1a4eefae; sourceId := "capi_fc31dc4d1a4eefae"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        inq_format:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\inq_format: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\inq_format; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_64933dc9e2127744; sourceId := "capi_64933dc9e2127744"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        inq_format_extended:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\inq_format_extended: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\inq_format_extended; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_dd3b9dbb597e98b3; sourceId := "capi_dd3b9dbb597e98b3"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        inq_grp_full_ncid:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\inq_grp_full_ncid: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\inq_grp_full_ncid; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_8116797544053ce8; sourceId := "capi_8116797544053ce8"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        inq_grp_parent:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\inq_grp_parent: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\inq_grp_parent; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_54678be7d8c46ebb; sourceId := "capi_54678be7d8c46ebb"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        inq_grpname:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\inq_grpname: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\inq_grpname; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_f2522be10edef0f6; sourceId := "capi_f2522be10edef0f6"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        inq_grpname_full:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\inq_grpname_full: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\inq_grpname_full; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_60314f2991b7852c; sourceId := "capi_60314f2991b7852c"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        inq_grps:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\inq_grps: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\inq_grps; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_4691e47c89b6ec11; sourceId := "capi_4691e47c89b6ec11"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        inq_ncid:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\inq_ncid: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\inq_ncid; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_834b4c984807b00c; sourceId := "capi_834b4c984807b00c"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        inq_type:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\inq_type: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\inq_type; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_8c0fbbcc4b8e994a; sourceId := "capi_8c0fbbcc4b8e994a"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        inq_type_equal:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\inq_type_equal: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\inq_type_equal; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_7bf926e2309a87fe; sourceId := "capi_7bf926e2309a87fe"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        inq_typeid:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\inq_typeid: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\inq_typeid; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_f2c85cd83f190648; sourceId := "capi_f2c85cd83f190648"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        inq_typeids:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\inq_typeids: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\inq_typeids; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_332059d9bcda8385; sourceId := "capi_332059d9bcda8385"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        inq_unlimdim:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\inq_unlimdim: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\inq_unlimdim; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_ceab5bb48b4baf87; sourceId := "capi_ceab5bb48b4baf87"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        inq_unlimdims:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\inq_unlimdims: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\inq_unlimdims; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_d863ca7271d7ccdc; sourceId := "capi_d863ca7271d7ccdc"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        inq_user_type:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\inq_user_type: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\inq_user_type; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_ec9bbe6dbb07fc4c; sourceId := "capi_ec9bbe6dbb07fc4c"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        inq_var_all:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\inq_var_all: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\inq_var_all; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_154d5ca7f2791ab9; sourceId := "capi_154d5ca7f2791ab9"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        inq_var_filter_ids:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\inq_var_filter_ids: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\inq_var_filter_ids; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_2230b687891426c5; sourceId := "capi_2230b687891426c5"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        inq_var_filter_info:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\inq_var_filter_info: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\inq_var_filter_info; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_c2cb53beaa978c8c; sourceId := "capi_c2cb53beaa978c8c"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        inq_var_quantize:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\inq_var_quantize: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\inq_var_quantize; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_f76f235d53f9f9a2; sourceId := "capi_f76f235d53f9f9a2"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        inq_varid:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\inq_varid: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\inq_varid; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_64e7a7280bb1660f; sourceId := "capi_64e7a7280bb1660f"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        inq_varids:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\inq_varids: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\inq_varids; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_1a80706022dc90de; sourceId := "capi_1a80706022dc90de"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        insert_array_compound:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\insert_array_compound: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\insert_array_compound; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_a225e2db4ba739f3; sourceId := "capi_a225e2db4ba739f3"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        insert_compound:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\insert_compound: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\insert_compound; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_fe18a1212f433279; sourceId := "capi_fe18a1212f433279"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        insert_enum:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\insert_enum: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\insert_enum; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_f2fef6e76a2fbec8; sourceId := "capi_f2fef6e76a2fbec8"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        open:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\open: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\open; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_218adfd3dbd0040e; sourceId := "capi_218adfd3dbd0040e"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        put_att:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\put_att: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\put_att; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_9def303e0922ef62; sourceId := "capi_9def303e0922ef62"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        put_vara:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\put_vara: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\put_vara; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_9cc21b9283b6fe40; sourceId := "capi_9cc21b9283b6fe40"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        put_varm:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\put_varm: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\put_varm; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_536afc2183df5fae; sourceId := "capi_536afc2183df5fae"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        put_vars:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\put_vars: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\put_vars; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_12643a2e0c02a24b; sourceId := "capi_12643a2e0c02a24b"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        put_vlen_element:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\put_vlen_element: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\put_vlen_element; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_4ba5a4652004ff1e; sourceId := "capi_4ba5a4652004ff1e"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        redef:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\redef: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\redef; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_5084ed266a32c56a; sourceId := "capi_5084ed266a32c56a"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        rename_att:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\rename_att: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\rename_att; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_d05d5cdf8d6fbbba; sourceId := "capi_d05d5cdf8d6fbbba"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        rename_dim:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\rename_dim: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\rename_dim; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_54ed78253868e1f2; sourceId := "capi_54ed78253868e1f2"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        rename_grp:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\rename_grp: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\rename_grp; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_8fb25f3b7357a881; sourceId := "capi_8fb25f3b7357a881"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        rename_var:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\rename_var: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\rename_var; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_bc2e03519d7b457b; sourceId := "capi_bc2e03519d7b457b"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        set_fill:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\set_fill: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\set_fill; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_b7fa9916a515d8cc; sourceId := "capi_b7fa9916a515d8cc"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        set_var_chunk_cache:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\set_var_chunk_cache: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\set_var_chunk_cache; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_141ca259b0dfec3d; sourceId := "capi_141ca259b0dfec3d"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        show_metadata:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\show_metadata: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\show_metadata; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_adc8ae09ec0cd748; sourceId := "capi_adc8ae09ec0cd748"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        sync:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\sync: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\sync; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_443af4d9b909fcee; sourceId := "capi_443af4d9b909fcee"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        var_par_access:
+            @C99Signatures_scientific_formats_netcdf\Callbacks\var_par_access: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_netcdf\Callbacks\var_par_access; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_netcdf\capi_22f776cf566b1f92; sourceId := "capi_22f776cf566b1f92"; context := context; owner := owner; lifetime := lifetime)
+
+C99CallbackBuilderSignatures_scientific_formats_netcdf:
+    Callbacks:
+        NCPtypefcn :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\NCPtypefcn
+        NCZ_codec_finalize :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\NCZ_codec_finalize
+        NCZ_codec_info_defaults_proto :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\NCZ_codec_info_defaults_proto
+        NCZ_codec_initialize :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\NCZ_codec_initialize
+        NCZ_codec_to_hdf5 :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\NCZ_codec_to_hdf5
+        NCZ_get_codec_info_proto :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\NCZ_get_codec_info_proto
+        NCZ_hdf5_to_codec :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\NCZ_hdf5_to_codec
+        NCZ_modify_parameters :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\NCZ_modify_parameters
+        _enddef :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\_enddef
+        abort :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\abort
+        close :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\close
+        create :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\create
+        def_compound :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\def_compound
+        def_dim :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\def_dim
+        def_enum :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\def_enum
+        def_grp :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\def_grp
+        def_opaque :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\def_opaque
+        def_var :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\def_var
+        def_var_chunking :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\def_var_chunking
+        def_var_deflate :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\def_var_deflate
+        def_var_endian :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\def_var_endian
+        def_var_fill :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\def_var_fill
+        def_var_filter :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\def_var_filter
+        def_var_fletcher32 :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\def_var_fletcher32
+        def_var_quantize :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\def_var_quantize
+        def_vlen :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\def_vlen
+        del_att :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\del_att
+        get_att :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\get_att
+        get_var_chunk_cache :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\get_var_chunk_cache
+        get_vara :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\get_vara
+        get_varm :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\get_varm
+        get_vars :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\get_vars
+        get_vlen_element :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\get_vlen_element
+        inq :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\inq
+        inq_att :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\inq_att
+        inq_attid :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\inq_attid
+        inq_attname :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\inq_attname
+        inq_compound_field :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\inq_compound_field
+        inq_compound_fieldindex :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\inq_compound_fieldindex
+        inq_dim :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\inq_dim
+        inq_dimid :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\inq_dimid
+        inq_dimids :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\inq_dimids
+        inq_enum_ident :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\inq_enum_ident
+        inq_enum_member :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\inq_enum_member
+        inq_filter_avail :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\inq_filter_avail
+        inq_format :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\inq_format
+        inq_format_extended :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\inq_format_extended
+        inq_grp_full_ncid :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\inq_grp_full_ncid
+        inq_grp_parent :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\inq_grp_parent
+        inq_grpname :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\inq_grpname
+        inq_grpname_full :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\inq_grpname_full
+        inq_grps :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\inq_grps
+        inq_ncid :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\inq_ncid
+        inq_type :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\inq_type
+        inq_type_equal :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\inq_type_equal
+        inq_typeid :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\inq_typeid
+        inq_typeids :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\inq_typeids
+        inq_unlimdim :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\inq_unlimdim
+        inq_unlimdims :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\inq_unlimdims
+        inq_user_type :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\inq_user_type
+        inq_var_all :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\inq_var_all
+        inq_var_filter_ids :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\inq_var_filter_ids
+        inq_var_filter_info :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\inq_var_filter_info
+        inq_var_quantize :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\inq_var_quantize
+        inq_varid :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\inq_varid
+        inq_varids :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\inq_varids
+        insert_array_compound :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\insert_array_compound
+        insert_compound :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\insert_compound
+        insert_enum :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\insert_enum
+        open :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\open
+        put_att :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\put_att
+        put_vara :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\put_vara
+        put_varm :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\put_varm
+        put_vars :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\put_vars
+        put_vlen_element :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\put_vlen_element
+        redef :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\redef
+        rename_att :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\rename_att
+        rename_dim :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\rename_dim
+        rename_grp :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\rename_grp
+        rename_var :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\rename_var
+        set_fill :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\set_fill
+        set_var_chunk_cache :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\set_var_chunk_cache
+        show_metadata :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\show_metadata
+        sync :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\sync
+        var_par_access :: C99CallbackAdapters_scientific_formats_netcdf\Callbacks\var_par_access

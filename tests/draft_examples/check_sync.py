@@ -146,7 +146,7 @@ def check(project: Path, bundle: Path):
         require(source["canonical"] not in canonical_set, "duplicate canonical source")
         canonical_set.add(source["canonical"])
         expected_mirrors.add(source["mirror"])
-        require(mirror.suffix in {".lmx", ".lm3"}, "mirror must contain LMX source")
+        require(mirror.suffix in {".lmx", ".lm2", ".lm3"}, "mirror must contain LMX source")
         raw, mirrored = canonical.read_bytes(), mirror.read_bytes()
         require(raw == mirrored, "mirror differs byte-for-byte: " + ident)
         require(digest(raw) == source["sha256"], "canonical SHA mismatch: " + ident)
@@ -241,7 +241,7 @@ def check(project: Path, bundle: Path):
         "errors": errors, "input_sha256": dict(sorted(fingerprints.items())),
         "limitations": [
             "The outline scanner is not P0 and does not decide LMX validity, TYPE, effects, ownership, or callback admission.",
-            "Declared arity counts written immediate DATA fields. It is not the number of mandatory actuals; defaults, retained context and required admission remain production-language work.",
+            "Declared arity counts written immediate DATA fields. It is not the number of mandatory actuals; ordinary defaults/lexical DATA binding and explicit-actual provenance for required remain production-language work.",
             "All expected observations are pending. No LMX/native test harness or passing production receipt is supplied."
         ]
     }

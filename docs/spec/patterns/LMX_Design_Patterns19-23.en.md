@@ -30,14 +30,14 @@ The main metric counts non-whitespace characters in each main application progra
 
 | Language | Total non-whitespace characters, 19–23 | Relative to LMX |
 | --- | ---: | ---: |
-| LMX | 1359 | 1.00× |
-| Python | 1627 | 1.20× |
-| Java | 1970 | 1.45× |
-| C++ | 1778 | 1.31× |
-| C# | 2144 | 1.58× |
-| TypeScript | 1957 | 1.44× |
-| Go | 1848 | 1.36× |
-| Rust | 2165 | 1.59× |
+| LMX | 1366 | 1.00× |
+| Python | 1627 | 1.19× |
+| Java | 1970 | 1.44× |
+| C++ | 1778 | 1.30× |
+| C# | 2144 | 1.57× |
+| TypeScript | 1957 | 1.43× |
+| Go | 1848 | 1.35× |
+| Rust | 2165 | 1.58× |
 
 ## 19. Singleton
 
@@ -115,7 +115,7 @@ Client\render(factory := @Light) obtains button 1 and frame 10; Frame.render cal
 
 Two configuration families and two product roles; the selected factory and the consumer’s workflow keep the family consistent. Products share a representation and differ in configuration, so this scenario needs no LightButton/DarkButton subclasses. No language here forbids a caller from deliberately mixing families. This does not compare GUI libraries or automatic proofs of compatibility. C++ expresses the factory interface with two function pointers, preserving the same runtime choice of family.
 
-**LMX: 428** non-whitespace characters. [Eight-language comparison](20_abstract_factory_comparison.md).
+**LMX: 433** non-whitespace characters. [Eight-language comparison](20_abstract_factory_comparison.md).
 
 [Refactoring.Guru — Abstract Factory](https://refactoring.guru/design-patterns/abstract-factory) · [Refactoring.Guru — Abstract Factory in Python](https://refactoring.guru/design-patterns/abstract-factory/python/example)
 
@@ -268,7 +268,7 @@ After toggle, both flags equal 1, so first = 1. Calling stop clears running and 
 
 This synchronous example has two fixed components and two events. Each event identifies its sender, so no general subscriber registry is needed. The mediator’s direct writes do not raise further events and cannot create a notification loop. Rust uses a local mediator closure and Cell for the same links without cyclic ownership. Copying an already wired C++ Room and moving components between mediators are outside the scenario.
 
-**LMX: 350** non-whitespace characters. [Eight-language comparison](22_mediator_comparison.md).
+**LMX: 355** non-whitespace characters. [Eight-language comparison](22_mediator_comparison.md).
 
 [Refactoring.Guru — Mediator in Python, conceptual example](https://refactoring.guru/design-patterns/mediator/python/example)
 
@@ -316,7 +316,7 @@ The application count includes the line that uses the template. Its definition b
 
 The actual DATA selects the operator: check bilateral `left`, `depth`, `right` before unilateral `depth`, `right` or `left`, `depth`. `right` is one argument, including a whole group. Grouping selects occurrences without execution; the operation consumes a value, place or unevaluated source under its own contract. `\left` and `\right` read demanded values; `sys\eval` explicitly evaluates a source occurrence. `PRIORITY` remains a ready property and the concrete operation owns its result declaration. [Current contract](../EXPRESSION_GROUPING.md).
 
-**LMX: 159** non-whitespace characters, **266** characters including whitespace/LF, **12** lines. **Python: 185** non-whitespace characters. LMX is **14.05%** shorter by the primary metric in this pair. [Eight-language comparison](23_interpreter_comparison.md).
+**LMX: 156** non-whitespace characters, **266** characters including whitespace/LF, **12** lines. **Python: 185** non-whitespace characters. LMX is **14.05%** shorter by the primary metric in this pair. [Eight-language comparison](23_interpreter_comparison.md).
 
 [GoF — Interpreter, intent, grammar, participants and sample code (MIT-hosted text)](https://people.csail.mit.edu/addy/pattern/pat5c.htm)
 

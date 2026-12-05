@@ -73,7 +73,6 @@ PythonProfileSelect:
     int: hosted
     int: jsHost
     int: rv64Linux
-    required: target host hosted jsHost rv64Linux
     return: @PythonProfile
     choose:
         throws: copy(PythonBridgeThrows)

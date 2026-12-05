@@ -1,5 +1,5 @@
-# The author's case B-04, connected: `required: value` uses and checks the caller's place and declares none;
-# change writes it through connected (B21); a nested read before connected returns sees 8 (no copy-out).
+# An initialized caller place is not the current callee's explicit actual.
+# Expected: required refusal before change/probe; Observed.seen remains 0.
 (
     Observed:
         int: seen 0

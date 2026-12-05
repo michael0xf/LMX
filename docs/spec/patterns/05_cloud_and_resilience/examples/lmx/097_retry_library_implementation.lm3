@@ -4,7 +4,6 @@ FxRetryValue:
     int: limit
     @: delay 0
     @: arguments ()
-    required: operation retryOn limit
     return: @
     retry:
         throws: copy(@FxThrows\call) FxArity FxPredicate FxRecordArity ReceiverIndex

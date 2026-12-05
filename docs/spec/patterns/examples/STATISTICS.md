@@ -1,6 +1,6 @@
 # LMX: все примеры
 
-Редакция 2 декабря 2026 года. Полные размеры листингов.
+Редакция 5 декабря 2026 года. Полные размеры листингов.
 
 ## LMX: все примеры
 
@@ -8,9 +8,9 @@
 
 | Набор | Сценарии | Полные пары | LMX процедурный | LMX функциональный | Контроль |
 | --- | --- | --- | --- | --- | --- |
-| Haskell | 24 | 9 | 2587 | <span style="color:#176233"><u>2134</u></span> | 2794 |
+| Haskell | 24 | 9 | 2569 | <span style="color:#176233"><u>2116</u></span> | 2794 |
 | Julia | 27 | 27 | 10184 | 5266 | <span style="color:#176233"><u>2752</u></span> |
-| Perl | 24 | 24 | 11034 | 6409 | <span style="color:#176233"><u>3963</u></span> |
+| Perl | 24 | 24 | 11033 | 6408 | <span style="color:#176233"><u>3963</u></span> |
 | Common Lisp (SBCL) | 24 | 23 | 6548 | 5790 | <span style="color:#176233"><u>4411</u></span> |
 
 Разные наборы не образуют общий рейтинг языков. Для каждой полной пары показаны оба стиля LMX.
@@ -46,12 +46,12 @@ LMX parser/runtime: NOT_RUN для изменённых листингов. Пр
 | R09 | Uninitialized payload and local versus graph write | 189 | 189 | 454 | Аналогия |
 | A01 | Shared structural slots and replacement field identity | 128 | 128 | 486 | Аналогия |
 | V02 | Whole ASCII ticket-code predicate | 226 | 161 | <span style="color:#176233"><u>146</u></span> | Полная пара |
-| V03 | Inject a read dependency and check interaction counts | 327 | <span style="color:#176233"><u>317</u></span> | 459 | Полная пара |
+| V03 | Inject a read dependency and check interaction counts | 309 | <span style="color:#176233"><u>299</u></span> | 459 | Полная пара |
 | V04 | Distinguish a named failure from a numeric result | <span style="color:#176233"><u>159</u></span> | <span style="color:#176233"><u>159</u></span> | 257 | Полная пара |
 | V05 | Command/read integration check and fault modes | <span style="color:#176233"><u>596</u></span> | <span style="color:#176233"><u>596</u></span> | 885 | Полная пара |
 | M01 | Serial state updates at one Message owner | <span style="color:#176233"><u>93</u></span> | <span style="color:#176233"><u>93</u></span> | 425 | Полная пара |
 | M05 | Void Message procedure without a fabricated reply | 49 | 49 | 289 | Аналогия |
-| Итого | — | 2587 | <span style="color:#176233"><u>2134</u></span> | 2794 | — |
+| Итого | — | 2569 | <span style="color:#176233"><u>2116</u></span> | 2794 | — |
 
 Итоги включают только полные пары. Аналогии и отсутствие контрольного листинга не считаются нулём.
 
@@ -133,8 +133,8 @@ LMX parser/runtime: NOT_RUN для изменённых листингов. Пр
 | P21 | Обратная комплементарная последовательность ДНК | 287 | 133 | <span style="color:#176233"><u>90</u></span> | Полная пара |
 | P22 | Независимые замыкания со своим счётчиком | 526 | 292 | <span style="color:#176233"><u>224</u></span> | Полная пара |
 | P23 | Ленивый итератор, в котором ноль не означает конец | 376 | 249 | <span style="color:#176233"><u>242</u></span> | Полная пара |
-| P24 | Освобождение ресурса при успехе и исключении | 804 | 683 | <span style="color:#176233"><u>365</u></span> | Полная пара |
-| Итого | — | 11034 | 6409 | <span style="color:#176233"><u>3963</u></span> | — |
+| P24 | Освобождение ресурса при успехе и исключении | 803 | 682 | <span style="color:#176233"><u>365</u></span> | Полная пара |
+| Итого | — | 11033 | 6408 | <span style="color:#176233"><u>3963</u></span> | — |
 
 Итоги включают только полные пары. Аналогии и отсутствие контрольного листинга не считаются нулём.
 
@@ -150,27 +150,27 @@ LMX parser/runtime: NOT_RUN для изменённых листингов. Пр
 
 | Набор / ID | Операции | LMX — реализация | Контроль |
 | --- | --- | --- | --- |
-| Julia / JI01 | Упорядоченные обходы, предикаты и свёртки | 5356 | <span style="color:#176233"><u>2758</u></span> |
-| Julia / JI02 | Границы, маски и устройство массивов | 3747 | <span style="color:#176233"><u>2529</u></span> |
-| Julia / JI03 | Изменение диапазона с сохранением target | 2512 | <span style="color:#176233"><u>1230</u></span> |
-| Julia / JI04 | Сортировка, уникальность и группировка | 2418 | <span style="color:#176233"><u>1614</u></span> |
-| Perl / PI01 | Общие последовательные коллекции | 3105 | <span style="color:#176233"><u>1387</u></span> |
-| Perl / PI02 | Срез и изменение диапазона | 3554 | <span style="color:#176233"><u>1168</u></span> |
-| Perl / PI03 | Стабильная сортировка и unique | 1656 | <span style="color:#176233"><u>1174</u></span> |
-| Perl / PI04 | Группировка с произвольным ключом | 762 | <span style="color:#176233"><u>568</u></span> |
+| Julia / JI01 | Упорядоченные обходы, предикаты и свёртки | 5074 | <span style="color:#176233"><u>2758</u></span> |
+| Julia / JI02 | Границы, маски и устройство массивов | 3645 | <span style="color:#176233"><u>2529</u></span> |
+| Julia / JI03 | Изменение диапазона с сохранением target | 2433 | <span style="color:#176233"><u>1230</u></span> |
+| Julia / JI04 | Сортировка, уникальность и группировка | 2369 | <span style="color:#176233"><u>1614</u></span> |
+| Perl / PI01 | Общие последовательные коллекции | 2957 | <span style="color:#176233"><u>1387</u></span> |
+| Perl / PI02 | Срез и изменение диапазона | 3405 | <span style="color:#176233"><u>1168</u></span> |
+| Perl / PI03 | Стабильная сортировка и unique | 1621 | <span style="color:#176233"><u>1174</u></span> |
+| Perl / PI04 | Группировка с произвольным ключом | 748 | <span style="color:#176233"><u>568</u></span> |
 | Perl / PI05 | Композиция записей и копирование data-графа | <span style="color:#176233"><u>71</u></span> | 1002 |
 | Perl / PI06 | Полный синхронный bracket | <span style="color:#176233"><u>404</u></span> | 454 |
-| Perl / PI07 | Построение шаблонов и операции над regex-движком | 8943 | <span style="color:#176233"><u>3999</u></span> |
-| Common Lisp (SBCL) / SI01 | Обходы, фильтрация и свёртка | 2537 | <span style="color:#176233"><u>1503</u></span> |
-| Common Lisp (SBCL) / SI02 | Короткие предикаты, первый индекс и запись значения | 1499 | <span style="color:#176233"><u>674</u></span> |
-| Common Lisp (SBCL) / SI03 | Устойчивая сортировка и первые уникальные элементы | 1656 | <span style="color:#176233"><u>1218</u></span> |
-| Common Lisp (SBCL) / SI04 | Замена диапазона и сохранение target | 1749 | <span style="color:#176233"><u>1262</u></span> |
+| Perl / PI07 | Построение шаблонов и операции над regex-движком | 8546 | <span style="color:#176233"><u>3999</u></span> |
+| Common Lisp (SBCL) / SI01 | Обходы, фильтрация и свёртка | 2425 | <span style="color:#176233"><u>1503</u></span> |
+| Common Lisp (SBCL) / SI02 | Короткие предикаты, первый индекс и запись значения | 1409 | <span style="color:#176233"><u>674</u></span> |
+| Common Lisp (SBCL) / SI03 | Устойчивая сортировка и первые уникальные элементы | 1621 | <span style="color:#176233"><u>1218</u></span> |
+| Common Lisp (SBCL) / SI04 | Замена диапазона и сохранение target | 1720 | <span style="color:#176233"><u>1262</u></span> |
 | Common Lisp (SBCL) / SI05 | Частичное применение произвольной конечной функции | 500 | <span style="color:#176233"><u>454</u></span> |
-| Common Lisp (SBCL) / SI06 | Мемоизация с явным равенством полного ключа | 1152 | <span style="color:#176233"><u>508</u></span> |
+| Common Lisp (SBCL) / SI06 | Мемоизация с явным равенством полного ключа | 1134 | <span style="color:#176233"><u>508</u></span> |
 | Haskell / H01 | apply | 2053 | <span style="color:#176233"><u>79</u></span> |
-| Haskell / H03 | partial | 15750 | <span style="color:#176233"><u>699</u></span> |
-| Haskell / H06 | compose | 13823 | <span style="color:#176233"><u>389</u></span> |
-| Haskell / H07 | lazy, once | 14104 | <span style="color:#176233"><u>1309</u></span> |
+| Haskell / H03 | partial | 15473 | <span style="color:#176233"><u>699</u></span> |
+| Haskell / H06 | compose | 13575 | <span style="color:#176233"><u>389</u></span> |
+| Haskell / H07 | lazy, once | 13856 | <span style="color:#176233"><u>1309</u></span> |
 | Haskell / H09 | Cycles\iterate | <span style="color:#176233"><u>75</u></span> | 644 |
 | Haskell / V02 | between | <span style="color:#176233"><u>240</u></span> | 315 |
 | Haskell / R01 | derive / record composition | <span style="color:#176233"><u>71</u></span> | 108 |

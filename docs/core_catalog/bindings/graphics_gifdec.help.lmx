@@ -4,8 +4,8 @@ C99Help_graphics_gifdec:
     int: formatVersion 1
     []char: language "en"
     []char: component "graphics:gifdec"
-    []char: revision "2026-11-30"
-    []char: adapterFile "graphics_gifdec.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "image.lm2"
     []char: catalogFile "../catalog/graphics_gifdec.lmx"
     []char: plansFile "../adapter_plans/graphics_gifdec.lmx"
     []char: signaturesFile "../signatures/components/graphics_gifdec.lmx"
@@ -29,13 +29,15 @@ C99Help_graphics_gifdec:
             []char: operation "Распознавание фонового цвета палитры [10, 20, 30]."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: request "Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture."
         []char: bridge "BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer."
         []char: condition00 "Keep the decoder and active palette alive; do not substitute a color from a different palette."
     ---
     Fixture:
         []char: entry "capi_f3edcc8f2606fd75"
+        []char: adapter "image\\gd_is_bgcolor"
+        []char: call "image\\gifdec\\prepared\\gd_is_bgcolor"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         argument00:
             []char: name "gif"
@@ -47,12 +49,11 @@ C99Help_graphics_gifdec:
     Examples:
         usage:
             @BridgeData\CallRequest: request
-            required: request
             return: @BridgeData\CallResult
             run:
                 throws: BridgeLowerError
                 @BridgeData\CallRequest: activeRequest request
-                return: C99Calls_graphics_gifdec\capi_f3edcc8f2606fd75(request := activeRequest)
+                return: image\gifdec\prepared\gd_is_bgcolor(request := activeRequest)
     ---
     Tests:
         []char: file "graphics_gifdec.help.lmx"
@@ -63,7 +64,6 @@ C99Help_graphics_gifdec:
         []char: oracle "Recognize the palette background color [10, 20, 30]."
         behavior:
             @BridgeData\CallRequest: request
-            required: request
             return: int
             check:
                 throws: BridgeLowerError

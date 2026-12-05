@@ -12,11 +12,11 @@ Create a socket, bind a local address when needed, then connect it or listen for
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| cute_net | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_cute_net.lm3) | Client/server packet transport, endpoint values and connection tokens. |
-| lwIP | [Help](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx) | [Adapters](../../docs/core_catalog/bindings/control_extra_lwip.lm3) | Lightweight IP/TCP/UDP stack with explicit host port and allocator configuration. |
-| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | Apache Portable Runtime provides pools, collections and operating-system abstractions. |
-| Dyad | [Help](../../docs/core_catalog/bindings/systems_dyad.help.lmx) | [Adapters](../../docs/core_catalog/bindings/systems_dyad.lm3) | Asynchronous TCP connections with event-driven data transfer. |
-| ENet | [Help](../../docs/core_catalog/bindings/systems_enet.help.lmx) | [Adapters](../../docs/core_catalog/bindings/systems_enet.lm3) | Reliable packet delivery over UDP and connection management. |
+| cute_net | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lmx) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L4772) | Client/server packet transport, endpoint values and connection tokens. |
+| lwIP | [Help](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L22088) | Lightweight IP/TCP/UDP stack with explicit host port and allocator configuration. |
+| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L34) | Apache Portable Runtime provides pools, collections and operating-system abstractions. |
+| Dyad | [Help](../../docs/core_catalog/bindings/systems_dyad.help.lmx) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L9708) | Asynchronous TCP connections with event-driven data transfer. |
+| ENet | [Help](../../docs/core_catalog/bindings/systems_enet.help.lmx) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L10193) | Reliable packet delivery over UDP and connection management. |
 
 <a id="purpose-sockets"></a>
 ## Sockets and connection operations
@@ -34,53 +34,53 @@ Creation, address binding and connect or listen prepare a connection for communi
 | `application_id`, `client_id`, `creation_timestamp`, `expiration_timestamp`, `handshake_timeout` | The connect token holds application/client IDs. Timestamps use Unix seconds; handshake_timeout is the handshake waiting period in seconds. |
 | `address_list`, `address_count`, `client_to_server_key`, `server_to_client_key`, `shared_secret_key`, `user_data`, `token_ptr_out` | Address_list contains address_count server addresses. Directional keys encrypt traffic; shared_secret_key signs the token. User_data carries client data; token_ptr_out must hold CN_CONNECT_TOKEN_SIZE bytes. |
 
-- [`net\apr_socket_accept`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10972) — Accept a new connection request
-- [`net\apr_socket_accept_filter`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10986) — Set an OS level accept filter.
-- [`net\apr_socket_bind`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11040) — Bind the socket to its associated port
-- [`net\apr_socket_close`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11053)
-- [`net\apr_socket_connect`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11065) — Issue a connection request to a socket either on the same machine or a different one.
-- [`net\apr_socket_create`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11078)
-- [`net\apr_socket_listen`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11123) — Listen to a bound socket for connections.
-- [`net\apr_socket_shutdown`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11269) — Shutdown either reading, writing, or both sides of a socket.
-- [`net\cn_generate_connect_token`](../../docs/core_catalog/bindings/bundles_extra_cute_net.lm3#L684) — Generates a connect token, useable by clients to authenticate and securely connect to a server.
-- [`net\dyad_close`](../../docs/core_catalog/bindings/systems_dyad.lm3#L278)
-- [`net\dyad_connect`](../../docs/core_catalog/bindings/systems_dyad.lm3#L290)
-- [`net\dyad_listen`](../../docs/core_catalog/bindings/systems_dyad.lm3#L399)
-- [`net\dyad_listenEx`](../../docs/core_catalog/bindings/systems_dyad.lm3#L412)
-- [`net\dyad_newStream`](../../docs/core_catalog/bindings/systems_dyad.lm3#L427)
-- [`net\dyad_removeAllListeners`](../../docs/core_catalog/bindings/systems_dyad.lm3#L438)
-- [`net\dyad_removeListener`](../../docs/core_catalog/bindings/systems_dyad.lm3#L451)
-- [`net\dyad_shutdown`](../../docs/core_catalog/bindings/systems_dyad.lm3#L239)
-- [`net\enet_socket_accept`](../../docs/core_catalog/bindings/systems_enet.lm3#L1430)
-- [`net\enet_socket_bind`](../../docs/core_catalog/bindings/systems_enet.lm3#L1443)
-- [`net\enet_socket_connect`](../../docs/core_catalog/bindings/systems_enet.lm3#L1456)
-- [`net\enet_socket_create`](../../docs/core_catalog/bindings/systems_enet.lm3#L1469)
-- [`net\enet_socket_listen`](../../docs/core_catalog/bindings/systems_enet.lm3#L1520)
-- [`net\enet_socket_shutdown`](../../docs/core_catalog/bindings/systems_enet.lm3#L1577)
-- [`net\lwip_accept`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L6727)
-- [`net\lwip_bind`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L6741)
-- [`net\lwip_close`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L6769)
-- [`net\lwip_connect`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L6781)
-- [`net\lwip_listen`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L7038)
-- [`net\lwip_shutdown`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L7231)
-- [`net\lwip_socket`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L7244)
-- [`net\netconn_accept`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L7935)
-- [`net\netconn_bind`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L7948)
-- [`net\netconn_bind_if`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L7962)
-- [`net\netconn_close`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L7975)
-- [`net\netconn_connect`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L7987)
-- [`net\netconn_delete`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L8001)
-- [`net\netconn_disconnect`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L8013)
-- [`net\netconn_listen_with_backlog`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L8109)
-- [`net\netconn_new_with_proto_and_callback`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L8122)
-- [`net\netconn_prepare_delete`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L8136)
-- [`net\netconn_shutdown`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L8243)
-- [`net\raw_bind`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L9329)
-- [`net\raw_connect`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L9355)
-- [`net\raw_disconnect`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L9368)
-- [`net\raw_new`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L9380)
-- [`net\raw_remove`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L9419)
-- [`net\sio_open`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L9474) — Opens a serial device for communication.
+- [`net\socket_accept`](../../docs/core_catalog/bindings/net.lm2#L42691) — Accept a new connection request
+- [`net\socket_accept_filter`](../../docs/core_catalog/bindings/net.lm2#L42692) — Set an OS level accept filter.
+- [`net\socket_bind`](../../docs/core_catalog/bindings/net.lm2#L42696) — Bind the socket to its associated port
+- [`net\socket_close`](../../docs/core_catalog/bindings/net.lm2#L42697)
+- [`net\socket_connect`](../../docs/core_catalog/bindings/net.lm2#L42698) — Issue a connection request to a socket either on the same machine or a different one.
+- [`net\socket_create`](../../docs/core_catalog/bindings/net.lm2#L42699)
+- [`net\socket_listen`](../../docs/core_catalog/bindings/net.lm2#L42702) — Listen to a bound socket for connections.
+- [`net\socket_shutdown`](../../docs/core_catalog/bindings/net.lm2#L42712) — Shutdown either reading, writing, or both sides of a socket.
+- [`net\cn_generate_connect_token`](../../docs/core_catalog/bindings/net.lm2#L42099) — Generates a connect token, useable by clients to authenticate and securely connect to a server.
+- [`net\dyad_close`](../../docs/core_catalog/bindings/net.lm2#L42251)
+- [`net\dyad_connect`](../../docs/core_catalog/bindings/net.lm2#L42252)
+- [`net\dyad_listen`](../../docs/core_catalog/bindings/net.lm2#L42264)
+- [`net\dyad_listenEx`](../../docs/core_catalog/bindings/net.lm2#L42265)
+- [`net\dyad_newStream`](../../docs/core_catalog/bindings/net.lm2#L42266)
+- [`net\dyad_removeAllListeners`](../../docs/core_catalog/bindings/net.lm2#L42267)
+- [`net\dyad_removeListener`](../../docs/core_catalog/bindings/net.lm2#L42268)
+- [`net\dyad_shutdown`](../../docs/core_catalog/bindings/net.lm2#L42273)
+- [`net\enet_socket_accept`](../../docs/core_catalog/bindings/net.lm2#L42337)
+- [`net\enet_socket_bind`](../../docs/core_catalog/bindings/net.lm2#L42338)
+- [`net\enet_socket_connect`](../../docs/core_catalog/bindings/net.lm2#L42339)
+- [`net\enet_socket_create`](../../docs/core_catalog/bindings/net.lm2#L42340)
+- [`net\enet_socket_listen`](../../docs/core_catalog/bindings/net.lm2#L42344)
+- [`net\enet_socket_shutdown`](../../docs/core_catalog/bindings/net.lm2#L42348)
+- [`net\lwip_accept`](../../docs/core_catalog/bindings/net.lm2#L42443)
+- [`net\lwip_bind`](../../docs/core_catalog/bindings/net.lm2#L42444)
+- [`net\lwip_close`](../../docs/core_catalog/bindings/net.lm2#L42446)
+- [`net\lwip_connect`](../../docs/core_catalog/bindings/net.lm2#L42447)
+- [`net\lwip_listen`](../../docs/core_catalog/bindings/net.lm2#L42467)
+- [`net\lwip_shutdown`](../../docs/core_catalog/bindings/net.lm2#L42480)
+- [`net\lwip_socket`](../../docs/core_catalog/bindings/net.lm2#L42481)
+- [`net\netconn_accept`](../../docs/core_catalog/bindings/net.lm2#L42558)
+- [`net\netconn_bind`](../../docs/core_catalog/bindings/net.lm2#L42559)
+- [`net\netconn_bind_if`](../../docs/core_catalog/bindings/net.lm2#L42560)
+- [`net\netconn_close`](../../docs/core_catalog/bindings/net.lm2#L42561)
+- [`net\netconn_connect`](../../docs/core_catalog/bindings/net.lm2#L42562)
+- [`net\netconn_delete`](../../docs/core_catalog/bindings/net.lm2#L42563)
+- [`net\netconn_disconnect`](../../docs/core_catalog/bindings/net.lm2#L42564)
+- [`net\netconn_listen_with_backlog`](../../docs/core_catalog/bindings/net.lm2#L42571)
+- [`net\netconn_new_with_proto_and_callback`](../../docs/core_catalog/bindings/net.lm2#L42572)
+- [`net\netconn_prepare_delete`](../../docs/core_catalog/bindings/net.lm2#L42573)
+- [`net\netconn_shutdown`](../../docs/core_catalog/bindings/net.lm2#L42581)
+- [`net\raw_bind`](../../docs/core_catalog/bindings/net.lm2#L42665)
+- [`net\raw_connect`](../../docs/core_catalog/bindings/net.lm2#L42667)
+- [`net\raw_disconnect`](../../docs/core_catalog/bindings/net.lm2#L42668)
+- [`net\raw_new`](../../docs/core_catalog/bindings/net.lm2#L42669)
+- [`net\raw_remove`](../../docs/core_catalog/bindings/net.lm2#L42672)
+- [`net\sio_open`](../../docs/core_catalog/bindings/net.lm2#L42676) — Opens a serial device for communication.
 
 ### Connection options
 
@@ -95,48 +95,48 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 | `callback`, `udata`, `func`, `data`, `key`, `cleanup`, `event` | Dyad registers an event callback with udata and panic handler func. APR data_set associates data with key and cleanup; data_get returns the stored pointer through data. |
 | `address`, `buffers`, `bufferCount`, `name`, `namelen` | ENet receive fills bufferCount spans in buffers and sender address address. Getpeername/getsockname writes name; namelen supplies capacity and receives the address size. |
 
-- [`net\apr_socket_atmark`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11014) — Query the specified socket if at the OOB/Urgent data mark
-- [`net\apr_socket_data_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11094)
-- [`net\apr_socket_data_set`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11108) — Set the data associated with the current socket.
-- [`net\apr_socket_opt_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11136) — Query socket options for the specified socket
-- [`net\apr_socket_opt_set`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11150) — Setup socket options for the specified socket
-- [`net\apr_socket_protocol_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11164)
-- [`net\apr_socket_timeout_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11282) — Query socket timeout for the specified socket
-- [`net\apr_socket_timeout_set`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11295) — Setup socket timeout for the specified socket
-- [`net\apr_socket_type_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11308)
-- [`net\dyad_addListener`](../../docs/core_catalog/bindings/systems_dyad.lm3#L251)
-- [`net\dyad_atPanic`](../../docs/core_catalog/bindings/systems_dyad.lm3#L266)
-- [`net\dyad_end`](../../docs/core_catalog/bindings/systems_dyad.lm3#L304)
-- [`net\dyad_getBytesReceived`](../../docs/core_catalog/bindings/systems_dyad.lm3#L328)
-- [`net\dyad_getBytesSent`](../../docs/core_catalog/bindings/systems_dyad.lm3#L340)
-- [`net\dyad_getPort`](../../docs/core_catalog/bindings/systems_dyad.lm3#L352)
-- [`net\dyad_getSocket`](../../docs/core_catalog/bindings/systems_dyad.lm3#L364)
-- [`net\dyad_getState`](../../docs/core_catalog/bindings/systems_dyad.lm3#L376)
-- [`net\dyad_getStreamCount`](../../docs/core_catalog/bindings/systems_dyad.lm3#L208)
-- [`net\dyad_getTime`](../../docs/core_catalog/bindings/systems_dyad.lm3#L214)
-- [`net\dyad_getVersion`](../../docs/core_catalog/bindings/systems_dyad.lm3#L388)
-- [`net\dyad_init`](../../docs/core_catalog/bindings/systems_dyad.lm3#L220)
-- [`net\dyad_setNoDelay`](../../docs/core_catalog/bindings/systems_dyad.lm3#L466)
-- [`net\dyad_setTickInterval`](../../docs/core_catalog/bindings/systems_dyad.lm3#L225)
-- [`net\dyad_setTimeout`](../../docs/core_catalog/bindings/systems_dyad.lm3#L479)
-- [`net\dyad_setUpdateTimeout`](../../docs/core_catalog/bindings/systems_dyad.lm3#L232)
-- [`net\dyad_update`](../../docs/core_catalog/bindings/systems_dyad.lm3#L244)
-- [`net\enet_socket_destroy`](../../docs/core_catalog/bindings/systems_enet.lm3#L1481)
-- [`net\enet_socket_get_option`](../../docs/core_catalog/bindings/systems_enet.lm3#L1506)
-- [`net\enet_socket_receive`](../../docs/core_catalog/bindings/systems_enet.lm3#L1533)
-- [`net\enet_socket_set_option`](../../docs/core_catalog/bindings/systems_enet.lm3#L1563)
-- [`net\enet_socket_wait`](../../docs/core_catalog/bindings/systems_enet.lm3#L1590)
-- [`net\enet_socketset_select`](../../docs/core_catalog/bindings/systems_enet.lm3#L1604)
-- [`net\fcntl`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L5826)
-- [`net\lwip_fcntl`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L6807)
-- [`net\lwip_getpeername`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L6888)
-- [`net\lwip_getsockname`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L6902)
-- [`net\lwip_getsockopt`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L6916)
-- [`net\lwip_ioctl`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L7010)
-- [`net\lwip_poll`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L7065)
-- [`net\lwip_select`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L7153)
-- [`net\lwip_setsockopt`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L7215)
-- [`net\netconn_err`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L8025)
+- [`net\socket_atmark`](../../docs/core_catalog/bindings/net.lm2#L42694) — Query the specified socket if at the OOB/Urgent data mark
+- [`net\socket_data_get`](../../docs/core_catalog/bindings/net.lm2#L42700)
+- [`net\socket_data_set`](../../docs/core_catalog/bindings/net.lm2#L42701) — Set the data associated with the current socket.
+- [`net\socket_opt_get`](../../docs/core_catalog/bindings/net.lm2#L42703) — Query socket options for the specified socket
+- [`net\socket_opt_set`](../../docs/core_catalog/bindings/net.lm2#L42704) — Setup socket options for the specified socket
+- [`net\socket_protocol_get`](../../docs/core_catalog/bindings/net.lm2#L42705)
+- [`net\socket_timeout_get`](../../docs/core_catalog/bindings/net.lm2#L42713) — Query socket timeout for the specified socket
+- [`net\socket_timeout_set`](../../docs/core_catalog/bindings/net.lm2#L42714) — Setup socket timeout for the specified socket
+- [`net\socket_type_get`](../../docs/core_catalog/bindings/net.lm2#L42715)
+- [`net\dyad_addListener`](../../docs/core_catalog/bindings/net.lm2#L42249)
+- [`net\dyad_atPanic`](../../docs/core_catalog/bindings/net.lm2#L42250)
+- [`net\dyad_end`](../../docs/core_catalog/bindings/net.lm2#L42253)
+- [`net\dyad_getBytesReceived`](../../docs/core_catalog/bindings/net.lm2#L42255)
+- [`net\dyad_getBytesSent`](../../docs/core_catalog/bindings/net.lm2#L42256)
+- [`net\dyad_getPort`](../../docs/core_catalog/bindings/net.lm2#L42257)
+- [`net\dyad_getSocket`](../../docs/core_catalog/bindings/net.lm2#L42258)
+- [`net\dyad_getState`](../../docs/core_catalog/bindings/net.lm2#L42259)
+- [`net\dyad_getStreamCount`](../../docs/core_catalog/bindings/net.lm2#L42260)
+- [`net\dyad_getTime`](../../docs/core_catalog/bindings/net.lm2#L42261)
+- [`net\dyad_getVersion`](../../docs/core_catalog/bindings/net.lm2#L42262)
+- [`net\dyad_init`](../../docs/core_catalog/bindings/net.lm2#L42263)
+- [`net\dyad_setNoDelay`](../../docs/core_catalog/bindings/net.lm2#L42269)
+- [`net\dyad_setTickInterval`](../../docs/core_catalog/bindings/net.lm2#L42270)
+- [`net\dyad_setTimeout`](../../docs/core_catalog/bindings/net.lm2#L42271)
+- [`net\dyad_setUpdateTimeout`](../../docs/core_catalog/bindings/net.lm2#L42272)
+- [`net\dyad_update`](../../docs/core_catalog/bindings/net.lm2#L42274)
+- [`net\enet_socket_destroy`](../../docs/core_catalog/bindings/net.lm2#L42341)
+- [`net\enet_socket_get_option`](../../docs/core_catalog/bindings/net.lm2#L42343)
+- [`net\enet_socket_receive`](../../docs/core_catalog/bindings/net.lm2#L42345)
+- [`net\enet_socket_set_option`](../../docs/core_catalog/bindings/net.lm2#L42347)
+- [`net\enet_socket_wait`](../../docs/core_catalog/bindings/net.lm2#L42349)
+- [`net\enet_socketset_select`](../../docs/core_catalog/bindings/net.lm2#L42350)
+- [`net\fcntl`](../../docs/core_catalog/bindings/net.lm2#L42367)
+- [`net\lwip_fcntl`](../../docs/core_catalog/bindings/net.lm2#L42449)
+- [`net\lwip_getpeername`](../../docs/core_catalog/bindings/net.lm2#L42455)
+- [`net\lwip_getsockname`](../../docs/core_catalog/bindings/net.lm2#L42456)
+- [`net\lwip_getsockopt`](../../docs/core_catalog/bindings/net.lm2#L42457)
+- [`net\lwip_ioctl`](../../docs/core_catalog/bindings/net.lm2#L42465)
+- [`net\lwip_poll`](../../docs/core_catalog/bindings/net.lm2#L42469)
+- [`net\lwip_select`](../../docs/core_catalog/bindings/net.lm2#L42475)
+- [`net\lwip_setsockopt`](../../docs/core_catalog/bindings/net.lm2#L42479)
+- [`net\netconn_err`](../../docs/core_catalog/bindings/net.lm2#L42565)
 
 <a id="example-capi_5d416440fd4f8901"></a>
 #### Example: `net\dyad_getBytesSent`
@@ -147,12 +147,11 @@ Read the sent-byte counter from a newly allocated stream before any connection o
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_systems_dyad\capi_5d416440fd4f8901(request := activeRequest)
+            return: net\dyad\prepared\dyad_getBytesSent(request := activeRequest)
 ```
 
 The prepared request contains these native arguments:
@@ -168,7 +167,7 @@ Conditions of this example:
 
 The example check expects: `0`.
 
-[LMX example](../../docs/core_catalog/bindings/systems_dyad.help.lmx#L45) · [LMX test](../../docs/core_catalog/bindings/systems_dyad.help.lmx#L62)
+[LMX example](../../docs/core_catalog/bindings/systems_dyad.help.lmx#L47) · [LMX test](../../docs/core_catalog/bindings/systems_dyad.help.lmx#L63)
 
 
 ### Sending and receiving data
@@ -185,46 +184,46 @@ Operations transfer the next chunk or report received data; interpret the result
 | `flags`, `apiflags`, `fmt`, `args`, `varargs`, `atreadeof` | Flags/apiflags selects transfer behavior; fmt and its arguments specify formatted text. Atreadeof receives the APR receive-EOF indication. |
 | `recv`, `recv_arg`, `name`, `thread`, `arg`, `stacksize`, `prio` | Raw recv registers a callback with recv_arg. Sys_thread_new creates thread(arg) with name, stack size stacksize, and priority prio. |
 
-- [`net\apr_socket_atreadeof`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11027) — Determine whether the receive part of the socket has been closed by the peer (such that a subsequent call to apr_socket_read would return APR_EOF), if the socket's receive buffer is empty.
-- [`net\apr_socket_recv`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11177) — Read data from a network.
-- [`net\apr_socket_recvfrom`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11191) — Read data from a socket.
-- [`net\apr_socket_send`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11207) — Send data over a network.
-- [`net\apr_socket_sendfile`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11221) — Send a file from an open file descriptor to a socket, along with optional headers and trailers
-- [`net\apr_socket_sendto`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11238)
-- [`net\apr_socket_sendv`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11254) — Send multiple buffers over a network.
-- [`net\dyad_vwritef`](../../docs/core_catalog/bindings/systems_dyad.lm3#L492)
-- [`net\dyad_write`](../../docs/core_catalog/bindings/systems_dyad.lm3#L506)
-- [`net\dyad_writef`](../../docs/core_catalog/bindings/systems_dyad.lm3#L520)
-- [`net\enet_socket_send`](../../docs/core_catalog/bindings/systems_enet.lm3#L1548)
-- [`net\lwip_read`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L7079)
-- [`net\lwip_readv`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L7093)
-- [`net\lwip_recv`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L7107)
-- [`net\lwip_recvfrom`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L7122)
-- [`net\lwip_recvmsg`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L7139)
-- [`net\lwip_send`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L7169)
-- [`net\lwip_sendmsg`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L7184)
-- [`net\lwip_sendto`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L7198)
-- [`net\lwip_socket_thread_cleanup`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L7258)
-- [`net\lwip_socket_thread_init`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L7269)
-- [`net\lwip_write`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L7364)
-- [`net\lwip_writev`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L7378)
-- [`net\netconn_recv`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L8148)
-- [`net\netconn_send`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L8215)
-- [`net\netconn_sendto`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L8228)
-- [`net\netconn_thread_cleanup`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L8270)
-- [`net\netconn_thread_init`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L8281)
-- [`net\netconn_write_partly`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L8292)
-- [`net\netconn_write_vectors_partly`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L8308)
-- [`net\raw_recv`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L9405)
-- [`net\raw_send`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L9431)
-- [`net\raw_sendto`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L9444)
-- [`net\raw_sendto_if_src`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L9458)
-- [`net\sio_read`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L9486) — Reads from the serial device.
-- [`net\sio_read_abort`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L9500) — Aborts a blocking sio_read() call.
-- [`net\sio_recv`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L9512) — Receives a single character from the serial device.
-- [`net\sio_send`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L9524) — Sends a single character to the serial device.
-- [`net\sio_tryread`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L9537) — Tries to read from the serial device.
-- [`net\sio_write`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L9551) — Writes to the serial device.
-- [`net\sys_thread_new`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L9980) — The only thread function: Starts a new thread named "name" with priority "prio" that will begin its execution in the function "thread()".
+- [`net\socket_atreadeof`](../../docs/core_catalog/bindings/net.lm2#L42695) — Determine whether the receive part of the socket has been closed by the peer (such that a subsequent call to apr_socket_read would return APR_EOF), if the socket's receive buffer is empty.
+- [`net\socket_recv`](../../docs/core_catalog/bindings/net.lm2#L42706) — Read data from a network.
+- [`net\socket_recvfrom`](../../docs/core_catalog/bindings/net.lm2#L42707) — Read data from a socket.
+- [`net\socket_send`](../../docs/core_catalog/bindings/net.lm2#L42708) — Send data over a network.
+- [`net\socket_sendfile`](../../docs/core_catalog/bindings/net.lm2#L42709) — Send a file from an open file descriptor to a socket, along with optional headers and trailers
+- [`net\socket_sendto`](../../docs/core_catalog/bindings/net.lm2#L42710)
+- [`net\socket_sendv`](../../docs/core_catalog/bindings/net.lm2#L42711) — Send multiple buffers over a network.
+- [`net\dyad_vwritef`](../../docs/core_catalog/bindings/net.lm2#L42275)
+- [`net\dyad_write`](../../docs/core_catalog/bindings/net.lm2#L42276)
+- [`net\dyad_writef`](../../docs/core_catalog/bindings/net.lm2#L42277)
+- [`net\enet_socket_send`](../../docs/core_catalog/bindings/net.lm2#L42346)
+- [`net\lwip_read`](../../docs/core_catalog/bindings/net.lm2#L42470)
+- [`net\lwip_readv`](../../docs/core_catalog/bindings/net.lm2#L42471)
+- [`net\lwip_recv`](../../docs/core_catalog/bindings/net.lm2#L42472)
+- [`net\lwip_recvfrom`](../../docs/core_catalog/bindings/net.lm2#L42473)
+- [`net\lwip_recvmsg`](../../docs/core_catalog/bindings/net.lm2#L42474)
+- [`net\lwip_send`](../../docs/core_catalog/bindings/net.lm2#L42476)
+- [`net\lwip_sendmsg`](../../docs/core_catalog/bindings/net.lm2#L42477)
+- [`net\lwip_sendto`](../../docs/core_catalog/bindings/net.lm2#L42478)
+- [`net\lwip_socket_thread_cleanup`](../../docs/core_catalog/bindings/net.lm2#L42482)
+- [`net\lwip_socket_thread_init`](../../docs/core_catalog/bindings/net.lm2#L42483)
+- [`net\lwip_write`](../../docs/core_catalog/bindings/net.lm2#L42490)
+- [`net\lwip_writev`](../../docs/core_catalog/bindings/net.lm2#L42491)
+- [`net\netconn_recv`](../../docs/core_catalog/bindings/net.lm2#L42574)
+- [`net\netconn_send`](../../docs/core_catalog/bindings/net.lm2#L42579)
+- [`net\netconn_sendto`](../../docs/core_catalog/bindings/net.lm2#L42580)
+- [`net\netconn_thread_cleanup`](../../docs/core_catalog/bindings/net.lm2#L42583)
+- [`net\netconn_thread_init`](../../docs/core_catalog/bindings/net.lm2#L42584)
+- [`net\netconn_write_partly`](../../docs/core_catalog/bindings/net.lm2#L42585)
+- [`net\netconn_write_vectors_partly`](../../docs/core_catalog/bindings/net.lm2#L42586)
+- [`net\raw_recv`](../../docs/core_catalog/bindings/net.lm2#L42671)
+- [`net\raw_send`](../../docs/core_catalog/bindings/net.lm2#L42673)
+- [`net\raw_sendto`](../../docs/core_catalog/bindings/net.lm2#L42674)
+- [`net\raw_sendto_if_src`](../../docs/core_catalog/bindings/net.lm2#L42675)
+- [`net\sio_read`](../../docs/core_catalog/bindings/net.lm2#L42677) — Reads from the serial device.
+- [`net\sio_read_abort`](../../docs/core_catalog/bindings/net.lm2#L42678) — Aborts a blocking sio_read() call.
+- [`net\sio_recv`](../../docs/core_catalog/bindings/net.lm2#L42679) — Receives a single character from the serial device.
+- [`net\sio_send`](../../docs/core_catalog/bindings/net.lm2#L42680) — Sends a single character to the serial device.
+- [`net\sio_tryread`](../../docs/core_catalog/bindings/net.lm2#L42681) — Tries to read from the serial device.
+- [`net\sio_write`](../../docs/core_catalog/bindings/net.lm2#L42682) — Writes to the serial device.
+- [`net\sys_thread_new`](../../docs/core_catalog/bindings/net.lm2#L42754) — The only thread function: Starts a new thread named "name" with priority "prio" that will begin its execution in the function "thread()".
 
 [All operator groups](../operators.en.md) · [Network operations](net.en.md)

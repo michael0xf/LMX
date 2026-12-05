@@ -505,14 +505,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "FxPipe:\n    @: value\n    @: stages\n    required: value stages\n    return: @\n    pipe:\n        throws: copy(@FxThrows\\call) FxArity ReceiverIndex\n        @: heldStages stages\n        FxSeqInfo\\get(heldStages)\n        @: current value\n        int: i 0\n        while: i < length(heldStages)\n            @: stage \\FxSeqRead\\read(heldStages; i)\n            @: shape FxKernel\\signature(stage)\n            if: length(shape\\inputTypes) != 1 || shape\\hasResult = 0\n                throw: FxArity()\n            current := FxApply\\apply(stage; FxOne\\make(current))\n            i += 1\n        return: current\n",
+          "code": "FxPipe:\n    @: value\n    @: stages\n    return: @\n    pipe:\n        throws: copy(@FxThrows\\call) FxArity ReceiverIndex\n        @: heldStages stages\n        FxSeqInfo\\get(heldStages)\n        @: current value\n        int: i 0\n        while: i < length(heldStages)\n            @: stage \\FxSeqRead\\read(heldStages; i)\n            @: shape FxKernel\\signature(stage)\n            if: length(shape\\inputTypes) != 1 || shape\\hasResult = 0\n                throw: FxArity()\n            current := FxApply\\apply(stage; FxOne\\make(current))\n            i += 1\n        return: current\n",
           "notes_ru": "Точное текущее определение FxPipe извлечено из общего ядра. Клиенты используют его каноническое имя и явные доменные аргументы; второго алгоритма в локальном модуле нет. Общие зависимости перечислены и считаются один раз в [реестре](../COMMON_OPERATION_DEPENDENCIES.md). Изменённый исходник LMX не исполнялся.",
           "notes_en": "The exact current FxPipe definitions are extracted from the common core. Clients use canonical names and explicit domain arguments. The dependency ledger accounts for shared definitions once; no local duplicate algorithm is introduced. The revised LMX source has not been executed.",
           "metrics": {
-            "characters": 390,
-            "nonblank_lines": 19,
-            "utf8_bytes": 597,
-            "sha256": "1d06223a80e6e4d8dd5e6e8c16d07c2228e1f47283f3f54e5be327c4cd3bf7b1"
+            "characters": 370,
+            "nonblank_lines": 18,
+            "utf8_bytes": 570,
+            "sha256": "1a58d35379c001eb88de5088cdddb050fe441e827dce2fa4c79685d76d07ced1"
           }
         },
         {

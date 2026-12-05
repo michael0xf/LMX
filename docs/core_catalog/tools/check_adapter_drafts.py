@@ -14,7 +14,7 @@ from pathlib import Path
 import re
 
 import build_c_catalog as census
-from build_adapter_drafts import iterate_adapter_plans, typed_facades, plan_contract_errors
+from build_adapter_drafts import iterate_adapter_plans, typed_facades, plan_contract_errors, binding_index, facade_data
 from check_lmx_sources import check
 
 
@@ -26,7 +26,7 @@ def blocks(text, indent):
 
 def argument_vector_contract(text, names):
     """Recognize the emitted explicit collector, not arbitrary LMX semantics."""
-    declarations = re.findall(r"^        @: ([A-Za-z_]\w*) (\(copy\(\(\)\)(?:; [A-Za-z_]\w*)*\))$", text, re.MULTILINE)
+    declarations = re.findall(r"^ +@: ([A-Za-z_]\w*) (\(copy\(\(\)\)(?:; [A-Za-z_]\w*)*\))$", text, re.MULTILINE)
     if len(declarations) != 1:
         return False
     vector, collector = declarations[0]
@@ -95,12 +95,24 @@ def main():
     missing, extra = sorted(set(original)-set(projected)), sorted(set(projected)-set(original))
     if missing or extra:
         errors.append({"missing_plans": missing, "extra_plans": extra})
-    text_by_component, root_blocks, prepared_blocks = {}, {}, {}
-    for c in components:
-        text = (root / "bindings" / (c.ci + ".lm3")).read_text()
-        text_by_component[c.cid] = text
-        root_blocks[c.cid] = blocks(text, 0)
-        prepared_blocks[c.cid] = blocks(root_blocks[c.cid].get("C99Calls_" + c.ci, ""), 4)
+    index = binding_index(root)["entries"]
+    if set(index) != {eid for eid, p in projected.items() if p["callable"]}:
+        errors.append("Binding index coverage differs from callable catalogue")
+    texts = {name: (root / name).read_text() for name in {r["adapter_file"] for r in index.values()}}
+    lines = {name: text.splitlines() for name, text in texts.items()}
+
+    def source_block(row, field):
+        source = lines[row["adapter_file"]]
+        start = row[field] - 1
+        indent = len(source[start]) - len(source[start].lstrip())
+        end = start + 1
+        while end < len(source):
+            line = source[end]
+            if line.strip() and len(line) - len(line.lstrip()) <= indent:
+                break
+            end += 1
+        return "\n".join(line[indent:] for line in source[start:end])
+
     for eid, plan in projected.items():
         source = original.get(eid)
         if source is None:
@@ -131,30 +143,51 @@ def main():
             checks["metadata_only_without_gate"] += 1
             continue
         checks["callable_gates"] += 1
-        roots = root_blocks[plan["component"]]
+        row = index[eid]
         direct = plan["adapter_mode"] == "direct_scalar"
+        facade = source_block(row, "body_line")
+        data = source_block(row, "data_line")
+        fields, result = facade_data(source, plan)
+        expected_fields = ["    " + typ + ": " + name for typ, name in fields]
+        declared = []
+        for line in data.splitlines()[1:]:
+            if not line.strip() or line.lstrip().startswith(("#", "---")):
+                continue
+            if not line.startswith("    ") or line.startswith("        ") or line.rstrip().endswith(":"):
+                break
+            declared.append(line)
+        if declared != expected_fields + (["    return: " + result] if result else []):
+            errors.append(eid + ": shared DATA declaration/order/result differs")
+        for path_key, line_key in (("alias_path", "alias_line"), ("public_path", "public_line")):
+            name = row[path_key].rsplit("\\", 1)[-1]
+            line = lines[row["adapter_file"]][row[line_key] - 1].strip()
+            if not line.startswith("@") or (": " + name + " " + plan["binding_path"]) not in line:
+                errors.append(eid + ": alias does not reference its exact CODE")
+            checks["real_aliases"] += 1
+        if row["body_path"] != plan["binding_path"] or row["prepared_binding_path"] != plan["prepared_binding_path"]:
+            errors.append(eid + ": index route differs from plan")
+        if "required:" in data.split("\n    " + facade.splitlines()[0], 1)[0]:
+            errors.append(eid + ": redundant required in shared DATA")
         if direct:
-            gate_body = roots.get("C99Direct_" + eid, "")
+            gate_body = facade
+            wanted = ("return: " if result else "") + plan["c_gate"] + "(" + ", ".join(name for _, name in fields) + ")"
+            if [line.strip() for line in facade.splitlines()[1:] if line.strip() and not line.strip().startswith("#")] != [wanted]:
+                errors.append(eid + ": scalar native actuals/body changed")
         else:
-            gate_body = prepared_blocks[plan["component"]].get(eid, "")
-            facade = roots.get("C99Typed_" + eid, "")
-            if not facade:
-                errors.append(eid + ": missing typed DATA facade")
-            names = []
-            for p in plan["parameters"]:
-                typ = p["lmx_type"] if p["lmx_type"] != "void" else "@BridgeAbi\\NativeValue"
-                declaration = "    " + typ + ": " + p["lmx_name"]
-                if declaration not in facade.splitlines():
-                    errors.append(eid + ": missing typed formal " + p["lmx_name"])
-                names.append(p["lmx_name"])
-            if len(names) != len(set(names)):
-                errors.append(eid + ": duplicate formal name")
+            gate_body = source_block(row, "prepared_line")
+            names = [p["lmx_name"] for p in plan["parameters"]]
             if not argument_vector_contract(facade, names):
                 errors.append(eid + ": arguments are not one fresh exact-arity reference vector")
             if ("return: " + plan["prepared_binding_path"] + "(request := request)") not in facade:
                 errors.append(eid + ": typed facade calls wrong prepared gate")
             if re.search(r"\bc\.[A-Za-z_]", facade):
                 errors.append(eid + ": typed facade duplicated native implementation")
+            catalog_root = "C99Catalog_" + census.ident(plan["component"])
+            whole_sources = "BridgeLower\\open(request, @" + catalog_root + ", @" + catalog_root + "\\Entries\\" + eid + ")"
+            if whole_sources not in gate_body:
+                errors.append(eid + ": catalogue/entry must be passed as whole Structure references")
+            if "finally:" not in gate_body or "BridgeLower\\release(f)" not in gate_body or "BridgeLower\\finish(f, s)" not in gate_body:
+                errors.append(eid + ": prepared gate lost lifecycle operations")
             checks["typed_facades"] += 1
         calls = re.findall(r"\bc\.[A-Za-z_]\w*\s*\(", gate_body)
         if calls != [plan["c_gate"] + "("]:
@@ -162,12 +195,12 @@ def main():
     static = []
     for directory in (root / "adapter_plans", root / "bindings"):
         for path in sorted(directory.iterdir()):
-            if path.suffix in {".lm3", ".lmx"}:
+            if path.suffix in {".lm2", ".lmx"}:
                 row = check(path)
                 checks["static_files"] += 1
                 if row["errors"] or row["unsupported"]:
                     static.append(row)
-    request = root / "bridge/typed_request.lmx"
+    request = root / "bridge/typed_request.lm2"
     row = check(request)
     checks["static_files"] += 1
     if row["errors"] or row["unsupported"]:

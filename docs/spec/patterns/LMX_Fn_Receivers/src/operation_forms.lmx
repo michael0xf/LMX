@@ -8,7 +8,6 @@ FxOperationForms:
 FxForms:
     @: operation
     int: priority
-    required: operation priority
     return: @
     make:
         throws: copy(@FxThrows\selection)
@@ -19,7 +18,6 @@ FxForms:
 
 FxValueType:
     @: value
-    required: value
     return: @
     type:
         return: sys\typeof(value)
@@ -28,7 +26,6 @@ FxTypeOperand:
     @: left
     int: depth
     const: int: PRIORITY sys\priority("+")
-    required: left
     return: @
     type:
         return: FxValueType\type(value := left)

@@ -235,7 +235,7 @@ class Validator:
         names = [entry['name'] for entry in catalog]
         self.check(len(names) == len(set(names)), 'Core public catalog names are unique')
         public = self.text(library / 'src/public.lmx')
-        matches = re.findall(r'^\s+@:\s+(' + IDENTIFIER + r')\s+(' + IDENTIFIER +
+        matches = re.findall(r'^\s+@:\s+(' + IDENTIFIER + r')\s+@?(' + IDENTIFIER +
                              r'(?:\\' + IDENTIFIER + r')+)\s*$', public, re.M)
         exports = [(identifier(name), api) for name, api in matches]
         self.check(len(exports) == len(set(name for name, _ in exports)), 'Core physical exports are unique')
@@ -536,6 +536,7 @@ class Validator:
         path = self.patterns / 'PUBLICATION_DATA.json'; current = self.read(path)
         module = import_file('current_packet_publication', self.patterns / 'tools/build_publication_data.py')
         module.ROOT = self.patterns; module.EXAMPLES = self.examples
+        module.DATE = current['edition']
         expected = module.build()
         module.retain_document_editions(expected, current)
         self.check(not expected.get('errors'), 'Publication builder source checks', expected.get('errors'))
@@ -572,6 +573,8 @@ class Validator:
                     csv_expected.append([])
             if stem in {'STATISTICS_2026-11-22', 'examples/STATISTICS'}:
                 observed = list(csv.reader(self.text(self.patterns / (stem + '.csv')).lstrip('\ufeff').splitlines()))
+                if csv_expected and csv_expected[-1] == []:
+                    csv_expected.pop()
                 self.check(observed == csv_expected, stem + ': exact sectioned publication CSV')
         self.check(len(document_stems) == len(current.get('documents', [])), 'Publication document stems unique')
         self.summary['publication'] = {'styled_contracts': len(self.cases), 'lmx_style_listings': 2 * len(self.cases),

@@ -20,7 +20,6 @@
 FxPipe:
     @: value
     @: stages
-    required: value stages
     return: @
     pipe:
         throws: copy(@FxThrows\call) FxArity ReceiverIndex
@@ -89,7 +88,7 @@ func Apply(value int, stages ...func(int) int) int {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 390 | 19 |
+| LMX | 370 | 18 |
 | Java | 215 | 8 |
 | Go | 111 | 5 |
 

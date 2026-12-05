@@ -12,11 +12,11 @@ Network communication includes addressing, connection or datagram setup, transfe
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_mbedtls.lm3) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
-| cute_net | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_cute_net.lm3) | Client/server packet transport, endpoint values and connection tokens. |
-| lwIP | [Help](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx) | [Adapters](../../docs/core_catalog/bindings/control_extra_lwip.lm3) | Lightweight IP/TCP/UDP stack with explicit host port and allocator configuration. |
-| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | Apache Portable Runtime provides pools, collections and operating-system abstractions. |
-| ENet | [Help](../../docs/core_catalog/bindings/systems_enet.help.lmx) | [Adapters](../../docs/core_catalog/bindings/systems_enet.lm3) | Reliable packet delivery over UDP and connection management. |
+| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lmx) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L31774) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
+| cute_net | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lmx) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L4772) | Client/server packet transport, endpoint values and connection tokens. |
+| lwIP | [Help](../../docs/core_catalog/bindings/control_extra_lwip.help.lmx) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L22088) | Lightweight IP/TCP/UDP stack with explicit host port and allocator configuration. |
+| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L34) | Apache Portable Runtime provides pools, collections and operating-system abstractions. |
+| ENet | [Help](../../docs/core_catalog/bindings/systems_enet.help.lmx) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L10193) | Reliable packet delivery over UDP and connection management. |
 
 ## Related groups
 
@@ -67,23 +67,23 @@ The following methods operate on the selected family’s state and data.
 | `recv`, `recv_arg`, `apiflags` | Recv installs a callback and its recv_arg user data. Apiflags controls netbuf reception, including whether to wait for data. |
 | `have_chksum`, `chksum` | Have_chksum indicates that the payload checksum has already been computed; chksum supplies its value. |
 
-- [`net\netconn_recv_udp_raw_netbuf`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L8188)
-- [`net\netconn_recv_udp_raw_netbuf_flags`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L8201)
-- [`net\udp_bind`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L10591)
-- [`net\udp_connect`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L10618)
-- [`net\udp_debug_print`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L10632)
-- [`net\udp_disconnect`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L10644)
-- [`net\udp_input`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L10656)
-- [`net\udp_recv`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L10705)
-- [`net\udp_remove`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L10719)
-- [`net\udp_send`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L10731)
-- [`net\udp_send_chksum`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L10744)
-- [`net\udp_sendto`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L10759)
-- [`net\udp_sendto_chksum`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L10774)
-- [`net\udp_sendto_if`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L10791)
-- [`net\udp_sendto_if_chksum`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L10807)
-- [`net\udp_sendto_if_src`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L10825)
-- [`net\udp_sendto_if_src_chksum`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L10842)
+- [`net\netconn_recv_udp_raw_netbuf`](../../docs/core_catalog/bindings/net.lm2#L42577)
+- [`net\netconn_recv_udp_raw_netbuf_flags`](../../docs/core_catalog/bindings/net.lm2#L42578)
+- [`net\udp_bind`](../../docs/core_catalog/bindings/net.lm2#L42802)
+- [`net\udp_connect`](../../docs/core_catalog/bindings/net.lm2#L42804)
+- [`net\udp_debug_print`](../../docs/core_catalog/bindings/net.lm2#L42805)
+- [`net\udp_disconnect`](../../docs/core_catalog/bindings/net.lm2#L42806)
+- [`net\udp_input`](../../docs/core_catalog/bindings/net.lm2#L42808)
+- [`net\udp_recv`](../../docs/core_catalog/bindings/net.lm2#L42812)
+- [`net\udp_remove`](../../docs/core_catalog/bindings/net.lm2#L42813)
+- [`net\udp_send`](../../docs/core_catalog/bindings/net.lm2#L42814)
+- [`net\udp_send_chksum`](../../docs/core_catalog/bindings/net.lm2#L42815)
+- [`net\udp_sendto`](../../docs/core_catalog/bindings/net.lm2#L42816)
+- [`net\udp_sendto_chksum`](../../docs/core_catalog/bindings/net.lm2#L42817)
+- [`net\udp_sendto_if`](../../docs/core_catalog/bindings/net.lm2#L42818)
+- [`net\udp_sendto_if_chksum`](../../docs/core_catalog/bindings/net.lm2#L42819)
+- [`net\udp_sendto_if_src`](../../docs/core_catalog/bindings/net.lm2#L42820)
+- [`net\udp_sendto_if_src_chksum`](../../docs/core_catalog/bindings/net.lm2#L42821)
 
 ### State preparation and reset
 
@@ -91,8 +91,8 @@ Creation and initialization prepare working state; reset returns it to the start
 
 There are no arguments: udp_init prepares the UDP subsystem, and udp_new returns a new UDP PCB.
 
-- [`net\udp_init`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L4470)
-- [`net\udp_new`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L10682)
+- [`net\udp_init`](../../docs/core_catalog/bindings/net.lm2#L42807)
+- [`net\udp_new`](../../docs/core_catalog/bindings/net.lm2#L42810)
 
 <a id="purpose-multicast"></a>
 ## Multicast and node groups
@@ -106,13 +106,13 @@ Group membership determines which multicast messages an interface receives.
 | `iface`, `netif_addr`, `if_idx` | The membership interface, specified by its address or index. |
 | `ttl`, `opt`, `join_or_leave` | Ttl limits packet hops; opt enables multicast loopback. Join_or_leave selects joining or leaving the group. |
 
-- [`net\apr_mcast_hops`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7761) — Set the Multicast Time to Live (ttl) for a multicast transmission.
-- [`net\apr_mcast_interface`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7774) — Set the Interface to be used for outgoing Multicast Transmissions.
-- [`net\apr_mcast_join`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7787) — Join a Multicast Group
-- [`net\apr_mcast_leave`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7802) — Leave a Multicast Group.
-- [`net\apr_mcast_loopback`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7817) — Toggle IP Multicast Loopback
-- [`net\netconn_join_leave_group`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L8079)
-- [`net\netconn_join_leave_group_netif`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L8094)
+- [`net\mcast_hops`](../../docs/core_catalog/bindings/net.lm2#L42505) — Set the Multicast Time to Live (ttl) for a multicast transmission.
+- [`net\mcast_interface`](../../docs/core_catalog/bindings/net.lm2#L42506) — Set the Interface to be used for outgoing Multicast Transmissions.
+- [`net\mcast_join`](../../docs/core_catalog/bindings/net.lm2#L42507) — Join a Multicast Group
+- [`net\mcast_leave`](../../docs/core_catalog/bindings/net.lm2#L42508) — Leave a Multicast Group.
+- [`net\mcast_loopback`](../../docs/core_catalog/bindings/net.lm2#L42509) — Toggle IP Multicast Loopback
+- [`net\netconn_join_leave_group`](../../docs/core_catalog/bindings/net.lm2#L42569)
+- [`net\netconn_join_leave_group_netif`](../../docs/core_catalog/bindings/net.lm2#L42570)
 
 <a id="purpose-tls"></a>
 ## Secure connections
@@ -130,14 +130,14 @@ Creation and initialization prepare working state; reset returns it to the start
 | `privkey`, `privkey_len`, `privkey_pass`, `privkey_pass_len` | Private-key data and length; an encrypted key password is a separate byte array with its length. |
 | `cert_count`, `dest`, `ctx` | Cert_count sets the number of key/certificate pairs in a server configuration. Dest is the TLS session to initialize; ctx is the Mbed TLS network context to initialize. |
 
-- [`net\altcp_tls_alloc`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L4993) — Create new ALTCP_TLS layer pcb and its inner tcp pcb.
-- [`net\altcp_tls_create_config_client`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L5049) — Create an ALTCP_TLS client configuration handle
-- [`net\altcp_tls_create_config_client_2wayauth`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L5062) — Create an ALTCP_TLS client configuration handle with two-way server/client authentication
-- [`net\altcp_tls_create_config_server`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L5081) — Create an ALTCP_TLS server configuration handle prepared for multiple certificates
-- [`net\altcp_tls_create_config_server_privkey_cert`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L5093) — Create an ALTCP_TLS server configuration handle with one certificate (short version of calling altcp_tls_create_config_server and altcp_tls_config_server_add_privkey_cert)
-- [`net\altcp_tls_init_session`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L5158) — Initialise a TLS session buffer.
-- [`net\altcp_tls_new`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L5170) — Create new ALTCP_TLS pcb and its inner tcp pcb
-- [`net\mbedtls_net_init`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L15446) — Initialize a context Just makes the context ready to be used or freed safely.
+- [`net\altcp_tls_alloc`](../../docs/core_catalog/bindings/net.lm2#L42051) — Create new ALTCP_TLS layer pcb and its inner tcp pcb.
+- [`net\altcp_tls_create_config_client`](../../docs/core_catalog/bindings/net.lm2#L42055) — Create an ALTCP_TLS client configuration handle
+- [`net\altcp_tls_create_config_client_2wayauth`](../../docs/core_catalog/bindings/net.lm2#L42056) — Create an ALTCP_TLS client configuration handle with two-way server/client authentication
+- [`net\altcp_tls_create_config_server`](../../docs/core_catalog/bindings/net.lm2#L42057) — Create an ALTCP_TLS server configuration handle prepared for multiple certificates
+- [`net\altcp_tls_create_config_server_privkey_cert`](../../docs/core_catalog/bindings/net.lm2#L42058) — Create an ALTCP_TLS server configuration handle with one certificate (short version of calling altcp_tls_create_config_server and altcp_tls_config_server_add_privkey_cert)
+- [`net\altcp_tls_init_session`](../../docs/core_catalog/bindings/net.lm2#L42063) — Initialise a TLS session buffer.
+- [`net\altcp_tls_new`](../../docs/core_catalog/bindings/net.lm2#L42064) — Create new ALTCP_TLS pcb and its inner tcp pcb
+- [`net\mbedtls_net_init`](../../docs/core_catalog/bindings/net.lm2#L42497) — Initialize a context Just makes the context ready to be used or freed safely.
 
 ### Settings and callbacks
 
@@ -150,11 +150,11 @@ Settings control subsequent work; a callback connects an event to an application
 | `conn`, `from` | Conn is the ALTCP TLS connection; from holds a saved session to resume. |
 | `ctx` | The Mbed TLS network context to switch into blocking or nonblocking mode. |
 
-- [`net\altcp_tls_config_server_add_privkey_cert`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L5006) — Add a certificate to an ALTCP_TLS server configuration handle
-- [`net\altcp_tls_configure_alpn_protocols`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L5024) — Configure the ALPN TLS extension.
-- [`net\altcp_tls_set_session`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L5183) — Restore a previously saved session.
-- [`net\mbedtls_net_set_block`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L15515) — Set the socket blocking
-- [`net\mbedtls_net_set_nonblock`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L15527) — Set the socket non-blocking
+- [`net\altcp_tls_config_server_add_privkey_cert`](../../docs/core_catalog/bindings/net.lm2#L42052) — Add a certificate to an ALTCP_TLS server configuration handle
+- [`net\altcp_tls_configure_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L42053) — Configure the ALPN TLS extension.
+- [`net\altcp_tls_set_session`](../../docs/core_catalog/bindings/net.lm2#L42065) — Restore a previously saved session.
+- [`net\mbedtls_net_set_block`](../../docs/core_catalog/bindings/net.lm2#L42502) — Set the socket blocking
+- [`net\mbedtls_net_set_nonblock`](../../docs/core_catalog/bindings/net.lm2#L42503) — Set the socket non-blocking
 
 ### Operations on working state
 
@@ -169,18 +169,18 @@ The following methods operate on the selected family’s state and data.
 | `rw`, `timeout`, `usec` | Rw selects read/write readiness. Poll and recv_timeout use millisecond timeouts; net_usleep takes microseconds in usec. |
 | `public_key`, `secret_key` | Output objects for a Cute Net signing-key pair; sign_keygen fills both. |
 
-- [`net\altcp_tls_context`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L5037) — Return pointer to internal TLS context so application can tweak it.
-- [`net\altcp_tls_wrap`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L5196) — Create new ALTCP_TLS layer wrapping an existing pcb as inner connection (e.g. TLS over TCP)
-- [`net\cn_crypto_generate_key`](../../docs/core_catalog/bindings/bundles_extra_cute_net.lm3#L584) — Generates a cryptography key in a cryptographically secure way.
-- [`net\cn_crypto_sign_keygen`](../../docs/core_catalog/bindings/bundles_extra_cute_net.lm3#L608) — Generates a cryptographically secure keypair, used for facilitating connect tokens.
-- [`net\mbedtls_net_accept`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L15376) — Accept a connection from a remote client
-- [`net\mbedtls_net_bind`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L15392) — Create a receiving socket on bind_ip:port in the chosen protocol.
-- [`net\mbedtls_net_connect`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L15419) — Initiate a connection with host:port in the given protocol
-- [`net\mbedtls_net_poll`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L15458) — Check and wait for the context to be ready for read/write
-- [`net\mbedtls_net_recv`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L15472) — Read at most 'len' characters.
-- [`net\mbedtls_net_recv_timeout`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L15486) — Read at most 'len' characters, blocking for at most 'timeout' seconds.
-- [`net\mbedtls_net_send`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L15501) — Write at most 'len' characters.
-- [`net\mbedtls_net_usleep`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L15539)
+- [`net\altcp_tls_context`](../../docs/core_catalog/bindings/net.lm2#L42054) — Return pointer to internal TLS context so application can tweak it.
+- [`net\altcp_tls_wrap`](../../docs/core_catalog/bindings/net.lm2#L42066) — Create new ALTCP_TLS layer wrapping an existing pcb as inner connection (e.g. TLS over TCP)
+- [`net\cn_crypto_generate_key`](../../docs/core_catalog/bindings/net.lm2#L42091) — Generates a cryptography key in a cryptographically secure way.
+- [`net\cn_crypto_sign_keygen`](../../docs/core_catalog/bindings/net.lm2#L42093) — Generates a cryptographically secure keypair, used for facilitating connect tokens.
+- [`net\mbedtls_net_accept`](../../docs/core_catalog/bindings/net.lm2#L42492) — Accept a connection from a remote client
+- [`net\mbedtls_net_bind`](../../docs/core_catalog/bindings/net.lm2#L42493) — Create a receiving socket on bind_ip:port in the chosen protocol.
+- [`net\mbedtls_net_connect`](../../docs/core_catalog/bindings/net.lm2#L42495) — Initiate a connection with host:port in the given protocol
+- [`net\mbedtls_net_poll`](../../docs/core_catalog/bindings/net.lm2#L42498) — Check and wait for the context to be ready for read/write
+- [`net\mbedtls_net_recv`](../../docs/core_catalog/bindings/net.lm2#L42499) — Read at most 'len' characters.
+- [`net\mbedtls_net_recv_timeout`](../../docs/core_catalog/bindings/net.lm2#L42500) — Read at most 'len' characters, blocking for at most 'timeout' seconds.
+- [`net\mbedtls_net_send`](../../docs/core_catalog/bindings/net.lm2#L42501) — Write at most 'len' characters.
+- [`net\mbedtls_net_usleep`](../../docs/core_catalog/bindings/net.lm2#L42504)
 
 ### Completion and release
 
@@ -188,11 +188,11 @@ Completion operations close an exchange or release resources owned by an object.
 
 `conf` is an ALT TCP TLS configuration, `dest` is a saved TLS session, and `ctx` is an Mbed TLS network context. The corresponding free/close operation ends use of that object.
 
-- [`net\altcp_tls_free_config`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L5110) — Free an ALTCP_TLS configuration handle
-- [`net\altcp_tls_free_entropy`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L5122) — Free an ALTCP_TLS global entropy instance.
-- [`net\altcp_tls_free_session`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L5133) — Free allocated data inside a TLS session buffer.
-- [`net\mbedtls_net_close`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L15407) — Closes down the connection and free associated data
-- [`net\mbedtls_net_free`](../../docs/core_catalog/bindings/base_mbedtls.lm3#L15434) — Gracefully shutdown the connection and free associated data
+- [`net\altcp_tls_free_config`](../../docs/core_catalog/bindings/net.lm2#L42059) — Free an ALTCP_TLS configuration handle
+- [`net\altcp_tls_free_entropy`](../../docs/core_catalog/bindings/net.lm2#L42060) — Free an ALTCP_TLS global entropy instance.
+- [`net\altcp_tls_free_session`](../../docs/core_catalog/bindings/net.lm2#L42061) — Free allocated data inside a TLS session buffer.
+- [`net\mbedtls_net_close`](../../docs/core_catalog/bindings/net.lm2#L42494) — Closes down the connection and free associated data
+- [`net\mbedtls_net_free`](../../docs/core_catalog/bindings/net.lm2#L42496) — Gracefully shutdown the connection and free associated data
 
 ### State and parameter queries
 
@@ -203,8 +203,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `conn`, `dest` | Conn is an active ALTCP TLS connection; get_session writes its session into dest. |
 | `data`, `byte_count` | Random_bytes fills data with byte_count random bytes. |
 
-- [`net\altcp_tls_get_session`](../../docs/core_catalog/bindings/control_extra_lwip.lm3#L5145) — Save current connected session to reuse it later.
-- [`net\cn_crypto_random_bytes`](../../docs/core_catalog/bindings/bundles_extra_cute_net.lm3#L595) — Fill a buffer with cryptographically secure random bytes.
+- [`net\altcp_tls_get_session`](../../docs/core_catalog/bindings/net.lm2#L42062) — Save current connected session to reuse it later.
+- [`net\cn_crypto_random_bytes`](../../docs/core_catalog/bindings/net.lm2#L42092) — Fill a buffer with cryptographically secure random bytes.
 
 <a id="purpose-packet-coding"></a>
 ## Packet compression and checksums
@@ -219,11 +219,11 @@ Compression changes the representation of a transmitted block; a check value val
 | `outData`, `outLimit` | Output storage and its byte capacity. Compress/decompress returns the written length. |
 | `commandNumber` | The ENet command code whose protocol representation size is queried. |
 
-- [`net\enet_crc32`](../../docs/core_catalog/bindings/systems_enet.lm3#L734)
-- [`net\enet_protocol_command_size`](../../docs/core_catalog/bindings/systems_enet.lm3#L1362)
-- [`net\enet_range_coder_compress`](../../docs/core_catalog/bindings/systems_enet.lm3#L1374)
-- [`net\enet_range_coder_create`](../../docs/core_catalog/bindings/systems_enet.lm3#L1391)
-- [`net\enet_range_coder_decompress`](../../docs/core_catalog/bindings/systems_enet.lm3#L1402)
-- [`net\enet_range_coder_destroy`](../../docs/core_catalog/bindings/systems_enet.lm3#L1418)
+- [`net\enet_crc32`](../../docs/core_catalog/bindings/net.lm2#L42282)
+- [`net\enet_protocol_command_size`](../../docs/core_catalog/bindings/net.lm2#L42332)
+- [`net\enet_range_coder_compress`](../../docs/core_catalog/bindings/net.lm2#L42333)
+- [`net\enet_range_coder_create`](../../docs/core_catalog/bindings/net.lm2#L42334)
+- [`net\enet_range_coder_decompress`](../../docs/core_catalog/bindings/net.lm2#L42335)
+- [`net\enet_range_coder_destroy`](../../docs/core_catalog/bindings/net.lm2#L42336)
 
 [All operator groups](../operators.en.md)

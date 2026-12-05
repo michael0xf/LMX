@@ -1,6 +1,8 @@
 # storage_extra:tinycbor
 
-[Первичный LMX-каталог](../catalog/storage_extra_tinycbor.lmx) · [Тела LMX](../bindings/storage_extra_tinycbor.lm3) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
+[Первичный LMX-каталог](../catalog/storage_extra_tinycbor.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
+
+Адаптеры: [document\binary](../bindings/document.lm2#L20812).
 
 Версия: `CMake project 7.2, library VERSION 0.7.2; pinned snapshot`.
 Записей: **105**; кандидатов вызова: **90**; scalar prototypes: **0**.
@@ -20,4 +22,4 @@ CMake: `LMX::tinycbor`.
 
 ## Типизированные черновики 2026-11-29
 
-[Планы параметров и результата](../adapter_plans/storage_extra_tinycbor.lmx) описывают все **105** записи этого компонента. Для **90** кандидатов есть конкретный `c.*` переход; сложные вызовы дополнены именованными типизированными DATA-контекстами. `C99Typed_<capi_id>\invoke` строит точный позиционный запрос и использует прежний `C99Calls_...` без дублирования native-тела. Метаданные callback/template не становятся вызываемыми API. [Договор и воспроизведение](../ADAPTER_DRAFTS_2026-11-29.ru.md). Статус исполнения LMX остаётся **NOT_RUN**.
+[Планы параметров и результата](../adapter_plans/storage_extra_tinycbor.lmx) описывают все **105** записи этого компонента. Для **90** кандидатов есть конкретный `c.*` переход; сложные вызовы дополнены именованными типизированными DATA-контекстами. Группированный метод строит точный позиционный запрос и использует библиотечную группу `prepared` без дублирования native-тела. Метаданные callback/template не становятся вызываемыми API. [Договор и воспроизведение](../ADAPTER_DRAFTS_2026-11-29.ru.md). Статус исполнения LMX остаётся **NOT_RUN**.

@@ -1,0 +1,43 @@
+# Typed LMX callback adapters; identical complete DATA is shared.
+# Native registration requires the admitted provider; this is not a C trampoline.
+
+C99CallbackAdapters_graphics_microui:
+    Callbacks:
+        draw_frame:
+            @C99Signatures_graphics_microui\Callbacks\draw_frame: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_microui\Callbacks\draw_frame; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_microui\capi_426c9193f12be0df; sourceId := "capi_426c9193f12be0df"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        text_height:
+            @C99Signatures_graphics_microui\Callbacks\text_height: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_microui\Callbacks\text_height; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_microui\capi_45d2ffe6cd549409; sourceId := "capi_45d2ffe6cd549409"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        text_width:
+            @C99Signatures_graphics_microui\Callbacks\text_width: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_microui\Callbacks\text_width; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_microui\capi_7d18ac7f5012ee93; sourceId := "capi_7d18ac7f5012ee93"; context := context; owner := owner; lifetime := lifetime)
+
+C99CallbackBuilderSignatures_graphics_microui:
+    Callbacks:
+        draw_frame :: C99CallbackAdapters_graphics_microui\Callbacks\draw_frame
+        text_height :: C99CallbackAdapters_graphics_microui\Callbacks\text_height
+        text_width :: C99CallbackAdapters_graphics_microui\Callbacks\text_width

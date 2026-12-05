@@ -44,6 +44,7 @@ pre { margin: 0; font: inherit; tab-size: 4; }
 .line-row-color-6 .line-content { color: #ffddee; }
 .align-right .line-content { text-align: right; }
 .line-number { position: relative; min-height: 1em; padding-right: 0.25ch; text-align: right; color: cyan; font-size: 0.78em; line-height: inherit; opacity: 0.42; user-select: none; }
+.doc-page .line-number::before { content: attr(data-line); }
 .line-number-value { position: relative; z-index: 1; }
 .line-content { min-width: 0; white-space: pre-wrap; overflow-wrap: break-word; }
 .line-content-no-wrap { display: block; max-width: 100%; white-space: pre; overflow-wrap: normal; word-break: normal; overflow-x: visible; }

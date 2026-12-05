@@ -185,7 +185,7 @@
 
   function projectText(url) {
     return url.origin === site.origin && url.pathname.startsWith(site.pathname)
-      && /\.(md|txt|lmx|lm3|lm2)$/i.test(url.pathname);
+      && /\.(md|txt|lmx|lm3|lm2|lm1)$/i.test(url.pathname);
   }
 
   function textReaderUrl(source, language) {
@@ -307,7 +307,8 @@
       el.dataset.line = n;
       num.className = "line-number";
       num.setAttribute("aria-hidden", "true");
-      num.textContent = n;
+      // The gutter is decoration; keep its digits out of copied source text.
+      num.dataset.line = n;
       body.className = "line-content";
       body.append(...content);
       el.append(num, body);
@@ -316,8 +317,12 @@
     const blocks = section.querySelectorAll("h1,h2,h3,h4,h5,h6,p,li,pre,table");
     for (const el of blocks) {
       if (el.tagName === "PRE") {
-        const lines = el.textContent.replace(/\n$/, "").split("\n");
-        el.replaceChildren(...lines.map(line => row([line])));
+        // Keep the actual separators, including blank lines and a final LF.
+        // Grid rows alone do not supply reliable plain-text clipboard breaks.
+        const lines = el.textContent.match(/[^\n]*\n|[^\n]+$/g) || [""];
+        const rows = document.createDocumentFragment();
+        for (const line of lines) rows.append(row([line]));
+        el.replaceChildren(rows);
       } else if (el.tagName === "TABLE") {
         const wrap = document.createElement("div");
         el.replaceWith(wrap);
@@ -375,7 +380,7 @@
     label.textContent = message || t("Open a document or LMX source file", "Открыть документ или исходный файл LMX");
     const input = document.createElement("input");
     input.type = "file";
-    input.accept = ".md,.txt,.lmx,.lm3,.lm2";
+    input.accept = ".md,.txt,.lmx,.lm3,.lm2,.lm1";
     input.addEventListener("change", async () => {
       const file = input.files[0];
       if (!file) return;

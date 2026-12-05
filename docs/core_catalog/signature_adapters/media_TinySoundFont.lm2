@@ -1,0 +1,55 @@
+# Typed LMX callback adapters; identical complete DATA is shared.
+# Native registration requires the admitted provider; this is not a C trampoline.
+
+C99CallbackAdapters_media_TinySoundFont:
+    Callbacks:
+        read_2566fc1101ed8088:
+            @C99Signatures_media_TinySoundFont\Callbacks\read_2566fc1101ed8088: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_media_TinySoundFont\Callbacks\read_2566fc1101ed8088; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_media_TinySoundFont\capi_2566fc1101ed8088; sourceId := "capi_2566fc1101ed8088"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        read_28b914bdb789b5b1:
+            @C99Signatures_media_TinySoundFont\Callbacks\read_28b914bdb789b5b1: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_media_TinySoundFont\Callbacks\read_28b914bdb789b5b1; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_media_TinySoundFont\capi_28b914bdb789b5b1; sourceId := "capi_28b914bdb789b5b1"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        setupVoice:
+            @C99Signatures_media_TinySoundFont\Callbacks\setupVoice: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_media_TinySoundFont\Callbacks\setupVoice; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_media_TinySoundFont\capi_79e2f10533c79f20; sourceId := "capi_79e2f10533c79f20"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        skip:
+            @C99Signatures_media_TinySoundFont\Callbacks\skip: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_media_TinySoundFont\Callbacks\skip; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_media_TinySoundFont\capi_b4e14c9b2c73665b; sourceId := "capi_b4e14c9b2c73665b"; context := context; owner := owner; lifetime := lifetime)
+
+C99CallbackBuilderSignatures_media_TinySoundFont:
+    Callbacks:
+        read_2566fc1101ed8088 :: C99CallbackAdapters_media_TinySoundFont\Callbacks\read_2566fc1101ed8088
+        read_28b914bdb789b5b1 :: C99CallbackAdapters_media_TinySoundFont\Callbacks\read_28b914bdb789b5b1
+        setupVoice :: C99CallbackAdapters_media_TinySoundFont\Callbacks\setupVoice
+        skip :: C99CallbackAdapters_media_TinySoundFont\Callbacks\skip

@@ -1,11 +1,11 @@
 id	kind	places	p0	build	run	class	step_or_fix	note
 #graph	-	-	label=NOT_RUN	-	-	-	-	No production execution
-dynamic_binding__001_typed_own	fragment	2	-	-	-	не проверен	2026-12-02	Expected behavior only; P0/translator/runtime NOT_RUN
-dynamic_binding__002_computed_formal	fragment	2	-	-	-	не проверен	2026-12-02	Expected behavior only; P0/translator/runtime NOT_RUN
-dynamic_binding__003_computed_local	fragment	2	-	-	-	не проверен	2026-12-02	Expected behavior only; P0/translator/runtime NOT_RUN
-dynamic_binding__004_external_place	fragment	2	-	-	-	не проверен	2026-12-02	Expected behavior only; P0/translator/runtime NOT_RUN
-dynamic_binding__005_lexical_and_default	fragment	2	-	-	-	не проверен	2026-12-02	Expected behavior only; P0/translator/runtime NOT_RUN
-dynamic_binding__006_unmarked_missing	fragment	2	-	-	-	не проверен	2026-12-02	Expected behavior only; P0/translator/runtime NOT_RUN
-dynamic_binding__007_source_write_permission	fragment	2	-	-	-	не проверен	2026-12-02	Expected behavior only; P0/translator/runtime NOT_RUN
-dynamic_binding__008_frame_value_binding	fragment	2	-	-	-	не проверен	2026-12-02	Expected behavior only; P0/translator/runtime NOT_RUN
-dynamic_binding__009_uninit_graph_write_rejected	fragment	2	-	-	-	не проверен	2026-12-02	Expected behavior only; P0/translator/runtime NOT_RUN
+dynamic_binding__001_typed_own	fragment	2	-	-	-	не проверен	2026-12-05	Expected behavior only; P0/translator/runtime NOT_RUN
+dynamic_binding__002_computed_formal	fragment	2	-	-	-	не проверен	2026-12-05	Expected behavior only; P0/translator/runtime NOT_RUN
+dynamic_binding__003_computed_local	fragment	2	-	-	-	не проверен	2026-12-05	Expected behavior only; P0/translator/runtime NOT_RUN
+dynamic_binding__004_external_place	fragment	2	-	-	-	не проверен	2026-12-05	Expected behavior only; P0/translator/runtime NOT_RUN
+dynamic_binding__005_lexical_and_default	fragment	2	-	-	-	не проверен	2026-12-05	Expected behavior only; P0/translator/runtime NOT_RUN
+dynamic_binding__006_unmarked_missing	fragment	2	-	-	-	не проверен	2026-12-05	Expected behavior only; P0/translator/runtime NOT_RUN
+dynamic_binding__007_source_write_permission	fragment	2	-	-	-	не проверен	2026-12-05	Expected behavior only; P0/translator/runtime NOT_RUN
+dynamic_binding__008_frame_value_binding	fragment	2	-	-	-	не проверен	2026-12-05	Expected behavior only; P0/translator/runtime NOT_RUN
+dynamic_binding__009_uninit_graph_write_rejected	fragment	2	-	-	-	не проверен	2026-12-05	Expected behavior only; P0/translator/runtime NOT_RUN

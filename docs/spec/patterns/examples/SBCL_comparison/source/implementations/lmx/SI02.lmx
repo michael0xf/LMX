@@ -1,7 +1,6 @@
 FxSeqAny:
     @: items
     @: accepts
-    required: items accepts
     return: int
     any:
         throws: copy(@FxThrows\predicate)
@@ -23,7 +22,6 @@ FxSeqAny:
 FxSeqAll:
     @: items
     @: accepts
-    required: items accepts
     return: int
     all:
         throws: copy(@FxThrows\predicate)
@@ -45,7 +43,6 @@ FxSeqAll:
 FxSeqIndex:
     @: items
     @: accepts
-    required: items accepts
     return: @
     index:
         throws: FxCallFailure FxKernelFailure FxPredicate FxRecordArity FxTypeToken ReceiverIndex
@@ -68,7 +65,6 @@ FxRecordOperands:
     @: left
     int: depth
     const: int: PRIORITY sys\priority("+")
-    required: left
     return: @
     record:
         return: left
@@ -79,7 +75,6 @@ FxMaybe:
 
 FxSome:
     @: value
-    required: value
     return: @FxMaybe
     some:
         @: result (int: present 0; @: value 0)

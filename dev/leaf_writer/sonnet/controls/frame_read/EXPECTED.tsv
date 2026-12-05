@@ -1,108 +1,108 @@
 program	receiver	check	expected	expected printed lines	rule
 char_ready_frame	char	frame	exit 42		the restorer reads the leaf into the frame place
-char_novalue_frame	char	frame	refusal		uninit:T does not pass required (#required-receiver)
+char_novalue_frame	char	frame	exit 42		the declaration admits absence; a later value consumer checks it (#uninit-zero-payload)
 char_novalue_admitted_frame	char	frame	exit 42		the declaration is admitted, v has no value (Fable 7.6; #adapter-behavior)
 schar_ready_frame	schar	frame	exit 42		the restorer reads the leaf into the frame place
-schar_novalue_frame	schar	frame	refusal		uninit:T does not pass required (#required-receiver)
+schar_novalue_frame	schar	frame	exit 42		the declaration admits absence; a later value consumer checks it (#uninit-zero-payload)
 schar_novalue_admitted_frame	schar	frame	exit 42		the declaration is admitted, v has no value (Fable 7.6; #adapter-behavior)
 short_ready_frame	short	frame	exit 42		the restorer reads the leaf into the frame place
-short_novalue_frame	short	frame	refusal		uninit:T does not pass required (#required-receiver)
+short_novalue_frame	short	frame	exit 42		the declaration admits absence; a later value consumer checks it (#uninit-zero-payload)
 short_novalue_admitted_frame	short	frame	exit 42		the declaration is admitted, v has no value (Fable 7.6; #adapter-behavior)
 int_ready_frame	int	frame	exit 42		the restorer reads the leaf into the frame place
-int_novalue_frame	int	frame	refusal		uninit:T does not pass required (#required-receiver)
+int_novalue_frame	int	frame	exit 42		the declaration admits absence; a later value consumer checks it (#uninit-zero-payload)
 int_novalue_admitted_frame	int	frame	exit 42		the declaration is admitted, v has no value (Fable 7.6; #adapter-behavior)
 long_ready_frame	long	frame	exit 42		the restorer reads the leaf into the frame place
-long_novalue_frame	long	frame	refusal		uninit:T does not pass required (#required-receiver)
+long_novalue_frame	long	frame	exit 42		the declaration admits absence; a later value consumer checks it (#uninit-zero-payload)
 long_novalue_admitted_frame	long	frame	exit 42		the declaration is admitted, v has no value (Fable 7.6; #adapter-behavior)
 llong_ready_frame	llong	frame	exit 42		the restorer reads the leaf into the frame place
-llong_novalue_frame	llong	frame	refusal		uninit:T does not pass required (#required-receiver)
+llong_novalue_frame	llong	frame	exit 42		the declaration admits absence; a later value consumer checks it (#uninit-zero-payload)
 llong_novalue_admitted_frame	llong	frame	exit 42		the declaration is admitted, v has no value (Fable 7.6; #adapter-behavior)
 float_ready_frame	float	frame	exit 42		the restorer reads the leaf into the frame place
-float_novalue_frame	float	frame	refusal		uninit:T does not pass required (#required-receiver)
+float_novalue_frame	float	frame	exit 42		the declaration admits absence; a later value consumer checks it (#uninit-zero-payload)
 float_novalue_admitted_frame	float	frame	exit 42		the declaration is admitted, v has no value (Fable 7.6; #adapter-behavior)
 double_ready_frame	double	frame	exit 42		the restorer reads the leaf into the frame place
-double_novalue_frame	double	frame	refusal		uninit:T does not pass required (#required-receiver)
+double_novalue_frame	double	frame	exit 42		the declaration admits absence; a later value consumer checks it (#uninit-zero-payload)
 double_novalue_admitted_frame	double	frame	exit 42		the declaration is admitted, v has no value (Fable 7.6; #adapter-behavior)
 flong_ready_frame	flong	frame	exit 42		the restorer reads the leaf into the frame place
-flong_novalue_frame	flong	frame	refusal		uninit:T does not pass required (#required-receiver)
+flong_novalue_frame	flong	frame	exit 42		the declaration admits absence; a later value consumer checks it (#uninit-zero-payload)
 flong_novalue_admitted_frame	flong	frame	exit 42		the declaration is admitted, v has no value (Fable 7.6; #adapter-behavior)
 signed_ready_frame	signed	frame	exit 42		the restorer reads the leaf into the frame place
-signed_novalue_frame	signed	frame	refusal		uninit:T does not pass required (#required-receiver)
+signed_novalue_frame	signed	frame	exit 42		the declaration admits absence; a later value consumer checks it (#uninit-zero-payload)
 signed_novalue_admitted_frame	signed	frame	exit 42		the declaration is admitted, v has no value (Fable 7.6; #adapter-behavior)
 uchar_ready_frame	uchar	frame	exit 42		the restorer reads the leaf into the frame place
-uchar_novalue_frame	uchar	frame	refusal		uninit:T does not pass required (#required-receiver)
+uchar_novalue_frame	uchar	frame	exit 42		the declaration admits absence; a later value consumer checks it (#uninit-zero-payload)
 uchar_novalue_admitted_frame	uchar	frame	exit 42		the declaration is admitted, v has no value (Fable 7.6; #adapter-behavior)
 ushort_ready_frame	ushort	frame	exit 42		the restorer reads the leaf into the frame place
-ushort_novalue_frame	ushort	frame	refusal		uninit:T does not pass required (#required-receiver)
+ushort_novalue_frame	ushort	frame	exit 42		the declaration admits absence; a later value consumer checks it (#uninit-zero-payload)
 ushort_novalue_admitted_frame	ushort	frame	exit 42		the declaration is admitted, v has no value (Fable 7.6; #adapter-behavior)
 unsigned_ready_frame	unsigned	frame	exit 42		the restorer reads the leaf into the frame place
-unsigned_novalue_frame	unsigned	frame	refusal		uninit:T does not pass required (#required-receiver)
+unsigned_novalue_frame	unsigned	frame	exit 42		the declaration admits absence; a later value consumer checks it (#uninit-zero-payload)
 unsigned_novalue_admitted_frame	unsigned	frame	exit 42		the declaration is admitted, v has no value (Fable 7.6; #adapter-behavior)
 uint_ready_frame	uint	frame	exit 42		the restorer reads the leaf into the frame place
-uint_novalue_frame	uint	frame	refusal		uninit:T does not pass required (#required-receiver)
+uint_novalue_frame	uint	frame	exit 42		the declaration admits absence; a later value consumer checks it (#uninit-zero-payload)
 uint_novalue_admitted_frame	uint	frame	exit 42		the declaration is admitted, v has no value (Fable 7.6; #adapter-behavior)
 ulong_ready_frame	ulong	frame	exit 42		the restorer reads the leaf into the frame place
-ulong_novalue_frame	ulong	frame	refusal		uninit:T does not pass required (#required-receiver)
+ulong_novalue_frame	ulong	frame	exit 42		the declaration admits absence; a later value consumer checks it (#uninit-zero-payload)
 ulong_novalue_admitted_frame	ulong	frame	exit 42		the declaration is admitted, v has no value (Fable 7.6; #adapter-behavior)
 ullong_ready_frame	ullong	frame	exit 42		the restorer reads the leaf into the frame place
-ullong_novalue_frame	ullong	frame	refusal		uninit:T does not pass required (#required-receiver)
+ullong_novalue_frame	ullong	frame	exit 42		the declaration admits absence; a later value consumer checks it (#uninit-zero-payload)
 ullong_novalue_admitted_frame	ullong	frame	exit 42		the declaration is admitted, v has no value (Fable 7.6; #adapter-behavior)
 size_t_ready_frame	size_t	frame	exit 42		the restorer reads the leaf into the frame place
-size_t_novalue_frame	size_t	frame	refusal		uninit:T does not pass required (#required-receiver)
+size_t_novalue_frame	size_t	frame	exit 42		the declaration admits absence; a later value consumer checks it (#uninit-zero-payload)
 size_t_novalue_admitted_frame	size_t	frame	exit 42		the declaration is admitted, v has no value (Fable 7.6; #adapter-behavior)
 Boolean_ready_frame	Boolean	frame	exit 42		the restorer reads the leaf into the frame place
-Boolean_novalue_frame	Boolean	frame	refusal		uninit:T does not pass required (#required-receiver)
+Boolean_novalue_frame	Boolean	frame	exit 42		the declaration admits absence; a later value consumer checks it (#uninit-zero-payload)
 Boolean_novalue_admitted_frame	Boolean	frame	exit 42		the declaration is admitted, v has no value (Fable 7.6; #adapter-behavior)
 bool_ready_frame	bool	frame	exit 42		the restorer reads the leaf into the frame place
-bool_novalue_frame	bool	frame	refusal		uninit:T does not pass required (#required-receiver)
+bool_novalue_frame	bool	frame	exit 42		the declaration admits absence; a later value consumer checks it (#uninit-zero-payload)
 bool_novalue_admitted_frame	bool	frame	exit 42		the declaration is admitted, v has no value (Fable 7.6; #adapter-behavior)
 cBool_ready_frame	_Bool	frame	exit 42		the restorer reads the leaf into the frame place
-cBool_novalue_frame	_Bool	frame	refusal		uninit:T does not pass required (#required-receiver)
+cBool_novalue_frame	_Bool	frame	exit 42		the declaration admits absence; a later value consumer checks it (#uninit-zero-payload)
 cBool_novalue_admitted_frame	_Bool	frame	exit 42		the declaration is admitted, v has no value (Fable 7.6; #adapter-behavior)
 u8_ready_frame	u8	frame	exit 42		the restorer reads the leaf into the frame place
-u8_novalue_frame	u8	frame	refusal		uninit:T does not pass required (#required-receiver)
+u8_novalue_frame	u8	frame	exit 42		the declaration admits absence; a later value consumer checks it (#uninit-zero-payload)
 u8_novalue_admitted_frame	u8	frame	exit 42		the declaration is admitted, v has no value (Fable 7.6; #adapter-behavior)
 uint8_ready_frame	uint8	frame	exit 42		the restorer reads the leaf into the frame place
-uint8_novalue_frame	uint8	frame	refusal		uninit:T does not pass required (#required-receiver)
+uint8_novalue_frame	uint8	frame	exit 42		the declaration admits absence; a later value consumer checks it (#uninit-zero-payload)
 uint8_novalue_admitted_frame	uint8	frame	exit 42		the declaration is admitted, v has no value (Fable 7.6; #adapter-behavior)
 u16_ready_frame	u16	frame	exit 42		the restorer reads the leaf into the frame place
-u16_novalue_frame	u16	frame	refusal		uninit:T does not pass required (#required-receiver)
+u16_novalue_frame	u16	frame	exit 42		the declaration admits absence; a later value consumer checks it (#uninit-zero-payload)
 u16_novalue_admitted_frame	u16	frame	exit 42		the declaration is admitted, v has no value (Fable 7.6; #adapter-behavior)
 u32_ready_frame	u32	frame	exit 42		the restorer reads the leaf into the frame place
-u32_novalue_frame	u32	frame	refusal		uninit:T does not pass required (#required-receiver)
+u32_novalue_frame	u32	frame	exit 42		the declaration admits absence; a later value consumer checks it (#uninit-zero-payload)
 u32_novalue_admitted_frame	u32	frame	exit 42		the declaration is admitted, v has no value (Fable 7.6; #adapter-behavior)
 u64_ready_frame	u64	frame	exit 42		the restorer reads the leaf into the frame place
-u64_novalue_frame	u64	frame	refusal		uninit:T does not pass required (#required-receiver)
+u64_novalue_frame	u64	frame	exit 42		the declaration admits absence; a later value consumer checks it (#uninit-zero-payload)
 u64_novalue_admitted_frame	u64	frame	exit 42		the declaration is admitted, v has no value (Fable 7.6; #adapter-behavior)
 i8_ready_frame	i8	frame	exit 42		the restorer reads the leaf into the frame place
-i8_novalue_frame	i8	frame	refusal		uninit:T does not pass required (#required-receiver)
+i8_novalue_frame	i8	frame	exit 42		the declaration admits absence; a later value consumer checks it (#uninit-zero-payload)
 i8_novalue_admitted_frame	i8	frame	exit 42		the declaration is admitted, v has no value (Fable 7.6; #adapter-behavior)
 int8_ready_frame	int8	frame	exit 42		the restorer reads the leaf into the frame place
-int8_novalue_frame	int8	frame	refusal		uninit:T does not pass required (#required-receiver)
+int8_novalue_frame	int8	frame	exit 42		the declaration admits absence; a later value consumer checks it (#uninit-zero-payload)
 int8_novalue_admitted_frame	int8	frame	exit 42		the declaration is admitted, v has no value (Fable 7.6; #adapter-behavior)
 i16_ready_frame	i16	frame	exit 42		the restorer reads the leaf into the frame place
-i16_novalue_frame	i16	frame	refusal		uninit:T does not pass required (#required-receiver)
+i16_novalue_frame	i16	frame	exit 42		the declaration admits absence; a later value consumer checks it (#uninit-zero-payload)
 i16_novalue_admitted_frame	i16	frame	exit 42		the declaration is admitted, v has no value (Fable 7.6; #adapter-behavior)
 i32_ready_frame	i32	frame	exit 42		the restorer reads the leaf into the frame place
-i32_novalue_frame	i32	frame	refusal		uninit:T does not pass required (#required-receiver)
+i32_novalue_frame	i32	frame	exit 42		the declaration admits absence; a later value consumer checks it (#uninit-zero-payload)
 i32_novalue_admitted_frame	i32	frame	exit 42		the declaration is admitted, v has no value (Fable 7.6; #adapter-behavior)
 i64_ready_frame	i64	frame	exit 42		the restorer reads the leaf into the frame place
-i64_novalue_frame	i64	frame	refusal		uninit:T does not pass required (#required-receiver)
+i64_novalue_frame	i64	frame	exit 42		the declaration admits absence; a later value consumer checks it (#uninit-zero-payload)
 i64_novalue_admitted_frame	i64	frame	exit 42		the declaration is admitted, v has no value (Fable 7.6; #adapter-behavior)
 f32_ready_frame	f32	frame	exit 42		the restorer reads the leaf into the frame place
-f32_novalue_frame	f32	frame	refusal		uninit:T does not pass required (#required-receiver)
+f32_novalue_frame	f32	frame	exit 42		the declaration admits absence; a later value consumer checks it (#uninit-zero-payload)
 f32_novalue_admitted_frame	f32	frame	exit 42		the declaration is admitted, v has no value (Fable 7.6; #adapter-behavior)
 f64_ready_frame	f64	frame	exit 42		the restorer reads the leaf into the frame place
-f64_novalue_frame	f64	frame	refusal		uninit:T does not pass required (#required-receiver)
+f64_novalue_frame	f64	frame	exit 42		the declaration admits absence; a later value consumer checks it (#uninit-zero-payload)
 f64_novalue_admitted_frame	f64	frame	exit 42		the declaration is admitted, v has no value (Fable 7.6; #adapter-behavior)
-FILE_novalue_frame	FILE	frame	refusal		uninit:T does not pass required (#required-receiver)
+FILE_novalue_frame	FILE	frame	exit 42		the declaration admits absence; a later value consumer checks it (#uninit-zero-payload)
 FILE_novalue_admitted_frame	FILE	frame	exit 42		the declaration is admitted, v has no value (Fable 7.6; #adapter-behavior)
 pointer_ready_frame	@	frame	exit 42		the restorer reads the leaf into the frame place
-pointer_novalue_frame	@	frame	refusal		uninit:T does not pass required (#required-receiver)
+pointer_novalue_frame	@	frame	exit 42		the declaration admits absence; a later value consumer checks it (#uninit-zero-payload)
 pointer_novalue_admitted_frame	@	frame	exit 42		the declaration is admitted, v has no value (Fable 7.6; #adapter-behavior)
 c_int_ready_frame	c.int	frame	exit 42		the restorer reads the leaf into the frame place
-c_int_novalue_frame	c.int	frame	refusal		uninit:T does not pass required (#required-receiver)
+c_int_novalue_frame	c.int	frame	exit 42		the declaration admits absence; a later value consumer checks it (#uninit-zero-payload)
 c_int_novalue_admitted_frame	c.int	frame	exit 42		the declaration is admitted, v has no value (Fable 7.6; #adapter-behavior)
 c_long_ready_frame	c.long	frame	exit 42		the restorer reads the leaf into the frame place
-c_long_novalue_frame	c.long	frame	refusal		uninit:T does not pass required (#required-receiver)
+c_long_novalue_frame	c.long	frame	exit 42		the declaration admits absence; a later value consumer checks it (#uninit-zero-payload)
 c_long_novalue_admitted_frame	c.long	frame	exit 42		the declaration is admitted, v has no value (Fable 7.6; #adapter-behavior)

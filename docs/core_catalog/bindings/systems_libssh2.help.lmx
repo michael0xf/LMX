@@ -4,8 +4,8 @@ C99Help_systems_libssh2:
     int: formatVersion 1
     []char: language "en"
     []char: component "systems:libssh2"
-    []char: revision "2026-11-30"
-    []char: adapterFile "systems_libssh2.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "net.lm2"
     []char: catalogFile "../catalog/systems_libssh2.lmx"
     []char: plansFile "../adapter_plans/systems_libssh2.lmx"
     []char: signaturesFile "../signatures/components/systems_libssh2.lmx"
@@ -29,7 +29,7 @@ C99Help_systems_libssh2:
             []char: operation "Переключение новой сессии в неблокирующий режим и чтение флага режима."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: request "Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture."
         []char: bridge "BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer."
         []char: condition00 "Initialize the library and allocate the session successfully. No socket, handshake or remote host is needed for this accessor."
@@ -37,6 +37,8 @@ C99Help_systems_libssh2:
     ---
     Fixture:
         []char: entry "capi_a6a231b558cfc21e"
+        []char: adapter "net\\ssh\\session_get_blocking"
+        []char: call "net\\ssh\\libssh2\\prepared\\session_get_blocking"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         argument00:
             []char: name "arg_session"
@@ -45,12 +47,11 @@ C99Help_systems_libssh2:
     Examples:
         usage:
             @BridgeData\CallRequest: request
-            required: request
             return: @BridgeData\CallResult
             run:
                 throws: BridgeLowerError
                 @BridgeData\CallRequest: activeRequest request
-                return: C99Calls_systems_libssh2\capi_a6a231b558cfc21e(request := activeRequest)
+                return: net\ssh\libssh2\prepared\session_get_blocking(request := activeRequest)
     ---
     Tests:
         []char: file "systems_libssh2.help.lmx"
@@ -61,7 +62,6 @@ C99Help_systems_libssh2:
         []char: oracle "Set a fresh session to nonblocking mode and read back the mode flag."
         behavior:
             @BridgeData\CallRequest: request
-            required: request
             return: int
             check:
                 throws: BridgeLowerError

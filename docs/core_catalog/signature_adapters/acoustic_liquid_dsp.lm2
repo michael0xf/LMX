@@ -1,0 +1,151 @@
+# Typed LMX callback adapters; identical complete DATA is shared.
+# Native registration requires the admitted provider; this is not a C trampoline.
+
+C99CallbackAdapters_acoustic_liquid_dsp:
+    Callbacks:
+        bpacketsync_callback:
+            @C99Signatures_acoustic_liquid_dsp\Callbacks\bpacketsync_callback: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_acoustic_liquid_dsp\Callbacks\bpacketsync_callback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_acoustic_liquid_dsp\capi_367e7d83b3fb9e4f; sourceId := "capi_367e7d83b3fb9e4f"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        firdespm_callback:
+            @C99Signatures_acoustic_liquid_dsp\Callbacks\firdespm_callback: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_acoustic_liquid_dsp\Callbacks\firdespm_callback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_acoustic_liquid_dsp\capi_3bed955b6554b892; sourceId := "capi_3bed955b6554b892"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        framesync_callback:
+            @C99Signatures_acoustic_liquid_dsp\Callbacks\framesync_callback: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_acoustic_liquid_dsp\Callbacks\framesync_callback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_acoustic_liquid_dsp\capi_b0fd4c8b7fd7cf0f; sourceId := "capi_b0fd4c8b7fd7cf0f"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        framesync_csma_callback:
+            @C99Signatures_acoustic_liquid_dsp\Callbacks\framesync_csma_callback: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_acoustic_liquid_dsp\Callbacks\framesync_csma_callback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_acoustic_liquid_dsp\capi_a0fd921be6ed07ae; sourceId := "capi_a0fd921be6ed07ae"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        gasearch_utility:
+            @C99Signatures_acoustic_liquid_dsp\Callbacks\gasearch_utility: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_acoustic_liquid_dsp\Callbacks\gasearch_utility; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_acoustic_liquid_dsp\capi_5bbd53842246477c; sourceId := "capi_5bbd53842246477c"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        liquid_lock_callback:
+            @C99Signatures_acoustic_liquid_dsp\Callbacks\liquid_lock_callback: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_acoustic_liquid_dsp\Callbacks\liquid_lock_callback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_acoustic_liquid_dsp\capi_c2c8168afdd85f02; sourceId := "capi_c2c8168afdd85f02"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        liquid_log_callback:
+            @C99Signatures_acoustic_liquid_dsp\Callbacks\liquid_log_callback: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_acoustic_liquid_dsp\Callbacks\liquid_log_callback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_acoustic_liquid_dsp\capi_0abf6f6d5c53492b; sourceId := "capi_0abf6f6d5c53492b"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        liquid_utility_1d:
+            @C99Signatures_acoustic_liquid_dsp\Callbacks\liquid_utility_1d: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_acoustic_liquid_dsp\Callbacks\liquid_utility_1d; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_acoustic_liquid_dsp\capi_d2fc13903e140ba0; sourceId := "capi_d2fc13903e140ba0"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        msourcecf_callback:
+            @C99Signatures_acoustic_liquid_dsp\Callbacks\msourcecf_callback: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_acoustic_liquid_dsp\Callbacks\msourcecf_callback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_acoustic_liquid_dsp\capi_910146b3dc26f24b; sourceId := "capi_910146b3dc26f24b"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        ofdmframesync_callback:
+            @C99Signatures_acoustic_liquid_dsp\Callbacks\ofdmframesync_callback: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_acoustic_liquid_dsp\Callbacks\ofdmframesync_callback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_acoustic_liquid_dsp\capi_e4c72da7ff4308ad; sourceId := "capi_e4c72da7ff4308ad"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        qdsync_cccf_callback:
+            @C99Signatures_acoustic_liquid_dsp\Callbacks\qdsync_cccf_callback: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_acoustic_liquid_dsp\Callbacks\qdsync_cccf_callback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_acoustic_liquid_dsp\capi_a510820f2ffc989e; sourceId := "capi_a510820f2ffc989e"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        utility_function:
+            @C99Signatures_acoustic_liquid_dsp\Callbacks\utility_function: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_acoustic_liquid_dsp\Callbacks\utility_function; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_acoustic_liquid_dsp\capi_691802319f2cf9d6; sourceId := "capi_691802319f2cf9d6"; context := context; owner := owner; lifetime := lifetime)
+
+C99CallbackBuilderSignatures_acoustic_liquid_dsp:
+    Callbacks:
+        bpacketsync_callback :: C99CallbackAdapters_acoustic_liquid_dsp\Callbacks\bpacketsync_callback
+        firdespm_callback :: C99CallbackAdapters_acoustic_liquid_dsp\Callbacks\firdespm_callback
+        framesync_callback :: C99CallbackAdapters_acoustic_liquid_dsp\Callbacks\framesync_callback
+        framesync_csma_callback :: C99CallbackAdapters_acoustic_liquid_dsp\Callbacks\framesync_csma_callback
+        gasearch_utility :: C99CallbackAdapters_acoustic_liquid_dsp\Callbacks\gasearch_utility
+        liquid_lock_callback :: C99CallbackAdapters_acoustic_liquid_dsp\Callbacks\liquid_lock_callback
+        liquid_log_callback :: C99CallbackAdapters_acoustic_liquid_dsp\Callbacks\liquid_log_callback
+        liquid_utility_1d :: C99CallbackAdapters_acoustic_liquid_dsp\Callbacks\liquid_utility_1d
+        msourcecf_callback :: C99CallbackAdapters_acoustic_liquid_dsp\Callbacks\msourcecf_callback
+        ofdmframesync_callback :: C99CallbackAdapters_acoustic_liquid_dsp\Callbacks\ofdmframesync_callback
+        qdsync_cccf_callback :: C99CallbackAdapters_acoustic_liquid_dsp\Callbacks\qdsync_cccf_callback
+        utility_function :: C99CallbackAdapters_acoustic_liquid_dsp\Callbacks\utility_function

@@ -4,7 +4,6 @@
 FxSignatureOperand:
     @: result
     []@: inputs
-    required: result inputs
     return: @
     make:
         throws: copy(@FxThrows\selection)
@@ -20,7 +19,6 @@ FxSignatureOperand:
 FxToTypes:
     []@: inputs
     @: result
-    required: inputs result
     return: @
     `->`:
         throws: copy(@FxThrows\selection)
@@ -28,7 +26,6 @@ FxToTypes:
 
 FxToTokens:
     []@: tokens
-    required: tokens
     return: @
     `->`:
         throws: FxArity copy(@FxThrows\selection)
@@ -48,7 +45,6 @@ FxToTokens:
 FxToOperand:
     copy: FxPreparedOperands
     const: int: PRIORITY sys\priority("+")
-    required: left right
     return: @
     `->`:
         throws: FxArity copy(@FxThrows\selection)

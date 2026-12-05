@@ -4,8 +4,8 @@ C99Help_geospatial_h3:
     int: formatVersion 1
     []char: language "en"
     []char: component "geospatial:h3"
-    []char: revision "2026-11-30"
-    []char: adapterFile "geospatial_h3.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "geo.lm2"
     []char: catalogFile "../catalog/geospatial_h3.lmx"
     []char: plansFile "../adapter_plans/geospatial_h3.lmx"
     []char: signaturesFile "../signatures/components/geospatial_h3.lmx"
@@ -29,12 +29,14 @@ C99Help_geospatial_h3:
             []char: operation "Перевод нуля градусов точно в ноль радиан."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: request "Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture."
         []char: bridge "BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer."
     ---
     Fixture:
         []char: entry "capi_3932e2695b69a859"
+        []char: adapter "geo\\degsToRads"
+        []char: call "geo\\h3\\prepared\\degsToRads"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         argument00:
             []char: name "degrees"
@@ -44,12 +46,11 @@ C99Help_geospatial_h3:
     Examples:
         usage:
             @BridgeData\CallRequest: request
-            required: request
             return: @BridgeData\CallResult
             run:
                 throws: BridgeLowerError
                 @BridgeData\CallRequest: activeRequest request
-                return: C99Calls_geospatial_h3\capi_3932e2695b69a859(request := activeRequest)
+                return: geo\h3\prepared\degsToRads(request := activeRequest)
     ---
     Tests:
         []char: file "geospatial_h3.help.lmx"
@@ -60,7 +61,6 @@ C99Help_geospatial_h3:
         []char: oracle "Convert zero degrees to exactly zero radians."
         behavior:
             @BridgeData\CallRequest: request
-            required: request
             return: int
             check:
                 throws: BridgeLowerError

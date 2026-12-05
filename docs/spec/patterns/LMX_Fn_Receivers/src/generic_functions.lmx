@@ -47,7 +47,6 @@ FxRecordOperands:
     @: left
     int: depth
     const: int: PRIORITY sys\priority("+")
-    required: left
     return: @
     record:
         return: left
@@ -200,7 +199,6 @@ FxRecordAdapterState:
 FxRecordAdapter:
     @: typeToken
     @FxRecordConstructor: constructor 0
-    required: typeToken
     return: @
     make:
         throws: copy(@FxThrows\selection)
@@ -227,7 +225,6 @@ FxRecordAdapter:
         @: outputs FxKernel\signatureData((); resultType; ())
         Captured :: (
             copy(inputs)
-            required: p0
             copy(outputs)
         )
         return: FxBuild\make(Captured; \body; state; failures)

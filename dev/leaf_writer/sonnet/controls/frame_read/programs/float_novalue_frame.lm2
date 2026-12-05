@@ -1,10 +1,9 @@
-# float_novalue_frame: required refuses a place declared from a record without a value (float).
+# float_novalue_frame: a declaration preserves a record without a value (float).
 # FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
 @: S (
     float: x
 )
 float: v S\x
-required: v
 int: a 42
 send: exit(exit_code: a; stdout: ""; stderr: "")
 return

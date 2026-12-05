@@ -4,8 +4,8 @@ C99Help_archives_lzma_sdk:
     int: formatVersion 1
     []char: language "en"
     []char: component "archives:lzma_sdk"
-    []char: revision "2026-11-30"
-    []char: adapterFile "archives_lzma_sdk.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "archive.lm2"
     []char: catalogFile "../catalog/archives_lzma_sdk.lmx"
     []char: plansFile "../adapter_plans/archives_lzma_sdk.lmx"
     []char: signaturesFile "../signatures/components/archives_lzma_sdk.lmx"
@@ -29,7 +29,7 @@ C99Help_archives_lzma_sdk:
             []char: operation "Вычисление стандартной CRC-32 для девяти ASCII-байтов 123456789."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: request "Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture."
         []char: bridge "BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer."
         []char: condition00 "Run CrcGenerateTable once before admitting checksum requests; keep the input buffer alive for the call."
@@ -39,6 +39,8 @@ C99Help_archives_lzma_sdk:
     ---
     Fixture:
         []char: entry "capi_bbee104113a18a45"
+        []char: adapter "archive\\CrcCalc"
+        []char: call "archive\\lzma_sdk\\prepared\\CrcCalc"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         argument00:
             []char: name "data"
@@ -55,12 +57,11 @@ C99Help_archives_lzma_sdk:
     Examples:
         usage:
             @BridgeData\CallRequest: request
-            required: request
             return: @BridgeData\CallResult
             run:
                 throws: BridgeLowerError
                 @BridgeData\CallRequest: activeRequest request
-                return: C99Calls_archives_lzma_sdk\capi_bbee104113a18a45(request := activeRequest)
+                return: archive\lzma_sdk\prepared\CrcCalc(request := activeRequest)
     ---
     Tests:
         []char: file "archives_lzma_sdk.help.lmx"
@@ -77,7 +78,6 @@ C99Help_archives_lzma_sdk:
         behavior:
             @BridgeData\CallRequest: request
             @C99Help_archives_lzma_sdk\Contracts\ObserveReturnValue: observeReturnValue
-            required: request observeReturnValue
             return: int
             check:
                 throws: BridgeLowerError copy(@observeReturnValue\throws)

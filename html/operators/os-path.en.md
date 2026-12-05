@@ -12,10 +12,10 @@ A path can be split into a root, directory and name, joined with another part or
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) | Memory, strings, containers, files and system services. |
-| whereami | [Help](../../docs/core_catalog/bindings/extras_whereami.help.lmx) | [Adapters](../../docs/core_catalog/bindings/extras_whereami.lm3) | Discover the current executable or module path using the selected host implementation. |
-| tinydir | [Help](../../docs/core_catalog/bindings/systems_tinydir.help.lmx) | [Adapters](../../docs/core_catalog/bindings/systems_tinydir.lm3) | Directory traversal and file-property queries. |
-| cwalk | [Help](../../docs/core_catalog/bindings/text_paths_cwalk.help.lmx) | [Adapters](../../docs/core_catalog/bindings/text_paths_cwalk.lm3) | Filesystem-independent path manipulation handles roots, separators and dot segments without opening files. |
+| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L7912) | Memory, strings, containers, files and system services. |
+| whereami | [Help](../../docs/core_catalog/bindings/extras_whereami.help.lmx) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L8192) | Discover the current executable or module path using the selected host implementation. |
+| tinydir | [Help](../../docs/core_catalog/bindings/systems_tinydir.help.lmx) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L8022) | Directory traversal and file-property queries. |
+| cwalk | [Help](../../docs/core_catalog/bindings/text_paths_cwalk.help.lmx) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L7367) | Filesystem-independent path manipulation handles roots, separators and dot segments without opening files. |
 
 ## Contents
 
@@ -36,22 +36,22 @@ Parsing extracts the root, directory, name and extension without reading file co
 | `basename`, `extension`, `length` | basename and extension receive a pointer into path; length receives the matched portion's byte length. A cwalk extension starts with the dot; use its outputs only when true is returned. get_dirname and get_root write the length of a leading path portion to length. The extracted portion is not necessarily NUL-terminated at its boundary. |
 | `segment` | The cwalk traversal structure: get_first_segment/get_last_segment fill it from path; get_next_segment/get_previous_segment advance its position. get_segment_type reads the selected segment; change_segment uses its source path and selected portion. |
 
-- [`os\path\cwk_path_change_basename`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L243) — Changes the basename of a file path.
-- [`os\path\cwk_path_change_extension`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L258) — Changes the extension of a file path.
-- [`os\path\cwk_path_change_root`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L273) — Changes the root of a path.
-- [`os\path\cwk_path_change_segment`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L288) — Changes the content of a segment.
-- [`os\path\cwk_path_get_basename`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L318) — Gets the basename of a file path.
-- [`os\path\cwk_path_get_dirname`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L332) — Gets the dirname of a file path.
-- [`os\path\cwk_path_get_extension`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L345) — Gets the extension of a file path.
-- [`os\path\cwk_path_get_first_segment`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L359) — Gets the first segment of a path.
-- [`os\path\cwk_path_get_last_segment`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L385) — Gets the last segment of the path.
-- [`os\path\cwk_path_get_next_segment`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L398) — Advances to the next segment.
-- [`os\path\cwk_path_get_previous_segment`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L410) — Moves to the previous segment.
-- [`os\path\cwk_path_get_root`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L437) — Determines the root of a path.
-- [`os\path\cwk_path_get_segment_type`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L450) — Gets the type of the submitted path segment.
-- [`os\path\cwk_path_has_extension`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L485) — Determines whether the file path has an extension.
-- [`os\path\gb_path_extension`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4553)
-- [`os\path\gb_path_is_root`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4602)
+- [`os\path\cwk_path_change_basename`](../../docs/core_catalog/bindings/os.lm2#L8236) — Changes the basename of a file path.
+- [`os\path\cwk_path_change_extension`](../../docs/core_catalog/bindings/os.lm2#L8237) — Changes the extension of a file path.
+- [`os\path\cwk_path_change_root`](../../docs/core_catalog/bindings/os.lm2#L8238) — Changes the root of a path.
+- [`os\path\cwk_path_change_segment`](../../docs/core_catalog/bindings/os.lm2#L8239) — Changes the content of a segment.
+- [`os\path\cwk_path_get_basename`](../../docs/core_catalog/bindings/os.lm2#L8241) — Gets the basename of a file path.
+- [`os\path\cwk_path_get_dirname`](../../docs/core_catalog/bindings/os.lm2#L8242) — Gets the dirname of a file path.
+- [`os\path\cwk_path_get_extension`](../../docs/core_catalog/bindings/os.lm2#L8243) — Gets the extension of a file path.
+- [`os\path\cwk_path_get_first_segment`](../../docs/core_catalog/bindings/os.lm2#L8244) — Gets the first segment of a path.
+- [`os\path\cwk_path_get_last_segment`](../../docs/core_catalog/bindings/os.lm2#L8246) — Gets the last segment of the path.
+- [`os\path\cwk_path_get_next_segment`](../../docs/core_catalog/bindings/os.lm2#L8247) — Advances to the next segment.
+- [`os\path\cwk_path_get_previous_segment`](../../docs/core_catalog/bindings/os.lm2#L8248) — Moves to the previous segment.
+- [`os\path\cwk_path_get_root`](../../docs/core_catalog/bindings/os.lm2#L8250) — Determines the root of a path.
+- [`os\path\cwk_path_get_segment_type`](../../docs/core_catalog/bindings/os.lm2#L8251) — Gets the type of the submitted path segment.
+- [`os\path\cwk_path_has_extension`](../../docs/core_catalog/bindings/os.lm2#L8254) — Determines whether the file path has an extension.
+- [`os\path\path_extension`](../../docs/core_catalog/bindings/os.lm2#L8263)
+- [`os\path\path_is_root`](../../docs/core_catalog/bindings/os.lm2#L8267)
 
 <a id="purpose-compose"></a>
 ## Joining and normalization
@@ -64,15 +64,15 @@ Joining respects a path root, while normalization simplifies its textual compone
 | `path_a`, `path_b`, `paths` | join combines the two strings path_a and path_b; join_multiple takes a paths array terminated by a NULL pointer. Each path string is NUL-terminated. |
 | `buffer`, `buffer_size` | The output buffer and its byte capacity including room for NUL. The return value is the complete result length excluding NUL; compare it with buffer_size to detect truncation. Storing the complete result requires one byte more than the returned length. |
 
-- [`os\path\cwk_path_get_absolute`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L303) — Generates an absolute path based on a base.
-- [`os\path\cwk_path_get_relative`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L422) — Generates a relative path based on a base.
-- [`os\path\cwk_path_is_absolute`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L497) — Determine whether the path is absolute or not.
-- [`os\path\cwk_path_is_relative`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L509) — Determine whether the path is relative or not.
-- [`os\path\cwk_path_join`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L533) — Joins two paths together.
-- [`os\path\cwk_path_join_multiple`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L548) — Joins multiple paths together.
-- [`os\path\cwk_path_normalize`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L562)
-- [`os\path\gb_path_is_absolute`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4578)
-- [`os\path\gb_path_is_relative`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4590)
+- [`os\path\cwk_path_get_absolute`](../../docs/core_catalog/bindings/os.lm2#L8240) — Generates an absolute path based on a base.
+- [`os\path\cwk_path_get_relative`](../../docs/core_catalog/bindings/os.lm2#L8249) — Generates a relative path based on a base.
+- [`os\path\cwk_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L8255) — Determine whether the path is absolute or not.
+- [`os\path\cwk_path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L8256) — Determine whether the path is relative or not.
+- [`os\path\cwk_path_join`](../../docs/core_catalog/bindings/os.lm2#L8258) — Joins two paths together.
+- [`os\path\cwk_path_join_multiple`](../../docs/core_catalog/bindings/os.lm2#L8259) — Joins multiple paths together.
+- [`os\path\cwk_path_normalize`](../../docs/core_catalog/bindings/os.lm2#L8260)
+- [`os\path\path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L8265)
+- [`os\path\path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L8266)
 
 <a id="example-capi_1470bbef0221734d"></a>
 ### Example: `os\path\cwk_path_normalize`
@@ -83,12 +83,11 @@ Normalize /a/./b/../c using Unix path rules; the result /a/c has four bytes.
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_text_paths_cwalk\capi_1470bbef0221734d(request := activeRequest)
+            return: os\path\cwalk\prepared\cwk_path_normalize(request := activeRequest)
 ```
 
 The prepared request contains these native arguments:
@@ -107,7 +106,7 @@ Conditions of this example:
 
 The example check expects: `4`.
 
-[LMX example](../../docs/core_catalog/bindings/text_paths_cwalk.help.lmx#L62) · [LMX test](../../docs/core_catalog/bindings/text_paths_cwalk.help.lmx#L84)
+[LMX example](../../docs/core_catalog/bindings/text_paths_cwalk.help.lmx#L64) · [LMX test](../../docs/core_catalog/bindings/text_paths_cwalk.help.lmx#L85)
 
 
 <a id="purpose-comparison"></a>
@@ -126,23 +125,23 @@ This group combines path comparison with queries about actual files or directori
 | `out`, `capacity` | The whereami buffer and its byte capacity. First call with out = NULL and capacity = 0 to obtain the path length; allocate length + 1 bytes, call again, and append NUL yourself. whereami does not append NUL. The return value is the length excluding NUL, or -1 on failure. |
 | `dirname_length` | An optional whereami output pointer for the directory portion's length. It is filled only when capacity is sufficient; NULL means the length is not needed. |
 
-- [`os\path\cwk_path_get_intersection`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L372) — Finds common portions in two paths.
-- [`os\path\cwk_path_get_style`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L462) — Gets the path style configuration.
-- [`os\path\cwk_path_guess_style`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L473) — Guesses the path style.
-- [`os\path\cwk_path_is_separator`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L521) — Checks whether the submitted pointer points to a separator.
-- [`os\path\cwk_path_set_style`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L576) — Configures which path style is used.
-- [`os\path\gb_path_base_name`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4541)
-- [`os\path\gb_path_get_full_name`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4565)
-- [`os\path\tinydir_close`](../../docs/core_catalog/bindings/systems_tinydir.lm3#L81)
-- [`os\path\tinydir_file_open`](../../docs/core_catalog/bindings/systems_tinydir.lm3#L93)
-- [`os\path\tinydir_next`](../../docs/core_catalog/bindings/systems_tinydir.lm3#L106)
-- [`os\path\tinydir_open`](../../docs/core_catalog/bindings/systems_tinydir.lm3#L118)
-- [`os\path\tinydir_open_sorted`](../../docs/core_catalog/bindings/systems_tinydir.lm3#L131)
-- [`os\path\tinydir_open_subdir_n`](../../docs/core_catalog/bindings/systems_tinydir.lm3#L144)
-- [`os\path\tinydir_readfile`](../../docs/core_catalog/bindings/systems_tinydir.lm3#L157)
-- [`os\path\tinydir_readfile_n`](../../docs/core_catalog/bindings/systems_tinydir.lm3#L170)
-- [`os\path\wai_getExecutablePath`](../../docs/core_catalog/bindings/extras_whereami.lm3#L27)
-- [`os\path\wai_getModulePath`](../../docs/core_catalog/bindings/extras_whereami.lm3#L41)
+- [`os\path\cwk_path_get_intersection`](../../docs/core_catalog/bindings/os.lm2#L8245) — Finds common portions in two paths.
+- [`os\path\cwk_path_get_style`](../../docs/core_catalog/bindings/os.lm2#L8252) — Gets the path style configuration.
+- [`os\path\cwk_path_guess_style`](../../docs/core_catalog/bindings/os.lm2#L8253) — Guesses the path style.
+- [`os\path\cwk_path_is_separator`](../../docs/core_catalog/bindings/os.lm2#L8257) — Checks whether the submitted pointer points to a separator.
+- [`os\path\cwk_path_set_style`](../../docs/core_catalog/bindings/os.lm2#L8261) — Configures which path style is used.
+- [`os\path\path_base_name`](../../docs/core_catalog/bindings/os.lm2#L8262)
+- [`os\path\path_get_full_name`](../../docs/core_catalog/bindings/os.lm2#L8264)
+- [`os\path\tinydir_close`](../../docs/core_catalog/bindings/os.lm2#L8268)
+- [`os\path\tinydir_file_open`](../../docs/core_catalog/bindings/os.lm2#L8269)
+- [`os\path\tinydir_next`](../../docs/core_catalog/bindings/os.lm2#L8270)
+- [`os\path\tinydir_open`](../../docs/core_catalog/bindings/os.lm2#L8271)
+- [`os\path\tinydir_open_sorted`](../../docs/core_catalog/bindings/os.lm2#L8272)
+- [`os\path\tinydir_open_subdir_n`](../../docs/core_catalog/bindings/os.lm2#L8273)
+- [`os\path\tinydir_readfile`](../../docs/core_catalog/bindings/os.lm2#L8274)
+- [`os\path\tinydir_readfile_n`](../../docs/core_catalog/bindings/os.lm2#L8275)
+- [`os\path\wai_getExecutablePath`](../../docs/core_catalog/bindings/os.lm2#L8276)
+- [`os\path\wai_getModulePath`](../../docs/core_catalog/bindings/os.lm2#L8277)
 
 <a id="example-capi_5f8b741ff264264e"></a>
 ### Example: `os\path\wai_getExecutablePath`
@@ -153,12 +152,11 @@ Probe the exact executable-path byte length without writing a destination buffer
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_extras_whereami\capi_5f8b741ff264264e(request := activeRequest)
+            return: os\path\whereami\prepared\wai_getExecutablePath(request := activeRequest)
 ```
 
 The prepared request contains these native arguments:
@@ -176,7 +174,7 @@ Conditions of this example:
 
 The example check expects: `expectedPathLength`.
 
-[LMX example](../../docs/core_catalog/bindings/extras_whereami.help.lmx#L52) · [LMX test](../../docs/core_catalog/bindings/extras_whereami.help.lmx#L70)
+[LMX example](../../docs/core_catalog/bindings/extras_whereami.help.lmx#L54) · [LMX test](../../docs/core_catalog/bindings/extras_whereami.help.lmx#L71)
 
 
 <a id="example-capi_a1cfc64ca51a6dae"></a>
@@ -188,12 +186,11 @@ Reject the empty directory path with return value -1.
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_systems_tinydir\capi_a1cfc64ca51a6dae(request := activeRequest)
+            return: os\path\tinydir\prepared\tinydir_open(request := activeRequest)
 ```
 
 The prepared request contains these native arguments:
@@ -209,7 +206,7 @@ Conditions of this example:
 
 The example check expects: `-1`.
 
-[LMX example](../../docs/core_catalog/bindings/systems_tinydir.help.lmx#L48) · [LMX test](../../docs/core_catalog/bindings/systems_tinydir.help.lmx#L65)
+[LMX example](../../docs/core_catalog/bindings/systems_tinydir.help.lmx#L50) · [LMX test](../../docs/core_catalog/bindings/systems_tinydir.help.lmx#L66)
 
 
 [All operator groups](../operators.en.md)

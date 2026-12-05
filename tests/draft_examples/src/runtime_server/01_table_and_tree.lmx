@@ -19,7 +19,6 @@ LmxServerExampleOrders:
 
 LmxServerExampleTotal:
     []@: rows
-    required: rows
     return: int
     total:
         int: result 0

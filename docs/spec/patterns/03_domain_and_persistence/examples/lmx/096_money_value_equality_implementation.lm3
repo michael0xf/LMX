@@ -3,7 +3,6 @@ FxEquals:
     @: second
     @: projection 0
     @: same 0
-    required: first second
     return: int
     equals:
         throws: copy(@FxThrows\predicate)

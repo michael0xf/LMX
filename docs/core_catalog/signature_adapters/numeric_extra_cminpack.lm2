@@ -1,0 +1,67 @@
+# Typed LMX callback adapters; identical complete DATA is shared.
+# Native registration requires the admitted provider; this is not a C trampoline.
+
+C99CallbackAdapters_numeric_extra_cminpack:
+    Callbacks:
+        cminpack_func_mn:
+            @C99Signatures_numeric_extra_cminpack\Callbacks\cminpack_func_mn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_numeric_extra_cminpack\Callbacks\cminpack_func_mn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_numeric_extra_cminpack\capi_cfd5a5db9e0f2901; sourceId := "capi_cfd5a5db9e0f2901"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        cminpack_func_nn:
+            @C99Signatures_numeric_extra_cminpack\Callbacks\cminpack_func_nn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_numeric_extra_cminpack\Callbacks\cminpack_func_nn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_numeric_extra_cminpack\capi_e3f92e5b5790bab8; sourceId := "capi_e3f92e5b5790bab8"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        cminpack_funcder_mn:
+            @C99Signatures_numeric_extra_cminpack\Callbacks\cminpack_funcder_mn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_numeric_extra_cminpack\Callbacks\cminpack_funcder_mn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_numeric_extra_cminpack\capi_9e0ee527f6ad5b2b; sourceId := "capi_9e0ee527f6ad5b2b"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        cminpack_funcder_nn:
+            @C99Signatures_numeric_extra_cminpack\Callbacks\cminpack_funcder_nn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_numeric_extra_cminpack\Callbacks\cminpack_funcder_nn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_numeric_extra_cminpack\capi_f3521ca61d35e1e8; sourceId := "capi_f3521ca61d35e1e8"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        cminpack_funcderstr_mn:
+            @C99Signatures_numeric_extra_cminpack\Callbacks\cminpack_funcderstr_mn: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_numeric_extra_cminpack\Callbacks\cminpack_funcderstr_mn; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_numeric_extra_cminpack\capi_0cc18141106fab83; sourceId := "capi_0cc18141106fab83"; context := context; owner := owner; lifetime := lifetime)
+
+C99CallbackBuilderSignatures_numeric_extra_cminpack:
+    Callbacks:
+        cminpack_func_mn :: C99CallbackAdapters_numeric_extra_cminpack\Callbacks\cminpack_func_mn
+        cminpack_func_nn :: C99CallbackAdapters_numeric_extra_cminpack\Callbacks\cminpack_func_nn
+        cminpack_funcder_mn :: C99CallbackAdapters_numeric_extra_cminpack\Callbacks\cminpack_funcder_mn
+        cminpack_funcder_nn :: C99CallbackAdapters_numeric_extra_cminpack\Callbacks\cminpack_funcder_nn
+        cminpack_funcderstr_mn :: C99CallbackAdapters_numeric_extra_cminpack\Callbacks\cminpack_funcderstr_mn

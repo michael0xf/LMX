@@ -1,7 +1,6 @@
 FxArrayFill:
     @: target
     @: value
-    required: target value
     return: @
     fill:
         throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqStore\write\throws)

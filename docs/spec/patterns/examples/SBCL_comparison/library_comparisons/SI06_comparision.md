@@ -49,7 +49,6 @@ FxMemoEngine:
 FxMemo:
     @: operation
     @: sameKey 0
-    required: operation
     return: @
     memo:
         throws: copy(@FxThrows\adapter)
@@ -92,7 +91,7 @@ FxMemo:
 
 | Язык | Без пробельных | Непустые строки | Все Unicode-символы |
 | --- | ---: | ---: | ---: |
-| LMX | 1152 | 49 | 1641 |
+| LMX | 1134 | 48 | 1617 |
 | Common Lisp | 508 | 15 | 680 |
 
 Это размеры первичных тел, а не замер производительности. [Общие LMX определения](../source/implementations/lmx/shared_dependencies.lmx), [Common Lisp runtime](../source/implementations/common-lisp/runtime.lisp) и [реестр замыкания](../validation/implementation_dependencies.json) учитываются отдельно. Повторно прибавлять общие определения к каждой строке нельзя. Сигнатуры и admission LMX шире общего профиля SI05/SI06; их стоимость оставлена видимой.
@@ -106,7 +105,7 @@ FxMemo:
 - `FxMemoEntry` — [patterns/LMX_Fn_Receivers/src/generic_combinators.lmx](../../../LMX_Fn_Receivers/src/generic_combinators.lmx), SHA-256 `a02ea4be4da7690ed48b6aeebca2fa34f7d189fe1f09a6faf72168429884773f`.
 - `FxMemoState` — [patterns/LMX_Fn_Receivers/src/generic_combinators.lmx](../../../LMX_Fn_Receivers/src/generic_combinators.lmx), SHA-256 `b3c19624a4ad39492e9235a8a5ef0b0664d18ab16eac71b83a37417c0a48f10e`.
 - `FxMemoEngine` — [patterns/LMX_Fn_Receivers/src/generic_combinators.lmx](../../../LMX_Fn_Receivers/src/generic_combinators.lmx), SHA-256 `9c3e9b690f6028362e3188247d9f5744efde97df8b692c01e70272d4c6d3381f`.
-- `FxMemo` — [patterns/LMX_Fn_Receivers/src/generic_combinators.lmx](../../../LMX_Fn_Receivers/src/generic_combinators.lmx), SHA-256 `54597b8866a488f77551655f33218c1b1be4ead8cc15b732a36a1ee2f8a8d0e1`.
+- `FxMemo` — [patterns/LMX_Fn_Receivers/src/generic_combinators.lmx](../../../LMX_Fn_Receivers/src/generic_combinators.lmx), SHA-256 `ecec4985ec242cbac7e026c1144e86c944cc5b775ababd0b653eb4546f7604c6`.
 
 ## Первичные источники Common Lisp
 

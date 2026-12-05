@@ -112,7 +112,6 @@ RxTextViewMake:
 
 RxPrepare:
     @TextView: source
-    required: source
     return: @
     make:
         @: prepared RxTextBuild\make(source := source\source; profile := source\profile)
@@ -121,14 +120,12 @@ RxPrepare:
 
 RxUtf8Text:
     []char: source
-    required: source
     return: @
     utf8Text:
         return: RxTextViewMake\make(source := source; profile := 0)
 
 RxByteText:
     []char: source
-    required: source
     return: @
     byteText:
         return: RxTextViewMake\make(source := source; profile := 1)

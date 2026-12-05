@@ -4,8 +4,8 @@ C99Help_graphics_nanojpeg:
     int: formatVersion 1
     []char: language "en"
     []char: component "graphics:nanojpeg"
-    []char: revision "2026-11-30"
-    []char: adapterFile "graphics_nanojpeg.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "image.lm2"
     []char: catalogFile "../catalog/graphics_nanojpeg.lmx"
     []char: plansFile "../adapter_plans/graphics_nanojpeg.lmx"
     []char: signaturesFile "../signatures/components/graphics_nanojpeg.lmx"
@@ -29,7 +29,7 @@ C99Help_graphics_nanojpeg:
             []char: operation "Чтение ширины 16 после успешного декодирования baseline JPEG 16 × 8."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: request "Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture."
         []char: bridge "BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer."
         []char: condition00 "The fixture runs njInit and successfully decodes a complete 16x8 baseline JPEG before calling this no-argument getter."
@@ -37,18 +37,19 @@ C99Help_graphics_nanojpeg:
     ---
     Fixture:
         []char: entry "capi_ce856e10ad48ded1"
+        []char: adapter "image\\njGetWidth"
+        []char: call "image\\nanojpeg\\prepared\\njGetWidth"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         []char: arguments "This selected C operation has no ordinary C arguments; the admitted request/context is still required."
     ---
     Examples:
         usage:
             @BridgeData\CallRequest: request
-            required: request
             return: @BridgeData\CallResult
             run:
                 throws: BridgeLowerError
                 @BridgeData\CallRequest: activeRequest request
-                return: C99Calls_graphics_nanojpeg\capi_ce856e10ad48ded1(request := activeRequest)
+                return: image\nanojpeg\prepared\njGetWidth(request := activeRequest)
     ---
     Tests:
         []char: file "graphics_nanojpeg.help.lmx"
@@ -59,7 +60,6 @@ C99Help_graphics_nanojpeg:
         []char: oracle "Read width 16 after successfully decoding a valid 16 by 8 baseline JPEG fixture."
         behavior:
             @BridgeData\CallRequest: request
-            required: request
             return: int
             check:
                 throws: BridgeLowerError

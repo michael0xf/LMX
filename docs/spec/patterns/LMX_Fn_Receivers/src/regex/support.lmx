@@ -121,7 +121,6 @@ RxPatternOwner:
         @RxPreparedSource: source
         int: position
         @: captures
-        required: source position captures
         return: @
         open:
             @: owner parent()
@@ -174,7 +173,6 @@ RxIsPattern:
 
 RxNormalize:
     @: value
-    required: value
     return: @
     make:
         throws: copy(@FxThrows\pattern)

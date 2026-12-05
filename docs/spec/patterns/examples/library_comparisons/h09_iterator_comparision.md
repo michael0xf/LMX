@@ -109,7 +109,7 @@ whileJust next body = iterateUntilStop (convert <$> next) body
 | --- | ---: | ---: | ---: |
 | Primary complete Cycles helper | 75 | 11 | 193 |
 | Optional adapter entry | 344 | 16 | 542 |
-| Optional adapter and all reachable LMX roots | 13426 | 714 | 20553 |
+| Optional adapter and all reachable LMX roots | 13178 | 701 | 20215 |
 | Complete Haskell comparison module | 644 | 19 | 830 |
 
 Every declaration, complete Throws list and copy reference is included in the full source size. Shared definitions are counted once in the declared complete dependency boundary.

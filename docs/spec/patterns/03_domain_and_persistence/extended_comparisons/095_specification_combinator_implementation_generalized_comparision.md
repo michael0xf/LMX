@@ -40,7 +40,6 @@ FxAllOfEngine:
 FxAllOf:
     @: predicates
     @: contract 0
-    required: predicates
     return: @
     allOf:
         throws: copy(@FxThrows\adapter)
@@ -134,7 +133,7 @@ public static class PredicateSet {
 
 | Язык | Непробельные символы |
 | --- | ---: |
-| LMX | 1583 |
+| LMX | 1561 |
 | Python | 246 |
 | C# | 417 |
 

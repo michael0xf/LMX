@@ -237,7 +237,7 @@ Actions:
         transit:
             change()
         connected:
-            required: value
+            int: observed value
             change()
 
 Checks:
@@ -251,11 +251,11 @@ Checks:
         Actions\Methods\connected()
         return: value
 ```
-Expect **5** from `through_fallback()` and **8** from `through_place()`. `value` is declared dynamic in the lexical ancestor `Actions`, above the methods' actual DATA. `transit` never consumes it, so the retained older transitive channel gives `change` an own local copy. `required: value` in `connected` consumes and checks the visible local place; its call forwards the established alias. The selected source in through_place is dynamic, so the subsequent write to that original caller cell is allowed under the ordinary lexical access rules. through_fallback only supplies a read to a retained own value and therefore keeps its source unmarked. `required` does not declare a new variable.
+Expect **5** from `through_fallback()` and **8** from `through_place()`. `value` is declared dynamic in the lexical ancestor `Actions`, above the methods' actual DATA. `transit` never consumes it, so the retained older transitive channel gives `change` an own local copy. `int: observed value` in `connected` consumes the visible external place; its following call forwards the established alias. The selected source in through_place is dynamic, so the subsequent write to that original caller cell is allowed under the ordinary lexical access rules. through_fallback only supplies a read to a retained own value and therefore keeps its source unmarked. The ordinary read does not redeclare the external `value`.
 
 The harness must also inspect write identity in both cases, not merely allow these two numbers to arise from delayed copy-out.
 
-**Basis:** [chain of calls](../LMX_semantics.en.md#binding-chain); the [observations B19–B21](../LMX_semantics.en.md#binding-observations). `required` consumes the external dynamic name; it does not declare an own local.
+**Basis:** [chain of calls](../LMX_semantics.en.md#binding-chain); the [observations B19–B21](../LMX_semantics.en.md#binding-observations). The ordinary read consumes the external dynamic name; the separate `observed` local does not replace its binding.
 
 ### B-05 — Retarget a caller-local reference without exposing a pointer-to-pointer type
 
@@ -443,7 +443,7 @@ Checks:
 ```
 Expect **80**. The first call uses the candidate's default 8; the second explicitly supplies 0. The default 1 in the named signature description is not installed in the candidate. Reject `chosen(actualValue := 3)` as an unknown external label, while direct `Backend\read(actualValue := 3)` returns 3.
 
-Variant with `required: dynamic: int: actualValue` and no default: signature compatibility can still be positive, but `chosen()` is inadmissible even if the caller has a local `actualValue`. The call's missing required actual is decided before autofill. Supplying `publicValue := 3` passes the positional actual explicitly.
+Variant with `required: dynamic: int: actualValue`, with or without a default: signature compatibility can still be positive, but `chosen()` is inadmissible even if the caller has a local `actualValue`. The call's missing required actual is decided before autofill. Supplying `publicValue := 3` passes the positional actual explicitly.
 
 **Basis:** [the named signature and its data](../LMX_semantics.en.md#fn-signature); [public labels](../LMX_semantics.en.md#fn-public-labels); [declaration selection and `required`](../LMX_semantics.en.md#declaration-selection); [signature labels for passed declarations](../LMX_semantics.en.md#fn-public-labels).
 
@@ -661,9 +661,9 @@ In a nested-consumer harness, `f(import(@Library @Extra))` supplies its stream t
 
 **Basis:** [import of a model, a named signature and an implementation](../LMX_semantics.en.md#import-model-signature); the [observations I01–I09](../LMX_semantics.en.md#declaration-observations); [import](../LMX_semantics.en.md#import-receiver); [streams and expression grouping](../LMX_semantics.en.md#composition).
 
-### C-01 — A no-RHS local in an inline nested scope remains uninitialized
+### C-01 — A new local without any available source has the uninit type
 
-This follows from [autofill](../LMX_semantics.en.md#binding-autofill) and [declaration levels](../LMX_semantics.en.md#shadowing-levels) (see the [control example](../LMX_semantics.en.md#inline-declaration-control)). The unmarked inner declaration creates its own place and shadows the outer one; it does not consult caller fields. Even a receiving dynamic declaration would follow ordinary own-local rules, and lexical nesting alone would not create another caller invocation.
+This negative fixture has no available lexical or caller source named `missing`. It does not claim that an uninitialized source-graph declaration cancels an existing lexical frame binding. The positive counterpart is [ordinary frame-value binding](../examples/dynamic_binding/008_frame_value_binding.lm3).
 
 ```lmx
 Worker:
@@ -671,14 +671,12 @@ Worker:
     work:
         int: x 5
         if: x = 5
-            int: x
-            required: x
+            int: missing
+            int: seen missing
         return: x
 ```
-Invoke `Worker\work()` from a caller with no local `x`. **Expected:** the inner place is `uninit:int`, and the reached `required: x` refuses; there is no normal numeric result. Do not read an uninitialized integer to test this rule and do not silently substitute either 0 or the outer value 5. The outer place retains 5.
 
-**Positive control:** change only the inner declaration to `int: x 9`. The required check then succeeds and `Worker\work()` returns **5**, because leaving the inline block reveals the unchanged outer place. Inspect distinct place identities while the block is active. This derives the earlier bounded control example without adding lexical-area autofill, an entry initialization pass or publication of inner locals.
-
+**Expected:** ordinary int admission rejects the distinct `uninit:int` at `int: seen missing`; no integer payload is fabricated. **Positive control:** initialize only `missing` with 9; the call returns 5, and outer x is unchanged. `required` is not an initialization test and is unnecessary here.
 
 <a id="typing"></a>
 ## T. Typing, explicit structural requirements, and behavior
@@ -869,8 +867,10 @@ results are respectively **0, 1, 1, 0**. Explicitly supplied zero is initialized
 explicit nil is supplied and must not be replaced through omitted-input autofill.
 
 `Presence\require_value(value := 0)` returns **0**. Calling `require_value()`
-without any value source reaches `required: value` and refuses. The receiver is
-inside reached code, rather than a `required` modifier at signature selection.
+reaches `required: value` and refuses even if dynamic binding or retained DATA
+has already initialized value: this call supplied no explicit actual. The
+reached CODE check observes supply, not initialization. Explicit nil counts as
+supply for `required`; returning it as int has its separate ordinary admission.
 An uninitialized integer must not become an initialized zero merely because a
 machine representation happens to contain zero bits.
 
@@ -979,7 +979,6 @@ several_ops:
     int: depth
     @: right
     const: int: PRIORITY sys\priority("+")
-    required: left right
     return: int
     weighted:
         @: digits \right
@@ -2660,10 +2659,8 @@ UninitializedGraph:
         required: novalue
         return: novalue
     checkZero:
-        required: zero
         return: zero = 0 && zero != nil
     checkNull:
-        required: nullReference
         return: nullReference != nil
 ```
 The harness invokes the listed methods without supplying unrelated same-named caller locals. Keep the graph fresh for the main sequence; run rejection variants separately.
@@ -2678,7 +2675,7 @@ The harness invokes the listed methods without supplying unrelated same-named ca
 | Translate or interpret `storeGraph()` | Rejected by the translator and the interpreter: `node\novalue := 5` and `node\noReference := 0` write into the clean graph into records without a value place. The two source declarations stay their original zero-payload uninitialized records. |
 | Call `numberReady()`, `referenceReady()`, and `requireNumber()` afterward | `numberReady()` and `referenceReady()` return **0**, and `requireNumber()` refuses at the reached `required`. `zero` and `nullReference` remain their original initialized zeros. |
 
-On a fresh graph, `numberReady(novalue := 0)` returns **1**, while `numberReady(novalue := nil)` returns **0**; neither explicit actual initializes the source field. A fresh `requireNumber()` refuses at the reached CODE `required`; `requireNumber(novalue := 0)` succeeds and returns **0**, while explicit `nil` refuses. Likewise `referenceReady(noReference := 0)` returns **1** without initializing the source reference.
+On a fresh graph, `numberReady(novalue := 0)` returns **1**, while `numberReady(novalue := nil)` returns **0**; neither explicit actual initializes the source field. A fresh `requireNumber()` refuses at the reached CODE `required`; `requireNumber(novalue := 0)` succeeds and returns **0**, while explicit `nil` satisfies the explicit-supply check but is rejected when consumed as the int result. Likewise `referenceReady(noReference := 0)` returns **1** without initializing the source reference.
 
 Inspect the source record's code and value-payload extent through the existing representation fixture. `sizeof(value) = 0` is the payload-size oracle, not a claim that a type code occupies zero bytes or a proposed new spelling of a public `sizeof` receiver. A native frame's local value is tested through the local-place contract; it is not required to contain an arena record before its machine storage.
 
@@ -2867,7 +2864,7 @@ V05 instruments these distinct events rather than assigning one global count to 
 | DATA placement gives import/copy/merge DATA arguments | All three consume sources under their contract; expression grouping preserves each array boundary in every placement |
 | Copying or merging directly overwrites the receiving source graph | The receiver remains written; its result stream is consumed through namespace |
 | Separate streams overlay the destination using merge's model-slot rule | Only one merge's explicit sources participate in its overlay; normal DATA repetition governs separate streams |
-| Inline-local initialization left as an open choice or based on old answer R106 | C-01 follows unmarked receiving declarations and nested own-place rules: the new local is uninit, checked safely by required |
+| Inline-local initialization left as an open choice or based on old answer R106 | C-01 explicitly has no available source for missing: ordinary int admission rejects uninit; empty source records do not cancel active lexical bindings |
 | Nested/preallocated T storage under uninit, in-place retagging, or a stable raw address after graph initialization | Author clarification: code-only `uninit:T`, zero value payload; local writes stay local, explicit graph assignment replaces the fragment; G13 |
 | Old automatic-test scheduling question | Current separated phases, V05 and Q01 |
 | User operands require a private registry or an input-template result type | Ordinary method/header discovery; P23 copies the shared header and declares its concrete result once |

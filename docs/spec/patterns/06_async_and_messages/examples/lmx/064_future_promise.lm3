@@ -9,7 +9,7 @@ FutureMessage:
         replies\send(requestId; node\value)
     get:
         if: node\ready = 1
-            reply(requestId := requestId)
+            reply()
             return
         waiters\push(requestId)
     resolve:

@@ -12,12 +12,12 @@ Specify the size and alignment before allocating memory. Use the returned block 
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Embedded Artistry libc | [Help](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3) | Strings, memory and portable standard-library operations. |
-| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) | Memory, strings, containers, files and system services. |
-| TLSF | [Help](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lmx) | [Adapters](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3) | Fast memory allocation and release within supplied pools. |
-| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | Apache Portable Runtime provides pools, collections and operating-system abstractions. |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | Additional APR services: encoding, containers, XML and data access. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| Embedded Artistry libc | [Help](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lmx) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L5509) | Strings, memory and portable standard-library operations. |
+| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L5686) | Memory, strings, containers, files and system services. |
+| TLSF | [Help](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lmx) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L6875) | Fast memory allocation and release within supplied pools. |
+| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L4007) | Apache Portable Runtime provides pools, collections and operating-system abstractions. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L5274) | Additional APR services: encoding, containers, XML and data access. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L6560) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 ## Contents
 
@@ -42,9 +42,9 @@ Operations use an explicitly supplied memory range and size.
 
 SDL_GetNumAllocations takes no arguments and returns the number of outstanding SDL allocations.
 
-- [`os\memory\SDL_GetNumAllocations`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L41695) — Get the number of outstanding (unfreed) allocations.
-- [`os\memory\apr_mmap_delete`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7847) — Remove a mmap'ed.
-- [`os\memory\apr_shm_delete`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10286) — Delete named resource associated with a shared memory segment, preventing attachments to the resource.
+- [`os\memory\GetNumAllocations`](../../docs/core_catalog/bindings/os.lm2#L7212) — Get the number of outstanding (unfreed) allocations.
+- [`os\memory\mmap_delete`](../../docs/core_catalog/bindings/os.lm2#L7273) — Remove a mmap'ed.
+- [`os\memory\shm_delete`](../../docs/core_catalog/bindings/os.lm2#L7339) — Delete named resource associated with a shared memory segment, preventing attachments to the resource.
 
 ### Alignment and sizes
 
@@ -60,14 +60,14 @@ Size and alignment boundaries determine valid block placement.
 
 Tlsf_alloc_overhead and tlsf_pool_overhead take no arguments and return per-block and per-pool overhead in bytes.
 
-- [`os\memory\SDL_aligned_alloc`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57246) — Allocate memory aligned to a specific alignment.
-- [`os\memory\SDL_aligned_free`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57259) — Free memory allocated by SDL_aligned_alloc().
-- [`os\memory\apr_allocator_align`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5031) — Get the true size that would be allocated for the given size (including the header and alignment).
-- [`os\memory\gb_alloc_align`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2745)
-- [`os\memory\gb_alloc_copy_align`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2773)
-- [`os\memory\gb_pool_init_align`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4977)
-- [`os\memory\tlsf_alloc_overhead`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L142)
-- [`os\memory\tlsf_pool_overhead`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L160)
+- [`os\memory\aligned_alloc`](../../docs/core_catalog/bindings/os.lm2#L7215) — Allocate memory aligned to a specific alignment.
+- [`os\memory\aligned_free`](../../docs/core_catalog/bindings/os.lm2#L7216) — Free memory allocated by SDL_aligned_alloc().
+- [`os\memory\allocator_align`](../../docs/core_catalog/bindings/os.lm2#L7225) — Get the true size that would be allocated for the given size (including the header and alignment).
+- [`os\memory\alloc_align`](../../docs/core_catalog/bindings/os.lm2#L7218)
+- [`os\memory\alloc_copy_align`](../../docs/core_catalog/bindings/os.lm2#L7220)
+- [`os\memory\pool_init_align`](../../docs/core_catalog/bindings/os.lm2#L7307)
+- [`os\memory\tlsf_alloc_overhead`](../../docs/core_catalog/bindings/os.lm2#L7346)
+- [`os\memory\tlsf_pool_overhead`](../../docs/core_catalog/bindings/os.lm2#L7359)
 
 ### Allocation and resizing
 
@@ -83,23 +83,23 @@ Allocation specifies block size; resizing follows the supported content-preserva
 | `a`, `str`, `len` | Str is the input string. Alloc_str copies through NUL; alloc_str_len takes a byte length and writes NUL at result[len]. The bundled implementation reads len + 1 bytes from str, so that range must be accessible. |
 | `data`, `header`, `size` | The gb allocation header belongs to data. Allocation_header locates it before data; fill stores size in header and marks the padding up to data. These operations require gb’s matching allocation layout. |
 
-- [`os\memory\SDL_calloc`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57342) — Allocate a zero-initialized array.
-- [`os\memory\SDL_malloc`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57833)
-- [`os\memory\SDL_realloc`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L58046) — Change the size of allocated memory.
-- [`os\memory\apr_palloc`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8317) — Allocate a block of memory from a pool
-- [`os\memory\apr_palloc_debug`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8330) — Debug version of apr_palloc
-- [`os\memory\apr_pcalloc`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8374)
-- [`os\memory\apr_pcalloc_debug`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8387) — Debug version of apr_pcalloc
-- [`os\memory\apr_rmm_calloc`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6109) — Allocate memory from the block of relocatable memory and initialize it to zero.
-- [`os\memory\apr_rmm_malloc`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6175) — Allocate memory from the block of relocatable memory.
-- [`os\memory\apr_rmm_realloc`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6213) — Realloc memory from the block of relocatable memory.
-- [`os\memory\gb_alloc`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2732)
-- [`os\memory\gb_alloc_copy`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2759)
-- [`os\memory\gb_alloc_str`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2788)
-- [`os\memory\gb_alloc_str_len`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2801)
-- [`os\memory\gb_allocation_header`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2815)
-- [`os\memory\gb_allocation_header_fill`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2827)
-- [`os\memory\lmx_ea_calloc`](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3#L723)
+- [`os\memory\calloc`](../../docs/core_catalog/bindings/os.lm2#L7244) — Allocate a zero-initialized array.
+- [`os\memory\malloc`](../../docs/core_catalog/bindings/os.lm2#L7261)
+- [`os\memory\realloc`](../../docs/core_catalog/bindings/os.lm2#L7320) — Change the size of allocated memory.
+- [`os\memory\palloc`](../../docs/core_catalog/bindings/os.lm2#L7276) — Allocate a block of memory from a pool
+- [`os\memory\palloc_debug`](../../docs/core_catalog/bindings/os.lm2#L7277) — Debug version of apr_palloc
+- [`os\memory\pcalloc`](../../docs/core_catalog/bindings/os.lm2#L7278)
+- [`os\memory\pcalloc_debug`](../../docs/core_catalog/bindings/os.lm2#L7279) — Debug version of apr_pcalloc
+- [`os\memory\rmm_calloc`](../../docs/core_catalog/bindings/os.lm2#L7325) — Allocate memory from the block of relocatable memory and initialize it to zero.
+- [`os\memory\rmm_malloc`](../../docs/core_catalog/bindings/os.lm2#L7330) — Allocate memory from the block of relocatable memory.
+- [`os\memory\rmm_realloc`](../../docs/core_catalog/bindings/os.lm2#L7333) — Realloc memory from the block of relocatable memory.
+- [`os\memory\alloc`](../../docs/core_catalog/bindings/os.lm2#L7217)
+- [`os\memory\alloc_copy`](../../docs/core_catalog/bindings/os.lm2#L7219)
+- [`os\memory\alloc_str`](../../docs/core_catalog/bindings/os.lm2#L7221)
+- [`os\memory\alloc_str_len`](../../docs/core_catalog/bindings/os.lm2#L7222)
+- [`os\memory\allocation_header`](../../docs/core_catalog/bindings/os.lm2#L7223)
+- [`os\memory\allocation_header_fill`](../../docs/core_catalog/bindings/os.lm2#L7224)
+- [`os\memory\lmx_ea_calloc`](../../docs/core_catalog/bindings/os.lm2#L7253)
 
 ### Completion and release
 
@@ -113,12 +113,12 @@ Completion operations close an exchange or release resources owned by an object.
 | `arena` | Gb_arena_free releases arena storage through its backing allocator when present; externally supplied arena memory does not acquire that owner automatically. |
 | `fl`, `start`, `size` | Gb_free_list_init initializes free list fl over size bytes of external memory at start. |
 
-- [`os\memory\SDL_free`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57383)
-- [`os\memory\apr_rmm_free`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6146) — Free allocation returned by apr_rmm_malloc or apr_rmm_calloc.
-- [`os\memory\gb_arena_free`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2896)
-- [`os\memory\gb_free`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4104)
-- [`os\memory\gb_free_all`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4117)
-- [`os\memory\gb_free_list_init`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4159)
+- [`os\memory\sdl\free`](../../docs/core_catalog/bindings/os.lm2#L6867)
+- [`os\memory\rmm_free`](../../docs/core_catalog/bindings/os.lm2#L7328) — Free allocation returned by apr_rmm_malloc or apr_rmm_calloc.
+- [`os\memory\arena_free`](../../docs/core_catalog/bindings/os.lm2#L7239)
+- [`os\memory\free`](../../docs/core_catalog/bindings/os.lm2#L7245)
+- [`os\memory\free_all`](../../docs/core_catalog/bindings/os.lm2#L7246)
+- [`os\memory\free_list_init`](../../docs/core_catalog/bindings/os.lm2#L7249)
 
 ### Pools and block allocation
 
@@ -143,71 +143,71 @@ A pool gives memory a shared lifetime or allocates blocks from a supplied region
 
 APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no arguments. Clearing a pool may invoke its registered handlers.
 
-- [`os\memory\apr_allocator_alloc`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5044) — Allocate a block of mem from the allocator
-- [`os\memory\apr_allocator_create`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5057) — Create a new allocator
-- [`os\memory\apr_allocator_destroy`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5069)
-- [`os\memory\apr_allocator_free`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5081) — Free a list of blocks of mem, giving them back to the allocator.
-- [`os\memory\apr_allocator_max_free_set`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5094) — Set the current threshold at which the allocator should start giving blocks back to the system.
-- [`os\memory\apr_allocator_mutex_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5107) — Get the mutex currently set for the allocator
-- [`os\memory\apr_allocator_mutex_set`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5119) — Set a mutex for the allocator to use
-- [`os\memory\apr_allocator_owner_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5132) — Get the current owner of the allocator
-- [`os\memory\apr_allocator_owner_set`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5144)
-- [`os\memory\apr_pool_abort_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8948) — Get the abort function associated with the specified pool.
-- [`os\memory\apr_pool_abort_set`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8960) — Set the function to be called when an allocation failure occurs. @remark If the program wants APR to exit on a memory allocation error, then this function can be called to set the callback to use (for performing cleanup and then exiting).
-- [`os\memory\apr_pool_allocator_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8973) — Find the pool's allocator
-- [`os\memory\apr_pool_child_cleanup_set`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8985) — Replace the child cleanup function of a previously registered cleanup.
-- [`os\memory\apr_pool_cleanup_for_exec`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9000) — Run all registered child cleanups, in preparation for an exec() call in a forked child -- close files, etc., but *don't* flush I/O buffers, *don't* wait for subprocesses, and *don't* free any memory.
-- [`os\memory\apr_pool_cleanup_kill`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9011)
-- [`os\memory\apr_pool_cleanup_null`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9025) — An empty cleanup function.
-- [`os\memory\apr_pool_cleanup_register`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9037) — Register a function to be called when a pool is cleared or destroyed
-- [`os\memory\apr_pool_cleanup_run`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9052)
-- [`os\memory\apr_pool_clear`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9066) — Clear all memory in the pool and run all the cleanups.
-- [`os\memory\apr_pool_clear_debug`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9078) — Debug version of apr_pool_clear.
-- [`os\memory\apr_pool_create`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9091)
-- [`os\memory\apr_pool_create_core`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9104)
-- [`os\memory\apr_pool_create_core_ex`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9116)
-- [`os\memory\apr_pool_create_core_ex_debug`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9130)
-- [`os\memory\apr_pool_create_ex`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9145) — Create a new pool.
-- [`os\memory\apr_pool_create_ex_debug`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9160) — Debug version of apr_pool_create_ex.
-- [`os\memory\apr_pool_create_unmanaged`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9176)
-- [`os\memory\apr_pool_create_unmanaged_ex`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9188) — Create a new unmanaged pool.
-- [`os\memory\apr_pool_create_unmanaged_ex_debug`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9202) — Debug version of apr_pool_create_unmanaged_ex.
-- [`os\memory\apr_pool_destroy`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9217)
-- [`os\memory\apr_pool_destroy_debug`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9229) — Debug version of apr_pool_destroy.
-- [`os\memory\apr_pool_find`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9242) — Find a pool from something allocated in it.
-- [`os\memory\apr_pool_initialize`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9254) — Initialize the internal structures required to use pools.
-- [`os\memory\apr_pool_is_ancestor`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9265) — Determine if pool a is an ancestor of pool b.
-- [`os\memory\apr_pool_join`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9278) — Guarantee that a subpool has the same lifetime as the parent.
-- [`os\memory\apr_pool_lock`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9291)
-- [`os\memory\apr_pool_num_bytes`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9318) — Report the number of bytes currently in the pool
-- [`os\memory\apr_pool_parent_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9331) — Get the parent pool of the specified pool.
-- [`os\memory\apr_pool_pre_cleanup_register`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9343) — Register a function to be called when a pool is cleared or destroyed.
-- [`os\memory\apr_pool_tag`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9357) — Tag a pool (give it a name)
-- [`os\memory\apr_pool_terminate`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9370) — Release the internal structures required to use pools.
-- [`os\memory\apr_pool_userdata_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9381)
-- [`os\memory\apr_pool_userdata_set`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9395) — Set the data associated with the current pool
-- [`os\memory\apr_pool_userdata_setn`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9410) — Set the data associated with the current pool
-- [`os\memory\gb_arena_allocator`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2854)
-- [`os\memory\gb_arena_allocator_proc`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2866)
-- [`os\memory\gb_arena_init_from_allocator`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2908)
-- [`os\memory\gb_free_list_allocator`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4129)
-- [`os\memory\gb_free_list_allocator_proc`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4141)
-- [`os\memory\gb_free_list_init_from_allocator`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4173)
-- [`os\memory\gb_heap_allocator`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4187)
-- [`os\memory\gb_heap_allocator_proc`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4198)
-- [`os\memory\gb_pool_allocator`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4920)
-- [`os\memory\gb_pool_allocator_proc`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4932)
-- [`os\memory\gb_pool_free`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4950)
-- [`os\memory\gb_pool_init`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4962)
-- [`os\memory\tlsf_add_pool`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L174)
-- [`os\memory\tlsf_check_pool`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L212)
-- [`os\memory\tlsf_create_with_pool`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L236)
-- [`os\memory\tlsf_free`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L261)
-- [`os\memory\tlsf_get_pool`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L274)
-- [`os\memory\tlsf_malloc`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L286)
-- [`os\memory\tlsf_realloc`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L313)
-- [`os\memory\tlsf_remove_pool`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L327)
-- [`os\memory\tlsf_walk_pool`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L340)
+- [`os\memory\allocator_alloc`](../../docs/core_catalog/bindings/os.lm2#L7226) — Allocate a block of mem from the allocator
+- [`os\memory\allocator_create`](../../docs/core_catalog/bindings/os.lm2#L7227) — Create a new allocator
+- [`os\memory\allocator_destroy`](../../docs/core_catalog/bindings/os.lm2#L7228)
+- [`os\memory\allocator_free`](../../docs/core_catalog/bindings/os.lm2#L7229) — Free a list of blocks of mem, giving them back to the allocator.
+- [`os\memory\allocator_max_free_set`](../../docs/core_catalog/bindings/os.lm2#L7230) — Set the current threshold at which the allocator should start giving blocks back to the system.
+- [`os\memory\allocator_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L7231) — Get the mutex currently set for the allocator
+- [`os\memory\allocator_mutex_set`](../../docs/core_catalog/bindings/os.lm2#L7232) — Set a mutex for the allocator to use
+- [`os\memory\allocator_owner_get`](../../docs/core_catalog/bindings/os.lm2#L7233) — Get the current owner of the allocator
+- [`os\memory\allocator_owner_set`](../../docs/core_catalog/bindings/os.lm2#L7234)
+- [`os\memory\pool_abort_get`](../../docs/core_catalog/bindings/os.lm2#L7280) — Get the abort function associated with the specified pool.
+- [`os\memory\pool_abort_set`](../../docs/core_catalog/bindings/os.lm2#L7281) — Set the function to be called when an allocation failure occurs. @remark If the program wants APR to exit on a memory allocation error, then this function can be called to set the callback to use (for performing cleanup and then exiting).
+- [`os\memory\pool_allocator_get`](../../docs/core_catalog/bindings/os.lm2#L7283) — Find the pool's allocator
+- [`os\memory\pool_child_cleanup_set`](../../docs/core_catalog/bindings/os.lm2#L7285) — Replace the child cleanup function of a previously registered cleanup.
+- [`os\memory\pool_cleanup_for_exec`](../../docs/core_catalog/bindings/os.lm2#L7286) — Run all registered child cleanups, in preparation for an exec() call in a forked child -- close files, etc., but *don't* flush I/O buffers, *don't* wait for subprocesses, and *don't* free any memory.
+- [`os\memory\pool_cleanup_kill`](../../docs/core_catalog/bindings/os.lm2#L7287)
+- [`os\memory\pool_cleanup_null`](../../docs/core_catalog/bindings/os.lm2#L7288) — An empty cleanup function.
+- [`os\memory\pool_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L7289) — Register a function to be called when a pool is cleared or destroyed
+- [`os\memory\pool_cleanup_run`](../../docs/core_catalog/bindings/os.lm2#L7290)
+- [`os\memory\pool_clear`](../../docs/core_catalog/bindings/os.lm2#L7291) — Clear all memory in the pool and run all the cleanups.
+- [`os\memory\pool_clear_debug`](../../docs/core_catalog/bindings/os.lm2#L7292) — Debug version of apr_pool_clear.
+- [`os\memory\pool_create`](../../docs/core_catalog/bindings/os.lm2#L7293)
+- [`os\memory\pool_create_core`](../../docs/core_catalog/bindings/os.lm2#L7294)
+- [`os\memory\pool_create_core_ex`](../../docs/core_catalog/bindings/os.lm2#L7295)
+- [`os\memory\pool_create_core_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L7296)
+- [`os\memory\pool_create_ex`](../../docs/core_catalog/bindings/os.lm2#L7297) — Create a new pool.
+- [`os\memory\pool_create_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L7298) — Debug version of apr_pool_create_ex.
+- [`os\memory\pool_create_unmanaged`](../../docs/core_catalog/bindings/os.lm2#L7299)
+- [`os\memory\pool_create_unmanaged_ex`](../../docs/core_catalog/bindings/os.lm2#L7300) — Create a new unmanaged pool.
+- [`os\memory\pool_create_unmanaged_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L7301) — Debug version of apr_pool_create_unmanaged_ex.
+- [`os\memory\pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L7302)
+- [`os\memory\pool_destroy_debug`](../../docs/core_catalog/bindings/os.lm2#L7303) — Debug version of apr_pool_destroy.
+- [`os\memory\pool_find`](../../docs/core_catalog/bindings/os.lm2#L7304) — Find a pool from something allocated in it.
+- [`os\memory\pool_initialize`](../../docs/core_catalog/bindings/os.lm2#L7308) — Initialize the internal structures required to use pools.
+- [`os\memory\pool_is_ancestor`](../../docs/core_catalog/bindings/os.lm2#L7309) — Determine if pool a is an ancestor of pool b.
+- [`os\memory\pool_join`](../../docs/core_catalog/bindings/os.lm2#L7310) — Guarantee that a subpool has the same lifetime as the parent.
+- [`os\memory\pool_lock`](../../docs/core_catalog/bindings/os.lm2#L7311)
+- [`os\memory\pool_num_bytes`](../../docs/core_catalog/bindings/os.lm2#L7312) — Report the number of bytes currently in the pool
+- [`os\memory\pool_parent_get`](../../docs/core_catalog/bindings/os.lm2#L7313) — Get the parent pool of the specified pool.
+- [`os\memory\pool_pre_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L7314) — Register a function to be called when a pool is cleared or destroyed.
+- [`os\memory\pool_tag`](../../docs/core_catalog/bindings/os.lm2#L7315) — Tag a pool (give it a name)
+- [`os\memory\pool_terminate`](../../docs/core_catalog/bindings/os.lm2#L7316) — Release the internal structures required to use pools.
+- [`os\memory\pool_userdata_get`](../../docs/core_catalog/bindings/os.lm2#L7317)
+- [`os\memory\pool_userdata_set`](../../docs/core_catalog/bindings/os.lm2#L7318) — Set the data associated with the current pool
+- [`os\memory\pool_userdata_setn`](../../docs/core_catalog/bindings/os.lm2#L7319) — Set the data associated with the current pool
+- [`os\memory\arena_allocator`](../../docs/core_catalog/bindings/os.lm2#L7236)
+- [`os\memory\arena_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L7237)
+- [`os\memory\arena_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L7240)
+- [`os\memory\free_list_allocator`](../../docs/core_catalog/bindings/os.lm2#L7247)
+- [`os\memory\free_list_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L7248)
+- [`os\memory\free_list_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L7250)
+- [`os\memory\heap_allocator`](../../docs/core_catalog/bindings/os.lm2#L7251)
+- [`os\memory\heap_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L7252)
+- [`os\memory\pool_allocator`](../../docs/core_catalog/bindings/os.lm2#L7282)
+- [`os\memory\pool_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L7284)
+- [`os\memory\pool_free`](../../docs/core_catalog/bindings/os.lm2#L7305)
+- [`os\memory\pool_init`](../../docs/core_catalog/bindings/os.lm2#L7306)
+- [`os\memory\tlsf_add_pool`](../../docs/core_catalog/bindings/os.lm2#L7344)
+- [`os\memory\tlsf_check_pool`](../../docs/core_catalog/bindings/os.lm2#L7351)
+- [`os\memory\tlsf_create_with_pool`](../../docs/core_catalog/bindings/os.lm2#L7353)
+- [`os\memory\tlsf_free`](../../docs/core_catalog/bindings/os.lm2#L7355)
+- [`os\memory\tlsf_get_pool`](../../docs/core_catalog/bindings/os.lm2#L7356)
+- [`os\memory\tlsf_malloc`](../../docs/core_catalog/bindings/os.lm2#L7357)
+- [`os\memory\tlsf_realloc`](../../docs/core_catalog/bindings/os.lm2#L7360)
+- [`os\memory\tlsf_remove_pool`](../../docs/core_catalog/bindings/os.lm2#L7361)
+- [`os\memory\tlsf_walk_pool`](../../docs/core_catalog/bindings/os.lm2#L7363)
 
 <a id="purpose-mapping"></a>
 ## Memory mapping and protection
@@ -222,21 +222,21 @@ Mapping associates a memory region with a resource; protection defines permitted
 
 Tlsf_block_size_min/max takes no arguments and returns internal block-size limits.
 
-- [`os\memory\apr_mmap_create`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7830) — Create a new mmap'ed file out of an existing APR file.
-- [`os\memory\apr_mmap_dup`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7859) — Duplicate the specified MMAP.
-- [`os\memory\apr_mmap_offset`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7873) — Move the pointer into the mmap'ed file to the specified offset.
-- [`os\memory\apr_shm_attach`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10214) — Attach to a shared memory segment that was created by another process.
-- [`os\memory\apr_shm_attach_ex`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10228) — Attach to a shared memory segment that was created by another process, with platform-specific processing.
-- [`os\memory\apr_shm_baseaddr_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10243) — Retrieve the base address of the shared memory segment.
-- [`os\memory\apr_shm_create`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10255) — Create and make accessible a shared memory segment with default properties.
-- [`os\memory\apr_shm_create_ex`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10270) — Create and make accessible a shared memory segment with platform- specific processing.
-- [`os\memory\apr_shm_destroy`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10298) — Destroy a shared memory segment and associated memory.
-- [`os\memory\apr_shm_detach`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10310) — Detach from a shared memory segment without destroying it.
-- [`os\memory\apr_shm_remove`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10322) — Remove named resource associated with a shared memory segment, preventing attachments to the resource, but not destroying it.
-- [`os\memory\apr_shm_size_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10335) — Retrieve the length of a shared memory segment in bytes.
-- [`os\memory\tlsf_block_size`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L188)
-- [`os\memory\tlsf_block_size_max`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L148)
-- [`os\memory\tlsf_block_size_min`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L154)
+- [`os\memory\mmap_create`](../../docs/core_catalog/bindings/os.lm2#L7272) — Create a new mmap'ed file out of an existing APR file.
+- [`os\memory\mmap_dup`](../../docs/core_catalog/bindings/os.lm2#L7274) — Duplicate the specified MMAP.
+- [`os\memory\mmap_offset`](../../docs/core_catalog/bindings/os.lm2#L7275) — Move the pointer into the mmap'ed file to the specified offset.
+- [`os\memory\shm_attach`](../../docs/core_catalog/bindings/os.lm2#L7334) — Attach to a shared memory segment that was created by another process.
+- [`os\memory\shm_attach_ex`](../../docs/core_catalog/bindings/os.lm2#L7335) — Attach to a shared memory segment that was created by another process, with platform-specific processing.
+- [`os\memory\shm_baseaddr_get`](../../docs/core_catalog/bindings/os.lm2#L7336) — Retrieve the base address of the shared memory segment.
+- [`os\memory\shm_create`](../../docs/core_catalog/bindings/os.lm2#L7337) — Create and make accessible a shared memory segment with default properties.
+- [`os\memory\shm_create_ex`](../../docs/core_catalog/bindings/os.lm2#L7338) — Create and make accessible a shared memory segment with platform- specific processing.
+- [`os\memory\shm_destroy`](../../docs/core_catalog/bindings/os.lm2#L7340) — Destroy a shared memory segment and associated memory.
+- [`os\memory\shm_detach`](../../docs/core_catalog/bindings/os.lm2#L7341) — Detach from a shared memory segment without destroying it.
+- [`os\memory\shm_remove`](../../docs/core_catalog/bindings/os.lm2#L7342) — Remove named resource associated with a shared memory segment, preventing attachments to the resource, but not destroying it.
+- [`os\memory\shm_size_get`](../../docs/core_catalog/bindings/os.lm2#L7343) — Retrieve the length of a shared memory segment in bytes.
+- [`os\memory\tlsf_block_size`](../../docs/core_catalog/bindings/os.lm2#L7347)
+- [`os\memory\tlsf_block_size_max`](../../docs/core_catalog/bindings/os.lm2#L7348)
+- [`os\memory\tlsf_block_size_min`](../../docs/core_catalog/bindings/os.lm2#L7349)
 
 <a id="purpose-bytes"></a>
 ## Byte copying and comparison
@@ -252,22 +252,22 @@ Operations use specified regions with explicitly supplied lengths.
 | `i`, `j`, `size` | Two writable size-byte ranges whose contents gb_memswap exchanges. |
 | `rmm`, `entity` | The RMM manager and address entity of one of its allocations; offset_get converts the address to an apr_rmm_off_t offset. |
 
-- [`os\memory\SDL_SetMemoryFunctions`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L54793) — Replace SDL's memory allocation functions with a custom set.
-- [`os\memory\SDL_memcmp`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57845) — Compare two buffers of memory.
-- [`os\memory\SDL_memcpy`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57859)
-- [`os\memory\SDL_memmove`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57873) — Copy memory ranges that might overlap.
-- [`os\memory\SDL_memset`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57887) — Initialize all bytes of buffer of memory to a specific value.
-- [`os\memory\SDL_memset4`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57901) — Initialize all 32-bit words of buffer of memory to a specific value.
-- [`os\memory\apr_rmm_offset_get`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6188) — Compute the offset of a relocatable allocation of memory
-- [`os\memory\gb_memcompare`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4332)
-- [`os\memory\gb_memcopy`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4346)
-- [`os\memory\gb_memmove`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4360)
-- [`os\memory\gb_memset`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4388)
-- [`os\memory\gb_memswap`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4402)
-- [`os\memory\lmx_ea_memcmp`](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3#L1037)
-- [`os\memory\lmx_ea_memcpy`](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3#L1051)
-- [`os\memory\lmx_ea_memmove`](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3#L1080)
-- [`os\memory\lmx_ea_memset`](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3#L1108)
+- [`os\memory\SetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L7214) — Replace SDL's memory allocation functions with a custom set.
+- [`os\memory\memcmp`](../../docs/core_catalog/bindings/os.lm2#L7263) — Compare two buffers of memory.
+- [`os\memory\memcpy`](../../docs/core_catalog/bindings/os.lm2#L7266)
+- [`os\memory\sdl\memmove`](../../docs/core_catalog/bindings/os.lm2#L6871) — Copy memory ranges that might overlap.
+- [`os\memory\sdl\memset`](../../docs/core_catalog/bindings/os.lm2#L6872) — Initialize all bytes of buffer of memory to a specific value.
+- [`os\memory\memset4`](../../docs/core_catalog/bindings/os.lm2#L7270) — Initialize all 32-bit words of buffer of memory to a specific value.
+- [`os\memory\rmm_offset_get`](../../docs/core_catalog/bindings/os.lm2#L7331) — Compute the offset of a relocatable allocation of memory
+- [`os\memory\memcompare`](../../docs/core_catalog/bindings/os.lm2#L7264)
+- [`os\memory\memcopy`](../../docs/core_catalog/bindings/os.lm2#L7265)
+- [`os\memory\memmove`](../../docs/core_catalog/bindings/os.lm2#L7267)
+- [`os\memory\memset`](../../docs/core_catalog/bindings/os.lm2#L7269)
+- [`os\memory\memswap`](../../docs/core_catalog/bindings/os.lm2#L7271)
+- [`os\memory\lmx_ea_memcmp`](../../docs/core_catalog/bindings/os.lm2#L7255)
+- [`os\memory\lmx_ea_memcpy`](../../docs/core_catalog/bindings/os.lm2#L7256)
+- [`os\memory\lmx_ea_memmove`](../../docs/core_catalog/bindings/os.lm2#L7258)
+- [`os\memory\lmx_ea_memset`](../../docs/core_catalog/bindings/os.lm2#L7260)
 
 <a id="purpose-status"></a>
 ## Memory sizes and diagnostics
@@ -288,21 +288,21 @@ Operations use an explicitly supplied memory range and size.
 | `hay`, `hay_n`, `needle`, `needle_n` | Search for needle_n bytes from needle within hay of hay_n bytes; both ranges may contain NUL. |
 | `data`, `size` | Gb_virtual_memory constructs a descriptor for an existing data/size range. It does not itself allocate or map memory. |
 
-- [`os\memory\SDL_GetMemoryFunctions`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L48683)
-- [`os\memory\SDL_GetOriginalMemoryFunctions`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L48868) — Get the original set of SDL memory functions.
-- [`os\memory\apr_rmm_addr_get`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6081) — Retrieve the physical address of a relocatable allocation of memory
-- [`os\memory\apr_rmm_attach`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6094) — Attach to a relocatable memory block already managed by the apr_rmm API.
-- [`os\memory\apr_rmm_detach`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6134) — Detach from the managed block of memory.
-- [`os\memory\apr_rmm_init`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6159) — Initialize a relocatable memory block to be managed by the apr_rmm API.
-- [`os\memory\gb_arena_check`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2884)
-- [`os\memory\gb_arena_init_from_memory`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2922)
-- [`os\memory\gb_arena_init_sub`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2936)
-- [`os\memory\gb_memchr`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4318)
-- [`os\memory\gb_memrchr`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4374)
-- [`os\memory\gb_virtual_memory`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L6381)
-- [`os\memory\lmx_ea_memchr`](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3#L1023)
-- [`os\memory\lmx_ea_memmem`](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3#L1065)
-- [`os\memory\lmx_ea_memrchr`](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3#L1094)
+- [`os\memory\GetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L7211)
+- [`os\memory\GetOriginalMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L7213) — Get the original set of SDL memory functions.
+- [`os\memory\rmm_addr_get`](../../docs/core_catalog/bindings/os.lm2#L7323) — Retrieve the physical address of a relocatable allocation of memory
+- [`os\memory\rmm_attach`](../../docs/core_catalog/bindings/os.lm2#L7324) — Attach to a relocatable memory block already managed by the apr_rmm API.
+- [`os\memory\rmm_detach`](../../docs/core_catalog/bindings/os.lm2#L7327) — Detach from the managed block of memory.
+- [`os\memory\rmm_init`](../../docs/core_catalog/bindings/os.lm2#L7329) — Initialize a relocatable memory block to be managed by the apr_rmm API.
+- [`os\memory\arena_check`](../../docs/core_catalog/bindings/os.lm2#L7238)
+- [`os\memory\arena_init_from_memory`](../../docs/core_catalog/bindings/os.lm2#L7241)
+- [`os\memory\arena_init_sub`](../../docs/core_catalog/bindings/os.lm2#L7242)
+- [`os\memory\memchr`](../../docs/core_catalog/bindings/os.lm2#L7262)
+- [`os\memory\memrchr`](../../docs/core_catalog/bindings/os.lm2#L7268)
+- [`os\memory\virtual_memory`](../../docs/core_catalog/bindings/os.lm2#L7364)
+- [`os\memory\lmx_ea_memchr`](../../docs/core_catalog/bindings/os.lm2#L7254)
+- [`os\memory\lmx_ea_memmem`](../../docs/core_catalog/bindings/os.lm2#L7257)
+- [`os\memory\lmx_ea_memrchr`](../../docs/core_catalog/bindings/os.lm2#L7259)
 
 ### Completion and release
 
@@ -312,7 +312,7 @@ Completion operations close an exchange or release resources owned by an object.
 | --- | --- |
 | `rmm` | The APR RMM manager whose relocatable-region management structures are destroyed; the external buffer remains its owner’s responsibility. |
 
-- [`os\memory\apr_rmm_destroy`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6122) — Destroy a managed memory block.
+- [`os\memory\rmm_destroy`](../../docs/core_catalog/bindings/os.lm2#L7326) — Destroy a managed memory block.
 
 ### Alignment and sizes
 
@@ -328,15 +328,15 @@ Size and alignment boundaries determine valid block placement.
 
 Tlsf_align_size and tlsf_size take no arguments and return TLSF’s base alignment and control-structure byte size.
 
-- [`os\memory\apr_rmm_overhead_get`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6201) — Compute the required overallocation of memory needed to fit n allocs
-- [`os\memory\gb_arena_alignment_of`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2841)
-- [`os\memory\gb_arena_size_remaining`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2950)
-- [`os\memory\gb_resize`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L5214)
-- [`os\memory\gb_resize_align`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L5229)
-- [`os\memory\gb_virtual_memory_page_size`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L6394)
-- [`os\memory\tlsf_align_size`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L136)
-- [`os\memory\tlsf_memalign`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L299)
-- [`os\memory\tlsf_size`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L166)
+- [`os\memory\rmm_overhead_get`](../../docs/core_catalog/bindings/os.lm2#L7332) — Compute the required overallocation of memory needed to fit n allocs
+- [`os\memory\arena_alignment_of`](../../docs/core_catalog/bindings/os.lm2#L7235)
+- [`os\memory\arena_size_remaining`](../../docs/core_catalog/bindings/os.lm2#L7243)
+- [`os\memory\resize`](../../docs/core_catalog/bindings/os.lm2#L7321)
+- [`os\memory\resize_align`](../../docs/core_catalog/bindings/os.lm2#L7322)
+- [`os\memory\virtual_memory_page_size`](../../docs/core_catalog/bindings/os.lm2#L7365)
+- [`os\memory\tlsf_align_size`](../../docs/core_catalog/bindings/os.lm2#L7345)
+- [`os\memory\tlsf_memalign`](../../docs/core_catalog/bindings/os.lm2#L7358)
+- [`os\memory\tlsf_size`](../../docs/core_catalog/bindings/os.lm2#L7362)
 
 <a id="example-capi_3fc7eeb5bb58776d"></a>
 #### Example: `os\memory\tlsf_align_size`
@@ -354,7 +354,7 @@ Examples:
     usage:
         return: size_t
         run:
-            return: C99Direct_capi_3fc7eeb5bb58776d\invoke()
+            return: os\memory\tlsf_align_size()
 ```
 
 Conditions of this example:
@@ -363,7 +363,7 @@ Conditions of this example:
 
 The example check expects: `8`.
 
-[LMX example](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lmx#L40) · [LMX test](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lmx#L53)
+[LMX example](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lmx#L42) · [LMX test](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lmx#L55)
 
 
 ### Pools and block allocation
@@ -375,8 +375,8 @@ A pool gives memory a shared lifetime or allocates blocks from a supplied region
 | `mem` | External memory for the TLSF control structure: at least tlsf_size() bytes aligned to tlsf_align_size(). Tlsf_create initializes it in place; add allocation pools separately. |
 | `tlsf` | An initialized TLSF manager. Check returns 0 when consistent. The bundled destroy implementation does not free external memory; its owner must finish using the pools and release that storage. |
 
-- [`os\memory\tlsf_check`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L200)
-- [`os\memory\tlsf_create`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L224)
-- [`os\memory\tlsf_destroy`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L249)
+- [`os\memory\tlsf_check`](../../docs/core_catalog/bindings/os.lm2#L7350)
+- [`os\memory\tlsf_create`](../../docs/core_catalog/bindings/os.lm2#L7352)
+- [`os\memory\tlsf_destroy`](../../docs/core_catalog/bindings/os.lm2#L7354)
 
 [All operator groups](../operators.en.md)

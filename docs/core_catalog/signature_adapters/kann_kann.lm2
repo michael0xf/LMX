@@ -1,0 +1,19 @@
+# Typed LMX callback adapters; identical complete DATA is shared.
+# Native registration requires the admitted provider; this is not a C trampoline.
+
+C99CallbackAdapters_kann_kann:
+    Callbacks:
+        kad_op_f:
+            @C99Signatures_kann_kann\Callbacks\kad_op_f: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_kann_kann\Callbacks\kad_op_f; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_kann_kann\capi_ca156bec4e8e96ea; sourceId := "capi_ca156bec4e8e96ea"; context := context; owner := owner; lifetime := lifetime)
+
+C99CallbackBuilderSignatures_kann_kann:
+    Callbacks:
+        kad_op_f :: C99CallbackAdapters_kann_kann\Callbacks\kad_op_f

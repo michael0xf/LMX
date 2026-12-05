@@ -1,7 +1,6 @@
 FxPipe:
     @: value
     @: stages
-    required: value stages
     return: @
     pipe:
         throws: copy(@FxThrows\call) FxArity ReceiverIndex

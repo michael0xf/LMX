@@ -1,0 +1,67 @@
+{
+  "edition": "2026-12-05",
+  "status": "PAIRED_CLIENTS_READY",
+  "core_operations_used": [
+    "all",
+    "any",
+    "append",
+    "bind",
+    "compress",
+    "concat",
+    "filter",
+    "foldl",
+    "groupBy",
+    "index",
+    "last",
+    "map",
+    "partial",
+    "range",
+    "record",
+    "reverse",
+    "scanl",
+    "slice",
+    "sort",
+    "splice",
+    "sum",
+    "transpose",
+    "unique",
+    "zipWith"
+  ],
+  "statistics": {
+    "client": {
+      "LMX": {
+        "characters_with_whitespace": 7550,
+        "characters_without_whitespace": 5266,
+        "nonblank_lines": 306,
+        "utf8_bytes": 7550
+      },
+      "Julia": {
+        "characters_with_whitespace": 3453,
+        "characters_without_whitespace": 2752,
+        "nonblank_lines": 116,
+        "utf8_bytes": 3454
+      }
+    },
+    "implementation": {
+      "LMX": {
+        "characters_with_whitespace": 21949,
+        "characters_without_whitespace": 13521,
+        "nonblank_lines": 679,
+        "utf8_bytes": 21949
+      },
+      "Julia": {
+        "characters_with_whitespace": 11305,
+        "characters_without_whitespace": 8131,
+        "nonblank_lines": 375,
+        "utf8_bytes": 11305
+      }
+    }
+  },
+  "style_totals": {
+    "procedural": 10184,
+    "functional": 5266,
+    "foreign": 2752
+  },
+  "notes_ru": "Обе полные LMX-формы опубликованы отдельно; старое lmx является functional-зеркалом. Исключений из полного счёта Throws нет.",
+  "runtime_execution": "NOT_RUN"
+}

@@ -19,7 +19,6 @@ FxMaybe:
 
 FxSome:
     @: value
-    required: value
     return: @FxMaybe
     some:
         @: result (int: present 0; @: value 0)
@@ -35,7 +34,6 @@ FxNone:
 FxBind:
     @FxMaybe: input
     @: next
-    required: input next
     return: @FxMaybe
     bind:
         throws: copy(@FxThrows\call)
@@ -98,7 +96,7 @@ A standalone, complete implementation of the API declared below for comparison w
 
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX — shared implementation | 421 | 28 |
+| LMX — shared implementation | 389 | 26 |
 | Haskell | 271 | 10 |
 | Scala | <span style="color:#176233"><u>265</u></span> | 12 |
 

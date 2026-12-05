@@ -4,8 +4,8 @@ C99Help_systems_libvterm:
     int: formatVersion 1
     []char: language "en"
     []char: component "systems:libvterm"
-    []char: revision "2026-11-30"
-    []char: adapterFile "systems_libvterm.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "ui.lm2"
     []char: catalogFile "../catalog/systems_libvterm.lmx"
     []char: plansFile "../adapter_plans/systems_libvterm.lmx"
     []char: signaturesFile "../signatures/components/systems_libvterm.lmx"
@@ -29,7 +29,7 @@ C99Help_systems_libvterm:
             []char: operation "Передача трёх ASCII-байтов ABC новому виртуальному терминалу 2 × 4 и проверка обработки всех трёх байтов."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: request "Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture."
         []char: bridge "BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer."
         []char: condition00 "Any installed parser/state callbacks complete synchronously and consume their supplied text; this fixture can use the library's normal state layer."
@@ -39,6 +39,8 @@ C99Help_systems_libvterm:
     ---
     Fixture:
         []char: entry "capi_1c04d5e5b12cc7e6"
+        []char: adapter "ui\\terminal\\vterm_input_write"
+        []char: call "ui\\terminal\\libvterm\\prepared\\vterm_input_write"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         argument00:
             []char: name "arg_vt"
@@ -58,12 +60,11 @@ C99Help_systems_libvterm:
     Examples:
         usage:
             @BridgeData\CallRequest: request
-            required: request
             return: @BridgeData\CallResult
             run:
                 throws: BridgeLowerError
                 @BridgeData\CallRequest: activeRequest request
-                return: C99Calls_systems_libvterm\capi_1c04d5e5b12cc7e6(request := activeRequest)
+                return: ui\terminal\libvterm\prepared\vterm_input_write(request := activeRequest)
     ---
     Tests:
         []char: file "systems_libvterm.help.lmx"
@@ -86,7 +87,6 @@ C99Help_systems_libvterm:
             @BridgeData\CallRequest: request
             @C99Help_systems_libvterm\Contracts\ObserveCursorRow: observeCursorRow
             @C99Help_systems_libvterm\Contracts\ObserveCursorCol: observeCursorCol
-            required: request observeCursorRow observeCursorCol
             return: int
             check:
                 throws: BridgeLowerError copy(@observeCursorRow\throws) copy(@observeCursorCol\throws)

@@ -12,12 +12,12 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| Embedded Artistry libc | [Справка](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3) | Строки, память и переносимые операции стандартной библиотеки. |
-| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) | Память, строки, контейнеры, файлы и системные службы. |
-| TLSF | [Справка](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3) | Быстрое выделение и освобождение памяти в заранее заданных пулах. |
-| Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| Embedded Artistry libc | [Справка](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L5509) | Строки, память и переносимые операции стандартной библиотеки. |
+| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L5686) | Память, строки, контейнеры, файлы и системные службы. |
+| TLSF | [Справка](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L6875) | Быстрое выделение и освобождение памяти в заранее заданных пулах. |
+| Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L4007) | Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L5274) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L6560) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 ## Содержание
 
@@ -42,9 +42,9 @@
 
 SDL_GetNumAllocations вызывается без аргументов и возвращает число ещё не освобождённых выделений SDL.
 
-- [`os\memory\SDL_GetNumAllocations`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L41695) — Получить число выделений памяти, которая ещё не освобождена.
-- [`os\memory\apr_mmap_delete`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7847) — Удалить отображение файла в память через `mmap`.
-- [`os\memory\apr_shm_delete`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10286) — Удалить именованный ресурс сегмента общей памяти, запретив новые подключения к нему.
+- [`os\memory\GetNumAllocations`](../../docs/core_catalog/bindings/os.lm2#L7212) — Получить число выделений памяти, которая ещё не освобождена.
+- [`os\memory\mmap_delete`](../../docs/core_catalog/bindings/os.lm2#L7273) — Удалить отображение файла в память через `mmap`.
+- [`os\memory\shm_delete`](../../docs/core_catalog/bindings/os.lm2#L7339) — Удалить именованный ресурс сегмента общей памяти, запретив новые подключения к нему.
 
 ### Выравнивание и размеры
 
@@ -60,14 +60,14 @@ SDL_GetNumAllocations вызывается без аргументов и воз
 
 Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвращают служебные расходы в байтах на блок и на пул соответственно.
 
-- [`os\memory\SDL_aligned_alloc`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57246) — Выделить память с указанным выравниванием.
-- [`os\memory\SDL_aligned_free`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57259) — Освободить память, выделенную через `SDL_aligned_alloc()`.
-- [`os\memory\apr_allocator_align`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5031) — Получить фактически выделяемый объём памяти для заданного размера с учётом заголовка и выравнивания.
-- [`os\memory\gb_alloc_align`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2745)
-- [`os\memory\gb_alloc_copy_align`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2773)
-- [`os\memory\gb_pool_init_align`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4977)
-- [`os\memory\tlsf_alloc_overhead`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L142)
-- [`os\memory\tlsf_pool_overhead`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L160)
+- [`os\memory\aligned_alloc`](../../docs/core_catalog/bindings/os.lm2#L7215) — Выделить память с указанным выравниванием.
+- [`os\memory\aligned_free`](../../docs/core_catalog/bindings/os.lm2#L7216) — Освободить память, выделенную через `SDL_aligned_alloc()`.
+- [`os\memory\allocator_align`](../../docs/core_catalog/bindings/os.lm2#L7225) — Получить фактически выделяемый объём памяти для заданного размера с учётом заголовка и выравнивания.
+- [`os\memory\alloc_align`](../../docs/core_catalog/bindings/os.lm2#L7218)
+- [`os\memory\alloc_copy_align`](../../docs/core_catalog/bindings/os.lm2#L7220)
+- [`os\memory\pool_init_align`](../../docs/core_catalog/bindings/os.lm2#L7307)
+- [`os\memory\tlsf_alloc_overhead`](../../docs/core_catalog/bindings/os.lm2#L7346)
+- [`os\memory\tlsf_pool_overhead`](../../docs/core_catalog/bindings/os.lm2#L7359)
 
 ### Выделение и изменение размера
 
@@ -83,23 +83,23 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 | `a`, `str`, `len` | Str — входная строка. Alloc_str копирует её до NUL; alloc_str_len задаёт длину len в байтах и записывает NUL в result[len]. Поставляемая реализация читает из str len + 1 байт: этот диапазон должен быть доступен. |
 | `data`, `header`, `size` | Служебный заголовок gb относится к участку data. Allocation_header находит его перед data; fill записывает size в header и заполняет маркерами промежуток до data. Эти операции предназначены для блоков соответствующего формата gb. |
 
-- [`os\memory\SDL_calloc`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57342) — Выделить массив, заполненный нулями.
-- [`os\memory\SDL_malloc`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57833)
-- [`os\memory\SDL_realloc`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L58046) — Изменить размер выделенной памяти.
-- [`os\memory\apr_palloc`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8317) — Выделить блок памяти из пула.
-- [`os\memory\apr_palloc_debug`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8330) — Выделить память через отладочный вариант `apr_palloc`.
-- [`os\memory\apr_pcalloc`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8374)
-- [`os\memory\apr_pcalloc_debug`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8387) — Выделить обнулённую память через отладочный вариант `apr_pcalloc`.
-- [`os\memory\apr_rmm_calloc`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6109) — Выделить память из перемещаемого блока и заполнить нулями.
-- [`os\memory\apr_rmm_malloc`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6175) — Выделить память из перемещаемого блока.
-- [`os\memory\apr_rmm_realloc`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6213) — Изменить размер выделения в перемещаемом блоке памяти.
-- [`os\memory\gb_alloc`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2732)
-- [`os\memory\gb_alloc_copy`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2759)
-- [`os\memory\gb_alloc_str`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2788)
-- [`os\memory\gb_alloc_str_len`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2801)
-- [`os\memory\gb_allocation_header`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2815)
-- [`os\memory\gb_allocation_header_fill`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2827)
-- [`os\memory\lmx_ea_calloc`](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3#L723)
+- [`os\memory\calloc`](../../docs/core_catalog/bindings/os.lm2#L7244) — Выделить массив, заполненный нулями.
+- [`os\memory\malloc`](../../docs/core_catalog/bindings/os.lm2#L7261)
+- [`os\memory\realloc`](../../docs/core_catalog/bindings/os.lm2#L7320) — Изменить размер выделенной памяти.
+- [`os\memory\palloc`](../../docs/core_catalog/bindings/os.lm2#L7276) — Выделить блок памяти из пула.
+- [`os\memory\palloc_debug`](../../docs/core_catalog/bindings/os.lm2#L7277) — Выделить память через отладочный вариант `apr_palloc`.
+- [`os\memory\pcalloc`](../../docs/core_catalog/bindings/os.lm2#L7278)
+- [`os\memory\pcalloc_debug`](../../docs/core_catalog/bindings/os.lm2#L7279) — Выделить обнулённую память через отладочный вариант `apr_pcalloc`.
+- [`os\memory\rmm_calloc`](../../docs/core_catalog/bindings/os.lm2#L7325) — Выделить память из перемещаемого блока и заполнить нулями.
+- [`os\memory\rmm_malloc`](../../docs/core_catalog/bindings/os.lm2#L7330) — Выделить память из перемещаемого блока.
+- [`os\memory\rmm_realloc`](../../docs/core_catalog/bindings/os.lm2#L7333) — Изменить размер выделения в перемещаемом блоке памяти.
+- [`os\memory\alloc`](../../docs/core_catalog/bindings/os.lm2#L7217)
+- [`os\memory\alloc_copy`](../../docs/core_catalog/bindings/os.lm2#L7219)
+- [`os\memory\alloc_str`](../../docs/core_catalog/bindings/os.lm2#L7221)
+- [`os\memory\alloc_str_len`](../../docs/core_catalog/bindings/os.lm2#L7222)
+- [`os\memory\allocation_header`](../../docs/core_catalog/bindings/os.lm2#L7223)
+- [`os\memory\allocation_header_fill`](../../docs/core_catalog/bindings/os.lm2#L7224)
+- [`os\memory\lmx_ea_calloc`](../../docs/core_catalog/bindings/os.lm2#L7253)
 
 ### Завершение и освобождение
 
@@ -113,12 +113,12 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 | `arena` | Gb_arena_free освобождает память арены через сохранённое backing-средство, если оно задано; внешняя память арены не получает такого владельца автоматически. |
 | `fl`, `start`, `size` | Gb_free_list_init инициализирует свободный список fl на внешней памяти start длиной size байтов. |
 
-- [`os\memory\SDL_free`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57383)
-- [`os\memory\apr_rmm_free`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6146) — Освободить память, выделенную через `apr_rmm_malloc` или `apr_rmm_calloc`.
-- [`os\memory\gb_arena_free`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2896)
-- [`os\memory\gb_free`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4104)
-- [`os\memory\gb_free_all`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4117)
-- [`os\memory\gb_free_list_init`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4159)
+- [`os\memory\sdl\free`](../../docs/core_catalog/bindings/os.lm2#L6867)
+- [`os\memory\rmm_free`](../../docs/core_catalog/bindings/os.lm2#L7328) — Освободить память, выделенную через `apr_rmm_malloc` или `apr_rmm_calloc`.
+- [`os\memory\arena_free`](../../docs/core_catalog/bindings/os.lm2#L7239)
+- [`os\memory\free`](../../docs/core_catalog/bindings/os.lm2#L7245)
+- [`os\memory\free_all`](../../docs/core_catalog/bindings/os.lm2#L7246)
+- [`os\memory\free_list_init`](../../docs/core_catalog/bindings/os.lm2#L7249)
 
 ### Пулы и распределение блоков
 
@@ -143,71 +143,71 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
 Методы initialize/terminate/cleanup_for_exec APR и gb_heap_allocator вызываются без аргументов. Очистка пула может вызывать зарегистрированные обработчики.
 
-- [`os\memory\apr_allocator_alloc`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5044) — Выделить блок памяти через аллокатор.
-- [`os\memory\apr_allocator_create`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5057) — Создать новый аллокатор.
-- [`os\memory\apr_allocator_destroy`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5069)
-- [`os\memory\apr_allocator_free`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5081) — Освободить список блоков памяти, вернув их аллокатору.
-- [`os\memory\apr_allocator_max_free_set`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5094) — Задать порог, при достижении которого аллокатор начинает возвращать блоки системе.
-- [`os\memory\apr_allocator_mutex_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5107) — Получить mutex, установленный для аллокатора.
-- [`os\memory\apr_allocator_mutex_set`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5119) — Задать mutex для аллокатора.
-- [`os\memory\apr_allocator_owner_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5132) — Получить текущего владельца аллокатора.
-- [`os\memory\apr_allocator_owner_set`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5144)
-- [`os\memory\apr_pool_abort_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8948) — Получить функцию аварийного завершения, связанную с указанным пулом.
-- [`os\memory\apr_pool_abort_set`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8960) — Задать callback ошибки выделения памяти; он может выполнить очистку и завершить программу.
-- [`os\memory\apr_pool_allocator_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8973) — Найти аллокатор пула.
-- [`os\memory\apr_pool_child_cleanup_set`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L8985) — Заменить функцию очистки дочернего процесса в ранее зарегистрированной очистке.
-- [`os\memory\apr_pool_cleanup_for_exec`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9000) — Выполнить зарегистрированные функции очистки в дочернем процессе после `fork` перед `exec()`: закрыть файлы и другие ресурсы, не сбрасывая буферы ввода-вывода, не ожидая подпроцессы и не освобождая память.
-- [`os\memory\apr_pool_cleanup_kill`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9011)
-- [`os\memory\apr_pool_cleanup_null`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9025) — Выполнить пустую функцию очистки.
-- [`os\memory\apr_pool_cleanup_register`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9037) — Зарегистрировать функцию для вызова при очистке или уничтожении пула.
-- [`os\memory\apr_pool_cleanup_run`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9052)
-- [`os\memory\apr_pool_clear`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9066) — Очистить всю память пула и выполнить все функции очистки.
-- [`os\memory\apr_pool_clear_debug`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9078) — Очистить пул через отладочный вариант `apr_pool_clear`.
-- [`os\memory\apr_pool_create`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9091)
-- [`os\memory\apr_pool_create_core`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9104)
-- [`os\memory\apr_pool_create_core_ex`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9116)
-- [`os\memory\apr_pool_create_core_ex_debug`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9130)
-- [`os\memory\apr_pool_create_ex`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9145) — Создать новый пул.
-- [`os\memory\apr_pool_create_ex_debug`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9160) — Создать пул через отладочный вариант `apr_pool_create_ex`.
-- [`os\memory\apr_pool_create_unmanaged`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9176)
-- [`os\memory\apr_pool_create_unmanaged_ex`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9188) — Создать новый неуправляемый пул.
-- [`os\memory\apr_pool_create_unmanaged_ex_debug`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9202) — Создать неуправляемый пул через отладочный вариант `apr_pool_create_unmanaged_ex`.
-- [`os\memory\apr_pool_destroy`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9217)
-- [`os\memory\apr_pool_destroy_debug`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9229) — Уничтожить пул через отладочный вариант `apr_pool_destroy`.
-- [`os\memory\apr_pool_find`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9242) — Найти пул по выделенному в нём объекту.
-- [`os\memory\apr_pool_initialize`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9254) — Инициализировать внутренние структуры для работы с пулами.
-- [`os\memory\apr_pool_is_ancestor`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9265) — Проверить, является ли пул `a` предком пула `b`.
-- [`os\memory\apr_pool_join`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9278) — Обеспечить подпулу то же время жизни, что и у родительского пула.
-- [`os\memory\apr_pool_lock`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9291)
-- [`os\memory\apr_pool_num_bytes`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9318) — Получить текущее число байтов в пуле.
-- [`os\memory\apr_pool_parent_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9331) — Получить родительский пул указанного пула.
-- [`os\memory\apr_pool_pre_cleanup_register`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9343) — Зарегистрировать функцию для вызова при очистке или уничтожении пула.
-- [`os\memory\apr_pool_tag`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9357) — Присвоить пулу имя.
-- [`os\memory\apr_pool_terminate`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9370) — Освободить внутренние структуры для работы с пулами.
-- [`os\memory\apr_pool_userdata_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9381)
-- [`os\memory\apr_pool_userdata_set`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9395) — Задать данные, связанные с текущим пулом.
-- [`os\memory\apr_pool_userdata_setn`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9410) — Задать данные, связанные с текущим пулом.
-- [`os\memory\gb_arena_allocator`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2854)
-- [`os\memory\gb_arena_allocator_proc`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2866)
-- [`os\memory\gb_arena_init_from_allocator`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2908)
-- [`os\memory\gb_free_list_allocator`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4129)
-- [`os\memory\gb_free_list_allocator_proc`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4141)
-- [`os\memory\gb_free_list_init_from_allocator`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4173)
-- [`os\memory\gb_heap_allocator`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4187)
-- [`os\memory\gb_heap_allocator_proc`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4198)
-- [`os\memory\gb_pool_allocator`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4920)
-- [`os\memory\gb_pool_allocator_proc`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4932)
-- [`os\memory\gb_pool_free`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4950)
-- [`os\memory\gb_pool_init`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4962)
-- [`os\memory\tlsf_add_pool`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L174)
-- [`os\memory\tlsf_check_pool`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L212)
-- [`os\memory\tlsf_create_with_pool`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L236)
-- [`os\memory\tlsf_free`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L261)
-- [`os\memory\tlsf_get_pool`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L274)
-- [`os\memory\tlsf_malloc`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L286)
-- [`os\memory\tlsf_realloc`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L313)
-- [`os\memory\tlsf_remove_pool`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L327)
-- [`os\memory\tlsf_walk_pool`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L340)
+- [`os\memory\allocator_alloc`](../../docs/core_catalog/bindings/os.lm2#L7226) — Выделить блок памяти через аллокатор.
+- [`os\memory\allocator_create`](../../docs/core_catalog/bindings/os.lm2#L7227) — Создать новый аллокатор.
+- [`os\memory\allocator_destroy`](../../docs/core_catalog/bindings/os.lm2#L7228)
+- [`os\memory\allocator_free`](../../docs/core_catalog/bindings/os.lm2#L7229) — Освободить список блоков памяти, вернув их аллокатору.
+- [`os\memory\allocator_max_free_set`](../../docs/core_catalog/bindings/os.lm2#L7230) — Задать порог, при достижении которого аллокатор начинает возвращать блоки системе.
+- [`os\memory\allocator_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L7231) — Получить mutex, установленный для аллокатора.
+- [`os\memory\allocator_mutex_set`](../../docs/core_catalog/bindings/os.lm2#L7232) — Задать mutex для аллокатора.
+- [`os\memory\allocator_owner_get`](../../docs/core_catalog/bindings/os.lm2#L7233) — Получить текущего владельца аллокатора.
+- [`os\memory\allocator_owner_set`](../../docs/core_catalog/bindings/os.lm2#L7234)
+- [`os\memory\pool_abort_get`](../../docs/core_catalog/bindings/os.lm2#L7280) — Получить функцию аварийного завершения, связанную с указанным пулом.
+- [`os\memory\pool_abort_set`](../../docs/core_catalog/bindings/os.lm2#L7281) — Задать callback ошибки выделения памяти; он может выполнить очистку и завершить программу.
+- [`os\memory\pool_allocator_get`](../../docs/core_catalog/bindings/os.lm2#L7283) — Найти аллокатор пула.
+- [`os\memory\pool_child_cleanup_set`](../../docs/core_catalog/bindings/os.lm2#L7285) — Заменить функцию очистки дочернего процесса в ранее зарегистрированной очистке.
+- [`os\memory\pool_cleanup_for_exec`](../../docs/core_catalog/bindings/os.lm2#L7286) — Выполнить зарегистрированные функции очистки в дочернем процессе после `fork` перед `exec()`: закрыть файлы и другие ресурсы, не сбрасывая буферы ввода-вывода, не ожидая подпроцессы и не освобождая память.
+- [`os\memory\pool_cleanup_kill`](../../docs/core_catalog/bindings/os.lm2#L7287)
+- [`os\memory\pool_cleanup_null`](../../docs/core_catalog/bindings/os.lm2#L7288) — Выполнить пустую функцию очистки.
+- [`os\memory\pool_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L7289) — Зарегистрировать функцию для вызова при очистке или уничтожении пула.
+- [`os\memory\pool_cleanup_run`](../../docs/core_catalog/bindings/os.lm2#L7290)
+- [`os\memory\pool_clear`](../../docs/core_catalog/bindings/os.lm2#L7291) — Очистить всю память пула и выполнить все функции очистки.
+- [`os\memory\pool_clear_debug`](../../docs/core_catalog/bindings/os.lm2#L7292) — Очистить пул через отладочный вариант `apr_pool_clear`.
+- [`os\memory\pool_create`](../../docs/core_catalog/bindings/os.lm2#L7293)
+- [`os\memory\pool_create_core`](../../docs/core_catalog/bindings/os.lm2#L7294)
+- [`os\memory\pool_create_core_ex`](../../docs/core_catalog/bindings/os.lm2#L7295)
+- [`os\memory\pool_create_core_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L7296)
+- [`os\memory\pool_create_ex`](../../docs/core_catalog/bindings/os.lm2#L7297) — Создать новый пул.
+- [`os\memory\pool_create_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L7298) — Создать пул через отладочный вариант `apr_pool_create_ex`.
+- [`os\memory\pool_create_unmanaged`](../../docs/core_catalog/bindings/os.lm2#L7299)
+- [`os\memory\pool_create_unmanaged_ex`](../../docs/core_catalog/bindings/os.lm2#L7300) — Создать новый неуправляемый пул.
+- [`os\memory\pool_create_unmanaged_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L7301) — Создать неуправляемый пул через отладочный вариант `apr_pool_create_unmanaged_ex`.
+- [`os\memory\pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L7302)
+- [`os\memory\pool_destroy_debug`](../../docs/core_catalog/bindings/os.lm2#L7303) — Уничтожить пул через отладочный вариант `apr_pool_destroy`.
+- [`os\memory\pool_find`](../../docs/core_catalog/bindings/os.lm2#L7304) — Найти пул по выделенному в нём объекту.
+- [`os\memory\pool_initialize`](../../docs/core_catalog/bindings/os.lm2#L7308) — Инициализировать внутренние структуры для работы с пулами.
+- [`os\memory\pool_is_ancestor`](../../docs/core_catalog/bindings/os.lm2#L7309) — Проверить, является ли пул `a` предком пула `b`.
+- [`os\memory\pool_join`](../../docs/core_catalog/bindings/os.lm2#L7310) — Обеспечить подпулу то же время жизни, что и у родительского пула.
+- [`os\memory\pool_lock`](../../docs/core_catalog/bindings/os.lm2#L7311)
+- [`os\memory\pool_num_bytes`](../../docs/core_catalog/bindings/os.lm2#L7312) — Получить текущее число байтов в пуле.
+- [`os\memory\pool_parent_get`](../../docs/core_catalog/bindings/os.lm2#L7313) — Получить родительский пул указанного пула.
+- [`os\memory\pool_pre_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L7314) — Зарегистрировать функцию для вызова при очистке или уничтожении пула.
+- [`os\memory\pool_tag`](../../docs/core_catalog/bindings/os.lm2#L7315) — Присвоить пулу имя.
+- [`os\memory\pool_terminate`](../../docs/core_catalog/bindings/os.lm2#L7316) — Освободить внутренние структуры для работы с пулами.
+- [`os\memory\pool_userdata_get`](../../docs/core_catalog/bindings/os.lm2#L7317)
+- [`os\memory\pool_userdata_set`](../../docs/core_catalog/bindings/os.lm2#L7318) — Задать данные, связанные с текущим пулом.
+- [`os\memory\pool_userdata_setn`](../../docs/core_catalog/bindings/os.lm2#L7319) — Задать данные, связанные с текущим пулом.
+- [`os\memory\arena_allocator`](../../docs/core_catalog/bindings/os.lm2#L7236)
+- [`os\memory\arena_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L7237)
+- [`os\memory\arena_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L7240)
+- [`os\memory\free_list_allocator`](../../docs/core_catalog/bindings/os.lm2#L7247)
+- [`os\memory\free_list_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L7248)
+- [`os\memory\free_list_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L7250)
+- [`os\memory\heap_allocator`](../../docs/core_catalog/bindings/os.lm2#L7251)
+- [`os\memory\heap_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L7252)
+- [`os\memory\pool_allocator`](../../docs/core_catalog/bindings/os.lm2#L7282)
+- [`os\memory\pool_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L7284)
+- [`os\memory\pool_free`](../../docs/core_catalog/bindings/os.lm2#L7305)
+- [`os\memory\pool_init`](../../docs/core_catalog/bindings/os.lm2#L7306)
+- [`os\memory\tlsf_add_pool`](../../docs/core_catalog/bindings/os.lm2#L7344)
+- [`os\memory\tlsf_check_pool`](../../docs/core_catalog/bindings/os.lm2#L7351)
+- [`os\memory\tlsf_create_with_pool`](../../docs/core_catalog/bindings/os.lm2#L7353)
+- [`os\memory\tlsf_free`](../../docs/core_catalog/bindings/os.lm2#L7355)
+- [`os\memory\tlsf_get_pool`](../../docs/core_catalog/bindings/os.lm2#L7356)
+- [`os\memory\tlsf_malloc`](../../docs/core_catalog/bindings/os.lm2#L7357)
+- [`os\memory\tlsf_realloc`](../../docs/core_catalog/bindings/os.lm2#L7360)
+- [`os\memory\tlsf_remove_pool`](../../docs/core_catalog/bindings/os.lm2#L7361)
+- [`os\memory\tlsf_walk_pool`](../../docs/core_catalog/bindings/os.lm2#L7363)
 
 <a id="purpose-mapping"></a>
 ## Отображение и защита памяти
@@ -222,21 +222,21 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
 Tlsf_block_size_min/max без аргументов возвращают пределы размера внутренних блоков.
 
-- [`os\memory\apr_mmap_create`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7830) — Создать отображение существующего APR-файла в память через `mmap`.
-- [`os\memory\apr_mmap_dup`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7859) — Скопировать указанное отображение памяти `MMAP`.
-- [`os\memory\apr_mmap_offset`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7873) — Сместить указатель в отображённом через `mmap` файле на указанную позицию.
-- [`os\memory\apr_shm_attach`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10214) — Подключиться к сегменту общей памяти, созданному другим процессом.
-- [`os\memory\apr_shm_attach_ex`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10228) — Подключиться к сегменту общей памяти другого процесса с обработкой особенностей платформы.
-- [`os\memory\apr_shm_baseaddr_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10243) — Получить базовый адрес сегмента общей памяти.
-- [`os\memory\apr_shm_create`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10255) — Создать доступный сегмент общей памяти со свойствами по умолчанию.
-- [`os\memory\apr_shm_create_ex`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10270) — Создать доступный сегмент общей памяти с обработкой особенностей платформы.
-- [`os\memory\apr_shm_destroy`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10298) — Уничтожить сегмент общей памяти и освободить связанную память.
-- [`os\memory\apr_shm_detach`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10310) — Отключиться от сегмента общей памяти, не уничтожая его.
-- [`os\memory\apr_shm_remove`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10322) — Удалить именованный ресурс сегмента общей памяти, запретив новые подключения, но сохранив сам сегмент.
-- [`os\memory\apr_shm_size_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10335) — Получить длину сегмента общей памяти в байтах.
-- [`os\memory\tlsf_block_size`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L188)
-- [`os\memory\tlsf_block_size_max`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L148)
-- [`os\memory\tlsf_block_size_min`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L154)
+- [`os\memory\mmap_create`](../../docs/core_catalog/bindings/os.lm2#L7272) — Создать отображение существующего APR-файла в память через `mmap`.
+- [`os\memory\mmap_dup`](../../docs/core_catalog/bindings/os.lm2#L7274) — Скопировать указанное отображение памяти `MMAP`.
+- [`os\memory\mmap_offset`](../../docs/core_catalog/bindings/os.lm2#L7275) — Сместить указатель в отображённом через `mmap` файле на указанную позицию.
+- [`os\memory\shm_attach`](../../docs/core_catalog/bindings/os.lm2#L7334) — Подключиться к сегменту общей памяти, созданному другим процессом.
+- [`os\memory\shm_attach_ex`](../../docs/core_catalog/bindings/os.lm2#L7335) — Подключиться к сегменту общей памяти другого процесса с обработкой особенностей платформы.
+- [`os\memory\shm_baseaddr_get`](../../docs/core_catalog/bindings/os.lm2#L7336) — Получить базовый адрес сегмента общей памяти.
+- [`os\memory\shm_create`](../../docs/core_catalog/bindings/os.lm2#L7337) — Создать доступный сегмент общей памяти со свойствами по умолчанию.
+- [`os\memory\shm_create_ex`](../../docs/core_catalog/bindings/os.lm2#L7338) — Создать доступный сегмент общей памяти с обработкой особенностей платформы.
+- [`os\memory\shm_destroy`](../../docs/core_catalog/bindings/os.lm2#L7340) — Уничтожить сегмент общей памяти и освободить связанную память.
+- [`os\memory\shm_detach`](../../docs/core_catalog/bindings/os.lm2#L7341) — Отключиться от сегмента общей памяти, не уничтожая его.
+- [`os\memory\shm_remove`](../../docs/core_catalog/bindings/os.lm2#L7342) — Удалить именованный ресурс сегмента общей памяти, запретив новые подключения, но сохранив сам сегмент.
+- [`os\memory\shm_size_get`](../../docs/core_catalog/bindings/os.lm2#L7343) — Получить длину сегмента общей памяти в байтах.
+- [`os\memory\tlsf_block_size`](../../docs/core_catalog/bindings/os.lm2#L7347)
+- [`os\memory\tlsf_block_size_max`](../../docs/core_catalog/bindings/os.lm2#L7348)
+- [`os\memory\tlsf_block_size_min`](../../docs/core_catalog/bindings/os.lm2#L7349)
 
 <a id="purpose-bytes"></a>
 ## Копирование и сравнение байтов
@@ -252,22 +252,22 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 | `i`, `j`, `size` | Два изменяемых участка размером size байтов, содержимое которых gb_memswap меняет местами. |
 | `rmm`, `entity` | Менеджер RMM и адрес выделенного им блока entity; offset_get переводит адрес в смещение apr_rmm_off_t. |
 
-- [`os\memory\SDL_SetMemoryFunctions`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L54793) — Заменить функции выделения памяти SDL пользовательским набором.
-- [`os\memory\SDL_memcmp`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57845) — Сравнить два буфера памяти.
-- [`os\memory\SDL_memcpy`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57859)
-- [`os\memory\SDL_memmove`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57873) — Скопировать участки памяти, которые могут перекрываться.
-- [`os\memory\SDL_memset`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57887) — Заполнить все байты буфера указанным значением.
-- [`os\memory\SDL_memset4`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57901) — Заполнить все 32-битные слова буфера указанным значением.
-- [`os\memory\apr_rmm_offset_get`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6188) — Вычислить смещение выделенного участка в перемещаемой памяти.
-- [`os\memory\gb_memcompare`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4332)
-- [`os\memory\gb_memcopy`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4346)
-- [`os\memory\gb_memmove`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4360)
-- [`os\memory\gb_memset`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4388)
-- [`os\memory\gb_memswap`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4402)
-- [`os\memory\lmx_ea_memcmp`](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3#L1037)
-- [`os\memory\lmx_ea_memcpy`](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3#L1051)
-- [`os\memory\lmx_ea_memmove`](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3#L1080)
-- [`os\memory\lmx_ea_memset`](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3#L1108)
+- [`os\memory\SetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L7214) — Заменить функции выделения памяти SDL пользовательским набором.
+- [`os\memory\memcmp`](../../docs/core_catalog/bindings/os.lm2#L7263) — Сравнить два буфера памяти.
+- [`os\memory\memcpy`](../../docs/core_catalog/bindings/os.lm2#L7266)
+- [`os\memory\sdl\memmove`](../../docs/core_catalog/bindings/os.lm2#L6871) — Скопировать участки памяти, которые могут перекрываться.
+- [`os\memory\sdl\memset`](../../docs/core_catalog/bindings/os.lm2#L6872) — Заполнить все байты буфера указанным значением.
+- [`os\memory\memset4`](../../docs/core_catalog/bindings/os.lm2#L7270) — Заполнить все 32-битные слова буфера указанным значением.
+- [`os\memory\rmm_offset_get`](../../docs/core_catalog/bindings/os.lm2#L7331) — Вычислить смещение выделенного участка в перемещаемой памяти.
+- [`os\memory\memcompare`](../../docs/core_catalog/bindings/os.lm2#L7264)
+- [`os\memory\memcopy`](../../docs/core_catalog/bindings/os.lm2#L7265)
+- [`os\memory\memmove`](../../docs/core_catalog/bindings/os.lm2#L7267)
+- [`os\memory\memset`](../../docs/core_catalog/bindings/os.lm2#L7269)
+- [`os\memory\memswap`](../../docs/core_catalog/bindings/os.lm2#L7271)
+- [`os\memory\lmx_ea_memcmp`](../../docs/core_catalog/bindings/os.lm2#L7255)
+- [`os\memory\lmx_ea_memcpy`](../../docs/core_catalog/bindings/os.lm2#L7256)
+- [`os\memory\lmx_ea_memmove`](../../docs/core_catalog/bindings/os.lm2#L7258)
+- [`os\memory\lmx_ea_memset`](../../docs/core_catalog/bindings/os.lm2#L7260)
 
 <a id="purpose-status"></a>
 ## Размеры и диагностика памяти
@@ -288,21 +288,21 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 | `hay`, `hay_n`, `needle`, `needle_n` | Поиск needle_n байтов образца needle внутри hay длиной hay_n байтов; диапазоны могут содержать NUL. |
 | `data`, `size` | Gb_virtual_memory создаёт описание уже существующего диапазона data/size. Сам вызов не выделяет и не отображает память. |
 
-- [`os\memory\SDL_GetMemoryFunctions`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L48683)
-- [`os\memory\SDL_GetOriginalMemoryFunctions`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L48868) — Получить исходный набор функций управления памятью SDL.
-- [`os\memory\apr_rmm_addr_get`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6081) — Получить физический адрес выделенного участка перемещаемой памяти.
-- [`os\memory\apr_rmm_attach`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6094) — Подключиться к перемещаемому блоку памяти, уже управляемому API `apr_rmm`.
-- [`os\memory\apr_rmm_detach`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6134) — Отключиться от управляемого блока памяти.
-- [`os\memory\apr_rmm_init`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6159) — Инициализировать перемещаемый блок памяти для управления через API `apr_rmm`.
-- [`os\memory\gb_arena_check`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2884)
-- [`os\memory\gb_arena_init_from_memory`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2922)
-- [`os\memory\gb_arena_init_sub`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2936)
-- [`os\memory\gb_memchr`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4318)
-- [`os\memory\gb_memrchr`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4374)
-- [`os\memory\gb_virtual_memory`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L6381)
-- [`os\memory\lmx_ea_memchr`](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3#L1023)
-- [`os\memory\lmx_ea_memmem`](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3#L1065)
-- [`os\memory\lmx_ea_memrchr`](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3#L1094)
+- [`os\memory\GetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L7211)
+- [`os\memory\GetOriginalMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L7213) — Получить исходный набор функций управления памятью SDL.
+- [`os\memory\rmm_addr_get`](../../docs/core_catalog/bindings/os.lm2#L7323) — Получить физический адрес выделенного участка перемещаемой памяти.
+- [`os\memory\rmm_attach`](../../docs/core_catalog/bindings/os.lm2#L7324) — Подключиться к перемещаемому блоку памяти, уже управляемому API `apr_rmm`.
+- [`os\memory\rmm_detach`](../../docs/core_catalog/bindings/os.lm2#L7327) — Отключиться от управляемого блока памяти.
+- [`os\memory\rmm_init`](../../docs/core_catalog/bindings/os.lm2#L7329) — Инициализировать перемещаемый блок памяти для управления через API `apr_rmm`.
+- [`os\memory\arena_check`](../../docs/core_catalog/bindings/os.lm2#L7238)
+- [`os\memory\arena_init_from_memory`](../../docs/core_catalog/bindings/os.lm2#L7241)
+- [`os\memory\arena_init_sub`](../../docs/core_catalog/bindings/os.lm2#L7242)
+- [`os\memory\memchr`](../../docs/core_catalog/bindings/os.lm2#L7262)
+- [`os\memory\memrchr`](../../docs/core_catalog/bindings/os.lm2#L7268)
+- [`os\memory\virtual_memory`](../../docs/core_catalog/bindings/os.lm2#L7364)
+- [`os\memory\lmx_ea_memchr`](../../docs/core_catalog/bindings/os.lm2#L7254)
+- [`os\memory\lmx_ea_memmem`](../../docs/core_catalog/bindings/os.lm2#L7257)
+- [`os\memory\lmx_ea_memrchr`](../../docs/core_catalog/bindings/os.lm2#L7259)
 
 ### Завершение и освобождение
 
@@ -312,7 +312,7 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 | --- | --- |
 | `rmm` | Менеджер APR RMM, который уничтожается вместе со служебной структурой управления перемещаемой областью; внешний буфер остаётся ответственностью его владельца. |
 
-- [`os\memory\apr_rmm_destroy`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6122) — Уничтожить управляемый блок памяти.
+- [`os\memory\rmm_destroy`](../../docs/core_catalog/bindings/os.lm2#L7326) — Уничтожить управляемый блок памяти.
 
 ### Выравнивание и размеры
 
@@ -328,15 +328,15 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
 Tlsf_align_size и tlsf_size без аргументов возвращают базовое выравнивание и размер управляющей структуры TLSF в байтах.
 
-- [`os\memory\apr_rmm_overhead_get`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6201) — Вычислить дополнительный объём памяти, необходимый для `n` выделений.
-- [`os\memory\gb_arena_alignment_of`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2841)
-- [`os\memory\gb_arena_size_remaining`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2950)
-- [`os\memory\gb_resize`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L5214)
-- [`os\memory\gb_resize_align`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L5229)
-- [`os\memory\gb_virtual_memory_page_size`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L6394)
-- [`os\memory\tlsf_align_size`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L136)
-- [`os\memory\tlsf_memalign`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L299)
-- [`os\memory\tlsf_size`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L166)
+- [`os\memory\rmm_overhead_get`](../../docs/core_catalog/bindings/os.lm2#L7332) — Вычислить дополнительный объём памяти, необходимый для `n` выделений.
+- [`os\memory\arena_alignment_of`](../../docs/core_catalog/bindings/os.lm2#L7235)
+- [`os\memory\arena_size_remaining`](../../docs/core_catalog/bindings/os.lm2#L7243)
+- [`os\memory\resize`](../../docs/core_catalog/bindings/os.lm2#L7321)
+- [`os\memory\resize_align`](../../docs/core_catalog/bindings/os.lm2#L7322)
+- [`os\memory\virtual_memory_page_size`](../../docs/core_catalog/bindings/os.lm2#L7365)
+- [`os\memory\tlsf_align_size`](../../docs/core_catalog/bindings/os.lm2#L7345)
+- [`os\memory\tlsf_memalign`](../../docs/core_catalog/bindings/os.lm2#L7358)
+- [`os\memory\tlsf_size`](../../docs/core_catalog/bindings/os.lm2#L7362)
 
 <a id="example-capi_3fc7eeb5bb58776d"></a>
 #### Пример: `os\memory\tlsf_align_size`
@@ -354,7 +354,7 @@ Examples:
     usage:
         return: size_t
         run:
-            return: C99Direct_capi_3fc7eeb5bb58776d\invoke()
+            return: os\memory\tlsf_align_size()
 ```
 
 Условия примера:
@@ -363,7 +363,7 @@ Examples:
 
 В проверке примера ожидается: `8`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lmx#L40) · [Тест на LMX](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lmx#L53)
+[Пример на LMX](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lmx#L42) · [Тест на LMX](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lmx#L55)
 
 
 ### Пулы и распределение блоков
@@ -375,8 +375,8 @@ Examples:
 | `mem` | Внешняя память для управляющей структуры TLSF: не менее tlsf_size() байтов с выравниванием tlsf_align_size(). Tlsf_create инициализирует структуру на месте; рабочие пулы добавляют отдельно. |
 | `tlsf` | Созданный менеджер TLSF. Check возвращает 0 при целостном состоянии. Destroy в поставляемой реализации не освобождает внешнюю память; её владелец завершает использование пулов и освобождает их сам. |
 
-- [`os\memory\tlsf_check`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L200)
-- [`os\memory\tlsf_create`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L224)
-- [`os\memory\tlsf_destroy`](../../docs/core_catalog/bindings/core_helpers_tlsf.lm3#L249)
+- [`os\memory\tlsf_check`](../../docs/core_catalog/bindings/os.lm2#L7350)
+- [`os\memory\tlsf_create`](../../docs/core_catalog/bindings/os.lm2#L7352)
+- [`os\memory\tlsf_destroy`](../../docs/core_catalog/bindings/os.lm2#L7354)
 
 [Все группы операторов](../operators.ru.md)

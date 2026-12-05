@@ -13,7 +13,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 PATTERNS = ROOT.parent
-EDITION = '2026-12-02'
+EDITION = '2026-12-05'
 sys.path.insert(0, str(PATTERNS/'tools'))
 from canonical_operations import definitions as canonical_definitions
 from lmx_style_variants import normalize, measure as metric, validate_variants
@@ -324,6 +324,26 @@ def main():
                               'related_analogies':sum(row['comparison_status']=='related_analogy' for row in haskell_result['examples']),
                               'implementation_comparisons':len(haskell_result['implementations'])}
     write_json(ROOT/'haskell_comparision/statistics.json',haskell_result)
+    # These are current source mirrors and measurements, not historical runtime
+    # receipts. Keep them reproducible from the same validated full sources.
+    write_json(ROOT/'validation/functional_receiver_counts.json', {
+        'format': 'lmx-dual-style-counts-v1',
+        'scope': 'Both complete style sources including every declaration and Throws; no normalized error column.',
+        'source_count': len(index['entries']), 'style_listing_count': 2*len(index['entries']),
+        'unique_source_count': len({name for item in index['entries'] for variant in item['lmx_variants'].values()
+                                    for name in variant.get('source_files') or [variant['source_file']]}),
+        'rows': [{'id': row['id'], 'status': row['comparison_status'], 'style_relation': row['style_relation'],
+                  **row['lmx_variants'], 'foreign': row['foreign'],
+                  'foreign_ratio_eligible': row['comparison_status'] == 'complete_pair'}
+                 for row in haskell_result['examples']],
+        'runtime_executed': False, 'source_measurement_date': EDITION, 'runtime_execution': 'NOT_RUN'})
+    write_json(ROOT/'validation/primary_listings.json', {
+        'format': 'lmx-style-listings-v1', 'status': 'source_text_not_runtime_receipt',
+        'legacy_role': 'functional compatibility mirror, not an extra comparison',
+        'selected': {item['id']: 'functional' for item in index['entries']},
+        'listings': {item['id']: item['lmx_variants']['functional']['code'] for item in index['entries']},
+        'style_listings': {item['id']: {style: item['lmx_variants'][style]['code'] for style in STYLES}
+                           for item in index['entries']}})
     with (ROOT/'haskell_comparision/statistics.csv').open('w',encoding='utf-8-sig',newline='') as stream:
         writer=csv.writer(stream)
         writer.writerow(['id','title','comparison_status','LMX_procedural_characters','LMX_functional_characters','Haskell_characters','LMX_procedural_nonblank_lines','LMX_functional_nonblank_lines','Haskell_nonblank_lines'])

@@ -4,8 +4,8 @@ C99Help_orbits_sgp4:
     int: formatVersion 1
     []char: language "en"
     []char: component "orbits:sgp4"
-    []char: revision "2026-11-30"
-    []char: adapterFile "orbits_sgp4.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "orbit.lm2"
     []char: catalogFile "../catalog/orbits_sgp4.lmx"
     []char: plansFile "../adapter_plans/orbits_sgp4.lmx"
     []char: signaturesFile "../signatures/components/orbits_sgp4.lmx"
@@ -29,11 +29,13 @@ C99Help_orbits_sgp4:
             []char: operation "Вычисление гринвичского звёздного угла в радианах для юлианской даты 2451545.0."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: condition00 "The input is a UT1 Julian date, not a Unix timestamp or UTC date string."
     ---
     Fixture:
         []char: entry "capi_321d925afa0ec545"
+        []char: adapter "orbit\\gstime"
+        []char: call "orbit\\gstime"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         []char: arguments "No external argument fixture is needed for the shown literal calls."
     ---
@@ -42,7 +44,7 @@ C99Help_orbits_sgp4:
             double: jdut1 2451545.0
             return: double
             run:
-                return: C99Direct_capi_321d925afa0ec545\invoke(jdut1 := jdut1)
+                return: orbit\gstime(jdut1 := jdut1)
     ---
     Tests:
         []char: file "orbits_sgp4.help.lmx"

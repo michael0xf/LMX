@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-02",
+  "revision": "2026-12-05",
   "kind": "pending_production_parser_inputs",
   "production_parser": "NOT_RUN",
   "production_runtime": "NOT_RUN",
@@ -7,7 +7,7 @@
   "existing_suite": "tests/parser/current/expectations.json",
   "runtime_expectations": "tests/l2/dynamic_binding/expectations.pending.json",
   "reason": "The archive includes explicitly outdated selfbuild sources for reference. Their current Graph/P0 conformance is not established; no guessed tree golden, exit-only success or replacement parser is introduced.",
-  "source_count": 10,
+  "source_count": 12,
   "sources": [
     {
       "id": "dynamic_binding__001_typed_own",
@@ -48,8 +48,9 @@
       "id": "dynamic_binding__006_unmarked_missing",
       "source": "tests/parser/current/dynamic_binding/006_unmarked_missing.lmx",
       "canonical_source": "docs/spec/examples/dynamic_binding/006_unmarked_missing.lm3",
-      "sha256": "f71f4a50cbf70c754fdce2dcf0c728ad56d311c158ffc0ef5f51d35a7ffba5cd",
-      "bytes": 185
+      "sha256": "ee93036409ef3b6cb7ca21fcf227d7db13539e6228d7c64b60560f617ca4334a",
+      "bytes": 165,
+      "source_revision_id": "dynamic_binding__006_unmarked_missing.20261205.ee93036409ef"
     },
     {
       "id": "dynamic_binding__007_source_write_permission",
@@ -80,13 +81,29 @@
       "id": "array_expressions__008_matrix_bridge_models",
       "source": "tests/parser/current/dynamic_binding/010_matrix_bridge_models.lmx",
       "canonical_source": "docs/spec/examples/array_expressions/matrix_bridge_models.lm3",
-      "sha256": "8da52458fbd09eba474ca6efdfa8f79e2573f09626d1977c216de16d970ec619",
-      "bytes": 2581,
+      "sha256": "f059ab7e48e14dd0f5095ad84e9daa5aa852be6d76dba09ea29defdd6b72165d",
+      "bytes": 2549,
       "required_loaded_lmx_sources": [
         "docs/core_catalog/types/common_models.lmx"
       ],
       "incoming_sha256": "e743c6169fe25d60929d3ac71719836302c05f3b9f17a4002c791be53f962c6b",
-      "source_revision_id": "array_expressions__008_matrix_bridge_models.v5.8da52458fbd0"
+      "source_revision_id": "array_expressions__008_matrix_bridge_models.20261205.f059ab7e48e1"
+    },
+    {
+      "id": "dynamic_binding__008_frame_value_binding",
+      "source": "tests/parser/current/dynamic_binding/008_frame_value_binding.lmx",
+      "canonical_source": "docs/spec/examples/dynamic_binding/008_frame_value_binding.lm3",
+      "source_revision_id": "dynamic_binding__008_frame_value_binding.20261205.d03663a33d2d",
+      "sha256": "d03663a33d2d6ddee58ac8e8d7de2b62141bcb03c76974aa09dbda8002107334",
+      "bytes": 626
+    },
+    {
+      "id": "dynamic_binding__009_uninit_graph_write_rejected",
+      "source": "tests/parser/current/dynamic_binding/009_uninit_graph_write_rejected.lmx",
+      "canonical_source": "docs/spec/examples/dynamic_binding/009_uninit_graph_write_rejected.lm3",
+      "source_revision_id": "dynamic_binding__009_uninit_graph_write_rejected.20261205.facaf4acce4e",
+      "sha256": "facaf4acce4e42a9553da87f819baff1edc49c2d7631809d2d9b53a0a952175e",
+      "bytes": 238
     }
   ],
   "required_checks": [

@@ -4,8 +4,8 @@ C99Help_graphics_libspng:
     int: formatVersion 1
     []char: language "en"
     []char: component "graphics:libspng"
-    []char: revision "2026-11-30"
-    []char: adapterFile "graphics_libspng.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "image.lm2"
     []char: catalogFile "../catalog/graphics_libspng.lmx"
     []char: plansFile "../adapter_plans/graphics_libspng.lmx"
     []char: signaturesFile "../signatures/components/graphics_libspng.lmx"
@@ -29,7 +29,7 @@ C99Help_graphics_libspng:
             []char: operation "Определение размера RGBA8 для корректного PNG 1 × 1: требуется 4 байта."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: request "Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture."
         []char: bridge "BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer."
         []char: condition00 "Keep the borrowed PNG input bytes alive until the context is freed."
@@ -38,6 +38,8 @@ C99Help_graphics_libspng:
     ---
     Fixture:
         []char: entry "capi_990f3d70ee3bd816"
+        []char: adapter "image\\spng_decoded_image_size"
+        []char: call "image\\libspng\\prepared\\spng_decoded_image_size"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         argument00:
             []char: name "ctx"
@@ -56,12 +58,11 @@ C99Help_graphics_libspng:
     Examples:
         usage:
             @BridgeData\CallRequest: request
-            required: request
             return: @BridgeData\CallResult
             run:
                 throws: BridgeLowerError
                 @BridgeData\CallRequest: activeRequest request
-                return: C99Calls_graphics_libspng\capi_990f3d70ee3bd816(request := activeRequest)
+                return: image\libspng\prepared\spng_decoded_image_size(request := activeRequest)
     ---
     Tests:
         []char: file "graphics_libspng.help.lmx"
@@ -78,7 +79,6 @@ C99Help_graphics_libspng:
         behavior:
             @BridgeData\CallRequest: request
             @C99Help_graphics_libspng\Contracts\ObserveDecodedBytes: observeDecodedBytes
-            required: request observeDecodedBytes
             return: int
             check:
                 throws: BridgeLowerError copy(@observeDecodedBytes\throws)

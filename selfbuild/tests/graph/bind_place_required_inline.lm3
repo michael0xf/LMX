@@ -1,5 +1,5 @@
-# The book's control example #inline-declaration-control: the inner x has no source (main has no x, the outer
-# level is no source); the reached `required: x` refuses 5.
+# A reached required over the inner CODE local has no explicit actual for that declaration.
+# Neither the outer local initializer nor its current value supplies the inner local.
 (
     Observed:
         int: seen 0

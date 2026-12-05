@@ -1,10 +1,9 @@
-# short_ready_frame: a declaration receives the value read by a path and passes required (short).
+# short_ready_frame: a declaration receives the value read by a path (short).
 # FABLE-OPUS-GENERAL-LEAF-WRITER-20261130-09; expected outcome: ../EXPECTED.tsv.
 @: S (
     short: x -3
 )
 short: v S\x
-required: v
 int: a 42
 send: exit(exit_code: a; stdout: ""; stderr: "")
 return

@@ -52,7 +52,6 @@ MapLinkModel:
 MapTextEqual:
     @: left
     @: right
-    required: left right
     return: int
     equal:
         throws: copy(@MapThrows)
@@ -71,7 +70,6 @@ MapTextCopy:
     []char: text
     int: begin 0
     int: end
-    required: text end
     return: []char
     slice:
         throws: copy(@MapThrows)
@@ -88,7 +86,6 @@ MapTextCopy:
 MapTextJoin:
     []char: left
     []char: right
-    required: left right
     return: []char
     join:
         throws: copy(@MapThrows)
@@ -121,7 +118,6 @@ MapKeyTrie:
     @: document
     []char: text
     int: create 0
-    required: document text
     return: @
     path:
         throws: copy(@MapThrows)
@@ -162,7 +158,6 @@ MapKeyTrie:
 MapKeyFind:
     @: document
     []char: text
-    required: document text
     return: @
     find:
         throws: copy(@MapThrows)
@@ -174,7 +169,6 @@ MapKeyFind:
 MapKeyIntern:
     @: document
     []char: text
-    required: document text
     return: @
     intern:
         throws: copy(@MapThrows)
@@ -204,7 +198,6 @@ MapKeys:
 # second LMX expression parser. A doubled initial sigil escapes a text value.
 MapLinkPrefix:
     int: code
-    required: code
     return: int
     matches:
         throws: copy(@MapThrows)
@@ -213,7 +206,6 @@ MapLinkPrefix:
 MapLinkParse:
     @: document
     []char: text
-    required: document text
     return: @
     parse:
         throws: copy(@MapThrows)
@@ -239,7 +231,6 @@ MapLinkParse:
 MapValueText:
     []char: text
     int: encode 0
-    required: text
     return: []char
     convert:
         throws: copy(@MapThrows)
@@ -256,7 +247,6 @@ MapValueText:
 MapItemValue:
     @: item
     int: create 0
-    required: item
     return: @
     read:
         throws: copy(@MapThrows)
@@ -272,7 +262,6 @@ MapItemTerminal:
     @: item
     int: create 0
     @: seen MapNil
-    required: item
     return: @
     terminal:
         throws: copy(@MapThrows)
@@ -299,7 +288,6 @@ MapItemTerminal:
 MapItemInteger:
     @: item
     int: create 0
-    required: item
     return: int
     read:
         throws: copy(@MapThrows)
@@ -317,7 +305,6 @@ MapItemInteger:
 MapItemString:
     @: item
     int: create 0
-    required: item
     return: []char
     read:
         throws: copy(@MapThrows)
@@ -334,7 +321,6 @@ MapItemSet:
     @: value
     int: valueKind 0
     int: origin 3
-    required: item value
     return: @
     set:
         throws: copy(@MapThrows)
@@ -364,7 +350,6 @@ MapItemCreate:
     int: position
     int: local 0
     int: origin 3
-    required: tag key position
     return: @
     create:
         throws: copy(@MapThrows)
@@ -391,7 +376,6 @@ MapItemCreate:
 MapItemRemove:
     @: item
     int: origin 3
-    required: item
     return: @
     remove:
         throws: copy(@MapThrows)
@@ -432,7 +416,6 @@ MapItem:
 MapLinkRebind:
     @: document
     @: link
-    required: document link
     return: @
     clone:
         throws: copy(@MapThrows)

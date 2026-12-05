@@ -4,7 +4,6 @@
 MapTextPrefix:
     []char: text
     []char: prefix
-    required: text prefix
     return: int
     starts:
         throws: copy(@MapThrows)
@@ -19,7 +18,6 @@ MapTextPrefix:
 
 MapDecimalText:
     int: value
-    required: value
     return: []char
     format:
         throws: copy(@MapThrows)
@@ -44,7 +42,6 @@ MapDecimalText:
 MapKeyIndex:
     @: key
     int: code
-    required: key code
     return: int
     find:
         throws: copy(@MapThrows)
@@ -59,7 +56,6 @@ MapKeySlice:
     @: key
     int: begin
     int: end
-    required: key begin end
     return: @
     subKey:
         throws: copy(@MapThrows)
@@ -67,7 +63,6 @@ MapKeySlice:
 
 MapLinkText:
     @: link
-    required: link
     return: []char
     text:
         throws: copy(@MapThrows)
@@ -85,7 +80,6 @@ MapLinkText:
 MapLinkDetect:
     @: document
     @: value
-    required: document value
     return: @
     check:
         throws: copy(@MapThrows)
@@ -102,7 +96,6 @@ MapAccessResolve:
     @: link MapNil
     int: mode 36
     int: create 0
-    required: context
     return: @
     resolve:
         throws: copy(@MapThrows)
@@ -119,7 +112,6 @@ MapAccessProject:
     int: projection 0
     int: create 0
     @: accept MapNil
-    required: item
     return: @
     project:
         throws: copy(@MapThrows)
@@ -146,7 +138,6 @@ MapAccessEquals:
     @: item
     @: value
     int: create 0
-    required: item value
     return: int
     equal:
         throws: copy(@MapThrows)
@@ -156,7 +147,6 @@ MapAccessEquals:
 
 MapAccessKeys:
     @: item
-    required: item
     return: @
     keys:
         throws: copy(@MapThrows)
@@ -175,7 +165,6 @@ MapAccessKeys:
 MapTagAddAttributes:
     @: tag
     @: entries
-    required: tag entries
     return: @
     add:
         throws: copy(@MapThrows)
@@ -191,7 +180,6 @@ MapTagAddAttributes:
 MapTagClearPrefix:
     @: tag
     []char: prefix
-    required: tag prefix
     return: int
     clear:
         throws: copy(@MapThrows)
@@ -211,7 +199,6 @@ MapTagClearPrefix:
 MapTagClearNumbered:
     @: tag
     int: amount
-    required: tag amount
     return: int
     clear:
         throws: copy(@MapThrows)
@@ -241,7 +228,6 @@ MapBoundaryModel:
 MapBoundaryQuery:
     @: document
     @: key MapNil
-    required: document
     return: @
     ordered:
         throws: copy(@MapThrows)
@@ -273,7 +259,6 @@ MapBoundaryQuery:
 MapBoundaryUpper:
     @: item
     int: position
-    required: item position
     return: @
     upper:
         throws: copy(@MapThrows)
@@ -282,7 +267,6 @@ MapBoundaryUpper:
 MapBoundaryPrevious:
     @: item
     int: position
-    required: item position
     return: @
     previous:
         throws: copy(@MapThrows)
@@ -294,7 +278,6 @@ MapBoundaryPrevious:
 MapDictionaryNearest:
     @: dictionary
     @: value
-    required: dictionary value
     return: @
     nearest:
         throws: copy(@MapThrows)
@@ -341,7 +324,6 @@ MapLogBuffer:
 
 MapDebugItem:
     @: item
-    required: item
     return: []char
     text:
         throws: copy(@MapThrows)
@@ -350,7 +332,6 @@ MapDebugItem:
 MapDebugDocument:
     @: sink
     @: document
-    required: sink document
     return: @
     print:
         throws: copy(@MapThrows)
@@ -379,7 +360,6 @@ MapBoundaryMove:
     @: item
     int: position
     int: tail 0
-    required: item position
     return: @
     move:
         throws: copy(@MapThrows)
@@ -397,7 +377,6 @@ MapBoundaryStep:
     @: item
     int: direction
     int: tail 0
-    required: item direction
     return: int
     step:
         throws: copy(@MapThrows)
@@ -425,7 +404,6 @@ MapBoundaryStep:
 MapCursorFollow:
     @: cursor
     @: link
-    required: cursor link
     return: @
     move:
         throws: copy(@MapThrows)
@@ -446,7 +424,6 @@ MapRootCreate:
     []char: name
     @: calculatorFactory MapNil
     int: pageCapacity 32
-    required: name
     return: @
     create:
         throws: copy(@MapThrows)
@@ -463,7 +440,6 @@ MapRootDictionary:
     @: root
     []char: name
     int: create 1
-    required: root name
     return: @
     dictionary:
         throws: copy(@MapThrows)
@@ -480,7 +456,6 @@ MapLegacyAssign:
     @: item
     @: value
     int: valueKind -1
-    required: item value
     return: @
     assign:
         throws: copy(@MapThrows)

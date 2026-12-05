@@ -4,8 +4,8 @@ C99Help_extras_qrcodegen:
     int: formatVersion 1
     []char: language "en"
     []char: component "extras:qrcodegen"
-    []char: revision "2026-11-30"
-    []char: adapterFile "extras_qrcodegen.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "image.lm2"
     []char: catalogFile "../catalog/extras_qrcodegen.lmx"
     []char: plansFile "../adapter_plans/extras_qrcodegen.lmx"
     []char: signaturesFile "../signatures/components/extras_qrcodegen.lmx"
@@ -29,12 +29,14 @@ C99Help_extras_qrcodegen:
             []char: operation "Проверка применимости числового режима QR к тексту 123456."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: request "Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture."
         []char: bridge "BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer."
     ---
     Fixture:
         []char: entry "capi_4768e115539dce6b"
+        []char: adapter "image\\code\\qrcodegen_isNumeric"
+        []char: call "image\\code\\qrcodegen\\prepared\\qrcodegen_isNumeric"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         argument00:
             []char: name "text"
@@ -43,12 +45,11 @@ C99Help_extras_qrcodegen:
     Examples:
         usage:
             @BridgeData\CallRequest: request
-            required: request
             return: @BridgeData\CallResult
             run:
                 throws: BridgeLowerError
                 @BridgeData\CallRequest: activeRequest request
-                return: C99Calls_extras_qrcodegen\capi_4768e115539dce6b(request := activeRequest)
+                return: image\code\qrcodegen\prepared\qrcodegen_isNumeric(request := activeRequest)
     ---
     Tests:
         []char: file "extras_qrcodegen.help.lmx"
@@ -59,7 +60,6 @@ C99Help_extras_qrcodegen:
         []char: oracle "Confirm that the text 123456 can use QR numeric mode."
         behavior:
             @BridgeData\CallRequest: request
-            required: request
             return: int
             check:
                 throws: BridgeLowerError

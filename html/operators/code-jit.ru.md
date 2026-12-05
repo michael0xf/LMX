@@ -12,7 +12,7 @@ JIT строит машинный код во время работы прогр
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| SLJIT | [Справка](../../docs/core_catalog/bindings/base_sljit.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/base_sljit.lm3) | Переносимая низкоуровневая JIT-генерация через объект компилятора. |
+| SLJIT | [Справка](../../docs/core_catalog/bindings/base_sljit.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/code.lm2#L849) | Переносимая низкоуровневая JIT-генерация через объект компилятора. |
 
 ## Содержание
 
@@ -37,8 +37,8 @@ Emit-методы добавляют инструкции в текущий ко
 | `buffers` | Необязательная связная цепочка описаний буферов размещается после метки; каждый получает отдельный участок и метку адреса. |
 | `jump` | `jump` — ранее созданное описание перехода; jump_is_mov_addr проверяет, создано ли оно операцией mov_addr. |
 
-- [`code\jit\sljit_emit_aligned_label`](../../docs/core_catalog/bindings/base_sljit.lm3#L988)
-- [`code\jit\sljit_jump_is_mov_addr`](../../docs/core_catalog/bindings/base_sljit.lm3#L2055)
+- [`code\jit\sljit_emit_aligned_label`](../../docs/core_catalog/bindings/code.lm2#L2856)
+- [`code\jit\sljit_jump_is_mov_addr`](../../docs/core_catalog/bindings/code.lm2#L2930)
 
 ### SIMD и атомарный доступ
 
@@ -52,15 +52,15 @@ SIMD обрабатывает несколько элементов регист
 | `dst_reg`, `mem_reg`, `src_reg`, `temp_reg` | В атомарных операциях `mem_reg` содержит адрес памяти, `dst_reg` получает прочитанное значение; `src_reg` задаёт записываемое, `temp_reg` — временный регистр. |
 | `vreg`, `dst_vreg`, `src1_vreg`, `lane_index`, `src_lane_index` | Векторные регистры источника/назначения и индексы их элементов. Флаги SIMD задают размер регистра и элемента; у `lane_mov` флаг STORE выбирает передачу из векторного регистра. |
 
-- [`code\jit\sljit_emit_atomic_load`](../../docs/core_catalog/bindings/base_sljit.lm3#L1002)
-- [`code\jit\sljit_emit_atomic_store`](../../docs/core_catalog/bindings/base_sljit.lm3#L1017)
-- [`code\jit\sljit_emit_simd_extend`](../../docs/core_catalog/bindings/base_sljit.lm3#L1622)
-- [`code\jit\sljit_emit_simd_lane_mov`](../../docs/core_catalog/bindings/base_sljit.lm3#L1638)
-- [`code\jit\sljit_emit_simd_lane_replicate`](../../docs/core_catalog/bindings/base_sljit.lm3#L1655)
-- [`code\jit\sljit_emit_simd_mov`](../../docs/core_catalog/bindings/base_sljit.lm3#L1671)
-- [`code\jit\sljit_emit_simd_op2`](../../docs/core_catalog/bindings/base_sljit.lm3#L1687)
-- [`code\jit\sljit_emit_simd_replicate`](../../docs/core_catalog/bindings/base_sljit.lm3#L1704)
-- [`code\jit\sljit_emit_simd_sign`](../../docs/core_catalog/bindings/base_sljit.lm3#L1720)
+- [`code\jit\sljit_emit_atomic_load`](../../docs/core_catalog/bindings/code.lm2#L2857)
+- [`code\jit\sljit_emit_atomic_store`](../../docs/core_catalog/bindings/code.lm2#L2858)
+- [`code\jit\sljit_emit_simd_extend`](../../docs/core_catalog/bindings/code.lm2#L2896)
+- [`code\jit\sljit_emit_simd_lane_mov`](../../docs/core_catalog/bindings/code.lm2#L2897)
+- [`code\jit\sljit_emit_simd_lane_replicate`](../../docs/core_catalog/bindings/code.lm2#L2898)
+- [`code\jit\sljit_emit_simd_mov`](../../docs/core_catalog/bindings/code.lm2#L2899)
+- [`code\jit\sljit_emit_simd_op2`](../../docs/core_catalog/bindings/code.lm2#L2900)
+- [`code\jit\sljit_emit_simd_replicate`](../../docs/core_catalog/bindings/code.lm2#L2901)
+- [`code\jit\sljit_emit_simd_sign`](../../docs/core_catalog/bindings/code.lm2#L2902)
 
 ### Целочисленные инструкции
 
@@ -75,23 +75,23 @@ SIMD обрабатывает несколько элементов регист
 | `shift_arg` | Число битов сдвига второго операнда в `sljit_emit_op2_shift`: складываются `src1` и `src2 << shift_arg`. |
 | `instruction`, `size` | Уже закодированная нативная инструкция и её длина в байтах для `emit_op_custom`. |
 
-- [`code\jit\sljit_emit_cmp`](../../docs/core_catalog/bindings/base_sljit.lm3#L1047)
-- [`code\jit\sljit_emit_mem`](../../docs/core_catalog/bindings/base_sljit.lm3#L1316)
-- [`code\jit\sljit_emit_mem_update`](../../docs/core_catalog/bindings/base_sljit.lm3#L1332)
-- [`code\jit\sljit_emit_op0`](../../docs/core_catalog/bindings/base_sljit.lm3#L1348)
-- [`code\jit\sljit_emit_op1`](../../docs/core_catalog/bindings/base_sljit.lm3#L1361)
-- [`code\jit\sljit_emit_op2`](../../docs/core_catalog/bindings/base_sljit.lm3#L1378)
-- [`code\jit\sljit_emit_op2_shift`](../../docs/core_catalog/bindings/base_sljit.lm3#L1397)
-- [`code\jit\sljit_emit_op2cmpz`](../../docs/core_catalog/bindings/base_sljit.lm3#L1417)
-- [`code\jit\sljit_emit_op2r`](../../docs/core_catalog/bindings/base_sljit.lm3#L1436)
-- [`code\jit\sljit_emit_op2u`](../../docs/core_catalog/bindings/base_sljit.lm3#L1454)
-- [`code\jit\sljit_emit_op_addr`](../../docs/core_catalog/bindings/base_sljit.lm3#L1471)
-- [`code\jit\sljit_emit_op_custom`](../../docs/core_catalog/bindings/base_sljit.lm3#L1486)
-- [`code\jit\sljit_emit_op_dst`](../../docs/core_catalog/bindings/base_sljit.lm3#L1500)
-- [`code\jit\sljit_emit_op_flags`](../../docs/core_catalog/bindings/base_sljit.lm3#L1515)
-- [`code\jit\sljit_emit_op_src`](../../docs/core_catalog/bindings/base_sljit.lm3#L1531)
-- [`code\jit\sljit_emit_select`](../../docs/core_catalog/bindings/base_sljit.lm3#L1587)
-- [`code\jit\sljit_emit_shift_into`](../../docs/core_catalog/bindings/base_sljit.lm3#L1604)
+- [`code\jit\sljit_emit_cmp`](../../docs/core_catalog/bindings/code.lm2#L2860)
+- [`code\jit\sljit_emit_mem`](../../docs/core_catalog/bindings/code.lm2#L2877)
+- [`code\jit\sljit_emit_mem_update`](../../docs/core_catalog/bindings/code.lm2#L2878)
+- [`code\jit\sljit_emit_op0`](../../docs/core_catalog/bindings/code.lm2#L2879)
+- [`code\jit\sljit_emit_op1`](../../docs/core_catalog/bindings/code.lm2#L2880)
+- [`code\jit\sljit_emit_op2`](../../docs/core_catalog/bindings/code.lm2#L2881)
+- [`code\jit\sljit_emit_op2_shift`](../../docs/core_catalog/bindings/code.lm2#L2882)
+- [`code\jit\sljit_emit_op2cmpz`](../../docs/core_catalog/bindings/code.lm2#L2883)
+- [`code\jit\sljit_emit_op2r`](../../docs/core_catalog/bindings/code.lm2#L2884)
+- [`code\jit\sljit_emit_op2u`](../../docs/core_catalog/bindings/code.lm2#L2885)
+- [`code\jit\sljit_emit_op_addr`](../../docs/core_catalog/bindings/code.lm2#L2886)
+- [`code\jit\sljit_emit_op_custom`](../../docs/core_catalog/bindings/code.lm2#L2887)
+- [`code\jit\sljit_emit_op_dst`](../../docs/core_catalog/bindings/code.lm2#L2888)
+- [`code\jit\sljit_emit_op_flags`](../../docs/core_catalog/bindings/code.lm2#L2889)
+- [`code\jit\sljit_emit_op_src`](../../docs/core_catalog/bindings/code.lm2#L2890)
+- [`code\jit\sljit_emit_select`](../../docs/core_catalog/bindings/code.lm2#L2894)
+- [`code\jit\sljit_emit_shift_into`](../../docs/core_catalog/bindings/code.lm2#L2895)
 
 ### Вещественные инструкции
 
@@ -104,14 +104,14 @@ SIMD обрабатывает несколько элементов регист
 | `src`, `srcw`, `src1`, `src1w`, `src2`, `src2w`, `dst`, `dstw`, `mem`, `memw` | Пары `src/srcw`, `dst/dstw` и аналогичные задают регистр, адрес памяти либо непосредственное значение. Дополнительное слово хранит значение или смещение; назначение выбирается среди допустимых для инструкции регистров и адресов. |
 | `freg`, `dst_freg`, `src2_freg`, `reg` | Вещественные регистры и целочисленный регистр для копирования представления; `dst_freg` получает результат. В загрузке/записи направление выбирается флагами операции. |
 
-- [`code\jit\sljit_emit_fcmp`](../../docs/core_catalog/bindings/base_sljit.lm3#L1097)
-- [`code\jit\sljit_emit_fcopy`](../../docs/core_catalog/bindings/base_sljit.lm3#L1114)
-- [`code\jit\sljit_emit_fmem`](../../docs/core_catalog/bindings/base_sljit.lm3#L1129)
-- [`code\jit\sljit_emit_fmem_update`](../../docs/core_catalog/bindings/base_sljit.lm3#L1145)
-- [`code\jit\sljit_emit_fop1`](../../docs/core_catalog/bindings/base_sljit.lm3#L1161)
-- [`code\jit\sljit_emit_fop2`](../../docs/core_catalog/bindings/base_sljit.lm3#L1178)
-- [`code\jit\sljit_emit_fop2r`](../../docs/core_catalog/bindings/base_sljit.lm3#L1197)
-- [`code\jit\sljit_emit_fselect`](../../docs/core_catalog/bindings/base_sljit.lm3#L1215)
+- [`code\jit\sljit_emit_fcmp`](../../docs/core_catalog/bindings/code.lm2#L2863)
+- [`code\jit\sljit_emit_fcopy`](../../docs/core_catalog/bindings/code.lm2#L2864)
+- [`code\jit\sljit_emit_fmem`](../../docs/core_catalog/bindings/code.lm2#L2865)
+- [`code\jit\sljit_emit_fmem_update`](../../docs/core_catalog/bindings/code.lm2#L2866)
+- [`code\jit\sljit_emit_fop1`](../../docs/core_catalog/bindings/code.lm2#L2867)
+- [`code\jit\sljit_emit_fop2`](../../docs/core_catalog/bindings/code.lm2#L2868)
+- [`code\jit\sljit_emit_fop2r`](../../docs/core_catalog/bindings/code.lm2#L2869)
+- [`code\jit\sljit_emit_fselect`](../../docs/core_catalog/bindings/code.lm2#L2870)
 
 <a id="purpose-flow"></a>
 ## Переходы, вызовы и метки
@@ -129,28 +129,28 @@ SIMD обрабатывает несколько элементов регист
 | `addr`, `new_target`, `executable_offset` | Адрес изменяемого перехода, новый адрес цели и смещение исполняемого отображения относительно доступного для записи. |
 | `arg_types` | Сигнатура вызова: тип результата и типы аргументов, закодированные через `SLJIT_ARGS*`. |
 
-- [`code\jit\sljit_get_first_jump`](../../docs/core_catalog/bindings/base_sljit.lm3#L1836)
-- [`code\jit\sljit_get_first_label`](../../docs/core_catalog/bindings/base_sljit.lm3#L1848)
-- [`code\jit\sljit_get_jump_addr`](../../docs/core_catalog/bindings/base_sljit.lm3#L1872)
-- [`code\jit\sljit_get_label_abs_addr`](../../docs/core_catalog/bindings/base_sljit.lm3#L1884)
-- [`code\jit\sljit_get_label_addr`](../../docs/core_catalog/bindings/base_sljit.lm3#L1896)
-- [`code\jit\sljit_get_label_index`](../../docs/core_catalog/bindings/base_sljit.lm3#L1908)
-- [`code\jit\sljit_get_next_jump`](../../docs/core_catalog/bindings/base_sljit.lm3#L1947)
-- [`code\jit\sljit_get_next_label`](../../docs/core_catalog/bindings/base_sljit.lm3#L1959)
-- [`code\jit\sljit_jump_get_label`](../../docs/core_catalog/bindings/base_sljit.lm3#L2007)
-- [`code\jit\sljit_jump_get_target`](../../docs/core_catalog/bindings/base_sljit.lm3#L2019)
-- [`code\jit\sljit_jump_has_label`](../../docs/core_catalog/bindings/base_sljit.lm3#L2031)
-- [`code\jit\sljit_jump_has_target`](../../docs/core_catalog/bindings/base_sljit.lm3#L2043)
-- [`code\jit\sljit_set_jump_addr`](../../docs/core_catalog/bindings/base_sljit.lm3#L2181)
-- [`code\jit\sljit_set_label`](../../docs/core_catalog/bindings/base_sljit.lm3#L2195)
-- [`code\jit\sljit_emit_call`](../../docs/core_catalog/bindings/base_sljit.lm3#L1033)
-- [`code\jit\sljit_emit_icall`](../../docs/core_catalog/bindings/base_sljit.lm3#L1260)
-- [`code\jit\sljit_emit_ijump`](../../docs/core_catalog/bindings/base_sljit.lm3#L1276)
-- [`code\jit\sljit_emit_jump`](../../docs/core_catalog/bindings/base_sljit.lm3#L1291)
-- [`code\jit\sljit_emit_label`](../../docs/core_catalog/bindings/base_sljit.lm3#L1304)
-- [`code\jit\sljit_emit_return`](../../docs/core_catalog/bindings/base_sljit.lm3#L1546)
-- [`code\jit\sljit_emit_return_to`](../../docs/core_catalog/bindings/base_sljit.lm3#L1561)
-- [`code\jit\sljit_emit_return_void`](../../docs/core_catalog/bindings/base_sljit.lm3#L1575)
+- [`code\jit\sljit_get_first_jump`](../../docs/core_catalog/bindings/code.lm2#L2912)
+- [`code\jit\sljit_get_first_label`](../../docs/core_catalog/bindings/code.lm2#L2913)
+- [`code\jit\sljit_get_jump_addr`](../../docs/core_catalog/bindings/code.lm2#L2915)
+- [`code\jit\sljit_get_label_abs_addr`](../../docs/core_catalog/bindings/code.lm2#L2916)
+- [`code\jit\sljit_get_label_addr`](../../docs/core_catalog/bindings/code.lm2#L2917)
+- [`code\jit\sljit_get_label_index`](../../docs/core_catalog/bindings/code.lm2#L2918)
+- [`code\jit\sljit_get_next_jump`](../../docs/core_catalog/bindings/code.lm2#L2921)
+- [`code\jit\sljit_get_next_label`](../../docs/core_catalog/bindings/code.lm2#L2922)
+- [`code\jit\sljit_jump_get_label`](../../docs/core_catalog/bindings/code.lm2#L2926)
+- [`code\jit\sljit_jump_get_target`](../../docs/core_catalog/bindings/code.lm2#L2927)
+- [`code\jit\sljit_jump_has_label`](../../docs/core_catalog/bindings/code.lm2#L2928)
+- [`code\jit\sljit_jump_has_target`](../../docs/core_catalog/bindings/code.lm2#L2929)
+- [`code\jit\sljit_set_jump_addr`](../../docs/core_catalog/bindings/code.lm2#L2939)
+- [`code\jit\sljit_set_label`](../../docs/core_catalog/bindings/code.lm2#L2940)
+- [`code\jit\sljit_emit_call`](../../docs/core_catalog/bindings/code.lm2#L2859)
+- [`code\jit\sljit_emit_icall`](../../docs/core_catalog/bindings/code.lm2#L2873)
+- [`code\jit\sljit_emit_ijump`](../../docs/core_catalog/bindings/code.lm2#L2874)
+- [`code\jit\sljit_emit_jump`](../../docs/core_catalog/bindings/code.lm2#L2875)
+- [`code\jit\sljit_emit_label`](../../docs/core_catalog/bindings/code.lm2#L2876)
+- [`code\jit\sljit_emit_return`](../../docs/core_catalog/bindings/code.lm2#L2891)
+- [`code\jit\sljit_emit_return_to`](../../docs/core_catalog/bindings/code.lm2#L2892)
+- [`code\jit\sljit_emit_return_void`](../../docs/core_catalog/bindings/code.lm2#L2893)
 
 <a id="purpose-registers"></a>
 ## Регистры, стек и константы
@@ -167,22 +167,22 @@ SIMD обрабатывает несколько элементов регист
 | `stack`, `start_size`, `max_size`, `new_start`, `extra_allocation`, `allocator_data` | Стек SLJIT, начальный/предельный размеры и резерв в байтах, новая начальная граница при resize; `allocator_data` передаётся выделителю. |
 | `func_ptr`, `context`, `func` | `set_function_context` заполняет `context` по адресу `addr` и функции `func`; `func_ptr`, если передан, получает адрес этого описания. |
 
-- [`code\jit\sljit_allocate_stack`](../../docs/core_catalog/bindings/base_sljit.lm3#L885)
-- [`code\jit\sljit_free_stack`](../../docs/core_catalog/bindings/base_sljit.lm3#L1761)
-- [`code\jit\sljit_get_const_addr`](../../docs/core_catalog/bindings/base_sljit.lm3#L1800)
-- [`code\jit\sljit_get_first_const`](../../docs/core_catalog/bindings/base_sljit.lm3#L1824)
-- [`code\jit\sljit_get_local_base`](../../docs/core_catalog/bindings/base_sljit.lm3#L1920)
-- [`code\jit\sljit_get_next_const`](../../docs/core_catalog/bindings/base_sljit.lm3#L1935)
-- [`code\jit\sljit_get_register_index`](../../docs/core_catalog/bindings/base_sljit.lm3#L1982)
-- [`code\jit\sljit_set_const`](../../docs/core_catalog/bindings/base_sljit.lm3#L2121)
-- [`code\jit\sljit_set_context`](../../docs/core_catalog/bindings/base_sljit.lm3#L2136)
-- [`code\jit\sljit_set_function_context`](../../docs/core_catalog/bindings/base_sljit.lm3#L2166)
-- [`code\jit\sljit_set_target`](../../docs/core_catalog/bindings/base_sljit.lm3#L2208)
-- [`code\jit\sljit_stack_resize`](../../docs/core_catalog/bindings/base_sljit.lm3#L2221)
-- [`code\jit\sljit_emit_const`](../../docs/core_catalog/bindings/base_sljit.lm3#L1064)
-- [`code\jit\sljit_emit_enter`](../../docs/core_catalog/bindings/base_sljit.lm3#L1080)
-- [`code\jit\sljit_emit_fset32`](../../docs/core_catalog/bindings/base_sljit.lm3#L1232)
-- [`code\jit\sljit_emit_fset64`](../../docs/core_catalog/bindings/base_sljit.lm3#L1246)
+- [`code\jit\sljit_allocate_stack`](../../docs/core_catalog/bindings/code.lm2#L2848)
+- [`code\jit\sljit_free_stack`](../../docs/core_catalog/bindings/code.lm2#L2905)
+- [`code\jit\sljit_get_const_addr`](../../docs/core_catalog/bindings/code.lm2#L2909)
+- [`code\jit\sljit_get_first_const`](../../docs/core_catalog/bindings/code.lm2#L2911)
+- [`code\jit\sljit_get_local_base`](../../docs/core_catalog/bindings/code.lm2#L2919)
+- [`code\jit\sljit_get_next_const`](../../docs/core_catalog/bindings/code.lm2#L2920)
+- [`code\jit\sljit_get_register_index`](../../docs/core_catalog/bindings/code.lm2#L2924)
+- [`code\jit\sljit_set_const`](../../docs/core_catalog/bindings/code.lm2#L2935)
+- [`code\jit\sljit_set_context`](../../docs/core_catalog/bindings/code.lm2#L2936)
+- [`code\jit\sljit_set_function_context`](../../docs/core_catalog/bindings/code.lm2#L2938)
+- [`code\jit\sljit_set_target`](../../docs/core_catalog/bindings/code.lm2#L2941)
+- [`code\jit\sljit_stack_resize`](../../docs/core_catalog/bindings/code.lm2#L2942)
+- [`code\jit\sljit_emit_const`](../../docs/core_catalog/bindings/code.lm2#L2861)
+- [`code\jit\sljit_emit_enter`](../../docs/core_catalog/bindings/code.lm2#L2862)
+- [`code\jit\sljit_emit_fset32`](../../docs/core_catalog/bindings/code.lm2#L2871)
+- [`code\jit\sljit_emit_fset64`](../../docs/core_catalog/bindings/code.lm2#L2872)
 
 <a id="purpose-code"></a>
 ## Код, память и исполнение
@@ -197,22 +197,22 @@ SIMD обрабатывает несколько элементов регист
 | `code`, `exec_allocator_data` | `generate_code` возвращает исполняемый код; `options` выбирает SLJIT_GENERATE_CODE_*. `exec_allocator_data` относится к allocator исполняемой памяти и передаётся также в free_code. |
 | `verbose` | Поток FILE для диагностического вывода; NULL отключает вывод. |
 
-- [`code\jit\sljit_alloc_memory`](../../docs/core_catalog/bindings/base_sljit.lm3#L872)
-- [`code\jit\sljit_compiler_get_allocator_data`](../../docs/core_catalog/bindings/base_sljit.lm3#L911)
-- [`code\jit\sljit_compiler_get_user_data`](../../docs/core_catalog/bindings/base_sljit.lm3#L923)
-- [`code\jit\sljit_compiler_set_user_data`](../../docs/core_catalog/bindings/base_sljit.lm3#L935)
-- [`code\jit\sljit_compiler_verbose`](../../docs/core_catalog/bindings/base_sljit.lm3#L948)
-- [`code\jit\sljit_create_compiler`](../../docs/core_catalog/bindings/base_sljit.lm3#L961)
-- [`code\jit\sljit_deserialize_compiler`](../../docs/core_catalog/bindings/base_sljit.lm3#L973)
-- [`code\jit\sljit_free_code`](../../docs/core_catalog/bindings/base_sljit.lm3#L1736)
-- [`code\jit\sljit_free_compiler`](../../docs/core_catalog/bindings/base_sljit.lm3#L1749)
-- [`code\jit\sljit_free_unused_memory_exec`](../../docs/core_catalog/bindings/base_sljit.lm3#L865)
-- [`code\jit\sljit_generate_code`](../../docs/core_catalog/bindings/base_sljit.lm3#L1774)
-- [`code\jit\sljit_get_compiler_error`](../../docs/core_catalog/bindings/base_sljit.lm3#L1788)
-- [`code\jit\sljit_get_executable_offset`](../../docs/core_catalog/bindings/base_sljit.lm3#L1812)
-- [`code\jit\sljit_get_generated_code_size`](../../docs/core_catalog/bindings/base_sljit.lm3#L1860)
-- [`code\jit\sljit_serialize_compiler`](../../docs/core_catalog/bindings/base_sljit.lm3#L2095)
-- [`code\jit\sljit_set_compiler_memory_error`](../../docs/core_catalog/bindings/base_sljit.lm3#L2109)
+- [`code\jit\sljit_alloc_memory`](../../docs/core_catalog/bindings/code.lm2#L2847)
+- [`code\jit\sljit_compiler_get_allocator_data`](../../docs/core_catalog/bindings/code.lm2#L2850)
+- [`code\jit\sljit_compiler_get_user_data`](../../docs/core_catalog/bindings/code.lm2#L2851)
+- [`code\jit\sljit_compiler_set_user_data`](../../docs/core_catalog/bindings/code.lm2#L2852)
+- [`code\jit\sljit_compiler_verbose`](../../docs/core_catalog/bindings/code.lm2#L2853)
+- [`code\jit\sljit_create_compiler`](../../docs/core_catalog/bindings/code.lm2#L2854)
+- [`code\jit\sljit_deserialize_compiler`](../../docs/core_catalog/bindings/code.lm2#L2855)
+- [`code\jit\sljit_free_code`](../../docs/core_catalog/bindings/code.lm2#L2903)
+- [`code\jit\sljit_free_compiler`](../../docs/core_catalog/bindings/code.lm2#L2904)
+- [`code\jit\sljit_free_unused_memory_exec`](../../docs/core_catalog/bindings/code.lm2#L2906)
+- [`code\jit\sljit_generate_code`](../../docs/core_catalog/bindings/code.lm2#L2907)
+- [`code\jit\sljit_get_compiler_error`](../../docs/core_catalog/bindings/code.lm2#L2908)
+- [`code\jit\sljit_get_executable_offset`](../../docs/core_catalog/bindings/code.lm2#L2910)
+- [`code\jit\sljit_get_generated_code_size`](../../docs/core_catalog/bindings/code.lm2#L2914)
+- [`code\jit\sljit_serialize_compiler`](../../docs/core_catalog/bindings/code.lm2#L2933)
+- [`code\jit\sljit_set_compiler_memory_error`](../../docs/core_catalog/bindings/code.lm2#L2934)
 
 <a id="example-capi_b9a63a4225f0c477"></a>
 ### Пример: `code\jit\sljit_get_compiler_error`
@@ -223,12 +223,11 @@ SIMD обрабатывает несколько элементов регист
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_base_sljit\capi_b9a63a4225f0c477(request := activeRequest)
+            return: code\jit\sljit\prepared\sljit_get_compiler_error(request := activeRequest)
 ```
 
 Подготовленный request содержит следующие нативные аргументы:
@@ -244,7 +243,7 @@ Examples:
 
 В проверке примера ожидается: `0`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/base_sljit.help.lmx#L50) · [Тест на LMX](../../docs/core_catalog/bindings/base_sljit.help.lmx#L72)
+[Пример на LMX](../../docs/core_catalog/bindings/base_sljit.help.lmx#L52) · [Тест на LMX](../../docs/core_catalog/bindings/base_sljit.help.lmx#L73)
 
 
 <a id="purpose-configuration"></a>
@@ -258,11 +257,11 @@ Examples:
 | `compiler`, `current_flags` | `set_current_flags` сообщает `compiler`, какие flags уже установлены перед следующим использованием. |
 | `addr`, `size`, `executable_offset` | Адрес и размер в байтах выбирают буфер только для чтения; `executable_offset` связывает записываемое и исполняемое отображения. Пара start_writing → end_writing разрешает изменение одного буфера за раз. |
 
-- [`code\jit\sljit_cmp_info`](../../docs/core_catalog/bindings/base_sljit.lm3#L899)
-- [`code\jit\sljit_get_platform_name`](../../docs/core_catalog/bindings/base_sljit.lm3#L1971)
-- [`code\jit\sljit_has_cpu_feature`](../../docs/core_catalog/bindings/base_sljit.lm3#L1995)
-- [`code\jit\sljit_read_only_buffer_end_writing`](../../docs/core_catalog/bindings/base_sljit.lm3#L2067)
-- [`code\jit\sljit_read_only_buffer_start_writing`](../../docs/core_catalog/bindings/base_sljit.lm3#L2081)
-- [`code\jit\sljit_set_current_flags`](../../docs/core_catalog/bindings/base_sljit.lm3#L2153)
+- [`code\jit\sljit_cmp_info`](../../docs/core_catalog/bindings/code.lm2#L2849)
+- [`code\jit\sljit_get_platform_name`](../../docs/core_catalog/bindings/code.lm2#L2923)
+- [`code\jit\sljit_has_cpu_feature`](../../docs/core_catalog/bindings/code.lm2#L2925)
+- [`code\jit\sljit_read_only_buffer_end_writing`](../../docs/core_catalog/bindings/code.lm2#L2931)
+- [`code\jit\sljit_read_only_buffer_start_writing`](../../docs/core_catalog/bindings/code.lm2#L2932)
+- [`code\jit\sljit_set_current_flags`](../../docs/core_catalog/bindings/code.lm2#L2937)
 
 [Все группы операторов](../operators.ru.md)

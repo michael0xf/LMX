@@ -1904,6 +1904,16 @@ fn: lm_graph_emit_declaration (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: code; c.Lmx@:
     int: result 0
     int: status 0
     lm_graph_emit_leave_text(leave_failure, temps[1], 1)
+    char@: required_name c.lmx_graph_slot_name(g, holder, index)
+    if: declared_holder != 0 && c.lmx_graph_record_mark(g, c.lmx_graph_get_in(g, declared_holder, declared_index), required_name, c.lmx_graph_intern("required", 8U)) != 0
+        c.fputs("        if: lmx_graph_required_actual(l2_g, lmx_call_code, ", f)
+        lm_graph_emit_quoted_word(f, required_name)
+        c.fputs(", lmx_graph_get_in(l2_g, ", f)
+        status := lm_graph_emit_address(g, f, code, declared_holder)
+        if: status != 0
+            return: status
+        c.fprintf(f, ", %zuU)) != 0\n            %s\n", declared_index, leave_failure)
+    ---
     if: c.lmx_graph_type_form(g, raw) = 3
         c.fputs("        if: lmx_graph_reach_array_place(l2_g, lmx_call_code, ", f)
         status := lm_graph_emit_address(g, f, code, holder)
@@ -2022,7 +2032,7 @@ fn: lm_graph_emit_block (c.LmxGraph@: g; c.FILE@: f; c.Lmx@: code; c.Lmx@: body;
             status := lm_graph_emit_scope(g, f, code, body, 0, temps)
         if: status != 0
             return: status
-        # A reached `required:` over names is the use of each name and its check, at run time, as in the interpreter (lmx_graph_block_required);
+        # A reached `required:` checks explicit actual supply in this invocation, as in the interpreter (lmx_graph_block_required);
         # it comes before the modifiers over declarations, which count a written name as a declaration.
         marked := c.lmx_graph_required_names(g, c.lmx_graph_get_in(g, body, i))
         if: marked != 0U

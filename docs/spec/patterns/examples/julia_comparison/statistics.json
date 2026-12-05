@@ -1,6 +1,6 @@
 {
   "suite": "julia",
-  "edition": "2026-12-02",
+  "edition": "2026-12-05",
   "metrics": "Full-source Unicode code points; whitespace by str.isspace; comments and Throws retained.",
   "legacy_lmx_role": "functional compatibility mirror only",
   "totals": {
@@ -20,10 +20,10 @@
     },
     "implementation": {
       "LMX": {
-        "characters_with_whitespace": 22644,
-        "characters_without_whitespace": 14033,
-        "nonblank_lines": 705,
-        "utf8_bytes": 22644
+        "characters_with_whitespace": 21949,
+        "characters_without_whitespace": 13521,
+        "nonblank_lines": 679,
+        "utf8_bytes": 21949
       },
       "Julia": {
         "characters_with_whitespace": 11305,
@@ -39,10 +39,10 @@
     "foreign": 2752
   },
   "shared_lmx": {
-    "characters_with_whitespace": 23449,
-    "characters_without_whitespace": 15660,
-    "nonblank_lines": 822,
-    "utf8_bytes": 23502
+    "characters_with_whitespace": 22897,
+    "characters_without_whitespace": 15256,
+    "nonblank_lines": 802,
+    "utf8_bytes": 22950
   },
   "rows": [
     {
@@ -590,10 +590,10 @@
       "role": "implementation",
       "language": "LMX",
       "title": "Упорядоченные обходы, предикаты и свёртки",
-      "characters_with_whitespace": 8395,
-      "characters_without_whitespace": 5356,
-      "nonblank_lines": 293,
-      "utf8_bytes": 8395
+      "characters_with_whitespace": 8014,
+      "characters_without_whitespace": 5074,
+      "nonblank_lines": 279,
+      "utf8_bytes": 8014
     },
     {
       "id": "JI01",
@@ -610,10 +610,10 @@
       "role": "implementation",
       "language": "LMX",
       "title": "Границы, маски и устройство массивов",
-      "characters_with_whitespace": 6069,
-      "characters_without_whitespace": 3747,
-      "nonblank_lines": 188,
-      "utf8_bytes": 6069
+      "characters_with_whitespace": 5927,
+      "characters_without_whitespace": 3645,
+      "nonblank_lines": 182,
+      "utf8_bytes": 5927
     },
     {
       "id": "JI02",
@@ -630,10 +630,10 @@
       "role": "implementation",
       "language": "LMX",
       "title": "Изменение диапазона с сохранением target",
-      "characters_with_whitespace": 3684,
-      "characters_without_whitespace": 2512,
-      "nonblank_lines": 90,
-      "utf8_bytes": 3684
+      "characters_with_whitespace": 3580,
+      "characters_without_whitespace": 2433,
+      "nonblank_lines": 87,
+      "utf8_bytes": 3580
     },
     {
       "id": "JI03",
@@ -650,10 +650,10 @@
       "role": "implementation",
       "language": "LMX",
       "title": "Сортировка, уникальность и группировка",
-      "characters_with_whitespace": 4496,
-      "characters_without_whitespace": 2418,
-      "nonblank_lines": 134,
-      "utf8_bytes": 4496
+      "characters_with_whitespace": 4428,
+      "characters_without_whitespace": 2369,
+      "nonblank_lines": 131,
+      "utf8_bytes": 4428
     },
     {
       "id": "JI04",

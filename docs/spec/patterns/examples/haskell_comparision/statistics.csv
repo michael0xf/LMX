@@ -18,7 +18,7 @@ R07,User operand and preserved computation,related_analogy,156,156,217,12,12,10
 R09,Uninitialized payload and local versus graph write,related_analogy,189,189,454,13,13,17
 A01,Shared structural slots and replacement field identity,related_analogy,128,128,486,11,11,14
 V02,Whole ASCII ticket-code predicate,complete_pair,226,161,146,19,6,7
-V03,Inject a read dependency and check interaction counts,complete_pair,327,317,459,24,22,14
+V03,Inject a read dependency and check interaction counts,complete_pair,309,299,459,24,22,14
 V04,Distinguish a named failure from a numeric result,complete_pair,159,159,257,16,16,9
 V05,Command/read integration check and fault modes,complete_pair,596,596,885,39,39,31
 M01,Serial state updates at one Message owner,complete_pair,93,93,425,9,9,14

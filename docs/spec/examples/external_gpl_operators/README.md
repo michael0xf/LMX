@@ -56,7 +56,6 @@ ExternalOps:
     int: depth
     @: right
     const: int: PRIORITY 70
-    required: left right
     return: @
     mipMax:
         return: Solvers\maximize(\left; \right)

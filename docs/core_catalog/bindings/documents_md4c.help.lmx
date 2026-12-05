@@ -4,8 +4,8 @@ C99Help_documents_md4c:
     int: formatVersion 1
     []char: language "en"
     []char: component "documents:md4c"
-    []char: revision "2026-11-30"
-    []char: adapterFile "documents_md4c.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "document.lm2"
     []char: catalogFile "../catalog/documents_md4c.lmx"
     []char: plansFile "../adapter_plans/documents_md4c.lmx"
     []char: signaturesFile "../signatures/components/documents_md4c.lmx"
@@ -29,7 +29,7 @@ C99Help_documents_md4c:
             []char: operation "Разбор трёхбайтового заголовка Markdown # H с обработчиками, принимающими каждое событие."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: request "Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture."
         []char: bridge "BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer."
         []char: condition00 "Register all required callbacks for the entire parse; they may collect events but cannot substitute asynchronous Message for a required immediate C status return."
@@ -38,6 +38,8 @@ C99Help_documents_md4c:
     ---
     Fixture:
         []char: entry "capi_30bf1b1fd3228f1f"
+        []char: adapter "document\\markup\\md_parse"
+        []char: call "document\\markup\\md4c\\prepared\\md_parse"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         argument00:
             []char: name "text"
@@ -63,12 +65,11 @@ C99Help_documents_md4c:
     Examples:
         usage:
             @BridgeData\CallRequest: request
-            required: request
             return: @BridgeData\CallResult
             run:
                 throws: BridgeLowerError
                 @BridgeData\CallRequest: activeRequest request
-                return: C99Calls_documents_md4c\capi_30bf1b1fd3228f1f(request := activeRequest)
+                return: document\markup\md4c\prepared\md_parse(request := activeRequest)
     ---
     Tests:
         []char: file "documents_md4c.help.lmx"
@@ -103,7 +104,6 @@ C99Help_documents_md4c:
             @C99Help_documents_md4c\Contracts\ObserveHeadingLevel: observeHeadingLevel
             @C99Help_documents_md4c\Contracts\ObserveHeadingText: observeHeadingText
             @C99Help_documents_md4c\Contracts\ObserveBalancedHeadingEvents: observeBalancedHeadingEvents
-            required: request observeEventCount observeHeadingLevel observeHeadingText observeBalancedHeadingEvents
             return: int
             check:
                 throws: BridgeLowerError copy(@observeEventCount\throws) copy(@observeHeadingLevel\throws) copy(@observeHeadingText\throws) copy(@observeBalancedHeadingEvents\throws)

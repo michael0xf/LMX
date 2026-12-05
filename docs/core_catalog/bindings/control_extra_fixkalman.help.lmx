@@ -4,8 +4,8 @@ C99Help_control_extra_fixkalman:
     int: formatVersion 1
     []char: language "en"
     []char: component "control_extra:fixkalman"
-    []char: revision "2026-11-30"
-    []char: adapterFile "control_extra_fixkalman.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "math.lm2"
     []char: catalogFile "../catalog/control_extra_fixkalman.lmx"
     []char: plansFile "../adapter_plans/control_extra_fixkalman.lmx"
     []char: signaturesFile "../signatures/components/control_extra_fixkalman.lmx"
@@ -29,7 +29,7 @@ C99Help_control_extra_fixkalman:
             []char: operation "Получение заимствованной матрицы вектора состояния 2 × 1 инициализированного фильтра."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: request "Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture."
         []char: bridge "BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer."
         []char: condition00 "Keep the filter alive; the returned pointer aliases kf.x and is not an allocated matrix copy. Admit mf16 layout and compare both alias identity and the two zero entries."
@@ -38,6 +38,8 @@ C99Help_control_extra_fixkalman:
     ---
     Fixture:
         []char: entry "capi_a9346de9013bf90a"
+        []char: adapter "math\\filter\\kalman_get_state_vector"
+        []char: call "math\\filter\\fixkalman\\prepared\\kalman_get_state_vector"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         argument00:
             []char: name "kf"
@@ -54,12 +56,11 @@ C99Help_control_extra_fixkalman:
     Examples:
         usage:
             @BridgeData\CallRequest: request
-            required: request
             return: @BridgeData\CallResult
             run:
                 throws: BridgeLowerError
                 @BridgeData\CallRequest: activeRequest request
-                return: C99Calls_control_extra_fixkalman\capi_a9346de9013bf90a(request := activeRequest)
+                return: math\filter\fixkalman\prepared\kalman_get_state_vector(request := activeRequest)
     ---
     Tests:
         []char: file "control_extra_fixkalman.help.lmx"
@@ -106,7 +107,6 @@ C99Help_control_extra_fixkalman:
             @C99Help_control_extra_fixkalman\Contracts\ObserveMatrixErrors: observeMatrixErrors
             @C99Help_control_extra_fixkalman\Contracts\ObserveFirstRawFixedValue: observeFirstRawFixedValue
             @C99Help_control_extra_fixkalman\Contracts\ObserveSecondRawFixedValue: observeSecondRawFixedValue
-            required: request observeAliasesStateVector observeMatrixRows observeMatrixColumns observeMatrixErrors observeFirstRawFixedValue observeSecondRawFixedValue
             return: int
             check:
                 throws: BridgeLowerError copy(@observeAliasesStateVector\throws) copy(@observeMatrixRows\throws) copy(@observeMatrixColumns\throws) copy(@observeMatrixErrors\throws) copy(@observeFirstRawFixedValue\throws) copy(@observeSecondRawFixedValue\throws)

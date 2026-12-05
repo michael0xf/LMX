@@ -1,6 +1,6 @@
 # gw_required_place, 4 Dec 2026 (coder): the modifier required reached in CODE over an existing place
 # Norm: docs/spec/LMX_semantics.ru.md :645; #required-receiver
-# Expected by the norm: no refusal; int: seen 5
+# Expected by the current norm: refusal before the assignment; a local initializer is not an explicit actual.
 Case:
     int: seen 0
     run:

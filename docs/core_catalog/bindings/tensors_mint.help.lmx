@@ -4,8 +4,8 @@ C99Help_tensors_mint:
     int: formatVersion 1
     []char: language "en"
     []char: component "tensors:mint"
-    []char: revision "2026-11-30"
-    []char: adapterFile "tensors_mint.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "tensor.lm2"
     []char: catalogFile "../catalog/tensors_mint.lmx"
     []char: plansFile "../adapter_plans/tensors_mint.lmx"
     []char: signaturesFile "../signatures/components/tensors_mint.lmx"
@@ -29,7 +29,7 @@ C99Help_tensors_mint:
             []char: operation "Подсчёт элементов CPU-тензора формы [2,3,4]."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: request "Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture."
         []char: bridge "BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer."
         []char: condition00 "Build the actual CPU implementation once with MT_IMPLEMENTATION; a declaration-only include is insufficient."
@@ -38,6 +38,8 @@ C99Help_tensors_mint:
     ---
     Fixture:
         []char: entry "capi_8ec8ab463f0558b0"
+        []char: adapter "tensor\\mt_tensor_count_element"
+        []char: call "tensor\\mint\\prepared\\mt_tensor_count_element"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         argument00:
             []char: name "arg_t"
@@ -46,12 +48,11 @@ C99Help_tensors_mint:
     Examples:
         usage:
             @BridgeData\CallRequest: request
-            required: request
             return: @BridgeData\CallResult
             run:
                 throws: BridgeLowerError
                 @BridgeData\CallRequest: activeRequest request
-                return: C99Calls_tensors_mint\capi_8ec8ab463f0558b0(request := activeRequest)
+                return: tensor\mint\prepared\mt_tensor_count_element(request := activeRequest)
     ---
     Tests:
         []char: file "tensors_mint.help.lmx"
@@ -62,7 +63,6 @@ C99Help_tensors_mint:
         []char: oracle "Count the elements of a CPU tensor with shape [2,3,4]."
         behavior:
             @BridgeData\CallRequest: request
-            required: request
             return: int
             check:
                 throws: BridgeLowerError

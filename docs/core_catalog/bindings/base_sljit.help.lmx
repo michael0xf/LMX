@@ -4,8 +4,8 @@ C99Help_base_sljit:
     int: formatVersion 1
     []char: language "en"
     []char: component "base:sljit"
-    []char: revision "2026-11-30"
-    []char: adapterFile "base_sljit.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "code.lm2"
     []char: catalogFile "../catalog/base_sljit.lmx"
     []char: plansFile "../adapter_plans/base_sljit.lmx"
     []char: signaturesFile "../signatures/components/base_sljit.lmx"
@@ -29,7 +29,7 @@ C99Help_base_sljit:
             []char: operation "Проверка нового компилятора до выдачи первой инструкции."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: request "Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture."
         []char: bridge "BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer."
         []char: condition00 "Create the compiler using the supported target profile and keep it alive; free it after the query."
@@ -39,6 +39,8 @@ C99Help_base_sljit:
     ---
     Fixture:
         []char: entry "capi_b9a63a4225f0c477"
+        []char: adapter "code\\jit\\sljit_get_compiler_error"
+        []char: call "code\\jit\\sljit\\prepared\\sljit_get_compiler_error"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         argument00:
             []char: name "compiler"
@@ -50,12 +52,11 @@ C99Help_base_sljit:
     Examples:
         usage:
             @BridgeData\CallRequest: request
-            required: request
             return: @BridgeData\CallResult
             run:
                 throws: BridgeLowerError
                 @BridgeData\CallRequest: activeRequest request
-                return: C99Calls_base_sljit\capi_b9a63a4225f0c477(request := activeRequest)
+                return: code\jit\sljit\prepared\sljit_get_compiler_error(request := activeRequest)
     ---
     Tests:
         []char: file "base_sljit.help.lmx"
@@ -72,7 +73,6 @@ C99Help_base_sljit:
         behavior:
             @BridgeData\CallRequest: request
             @C99Help_base_sljit\Contracts\ObserveReturnValue: observeReturnValue
-            required: request observeReturnValue
             return: int
             check:
                 throws: BridgeLowerError copy(@observeReturnValue\throws)

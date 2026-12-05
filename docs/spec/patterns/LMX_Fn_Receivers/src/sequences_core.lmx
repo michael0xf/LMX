@@ -12,7 +12,6 @@
 
 FxSeqInfo:
     @: source
-    required: source
     return: @
     get:
         throws: copy(@FxThrows\kernel)
@@ -21,7 +20,6 @@ FxSeqInfo:
 FxSeqRead:
     @: source
     int: index
-    required: source index
     return: @
     read:
         throws: FxKernelFailure FxTypeToken ReceiverIndex
@@ -34,7 +32,6 @@ FxSeqRead:
 FxSeqAllocate:
     @: arrayType
     int: count
-    required: arrayType count
     return: @
     make:
         throws: FxKernelFailure FxTypeToken SequenceSize
@@ -49,7 +46,6 @@ FxSeqAllocate:
 
 FxSeqEmpty:
     @: source
-    required: source
     return: @
     make:
         throws: FxKernelFailure FxTypeToken SequenceSize
@@ -62,7 +58,6 @@ FxSeqSize:
     int: base
     int: extra
     int: limit
-    required: base extra limit
     return: int
     sum:
         throws: SequenceSize
@@ -76,7 +71,6 @@ FxSeqBounds:
     @: source
     int: begin
     int: end
-    required: source begin end
     return: int
     count:
         throws: FxKernelFailure FxTypeToken ReceiverIndex
@@ -92,7 +86,6 @@ FxSeqBounds:
 FxSeqAdmit:
     @: target
     @: value
-    required: target value
     return: @
     admit:
         throws: FxKernelFailure FxTypeToken SequenceElement
@@ -102,7 +95,6 @@ FxSeqStore:
     @: target
     int: index
     @: value
-    required: target index value
     write:
         throws: FxKernelFailure FxTypeToken ReceiverIndex SequenceElement
         @: ready FxSeqAdmit\admit(target; value)
@@ -111,7 +103,6 @@ FxSeqStore:
 FxSeqPush:
     @: target
     @: value
-    required: target value
     return: @
     append:
         throws: copy(@FxThrows\mutation)
@@ -127,7 +118,6 @@ FxSeqPush:
 # read one element at a time and do not prebox the complete dense source.
 FxSeqRecords:
     @: source
-    required: source
     return: @
     make:
         throws: copy(@FxThrows\sequence)
@@ -144,7 +134,6 @@ FxSeqRecords:
 # not a truth value. uninit:int is a different record and has no payload.
 FxSeqInteger:
     @: value
-    required: value
     return: int
     read:
         throws: SequenceElement
@@ -155,7 +144,6 @@ FxSeqInteger:
 
 FxSeqPredicate:
     @: value
-    required: value
     return: int
     truth:
         throws: FxPredicate

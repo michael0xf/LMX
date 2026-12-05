@@ -1,0 +1,67 @@
+# Typed LMX callback adapters; identical complete DATA is shared.
+# Native registration requires the admitted provider; this is not a C trampoline.
+
+C99CallbackAdapters_base_mpdecimal:
+    Callbacks:
+        mpd_callocfunc:
+            @C99Signatures_base_mpdecimal\Callbacks\mpd_callocfunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_base_mpdecimal\Callbacks\mpd_callocfunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_base_mpdecimal\capi_6c8e96bfec596853; sourceId := "capi_6c8e96bfec596853"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        mpd_free:
+            @C99Signatures_base_mpdecimal\Callbacks\mpd_free: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_base_mpdecimal\Callbacks\mpd_free; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_base_mpdecimal\capi_749adb98dd7c622d; sourceId := "capi_749adb98dd7c622d"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        mpd_mallocfunc:
+            @C99Signatures_base_mpdecimal\Callbacks\mpd_mallocfunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_base_mpdecimal\Callbacks\mpd_mallocfunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_base_mpdecimal\capi_6a10e68294f5a101; sourceId := "capi_6a10e68294f5a101"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        mpd_reallocfunc:
+            @C99Signatures_base_mpdecimal\Callbacks\mpd_reallocfunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_base_mpdecimal\Callbacks\mpd_reallocfunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_base_mpdecimal\capi_74d928d3bce47791; sourceId := "capi_74d928d3bce47791"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        mpd_traphandler:
+            @C99Signatures_base_mpdecimal\Callbacks\mpd_traphandler: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_base_mpdecimal\Callbacks\mpd_traphandler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_base_mpdecimal\capi_f6c3032bbf56577a; sourceId := "capi_f6c3032bbf56577a"; context := context; owner := owner; lifetime := lifetime)
+
+C99CallbackBuilderSignatures_base_mpdecimal:
+    Callbacks:
+        mpd_callocfunc :: C99CallbackAdapters_base_mpdecimal\Callbacks\mpd_callocfunc
+        mpd_free :: C99CallbackAdapters_base_mpdecimal\Callbacks\mpd_free
+        mpd_mallocfunc :: C99CallbackAdapters_base_mpdecimal\Callbacks\mpd_mallocfunc
+        mpd_reallocfunc :: C99CallbackAdapters_base_mpdecimal\Callbacks\mpd_reallocfunc
+        mpd_traphandler :: C99CallbackAdapters_base_mpdecimal\Callbacks\mpd_traphandler

@@ -177,14 +177,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "FxRetryValue:\n    @: operation\n    @: retryOn\n    int: limit\n    @: delay 0\n    @: arguments ()\n    required: operation retryOn limit\n    return: @\n    retry:\n        throws: copy(@FxThrows\\call) FxArity FxPredicate FxRecordArity ReceiverIndex\n        int: heldLimit limit\n        if: heldLimit < 1\n            throw: FxArity()\n        @: heldOperation operation\n        @: heldArguments arguments\n        @: heldRetryOn 0\n        @: heldDelay 0\n        if: heldLimit > 1\n            heldRetryOn := retryOn\n            heldDelay := delay\n        int: attempt 1\n        while: 1\n            @: result FxApply\\apply(heldOperation; heldArguments)\n            if: attempt = heldLimit\n                return: result\n            @: retryArgs FxTwo\\make(result; (attempt FxRecordOperands\\record))\n            if: FxSeqPredicate\\truth(FxApply\\apply(heldRetryOn; retryArgs)) = 0\n                return: result\n            if: heldDelay != 0\n                FxApply\\apply(heldDelay; FxOne\\make((attempt FxRecordOperands\\record)))\n            attempt += 1\n\nHttp503:\n    int: status\n    int: attempt\n    return: int\n    retryOn:\n        return: status = 503\n",
+          "code": "FxRetryValue:\n    @: operation\n    @: retryOn\n    int: limit\n    @: delay 0\n    @: arguments ()\n    return: @\n    retry:\n        throws: copy(@FxThrows\\call) FxArity FxPredicate FxRecordArity ReceiverIndex\n        int: heldLimit limit\n        if: heldLimit < 1\n            throw: FxArity()\n        @: heldOperation operation\n        @: heldArguments arguments\n        @: heldRetryOn 0\n        @: heldDelay 0\n        if: heldLimit > 1\n            heldRetryOn := retryOn\n            heldDelay := delay\n        int: attempt 1\n        while: 1\n            @: result FxApply\\apply(heldOperation; heldArguments)\n            if: attempt = heldLimit\n                return: result\n            @: retryArgs FxTwo\\make(result; (attempt FxRecordOperands\\record))\n            if: FxSeqPredicate\\truth(FxApply\\apply(heldRetryOn; retryArgs)) = 0\n                return: result\n            if: heldDelay != 0\n                FxApply\\apply(heldDelay; FxOne\\make((attempt FxRecordOperands\\record)))\n            attempt += 1\n\nHttp503:\n    int: status\n    int: attempt\n    return: int\n    retryOn:\n        return: status = 503\n",
           "notes_ru": "Точное текущее определение FxRetryValue извлечено из общего ядра. Клиенты используют его каноническое имя и явные доменные аргументы; второго алгоритма в локальном модуле нет. Общие зависимости перечислены и считаются один раз в [реестре](../COMMON_OPERATION_DEPENDENCIES.md). Изменённый исходник LMX не исполнялся. Http503 — только профиль retryOn(status; attempt), а не второй цикл повторения.",
           "notes_en": "The exact current FxRetryValue definitions are extracted from the common core. Clients use canonical names and explicit domain arguments. The dependency ledger accounts for shared definitions once; no local duplicate algorithm is introduced. The revised LMX source has not been executed. Http503 is only the retryOn(status; attempt) profile, not a second retry loop.",
           "metrics": {
-            "characters": 747,
-            "nonblank_lines": 37,
-            "utf8_bytes": 1146,
-            "sha256": "ae7d3b501d4de77962909ae1886bfd741e322920b865fe2566016ce17c36cc12"
+            "characters": 717,
+            "nonblank_lines": 36,
+            "utf8_bytes": 1108,
+            "sha256": "58e4b19f78a03121efffddf14fdabfc51da2f6c8e5331fc0fb9f7d979eccd4f5"
           }
         },
         {

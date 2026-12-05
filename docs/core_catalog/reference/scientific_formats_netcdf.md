@@ -1,6 +1,8 @@
 # scientific_formats:netcdf
 
-[Первичный LMX-каталог](../catalog/scientific_formats_netcdf.lmx) · [Тела LMX](../bindings/scientific_formats_netcdf.lm3) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
+[Первичный LMX-каталог](../catalog/scientific_formats_netcdf.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
+
+Адаптеры: [document\json](../bindings/document.lm2#L78871) · [document\netcdf](../bindings/document.lm2#L83783) · [seq](../bindings/seq.lm2#L5798).
 
 Версия: `4.10.1`.
 Записей: **631**; кандидатов вызова: **514**; scalar prototypes: **0**.
@@ -21,7 +23,7 @@ CMake: `LMX::netcdf`.
 
 ## Типизированные черновики 2026-11-29
 
-[Планы параметров и результата](../adapter_plans/scientific_formats_netcdf.lmx) описывают все **631** записи этого компонента. Для **514** кандидатов есть конкретный `c.*` переход; сложные вызовы дополнены именованными типизированными DATA-контекстами. `C99Typed_<capi_id>\invoke` строит точный позиционный запрос и использует прежний `C99Calls_...` без дублирования native-тела. Метаданные callback/template не становятся вызываемыми API. [Договор и воспроизведение](../ADAPTER_DRAFTS_2026-11-29.ru.md). Статус исполнения LMX остаётся **NOT_RUN**.
+[Планы параметров и результата](../adapter_plans/scientific_formats_netcdf.lmx) описывают все **631** записи этого компонента. Для **514** кандидатов есть конкретный `c.*` переход; сложные вызовы дополнены именованными типизированными DATA-контекстами. Группированный метод строит точный позиционный запрос и использует библиотечную группу `prepared` без дублирования native-тела. Метаданные callback/template не становятся вызываемыми API. [Договор и воспроизведение](../ADAPTER_DRAFTS_2026-11-29.ru.md). Статус исполнения LMX остаётся **NOT_RUN**.
 
 ## Уточнение native-допуска — 30 ноября 2026
 

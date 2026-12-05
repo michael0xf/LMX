@@ -1,6 +1,6 @@
-# A1_required: the instance is a value: required is satisfied
+# A1_required: an Array instance is not an explicit actual of this call
 # Form: []int: a, required: a
-# Norm: ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2
+# Norm: ARRAY_STORAGE #array-declaration and #fixed-and-dynamic; REVISION_2026-12-02 section 2; plan 29.12 step 2; semantics #required-receiver
 Case:
     int: seen 0
     run:

@@ -97,7 +97,7 @@ runtime, context, owner или native resource. Эти внешние объек
 
 Основной проход исправил 88 model factories. Дополнительные подтверждённые случаи
 закрыты в примере CODE-local isolation, simulation state/snapshots и
-[signature usage](../../../core_catalog/signatures/examples/usage.lm3).
+[signature usage](../../../core_catalog/signatures/examples/usage.lm2).
 В closure-примере S10 выделен отдельный `AdderPrototype` с настоящим готовым
 полем состояния: глубокое копирование отсутствующего scalar payload само по
 себе не создаёт места, в которое затем можно записать значение через граф.

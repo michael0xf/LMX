@@ -81,9 +81,9 @@ SQLite snapshot, поэтому переключение `active` другим �
    [`ports.lmx`](../../runtime_server/src/ports.lmx),
    [`catalogue.lmx`](../../runtime_server/src/catalogue.lmx).
 3. [`src/models.lmx`](src/models.lmx).
-4. [`src/native.lmx`](src/native.lmx).
-5. [`src/catalogue.lmx`](src/catalogue.lmx).
-6. [`examples/catalogue_adapters.lmx`](examples/catalogue_adapters.lmx).
+4. [`src/native.lm2`](src/native.lm2).
+5. [`src/catalogue.lm2`](src/catalogue.lm2).
+6. [`examples/catalogue_adapters.lm2`](examples/catalogue_adapters.lm2).
 
 | Вызов | Результат |
 |---|---|

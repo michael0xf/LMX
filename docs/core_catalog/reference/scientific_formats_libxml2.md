@@ -1,6 +1,8 @@
 # scientific_formats:libxml2
 
-[Первичный LMX-каталог](../catalog/scientific_formats_libxml2.lmx) · [Тела LMX](../bindings/scientific_formats_libxml2.lm3) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
+[Первичный LMX-каталог](../catalog/scientific_formats_libxml2.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
+
+Адаптеры: [document\html](../bindings/document.lm2#L73828) · [document\schema](../bindings/document.lm2#L114949) · [document\xml](../bindings/document.lm2#L119102) · [document\xpath](../bindings/document.lm2#L139690).
 
 Версия: `2.15.4`.
 Записей: **1574**; кандидатов вызова: **1380**; scalar prototypes: **72**.
@@ -21,4 +23,4 @@ CMake: `LMX::libxml2`.
 
 ## Типизированные черновики 2026-11-29
 
-[Планы параметров и результата](../adapter_plans/scientific_formats_libxml2.lmx) описывают все **1574** записи этого компонента. Для **1380** кандидатов есть конкретный `c.*` переход; сложные вызовы дополнены именованными типизированными DATA-контекстами. `C99Typed_<capi_id>\invoke` строит точный позиционный запрос и использует прежний `C99Calls_...` без дублирования native-тела. Метаданные callback/template не становятся вызываемыми API. [Договор и воспроизведение](../ADAPTER_DRAFTS_2026-11-29.ru.md). Статус исполнения LMX остаётся **NOT_RUN**.
+[Планы параметров и результата](../adapter_plans/scientific_formats_libxml2.lmx) описывают все **1574** записи этого компонента. Для **1380** кандидатов есть конкретный `c.*` переход; сложные вызовы дополнены именованными типизированными DATA-контекстами. Группированный метод строит точный позиционный запрос и использует библиотечную группу `prepared` без дублирования native-тела. Метаданные callback/template не становятся вызываемыми API. [Договор и воспроизведение](../ADAPTER_DRAFTS_2026-11-29.ru.md). Статус исполнения LMX остаётся **NOT_RUN**.

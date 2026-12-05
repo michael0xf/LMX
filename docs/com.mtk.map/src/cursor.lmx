@@ -5,7 +5,6 @@ MapCursorCreate:
     @: document
     int: position
     int: bias 1
-    required: document position
     return: @
     create:
         throws: copy(@MapThrows)
@@ -16,7 +15,6 @@ MapCursorCreate:
 
 MapCursorCheck:
     @: cursor
-    required: cursor
     return: @
     check:
         throws: copy(@MapThrows)
@@ -28,7 +26,6 @@ MapCursorCheck:
 
 MapCursorPosition:
     @: cursor
-    required: cursor
     return: int
     position:
         throws: copy(@MapThrows)
@@ -42,7 +39,6 @@ MapCursorPosition:
 
 MapCursorAddress:
     @: cursor
-    required: cursor
     return: int
     address:
         throws: copy(@MapThrows)
@@ -52,7 +48,6 @@ MapCursorAddress:
 
 MapCursorPath:
     @: cursor
-    required: cursor
     return: @
     path:
         throws: copy(@MapThrows)
@@ -62,7 +57,6 @@ MapCursorPath:
 MapCursorMove:
     @: cursor
     int: position
-    required: cursor position
     return: @
     move:
         throws: copy(@MapThrows)
@@ -76,7 +70,6 @@ MapCursorMove:
 
 MapCursorRelease:
     @: cursor
-    required: cursor
     return: @
     release:
         throws: copy(@MapThrows)
@@ -90,7 +83,6 @@ MapCursorRelease:
 
 MapCursorClone:
     @: cursor
-    required: cursor
     return: @
     clone:
         throws: copy(@MapThrows)
@@ -98,7 +90,6 @@ MapCursorClone:
 
 MapCursorRead:
     @: cursor
-    required: cursor
     return: @
     read:
         throws: copy(@MapThrows)
@@ -118,7 +109,6 @@ MapCursorRead:
 
 MapCursorPreviousValue:
     @: cursor
-    required: cursor
     return: @
     previousValue:
         throws: copy(@MapThrows)
@@ -140,7 +130,6 @@ MapCursorPreviousValue:
 
 MapCursorNext:
     @: cursor
-    required: cursor
     return: int
     next:
         throws: copy(@MapThrows)
@@ -161,7 +150,6 @@ MapCursorNext:
 
 MapCursorPrev:
     @: cursor
-    required: cursor
     return: int
     prev:
         throws: copy(@MapThrows)
@@ -185,7 +173,6 @@ MapCursorPrev:
 MapCursorCompare:
     @: left
     @: right
-    required: left right
     return: int
     compare:
         throws: copy(@MapThrows)
@@ -205,7 +192,6 @@ MapCursorInside:
     @: cursor
     @: head
     @: tail
-    required: cursor head tail
     return: int
     inside:
         throws: copy(@MapThrows)
@@ -216,7 +202,6 @@ MapCursorInside:
 MapCursorValuesUntil:
     @: cursor
     @: end
-    required: cursor end
     return: @
     valuesUntil:
         throws: copy(@MapThrows)
@@ -231,7 +216,6 @@ MapCursorValuesUntil:
 MapCursorAddPrev:
     @: cursor
     @: value
-    required: cursor value
     return: @
     addPrev:
         throws: copy(@MapThrows)
@@ -243,7 +227,6 @@ MapCursorAddPrev:
 MapCursorAddNext:
     @: cursor
     @: value
-    required: cursor value
     return: @
     addNext:
         throws: copy(@MapThrows)
@@ -254,7 +237,6 @@ MapCursorAddNext:
 
 MapCursorRemoveNext:
     @: cursor
-    required: cursor
     return: @
     removeNext:
         throws: copy(@MapThrows)
@@ -271,7 +253,6 @@ MapCursorRemoveNext:
 
 MapCursorRemovePrev:
     @: cursor
-    required: cursor
     return: @
     removePrev:
         throws: copy(@MapThrows)
@@ -290,7 +271,6 @@ MapCursorCollectAt:
     @: leaf
     int: slot
     @: result
-    required: leaf slot result
     return: @
     collectAt:
         throws: copy(@MapThrows)
@@ -308,7 +288,6 @@ MapCursorCollectAt:
 
 MapCursorAnnotationsAt:
     @: cursor
-    required: cursor
     return: @
     annotationsAt:
         throws: copy(@MapThrows)
@@ -339,7 +318,6 @@ MapSpanCreate:
     @: document
     int: begin
     int: end
-    required: document begin end
     return: @
     create:
         throws: copy(@MapThrows)
@@ -353,7 +331,6 @@ MapSpanCreate:
 
 MapSpanBounds:
     @: span
-    required: span
     return: @
     bounds:
         throws: copy(@MapThrows)
@@ -367,7 +344,6 @@ MapSpanBounds:
 
 MapSpanLength:
     @: span
-    required: span
     return: int
     length:
         throws: copy(@MapThrows)
@@ -378,7 +354,6 @@ MapSpanParentPosition:
     @: span
     int: position
     int: allowEnd 0
-    required: span position
     return: int
     parentPosition:
         throws: copy(@MapThrows)
@@ -390,7 +365,6 @@ MapSpanParentPosition:
 MapSpanItemAt:
     @: span
     int: position
-    required: span position
     return: @
     itemAt:
         throws: copy(@MapThrows)
@@ -400,7 +374,6 @@ MapSpanCursor:
     @: span
     int: position
     int: bias 1
-    required: span position
     return: @
     cursor:
         throws: copy(@MapThrows)
@@ -412,7 +385,6 @@ MapSpanCursor:
 MapSpanLocalPosition:
     @: span
     @: cursor
-    required: span cursor
     return: int
     localPosition:
         throws: copy(@MapThrows)
@@ -430,7 +402,6 @@ MapSpanInsert:
     @: span
     int: position
     @: value
-    required: span position value
     return: @
     insert:
         throws: copy(@MapThrows)
@@ -441,7 +412,6 @@ MapSpanErase:
     @: span
     int: begin
     int: end
-    required: span begin end
     return: int
     erase:
         throws: copy(@MapThrows)
@@ -453,7 +423,6 @@ MapSpanErase:
 
 MapSpanSnapshot:
     @: span
-    required: span
     return: @
     snapshot:
         throws: copy(@MapThrows)
@@ -464,7 +433,6 @@ MapSpanSnapshot:
 MapCursorCloneAt:
     @: cursor
     int: bias -1
-    required: cursor
     return: @
     cloneAt:
         throws: copy(@MapThrows)
@@ -475,7 +443,6 @@ MapCursorCloneAt:
 MapCursorSamePosition:
     @: left
     @: right
-    required: left right
     return: int
     samePosition:
         throws: copy(@MapThrows)
@@ -510,7 +477,6 @@ MapCursorRehome:
     @: cursor
     @: document
     int: position
-    required: cursor document position
     return: @
     rehome:
         throws: copy(@MapThrows)
@@ -528,7 +494,6 @@ MapCursorRehome:
 MapCursorReplace:
     @: cursor
     @: value
-    required: cursor value
     return: @
     replace:
         throws: copy(@MapThrows)
@@ -574,7 +539,6 @@ MapCursor:
 MapSpanCreateAt:
     @: headCursor
     @: tailCursor
-    required: headCursor tailCursor
     return: @
     createAt:
         throws: copy(@MapThrows)
@@ -608,7 +572,6 @@ MapCursorPrepare:
     @: leaf
     int: slot
     int: bias 1
-    required: document leaf slot
     return: @
     prepare:
         throws: copy(@MapThrows)
@@ -628,7 +591,6 @@ MapCursorPrepare:
 MapCursorPrepareAt:
     @: cursor
     int: bias -1
-    required: cursor
     return: @
     prepareAt:
         throws: copy(@MapThrows)
@@ -644,7 +606,6 @@ MapSpanPublish:
     @: document
     @: head
     @: tail
-    required: document head tail
     return: @
     publish:
         throws: copy(@MapThrows)

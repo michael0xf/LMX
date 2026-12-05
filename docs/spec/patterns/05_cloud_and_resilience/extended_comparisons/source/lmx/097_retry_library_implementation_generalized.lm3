@@ -191,7 +191,6 @@ FxRetryPost:
     int: maxDelay
     int: timeoutMs
     @: complete
-    required: request retryOn attempts delay firstDelay maxDelay timeoutMs complete
     return: @
     retryPost:
         throws: FxIndex

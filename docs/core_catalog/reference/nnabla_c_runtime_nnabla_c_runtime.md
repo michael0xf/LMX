@@ -1,7 +1,7 @@
 # nnabla_c_runtime:nnabla_c_runtime — NNabla C Runtime
 
 [Первичный LMX-каталог](../catalog/nnabla_c_runtime_nnabla_c_runtime.lmx) ·
-[LMX-тела](../bindings/nnabla_c_runtime_nnabla_c_runtime.lm3) ·
+[LMX-тела](../bindings/ml.lm2#L3088) ·
 [Типизированные планы](../adapter_plans/nnabla_c_runtime_nnabla_c_runtime.lmx) ·
 [Модели данных](../types/nnabla_models.lmx)
 
@@ -52,9 +52,7 @@ CMake-target **`LMX::nnabla_c_runtime`**, смысловой пакет **`ml\nn
 
 Для каждого допущенного API сохраняется одна точная C-сигнатура, все аргументы,
 возвращаемый тип, исходная позиция и выбранное ABI-имя. Сложные вызовы получают
-один `C99Calls_nnabla_c_runtime_nnabla_c_runtime\<id>` с конкретным `c.*`
-и `C99Typed_<id>\invoke`, который формирует точный позиционный запрос и
-переиспользует это тело. Единственный scalar-only entry `rt_nnb_version`
+группированный метод в `ml\nnabla\nnabla_c_runtime`, который формирует точный позиционный запрос и использует свой метод группы `prepared` с конкретным `c.*`. Единственный scalar-only entry `rt_nnb_version`
 использует прямой `c.lmx_nnabla_rt_nnb_version`.
 
 `BridgeLower\open/finish/release` остаются явной задачей интеграции L3/L2.

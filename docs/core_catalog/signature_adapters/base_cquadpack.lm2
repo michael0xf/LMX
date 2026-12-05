@@ -1,0 +1,81 @@
+# Typed LMX callback adapters; identical complete DATA is shared.
+# Native registration requires the admitted provider; this is not a C trampoline.
+
+C99CallbackAdapters_base_cquadpack:
+    Callbacks:
+        c99_quad_1d_func:
+            @C99Signatures_base_cquadpack\Callbacks\c99_quad_1d_func: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_base_cquadpack\Callbacks\c99_quad_1d_func; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_base_cquadpack\capi_b7d23844338161a8; sourceId := "capi_b7d23844338161a8"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        c99_quad_nd_func:
+            @C99Signatures_base_cquadpack\Callbacks\c99_quad_nd_func: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_base_cquadpack\Callbacks\c99_quad_nd_func; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_base_cquadpack\capi_ba337bacec470062; sourceId := "capi_ba337bacec470062"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        dq_function_type:
+            @C99Signatures_base_cquadpack\Callbacks\dq_function_type: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_base_cquadpack\Callbacks\dq_function_type; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_base_cquadpack\capi_8632e129f6855686; sourceId := "capi_8632e129f6855686"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        lmx_quadpack_dq_function_type:
+            @C99Signatures_base_cquadpack\Callbacks\lmx_quadpack_dq_function_type: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_base_cquadpack\Callbacks\lmx_quadpack_dq_function_type; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_base_cquadpack\capi_6a37f1ccb8dad0d7; sourceId := "capi_6a37f1ccb8dad0d7"; context := context; owner := owner; lifetime := lifetime)
+    ---
+    Frames:
+        G_K15W__arg_w:
+            @C99Signatures_base_cquadpack\CallbackFrames\G_K15W__arg_w: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_base_cquadpack\capi_03e39c056a6620c9_arg1; sourceId := "capi_03e39c056a6620c9"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        lmx_quadpack_G_K15W__arg_w:
+            @C99Signatures_base_cquadpack\CallbackFrames\lmx_quadpack_G_K15W__arg_w: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_base_cquadpack\capi_e8c5411c6cf317f1_arg1; sourceId := "capi_e8c5411c6cf317f1"; context := context; owner := owner; lifetime := lifetime)
+
+C99CallbackBuilderSignatures_base_cquadpack:
+    Callbacks:
+        c99_quad_1d_func :: C99CallbackAdapters_base_cquadpack\Callbacks\c99_quad_1d_func
+        c99_quad_nd_func :: C99CallbackAdapters_base_cquadpack\Callbacks\c99_quad_nd_func
+        dq_function_type :: C99CallbackAdapters_base_cquadpack\Callbacks\dq_function_type
+        lmx_quadpack_dq_function_type :: C99CallbackAdapters_base_cquadpack\Callbacks\lmx_quadpack_dq_function_type
+    Frames:
+        G_K15W__arg_w :: C99CallbackAdapters_base_cquadpack\Frames\G_K15W__arg_w
+        lmx_quadpack_G_K15W__arg_w :: C99CallbackAdapters_base_cquadpack\Frames\lmx_quadpack_G_K15W__arg_w

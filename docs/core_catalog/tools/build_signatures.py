@@ -136,30 +136,61 @@ def named_block(root, groups):
     return lines + [""]
 
 
-def builder_text(builder, target, evidence_path, source_id):
-    return [builder + ":", "    @" + target + ": target",
-            "    @BridgeAbi\\Signature: nativeSignature", "    @: context", "    @: owner",
-            "    []char: lifetime", "    required: target nativeSignature context owner lifetime",
-            "    return: @BridgeSignatureAdapters\\Callback", "    make:",
-            "        throws: BridgeLowerError",
-            "        return: BridgeSignatureCallbackBuild\\make(target := target; targetSignature := " + target
-            + "; nativeSignature := nativeSignature; sourceContract := " + evidence_path
-            + "; sourceId := " + catalog.q(source_id)
-            + "; context := context; owner := owner; lifetime := lifetime)", "",
-            builder + "Signature :: " + builder, ""]
+class CallbackBuilders:
+    """Share complete DATA declarations, including the exact target type path."""
+    def __init__(self, ci):
+        self.root = "C99CallbackAdapters_" + ci
+        self.signatures = "C99CallbackBuilderSignatures_" + ci
+        self.groups = {}
+        self.names = {"Callbacks": set(), "Frames": set()}
 
+    def add(self, label, target, evidence_path, source_id, frame=False):
+        section = "Frames" if frame else "Callbacks"
+        header = ("@" + target + ": target", "@BridgeAbi\\Signature: nativeSignature",
+                  "@: context", "@: owner", "[]char: lifetime",
+                  "return: @BridgeSignatureAdapters\\Callback")
+        key = (section, header)
+        if key not in self.groups:
+            if label in self.names[section]:
+                raise ValueError("Duplicate callback builder DATA name: " + label)
+            self.names[section].add(label)
+            self.groups[key] = {"label": label, "header": header, "methods": []}
+        group = self.groups[key]
+        method = "make" if not group["methods"] else "make_" + label
+        if any(item[0] == method for item in group["methods"]):
+            raise ValueError("Duplicate callback builder method: " + method)
+        call = ("BridgeSignatureFrameCallbackBuild\\make(target := target" if frame else
+                "BridgeSignatureCallbackBuild\\make(target := target; targetSignature := " + target)
+        call += ("; nativeSignature := nativeSignature; sourceContract := " + evidence_path
+                 + "; sourceId := " + catalog.q(source_id)
+                 + "; context := context; owner := owner; lifetime := lifetime)")
+        group["methods"].append((method, call))
+        return self.root + "\\" + section + "\\" + group["label"] + "\\" + method
 
-def frame_builder_text(builder, target, evidence_path, source_id):
-    return [builder + ":", "    @" + target + ": target",
-            "    @BridgeAbi\\Signature: nativeSignature", "    @: context", "    @: owner",
-            "    []char: lifetime", "    required: target nativeSignature context owner lifetime",
-            "    return: @BridgeSignatureAdapters\\Callback", "    make:",
-            "        throws: BridgeLowerError",
-            "        return: BridgeSignatureFrameCallbackBuild\\make(target := target"
-            + "; nativeSignature := nativeSignature; sourceContract := " + evidence_path
-            + "; sourceId := " + catalog.q(source_id)
-            + "; context := context; owner := owner; lifetime := lifetime)", "",
-            builder + "Signature :: " + builder, ""]
+    def render(self):
+        if not self.groups:
+            return []
+        lines = [self.root + ":"]
+        for section in ("Callbacks", "Frames"):
+            rows = sorted((g for (kind, _), g in self.groups.items() if kind == section),
+                          key=lambda g: g["label"])
+            if not rows:
+                continue
+            lines.append("    " + section + ":")
+            for group in rows:
+                lines.append("        " + group["label"] + ":")
+                lines.extend("            " + field for field in group["header"])
+                for method, call in group["methods"]:
+                    lines += ["            " + method + ":", "                throws: BridgeLowerError",
+                              "                return: " + call]
+        lines += ["", self.signatures + ":"]
+        for section in ("Callbacks", "Frames"):
+            names = sorted(self.names[section])
+            if names:
+                lines.append("    " + section + ":")
+                lines.extend("        " + name + " :: " + self.root + "\\" + section + "\\" + name
+                             for name in names)
+        return lines + [""]
 
 
 def serializable(value):
@@ -230,7 +261,8 @@ def render_component(component, plans, project):
             raise ValueError(eid + ": " + "; ".join(errors))
     shapes = Shapes(ci)
     groups = {key: {} for key in ("Facades", "Native", "Callbacks", "CallbackFrames", "Aliases")}
-    facts, rows, slots, bodies = {}, {}, {}, []
+    facts, rows, slots = {}, {}, {}
+    builders = CallbackBuilders(ci)
     native_paths, callback_paths, callback_builders = {}, {}, {}
     frame_paths, frame_builders = {}, {}
     counts = Counter(entries=len(entries), components=1)
@@ -259,11 +291,10 @@ def render_component(component, plans, project):
                 or description.get("array_suffix")
                 or description.get("pointer_depth", 1) not in (0, 1)):
             return path, ""
-        builder = "C99CallbackAdapter_" + evidence_key
         evidence_path = evidence_root + "\\" + evidence_key
-        bodies.extend(builder_text(builder, path, evidence_path, eid))
+        builder = builders.add(label, path, evidence_path, eid)
         counts["callback_builders"] += 1
-        return path, builder + "\\make"
+        return path, builder
 
     def add_frame_callback(eid, label, description, evidence_key):
         if description.get("status") != "PARTIAL":
@@ -276,10 +307,9 @@ def render_component(component, plans, project):
             raise ValueError("Duplicate normalized callback name: " + label)
         groups["CallbackFrames"][label] = "BridgeSignatureAdapters\\FrameTarget"
         path = root + "\\CallbackFrames\\" + label
-        builder = "C99CallbackFrameAdapter_" + evidence_key
-        bodies.extend(frame_builder_text(builder, path, evidence_root + "\\" + evidence_key, eid))
+        builder = builders.add(label, path, evidence_root + "\\" + evidence_key, eid, frame=True)
         counts["callback_frame_builders"] += 1
-        return path, builder + "\\make"
+        return path, builder
 
     for eid, (entry, placement) in sorted(decoded.items()):
         plan, label = plans[eid], labels[eid]
@@ -385,8 +415,9 @@ def render_component(component, plans, project):
     counts["contract_data_templates"] = len(shapes.rows)
     for group, declarations in groups.items():
         counts["named_signatures"] += len(declarations)
-    counts["named_signatures"] += counts["callback_builders"]
-    counts["named_signatures"] += counts["callback_frame_builders"]
+    counts["callback_data_groups"] = len(builders.groups)
+    counts["callback_data_reuse"] = counts["callback_builders"] + counts["callback_frame_builders"] - len(builders.groups)
+    counts["named_signatures"] += len(builders.groups)
     # SDK convention macros can occupy kilobytes and recur thousands of times
     # (notably SDL/OpenGL typedefs). Keep exact source evidence once; per-entry
     # references are ordinary catalogue paths, outside every signature DATA.
@@ -412,12 +443,14 @@ def render_component(component, plans, project):
     facts = {key: compact_fact(value) for key, value in facts.items()}
     counts["shared_evidence_records"] = len(shared)
     lines = ["# Generated by ../../tools/build_signatures.py; :: descriptions, not native entries.",
-             "# Facades read the actual DATA of ../../bindings/" + ci + ".lm3.",
+             "# Facades read the actual grouped DATA in ../../bindings/<package>.lm2.",
              "# Native/Callbacks describe converted LMX values; C ABI evidence stays separate.",
              "# Load only the selected component/profile; parser/translator/runtime NOT_RUN.", ""]
     lines += shapes.render() + named_block(root, groups)
-    if any(p["adapter_mode"] == "typed_prepared_gate" for p in plans.values()):
-        lines += ["C99PreparedSignature_" + ci + " :: C99Calls_" + ci, ""]
+    prepared_data = sorted({p["prepared_binding_path"].rsplit("\\", 1)[0]
+                            for p in plans.values() if p["adapter_mode"] == "typed_prepared_gate"})
+    if prepared_data:
+        lines += ["C99PreparedSignature_" + ci + " :: " + prepared_data[0], ""]
         counts["prepared_signatures"] += 1
         counts["named_signatures"] += 1
     lines += [index + ":", "    []char: format " + catalog.q(FORMAT),
@@ -436,7 +469,7 @@ def render_component(component, plans, project):
         lines += ["# Lossless shared convention/macro source evidence; *_ref uses these paths.", shared_root + ":"]
         lines += ["    @: " + key + " " + catalog.native(catalog.pack(value)) for key, value in sorted(shared.items())]
         lines += [""]
-    body = "# Typed LMX callback adapters. The shared builder preserves identity.\n# Native registration requires the admitted provider; this is not a C trampoline.\n\n" + "\n".join(bodies)
+    body = "# Typed LMX callback adapters; identical complete DATA is shared.\n# Native registration requires the admitted provider; this is not a C trampoline.\n\n" + "\n".join(builders.render())
     return {"source": catalog.explicit_cuts("\n".join(lines)),
             "adapters": catalog.explicit_cuts(body), "counts": dict(counts),
             "dispositions": {k: v for k, v in sorted(dispositions.items()) if v},
@@ -449,16 +482,25 @@ def generate(root, project, output=None, verify=False):
     components, _ = catalog.read_catalog(root)
     headers = header_inputs(project, components)
     inputs, outputs, reports = {}, {}, []
+    binding_index = adapters.binding_index(root)
+    inputs["bindings/index.json.gz"] = digest((root / "bindings/index.json.gz").read_bytes())
     totals, statuses = Counter(), Counter()
     for component in components:
         cp = root / "catalog" / (component.ci + ".lmx")
         pp = root / "adapter_plans" / (component.ci + ".lmx")
-        bp = root / "bindings" / (component.ci + ".lm3")
-        for path in (cp, pp, bp):
-            inputs[path.relative_to(root).as_posix()] = digest(path.read_bytes())
-        result = render_component(component, list(adapters._read_component(pp)), project)
+        plans = list(adapters._read_component(pp))
+        binding_files = {root / binding_index["entries"][plan["id"]]["adapter_file"]
+                         for plan in plans if plan["callable"]}
+        for plan in plans:
+            if plan["callable"] and binding_index["entries"][plan["id"]]["body_path"] != plan["binding_path"]:
+                raise ValueError("Binding index / plan route differs: " + plan["id"])
+        for path in (cp, pp, *sorted(binding_files)):
+            name = path.relative_to(root).as_posix()
+            if name not in inputs:
+                inputs[name] = digest(path.read_bytes())
+        result = render_component(component, plans, project)
         source = "signatures/components/" + component.ci + ".lmx"
-        wrapper = "signature_adapters/" + component.ci + ".lm3"
+        wrapper = "signature_adapters/" + component.ci + ".lm2"
         outputs[source] = result["source"].encode()
         if result["counts"].get("callback_builders") or result["counts"].get("callback_frame_builders"):
             outputs[wrapper] = result["adapters"].encode()
@@ -487,6 +529,10 @@ def generate(root, project, output=None, verify=False):
             path = destination / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(content)
+            if path.suffix == ".lm2" and path.parent.name == "signature_adapters":
+                obsolete = path.with_suffix(".lm3")
+                if obsolete.is_file():
+                    obsolete.unlink()
     for name in outputs:
         path = destination / name
         if path.is_file():

@@ -12,7 +12,7 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libLBFGS | [Help](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lmx) | [Adapters](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.lm3) | Minimize differentiable objectives through a synchronous value-and-gradient callback and optional progress callback. |
+| libLBFGS | [Help](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lmx) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L50353) | Minimize differentiable objectives through a synchronous value-and-gradient callback and optional progress callback. |
 
 <a id="purpose-operations"></a>
 ## Minimization and optimization
@@ -25,11 +25,11 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
 | `param`, `ptr_fx` | Stopping/line-search parameters and final objective-value destination. |
 | `err` | Completion code to obtain its textual description. |
 
-- [`math\optimize\lbfgs`](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.lm3#L54) — Start a L-BFGS optimization.
-- [`math\optimize\lbfgs_free`](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.lm3#L72) — Free an array of variables.
-- [`math\optimize\lbfgs_malloc`](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.lm3#L84) — Allocate an array for variables.
-- [`math\optimize\lbfgs_parameter_init`](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.lm3#L96) — Initialize L-BFGS parameters to the default values.
-- [`math\optimize\lbfgs_strerror`](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.lm3#L108) — Get string description of an lbfgs() return code.
+- [`math\optimize\lbfgs`](../../docs/core_catalog/bindings/math.lm2#L50472) — Start a L-BFGS optimization.
+- [`math\optimize\lbfgs_free`](../../docs/core_catalog/bindings/math.lm2#L50473) — Free an array of variables.
+- [`math\optimize\lbfgs_malloc`](../../docs/core_catalog/bindings/math.lm2#L50474) — Allocate an array for variables.
+- [`math\optimize\lbfgs_parameter_init`](../../docs/core_catalog/bindings/math.lm2#L50475) — Initialize L-BFGS parameters to the default values.
+- [`math\optimize\lbfgs_strerror`](../../docs/core_catalog/bindings/math.lm2#L50476) — Get string description of an lbfgs() return code.
 
 <a id="example-capi_3269b6dba5e31cab"></a>
 ### Example: `math\optimize\lbfgs`
@@ -40,12 +40,11 @@ Recognize the zero vector as the minimizer of sum(x[i]*x[i]) and return LBFGS_AL
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_knowledge_extra_liblbfgs\capi_3269b6dba5e31cab(request := activeRequest)
+            return: math\optimize\liblbfgs\prepared\lbfgs(request := activeRequest)
 ```
 
 The prepared request contains these native arguments:
@@ -66,7 +65,7 @@ Conditions of this example:
 
 The example check expects: `2`.
 
-[LMX example](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lmx#L68) · [LMX test](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lmx#L90)
+[LMX example](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lmx#L70) · [LMX test](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.help.lmx#L91)
 
 
 [All operator groups](../operators.en.md)

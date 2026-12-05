@@ -4,8 +4,8 @@ C99Help_text_hash_extra_libtess2:
     int: formatVersion 1
     []char: language "en"
     []char: component "text_hash_extra:libtess2"
-    []char: revision "2026-11-30"
-    []char: adapterFile "text_hash_extra_libtess2.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "geo.lm2"
     []char: catalogFile "../catalog/text_hash_extra_libtess2.lmx"
     []char: plansFile "../adapter_plans/text_hash_extra_libtess2.lmx"
     []char: signaturesFile "../signatures/components/text_hash_extra_libtess2.lmx"
@@ -29,7 +29,7 @@ C99Help_text_hash_extra_libtess2:
             []char: operation "Тесселяция треугольника (0,0), (1,0), (0,1) с получением одного треугольного элемента."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: request "Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture."
         []char: bridge "BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer."
         []char: condition00 "Create the tessellator successfully and check tessTesselate returned 1 before reading output counts. Use the selected TESSreal layout and correct vertex stride."
@@ -37,6 +37,8 @@ C99Help_text_hash_extra_libtess2:
     ---
     Fixture:
         []char: entry "capi_91d3e09bf582cb8b"
+        []char: adapter "geo\\tessellation\\tessGetElementCount"
+        []char: call "geo\\tessellation\\libtess2\\prepared\\tessGetElementCount"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         argument00:
             []char: name "arg_tess"
@@ -45,12 +47,11 @@ C99Help_text_hash_extra_libtess2:
     Examples:
         usage:
             @BridgeData\CallRequest: request
-            required: request
             return: @BridgeData\CallResult
             run:
                 throws: BridgeLowerError
                 @BridgeData\CallRequest: activeRequest request
-                return: C99Calls_text_hash_extra_libtess2\capi_91d3e09bf582cb8b(request := activeRequest)
+                return: geo\tessellation\libtess2\prepared\tessGetElementCount(request := activeRequest)
     ---
     Tests:
         []char: file "text_hash_extra_libtess2.help.lmx"
@@ -61,7 +62,6 @@ C99Help_text_hash_extra_libtess2:
         []char: oracle "Tessellate the triangle (0,0), (1,0), (0,1) and count one triangular element."
         behavior:
             @BridgeData\CallRequest: request
-            required: request
             return: int
             check:
                 throws: BridgeLowerError

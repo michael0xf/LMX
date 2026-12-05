@@ -4,8 +4,8 @@ C99Help_network_extra_cares:
     int: formatVersion 1
     []char: language "en"
     []char: component "network_extra:cares"
-    []char: revision "2026-11-30"
-    []char: adapterFile "network_extra_cares.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "net.lm2"
     []char: catalogFile "../catalog/network_extra_cares.lmx"
     []char: plansFile "../adapter_plans/network_extra_cares.lmx"
     []char: signaturesFile "../signatures/components/network_extra_cares.lmx"
@@ -29,7 +29,7 @@ C99Help_network_extra_cares:
             []char: operation "Преобразование 127.0.0.1 в четыре IPv4-байта сетевого порядка [127,0,0,1]."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: request "Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture."
         []char: bridge "BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer."
         []char: condition00 "No DNS channel, socket operation or network connection is needed for this conversion."
@@ -38,6 +38,8 @@ C99Help_network_extra_cares:
     ---
     Fixture:
         []char: entry "capi_fff5ee4c01044ed1"
+        []char: adapter "net\\dns\\ares_inet_pton"
+        []char: call "net\\dns\\cares\\prepared\\ares_inet_pton"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         argument00:
             []char: name "af"
@@ -58,12 +60,11 @@ C99Help_network_extra_cares:
     Examples:
         usage:
             @BridgeData\CallRequest: request
-            required: request
             return: @BridgeData\CallResult
             run:
                 throws: BridgeLowerError
                 @BridgeData\CallRequest: activeRequest request
-                return: C99Calls_network_extra_cares\capi_fff5ee4c01044ed1(request := activeRequest)
+                return: net\dns\cares\prepared\ares_inet_pton(request := activeRequest)
     ---
     Tests:
         []char: file "network_extra_cares.help.lmx"
@@ -98,7 +99,6 @@ C99Help_network_extra_cares:
             @C99Help_network_extra_cares\Contracts\ObserveAddressByte1: observeAddressByte1
             @C99Help_network_extra_cares\Contracts\ObserveAddressByte2: observeAddressByte2
             @C99Help_network_extra_cares\Contracts\ObserveAddressByte3: observeAddressByte3
-            required: request observeAddressByte0 observeAddressByte1 observeAddressByte2 observeAddressByte3
             return: int
             check:
                 throws: BridgeLowerError copy(@observeAddressByte0\throws) copy(@observeAddressByte1\throws) copy(@observeAddressByte2\throws) copy(@observeAddressByte3\throws)

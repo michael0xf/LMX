@@ -4,7 +4,6 @@
 MapScopeContext:
     @: cursor
     int: create 0
-    required: cursor
     return: @
     context:
         throws: copy(@MapThrows)
@@ -27,7 +26,6 @@ MapScopeFind:
     []char: name
     int: mode 36
     int: create 0
-    required: cursor name
     return: @
     find:
         throws: copy(@MapThrows)
@@ -41,7 +39,6 @@ MapScopeRead:
     []char: name
     int: mode 36
     int: create 0
-    required: cursor name
     return: @
     read:
         throws: copy(@MapThrows)
@@ -55,7 +52,6 @@ MapScopeInteger:
     []char: name
     int: mode 36
     int: create 0
-    required: cursor name
     return: int
     read:
         throws: copy(@MapThrows)
@@ -69,7 +65,6 @@ MapScopeString:
     []char: name
     int: mode 36
     int: create 0
-    required: cursor name
     return: []char
     read:
         throws: copy(@MapThrows)
@@ -83,7 +78,6 @@ MapScopeProject:
     []char: name
     @: accept
     int: create 0
-    required: cursor name accept
     return: @
     project:
         throws: copy(@MapThrows)
@@ -98,7 +92,6 @@ MapScopeWrite:
     @: value
     int: create 1
     int: local 1
-    required: cursor name value
     return: @
     write:
         throws: copy(@MapThrows)
@@ -115,7 +108,6 @@ MapScopeLink:
     []char: text
     int: create 0
     int: nearest 0
-    required: cursor text
     return: @
     resolve:
         throws: copy(@MapThrows)
@@ -128,7 +120,6 @@ MapScopeLink:
 MapScopeProperties:
     @: cursor
     @: names
-    required: cursor names
     return: @
     collect:
         throws: copy(@MapThrows)
@@ -145,7 +136,6 @@ MapScopeProperties:
 MapScopeRun:
     @: cursor
     []char: name
-    required: cursor name
     return: int
     run:
         throws: copy(@MapThrows)
@@ -158,7 +148,6 @@ MapItemInside:
     @: item
     @: tag
     int: overlap 0
-    required: item tag
     return: int
     inside:
         throws: copy(@MapThrows)
@@ -175,7 +164,6 @@ MapItemInside:
 MapTagCopyAttributes:
     @: source
     @: target
-    required: source target
     return: @
     copyTo:
         throws: copy(@MapThrows)
@@ -212,7 +200,6 @@ MapTagCopyAttributes:
 
 MapTagText:
     @: tag
-    required: tag
     return: []char
     text:
         throws: copy(@MapThrows)

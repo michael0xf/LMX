@@ -12,7 +12,7 @@ Rows are selected from a prepared vector table by ID and averaged. The `normaliz
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| LMX Static Embeddings | [Help](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lmx) | [Adapters](../../docs/core_catalog/bindings/embeddings_static_embeddings.lm3) | Averaging vectors from a table with optional L2 normalization. |
+| LMX Static Embeddings | [Help](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lmx) | [Adapters](../../docs/core_catalog/bindings/ml.lm2#L274) | Averaging vectors from a table with optional L2 normalization. |
 
 <a id="purpose-utilities"></a>
 ## Mean vector and operation result
@@ -27,8 +27,8 @@ Rows are selected from a prepared vector table by ID and averaged. The `normaliz
 | `output`, `output_count` | Buffer of at least `dimensions` float elements; capacity is an element count. |
 | `status` | Result code to obtain its textual description. |
 
-- [`ml\embedding\lmx_embedding_status_string`](../../docs/core_catalog/bindings/embeddings_static_embeddings.lm3#L27)
-- [`ml\embedding\lmx_static_embeddings_encode_ids`](../../docs/core_catalog/bindings/embeddings_static_embeddings.lm3#L39)
+- [`ml\embedding\lmx_embedding_status_string`](../../docs/core_catalog/bindings/ml.lm2#L328)
+- [`ml\embedding\lmx_static_embeddings_encode_ids`](../../docs/core_catalog/bindings/ml.lm2#L329)
 
 <a id="example-capi_1366d11eaa6d7b12"></a>
 ### Example: `ml\embedding\lmx_static_embeddings_encode_ids`
@@ -39,12 +39,11 @@ Pool IDs [0, 1] from rows [1, 0] and [0, 1] without normalization, yielding [0.5
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_embeddings_static_embeddings\capi_1366d11eaa6d7b12(request := activeRequest)
+            return: ml\embedding\static_embeddings\prepared\lmx_static_embeddings_encode_ids(request := activeRequest)
 ```
 
 The prepared request contains these native arguments:
@@ -65,7 +64,7 @@ Conditions of this example:
 
 The example check expects: `0`.
 
-[LMX example](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lmx#L70) · [LMX test](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lmx#L102)
+[LMX example](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lmx#L72) · [LMX test](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lmx#L103)
 
 
 [All operator groups](../operators.en.md)

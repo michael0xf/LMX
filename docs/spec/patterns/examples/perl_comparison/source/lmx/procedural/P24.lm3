@@ -12,7 +12,7 @@ Trace:
             Trace\events := Trace\events * 10 + x
         code:
             throws: ResourceFailure
-            eval(x)
+            eval()
             if: Trace\mode = failureMode
                 throw: ResourceFailure()
         end: code

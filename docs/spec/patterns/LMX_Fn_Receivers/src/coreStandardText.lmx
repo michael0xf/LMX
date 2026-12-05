@@ -8,7 +8,6 @@ FxSequenceSearch:
     int: start
     int: backwards
     @: same 0
-    required: text part start backwards
     return: int
     search:
         throws: copy(@FxThrows\predicate)
@@ -44,7 +43,6 @@ FxIndexOf:
     @: part
     int: start 0
     @: same 0
-    required: text part
     return: int
     indexOf:
         throws: copy(@FxThrows\predicate)
@@ -55,7 +53,6 @@ FxLastIndexOf:
     @: part
     int: start length(text)
     @: same 0
-    required: text part
     return: int
     lastIndexOf:
         throws: copy(@FxThrows\predicate)
@@ -65,7 +62,6 @@ FxValueOrder:
     @: first
     @: second
     @: order 0
-    required: first second
     return: int
     compare:
         throws: copy(@FxThrows\call)
@@ -78,7 +74,6 @@ FxValueOrder:
 FxByteOrder:
     char: first
     char: second
-    required: first second
     return: int
     compare:
         int: a first
@@ -93,7 +88,6 @@ FxCompare:
     @: first
     @: second
     @: order 0
-    required: first second
     return: int
     compare:
         throws: copy(@FxThrows\traversal)
@@ -115,7 +109,6 @@ FxTrimMember:
     @: members
     @: predicate 0
     @: same 0
-    required: item members
     return: int
     test:
         throws: copy(@FxThrows\predicate) FxShape
@@ -129,7 +122,6 @@ FxSequenceTrim:
     int: side
     @: predicate 0
     @: same 0
-    required: text members side
     return: @
     trim:
         throws: copy(@FxThrows\predicate) FxShape SequenceSize
@@ -156,7 +148,6 @@ FxTrimInputs:
     @: chars
     @: predicate 0
     @: same 0
-    required: text chars
     return: @
 
 FxTrim:
@@ -182,7 +173,6 @@ FxSequencePad:
     int: width
     @: fill
     int: right
-    required: text width fill right
     return: @
     pad:
         throws: copy(@FxThrows\sequence)
@@ -206,7 +196,6 @@ FxPadInputs:
     @: text
     int: width
     @: fill
-    required: text width fill
     return: @
 
 FxPadLeft:
@@ -226,7 +215,6 @@ FxTranslate:
     @: from
     @: to
     @: same 0
-    required: text from to
     return: @
     translate:
         throws: copy(@FxThrows\predicate) FxShape SequenceElement SequenceSize
@@ -249,7 +237,6 @@ FxRemoveAffix:
     @: affix
     int: suffix
     @: same 0
-    required: text affix suffix
     return: @
     remove:
         throws: copy(@FxThrows\predicate) SequenceSize
@@ -273,7 +260,6 @@ FxAffixInputs:
     @: text
     @: affix
     @: same 0
-    required: text affix
     return: @
 
 FxRemovePrefix:

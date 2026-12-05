@@ -393,8 +393,8 @@ case("A1_dynamic_empty", "[]int: a", "instance", [], ["[]int: a", "data" + BS + 
      "a dynamic Array without a value is an empty instance: length 0")
 case("A1_capacity_zero", "[]int: a, sys" + BS + "capacity(a)", "instance", [], ["[]int: a", "data" + BS + "seen := sys" + BS + "capacity(a) + 42"], "exit 0", "int: seen 42", ARR,
      "no given length: reserve 0")
-case("A1_required", "[]int: a, required: a", "instance", [], ["[]int: a", "required: a", "data" + BS + "seen := 42"], "exit 0", "int: seen 42", ARR,
-     "the instance is a value: required is satisfied")
+case("A1_required", "[]int: a, required: a", "explicit actual", [], ["[]int: a", "required: a", "data" + BS + "seen := 42"], "refusal", "", ARR + "; semantics #required-receiver",
+     "an Array instance is not an explicit actual of this call")
 case("A1_typeof", "[]int: a, typeof(a)", "instance", [], ["[]int: a", "[]int: b [1 2]", "if: typeof(a) = typeof(b)", "    data" + BS + "seen := 42"], "exit 0", "int: seen 42", ARR,
      "its type is the TypeRef []int")
 case("A2_fixed_write_read", "[3]int: a, a[1] := 5", "instance", [], ["[3]int: a", "a[1] := 5", "data" + BS + "seen := a[1] + 37"], "exit 0", "int: seen 42", ARR,

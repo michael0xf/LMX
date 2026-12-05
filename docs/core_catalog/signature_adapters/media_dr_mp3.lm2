@@ -1,0 +1,91 @@
+# Typed LMX callback adapters; identical complete DATA is shared.
+# Native registration requires the admitted provider; this is not a C trampoline.
+
+C99CallbackAdapters_media_dr_mp3:
+    Callbacks:
+        drmp3_meta_proc:
+            @C99Signatures_media_dr_mp3\Callbacks\drmp3_meta_proc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_media_dr_mp3\Callbacks\drmp3_meta_proc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_media_dr_mp3\capi_fbf025d40192332c; sourceId := "capi_fbf025d40192332c"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        drmp3_read_proc:
+            @C99Signatures_media_dr_mp3\Callbacks\drmp3_read_proc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_media_dr_mp3\Callbacks\drmp3_read_proc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_media_dr_mp3\capi_681eaf77dc8b56c8; sourceId := "capi_681eaf77dc8b56c8"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        drmp3_seek_proc:
+            @C99Signatures_media_dr_mp3\Callbacks\drmp3_seek_proc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_media_dr_mp3\Callbacks\drmp3_seek_proc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_media_dr_mp3\capi_803f035efd99c05f; sourceId := "capi_803f035efd99c05f"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        drmp3_tell_proc:
+            @C99Signatures_media_dr_mp3\Callbacks\drmp3_tell_proc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_media_dr_mp3\Callbacks\drmp3_tell_proc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_media_dr_mp3\capi_0dab889e288344be; sourceId := "capi_0dab889e288344be"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        onFree:
+            @C99Signatures_media_dr_mp3\Callbacks\onFree: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_media_dr_mp3\Callbacks\onFree; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_media_dr_mp3\capi_0e936598e71439f7; sourceId := "capi_0e936598e71439f7"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        onMalloc:
+            @C99Signatures_media_dr_mp3\Callbacks\onMalloc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_media_dr_mp3\Callbacks\onMalloc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_media_dr_mp3\capi_018312ad53d6985a; sourceId := "capi_018312ad53d6985a"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        onRealloc:
+            @C99Signatures_media_dr_mp3\Callbacks\onRealloc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_media_dr_mp3\Callbacks\onRealloc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_media_dr_mp3\capi_c05d046a25aa5f98; sourceId := "capi_c05d046a25aa5f98"; context := context; owner := owner; lifetime := lifetime)
+
+C99CallbackBuilderSignatures_media_dr_mp3:
+    Callbacks:
+        drmp3_meta_proc :: C99CallbackAdapters_media_dr_mp3\Callbacks\drmp3_meta_proc
+        drmp3_read_proc :: C99CallbackAdapters_media_dr_mp3\Callbacks\drmp3_read_proc
+        drmp3_seek_proc :: C99CallbackAdapters_media_dr_mp3\Callbacks\drmp3_seek_proc
+        drmp3_tell_proc :: C99CallbackAdapters_media_dr_mp3\Callbacks\drmp3_tell_proc
+        onFree :: C99CallbackAdapters_media_dr_mp3\Callbacks\onFree
+        onMalloc :: C99CallbackAdapters_media_dr_mp3\Callbacks\onMalloc
+        onRealloc :: C99CallbackAdapters_media_dr_mp3\Callbacks\onRealloc

@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "date": "2026-12-05",
+  "rules": [
+    {
+      "ruleId": "binding.retained_data",
+      "source": {
+        "file": "docs/spec/LMX_semantics.en.md",
+        "anchor": "retained-data-frame",
+        "lineStart": 1254,
+        "lineEnd": 1256
+      },
+      "sectionHash": "e77c3a0fbd1baa8b87ae261fcd997eb5663c5cbda3bf669ef1ba68b8e7eaa660"
+    },
+    {
+      "ruleId": "binding.omitted_actual",
+      "source": {
+        "file": "docs/spec/LMX_semantics.en.md",
+        "anchor": "binding-omitted-actual",
+        "lineStart": 1775,
+        "lineEnd": 1783
+      },
+      "sectionHash": "fb0c452e08b99b66a159fb337b4719d1bac7dafd6b8de06c94ad237486224b6e"
+    },
+    {
+      "ruleId": "binding.autofill",
+      "source": {
+        "file": "docs/spec/LMX_semantics.en.md",
+        "anchor": "binding-autofill",
+        "lineStart": 1784,
+        "lineEnd": 1804
+      },
+      "sectionHash": "c4c71a51f8995801b2ffa8ac552c03dac67e1cacae3b0e16dbc129dee3d89a6b"
+    },
+    {
+      "ruleId": "binding.own_default",
+      "source": {
+        "file": "docs/spec/LMX_semantics.en.md",
+        "anchor": "binding-fallback",
+        "lineStart": 1827,
+        "lineEnd": 1839
+      },
+      "sectionHash": "cb5d806db67da9e2618a268ae386be26b6087c5f05293430b7f8467d1c4dbc97"
+    },
+    {
+      "ruleId": "binding.dynamic",
+      "source": {
+        "file": "docs/spec/LMX_semantics.en.md",
+        "anchor": "dynamic-binding",
+        "lineStart": 1845,
+        "lineEnd": 1886
+      },
+      "sectionHash": "809537b89628d404bedda486e95d44860e0cf9db2115bdaf9f6acbea1f2e98a4"
+    },
+    {
+      "ruleId": "docs/spec/LMX_semantics.en.md#required-receiver",
+      "source": {
+        "file": "docs/spec/LMX_semantics.en.md",
+        "anchor": "required-receiver",
+        "lineStart": 2015,
+        "lineEnd": 2053
+      },
+      "sectionHash": "d40c491050526be2e0269d3f193c0a3a005cee974c63582685a519e86148fbe8"
+    },
+    {
+      "ruleId": "docs/spec/LMX_semantics.en.md#inline-declaration-control",
+      "source": {
+        "file": "docs/spec/LMX_semantics.en.md",
+        "anchor": "inline-declaration-control",
+        "lineStart": 1917,
+        "lineEnd": 1932
+      },
+      "sectionHash": "319079c79327693ce9c2571961b7045390615cfdde32283da4bb5e426be57098"
+    }
+  ],
+  "specRevision": "c7f3e5e5ca7d84ee0baf8e6fdfaf9195734ebf96e207a9074f11c68cca00da01",
+  "transport": "CLI fallback to the same SpecIndex",
+  "compilerWindow": "closed",
+  "language_runtime_execution": "NOT_RUN"
+}

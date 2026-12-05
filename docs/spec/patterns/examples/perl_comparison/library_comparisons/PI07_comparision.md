@@ -12,7 +12,7 @@ Perl использует собственный regex engine для распо�
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 8943 | 12811 | 392 |
+| LMX | 8546 | 12275 | 371 |
 | Perl | <span style="color:#176233"><u>3999</u></span> | 5209 | 168 |
 
 ## LMX
@@ -34,7 +34,6 @@ RxTextViewMake:
 
 RxPrepare:
     @TextView: source
-    required: source
     return: @
     make:
         @: prepared RxTextBuild\make(source := source\source; profile := source\profile)
@@ -43,7 +42,6 @@ RxPrepare:
 
 RxByteText:
     []char: source
-    required: source
     return: @
     byteText:
         return: RxTextViewMake\make(source := source; profile := 1)
@@ -54,14 +52,12 @@ RxPrimitiveConfig:
 
 RxLiteral:
     @: value
-    required: value
     return: @
     literal:
         return: RxPrimitiveMake\make(@RxLiteralProbe\probe; value)
 
 RxSameAs:
     []char: name
-    required: name
     return: @
     sameAs:
         @: payload ([]char: name "")
@@ -94,7 +90,6 @@ RxPartsPrepare:
 
 RxSequence:
     @: patterns
-    required: patterns
     return: @
     then:
         throws: copy(@FxThrows\pattern)
@@ -117,7 +112,6 @@ RxRepeated:
     int: minimum 0
     @: maximum unbounded
     int: order extendFirst
-    required: pattern
     return: @
     repeated:
         throws: copy(@FxThrows\pattern)
@@ -145,7 +139,6 @@ RxCaptureConfig:
 RxCapture:
     []char: name
     @: pattern
-    required: name pattern
     return: @
     capture:
         throws: copy(@FxThrows\pattern)
@@ -158,7 +151,6 @@ RxCapture:
 RxLogicalArguments:
     @: left
     @: right
-    required: left right
     return: []@
     collect:
         return: [left right]
@@ -167,7 +159,6 @@ RxThenOperand:
     @: left
     int: depth
     @: right
-    required: left right
     const: int: PRIORITY sys\priority("+")
     return: @
     then:
@@ -178,7 +169,6 @@ RxRepeatOperands:
     @: left
     int: depth
     @: right
-    required: left right
     const: int: PRIORITY sys\priority("*")
     return: @
     times:
@@ -227,7 +217,6 @@ RxSelectAt:
 RxWholeMatch:
     @: source
     @: pattern
-    required: source pattern
     return: @
     wholeMatch:
         throws: copy(@FxThrows\pattern)
@@ -299,7 +288,6 @@ RxFindAllOwner:
 RxEachMatch:
     @: source
     @: pattern
-    required: source pattern
     return: @
     eachMatch:
         throws: copy(@FxThrows\pattern)
@@ -314,7 +302,6 @@ RxEachMatch:
 RxMatches:
     @: source
     @: pattern
-    required: source pattern
     return: int
     matches:
         throws: copy(@FxThrows\pattern)
@@ -323,7 +310,6 @@ RxMatches:
 
 RxMatchedValue:
     @Match: result
-    required: result
     return: @
     matchedValue:
         return: RxSourceSlice\copyValue(result\prepared; result\begin; result\end)
@@ -331,7 +317,6 @@ RxMatchedValue:
 RxLastCapture:
     @Match: result
     []char: name
-    required: result name
     return: @
     lastCapture:
         @: latest RxCaptureLatest\find(result\captures; name)
@@ -343,7 +328,6 @@ RxLastCapture:
 RxCaptureValue:
     @Match: result
     []char: name
-    required: result name
     return: @
     captureValue:
         @: latest RxLastCapture\lastCapture(result; name)
@@ -357,7 +341,6 @@ RxReplace:
     @: source
     @: pattern
     @RxReplacementInput: replacement
-    required: source pattern replacement
     return: @
     replace:
         throws: copy(@FxThrows\pattern)
@@ -382,7 +365,6 @@ RxReplace:
 RxSplit:
     @: source
     @: pattern
-    required: source pattern
     return: @
     split:
         throws: copy(@FxThrows\pattern)
@@ -408,7 +390,6 @@ RxReplacementInput:
 
 RxReplacementLiteral:
     @: value
-    required: value
     return: @
     accept:
         throws: copy(@FxThrows\pattern)
@@ -419,7 +400,6 @@ RxReplacementLiteral:
 
 RxReplacementCallable:
     @: operation
-    required: operation
     return: @
     accept:
         throws: copy(@FxThrows\pattern)
@@ -433,7 +413,6 @@ RxReplacementCallable:
 RxReplacementValue:
     @RxReplacementInput: replacement
     @Match: matched
-    required: replacement matched
     return: @
     make:
         throws: copy(@FxThrows\pattern)

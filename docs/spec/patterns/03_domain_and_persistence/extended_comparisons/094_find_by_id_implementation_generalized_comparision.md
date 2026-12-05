@@ -16,7 +16,6 @@
 FxFindFirst:
     @: items
     @: accepts
-    required: items accepts
     return: @
     findFirst:
         throws: copy(@FxThrows\predicate)
@@ -78,7 +77,7 @@ public static class FirstMatch {
 
 | Язык | Непробельные символы |
 | --- | ---: |
-| LMX | 413 |
+| LMX | 393 |
 | Python | 153 |
 | C# | 336 |
 

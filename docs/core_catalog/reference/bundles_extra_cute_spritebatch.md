@@ -1,6 +1,8 @@
 # bundles_extra:cute_spritebatch
 
-[Первичный LMX-каталог](../catalog/bundles_extra_cute_spritebatch.lmx) · [Тела LMX](../bindings/bundles_extra_cute_spritebatch.lm3) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
+[Первичный LMX-каталог](../catalog/bundles_extra_cute_spritebatch.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
+
+Адаптеры: [image\sprite](../bindings/image.lm2#L92657).
 
 Версия: `1.08`.
 Записей: **71**; кандидатов вызова: **13**; scalar prototypes: **0**.
@@ -22,4 +24,4 @@ CMake: `LMX::cute_spritebatch`.
 
 ## Типизированные черновики 2026-11-29
 
-[Планы параметров и результата](../adapter_plans/bundles_extra_cute_spritebatch.lmx) описывают все **71** записи этого компонента. Для **13** кандидатов есть конкретный `c.*` переход; сложные вызовы дополнены именованными типизированными DATA-контекстами. `C99Typed_<capi_id>\invoke` строит точный позиционный запрос и использует прежний `C99Calls_...` без дублирования native-тела. Метаданные callback/template не становятся вызываемыми API. [Договор и воспроизведение](../ADAPTER_DRAFTS_2026-11-29.ru.md). Статус исполнения LMX остаётся **NOT_RUN**.
+[Планы параметров и результата](../adapter_plans/bundles_extra_cute_spritebatch.lmx) описывают все **71** записи этого компонента. Для **13** кандидатов есть конкретный `c.*` переход; сложные вызовы дополнены именованными типизированными DATA-контекстами. Группированный метод строит точный позиционный запрос и использует библиотечную группу `prepared` без дублирования native-тела. Метаданные callback/template не становятся вызываемыми API. [Договор и воспроизведение](../ADAPTER_DRAFTS_2026-11-29.ru.md). Статус исполнения LMX остаётся **NOT_RUN**.

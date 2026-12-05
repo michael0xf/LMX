@@ -46,7 +46,6 @@ FxValueSame:
     @: first
     @: second
     @: same 0
-    required: first second
     return: int
     test:
         throws: copy(@FxThrows\predicate)
@@ -91,7 +90,6 @@ FxValueSame:
 FxUnique:
     @: items
     @: same 0
-    required: items
     return: @
     unique:
         throws: copy(@FxThrows\predicate) SequenceElement SequenceSize

@@ -4,8 +4,8 @@ C99Help_bundles_extra_cute_png:
     int: formatVersion 1
     []char: language "en"
     []char: component "bundles_extra:cute_png"
-    []char: revision "2026-11-30"
-    []char: adapterFile "bundles_extra_cute_png.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "image.lm2"
     []char: catalogFile "../catalog/bundles_extra_cute_png.lmx"
     []char: plansFile "../adapter_plans/bundles_extra_cute_png.lmx"
     []char: signaturesFile "../signatures/components/bundles_extra_cute_png.lmx"
@@ -29,7 +29,7 @@ C99Help_bundles_extra_cute_png:
             []char: operation "Распаковка одного несжатого блока DEFLATE с байтами abc."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: request "Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture."
         []char: bridge "BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer."
         []char: condition00 "Keep both bounded buffers alive through the call; the fixture harness should also compare the decoded output with [97, 98, 99]."
@@ -38,6 +38,8 @@ C99Help_bundles_extra_cute_png:
     ---
     Fixture:
         []char: entry "capi_aaeba1d4aaa853bc"
+        []char: adapter "image\\cp_inflate"
+        []char: call "image\\cute_png\\prepared\\cp_inflate"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         argument00:
             []char: name "in"
@@ -60,12 +62,11 @@ C99Help_bundles_extra_cute_png:
     Examples:
         usage:
             @BridgeData\CallRequest: request
-            required: request
             return: @BridgeData\CallResult
             run:
                 throws: BridgeLowerError
                 @BridgeData\CallRequest: activeRequest request
-                return: C99Calls_bundles_extra_cute_png\capi_aaeba1d4aaa853bc(request := activeRequest)
+                return: image\cute_png\prepared\cp_inflate(request := activeRequest)
     ---
     Tests:
         []char: file "bundles_extra_cute_png.help.lmx"
@@ -82,7 +83,6 @@ C99Help_bundles_extra_cute_png:
         behavior:
             @BridgeData\CallRequest: request
             @C99Help_bundles_extra_cute_png\Contracts\ObserveOutputBytes: observeOutputBytes
-            required: request observeOutputBytes
             return: int
             check:
                 throws: BridgeLowerError copy(@observeOutputBytes\throws)

@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/io.lm2#L4874) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 ## Связанные группы
 
@@ -38,22 +38,22 @@
 | `value` | Выход для одного числа. Суффикс U/S задаёт знак, число — разрядность, BE/LE — порядок байтов входа. |
 | `queue`, `userdata` | Queue получает результат асинхронной операции вместе с userdata; выходной буфер сохраняют до завершения операции. |
 
-- [`io\SDL_ReadAsyncIO`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52552) — Начать асинхронное чтение.
-- [`io\SDL_ReadIO`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52569) — Прочитать данные из источника.
-- [`io\SDL_ReadS16BE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52597)
-- [`io\SDL_ReadS16LE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52610)
-- [`io\SDL_ReadS32BE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52623)
-- [`io\SDL_ReadS32LE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52636)
-- [`io\SDL_ReadS64BE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52649)
-- [`io\SDL_ReadS64LE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52662)
-- [`io\SDL_ReadS8`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52675)
-- [`io\SDL_ReadU16BE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52739)
-- [`io\SDL_ReadU16LE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52752)
-- [`io\SDL_ReadU32BE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52765)
-- [`io\SDL_ReadU32LE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52778)
-- [`io\SDL_ReadU64BE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52791)
-- [`io\SDL_ReadU64LE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52804)
-- [`io\SDL_ReadU8`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52817)
+- [`io\ReadAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L5963) — Начать асинхронное чтение.
+- [`io\ReadIO`](../../docs/core_catalog/bindings/io.lm2#L5964) — Прочитать данные из источника.
+- [`io\ReadS16BE`](../../docs/core_catalog/bindings/io.lm2#L5965)
+- [`io\ReadS16LE`](../../docs/core_catalog/bindings/io.lm2#L5966)
+- [`io\ReadS32BE`](../../docs/core_catalog/bindings/io.lm2#L5967)
+- [`io\ReadS32LE`](../../docs/core_catalog/bindings/io.lm2#L5968)
+- [`io\ReadS64BE`](../../docs/core_catalog/bindings/io.lm2#L5969)
+- [`io\ReadS64LE`](../../docs/core_catalog/bindings/io.lm2#L5970)
+- [`io\ReadS8`](../../docs/core_catalog/bindings/io.lm2#L5971)
+- [`io\ReadU16BE`](../../docs/core_catalog/bindings/io.lm2#L5972)
+- [`io\ReadU16LE`](../../docs/core_catalog/bindings/io.lm2#L5973)
+- [`io\ReadU32BE`](../../docs/core_catalog/bindings/io.lm2#L5974)
+- [`io\ReadU32LE`](../../docs/core_catalog/bindings/io.lm2#L5975)
+- [`io\ReadU64BE`](../../docs/core_catalog/bindings/io.lm2#L5976)
+- [`io\ReadU64LE`](../../docs/core_catalog/bindings/io.lm2#L5977)
+- [`io\ReadU8`](../../docs/core_catalog/bindings/io.lm2#L5978)
 
 <a id="purpose-writing"></a>
 ## Запись
@@ -67,23 +67,23 @@
 | `value` | Записываемое число передаётся значением; U/S, разрядность и BE/LE в имени выбирают его двоичное представление. |
 | `queue`, `userdata` | Queue получает результат и userdata. Буфер ptr сохраняют до завершения асинхронной записи. |
 
-- [`io\SDL_FlushIO`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45915)
-- [`io\SDL_WriteAsyncIO`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L56982) — Начать асинхронную запись.
-- [`io\SDL_WriteIO`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L56999) — Записать данные в поток `SDL_IOStream`.
-- [`io\SDL_WriteS16BE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57013)
-- [`io\SDL_WriteS16LE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57026)
-- [`io\SDL_WriteS32BE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57039)
-- [`io\SDL_WriteS32LE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57052)
-- [`io\SDL_WriteS64BE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57065)
-- [`io\SDL_WriteS64LE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57078)
-- [`io\SDL_WriteS8`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57091)
-- [`io\SDL_WriteU16BE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57155)
-- [`io\SDL_WriteU16LE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57168)
-- [`io\SDL_WriteU32BE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57181)
-- [`io\SDL_WriteU32LE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57194)
-- [`io\SDL_WriteU64BE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57207)
-- [`io\SDL_WriteU64LE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57220)
-- [`io\SDL_WriteU8`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57233)
+- [`io\FlushIO`](../../docs/core_catalog/bindings/io.lm2#L5947)
+- [`io\WriteAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L5985) — Начать асинхронную запись.
+- [`io\WriteIO`](../../docs/core_catalog/bindings/io.lm2#L5986) — Записать данные в поток `SDL_IOStream`.
+- [`io\WriteS16BE`](../../docs/core_catalog/bindings/io.lm2#L5987)
+- [`io\WriteS16LE`](../../docs/core_catalog/bindings/io.lm2#L5988)
+- [`io\WriteS32BE`](../../docs/core_catalog/bindings/io.lm2#L5989)
+- [`io\WriteS32LE`](../../docs/core_catalog/bindings/io.lm2#L5990)
+- [`io\WriteS64BE`](../../docs/core_catalog/bindings/io.lm2#L5991)
+- [`io\WriteS64LE`](../../docs/core_catalog/bindings/io.lm2#L5992)
+- [`io\WriteS8`](../../docs/core_catalog/bindings/io.lm2#L5993)
+- [`io\WriteU16BE`](../../docs/core_catalog/bindings/io.lm2#L5994)
+- [`io\WriteU16LE`](../../docs/core_catalog/bindings/io.lm2#L5995)
+- [`io\WriteU32BE`](../../docs/core_catalog/bindings/io.lm2#L5996)
+- [`io\WriteU32LE`](../../docs/core_catalog/bindings/io.lm2#L5997)
+- [`io\WriteU64BE`](../../docs/core_catalog/bindings/io.lm2#L5998)
+- [`io\WriteU64LE`](../../docs/core_catalog/bindings/io.lm2#L5999)
+- [`io\WriteU8`](../../docs/core_catalog/bindings/io.lm2#L6000)
 
 <a id="purpose-devices"></a>
 ## Открытие, устройства и параметры
@@ -97,13 +97,13 @@
 | `offset`, `whence` | SeekIO перемещает позицию на offset байтов относительно начала, текущей позиции или конца, выбранных whence. |
 | `flush`, `queue` | CloseAsyncIO отправляет результат закрытия в queue; flush включает сброс данных на постоянное хранение перед закрытием. |
 
-- [`io\SDL_CloseAsyncIO`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L44174) — Закрыть объект асинхронного ввода-вывода и освободить его ресурсы.
-- [`io\SDL_CloseIO`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L44237) — Закрыть и освободить структуру `SDL_IOStream`.
-- [`io\SDL_GetAsyncIOSize`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46402) — Получить размер потока данных `SDL_AsyncIO`.
-- [`io\SDL_GetIOSize`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L48123)
-- [`io\SDL_OpenIO`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52151) — Создать пользовательский `SDL_IOStream`.
-- [`io\SDL_SeekIO`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L53898)
-- [`io\SDL_TellIO`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L56245)
+- [`io\CloseAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L5943) — Закрыть объект асинхронного ввода-вывода и освободить его ресурсы.
+- [`io\CloseIO`](../../docs/core_catalog/bindings/io.lm2#L5944) — Закрыть и освободить структуру `SDL_IOStream`.
+- [`io\GetAsyncIOSize`](../../docs/core_catalog/bindings/io.lm2#L5949) — Получить размер потока данных `SDL_AsyncIO`.
+- [`io\GetIOSize`](../../docs/core_catalog/bindings/io.lm2#L5951)
+- [`io\OpenIO`](../../docs/core_catalog/bindings/io.lm2#L5962) — Создать пользовательский `SDL_IOStream`.
+- [`io\SeekIO`](../../docs/core_catalog/bindings/io.lm2#L5981)
+- [`io\TellIO`](../../docs/core_catalog/bindings/io.lm2#L5983)
 
 <a id="purpose-async"></a>
 ## Асинхронные операции и результаты
@@ -123,20 +123,20 @@
 | `datasize`, `data` | В SaveFile data и datasize задают входные байты и их число. В LoadFile datasize — выходной указатель, получающий длину нового буфера. |
 | `queue`, `userdata`, `outcome`, `timeoutMS` | Очередь получает асинхронные операции; outcome принимает результат ожидания, включая userdata. TimeoutMS задаёт миллисекунды; -1 — ожидание без предела. SignalAsyncIOQueue прерывает ожидание. |
 
-- [`io\SDL_AsyncIOFromFile`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43586) — Создать `SDL_AsyncIO` для чтения и/или записи именованного файла.
-- [`io\SDL_IOFromConstMem`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51155) — Подготовить буфер памяти только для чтения к использованию через `SDL_IOStream`.
-- [`io\SDL_IOFromDynamicMem`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51168) — Создать `SDL_IOStream` на динамически выделенной памяти.
-- [`io\SDL_IOFromFile`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51179) — Создать `SDL_IOStream` для чтения и/или записи именованного файла.
-- [`io\SDL_IOFromMem`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51192) — Подготовить буфер памяти для чтения и записи к использованию через `SDL_IOStream`.
-- [`io\SDL_IOprintf`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51205)
-- [`io\SDL_IOvprintf`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51219)
-- [`io\SDL_LoadFile`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51484) — Загрузить все данные файла по пути.
-- [`io\SDL_LoadFileAsync`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51497) — Асинхронно загрузить все данные файла по пути.
-- [`io\SDL_LoadFile_IO`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51511)
-- [`io\SDL_SaveFile`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L53804) — Сохранить все данные в файл по заданному пути.
-- [`io\SDL_SaveFile_IO`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L53818)
-- [`io\SDL_SignalAsyncIOQueue`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55961) — Разбудить потоки, ожидающие в `SDL_WaitAsyncIOResult()`.
-- [`io\SDL_WaitAsyncIOResult`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L56745)
+- [`io\AsyncIOFromFile`](../../docs/core_catalog/bindings/io.lm2#L5942) — Создать `SDL_AsyncIO` для чтения и/или записи именованного файла.
+- [`io\IOFromConstMem`](../../docs/core_catalog/bindings/io.lm2#L5953) — Подготовить буфер памяти только для чтения к использованию через `SDL_IOStream`.
+- [`io\IOFromDynamicMem`](../../docs/core_catalog/bindings/io.lm2#L5954) — Создать `SDL_IOStream` на динамически выделенной памяти.
+- [`io\IOFromFile`](../../docs/core_catalog/bindings/io.lm2#L5955) — Создать `SDL_IOStream` для чтения и/или записи именованного файла.
+- [`io\IOFromMem`](../../docs/core_catalog/bindings/io.lm2#L5956) — Подготовить буфер памяти для чтения и записи к использованию через `SDL_IOStream`.
+- [`io\IOprintf`](../../docs/core_catalog/bindings/io.lm2#L5957)
+- [`io\IOvprintf`](../../docs/core_catalog/bindings/io.lm2#L5958)
+- [`io\LoadFile`](../../docs/core_catalog/bindings/io.lm2#L5959) — Загрузить все данные файла по пути.
+- [`io\LoadFileAsync`](../../docs/core_catalog/bindings/io.lm2#L5960) — Асинхронно загрузить все данные файла по пути.
+- [`io\LoadFile_IO`](../../docs/core_catalog/bindings/io.lm2#L5961)
+- [`io\SaveFile`](../../docs/core_catalog/bindings/io.lm2#L5979) — Сохранить все данные в файл по заданному пути.
+- [`io\SaveFile_IO`](../../docs/core_catalog/bindings/io.lm2#L5980)
+- [`io\SignalAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L5982) — Разбудить потоки, ожидающие в `SDL_WaitAsyncIOResult()`.
+- [`io\WaitAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L5984)
 
 ### Подготовка и сброс состояния
 
@@ -144,7 +144,7 @@
 
 Без аргументов. Создаёт очередь AsyncIO для отправки операций и получения их результатов.
 
-- [`io\SDL_CreateAsyncIOQueue`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L44534) — Создать очередь задач для отслеживания нескольких операций ввода-вывода.
+- [`io\CreateAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L5945) — Создать очередь задач для отслеживания нескольких операций ввода-вывода.
 
 ### Завершение и освобождение
 
@@ -152,7 +152,7 @@
 
 Queue — очередь, созданная SDL_CreateAsyncIOQueue; DestroyAsyncIOQueue освобождает её.
 
-- [`io\SDL_DestroyAsyncIOQueue`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45222) — Удалить ранее созданную очередь асинхронных задач ввода-вывода.
+- [`io\DestroyAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L5946) — Удалить ранее созданную очередь асинхронных задач ввода-вывода.
 
 ### Чтение состояния и параметров
 
@@ -163,9 +163,9 @@ Queue — очередь, созданная SDL_CreateAsyncIOQueue; DestroyAsyn
 | `context` | IOStream, у которого запрашиваются свойства или состояние последней операции. |
 | `queue`, `outcome` | GetAsyncIOResult без ожидания извлекает готовый результат из queue и записывает его в outcome; результат bool сообщает, получен ли он. |
 
-- [`io\SDL_GetAsyncIOResult`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46389)
-- [`io\SDL_GetIOProperties`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L48111)
-- [`io\SDL_GetIOStatus`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L48135)
+- [`io\GetAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L5948)
+- [`io\GetIOProperties`](../../docs/core_catalog/bindings/io.lm2#L5950)
+- [`io\GetIOStatus`](../../docs/core_catalog/bindings/io.lm2#L5952)
 
 <a id="base-output"></a>
 ## Вывод и диагностика

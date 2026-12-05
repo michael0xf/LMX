@@ -602,38 +602,6 @@ def method_path(e):
     return "C99Calls_" + ident(e["component"]) + "\\" + e["id"]
 
 
-def binding_text(component):
-    rows = [component.decode_entry(eid, row)[0] for eid, row in component.entries.items()]
-    callables = [e for e in rows if is_callable(e)]
-    direct = [e for e in callables if direct_scalar(e)]
-    shims = [e for e in callables if not direct_scalar(e)]
-    lines = ["# Porting scaffold; not compiled or published. See ../CATALOG_FORMAT.ru.md.",
-             "# Metadata: ../catalog/" + component.ci + ".lmx; CallRequest validation is per entry."]
-    headers = sorted({e["canonical_header"] for e in direct if e.get("canonical_header")})
-    if headers: lines += ["L2:"] + ["    include: " + q('"' + h + '"') for h in headers] + [""]
-    if shims:
-        root = "C99Catalog_" + component.ci
-        lines += ["C99Calls_" + component.ci + ":", "    @BridgeData\\CallRequest: request",
-                  "    required: request", "    return: @BridgeData\\CallResult"]
-        for e in shims:
-            lines += ["    " + e["id"] + ":", "        throws: BridgeLowerError", "        L2:",
-                      "            @: f BridgeLower\\open(request, " + root + ", " + root + "\\Entries\\" + e["id"] + ")",
-                      "            finally:", "                BridgeLower\\release(f)", "            ---",
-                      "            int: s c." + shim_name(e) + "(f)",
-                      "            return: BridgeLower\\finish(f, s)"]
-        lines.append("")
-    for e in direct:
-        names = param_names(e)
-        lines += ["C99Direct_" + e["id"] + ":"]
-        for p, name in zip(e.get("parameters", []), names): lines.append("    " + SCALAR[base_type(p["c_type"])] + ": " + name)
-        if names: lines.append("    required: " + " ".join(names))
-        ret = base_type(e.get("return_type"))
-        if ret != "void": lines.append("    return: " + SCALAR[ret])
-        lines += ["    invoke:", "        L2:", "            " + ("return: " if ret != "void" else "")
-                  + "c." + (e.get("abi_symbol") or e["name"]) + "(" + ", ".join(names) + ")", ""]
-    return "\n".join(lines) + "\n"
-
-
 def read_catalog(root, component_filter=None, entry_id=None):
     models = Pool()
     schema = root / "catalog/schema.lmx"
@@ -717,6 +685,9 @@ def publication_names(entries, placements):
 
 
 def projections(out, components, extra_summary=None):
+    summary_file = out / "catalog_summary.json"
+    previous = json.loads(summary_file.read_text()) if summary_file.exists() else {}
+    previous_components = {row["component"]: row for row in previous.get("components", [])}
     entries, placements, catalogs, lines = [], {}, {}, {}
     for c in components:
         for eid, row in c.entries.items():
@@ -725,6 +696,15 @@ def projections(out, components, extra_summary=None):
             m = re.match(r"        @: (capi_[A-Za-z0-9_]+) ", line)
             if m: lines[m[1]] = n
     names, collisions = publication_names(entries, placements)
+    grouped = {}
+    grouped_index = out / "bindings/index.json.gz"
+    if grouped_index.exists():
+        grouped = json.loads(gzip.decompress(grouped_index.read_bytes()))["entries"]
+        expected = {e["id"] for e in entries if is_callable(e)}
+        if set(grouped) != expected:
+            raise ValueError("Regenerate grouped bindings before catalogue projections")
+        names = {eid: row["public_path"] for eid, row in grouped.items()}
+        collisions = {}
     component_summary, packages = [], collections.defaultdict(lambda: {"entries": 0, "callables": 0})
     by_comp = collections.defaultdict(list)
     for e in entries:
@@ -740,8 +720,15 @@ def projections(out, components, extra_summary=None):
         item = {"component": c.cid, "entries": len(es), "callables": sum(is_callable(e) for e in es),
                 "direct_scalar": sum(is_callable(e) and direct_scalar(e) for e in es), "counts": counts,
                 "catalog": "catalog/" + c.ci + ".lmx", "packages": sorted({placements[e["id"]]["package"] for e in es})}
+        # Keep reviewed profile/runtime annotations alongside regenerated counts.
+        annotations = {k: v for k, v in previous_components.get(c.cid, {}).items() if k not in item}
+        annotations.update({k: c.info[k] for k in annotations if k in c.info})
+        item = {**annotations, **item}
         component_summary.append(item)
-        md = ["# " + c.cid, "", "[Первичный LMX-каталог](../catalog/" + c.ci + ".lmx) · [Тела LMX](../bindings/" + c.ci + ".lm3) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)", "",
+        sources = sorted({(row["package"], row["adapter_file"], row["library_line"])
+                          for row in grouped.values() if row["component"] == c.cid})
+        source_links = " · ".join("[" + package + "](../" + path + "#L" + str(line) + ")" for package, path, line in sources)
+        md = ["# " + c.cid, "", "[Первичный LMX-каталог](../catalog/" + c.ci + ".lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)", "", "Адаптеры: " + (source_links or "создаются из типизированных планов командой build_adapter_drafts.py") + ".", "",
               "Версия: `" + str(c.info.get("version") or c.info.get("commit") or "см. SOURCES.json") + "`.",
               "Записей: **" + str(len(es)) + "**; кандидатов вызова: **" + str(item["callables"]) + "**; scalar prototypes: **" + str(item["direct_scalar"]) + "**.", "",
               "Пакеты: " + ", ".join("`" + p + "`" for p in item["packages"]) + ".",
@@ -750,8 +737,24 @@ def projections(out, components, extra_summary=None):
         md += ["| " + k + " | " + str(v) + " |" for k, v in sorted(counts.items())]
         md += ["", "Имена легко искать в секции `Entries`; первый элемент вложенного `spec` даёт индекс полной C-сигнатуры в `Signatures` (таблицы сгруппированы по 32 записи; формула поиска описана в формате). Все исходные позиции и варианты сохранены. Компонентные таблицы являются DATA, а не аргументами callable. Статус LMX runtime: `NOT_RUN`.", "",
                "Для одной функции: `python3 tools/build_c_catalog.py --catalog-root . --emit-shim <capi_id> --shim-output /tmp/lmx_one.c` (из `docs/core_catalog`)."]
-        write(out / "reference" / (c.ci + ".md"), "\n".join(md) + "\n")
-    summary = {"schema_version": 2, "components": component_summary, "entries": len(entries),
+        reference = out / "reference" / (c.ci + ".md")
+        existing = reference.read_text() if reference.exists() else ""
+        # Component guides may carry reviewed profile/lifetime additions. Keep
+        # those sections; a custom-titled guide is maintained as a whole.
+        if existing and existing.splitlines()[0] != "# " + c.cid:
+            rendered = existing
+            old = "../bindings/" + c.ci + ".lm3"
+            if sources:
+                _, path, line = sources[0]
+                rendered = rendered.replace(old, "../" + path + "#L" + str(line))
+        else:
+            supplement = "\n## " + existing.split("\n## ", 1)[1] if "\n## " in existing else ""
+            supplement = re.sub(r"`C99Typed_<[^>]+>\\invoke`", "Группированный метод", supplement)
+            supplement = supplement.replace("прежний `C99Calls_...`", "библиотечную группу `prepared`")
+            rendered = "\n".join(md) + "\n" + supplement
+        write(reference, rendered)
+
+    summary = {**previous, "schema_version": 2, "components": component_summary, "entries": len(entries),
                "callable_candidates": sum(is_callable(e) for e in entries), "direct_scalar_prototypes": sum(is_callable(e) and direct_scalar(e) for e in entries),
                "classification_counts": dict(collections.Counter(e["classification"] for e in entries)),
                "package_counts": dict(sorted(packages.items())), "collisions": collisions,
@@ -760,28 +763,29 @@ def projections(out, components, extra_summary=None):
     summary["generated_bytes"]["catalog_index.json.gz"] = (out / "catalog_index.json.gz").stat().st_size
     write(out / "catalog_summary.json", json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
     write(out / "catalog_index.json", json.dumps({"schema_version": 2, "projection": "catalog_index.json.gz", "primary": "catalog/*.lmx", "entries": len(entries), "reader": "tools/build_c_catalog.py --catalog-root . --export-json FILE"}, ensure_ascii=False, indent=2) + "\n")
-    # Publication rows are derived from canonical Entries and Paths; only the
-    # collision exceptions are repeated here. Bootstrap is an explicit task.
-    pub = ["# Descriptor recipe, not an installer. Expand from canonical Entries.", "C99PublicationPlan:",
-           "    []char: source \"catalog/*.lmx\"", "    []char: eligible \"Profiles.callable = 1; publication still requires review\"",
-           "    []char: ordinaryPath \"Placements.package + backslash + Entries.symbol\"",
-           "    []char: directMethod \"C99Direct_<entry-id>\\\\invoke\"",
-           "    []char: shimMethod \"C99Calls_<component-id>\\\\<entry-id>\"",
-           "    []char: status \"proposal_only; runtime NOT_RUN\"", "    @: exceptionColumns (\"id\"; \"publicationPath\")", "    Exceptions:"]
-    for path in sorted(collisions):
-        for row in collisions[path]: pub.append("        @: " + row["id"] + " " + native((row["id"], row["publicationPath"])))
+    pub = ["# Actual source aliases are in bindings/*.lm2; native acceptance remains per entry.", "C99PublicationPlan:",
+           '    []char: source "catalog/*.lmx"',
+           '    []char: bindings "bindings/*.lm2"',
+           '    []char: index "bindings/index.json.gz"',
+           '    []char: defaults "default_bindings.lmx"',
+           '    []char: libraryPath "package + library + operation; names are ordinary DATA"',
+           '    []char: bodyPath "adapter_plans Entries.binding; identical complete DATA is shared"',
+           '    []char: preparedPath "adapter_plans Entries.preparedBinding; explicit BridgeLower lifecycle"',
+           '    []char: status "source aliases generated; native admission per entry; runtime NOT_RUN"']
     write(out / "publication.lmx", "\n".join(pub) + "\n")
     md = ["# Пакеты C API", "", "Первичный план: [package_plan.lmx](package_plan.lmx). [Компактный формат](CATALOG_FORMAT.ru.md). Полные объявления и каждый вариант сохранены в LMX; большие JSON/C-проекции создаются по запросу.", "",
           "| Пакет | Кандидаты функций | Все записи |", "|---|---:|---:|"]
     md += [f"| `{p}` | {v['callables']} | {v['entries']} |" for p, v in sorted(packages.items())]
     md += ["", "## Компоненты", "", "| Компонент | Кандидаты | Записи |", "|---|---:|---:|"]
     md += [f"| [{c['component']}](reference/{ident(c['component'])}.md) | {c['callables']} | {c['entries']} |" for c in component_summary]
-    md += ["", "Коллизии сохраняют отдельные backend API: `component__symbol`, а при повторной коллизии добавляется полный стабильный ID. Таблица исключений — [publication.lmx](publication.lmx). Ни одно совпавшее имя не объединяет договоры или реализации."]
+    md += ["", "Реализации разделены библиотечными группами: например, `math\\sdl\\sqrt` и `math\\cephes\\sqrt`. Общие имена, включая `math\\sqrt`, являются настоящими типизированными ссылками на выбранные тела. Выбор при совпадении имён закреплён в [default_bindings.lmx](default_bindings.lmx). Имена групп — обычные данные; одна группа разделяет полностью одинаковые объявления входов и результата."]
     write(out / "PACKAGES.ru.md", "\n".join(md) + "\n")
     return summary
 
 
-FORMAT_RU = '''# Компактный C-каталог в обычных LMX-структурах
+FORMAT_RU = r'''# Компактный C-каталог в обычных LMX-структурах
+
+Адаптеры находятся в `bindings/*.lm2`: целые деревья пакетов с библиотечными группами, общими DATA и реальными типизированными ссылками. [Устройство и вызовы](GROUPED_ADAPTERS.ru.md). Планы аргументов и результата сохраняются в `adapter_plans/*.lmx`; `--bindings-only` обновляет маршруты и исходники, сохраняя факты ABI.
 
 Первичный материал — файлы [catalog/](catalog/). Каждая строка `@: name (a; b; ...)` хранит позиционную **Structure**. Вложенные последовательности — тоже обычные Structures, включая одиночную `(x)` и пустую `()`. Это не новый синтаксис языка и не JSON в строке. Порядок полей объявлен один раз в `Columns` каждого компонента; общие правила и LMX-модели находятся в [schema.lmx](catalog/schema.lmx). Проверка генератора читает только этот узкий формат данных и **не является P0-парсером, компилятором или доказательством запуска L3**.
 
@@ -804,7 +808,7 @@ FORMAT_RU = '''# Компактный C-каталог в обычных LMX-с�
 
 Сигнатура хранится один раз в `Signatures`; тождественные строки не размножаются при разных исходных позициях или профилях. `Variants` сохраняет все различимые декларации и их условия. Неэкспортируемые macros, templates, callbacks, aliases, SQL forms и отсутствующие реализации остаются в каталоге, с собственным disposition. Они не становятся автоматически вызываемыми методами.
 
-Логическая запись `Parameters` содержит `cName`, ссылку `cType`, flags, способ восстановления исходного declaration, override, общую модель и extra. Для flags пять младших битов означают наличие полей `pointer,array,callback,variadic,name_in_source`, следующие пять — значения этих полей. Declaration mode `0` означает точный C-type, `1` — C-type + пробел + имя, `2` — буквальный override. Обе исходные строки C-type и declaration восстанавливаются точно. `model` указывает на `C99Schema\\Models/mN` с тройкой LMX-type/converter/requirement. Тип `-1` означает исходный `null`, не индекс таблицы. `Origins.body` равен `-1`, когда исходное поле отсутствовало; иначе это 0/1. `conditionsPresent` отдельно сохраняет отсутствие поля и пустой список.
+Логическая запись `Parameters` содержит `cName`, ссылку `cType`, flags, способ восстановления исходного declaration, override, общую модель и extra. Для flags пять младших битов означают наличие полей `pointer,array,callback,variadic,name_in_source`, следующие пять — значения этих полей. Declaration mode `0` означает точный C-type, `1` — C-type + пробел + имя, `2` — буквальный override. Обе исходные строки C-type и declaration восстанавливаются точно. `model` указывает на `C99Schema\Models/mN` с тройкой LMX-type/converter/requirement. Тип `-1` означает исходный `null`, не индекс таблицы. `Origins.body` равен `-1`, когда исходное поле отсутствовало; иначе это 0/1. `conditionsPresent` отдельно сохраняет отсутствие поля и пустой список.
 
 `Properties` сохраняет редкие поля без потерь. Каждая запись — последовательность пар `(keyIndex; valueIndex)` в справочники `PropertyKeys` и `PropertyValues`. Имена и повторяющиеся значения хранятся один раз. Значения имеют явные теги: `s` string, `i` integer, `b` boolean, `n` null, `f` float text, `l` list, `d` dictionary. Это вложенные LMX Structures, а не сериализованный JSON. Служебный `$omit` сохраняет отсутствие необязательного поля исходного census. Потребителю porting-плана обычно нужны именованные таблицы, а не эти provenance-поля. При восстановлении основного declaration с кодом `-1` берутся PRIMARY_KEYS записи, classification/header/targets из её profile, а исходный return type — из `return_type_original` после наложения extra; это сохраняет различие нормализованного типа и исходного объявления.
 
@@ -816,13 +820,13 @@ FORMAT_RU = '''# Компактный C-каталог в обычных LMX-с�
 
 ## Методы и C-переход
 
-В [bindings/](bindings/) находятся реальные отдельные CODE-методы с собственным `c.*` вызовом. Для сложных ABI все методы компонента имеют одного настоящего DATA-родителя `C99Calls_<component>` с единственным `@BridgeData\\CallRequest: request`. Его `arguments` содержат позиционные значения конкретного API; структура, количество, C-типы, модели и все проверки берутся из конкретной строки Entries. Это общий переносимый договор запроса; он не делает произвольный массив C-аргументами без проверки.
+В [bindings/](bindings/) каждый верхний пакет записан одним `.lm2`. В нём библиотеки имеют отдельные группы, например `math\sdl` и `math\cephes`. Полностью совпадающие объявления входов и результата разделяют один DATA; у каждого метода своё CODE-тело. Имена вроде `double`, `x` и `xy` — обычные имена данных. Для сложных ABI библиотечная группа `prepared` содержит общий `@BridgeData\CallRequest: request` и результат `@BridgeData\CallResult`; конкретные методы используют свои строки Entries. Входной вектор запроса проверяется по соответствующей C-декларации.
 
-Метод вызывает `BridgeLower\\open(request, componentCatalog, entry)`. Затем регистрируется `finally` с `BridgeLower\\release`, выполняется конкретный `c.lmx_bridge_<symbol>_<id>` и сохраняется результат через `finish`. Open/finish/release остаются явными [требованиями интеграции](bridge/lowering_contract.lmx); запрос не преобразуется в C-frame простым cast.
+Метод вызывает `BridgeLower\open(request, componentCatalog, entry)`. Затем регистрируется `finally` с `BridgeLower\release`, выполняется конкретный `c.lmx_bridge_<symbol>_<id>` и сохраняется результат через `finish`. Open/finish/release остаются явными [требованиями интеграции](bridge/lowering_contract.lmx); запрос не преобразуется в C-frame простым cast.
 
 **Общие определения не копируются в арены акторов.** Пакеты, CODE и неизменяемые DATA с `independent: immutable:` используются через ссылки на существующие объекты. Bootstrap явно передаёт выбранные ссылки и сохраняет настоящий `parent(C)` и lifetime владельца; стоимость каталога не умножается на число акторов. Mutable invocation DATA, включая `request`, рабочие буферы и C contexts принадлежат конкретной активации/ресурсу. Учебный шаблон не вводит один изменяемый запрос для всех акторов. При порте используется штатный вызов с локальными аргументами; публикуемое определение остаётся общим. Полная опись и инструменты генерации — руководство интегратору, а не дублируемый runtime payload.
 
-Простые scalar prototypes имеют отдельные DATA-контексты с точными аргументами и прямым `c.originalSymbol`. Они тоже помечены `NOT_RUN`; review поведения и прав остаётся обязательной частью порта. У отсутствующего определения `unimplemented_declaration_contract` генератор C-адаптера выдаёт только отказ и не содержит включаемой ветки вызова несуществующей реализации. Функции вне выбранного build profile не допускаются в direct scalar путь.
+Простые scalar prototypes разделяют совпадающие DATA-контексты с точными аргументами и прямым `c.originalSymbol`. Они тоже помечены `NOT_RUN`; review поведения и прав остаётся обязательной частью порта. У отсутствующего определения `unimplemented_declaration_contract` генератор C-адаптера выдаёт только отказ и не содержит включаемой ветки вызова несуществующей реализации. Функции вне выбранного build profile не допускаются в direct scalar путь.
 
 Научные HDF5/netCDF/PnetCDF backend используют `typed_scientific_resource_bridge` даже при внешне простой скалярной сигнатуре: живые identifiers и process-wide state не должны обходить owner/lifetime admission. `MPI_Comm`/`MPI_Info`/`MPI_Datatype` и `hid_t` получают точную ресурсную модель; `MPI_Offset` и размеры преобразуются с проверкой ширины.
 
@@ -831,7 +835,7 @@ FORMAT_RU = '''# Компактный C-каталог в обычных LMX-с�
 Большой лес одинаковых C-файлов не хранится. Нужный per-symbol C99 scaffold восстанавливается **из канонического LMX**, без исходного большого JSON:
 
 ```sh
-python3 tools/build_c_catalog.py --catalog-root . \\
+python3 tools/build_c_catalog.py --catalog-root . \
   --emit-shim capi_EXACT_ID --shim-output /tmp/lmx_one.c
 ```
 
@@ -852,8 +856,7 @@ python3 tools/build_c_catalog.py --catalog-root . --regenerate-projections
 
 Если native composition уже проверена, импорт или регенерация проекций принимает явный `--native-verification ../c99_archive/VERIFICATION_2026-11-26.json` из этой директории. Число компонентов должно совпасть; проверенные `catalog.combined_*` consumers, статус CTest, ссылка и SHA-256 отчёта записываются в `whole_collection_link`. Без такого входа поле остаётся `NOT_RUN`. Даже с этим свидетельством `lmx_runtime` и отдельный `native_whole_archive_link` остаются `NOT_RUN`: проверка выбранных consumers не запускает язык и не включает принудительно каждый объект каждого архива.
 
-Публикация выводится из Entries/Placements и [исключений коллизий](publication.lmx). [План пакетов](package_plan.lmx) определяет смысловые пути. Одинаковые имена не объединяют разные библиотеки: сначала используется `component__symbol`, затем при необходимости стабильный ID. Глубина смыслового пути не растёт от этих уточнений.
-'''
+Размещение определяет [план пакетов](package_plan.lmx). Реальные библиотечные и общие ссылки находятся в `.lm2`, точные пути и строки — в производном `bindings/index.json.gz`. [default_bindings.lmx](default_bindings.lmx) закрепляет выбор реализации при совпадении коротких имён. Остальные реализации сохраняют библиотечные пути; `math\sqrt` и `math\cephes\sqrt` могут указывать на разные тела.'''
 
 
 def prepare_output(out, replace):
@@ -906,7 +909,6 @@ def run_import(args):
             if len(p["package"].split("\\")) > 3: raise ValueError("Package deeper than three parents")
             component.add_entry(e, p)
         write(out / "catalog" / (component.ci + ".lmx"), component.text())
-        write(out / "bindings" / (component.ci + ".lm3"), binding_text(component))
         components.append(component)
     schema = ["# Shared metadata models and policy; no runtime registration.", "C99Schema:",
               "    int: version 2", "    []char: inventorySha256 " + q(inventory_sha256),

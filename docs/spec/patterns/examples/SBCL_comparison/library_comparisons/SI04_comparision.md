@@ -18,7 +18,6 @@ FxSeqReplaceRange:
     int: begin
     int: end
     @: values
-    required: target begin end values
     return: @
     replaceRange:
         throws: copy(@FxThrows\mutation)
@@ -125,7 +124,7 @@ FxSeqReplaceRange:
 
 | Язык | Без пробельных | Непустые строки | Все Unicode-символы |
 | --- | ---: | ---: | ---: |
-| LMX | 1749 | 62 | 2649 |
+| LMX | 1720 | 61 | 2611 |
 | Common Lisp | 1262 | 38 | 1732 |
 
 Это размеры первичных тел, а не замер производительности. [Общие LMX определения](../source/implementations/lmx/shared_dependencies.lmx), [Common Lisp runtime](../source/implementations/common-lisp/runtime.lisp) и [реестр замыкания](../validation/implementation_dependencies.json) учитываются отдельно. Повторно прибавлять общие определения к каждой строке нельзя. Сигнатуры и admission LMX шире общего профиля SI05/SI06; их стоимость оставлена видимой.
@@ -136,7 +135,7 @@ FxSeqReplaceRange:
 
 ## Происхождение LMX
 
-- `FxSeqReplaceRange` — [patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx](../../../LMX_Fn_Receivers/src/sequences_mutation.lmx), SHA-256 `c66fde25f93cd77230526719965d708d086eceabccba4184319a287b6ad7fd76`.
+- `FxSeqReplaceRange` — [patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx](../../../LMX_Fn_Receivers/src/sequences_mutation.lmx), SHA-256 `b6841a495a841b679ebbf7f33e415135b7e6c4098da8caa5a8bb93bea480b0f0`.
 
 ## Первичные источники Common Lisp
 

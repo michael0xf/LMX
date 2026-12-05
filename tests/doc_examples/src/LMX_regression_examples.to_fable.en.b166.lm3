@@ -1,0 +1,15 @@
+several_ops:
+    @int: left
+    int: depth
+    @: right
+    const: int: PRIORITY sys\priority("+")
+    return: int
+    weighted:
+        @: digits \right
+        return: \left * 1000 + \digits[0] * 100 + \digits[1] * 10 + \digits[2]
+
+several:
+    return: int
+    demo:
+        import: several_ops
+        return: 2 weighted (3 5 7)

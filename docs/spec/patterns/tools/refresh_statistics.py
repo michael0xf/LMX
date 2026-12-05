@@ -2,10 +2,11 @@
 """Refresh complete-source statistics without rewriting authored comparisons.
 
 --metadata-only refreshes current listing metrics and the aggregate JSON report.
-The default additionally delegates generated summary Markdown/CSV publication to
-build_publication_data.py --text. That shared publisher owns both complete LMX
-style columns. Per-case prose, source listings, PDF/XLSX and historical receipts
-are never rewritten here. No language runtime is executed.
+The default also refreshes measured rows and source-size notes in authored case
+pages, then delegates summary Markdown/CSV to build_publication_data.py --text.
+That shared publisher owns both complete LMX style columns. Per-case prose,
+source listings, PDF/XLSX and historical receipts are never rewritten here.
+No language runtime is executed.
 """
 from pathlib import Path
 from datetime import date
@@ -66,6 +67,96 @@ def write_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text)
     return True
+
+
+def refresh_case_tables(root=ROOT):
+    """Update registered complete-source measurements without regenerating prose.
+
+    Source bodies have already passed the source/JSON checks in build_metadata.
+    Only the established numeric table schemas and linked source-size notes are
+    changed. Both styles keep their own full boundary; neither is selected by
+    size, and the compatibility LMX mirror is not an additional comparison.
+    """
+    changed = []
+
+    def refresh(path, listings, sources):
+        if not path.is_file():
+            return
+        before = path.read_text()
+        text = before
+        measured = {label: measure(code) for label, code in listings}
+        # Authored pages use translated style labels and a shared-body label
+        # for implementation comparisons; each denotes the same full source.
+        aliases = {'LMX': ('LMX — общая реализация', 'LMX — shared implementation'),
+                   'LMX — процедурный': ('LMX — procedural',),
+                   'LMX — функциональный': ('LMX — functional',)}
+        for label, alternatives in aliases.items():
+            if label in measured:
+                for alternative in alternatives:
+                    measured[alternative] = measured[label]
+        minimum = min((m['characters'] for m in measured.values()), default=None)
+        for label, values in measured.items():
+            pattern = (r'(?m)^\| ' + re.escape(label) +
+                       r' \| (?:<span[^>]*><u>)?\d+(?:</u></span>)? \| \d+ \|$')
+
+            def row(match):
+                count = str(values['characters'])
+                # Retain this page's existing display convention, but recompute
+                # winners from the new complete listings whenever it uses color.
+                if '<span style="color:#176233"><u>' in before and values['characters'] == minimum:
+                    count = '<span style="color:#176233"><u>' + count + '</u></span>'
+                return f"| {label} | {count} | {values['nonblank_lines']} |"
+
+            text = re.sub(pattern, row, text)
+        for source, code in sources:
+            values = measure(code)
+            pattern = (r'(\[(?:Полный исходник|Общий исходник)\]\(([^)]+)\)\. '
+                       r'(?:Обе формы используют этот текст\. )?)\d+ непробельных символов; \d+ непустых строк\.')
+
+            def note(match):
+                if (path.parent / match[2]).resolve() != source.resolve():
+                    return match[0]
+                return (match[1] + f"{values['characters']} непробельных символов; "
+                        f"{values['nonblank_lines']} непустых строк.")
+
+            text = re.sub(pattern, note, text)
+            english_pattern = (r'(\[(?:Full source|Common source)\]\(([^)]+)\)\. '
+                               r'(?:Both forms use this text\. )?)\d+ non-whitespace characters; \d+ non-empty lines\.')
+
+            def english_note(match):
+                if (path.parent / match[2]).resolve() != source.resolve():
+                    return match[0]
+                return (match[1] + f"{values['characters']} non-whitespace characters; "
+                        f"{values['nonblank_lines']} non-empty lines.")
+
+            text = re.sub(english_pattern, english_note, text)
+        if text != before:
+            path.write_text(text)
+            changed.append(path.relative_to(root).as_posix())
+
+    for path in sorted(root.glob('[0-9][0-9]_*/patterns.json')):
+        for record in read_json(path)['patterns']:
+            variants = record.get('lmx_variants', {})
+            listings = [(item['language'], item['code']) for item in record['listings']
+                        if item['language'] != 'LMX' or not variants]
+            sources = []
+            for style, label in (('procedural', 'LMX — процедурный'), ('functional', 'LMX — функциональный')):
+                if style in variants:
+                    variant = variants[style]
+                    listings.insert(0 if style == 'procedural' else 1, (label, variant['code']))
+                    sources.append((path.parent / variant['source_file'], variant['code']))
+            stem = f"{record['id']:03d}_{record['slug']}_comparision"
+            for suffix in ('.md', '.en.md'):
+                refresh(path.parent / (stem + suffix), listings, sources)
+    examples = root / 'examples'
+    for record in read_json(examples / 'haskell_comparision/comparison_index.json')['entries']:
+        variants = record['lmx_variants']
+        listings = [('LMX — процедурный', variants['procedural']['code']),
+                    ('LMX — функциональный', variants['functional']['code']),
+                    ('Haskell', record.get('foreign_measurement_code') or record['foreign_code'])]
+        sources = [(examples / variant['source_file'], variant['code']) for variant in variants.values()]
+        refresh(examples / record['lmx_style_comparison'], listings, sources)
+    return changed
 
 
 def style_metadata(record, directory):
@@ -293,7 +384,9 @@ def main():
     report, writes = build_metadata()
     # Validate all inputs before publishing any of the prepared metadata changes.
     changed = [path.relative_to(ROOT).as_posix() for path, value in writes if write_json(path, value)]
+    changed_pages = []
     if not args.metadata_only:
+        changed_pages = refresh_case_tables()
         subprocess.run([sys.executable, str(ROOT / 'tools/build_publication_data.py'), '--text',
                         '--report-date', DATE], check=True)
     print(json.dumps({'status': 'PASS', 'mode': 'metadata_only' if args.metadata_only else 'metadata_and_shared_summary_text',
@@ -303,6 +396,7 @@ def main():
                       'compared_listings': report['compared_listing_count'],
                       'gof_comparisons': report['gof']['comparisons'],
                       'root_examples': len(report['root_examples']), 'changed_metadata': changed,
+                      'changed_case_tables': changed_pages,
                       'lmx_runtime_execution': 'NOT_RUN'}, ensure_ascii=False))
 
 

@@ -10,8 +10,8 @@
       "arguments": "items; initial=(0 record)",
       "scope": "Common (+ initial copy(items)) Expression over actual ready numeric fields; empty input returns the initial value record.",
       "definition": "FxSum",
-      "characters": 100,
-      "sha256": "5ada5325957f62e4cddb19b27ec8dee678942739f8dd4bed6b411a46fa19603b",
+      "characters": 129,
+      "sha256": "de01d62de96489d16ff234ad077618fcd82d332f2140aadf25d378c142df14e0",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/math/",
         "https://docs.python.org/3/library/functions.html#divmod",
@@ -46,7 +46,11 @@
         "required": [],
         "result_declaration": "@",
         "declared_throws": [
-          "FxRecordArity"
+          "FxKernelFailure",
+          "FxRecordArity",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
         "source_declaration": "FxSum:\n    @: items\n    @: initial (0 record)\n    return: @"
@@ -59,8 +63,8 @@
       "arguments": "items; initial=(1 record)",
       "scope": "Common (* initial copy(items)) Expression over actual ready numeric fields; empty input returns the initial value record.",
       "definition": "FxProduct",
-      "characters": 108,
-      "sha256": "7b3398b171a4e579f3406e0b2f4920de1ef4208b3002e981325db0c43ddff1bd",
+      "characters": 137,
+      "sha256": "b2b05c6ec536ca234c9bc5a6f19a6f13f1a8bf6b135f0eb1d7cd83b7637c2b80",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/math/",
         "https://docs.python.org/3/library/functions.html#divmod",
@@ -95,7 +99,11 @@
         "required": [],
         "result_declaration": "@",
         "declared_throws": [
-          "FxRecordArity"
+          "FxKernelFailure",
+          "FxRecordArity",
+          "FxTypeToken",
+          "ReceiverIndex",
+          "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
         "source_declaration": "FxProduct:\n    @: items\n    @: initial (1 record)\n    return: @"
@@ -108,8 +116,8 @@
       "arguments": "items",
       "scope": "First least ordered numeric value as its original typed record; empty input raises SequenceSize.",
       "definition": "FxMinimum",
-      "characters": 130,
-      "sha256": "87a1883a3b74131d5c8b943a023c7128d0bf07eca50ae4f63f11b1afd831adf6",
+      "characters": 131,
+      "sha256": "b9f50de70537d379a2fa0a795c4a3a4c8073cfc907064e296baec0d6c015a0ee",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/math/",
         "https://docs.python.org/3/library/functions.html#divmod",
@@ -160,8 +168,8 @@
       "arguments": "items",
       "scope": "First greatest ordered numeric value as its original typed record; empty input raises SequenceSize.",
       "definition": "FxMaximum",
-      "characters": 130,
-      "sha256": "41a8ffdb9e676f8381b5f7115ad5ae8cee0ff5ce197c4e87cba00dfcd52ec526",
+      "characters": 131,
+      "sha256": "86ad90ff1fdaf88f0328c90a7e4e47c995bc70efe35c7fdb89d7051e51596f7d",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/math/",
         "https://docs.python.org/3/library/functions.html#divmod",
@@ -212,8 +220,8 @@
       "arguments": "items",
       "scope": "Zero-based first index of the least ordered numeric value, using the same extremum loop.",
       "definition": "FxArgMin",
-      "characters": 131,
-      "sha256": "937001bf522f33ad4937cceb588f8176b4a10f545e4accfae8bd5cea49b73903",
+      "characters": 132,
+      "sha256": "85d0362a0d66a5bcb15d7f3c9fc7f560ff94f065d9dad19bdc7a7bb4700689b7",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/math/",
         "https://docs.python.org/3/library/functions.html#divmod",
@@ -264,8 +272,8 @@
       "arguments": "items",
       "scope": "Zero-based first index of the greatest ordered numeric value, using the same extremum loop.",
       "definition": "FxArgMax",
-      "characters": 131,
-      "sha256": "7fc86f336539dc9facf39de97cdc811a37e7b228cd55b1e252a2c94c1b5e6862",
+      "characters": 132,
+      "sha256": "f4f1f795c9671e3c91032cb2e30e0015511b8dbe24382322239087453e1134e4",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/math/",
         "https://docs.python.org/3/library/functions.html#divmod",
@@ -316,8 +324,8 @@
       "arguments": "items",
       "scope": "Pair of original minimum and maximum records; delegates to the two existing extremum directions.",
       "definition": "FxExtrema",
-      "characters": 144,
-      "sha256": "71082edc20e87848fea1766837b1d76db88d8b13a5646c9c9c024e1b9f58d113",
+      "characters": 145,
+      "sha256": "db2e5864f8e57f50097e019a35f045c6f03949472a5f79a075eebecaa17daf1a",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/math/",
         "https://docs.python.org/3/library/functions.html#divmod",
@@ -744,7 +752,7 @@
   ],
   "new_kernel_primitives": [],
   "lmx_executed": false,
-  "source_sha256": "426d21ee1a227df36de3823ae8816cc9bf9bb7c1ccea3863c52760578a4d56e6",
+  "source_sha256": "397c3977d99959df98b902adea3ca01b126ad76ebbf046617f8ed5e0a9712ff4",
   "canonical_inventory": "catalog.json",
   "canonical_migration": "CANONICAL_MIGRATION.json",
   "runtime_executed": false

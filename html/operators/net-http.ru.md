@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| llhttp | [Справка](../../docs/core_catalog/bindings/http_parser_llhttp.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/http_parser_llhttp.lm3) | Пошаговый разбор HTTP-сообщений с явными настройками парсера и необязательными синхронными обработчиками. |
+| llhttp | [Справка](../../docs/core_catalog/bindings/http_parser_llhttp.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L21390) | Пошаговый разбор HTTP-сообщений с явными настройками парсера и необязательными синхронными обработчиками. |
 
 ## Содержание
 
@@ -30,12 +30,12 @@ Execute продвигает разбор, а запросы состояния 
 | `s`, `parser`, `p`, `endp`, `data`, `len` | S/parser хранит состояние разбора. Execute читает len байтов data; internal_execute получает диапазон p…endp с невключённой конечной границей. |
 | `method`, `status` | Код HTTP-метода или status, для которого требуется текстовое имя. |
 
-- [`net\http\llhttp__internal_execute`](../../docs/core_catalog/bindings/http_parser_llhttp.lm3#L351)
-- [`net\http\llhttp_execute`](../../docs/core_catalog/bindings/http_parser_llhttp.lm3#L401)
-- [`net\http\llhttp_get_method`](../../docs/core_catalog/bindings/http_parser_llhttp.lm3#L499)
-- [`net\http\llhttp_get_status_code`](../../docs/core_catalog/bindings/http_parser_llhttp.lm3#L511)
-- [`net\http\llhttp_method_name`](../../docs/core_catalog/bindings/http_parser_llhttp.lm3#L573)
-- [`net\http\llhttp_status_name`](../../docs/core_catalog/bindings/http_parser_llhttp.lm3#L813)
+- [`net\http\llhttp__internal_execute`](../../docs/core_catalog/bindings/net.lm2#L22050)
+- [`net\http\llhttp_execute`](../../docs/core_catalog/bindings/net.lm2#L22054)
+- [`net\http\llhttp_get_method`](../../docs/core_catalog/bindings/net.lm2#L22062)
+- [`net\http\llhttp_get_status_code`](../../docs/core_catalog/bindings/net.lm2#L22063)
+- [`net\http\llhttp_method_name`](../../docs/core_catalog/bindings/net.lm2#L22068)
+- [`net\http\llhttp_status_name`](../../docs/core_catalog/bindings/net.lm2#L22087)
 
 <a id="purpose-messages"></a>
 ## Допуски к заголовкам и телу
@@ -44,11 +44,11 @@ Execute продвигает разбор, а запросы состояния 
 
 `parser` — настраиваемый HTTP parser; ненулевой `enabled` включает допуск к указанному в имени setter виду заголовка/тела, ноль выключает его.
 
-- [`net\http\llhttp_set_lenient_chunked_length`](../../docs/core_catalog/bindings/http_parser_llhttp.lm3#L646)
-- [`net\http\llhttp_set_lenient_header_value_relaxed`](../../docs/core_catalog/bindings/http_parser_llhttp.lm3#L672)
-- [`net\http\llhttp_set_lenient_headers`](../../docs/core_catalog/bindings/http_parser_llhttp.lm3#L685)
-- [`net\http\llhttp_set_lenient_optional_crlf_after_chunk`](../../docs/core_catalog/bindings/http_parser_llhttp.lm3#L724)
-- [`net\http\llhttp_set_lenient_spaces_after_chunk_size`](../../docs/core_catalog/bindings/http_parser_llhttp.lm3#L750)
+- [`net\http\llhttp_set_lenient_chunked_length`](../../docs/core_catalog/bindings/net.lm2#L22074)
+- [`net\http\llhttp_set_lenient_header_value_relaxed`](../../docs/core_catalog/bindings/net.lm2#L22076)
+- [`net\http\llhttp_set_lenient_headers`](../../docs/core_catalog/bindings/net.lm2#L22077)
+- [`net\http\llhttp_set_lenient_optional_crlf_after_chunk`](../../docs/core_catalog/bindings/net.lm2#L22080)
+- [`net\http\llhttp_set_lenient_spaces_after_chunk_size`](../../docs/core_catalog/bindings/net.lm2#L22082)
 
 <a id="purpose-configuration"></a>
 ## Состояние и callback
@@ -61,12 +61,12 @@ Execute продвигает разбор, а запросы состояния 
 
 `s`, `parser`, `type`, `settings` — S/parser — создаваемое, сбрасываемое или освобождаемое состояние. Type выбирает запросы, ответы либо оба вида сообщений. Settings задаёт callbacks HTTP-событий; settings_init инициализирует этот набор.
 
-- [`net\http\llhttp__internal_init`](../../docs/core_catalog/bindings/http_parser_llhttp.lm3#L365)
-- [`net\http\llhttp_alloc`](../../docs/core_catalog/bindings/http_parser_llhttp.lm3#L377)
-- [`net\http\llhttp_free`](../../docs/core_catalog/bindings/http_parser_llhttp.lm3#L427)
-- [`net\http\llhttp_init`](../../docs/core_catalog/bindings/http_parser_llhttp.lm3#L547)
-- [`net\http\llhttp_reset`](../../docs/core_catalog/bindings/http_parser_llhttp.lm3#L597)
-- [`net\http\llhttp_settings_init`](../../docs/core_catalog/bindings/http_parser_llhttp.lm3#L789)
+- [`net\http\llhttp__internal_init`](../../docs/core_catalog/bindings/net.lm2#L22051)
+- [`net\http\llhttp_alloc`](../../docs/core_catalog/bindings/net.lm2#L22052)
+- [`net\http\llhttp_free`](../../docs/core_catalog/bindings/net.lm2#L22056)
+- [`net\http\llhttp_init`](../../docs/core_catalog/bindings/net.lm2#L22066)
+- [`net\http\llhttp_reset`](../../docs/core_catalog/bindings/net.lm2#L22070)
+- [`net\http\llhttp_settings_init`](../../docs/core_catalog/bindings/net.lm2#L22085)
 
 ### Ошибки и возможности
 
@@ -74,11 +74,11 @@ Execute продвигает разбор, а запросы состояния 
 
 `parser` хранит ошибку разбора и её позицию. `err` выбирает текстовое имя кода; `reason` задаёт пояснение ошибки.
 
-- [`net\http\llhttp_errno_name`](../../docs/core_catalog/bindings/http_parser_llhttp.lm3#L389)
-- [`net\http\llhttp_get_errno`](../../docs/core_catalog/bindings/http_parser_llhttp.lm3#L439)
-- [`net\http\llhttp_get_error_pos`](../../docs/core_catalog/bindings/http_parser_llhttp.lm3#L451)
-- [`net\http\llhttp_get_error_reason`](../../docs/core_catalog/bindings/http_parser_llhttp.lm3#L463)
-- [`net\http\llhttp_set_error_reason`](../../docs/core_catalog/bindings/http_parser_llhttp.lm3#L633)
+- [`net\http\llhttp_errno_name`](../../docs/core_catalog/bindings/net.lm2#L22053)
+- [`net\http\llhttp_get_errno`](../../docs/core_catalog/bindings/net.lm2#L22057)
+- [`net\http\llhttp_get_error_pos`](../../docs/core_catalog/bindings/net.lm2#L22058)
+- [`net\http\llhttp_get_error_reason`](../../docs/core_catalog/bindings/net.lm2#L22059)
+- [`net\http\llhttp_set_error_reason`](../../docs/core_catalog/bindings/net.lm2#L22073)
 
 ### Разбор и состояние HTTP
 
@@ -86,10 +86,10 @@ Execute продвигает разбор, а запросы состояния 
 
 `parser` — текущее состояние HTTP parsing. Finish сообщает конец входа; pause/resume приостанавливает или продолжает разбор, resume_after_upgrade продолжает после protocol upgrade.
 
-- [`net\http\llhttp_finish`](../../docs/core_catalog/bindings/http_parser_llhttp.lm3#L415)
-- [`net\http\llhttp_pause`](../../docs/core_catalog/bindings/http_parser_llhttp.lm3#L585)
-- [`net\http\llhttp_resume`](../../docs/core_catalog/bindings/http_parser_llhttp.lm3#L609)
-- [`net\http\llhttp_resume_after_upgrade`](../../docs/core_catalog/bindings/http_parser_llhttp.lm3#L621)
+- [`net\http\llhttp_finish`](../../docs/core_catalog/bindings/net.lm2#L22055)
+- [`net\http\llhttp_pause`](../../docs/core_catalog/bindings/net.lm2#L22069)
+- [`net\http\llhttp_resume`](../../docs/core_catalog/bindings/net.lm2#L22071)
+- [`net\http\llhttp_resume_after_upgrade`](../../docs/core_catalog/bindings/net.lm2#L22072)
 
 ### Чтение состояния и параметров
 
@@ -97,12 +97,12 @@ Execute продвигает разбор, а запросы состояния 
 
 `parser` — обработанный HTTP parser; запросы читают из него версию, тип сообщения, upgrade и условия завершения тела.
 
-- [`net\http\llhttp_get_http_major`](../../docs/core_catalog/bindings/http_parser_llhttp.lm3#L475)
-- [`net\http\llhttp_get_http_minor`](../../docs/core_catalog/bindings/http_parser_llhttp.lm3#L487)
-- [`net\http\llhttp_get_type`](../../docs/core_catalog/bindings/http_parser_llhttp.lm3#L523)
-- [`net\http\llhttp_get_upgrade`](../../docs/core_catalog/bindings/http_parser_llhttp.lm3#L535)
-- [`net\http\llhttp_message_needs_eof`](../../docs/core_catalog/bindings/http_parser_llhttp.lm3#L561)
-- [`net\http\llhttp_should_keep_alive`](../../docs/core_catalog/bindings/http_parser_llhttp.lm3#L801)
+- [`net\http\llhttp_get_http_major`](../../docs/core_catalog/bindings/net.lm2#L22060)
+- [`net\http\llhttp_get_http_minor`](../../docs/core_catalog/bindings/net.lm2#L22061)
+- [`net\http\llhttp_get_type`](../../docs/core_catalog/bindings/net.lm2#L22064)
+- [`net\http\llhttp_get_upgrade`](../../docs/core_catalog/bindings/net.lm2#L22065)
+- [`net\http\llhttp_message_needs_eof`](../../docs/core_catalog/bindings/net.lm2#L22067)
+- [`net\http\llhttp_should_keep_alive`](../../docs/core_catalog/bindings/net.lm2#L22086)
 
 <a id="example-capi_1a66d89f3f5099e5"></a>
 #### Пример: `net\http\llhttp_get_http_major`
@@ -113,12 +113,11 @@ Execute продвигает разбор, а запросы состояния 
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_http_parser_llhttp\capi_1a66d89f3f5099e5(request := activeRequest)
+            return: net\http\llhttp\prepared\llhttp_get_http_major(request := activeRequest)
 ```
 
 Подготовленный request содержит следующие нативные аргументы:
@@ -133,7 +132,7 @@ Examples:
 
 В проверке примера ожидается: `1`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/http_parser_llhttp.help.lmx#L44) · [Тест на LMX](../../docs/core_catalog/bindings/http_parser_llhttp.help.lmx#L61)
+[Пример на LMX](../../docs/core_catalog/bindings/http_parser_llhttp.help.lmx#L46) · [Тест на LMX](../../docs/core_catalog/bindings/http_parser_llhttp.help.lmx#L62)
 
 
 ### Допуски к формату сообщения
@@ -142,11 +141,11 @@ Examples:
 
 `parser` — настраиваемый HTTP parser; ненулевой `enabled` включает допуск к указанному в имени setter виду сообщения, ноль выключает его.
 
-- [`net\http\llhttp_set_lenient_data_after_close`](../../docs/core_catalog/bindings/http_parser_llhttp.lm3#L659)
-- [`net\http\llhttp_set_lenient_keep_alive`](../../docs/core_catalog/bindings/http_parser_llhttp.lm3#L698)
-- [`net\http\llhttp_set_lenient_optional_cr_before_lf`](../../docs/core_catalog/bindings/http_parser_llhttp.lm3#L711)
-- [`net\http\llhttp_set_lenient_optional_lf_after_cr`](../../docs/core_catalog/bindings/http_parser_llhttp.lm3#L737)
-- [`net\http\llhttp_set_lenient_transfer_encoding`](../../docs/core_catalog/bindings/http_parser_llhttp.lm3#L763)
-- [`net\http\llhttp_set_lenient_version`](../../docs/core_catalog/bindings/http_parser_llhttp.lm3#L776)
+- [`net\http\llhttp_set_lenient_data_after_close`](../../docs/core_catalog/bindings/net.lm2#L22075)
+- [`net\http\llhttp_set_lenient_keep_alive`](../../docs/core_catalog/bindings/net.lm2#L22078)
+- [`net\http\llhttp_set_lenient_optional_cr_before_lf`](../../docs/core_catalog/bindings/net.lm2#L22079)
+- [`net\http\llhttp_set_lenient_optional_lf_after_cr`](../../docs/core_catalog/bindings/net.lm2#L22081)
+- [`net\http\llhttp_set_lenient_transfer_encoding`](../../docs/core_catalog/bindings/net.lm2#L22083)
+- [`net\http\llhttp_set_lenient_version`](../../docs/core_catalog/bindings/net.lm2#L22084)
 
 [Все группы операторов](../operators.ru.md)

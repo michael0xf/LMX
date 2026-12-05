@@ -4,8 +4,8 @@ C99Help_extras_whereami:
     int: formatVersion 1
     []char: language "en"
     []char: component "extras:whereami"
-    []char: revision "2026-11-30"
-    []char: adapterFile "extras_whereami.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "os.lm2"
     []char: catalogFile "../catalog/extras_whereami.lmx"
     []char: plansFile "../adapter_plans/extras_whereami.lmx"
     []char: signaturesFile "../signatures/components/extras_whereami.lmx"
@@ -29,7 +29,7 @@ C99Help_extras_whereami:
             []char: operation "Чтение точной длины пути исполняемого файла в байтах без записи в выходной буфер."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: request "Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture."
         []char: bridge "BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer."
         []char: condition00 "The host fixture supplies the independently known executable-path byte length as a positive int."
@@ -37,6 +37,8 @@ C99Help_extras_whereami:
     ---
     Fixture:
         []char: entry "capi_5f8b741ff264264e"
+        []char: adapter "os\\path\\wai_getExecutablePath"
+        []char: call "os\\path\\whereami\\prepared\\wai_getExecutablePath"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         argument00:
             []char: name "out"
@@ -52,12 +54,11 @@ C99Help_extras_whereami:
     Examples:
         usage:
             @BridgeData\CallRequest: request
-            required: request
             return: @BridgeData\CallResult
             run:
                 throws: BridgeLowerError
                 @BridgeData\CallRequest: activeRequest request
-                return: C99Calls_extras_whereami\capi_5f8b741ff264264e(request := activeRequest)
+                return: os\path\whereami\prepared\wai_getExecutablePath(request := activeRequest)
     ---
     Tests:
         []char: file "extras_whereami.help.lmx"
@@ -70,7 +71,6 @@ C99Help_extras_whereami:
         behavior:
             @BridgeData\CallRequest: request
             int: expectedPathLength
-            required: request expectedPathLength
             return: int
             check:
                 throws: BridgeLowerError

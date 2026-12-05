@@ -1,4 +1,4 @@
-# An uninitialized reference formal is required, with no default payload.
+# An ordinary uninitialized reference formal is optional; take does not consume its absent payload.
 int: before 0
 int: after 0
 int: calls 0

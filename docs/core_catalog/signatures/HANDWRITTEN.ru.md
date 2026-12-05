@@ -12,8 +12,8 @@ callback storage и три у общего callback/frame-адаптера.
 | [matrix.lmx](matrix.lmx) | 2 | `MatrixBackendCall\run` и пять методов с общим DATA `MatrixNativePrepared` |
 | [sqlite_catalog.lmx](sqlite_catalog.lmx) | 13 | Сбор фактов, capture, связывание портов, проекция фактов и шесть native-операций |
 | [types/native_adapters](../types/native_adapters/README.md) | 90 | 45 пар read/write; сигнатуры лежат в тех же 45 L2-единицах |
-| [bridge/signature_adapters.lmx](../bridge/signature_adapters.lmx) | 3 | Общие callback builders и договор FrameTarget |
-| [bridge/callback_slots.lmx](../bridge/callback_slots.lmx) | 2 | Конструкторы дескрипторов ячейки и массива function pointers |
+| [bridge/signature_adapters.lm2](../bridge/signature_adapters.lm2) | 3 | Общие callback builders и договор FrameTarget |
+| [bridge/callback_slots.lm2](../bridge/callback_slots.lm2) | 2 | Конструкторы дескрипторов ячейки и массива function pointers |
 
 ## Одна декларация DATA
 
@@ -43,8 +43,8 @@ C99HandwrittenSignatures:
 ## Загрузка и платформенные типы
 
 `handwritten.lmx` читается после `types/common_models.lmx`,
-`types/abi_types.lmx` и `bridge/typed_request.lmx`.
-`matrix.lmx` — после `matrix/ports.lmx` и `matrix/calls.lmx`.
+`types/abi_types.lmx` и `bridge/typed_request.lm2`.
+`matrix.lmx` — после `matrix/ports.lmx` и `matrix/calls.lm2`.
 `sqlite_catalog.lmx` — после `sqlite_catalog/src/models.lmx`, `native.lmx`,
 `catalogue.lmx` и указанных там зависимостей `runtime_server`.
 
@@ -59,7 +59,7 @@ C99HandwrittenSignatures:
 
 ## Примеры ссылок на CODE
 
-[usage.lm3](examples/usage.lm3) содержит шесть настоящих LMX-примеров:
+[usage.lm2](examples/usage.lm2) содержит шесть настоящих LMX-примеров:
 
 1. Ссылка на direct scalar `lmx_sobol_i4_bit_hi1`, сохраняющая метку `n`.
 2. Ссылка на typed façade `genann_act_linear`: явные `context`, `arg_ann`,
@@ -74,16 +74,16 @@ C99HandwrittenSignatures:
    возвращающего первый преобразованный аргумент через `CallResult`.
 
 Для четвёртого примера дополнительно нужны `matrix/ports.lmx`,
-`matrix/calls.lmx` и `signatures/matrix.lmx`. Первые два требуют выбранных
+`matrix/calls.lm2` и `signatures/matrix.lmx`. Первые два требуют выбранных
 native-профилей, третий показывает обычный LMX-вызов callback-кандидата.
 Присваивание такой ссылки само по себе не регистрирует C-callback, не выдаёт
 машинный указатель и не реализует trampolines, lifetime/owner checks или
 нижний мост. Эти условия сохраняются в существующем ABI-плане.
-Пятый и шестой примеры используют `bridge/signature_adapters.lmx`, а пятый
-также `signature_adapters/genann_genann.lm3`. Для реальной регистрации нужен
+Пятый и шестой примеры используют `bridge/signature_adapters.lm2`, а пятый
+также `signature_adapters/genann_genann.lm2`. Для реальной регистрации нужен
 provider выбранного C ABI.
 
-Отдельный [пример ячеек Jansson](examples/callback_cells.lm3) показывает
+Отдельный [пример ячеек Jansson](examples/callback_cells.lm2) показывает
 getter с двумя `out`-ячейками function pointers. Это `BridgeAbi\Pointer`,
 а не два передаваемых callback. [Договор хранения и проверки](CALLBACK_STORAGE.ru.md).
 

@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L3117) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 <a id="purpose-synchronization"></a>
 ## Синхронизация GPU
@@ -39,55 +39,55 @@
 | `srcName`, `dstName`, `texture`, `srcTarget`, `dstTarget`, `srcLevel`, `dstLevel`, `srcX`, `srcY`, `srcZ`, `dstX`, `dstY`, `dstZ`, `srcWidth`, `srcHeight`, `srcDepth` | Исходная и целевая текстуры, mip-уровни и копируемые 3D-области. |
 | `pname`, `params`, `vsync` | Выбранное свойство sync или интервал синхронизации обмена кадров. |
 
-- [`image\gpu\SDL_GetRenderVSync`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L49508) — Получить настройку вертикальной синхронизации средства отрисовки.
-- [`image\gpu\SDL_QueryGPUFence`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52515) — Проверить состояние объекта синхронизации fence.
-- [`image\gpu\SDL_ReleaseGPUFence`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52972) — Освободить fence, полученный через `SDL_SubmitGPUCommandBufferAndAcquireFence`.
-- [`image\gpu\SDL_SetRenderVSync`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55031) — Переключить VSync заданного рендерера.
-- [`image\gpu\SDL_SubmitGPUCommandBufferAndAcquireFence`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L56149) — Передать буфер команд на выполнение GPU и получить связанный с ним fence.
-- [`image\gpu\SDL_WaitForGPUFences`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L56811) — Заблокировать поток до срабатывания указанных объектов синхронизации fence.
-- [`image\gpu\SDL_WaitForGPUIdle`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L56826) — Заблокировать поток до завершения всей работы GPU.
-- [`image\gpu\glAsyncCopyBufferSubDataNVX`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L61370)
-- [`image\gpu\glAsyncCopyImageSubDataNVX`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L61394)
-- [`image\gpu\glClientWaitSemaphoreui64NVX`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L64024)
-- [`image\gpu\glClientWaitSync`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L64038)
-- [`image\gpu\glClientWaitSyncAPPLE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L64052)
-- [`image\gpu\glCreateProgressFenceNVX`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L67191)
-- [`image\gpu\glCreateSyncFromCLeventARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L67333)
-- [`image\gpu\glDeleteFencesAPPLE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L67737)
-- [`image\gpu\glDeleteFencesNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L67750)
-- [`image\gpu\glDeleteSync`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L68110)
-- [`image\gpu\glDeleteSyncAPPLE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L68122)
-- [`image\gpu\glFenceSync`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70762)
-- [`image\gpu\glFenceSyncAPPLE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70775)
-- [`image\gpu\glFinish`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70803)
-- [`image\gpu\glFinishAsyncSGIX`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70814)
-- [`image\gpu\glFinishFenceAPPLE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70826)
-- [`image\gpu\glFinishFenceNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70838)
-- [`image\gpu\glFinishObjectAPPLE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70850)
-- [`image\gpu\glFinishTextureSUNX`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70863)
-- [`image\gpu\glGenFencesAPPLE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L72197)
-- [`image\gpu\glGenFencesNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L72210)
-- [`image\gpu\glGetFenceivNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L73779)
-- [`image\gpu\glGetSynciv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77459)
-- [`image\gpu\glGetSyncivAPPLE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77475)
-- [`image\gpu\glImportSyncEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L80154)
-- [`image\gpu\glIsFenceAPPLE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L80746)
-- [`image\gpu\glIsFenceNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L80758)
-- [`image\gpu\glIsSync`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L81113)
-- [`image\gpu\glIsSyncAPPLE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L81125)
-- [`image\gpu\glMulticastWaitSyncNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L85566)
-- [`image\gpu\glPollAsyncSGIX`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L87941)
-- [`image\gpu\glSetFenceAPPLE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L93893)
-- [`image\gpu\glSetFenceNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L93905)
-- [`image\gpu\glSignalVkFenceNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L94226)
-- [`image\gpu\glSyncTextureINTEL`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L94704)
-- [`image\gpu\glTestFenceAPPLE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L94907)
-- [`image\gpu\glTestFenceNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L94919)
-- [`image\gpu\glWaitSemaphoreEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L105972)
-- [`image\gpu\glWaitSemaphoreui64NVX`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L105989)
-- [`image\gpu\glWaitSync`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L106004)
-- [`image\gpu\glWaitSyncAPPLE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L106018)
-- [`image\gpu\glWaitVkSemaphoreNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L106032)
+- [`image\gpu\GetRenderVSync`](../../docs/core_catalog/bindings/image.lm2#L78010) — Получить настройку вертикальной синхронизации средства отрисовки.
+- [`image\gpu\QueryGPUFence`](../../docs/core_catalog/bindings/image.lm2#L78038) — Проверить состояние объекта синхронизации fence.
+- [`image\gpu\ReleaseGPUFence`](../../docs/core_catalog/bindings/image.lm2#L78041) — Освободить fence, полученный через `SDL_SubmitGPUCommandBufferAndAcquireFence`.
+- [`image\gpu\SetRenderVSync`](../../docs/core_catalog/bindings/image.lm2#L78093) — Переключить VSync заданного рендерера.
+- [`image\gpu\SubmitGPUCommandBufferAndAcquireFence`](../../docs/core_catalog/bindings/image.lm2#L78103) — Передать буфер команд на выполнение GPU и получить связанный с ним fence.
+- [`image\gpu\WaitForGPUFences`](../../docs/core_catalog/bindings/image.lm2#L78119) — Заблокировать поток до срабатывания указанных объектов синхронизации fence.
+- [`image\gpu\WaitForGPUIdle`](../../docs/core_catalog/bindings/image.lm2#L78120) — Заблокировать поток до завершения всей работы GPU.
+- [`image\gpu\glAsyncCopyBufferSubDataNVX`](../../docs/core_catalog/bindings/image.lm2#L78306)
+- [`image\gpu\glAsyncCopyImageSubDataNVX`](../../docs/core_catalog/bindings/image.lm2#L78307)
+- [`image\gpu\glClientWaitSemaphoreui64NVX`](../../docs/core_catalog/bindings/image.lm2#L78492)
+- [`image\gpu\glClientWaitSync`](../../docs/core_catalog/bindings/image.lm2#L78493)
+- [`image\gpu\glClientWaitSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L78494)
+- [`image\gpu\glCreateProgressFenceNVX`](../../docs/core_catalog/bindings/image.lm2#L78690)
+- [`image\gpu\glCreateSyncFromCLeventARB`](../../docs/core_catalog/bindings/image.lm2#L78701)
+- [`image\gpu\glDeleteFencesAPPLE`](../../docs/core_catalog/bindings/image.lm2#L78728)
+- [`image\gpu\glDeleteFencesNV`](../../docs/core_catalog/bindings/image.lm2#L78729)
+- [`image\gpu\glDeleteSync`](../../docs/core_catalog/bindings/image.lm2#L78757)
+- [`image\gpu\glDeleteSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L78758)
+- [`image\gpu\glFenceSync`](../../docs/core_catalog/bindings/image.lm2#L78951)
+- [`image\gpu\glFenceSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L78952)
+- [`image\gpu\glFinish`](../../docs/core_catalog/bindings/image.lm2#L78954)
+- [`image\gpu\glFinishAsyncSGIX`](../../docs/core_catalog/bindings/image.lm2#L78955)
+- [`image\gpu\glFinishFenceAPPLE`](../../docs/core_catalog/bindings/image.lm2#L78956)
+- [`image\gpu\glFinishFenceNV`](../../docs/core_catalog/bindings/image.lm2#L78957)
+- [`image\gpu\glFinishObjectAPPLE`](../../docs/core_catalog/bindings/image.lm2#L78958)
+- [`image\gpu\glFinishTextureSUNX`](../../docs/core_catalog/bindings/image.lm2#L78959)
+- [`image\gpu\glGenFencesAPPLE`](../../docs/core_catalog/bindings/image.lm2#L79054)
+- [`image\gpu\glGenFencesNV`](../../docs/core_catalog/bindings/image.lm2#L79055)
+- [`image\gpu\glGetFenceivNV`](../../docs/core_catalog/bindings/image.lm2#L79165)
+- [`image\gpu\glGetSynciv`](../../docs/core_catalog/bindings/image.lm2#L79421)
+- [`image\gpu\glGetSyncivAPPLE`](../../docs/core_catalog/bindings/image.lm2#L79422)
+- [`image\gpu\glImportSyncEXT`](../../docs/core_catalog/bindings/image.lm2#L79608)
+- [`image\gpu\glIsFenceAPPLE`](../../docs/core_catalog/bindings/image.lm2#L79653)
+- [`image\gpu\glIsFenceNV`](../../docs/core_catalog/bindings/image.lm2#L79654)
+- [`image\gpu\glIsSync`](../../docs/core_catalog/bindings/image.lm2#L79683)
+- [`image\gpu\glIsSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L79684)
+- [`image\gpu\glMulticastWaitSyncNV`](../../docs/core_catalog/bindings/image.lm2#L79995)
+- [`image\gpu\glPollAsyncSGIX`](../../docs/core_catalog/bindings/image.lm2#L80160)
+- [`image\gpu\glSetFenceAPPLE`](../../docs/core_catalog/bindings/image.lm2#L80570)
+- [`image\gpu\glSetFenceNV`](../../docs/core_catalog/bindings/image.lm2#L80571)
+- [`image\gpu\glSignalVkFenceNV`](../../docs/core_catalog/bindings/image.lm2#L80594)
+- [`image\gpu\glSyncTextureINTEL`](../../docs/core_catalog/bindings/image.lm2#L80627)
+- [`image\gpu\glTestFenceAPPLE`](../../docs/core_catalog/bindings/image.lm2#L80643)
+- [`image\gpu\glTestFenceNV`](../../docs/core_catalog/bindings/image.lm2#L80644)
+- [`image\gpu\glWaitSemaphoreEXT`](../../docs/core_catalog/bindings/image.lm2#L81411)
+- [`image\gpu\glWaitSemaphoreui64NVX`](../../docs/core_catalog/bindings/image.lm2#L81412)
+- [`image\gpu\glWaitSync`](../../docs/core_catalog/bindings/image.lm2#L81413)
+- [`image\gpu\glWaitSyncAPPLE`](../../docs/core_catalog/bindings/image.lm2#L81414)
+- [`image\gpu\glWaitVkSemaphoreNV`](../../docs/core_catalog/bindings/image.lm2#L81415)
 
 <a id="family-synchronization-barrier"></a>
 ### Барьеры памяти
@@ -98,16 +98,16 @@
 | --- | --- |
 | `barriers` | Маска видов последующего доступа, для которых должны стать видимыми предшествующие записи GPU. |
 
-- [`image\gpu\glBlendBarrierKHR`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L62590)
-- [`image\gpu\glBlendBarrierNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L62601)
-- [`image\gpu\glFramebufferFetchBarrierEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L71520)
-- [`image\gpu\glFramebufferFetchBarrierQCOM`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L71531)
-- [`image\gpu\glMemoryBarrier`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L82989)
-- [`image\gpu\glMemoryBarrierByRegion`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L83001)
-- [`image\gpu\glMemoryBarrierEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L83013)
-- [`image\gpu\glMulticastBarrierNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L85349)
-- [`image\gpu\glTextureBarrier`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97376)
-- [`image\gpu\glTextureBarrierNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97387)
+- [`image\gpu\glBlendBarrierKHR`](../../docs/core_catalog/bindings/image.lm2#L78394)
+- [`image\gpu\glBlendBarrierNV`](../../docs/core_catalog/bindings/image.lm2#L78395)
+- [`image\gpu\glFramebufferFetchBarrierEXT`](../../docs/core_catalog/bindings/image.lm2#L79010)
+- [`image\gpu\glFramebufferFetchBarrierQCOM`](../../docs/core_catalog/bindings/image.lm2#L79011)
+- [`image\gpu\glMemoryBarrier`](../../docs/core_catalog/bindings/image.lm2#L79818)
+- [`image\gpu\glMemoryBarrierByRegion`](../../docs/core_catalog/bindings/image.lm2#L79819)
+- [`image\gpu\glMemoryBarrierEXT`](../../docs/core_catalog/bindings/image.lm2#L79820)
+- [`image\gpu\glMulticastBarrierNV`](../../docs/core_catalog/bindings/image.lm2#L79982)
+- [`image\gpu\glTextureBarrier`](../../docs/core_catalog/bindings/image.lm2#L80808)
+- [`image\gpu\glTextureBarrierNV`](../../docs/core_catalog/bindings/image.lm2#L80809)
 
 <a id="family-synchronization-interop"></a>
 ### Внешняя память и семафоры
@@ -123,22 +123,22 @@
 | `timeout` | Предел ожидания keyed-mutex, измеряемый в миллисекундах. |
 | `signalGpu`, `pname`, `params` | GPU, подающий сигнал, либо выбранное свойство семафора и его значение. |
 
-- [`image\gpu\glAcquireKeyedMutexWin32EXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L61052)
-- [`image\gpu\glCreateSemaphoresNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L67242)
-- [`image\gpu\glDeleteSemaphoresEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L68072)
-- [`image\gpu\glGenSemaphoresEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L72468)
-- [`image\gpu\glGetSemaphoreParameterivNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77216)
-- [`image\gpu\glGetSemaphoreParameterui64vEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L77230)
-- [`image\gpu\glImportSemaphoreFdEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L80112)
-- [`image\gpu\glImportSemaphoreWin32HandleEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L80126)
-- [`image\gpu\glImportSemaphoreWin32NameEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L80140)
-- [`image\gpu\glIsSemaphoreEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L81077)
-- [`image\gpu\glReleaseKeyedMutexWin32EXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L92063)
-- [`image\gpu\glSemaphoreParameterivNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L93827)
-- [`image\gpu\glSemaphoreParameterui64vEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L93841)
-- [`image\gpu\glSignalSemaphoreEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L94194)
-- [`image\gpu\glSignalSemaphoreui64NVX`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L94211)
-- [`image\gpu\glSignalVkSemaphoreNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L94238)
+- [`image\gpu\glAcquireKeyedMutexWin32EXT`](../../docs/core_catalog/bindings/image.lm2#L78283)
+- [`image\gpu\glCreateSemaphoresNV`](../../docs/core_catalog/bindings/image.lm2#L78694)
+- [`image\gpu\glDeleteSemaphoresEXT`](../../docs/core_catalog/bindings/image.lm2#L78754)
+- [`image\gpu\glGenSemaphoresEXT`](../../docs/core_catalog/bindings/image.lm2#L79075)
+- [`image\gpu\glGetSemaphoreParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L79404)
+- [`image\gpu\glGetSemaphoreParameterui64vEXT`](../../docs/core_catalog/bindings/image.lm2#L79405)
+- [`image\gpu\glImportSemaphoreFdEXT`](../../docs/core_catalog/bindings/image.lm2#L79605)
+- [`image\gpu\glImportSemaphoreWin32HandleEXT`](../../docs/core_catalog/bindings/image.lm2#L79606)
+- [`image\gpu\glImportSemaphoreWin32NameEXT`](../../docs/core_catalog/bindings/image.lm2#L79607)
+- [`image\gpu\glIsSemaphoreEXT`](../../docs/core_catalog/bindings/image.lm2#L79680)
+- [`image\gpu\glReleaseKeyedMutexWin32EXT`](../../docs/core_catalog/bindings/image.lm2#L80439)
+- [`image\gpu\glSemaphoreParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L80566)
+- [`image\gpu\glSemaphoreParameterui64vEXT`](../../docs/core_catalog/bindings/image.lm2#L80567)
+- [`image\gpu\glSignalSemaphoreEXT`](../../docs/core_catalog/bindings/image.lm2#L80592)
+- [`image\gpu\glSignalSemaphoreui64NVX`](../../docs/core_catalog/bindings/image.lm2#L80593)
+- [`image\gpu\glSignalVkSemaphoreNV`](../../docs/core_catalog/bindings/image.lm2#L80595)
 
 <a id="family-synchronization-submission"></a>
 ### Отправка и видимость команд
@@ -152,17 +152,17 @@ Flush отправляет накопленные команды, Finish ожи�
 | `renderer` | Устройство, renderer, окно или дисплей, которому принадлежит ресурс. Передавайте ресурс вместе с создавшим его устройством. |
 | `buffer`, `target`, `offset`, `size`, `length`, `pointer` | Буфер или адрес клиентской памяти и диапазон, для которого публикуются/проверяются изменения; смещения и длины — в байтах. |
 
-- [`image\gpu\SDL_FlushRenderer`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45927) — Отправить отложенные команды и состояние контекста отрисовки на выполнение.
-- [`image\gpu\glFlush`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70874)
-- [`image\gpu\glFlushMappedBufferRange`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70885)
-- [`image\gpu\glFlushMappedBufferRangeAPPLE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70899)
-- [`image\gpu\glFlushMappedBufferRangeEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70913)
-- [`image\gpu\glFlushMappedNamedBufferRange`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70927)
-- [`image\gpu\glFlushMappedNamedBufferRangeEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70941)
-- [`image\gpu\glFlushPixelDataRangeNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70955)
-- [`image\gpu\glFlushRasterSGIX`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70967)
-- [`image\gpu\glFlushStaticDataIBM`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70978)
-- [`image\gpu\glFlushVertexArrayRangeAPPLE`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70990)
-- [`image\gpu\glFlushVertexArrayRangeNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L71003)
+- [`image\gpu\FlushRenderer`](../../docs/core_catalog/bindings/image.lm2#L77974) — Отправить отложенные команды и состояние контекста отрисовки на выполнение.
+- [`image\gpu\glFlush`](../../docs/core_catalog/bindings/image.lm2#L78960)
+- [`image\gpu\glFlushMappedBufferRange`](../../docs/core_catalog/bindings/image.lm2#L78961)
+- [`image\gpu\glFlushMappedBufferRangeAPPLE`](../../docs/core_catalog/bindings/image.lm2#L78962)
+- [`image\gpu\glFlushMappedBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L78963)
+- [`image\gpu\glFlushMappedNamedBufferRange`](../../docs/core_catalog/bindings/image.lm2#L78964)
+- [`image\gpu\glFlushMappedNamedBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L78965)
+- [`image\gpu\glFlushPixelDataRangeNV`](../../docs/core_catalog/bindings/image.lm2#L78966)
+- [`image\gpu\glFlushRasterSGIX`](../../docs/core_catalog/bindings/image.lm2#L78967)
+- [`image\gpu\glFlushStaticDataIBM`](../../docs/core_catalog/bindings/image.lm2#L78968)
+- [`image\gpu\glFlushVertexArrayRangeAPPLE`](../../docs/core_catalog/bindings/image.lm2#L78969)
+- [`image\gpu\glFlushVertexArrayRangeNV`](../../docs/core_catalog/bindings/image.lm2#L78970)
 
 [Все группы операторов](../operators.ru.md) · [Графика и GPU](image-gpu.ru.md)

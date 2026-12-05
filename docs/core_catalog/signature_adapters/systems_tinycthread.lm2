@@ -1,0 +1,31 @@
+# Typed LMX callback adapters; identical complete DATA is shared.
+# Native registration requires the admitted provider; this is not a C trampoline.
+
+C99CallbackAdapters_systems_tinycthread:
+    Callbacks:
+        thrd_start_t:
+            @C99Signatures_systems_tinycthread\Callbacks\thrd_start_t: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_systems_tinycthread\Callbacks\thrd_start_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_systems_tinycthread\capi_cd923be8d1be0f83; sourceId := "capi_cd923be8d1be0f83"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        tss_dtor_t:
+            @C99Signatures_systems_tinycthread\Callbacks\tss_dtor_t: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_systems_tinycthread\Callbacks\tss_dtor_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_systems_tinycthread\capi_3ab803b7a4309376; sourceId := "capi_3ab803b7a4309376"; context := context; owner := owner; lifetime := lifetime)
+
+C99CallbackBuilderSignatures_systems_tinycthread:
+    Callbacks:
+        thrd_start_t :: C99CallbackAdapters_systems_tinycthread\Callbacks\thrd_start_t
+        tss_dtor_t :: C99CallbackAdapters_systems_tinycthread\Callbacks\tss_dtor_t

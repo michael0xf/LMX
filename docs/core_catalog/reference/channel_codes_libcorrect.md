@@ -1,6 +1,8 @@
 # channel_codes:libcorrect
 
-[Первичный LMX-каталог](../catalog/channel_codes_libcorrect.lmx) · [Тела LMX](../bindings/channel_codes_libcorrect.lm3) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
+[Первичный LMX-каталог](../catalog/channel_codes_libcorrect.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
+
+Адаптеры: [code\channel](../bindings/code.lm2#L9).
 
 Версия: `pinned snapshot 2026-02-04; upstream has no release/tag`.
 Записей: **42**; кандидатов вызова: **42**; scalar prototypes: **1**.
@@ -19,4 +21,4 @@ CMake: `LMX::correct`, `LMX::correct_fec`.
 
 ## Типизированные черновики 2026-11-29
 
-[Планы параметров и результата](../adapter_plans/channel_codes_libcorrect.lmx) описывают все **42** записи этого компонента. Для **42** кандидатов есть конкретный `c.*` переход; сложные вызовы дополнены именованными типизированными DATA-контекстами. `C99Typed_<capi_id>\invoke` строит точный позиционный запрос и использует прежний `C99Calls_...` без дублирования native-тела. Метаданные callback/template не становятся вызываемыми API. [Договор и воспроизведение](../ADAPTER_DRAFTS_2026-11-29.ru.md). Статус исполнения LMX остаётся **NOT_RUN**.
+[Планы параметров и результата](../adapter_plans/channel_codes_libcorrect.lmx) описывают все **42** записи этого компонента. Для **42** кандидатов есть конкретный `c.*` переход; сложные вызовы дополнены именованными типизированными DATA-контекстами. Группированный метод строит точный позиционный запрос и использует библиотечную группу `prepared` без дублирования native-тела. Метаданные callback/template не становятся вызываемыми API. [Договор и воспроизведение](../ADAPTER_DRAFTS_2026-11-29.ru.md). Статус исполнения LMX остаётся **NOT_RUN**.

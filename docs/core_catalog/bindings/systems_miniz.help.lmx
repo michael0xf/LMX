@@ -4,8 +4,8 @@ C99Help_systems_miniz:
     int: formatVersion 1
     []char: language "en"
     []char: component "systems:miniz"
-    []char: revision "2026-11-30"
-    []char: adapterFile "systems_miniz.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "archive.lm2"
     []char: catalogFile "../catalog/systems_miniz.lmx"
     []char: plansFile "../adapter_plans/systems_miniz.lmx"
     []char: signaturesFile "../signatures/components/systems_miniz.lmx"
@@ -29,13 +29,15 @@ C99Help_systems_miniz:
             []char: operation "Вычисление окончательного CRC-32 для ASCII-строки 123456789."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: request "Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture."
         []char: bridge "BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer."
         []char: condition00 "The checksum call borrows the bytes and allocates no archive or compressor state."
     ---
     Fixture:
         []char: entry "capi_21c948acc80dbbdd"
+        []char: adapter "archive\\mz_crc32"
+        []char: call "archive\\miniz\\prepared\\mz_crc32"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         argument00:
             []char: name "arg_crc"
@@ -52,12 +54,11 @@ C99Help_systems_miniz:
     Examples:
         usage:
             @BridgeData\CallRequest: request
-            required: request
             return: @BridgeData\CallResult
             run:
                 throws: BridgeLowerError
                 @BridgeData\CallRequest: activeRequest request
-                return: C99Calls_systems_miniz\capi_21c948acc80dbbdd(request := activeRequest)
+                return: archive\miniz\prepared\mz_crc32(request := activeRequest)
     ---
     Tests:
         []char: file "systems_miniz.help.lmx"
@@ -68,7 +69,6 @@ C99Help_systems_miniz:
         []char: oracle "Calculate the finalized CRC-32 of ASCII 123456789."
         behavior:
             @BridgeData\CallRequest: request
-            required: request
             return: int
             check:
                 throws: BridgeLowerError

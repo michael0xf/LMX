@@ -1,25 +1,25 @@
 # Архитектура и границы компонентов
 
-Редакция 1 декабря 2026 года. Полные размеры листингов.
+Редакция 5 декабря 2026 года. Полные размеры листингов.
 
 ## Архитектура и границы компонентов
 
 ### Сравнения
 
-| ID | Паттерн | LMX | Java | Go | Граница |
-| ---: | --- | ---: | ---: | ---: | --- |
-| 005 | [Layered Architecture](005_layered_architecture_comparision.md) | 195 / 16 | 274 / 10 | 217 / 5 | Ядро сценария |
-| 006 | [Hexagonal Architecture (Ports and Adapters)](006_hexagonal_architecture_comparision.md) | 183 / 14 | 264 / 9 | 183 / 5 | Ядро сценария |
-| 007 | [Clean Architecture](007_clean_architecture_comparision.md) | 301 / 22 | 341 / 9 | 268 / 7 | Ядро сценария |
-| 008 | [Onion Architecture](008_onion_architecture_comparision.md) | 236 / 20 | 363 / 13 | 308 / 8 | Ядро сценария |
-| 009 | [Microservices](009_microservices_comparision.md) | 186 / 11 | 241 / 7 | 211 / 6 | Протокол и порты |
-| 010 | [Event-Driven Architecture](010_event_driven_architecture_comparision.md) | 215 / 13 | 263 / 11 | 241 / 8 | Протокол и порты |
-| 013 | [Pipe and Filter](013_pipe_and_filter_comparision.md) | 309 / 17 | 374 / 11 | 246 / 6 | Использование библиотеки |
-| 093 | [Pipe — implementation](093_pipe_implementation_comparision.md) | 390 / 19 | 215 / 8 | 111 / 5 | Реализация библиотеки |
-| 014 | [Blackboard](014_blackboard_comparision.md) | 355 / 24 | 351 / 18 | 325 / 18 | Ядро сценария |
-| 015 | [Microkernel / Plug-in](015_microkernel_comparision.md) | 364 / 22 | 356 / 14 | 326 / 10 | Ядро сценария |
-| 046 | [Anti-Corruption Layer (ACL)](046_anti_corruption_layer_comparision.md) | 165 / 15 | 177 / 6 | 162 / 5 | Ядро сценария |
-| 047 | [Strangler Fig](047_strangler_fig_comparision.md) | 316 / 20 | 309 / 15 | 227 / 12 | Протокол и порты |
+| ID | Сценарий | LMX | Java | Go | Слой |
+| --- | --- | --- | --- | --- | --- |
+| 005 | Layered Architecture | <span style="color:#176233"><u>195</u></span> | 274 | 217 | Сценарий |
+| 006 | Hexagonal Architecture (Ports and Adapters) | <span style="color:#176233"><u>183</u></span> | 264 | <span style="color:#176233"><u>183</u></span> | Сценарий |
+| 007 | Clean Architecture | 301 | 341 | <span style="color:#176233"><u>268</u></span> | Сценарий |
+| 008 | Onion Architecture | <span style="color:#176233"><u>236</u></span> | 363 | 308 | Сценарий |
+| 009 | Microservices | <span style="color:#176233"><u>186</u></span> | 241 | 211 | Сценарий |
+| 010 | Event-Driven Architecture | <span style="color:#176233"><u>215</u></span> | 263 | 241 | Сценарий |
+| 013 | Pipe and Filter | 309 | 374 | <span style="color:#176233"><u>246</u></span> | Клиент |
+| 093 | Pipe — implementation | 370 | 215 | <span style="color:#176233"><u>111</u></span> | Реализация |
+| 014 | Blackboard | 355 | 351 | <span style="color:#176233"><u>325</u></span> | Сценарий |
+| 015 | Microkernel / Plug-in | 364 | 356 | <span style="color:#176233"><u>326</u></span> | Сценарий |
+| 046 | Anti-Corruption Layer (ACL) | 165 | 177 | <span style="color:#176233"><u>162</u></span> | Сценарий |
+| 047 | Strangler Fig | 316 | 309 | <span style="color:#176233"><u>227</u></span> | Сценарий |
 
 Java представляет явные интерфейсы, классы и модульную серверную разработку; Go — композицию функций и небольшие сервисные контракты. Пара позволяет проверить, требует ли паттерн иерархии классов или достаточно одинаковых границ и эффектов.
 

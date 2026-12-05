@@ -161,7 +161,6 @@ FxValueSame:
     @: first
     @: second
     @: same 0
-    required: first second
     return: int
     test:
         throws: copy(@FxThrows\predicate)
@@ -184,7 +183,6 @@ FxValueSame:
 
 FxUnaryPredicate:
     @: operation
-    required: operation
     return: @
     check:
         throws: copy(@FxThrows\selection) FxArity

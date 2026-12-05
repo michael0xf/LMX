@@ -40,7 +40,6 @@ MapSavedLinkStep:
 MapSnapshotValue:
     @: item
     @: row
-    required: item row
     save:
         throws: copy(@MapThrows)
         row\valueKind := item\valueKind
@@ -66,7 +65,6 @@ MapSnapshotItem:
     @: item
     int: base 0
     int: ownerId 0
-    required: item
     return: @
     save:
         throws: copy(@MapThrows)
@@ -92,7 +90,6 @@ MapSnapshotExport:
     @: document
     int: begin 0
     int: end
-    required: document end
     return: @
     export:
         throws: copy(@MapThrows)
@@ -135,7 +132,6 @@ MapSnapshotExport:
 MapSnapshotValidate:
     @: snapshot
     @: externalItems MapNil
-    required: snapshot
     return: int
     validate:
         throws: copy(@MapThrows)
@@ -259,7 +255,6 @@ MapSnapshotImport:
     int: position
     @: snapshot
     @: externalItems MapNil
-    required: document position snapshot
     return: @
     import:
         throws: copy(@MapThrows)
@@ -336,7 +331,6 @@ MapIOWrite:
     @MapFilePort: files
     @: document
     []char: path
-    required: files document path
     write:
         throws: copy(@MapThrows)
         @: snapshot MapSnapshotExport\export(document; end := MapTree\length(document))
@@ -347,7 +341,6 @@ MapIORead:
     @: document
     []char: path
     int: position 0
-    required: files document path
     return: @
     read:
         throws: copy(@MapThrows)
@@ -363,7 +356,6 @@ MapLegacyReaderModel:
 MapLegacyReaderStart:
     @: document
     int: position 0
-    required: document
     return: @
     start:
         throws: copy(@MapThrows)
@@ -377,7 +369,6 @@ MapLegacyReaderBegin:
     @: reader
     []char: name
     @: attributes
-    required: reader name attributes
     return: @
     begin:
         throws: copy(@MapThrows)
@@ -396,7 +387,6 @@ MapLegacyReaderBegin:
 MapLegacyReaderEnd:
     @: reader
     []char: name
-    required: reader name
     return: @
     end:
         throws: copy(@MapThrows)
@@ -416,7 +406,6 @@ MapLegacyReaderEnd:
 MapLegacyReaderText:
     @: reader
     []char: text
-    required: reader text
     return: int
     text:
         throws: copy(@MapThrows)
@@ -430,7 +419,6 @@ MapLegacyReaderText:
 
 MapLegacyReaderFinish:
     @: reader
-    required: reader
     return: @
     finish:
         throws: copy(@MapThrows)
@@ -464,7 +452,6 @@ MapLegacyProperties:
     []char: text
     @: decodeJson MapNil
     int: json 0
-    required: reader text
     return: int
     read:
         throws: copy(@MapThrows)
@@ -515,7 +502,6 @@ MapLegacyProperties:
 
 MapLegacyRename:
     @: tag
-    required: tag
     return: @
     rename:
         throws: copy(@MapThrows)

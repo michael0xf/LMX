@@ -4,7 +4,6 @@
 
 MapTreeAllocateId:
     @: document
-    required: document
     return: int
     allocateId:
         throws: copy(@MapThrows)
@@ -18,7 +17,6 @@ MapTreeAllocateId:
 MapStorageDocument:
     @: scope
     int: pageCapacity
-    required: scope pageCapacity
     return: @
     document:
         throws: copy(@MapThrows)
@@ -42,7 +40,6 @@ MapStorageNewNode:
     @: document
     int: kind
     int: capacity
-    required: document kind capacity
     return: @
     newNode:
         throws: copy(@MapThrows)
@@ -84,7 +81,6 @@ MapTreeCreate:
 
 MapTreeLength:
     @: document
-    required: document
     return: int
     length:
         throws: copy(@MapThrows)
@@ -93,7 +89,6 @@ MapTreeLength:
 MapStorageRenumber:
     @: page
     int: begin 0
-    required: page
     return: @
     renumber:
         throws: copy(@MapThrows)
@@ -112,7 +107,6 @@ MapStorageRenumber:
 
 MapStorageEnsureParent:
     @: page
-    required: page
     return: @
     ensureParent:
         throws: copy(@MapThrows)
@@ -137,7 +131,6 @@ MapStorageInsertChild:
     @: parent
     int: at
     @: child
-    required: parent at child
     return: @
     insertChild:
         throws: copy(@MapThrows)
@@ -166,7 +159,6 @@ MapStorageInsertChild:
 
 MapStorageUnlinkNode:
     @: page
-    required: page
     return: @
     unlinkNode:
         throws: copy(@MapThrows)
@@ -187,7 +179,6 @@ MapTreeNewBranch:
     @: parent
     int: at
     int: capacity 32
-    required: document parent at
     return: @
     newBranch:
         throws: copy(@MapThrows)
@@ -201,7 +192,6 @@ MapTreeNewBunch:
     @: document
     @: vertex
     int: pageCapacity 32
-    required: document vertex
     return: @
     newBunch:
         throws: copy(@MapThrows)
@@ -223,7 +213,6 @@ MapTreeNewBunch:
 MapTreeSetLength:
     @: page
     int: capacity
-    required: page capacity
     return: @
     setLength:
         throws: copy(@MapThrows)
@@ -234,7 +223,6 @@ MapTreeSetLength:
 
 MapTreeLevel:
     @: page
-    required: page
     return: int
     level:
         throws: copy(@MapThrows)
@@ -248,7 +236,6 @@ MapTreeLevel:
 MapTreePath:
     @: page
     int: slot
-    required: page slot
     return: @
     path:
         throws: copy(@MapThrows)
@@ -266,7 +253,6 @@ MapTreePackedAddress:
     @: page
     int: slot
     int: limit 2147483647
-    required: page slot
     return: int
     packedAddress:
         throws: copy(@MapThrows)
@@ -292,7 +278,6 @@ MapStorageLocate:
     @: document
     int: position
     int: allowEnd 0
-    required: document position
     return: @
     locate:
         throws: copy(@MapThrows)
@@ -319,7 +304,6 @@ MapStorageLocate:
 MapTreeItemAt:
     @: document
     int: position
-    required: document position
     return: @
     itemAt:
         throws: copy(@MapThrows)
@@ -330,7 +314,6 @@ MapStorageMoveAnchor:
     @: cursor
     @: leaf
     int: slot
-    required: cursor leaf slot
     return: @
     moveAnchor:
         throws: copy(@MapThrows)
@@ -350,7 +333,6 @@ MapStorageMoveAnchor:
 MapStorageSplitLeaf:
     @: leaf
     int: at
-    required: leaf at
     return: @
     splitLeaf:
         throws: copy(@MapThrows)
@@ -382,7 +364,6 @@ MapStorageSplitLeaf:
 MapStorageBoundary:
     @: left
     @: right
-    required: left right
     return: @
     boundary:
         throws: copy(@MapThrows)
@@ -400,7 +381,6 @@ MapStorageBoundary:
 
 MapStorageDropEmpty:
     @: leaf
-    required: leaf
     return: @
     dropEmpty:
         throws: copy(@MapThrows)
@@ -436,7 +416,6 @@ MapStorageDropEmpty:
 MapTreeBegin:
     @: document
     int: origin 1
-    required: document
     return: @
     begin:
         throws: copy(@MapThrows)
@@ -454,7 +433,6 @@ MapTreeBegin:
 
 MapStorageBeginMutation:
     @: document
-    required: document
     return: @
     beginMutation:
         throws: copy(@MapThrows)
@@ -471,7 +449,6 @@ MapStorageRecord:
     @: removed
     @: inserted
     int: itemId 0
-    required: document kind begin oldEnd newEnd removed inserted
     return: @
     record:
         throws: copy(@MapThrows)
@@ -491,7 +468,6 @@ MapStorageRecord:
 
 MapTreeCommit:
     @: document
-    required: document
     return: @
     commit:
         throws: copy(@MapThrows)
@@ -529,7 +505,6 @@ MapTreeTouch:
     int: end
     int: kind 2
     int: itemId 0
-    required: document begin end
     return: @
     touch:
         throws: copy(@MapThrows)
@@ -541,7 +516,6 @@ MapTreeTouch:
 
 MapTreeTakeChanges:
     @: document
-    required: document
     return: @
     takeChanges:
         throws: copy(@MapThrows)
@@ -550,7 +524,6 @@ MapTreeTakeChanges:
 MapTreeAcknowledge:
     @: document
     int: revision
-    required: document revision
     return: int
     acknowledge:
         throws: copy(@MapThrows)
@@ -568,7 +541,6 @@ MapTreeInsert:
     @: document
     int: position
     @: value
-    required: document position value
     return: @
     insert:
         throws: copy(@MapThrows)
@@ -609,7 +581,6 @@ MapTreeInsert:
 MapStorageEraseOne:
     @: document
     int: position
-    required: document position
     return: @
     eraseOne:
         throws: copy(@MapThrows)
@@ -634,7 +605,6 @@ MapTreeErase:
     @: document
     int: begin
     int: end
-    required: document begin end
     return: int
     erase:
         throws: copy(@MapThrows)
@@ -658,7 +628,6 @@ MapTreeReplace:
     int: begin
     int: end
     @: values
-    required: document begin end values
     return: int
     replace:
         throws: copy(@MapThrows)
@@ -679,7 +648,6 @@ MapTreeSnapshot:
     @: document
     int: begin 0
     int: end -1
-    required: document
     return: @
     snapshot:
         throws: copy(@MapThrows)
@@ -706,7 +674,6 @@ MapTreeSnapshot:
 MapTreeSameBunch:
     @: left
     @: right
-    required: left right
     return: int
     sameBunch:
         throws: copy(@MapThrows)
@@ -724,7 +691,6 @@ MapTreeSplitBunch:
     @: document
     int: position
     @: admission MapNil
-    required: document position
     return: @
     splitBunch:
         throws: copy(@MapThrows)
@@ -786,7 +752,6 @@ MapTreeSetAt:
     int: position
     @: value
     int: origin 1
-    required: document position value
     return: @
     setAt:
         throws: copy(@MapThrows)
@@ -878,7 +843,6 @@ MapStorage:
 MapStorageAdmitValue:
     @: document
     @: value
-    required: document value
     return: @
     admitValue:
         throws: copy(@MapThrows)
@@ -895,7 +859,6 @@ MapStorageAdmitValue:
 MapStorageAdmitValues:
     @: document
     @: values
-    required: document values
     return: @
     admitValues:
         throws: copy(@MapThrows)

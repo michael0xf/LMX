@@ -672,7 +672,7 @@ During execution, the operator `node` supplies the start of a path in the lexica
 `const` protects the declaration's established binding in the working frame; its written wrapper remains a separate physical graph node. `immutable` restricts changes to the selected object itself. Obtaining the value through another binding retains these restrictions.
 
 <a id="inline-declaration-control"></a>
-Suppose an outer working x contains 5, and a control body declares its own `int: x` without a value. If the actual caller also supplies no x, the inner place remains without a value: a new lexical scope in the same call does not become a separate caller from which to copy the outer 5. Demanding a numeric value detects the absence. Leaving the scope exposes the outer x, still equal to 5.
+A new own place with no available source—for example, `int: missing` when missing has no applicable lexical DATA or permitted contextual source—retains the distinct `uninit:int` type. Ordinary type admission rejects its consumption as int. An omitted source-graph initializer does not itself cancel binding to an initialized active lexical place: the [frame-value example](../docs/spec/examples/dynamic_binding/008_frame_value_binding.lm3) is called without an explicit actual.
 
 <a id="nested-local-example"></a>
 #### Example: a separate value in a nested block
@@ -711,11 +711,16 @@ The modifier remains part of the physical graph: a path to the nested x has the 
 <a id="binding-autofill"></a>
 #### Own input or local
 
-For an input or local belonging to the receiver, sources are considered in order: an explicit argument, then an established value or written initializer. Only when no such source exists may a receiving dynamic declaration be filled from the caller. If that also fails, the value remains absent or the name unresolved. A computed initializer already counts as a source even before it runs.
+An empty source record does not cancel binding to an applicable active lexical DATA place. For a new input or local belonging to the receiver with no such source, sources are considered in order: an explicit argument, then an established value or written initializer. Only when no such source exists may a receiving dynamic declaration be filled from the caller. If that also fails, the value remains absent or the name unresolved. A computed initializer already counts as a source even before it runs.
 
 After filling, the place belongs to the receiver, and subsequent writes modify that place. A caller variable of the same name does not replace an explicit argument or established source. The required and `satisfies` rules still apply according to the [execution mode](#admission-stages). An applicable active lexical DATA place is accessible without dynamic; permission is needed for the additional search in another caller's namespace.
 
 A caller variable initially declared without a value may acquire one in its working frame and then pass it explicitly or through admitted binding. Its original source record remains uninitialized; that source payload has not been created by the local assignment.
+
+<a id="required-explicit-actual"></a>
+#### An explicit actual on every call
+
+`required` demands explicit supply of the corresponding input on every call. A default, ready shared DATA value, lexical or dynamic binding, and assignment do not replace supply. DATA checks this before CODE; reached CODE `required: x` checks supply of that same input in the current call. An own CODE local receives no input actual and cannot pass this check merely through an initializer. Ordinary unmarked inputs retain their optional/default/binding rules. Value readiness or admission remains a separate check. [Full rule and examples](LMX_semantics.en.md#required-receiver).
 
 <a id="binding-caller-place"></a>
 #### External place

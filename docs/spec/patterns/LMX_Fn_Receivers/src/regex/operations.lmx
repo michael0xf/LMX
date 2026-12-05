@@ -33,7 +33,6 @@ RxMatchAt:
     @: source
     @: pattern
     int: position
-    required: source pattern position
     return: @
     matchAt:
         throws: copy(@FxThrows\pattern)
@@ -44,7 +43,6 @@ RxMatchAt:
 RxWholeMatch:
     @: source
     @: pattern
-    required: source pattern
     return: @
     wholeMatch:
         throws: copy(@FxThrows\pattern)
@@ -102,7 +100,6 @@ RxFindNext:
 RxFind:
     @: source
     @: pattern
-    required: source pattern
     return: @
     find:
         throws: copy(@FxThrows\pattern)
@@ -128,7 +125,6 @@ RxFindAllOwner:
 RxEachMatch:
     @: source
     @: pattern
-    required: source pattern
     return: @
     eachMatch:
         throws: copy(@FxThrows\pattern)
@@ -143,7 +139,6 @@ RxEachMatch:
 RxContains:
     @: source
     @: pattern
-    required: source pattern
     return: int
     contains:
         throws: copy(@FxThrows\pattern)
@@ -153,7 +148,6 @@ RxContains:
 RxHasPrefix:
     @: source
     @: pattern
-    required: source pattern
     return: int
     hasPrefix:
         throws: copy(@FxThrows\pattern)
@@ -163,7 +157,6 @@ RxHasPrefix:
 RxHasSuffix:
     @: source
     @: pattern
-    required: source pattern
     return: int
     hasSuffix:
         throws: copy(@FxThrows\pattern)
@@ -185,7 +178,6 @@ RxHasSuffix:
 RxMatches:
     @: source
     @: pattern
-    required: source pattern
     return: int
     matches:
         throws: copy(@FxThrows\pattern)
@@ -194,14 +186,12 @@ RxMatches:
 
 RxMatchedSpan:
     @Match: result
-    required: result
     return: @
     matchedSpan:
         return: RxSpanMake\make(result\prepared; result\begin; result\end)
 
 RxMatchedValue:
     @Match: result
-    required: result
     return: @
     matchedValue:
         return: RxSourceSlice\copyValue(result\prepared; result\begin; result\end)
@@ -209,7 +199,6 @@ RxMatchedValue:
 RxCaptureSpans:
     @Match: result
     []char: name
-    required: result name
     return: @
     captureSpans:
         int: count 0
@@ -231,7 +220,6 @@ RxCaptureSpans:
 RxLastCapture:
     @Match: result
     []char: name
-    required: result name
     return: @
     lastCapture:
         @: latest RxCaptureLatest\find(result\captures; name)
@@ -243,7 +231,6 @@ RxLastCapture:
 RxCaptureValue:
     @Match: result
     []char: name
-    required: result name
     return: @
     captureValue:
         @: latest RxLastCapture\lastCapture(result; name)
@@ -256,7 +243,6 @@ RxCaptureValue:
 RxCaptureValues:
     @Match: result
     []char: name
-    required: result name
     return: @
     captureValues:
         @: spans RxCaptureSpans\captureSpans(result; name)
@@ -274,7 +260,6 @@ RxReplaceFirst:
     @: source
     @: pattern
     @RxReplacementInput: replacement
-    required: source pattern replacement
     return: @
     replaceFirst:
         throws: copy(@FxThrows\pattern)
@@ -297,7 +282,6 @@ RxReplace:
     @: source
     @: pattern
     @RxReplacementInput: replacement
-    required: source pattern replacement
     return: @
     replace:
         throws: copy(@FxThrows\pattern)
@@ -322,7 +306,6 @@ RxReplace:
 RxSplit:
     @: source
     @: pattern
-    required: source pattern
     return: @
     split:
         throws: copy(@FxThrows\pattern)

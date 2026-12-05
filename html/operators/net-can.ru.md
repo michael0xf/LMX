@@ -12,7 +12,7 @@ CAN передаёт короткие кадры с идентификатора
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libcanard | [Справка](../../docs/core_catalog/bindings/control_extra_libcanard.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/control_extra_libcanard.lm3) | Транспорт Cyphal/CAN и версионированные типы данных с явными подписками, временем жизни передач и аллокаторами. |
+| libcanard | [Справка](../../docs/core_catalog/bindings/control_extra_libcanard.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L1144) | Транспорт Cyphal/CAN и версионированные типы данных с явными подписками, временем жизни передач и аллокаторами. |
 
 ## Содержание
 
@@ -27,7 +27,7 @@ CAN передаёт короткие кадры с идентификатора
 
 `self` — Canard instance. `timestamp` — монотонное время приёма в микросекундах; `iface_index` выбирает интерфейс. `extended_can_id` содержит 29-битный CAN ID, `can_data` — payload кадра.
 
-- [`net\can\canard_ingest_frame`](../../docs/core_catalog/bindings/control_extra_libcanard.lm3#L269)
+- [`net\can\canard_ingest_frame`](../../docs/core_catalog/bindings/net.lm2#L1788)
 
 <a id="purpose-filters"></a>
 ## Фильтры и адресация
@@ -36,7 +36,7 @@ CAN передаёт короткие кадры с идентификатора
 
 `self` выбирает Canard instance; `node_id` задаёт локальный node ID по правилам используемой версии протокола.
 
-- [`net\can\canard_set_node_id`](../../docs/core_catalog/bindings/control_extra_libcanard.lm3#L441)
+- [`net\can\canard_set_node_id`](../../docs/core_catalog/bindings/net.lm2#L1799)
 
 <a id="purpose-connection"></a>
 ## Каналы и параметры
@@ -49,7 +49,7 @@ CAN передаёт короткие кадры с идентификатора
 
 `self` — Canard instance, ресурсы которого освобождаются через установленный memory interface.
 
-- [`net\can\canard_destroy`](../../docs/core_catalog/bindings/control_extra_libcanard.lm3#L243)
+- [`net\can\canard_destroy`](../../docs/core_catalog/bindings/net.lm2#L1786)
 
 ### Операции над рабочим состоянием
 
@@ -64,27 +64,27 @@ CAN передаёт короткие кадры с идентификатора
 | `payload`, `extent` | Payload — цепочка отправляемых байтов. Extent ограничивает объём payload, сохраняемый при приёме, в байтах. |
 | `data_type_signature`, `data_type_id`, `crc_seed` | Для UAVCAN v0 data_type_id выбирает тип сообщения/службы; data_type_signature преобразуется в crc_seed для проверки передачи. |
 
-- [`net\can\canard_find_subscription`](../../docs/core_catalog/bindings/control_extra_libcanard.lm3#L255)
-- [`net\can\canard_pending_ifaces`](../../docs/core_catalog/bindings/control_extra_libcanard.lm3#L315)
-- [`net\can\canard_poll`](../../docs/core_catalog/bindings/control_extra_libcanard.lm3#L327)
-- [`net\can\canard_publish_13b`](../../docs/core_catalog/bindings/control_extra_libcanard.lm3#L340)
-- [`net\can\canard_publish_16b`](../../docs/core_catalog/bindings/control_extra_libcanard.lm3#L359)
-- [`net\can\canard_refcount_dec`](../../docs/core_catalog/bindings/control_extra_libcanard.lm3#L378)
-- [`net\can\canard_refcount_inc`](../../docs/core_catalog/bindings/control_extra_libcanard.lm3#L391)
-- [`net\can\canard_request`](../../docs/core_catalog/bindings/control_extra_libcanard.lm3#L403)
-- [`net\can\canard_respond`](../../docs/core_catalog/bindings/control_extra_libcanard.lm3#L422)
-- [`net\can\canard_subscribe_13b`](../../docs/core_catalog/bindings/control_extra_libcanard.lm3#L454)
-- [`net\can\canard_subscribe_16b`](../../docs/core_catalog/bindings/control_extra_libcanard.lm3#L471)
-- [`net\can\canard_subscribe_request`](../../docs/core_catalog/bindings/control_extra_libcanard.lm3#L488)
-- [`net\can\canard_subscribe_response`](../../docs/core_catalog/bindings/control_extra_libcanard.lm3#L505)
-- [`net\can\canard_unsubscribe`](../../docs/core_catalog/bindings/control_extra_libcanard.lm3#L521)
-- [`net\can\canard_v0_crc_seed_from_data_type_signature`](../../docs/core_catalog/bindings/control_extra_libcanard.lm3#L534)
-- [`net\can\canard_v0_publish`](../../docs/core_catalog/bindings/control_extra_libcanard.lm3#L546)
-- [`net\can\canard_v0_request`](../../docs/core_catalog/bindings/control_extra_libcanard.lm3#L566)
-- [`net\can\canard_v0_respond`](../../docs/core_catalog/bindings/control_extra_libcanard.lm3#L586)
-- [`net\can\canard_v0_subscribe`](../../docs/core_catalog/bindings/control_extra_libcanard.lm3#L606)
-- [`net\can\canard_v0_subscribe_request`](../../docs/core_catalog/bindings/control_extra_libcanard.lm3#L624)
-- [`net\can\canard_v0_subscribe_response`](../../docs/core_catalog/bindings/control_extra_libcanard.lm3#L642)
+- [`net\can\canard_find_subscription`](../../docs/core_catalog/bindings/net.lm2#L1787)
+- [`net\can\canard_pending_ifaces`](../../docs/core_catalog/bindings/net.lm2#L1791)
+- [`net\can\canard_poll`](../../docs/core_catalog/bindings/net.lm2#L1792)
+- [`net\can\canard_publish_13b`](../../docs/core_catalog/bindings/net.lm2#L1793)
+- [`net\can\canard_publish_16b`](../../docs/core_catalog/bindings/net.lm2#L1794)
+- [`net\can\canard_refcount_dec`](../../docs/core_catalog/bindings/net.lm2#L1795)
+- [`net\can\canard_refcount_inc`](../../docs/core_catalog/bindings/net.lm2#L1796)
+- [`net\can\canard_request`](../../docs/core_catalog/bindings/net.lm2#L1797)
+- [`net\can\canard_respond`](../../docs/core_catalog/bindings/net.lm2#L1798)
+- [`net\can\canard_subscribe_13b`](../../docs/core_catalog/bindings/net.lm2#L1800)
+- [`net\can\canard_subscribe_16b`](../../docs/core_catalog/bindings/net.lm2#L1801)
+- [`net\can\canard_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1802)
+- [`net\can\canard_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L1803)
+- [`net\can\canard_unsubscribe`](../../docs/core_catalog/bindings/net.lm2#L1804)
+- [`net\can\canard_v0_crc_seed_from_data_type_signature`](../../docs/core_catalog/bindings/net.lm2#L1805)
+- [`net\can\canard_v0_publish`](../../docs/core_catalog/bindings/net.lm2#L1806)
+- [`net\can\canard_v0_request`](../../docs/core_catalog/bindings/net.lm2#L1807)
+- [`net\can\canard_v0_respond`](../../docs/core_catalog/bindings/net.lm2#L1808)
+- [`net\can\canard_v0_subscribe`](../../docs/core_catalog/bindings/net.lm2#L1809)
+- [`net\can\canard_v0_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1810)
+- [`net\can\canard_v0_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L1811)
 
 <a id="example-capi_15f79afcd27ddaef"></a>
 #### Пример: `net\can\canard_v0_crc_seed_from_data_type_signature`
@@ -95,12 +95,11 @@ CAN передаёт короткие кадры с идентификатора
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_control_extra_libcanard\capi_15f79afcd27ddaef(request := activeRequest)
+            return: net\can\libcanard\prepared\canard_v0_crc_seed_from_data_type_signature(request := activeRequest)
 ```
 
 Подготовленный request содержит следующие нативные аргументы:
@@ -111,7 +110,7 @@ Examples:
 
 В проверке примера ожидается: `12606`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/control_extra_libcanard.help.lmx#L44) · [Тест на LMX](../../docs/core_catalog/bindings/control_extra_libcanard.help.lmx#L61)
+[Пример на LMX](../../docs/core_catalog/bindings/control_extra_libcanard.help.lmx#L46) · [Тест на LMX](../../docs/core_catalog/bindings/control_extra_libcanard.help.lmx#L62)
 
 
 ### Чтение состояния и параметров
@@ -120,7 +119,7 @@ Examples:
 
 `kind` — вид передачи Canard; результат сообщает соответствующую ему версию протокола.
 
-- [`net\can\canard_kind_version`](../../docs/core_catalog/bindings/control_extra_libcanard.lm3#L285)
+- [`net\can\canard_kind_version`](../../docs/core_catalog/bindings/net.lm2#L1789)
 
 ### Подготовка и сброс состояния
 
@@ -132,6 +131,6 @@ Examples:
 | `iface_bitmap`, `tx_queue_capacity`, `filter_count` | Iface_bitmap выбирает интерфейсы; tx_queue_capacity задаёт ёмкость очереди передачи, filter_count — число аппаратных фильтров, доступных для настройки. |
 | `prng_seed` | Начальное состояние внутреннего генератора псевдослучайных чисел. |
 
-- [`net\can\canard_new`](../../docs/core_catalog/bindings/control_extra_libcanard.lm3#L297)
+- [`net\can\canard_new`](../../docs/core_catalog/bindings/net.lm2#L1790)
 
 [Все группы операторов](../operators.ru.md)

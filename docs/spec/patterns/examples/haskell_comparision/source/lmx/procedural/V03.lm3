@@ -5,10 +5,10 @@ Measurement:
     sample:
         return: read() * gain
     biased:
-        return: sample(gain; read) + 1
+        return: sample() + 1
     readsTwice:
         int: discarded read()
-        return: sample(gain; read)
+        return: sample()
 
 SamplingCheck:
     @: candidate

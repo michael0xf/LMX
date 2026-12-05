@@ -3270,179 +3270,22 @@
       "callables": 251
     }
   },
-  "collisions": {
-    "archive\\adler32": [
-      {
-        "id": "capi_8a8201965bb8d0b4",
-        "publicationPath": "archive\\zlib__adler32"
-      },
-      {
-        "id": "capi_c59c05919ff2347f",
-        "publicationPath": "archive\\miniz__adler32"
-      }
-    ],
-    "archive\\compress": [
-      {
-        "id": "capi_f8a226c7916c7675",
-        "publicationPath": "archive\\zlib__compress"
-      },
-      {
-        "id": "capi_bc952607fe3b0677",
-        "publicationPath": "archive\\miniz__compress"
-      }
-    ],
-    "archive\\compress2": [
-      {
-        "id": "capi_0732eecb50673d02",
-        "publicationPath": "archive\\zlib__compress2"
-      },
-      {
-        "id": "capi_a4ba37a309eadc2d",
-        "publicationPath": "archive\\miniz__compress2"
-      }
-    ],
-    "archive\\compressBound": [
-      {
-        "id": "capi_c96172ff21b7735e",
-        "publicationPath": "archive\\zlib__compressBound"
-      },
-      {
-        "id": "capi_176c324ae8a006ed",
-        "publicationPath": "archive\\miniz__compressBound"
-      }
-    ],
-    "archive\\crc32": [
-      {
-        "id": "capi_339deaaf0dc42c50",
-        "publicationPath": "archive\\zlib__crc32"
-      },
-      {
-        "id": "capi_d0506acf5bd86049",
-        "publicationPath": "archive\\miniz__crc32"
-      }
-    ],
-    "archive\\deflate": [
-      {
-        "id": "capi_7ab0247d4e073e7f",
-        "publicationPath": "archive\\zlib__deflate"
-      },
-      {
-        "id": "capi_c49669106104b040",
-        "publicationPath": "archive\\miniz__deflate"
-      }
-    ],
-    "archive\\deflateBound": [
-      {
-        "id": "capi_2f397ebbe75c4840",
-        "publicationPath": "archive\\zlib__deflateBound"
-      },
-      {
-        "id": "capi_d3d8d8ba3bad46b9",
-        "publicationPath": "archive\\miniz__deflateBound"
-      }
-    ],
-    "archive\\deflateEnd": [
-      {
-        "id": "capi_1ffcad38347ab4e5",
-        "publicationPath": "archive\\zlib__deflateEnd"
-      },
-      {
-        "id": "capi_39dd0fd99208c9a9",
-        "publicationPath": "archive\\miniz__deflateEnd"
-      }
-    ],
-    "archive\\deflateReset": [
-      {
-        "id": "capi_0199d8daa46d846b",
-        "publicationPath": "archive\\zlib__deflateReset"
-      },
-      {
-        "id": "capi_9d26dff42507450a",
-        "publicationPath": "archive\\miniz__deflateReset"
-      }
-    ],
-    "archive\\inflate": [
-      {
-        "id": "capi_a554bff72fc1c357",
-        "publicationPath": "archive\\zlib__inflate"
-      },
-      {
-        "id": "capi_cd94906b923cea9d",
-        "publicationPath": "archive\\miniz__inflate"
-      }
-    ],
-    "archive\\inflateEnd": [
-      {
-        "id": "capi_2607f21c261c4951",
-        "publicationPath": "archive\\zlib__inflateEnd"
-      },
-      {
-        "id": "capi_623881289b95a8ec",
-        "publicationPath": "archive\\miniz__inflateEnd"
-      }
-    ],
-    "archive\\inflateReset": [
-      {
-        "id": "capi_b378aa4274160a42",
-        "publicationPath": "archive\\zlib__inflateReset"
-      },
-      {
-        "id": "capi_c59fc88027dc901d",
-        "publicationPath": "archive\\miniz__inflateReset"
-      }
-    ],
-    "archive\\uncompress": [
-      {
-        "id": "capi_1b2367fd3fbb099e",
-        "publicationPath": "archive\\zlib__uncompress"
-      },
-      {
-        "id": "capi_604230d50754f693",
-        "publicationPath": "archive\\miniz__uncompress"
-      }
-    ],
-    "archive\\uncompress2": [
-      {
-        "id": "capi_fd975ff62d3200b7",
-        "publicationPath": "archive\\zlib__uncompress2"
-      },
-      {
-        "id": "capi_33dafdf976016d37",
-        "publicationPath": "archive\\miniz__uncompress2"
-      }
-    ],
-    "archive\\zError": [
-      {
-        "id": "capi_8b91dc377e55149b",
-        "publicationPath": "archive\\zlib__zError"
-      },
-      {
-        "id": "capi_60cab15d4f2f811e",
-        "publicationPath": "archive\\miniz__zError"
-      }
-    ]
-  },
+  "collisions": {},
   "lmx_runtime": "NOT_RUN",
-  "whole_collection_link": {
-    "status": "NOT_RUN",
-    "scope": "Current 181-component collection; historical 180-component reports are retained as previous evidence."
+  "whole_collection_link": "NOT_RUN",
+  "metadata_roundtrip": "NOT_RECHECKED_FROM_INVENTORY",
+  "generated_bytes": {
+    "catalog": 17003818,
+    "bindings": 57284801,
+    "reference": 432582,
+    "c_shims": 5403,
+    "catalog_index.json.gz": 1224371
   },
-  "metadata_roundtrip": "REVIEWED_NATIVE_ADMISSION_AND_CANONICAL_ROUTE_ROUNDTRIP_PASS",
   "component_metadata_roundtrip": "PASS",
   "header_coverage_roundtrip": "PASS",
   "header_surfaces": 1596,
   "source_inventory_sha256": "2593f0f1e25e4bab16c213116f7ee89f710fa633b56cd4f017cafd39751d3ad2",
   "native_whole_archive_link": "NOT_RUN",
-  "generated_bytes": {
-    "catalog": 17003818,
-    "bindings": 32286082,
-    "reference": 422461,
-    "c_shims": 5403,
-    "adapter_plans": 91052296,
-    "catalog_index.json.gz": 1224702,
-    "signatures": 43780791,
-    "signature_adapters": 5505010
-  },
   "typed_adapter_drafts": {
     "format": "lmx.typed-adapter-plans.v1",
     "plans": "adapter_plans/*.lmx",
@@ -3461,9 +3304,9 @@
     "previous_report_before_signatures": "validation/runtime_catalog_audit_20261130.json"
   },
   "binding_source_revision": {
-    "mode": "bindings-only",
-    "report": "validation/binding_sources_graph_v6_20261130.json",
-    "typed_plans": "PRESERVED_BYTE_FOR_BYTE",
+    "mode": "grouped-lm2",
+    "report": "validation/grouped_bindings_20261205.json",
+    "typed_plans": "ABI_FACTS_PRESERVED_BINDING_ADDRESSES_UPDATED",
     "runtime": "NOT_RUN"
   },
   "incremental_import": "validation/nnabla_catalog_20261130.json",

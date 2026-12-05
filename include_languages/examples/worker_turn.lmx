@@ -5,7 +5,6 @@ PythonWorkerHandler:
     @PythonSession: session
     @PythonExternalState: state
     @PythonExternalRequest: request
-    required: context session state request
     return: @PythonReply
     receive:
         throws: copy(PythonBridgeThrows)

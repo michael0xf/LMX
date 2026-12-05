@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| SGP4 | [Справка](../../docs/core_catalog/bindings/orbits_sgp4.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/orbits_sgp4.lm3) | Расчёт движения спутников и вспомогательные операции, включая гринвичское звёздное время по юлианской дате UT1. |
+| SGP4 | [Справка](../../docs/core_catalog/bindings/orbits_sgp4.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/orbit.lm2#L7) | Расчёт движения спутников и вспомогательные операции, включая гринвичское звёздное время по юлианской дате UT1. |
 
 ## Содержание
 
@@ -29,16 +29,16 @@
 | `r`, `v` | Выходные массивы по три координаты: положение в km, скорость в km/s. |
 | `epoch`, `opsmode` | Эпоха и выбранный режим SGP4 при инициализации. |
 
-- [`orbit\dpper`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L137)
-- [`orbit\dscom`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L183)
-- [`orbit\dsinit`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L202)
-- [`orbit\dspace`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L216)
-- [`orbit\getgravconst`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L259)
-- [`orbit\gstime`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L127)
-- [`orbit\initl`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L272)
-- [`orbit\jday`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L285)
-- [`orbit\sgp4`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L331)
-- [`orbit\sgp4init`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L346)
+- [`orbit\dpper`](../../docs/core_catalog/bindings/orbit.lm2#L372)
+- [`orbit\dscom`](../../docs/core_catalog/bindings/orbit.lm2#L373)
+- [`orbit\dsinit`](../../docs/core_catalog/bindings/orbit.lm2#L374)
+- [`orbit\dspace`](../../docs/core_catalog/bindings/orbit.lm2#L375)
+- [`orbit\getgravconst`](../../docs/core_catalog/bindings/orbit.lm2#L378)
+- [`orbit\gstime`](../../docs/core_catalog/bindings/orbit.lm2#L379)
+- [`orbit\initl`](../../docs/core_catalog/bindings/orbit.lm2#L380)
+- [`orbit\jday`](../../docs/core_catalog/bindings/orbit.lm2#L381)
+- [`orbit\sgp4_call`](../../docs/core_catalog/bindings/orbit.lm2#L384)
+- [`orbit\sgp4init`](../../docs/core_catalog/bindings/orbit.lm2#L385)
 
 <a id="example-capi_321d925afa0ec545"></a>
 ### Пример: `orbit\gstime`
@@ -51,7 +51,7 @@ Examples:
         double: jdut1 2451545.0
         return: double
         run:
-            return: C99Direct_capi_321d925afa0ec545\invoke(jdut1 := jdut1)
+            return: orbit\gstime(jdut1 := jdut1)
 ```
 
 В CODE этот пример можно вызвать с конкретными аргументами:
@@ -69,7 +69,7 @@ C99Help_orbits_sgp4\Examples\usage\run(2451545.0)
 
 В проверке примера ожидается: `4.894961212823059`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/orbits_sgp4.help.lmx#L40) · [Тест на LMX](../../docs/core_catalog/bindings/orbits_sgp4.help.lmx#L54)
+[Пример на LMX](../../docs/core_catalog/bindings/orbits_sgp4.help.lmx#L42) · [Тест на LMX](../../docs/core_catalog/bindings/orbits_sgp4.help.lmx#L56)
 
 
 <a id="purpose-elements"></a>
@@ -82,9 +82,9 @@ C99Help_orbits_sgp4\Examples\usage\run(2451545.0)
 | `r`, `v` | Выходные массивы из трёх координат: km и km/s. |
 | `rec`, `str` | Состояние орбиты и текст эпохи TLE для `parseEpoch`. |
 
-- [`orbit\getRV`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L229)
-- [`orbit\getRVForDate`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L244)
-- [`orbit\parseEpoch`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L304)
-- [`orbit\parseLines`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L317)
+- [`orbit\getRV`](../../docs/core_catalog/bindings/orbit.lm2#L376)
+- [`orbit\getRVForDate`](../../docs/core_catalog/bindings/orbit.lm2#L377)
+- [`orbit\parseEpoch`](../../docs/core_catalog/bindings/orbit.lm2#L382)
+- [`orbit\parseLines`](../../docs/core_catalog/bindings/orbit.lm2#L383)
 
 [Все группы операторов](../operators.ru.md)

@@ -4,8 +4,8 @@ C99Help_numeric_extra_imath:
     int: formatVersion 1
     []char: language "en"
     []char: component "numeric_extra:imath"
-    []char: revision "2026-11-30"
-    []char: adapterFile "numeric_extra_imath.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "number.lm2"
     []char: catalogFile "../catalog/numeric_extra_imath.lmx"
     []char: plansFile "../adapter_plans/numeric_extra_imath.lmx"
     []char: signaturesFile "../signatures/components/numeric_extra_imath.lmx"
@@ -29,13 +29,15 @@ C99Help_numeric_extra_imath:
             []char: operation "Сравнение инициализированного целого произвольной точности со значением 42 с нулём."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: request "Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture."
         []char: bridge "BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer."
         []char: condition00 "The fixture owns the initialized mpz_t and clears it after the borrowed comparison; an mp_int is not a raw machine integer."
     ---
     Fixture:
         []char: entry "capi_c005a5e48cc4df6e"
+        []char: adapter "number\\bigint\\mp_int_compare_zero"
+        []char: call "number\\bigint\\imath\\prepared\\mp_int_compare_zero"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         argument00:
             []char: name "arg_z"
@@ -44,12 +46,11 @@ C99Help_numeric_extra_imath:
     Examples:
         usage:
             @BridgeData\CallRequest: request
-            required: request
             return: @BridgeData\CallResult
             run:
                 throws: BridgeLowerError
                 @BridgeData\CallRequest: activeRequest request
-                return: C99Calls_numeric_extra_imath\capi_c005a5e48cc4df6e(request := activeRequest)
+                return: number\bigint\imath\prepared\mp_int_compare_zero(request := activeRequest)
     ---
     Tests:
         []char: file "numeric_extra_imath.help.lmx"
@@ -60,7 +61,6 @@ C99Help_numeric_extra_imath:
         []char: oracle "Compare an initialized arbitrary-precision integer containing 42 with zero."
         behavior:
             @BridgeData\CallRequest: request
-            required: request
             return: int
             check:
                 throws: BridgeLowerError

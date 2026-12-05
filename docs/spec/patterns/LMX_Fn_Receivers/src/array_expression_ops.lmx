@@ -23,7 +23,6 @@ FxArrayExpressionFill:
     int: store 1
     @: writer @FxSeqStore\write
     int: validate 1
-    required: context target cell count
     return: @
     fill:
         throws: copy(@FxThrows\sequencefixture)
@@ -52,7 +51,6 @@ FxArrayExpressionFill:
 FxArrayResultTree:
     @: context
     @: layout
-    required: context layout
     return: @
     make:
         throws: copy(@FxThrows\sequencefixture)
@@ -61,7 +59,6 @@ FxArrayResultTree:
 FxArrayBuild:
     @: context
     @: cell
-    required: context cell
     return: @
     build:
         throws: copy(@FxArrayResultTree\make\throws)
@@ -77,7 +74,6 @@ FxArrayInputsAt:
     @: context
     int: index
     @: reader @FxSeqRead\read
-    required: context index
     return: @
     at:
         throws: copy(@FxThrows\sequencefixture)
@@ -98,7 +94,6 @@ FxArrayInputsAt:
 FxArrayElementCell:
     @: context
     int: index
-    required: context index
     return: @
     at:
         throws: copy(@FxArrayInputsAt\at\throws)
@@ -106,7 +101,6 @@ FxArrayElementCell:
 
 FxArrayElementwise:
     @: context
-    required: context
     return: @
     apply:
         throws: copy(@FxArrayElementCell\at\throws)
@@ -123,7 +117,6 @@ FxArrayElementwise:
 FxArrayDepthBase:
     @: context
     @: inputs
-    required: context inputs
     return: @
     apply:
         throws: copy(@FxThrows\sequencefixture)
@@ -137,7 +130,6 @@ FxArrayDepthBase:
 FxArrayDepthCell:
     @: context
     int: index
-    required: context index
     return: @
     at:
         throws: copy(@FxThrows\sequencefixture)
@@ -150,7 +142,6 @@ FxArrayDepth:
     @: context
     int: depth
     @: inputs
-    required: context depth inputs
     return: @
     apply:
         throws: copy(@FxThrows\sequencefixture)
@@ -180,7 +171,6 @@ FxArrayFoldState:
 FxArrayIndexedCell:
     @: context
     int: index
-    required: context index
     return: @
     at:
         throws: copy(@FxThrows\sequencefixture)
@@ -209,7 +199,6 @@ FxArrayIndexedCell:
 
 FxArrayIndexed:
     @: context
-    required: context
     return: @
     apply:
         throws: copy(@FxArrayIndexedCell\at\throws)
@@ -221,7 +210,6 @@ FxArrayIndexed:
 # No hidden conjugation, singleton-axis broadcast, min/max or GF(2) inference.
 FxArrayProduct:
     @: context
-    required: context
     return: @
     multiply:
         throws: copy(@FxArrayIndexed\apply\throws)
@@ -234,7 +222,6 @@ FxArrayProduct:
 FxArrayFirstStart:
     @: context
     int: index
-    required: context index
     return: @
     make:
         return: (int: present 0; @: value 0)
@@ -242,7 +229,6 @@ FxArrayFirstStart:
 FxArrayInitialStart:
     @: context
     int: index
-    required: context index
     return: @
     make:
         throws: copy(@FxThrows\sequencefixture)
@@ -293,7 +279,6 @@ FxArrayGf2ProductProfile:
 # preserve targets. A prepared RHS occurrence is not reevaluated per target.
 FxArraySnapshot:
     @: source
-    required: source
     return: @
     capture:
         throws: copy(@FxThrows\sequencefixture)
@@ -315,7 +300,6 @@ FxArraySnapshot:
 FxArrayAssignPrepared:
     @: context
     @: source
-    required: context source
     return: @
     assign:
         throws: copy(@FxArraySnapshot\capture\throws)
@@ -344,7 +328,6 @@ FxArrayAssignPrepared:
 # implemented capabilities. No implicit streaming/partial-write entry exists.
 FxFusePrepared:
     @: context
-    required: context
     return: @
     run:
         throws: copy(@FxThrows\sequencefixture)
@@ -371,7 +354,6 @@ FxMatrixPower:
     @: context
     @: matrix
     int: exponent
-    required: context matrix exponent
     return: @
     power:
         throws: copy(@FxApply\apply\throws)

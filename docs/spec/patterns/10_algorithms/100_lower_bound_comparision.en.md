@@ -149,7 +149,7 @@ The programs in other languages were checked with a [reproducible runner](tests/
 
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX — procedural | 532 | 26 |
+| LMX — procedural | 508 | 25 |
 | LMX — functional | 820 | 35 |
 | Python | <span style="color:#176233"><u>182</u></span> | 10 |
 | C++ | 328 | 13 |

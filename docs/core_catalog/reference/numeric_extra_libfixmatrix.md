@@ -1,6 +1,8 @@
 # numeric_extra:libfixmatrix
 
-[Первичный LMX-каталог](../catalog/numeric_extra_libfixmatrix.lmx) · [Тела LMX](../bindings/numeric_extra_libfixmatrix.lm3) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
+[Первичный LMX-каталог](../catalog/numeric_extra_libfixmatrix.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
+
+Адаптеры: [math\linear](../bindings/math.lm2#L45488).
 
 Версия: `snapshot a8d583e4fe1f`.
 Записей: **53**; кандидатов вызова: **53**; scalar prototypes: **0**.
@@ -27,4 +29,4 @@ CMake: `LMX::fixmatrix`.
 
 ## Типизированные черновики 2026-11-29
 
-[Планы параметров и результата](../adapter_plans/numeric_extra_libfixmatrix.lmx) описывают все **53** записи этого компонента. Для **53** кандидатов есть конкретный `c.*` переход; сложные вызовы дополнены именованными типизированными DATA-контекстами. `C99Typed_<capi_id>\invoke` строит точный позиционный запрос и использует прежний `C99Calls_...` без дублирования native-тела. Метаданные callback/template не становятся вызываемыми API. [Договор и воспроизведение](../ADAPTER_DRAFTS_2026-11-29.ru.md). Статус исполнения LMX остаётся **NOT_RUN**.
+[Планы параметров и результата](../adapter_plans/numeric_extra_libfixmatrix.lmx) описывают все **53** записи этого компонента. Для **53** кандидатов есть конкретный `c.*` переход; сложные вызовы дополнены именованными типизированными DATA-контекстами. Группированный метод строит точный позиционный запрос и использует библиотечную группу `prepared` без дублирования native-тела. Метаданные callback/template не становятся вызываемыми API. [Договор и воспроизведение](../ADAPTER_DRAFTS_2026-11-29.ru.md). Статус исполнения LMX остаётся **NOT_RUN**.

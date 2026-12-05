@@ -1,0 +1,31 @@
+# Typed LMX callback adapters; identical complete DATA is shared.
+# Native registration requires the admitted provider; this is not a C trampoline.
+
+C99CallbackAdapters_systems_dyad:
+    Callbacks:
+        dyad_Callback:
+            @C99Signatures_systems_dyad\Callbacks\dyad_Callback: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_systems_dyad\Callbacks\dyad_Callback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_systems_dyad\capi_7a90f664ed5a81c2; sourceId := "capi_7a90f664ed5a81c2"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        dyad_PanicCallback:
+            @C99Signatures_systems_dyad\Callbacks\dyad_PanicCallback: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_systems_dyad\Callbacks\dyad_PanicCallback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_systems_dyad\capi_9cb15d112f8eb07c; sourceId := "capi_9cb15d112f8eb07c"; context := context; owner := owner; lifetime := lifetime)
+
+C99CallbackBuilderSignatures_systems_dyad:
+    Callbacks:
+        dyad_Callback :: C99CallbackAdapters_systems_dyad\Callbacks\dyad_Callback
+        dyad_PanicCallback :: C99CallbackAdapters_systems_dyad\Callbacks\dyad_PanicCallback

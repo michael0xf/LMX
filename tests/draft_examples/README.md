@@ -23,7 +23,7 @@ TYPE/effect admission, LMX runtime и native-вызовы для всех сце
 | `docs/com.mtk.map/examples/tag_cases.lmx` | `src/com.mtk.map/examples/tag_cases.lmx` | 8 | Семь прежних именованных случаев из `tag_cases.json` и их сумма |
 | `docs/com.mtk.map/p0/cases.lmx` | `src/com.mtk.map/p0/cases.lmx` | 5 | [`p0_cases.json`](../../docs/com.mtk.map/validation/p0_cases.json): четыре случая и `P0MixCases\run` |
 | `docs/com.mtk.map/p0/example.lmx` | `src/com.mtk.map/p0/example.lmx` | 13 | `p0_cases.json/core_integration_required` и [`p0/README.md`](../../docs/com.mtk.map/p0/README.md) |
-| `docs/core_catalog/core/wrapper_examples.lm3` | `src/core_catalog/wrapper_examples.lm3` | 5 | [`ARCHITECTURE.ru.md`](../../docs/core_catalog/ARCHITECTURE.ru.md) и написанный wrapper |
+| `docs/core_catalog/core/wrapper_examples.lm2` | `src/core_catalog/wrapper_examples.lm2` | 5 | [`ARCHITECTURE.ru.md`](../../docs/core_catalog/ARCHITECTURE.ru.md) и написанный wrapper |
 
 Ожидания существующих Tag/P0-случаев связаны с прежними JSON через точные
 указатели и проверяемые значения. Их собственный статус NOT_RUN сохраняется.
@@ -49,13 +49,15 @@ P0-сценарии различают успешную публикацию, н
 и изолированный child MIX scope. Интеграция требует реального общего P0,
 его continuation state и публикации; альтернативного тестового парсера нет.
 
-Для `wrapper_examples.lm3` указаны конкретные наблюдения:
+Для `wrapper_examples.lm2` указаны конкретные наблюдения:
 
 - `mathExample\sqrt` с `value=9.0` возвращает `double` со значением **3.0**;
 - вход `0.0` возвращает **0.0**;
 - вход `-1.0` порождает **NumericDomain до вызова `c.sqrt`**;
-- отсутствие обязательного `value` на свежем контексте вызывает отказ
-  `required` до native-вызова; его имя не подменяется `NumericDomain`;
+- отсутствие значения `value` на свежем контексте без доступного лексического
+  DATA вызывает обычный отказ чтения до native-вызова; `required` здесь не объявлен;
+- при доступном лексическом DATA-кадре с `value=81.0` вызов без явного аргумента
+  возвращает **9.0**; исходное uninit-объявление не отменяет это связывание;
 - неизменённый nullary `SqrtExampleClient\run` вызывает literal `9.0`
   и возвращает **3.0**. Его catch не исполняется этим положительным случаем;
   отрицательная проверка alias также не считается выполнением catch клиента.
@@ -82,8 +84,10 @@ python3 -B tests/draft_examples/check_sync.py --report tests/draft_examples/vali
 разбирает выражения и не заменяет P0.
 
 `declared_arity` — число написанных полей непосредственного DATA. Это не
-число обязательных actuals: defaults, сохранённый контекст и допуск
-`required` проверяет настоящий runtime. Например, у `Chat\ask` записаны
+число обязательных actuals: обычные входы опциональны, их значения выбирает
+действующий механизм аргументов и лексического DATA. Отдельный `required`
+требует явный actual текущего вызова; в этих прикладных примерах он не объявлен.
+Например, у `Chat\ask` записаны
 четыре поля DATA, а `Receiver\accept` при отдельном соседнем `State` имеет
 только собственное поле события или расписки. Данные владельца не добавляются
 к его сигнатуре. JSON `arguments` описывает точные скаляры или необходимые

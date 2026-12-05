@@ -20,7 +20,6 @@ This is a standalone implementation comparison. All displayed code is counted he
 FxFindFirst:
     @: items
     @: accepts
-    required: items accepts
     return: @
     findFirst:
         throws: copy(@FxThrows\predicate)
@@ -96,7 +95,7 @@ All three languages implement their own loop, id comparison, early return, and a
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 414 | 21 |
+| LMX | 393 | 20 |
 | Python | 68 | 5 |
 | C# | 266 | 13 |
 

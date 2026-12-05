@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L17483) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 ## Содержание
 
@@ -37,10 +37,10 @@
 | `props` | Набор свойств для CreateWindowWithProperties. |
 | `window` | Окно, для которого создаётся OpenGL context. |
 
-- [`ui\window\SDL_CreatePopupWindow`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L44803) — Создать дочернее всплывающее окно у указанного родителя.
-- [`ui\window\SDL_CreateWindow`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45118) — Создать окно с заданными размерами и флагами.
-- [`ui\window\SDL_CreateWindowWithProperties`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45150) — Создать окно с заданными свойствами.
-- [`ui\window\SDL_GL_CreateContext`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45963) — Создать контекст OpenGL для окна и сделать его текущим.
+- [`ui\window\CreatePopupWindow`](../../docs/core_catalog/bindings/ui.lm2#L19592) — Создать дочернее всплывающее окно у указанного родителя.
+- [`ui\window\CreateWindow`](../../docs/core_catalog/bindings/ui.lm2#L19593) — Создать окно с заданными размерами и флагами.
+- [`ui\window\CreateWindowWithProperties`](../../docs/core_catalog/bindings/ui.lm2#L19594) — Создать окно с заданными свойствами.
+- [`ui\window\GL_CreateContext`](../../docs/core_catalog/bindings/ui.lm2#L19605) — Создать контекст OpenGL для окна и сделать его текущим.
 
 ### Завершение и освобождение
 
@@ -51,10 +51,10 @@
 | `window`, `context` | Окно, его surface либо OpenGL context, освобождаемые соответствующей Destroy-функцией. |
 | `displayID`, `w`, `h`, `refresh_rate`, `include_high_density_modes`, `closest` | Запрос ближайшего fullscreen-режима: монитор, размеры и частота в герцах. Флаг включает режимы высокой плотности; closest — выходное описание найденного режима. |
 
-- [`ui\window\SDL_DestroyWindow`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45439)
-- [`ui\window\SDL_DestroyWindowSurface`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45451) — Уничтожить поверхность, связанную с окном.
-- [`ui\window\SDL_GL_DestroyContext`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45975) — Удалить контекст OpenGL.
-- [`ui\window\SDL_GetClosestFullscreenDisplayMode`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46846) — Найти режим дисплея, наиболее близкий к запрошенному.
+- [`ui\window\DestroyWindow`](../../docs/core_catalog/bindings/ui.lm2#L19595)
+- [`ui\window\DestroyWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L19596) — Уничтожить поверхность, связанную с окном.
+- [`ui\window\GL_DestroyContext`](../../docs/core_catalog/bindings/ui.lm2#L19606) — Удалить контекст OpenGL.
+- [`ui\window\GetClosestFullscreenDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L19620) — Найти режим дисплея, наиболее близкий к запрошенному.
 
 ### Чтение состояния и параметров
 
@@ -62,10 +62,10 @@
 
 Window выбирает окно для запроса захвата клавиатуры/мыши или родителя. GetGrabbedWindow вызывается без аргументов и возвращает окно с захватом.
 
-- [`ui\window\SDL_GetGrabbedWindow`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L47990) — Получить окно с активным захватом ввода.
-- [`ui\window\SDL_GetWindowKeyboardGrab`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50493) — Получить режим захвата клавиатуры окном.
-- [`ui\window\SDL_GetWindowMouseGrab`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50533) — Получить режим захвата мыши окном.
-- [`ui\window\SDL_GetWindowParent`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50569) — Получить родительское окно.
+- [`ui\window\GetGrabbedWindow`](../../docs/core_catalog/bindings/ui.lm2#L19635) — Получить окно с активным захватом ввода.
+- [`ui\window\GetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L19649) — Получить режим захвата клавиатуры окном.
+- [`ui\window\GetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L19652) — Получить режим захвата мыши окном.
+- [`ui\window\GetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L19655) — Получить родительское окно.
 
 ### Операции над рабочим состоянием
 
@@ -76,13 +76,13 @@ Window выбирает окно для запроса захвата клави
 | `window` | Окно для показа, скрытия, сворачивания, разворачивания или поднятия. |
 | `x`, `y` | Входное положение системного меню в координатах клиентской области окна. |
 
-- [`ui\window\SDL_HideWindow`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51143)
-- [`ui\window\SDL_MaximizeWindow`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51963) — Запросить развёртывание окна до максимально доступного размера.
-- [`ui\window\SDL_MinimizeWindow`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52011) — Запросить сворачивание окна в значок.
-- [`ui\window\SDL_RaiseWindow`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52540)
-- [`ui\window\SDL_RestoreWindow`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L53613) — Восстановить размеры и положение свёрнутого или развёрнутого окна.
-- [`ui\window\SDL_ShowWindow`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55935)
-- [`ui\window\SDL_ShowWindowSystemMenu`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55947) — Показать системное меню окна.
+- [`ui\window\HideWindow`](../../docs/core_catalog/bindings/ui.lm2#L19669)
+- [`ui\window\MaximizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L19670) — Запросить развёртывание окна до максимально доступного размера.
+- [`ui\window\MinimizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L19671) — Запросить сворачивание окна в значок.
+- [`ui\window\RaiseWindow`](../../docs/core_catalog/bindings/ui.lm2#L19672)
+- [`ui\window\RestoreWindow`](../../docs/core_catalog/bindings/ui.lm2#L19673) — Восстановить размеры и положение свёрнутого или развёрнутого окна.
+- [`ui\window\ShowWindow`](../../docs/core_catalog/bindings/ui.lm2#L19700)
+- [`ui\window\ShowWindowSystemMenu`](../../docs/core_catalog/bindings/ui.lm2#L19701) — Показать системное меню окна.
 
 ### Настройки и обработчики
 
@@ -94,11 +94,11 @@ Window выбирает окно для запроса захвата клави
 | `focusable`, `grabbed`, `modal` | Включение возможности фокуса, захвата ввода или модальности окна. |
 | `parent` | Новое родительское окно. |
 
-- [`ui\window\SDL_SetWindowFocusable`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55446) — Разрешить или запретить окну получать фокус ввода.
-- [`ui\window\SDL_SetWindowKeyboardGrab`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55512) — Установить режим захвата клавиатуры окном.
-- [`ui\window\SDL_SetWindowModal`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55553) — Переключить модальный режим окна.
-- [`ui\window\SDL_SetWindowMouseGrab`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55566) — Установить режим захвата мыши окном.
-- [`ui\window\SDL_SetWindowParent`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55605) — Назначить окно дочерним для указанного родительского окна.
+- [`ui\window\SetWindowFocusable`](../../docs/core_catalog/bindings/ui.lm2#L19679) — Разрешить или запретить окну получать фокус ввода.
+- [`ui\window\SetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L19684) — Установить режим захвата клавиатуры окном.
+- [`ui\window\SetWindowModal`](../../docs/core_catalog/bindings/ui.lm2#L19687) — Переключить модальный режим окна.
+- [`ui\window\SetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L19688) — Установить режим захвата мыши окном.
+- [`ui\window\SetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L19691) — Назначить окно дочерним для указанного родительского окна.
 
 <a id="purpose-geometry"></a>
 ## Размер, положение и отображение
@@ -118,33 +118,33 @@ Window выбирает окно для запроса захвата клави
 | `top`, `left`, `bottom`, `right` | Выходные размеры рамки окна по четырём сторонам. |
 | `min_aspect`, `max_aspect` | Выходные минимальное/максимальное отношение ширины к высоте. |
 
-- [`ui\window\SDL_EGL_GetCurrentDisplay`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45641) — Получить активный дисплей EGL.
-- [`ui\window\SDL_GetCurrentDisplayMode`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46896) — Получить сведения о текущем режиме дисплея.
-- [`ui\window\SDL_GetCurrentDisplayOrientation`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46908) — Получить ориентацию дисплея.
-- [`ui\window\SDL_GetDesktopDisplayMode`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L47052) — Получить сведения о режиме дисплея рабочего стола.
-- [`ui\window\SDL_GetDisplayBounds`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L47076) — Получить область рабочего стола, соответствующую дисплею.
-- [`ui\window\SDL_GetDisplayContentScale`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L47089) — Получить масштаб содержимого дисплея.
-- [`ui\window\SDL_GetDisplayForPoint`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L47101) — Получить дисплей, содержащий заданную точку.
-- [`ui\window\SDL_GetDisplayForRect`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L47113) — Получить дисплей, содержащий основную часть заданного прямоугольника.
-- [`ui\window\SDL_GetDisplayForWindow`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L47125) — Получить дисплей, на котором находится окно.
-- [`ui\window\SDL_GetDisplayName`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L47137) — Получить имя дисплея в UTF-8.
-- [`ui\window\SDL_GetDisplayProperties`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L47149) — Получить свойства дисплея.
-- [`ui\window\SDL_GetDisplayUsableBounds`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L47161) — Получить доступную область рабочего стола на дисплее в экранных координатах.
-- [`ui\window\SDL_GetDisplays`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L47174) — Получить список подключённых дисплеев.
-- [`ui\window\SDL_GetFullscreenDisplayModes`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L47274) — Получить доступные полноэкранные режимы дисплея.
-- [`ui\window\SDL_GetNaturalDisplayOrientation`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L48757) — Получить ориентацию дисплея без поворота.
-- [`ui\window\SDL_GetPrimaryDisplay`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L49045)
-- [`ui\window\SDL_GetWindowAspectRatio`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50378) — Получить соотношение сторон клиентской области окна.
-- [`ui\window\SDL_GetWindowBordersSize`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50392) — Получить размеры рамки и оформления вокруг клиентской области окна.
-- [`ui\window\SDL_GetWindowDisplayScale`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50408) — Получить масштаб содержимого относительно пиксельных размеров окна.
-- [`ui\window\SDL_GetWindowFullscreenMode`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50456) — Получить режим дисплея для видимого полноэкранного окна.
-- [`ui\window\SDL_GetWindowMaximumSize`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50505) — Получить максимальные размеры клиентской области окна.
-- [`ui\window\SDL_GetWindowMinimumSize`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50519) — Получить минимальные размеры клиентской области окна.
-- [`ui\window\SDL_GetWindowPixelDensity`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50581) — Получить плотность пикселей окна.
-- [`ui\window\SDL_GetWindowPixelFormat`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50593) — Получить формат пикселей окна.
-- [`ui\window\SDL_GetWindowPosition`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50605) — Получить положение окна.
-- [`ui\window\SDL_GetWindowSize`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50680) — Получить размеры клиентской области окна.
-- [`ui\window\SDL_GetWindowSizeInPixels`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50694) — Получить размеры клиентской области окна в пикселях.
+- [`ui\window\EGL_GetCurrentDisplay`](../../docs/core_catalog/bindings/ui.lm2#L19599) — Получить активный дисплей EGL.
+- [`ui\window\GetCurrentDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L19621) — Получить сведения о текущем режиме дисплея.
+- [`ui\window\GetCurrentDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L19622) — Получить ориентацию дисплея.
+- [`ui\window\GetDesktopDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L19624) — Получить сведения о режиме дисплея рабочего стола.
+- [`ui\window\GetDisplayBounds`](../../docs/core_catalog/bindings/ui.lm2#L19625) — Получить область рабочего стола, соответствующую дисплею.
+- [`ui\window\GetDisplayContentScale`](../../docs/core_catalog/bindings/ui.lm2#L19626) — Получить масштаб содержимого дисплея.
+- [`ui\window\GetDisplayForPoint`](../../docs/core_catalog/bindings/ui.lm2#L19627) — Получить дисплей, содержащий заданную точку.
+- [`ui\window\GetDisplayForRect`](../../docs/core_catalog/bindings/ui.lm2#L19628) — Получить дисплей, содержащий основную часть заданного прямоугольника.
+- [`ui\window\GetDisplayForWindow`](../../docs/core_catalog/bindings/ui.lm2#L19629) — Получить дисплей, на котором находится окно.
+- [`ui\window\GetDisplayName`](../../docs/core_catalog/bindings/ui.lm2#L19630) — Получить имя дисплея в UTF-8.
+- [`ui\window\GetDisplayProperties`](../../docs/core_catalog/bindings/ui.lm2#L19631) — Получить свойства дисплея.
+- [`ui\window\GetDisplayUsableBounds`](../../docs/core_catalog/bindings/ui.lm2#L19632) — Получить доступную область рабочего стола на дисплее в экранных координатах.
+- [`ui\window\GetDisplays`](../../docs/core_catalog/bindings/ui.lm2#L19633) — Получить список подключённых дисплеев.
+- [`ui\window\GetFullscreenDisplayModes`](../../docs/core_catalog/bindings/ui.lm2#L19634) — Получить доступные полноэкранные режимы дисплея.
+- [`ui\window\GetNaturalDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L19636) — Получить ориентацию дисплея без поворота.
+- [`ui\window\GetPrimaryDisplay`](../../docs/core_catalog/bindings/ui.lm2#L19638)
+- [`ui\window\GetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L19641) — Получить соотношение сторон клиентской области окна.
+- [`ui\window\GetWindowBordersSize`](../../docs/core_catalog/bindings/ui.lm2#L19642) — Получить размеры рамки и оформления вокруг клиентской области окна.
+- [`ui\window\GetWindowDisplayScale`](../../docs/core_catalog/bindings/ui.lm2#L19643) — Получить масштаб содержимого относительно пиксельных размеров окна.
+- [`ui\window\GetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L19646) — Получить режим дисплея для видимого полноэкранного окна.
+- [`ui\window\GetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L19650) — Получить максимальные размеры клиентской области окна.
+- [`ui\window\GetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L19651) — Получить минимальные размеры клиентской области окна.
+- [`ui\window\GetWindowPixelDensity`](../../docs/core_catalog/bindings/ui.lm2#L19656) — Получить плотность пикселей окна.
+- [`ui\window\GetWindowPixelFormat`](../../docs/core_catalog/bindings/ui.lm2#L19657) — Получить формат пикселей окна.
+- [`ui\window\GetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L19658) — Получить положение окна.
+- [`ui\window\GetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L19663) — Получить размеры клиентской области окна.
+- [`ui\window\GetWindowSizeInPixels`](../../docs/core_catalog/bindings/ui.lm2#L19664) — Получить размеры клиентской области окна в пикселях.
 
 ### Настройки и обработчики
 
@@ -157,15 +157,15 @@ Window выбирает окно для запроса захвата клави
 | `min_aspect`, `max_aspect` | Границы отношения ширины к высоте; 0 снимает соответствующее ограничение. |
 | `bordered`, `fullscreen`, `mode`, `resizable` | Флаги рамки, изменения размеров и fullscreen. Mode выбирает fullscreen-режим монитора, NULL — режим рабочего стола. |
 
-- [`ui\window\SDL_SetWindowAspectRatio`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55406) — Запросить изменение соотношения сторон клиентской области окна.
-- [`ui\window\SDL_SetWindowBordered`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55420) — Установить состояние рамки окна.
-- [`ui\window\SDL_SetWindowFullscreen`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55459) — Запросить изменение полноэкранного состояния окна.
-- [`ui\window\SDL_SetWindowFullscreenMode`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55472) — Установить режим дисплея для видимого полноэкранного окна.
-- [`ui\window\SDL_SetWindowMaximumSize`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55525) — Установить максимальные размеры клиентской области окна.
-- [`ui\window\SDL_SetWindowMinimumSize`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55539) — Установить минимальные размеры клиентской области окна.
-- [`ui\window\SDL_SetWindowPosition`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55618) — Запросить изменение положения окна.
-- [`ui\window\SDL_SetWindowResizable`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55671) — Разрешить или запретить пользователю изменять размеры окна.
-- [`ui\window\SDL_SetWindowSize`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55697) — Запросить изменение размеров клиентской области окна.
+- [`ui\window\SetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L19676) — Запросить изменение соотношения сторон клиентской области окна.
+- [`ui\window\SetWindowBordered`](../../docs/core_catalog/bindings/ui.lm2#L19677) — Установить состояние рамки окна.
+- [`ui\window\SetWindowFullscreen`](../../docs/core_catalog/bindings/ui.lm2#L19680) — Запросить изменение полноэкранного состояния окна.
+- [`ui\window\SetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L19681) — Установить режим дисплея для видимого полноэкранного окна.
+- [`ui\window\SetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L19685) — Установить максимальные размеры клиентской области окна.
+- [`ui\window\SetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L19686) — Установить минимальные размеры клиентской области окна.
+- [`ui\window\SetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L19692) — Запросить изменение положения окна.
+- [`ui\window\SetWindowResizable`](../../docs/core_catalog/bindings/ui.lm2#L19695) — Разрешить или запретить пользователю изменять размеры окна.
+- [`ui\window\SetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L19697) — Запросить изменение размеров клиентской области окна.
 
 <a id="purpose-properties"></a>
 ## Параметры, заголовок и оформление
@@ -181,16 +181,16 @@ Window выбирает окно для запроса захвата клави
 | `window` | Окно для запроса флагов, заголовка, прозрачности, progress или surface. GetSystemTheme вызывается без аргументов. |
 | `vsync` | Выходной интервал вертикальной синхронизации surface. |
 
-- [`ui\window\SDL_EGL_GetWindowSurface`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45664) — Получить поверхность EGL, связанную с окном.
-- [`ui\window\SDL_GetSystemTheme`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L49981) — Получить текущую системную тему.
-- [`ui\window\SDL_GetWindowFlags`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50420) — Получить флаги окна.
-- [`ui\window\SDL_GetWindowOpacity`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50557) — Получить непрозрачность окна.
-- [`ui\window\SDL_GetWindowProgressState`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50619) — Получить состояние индикатора выполнения на значке окна в панели задач.
-- [`ui\window\SDL_GetWindowProgressValue`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50631) — Получить значение индикатора выполнения на значке окна в панели задач.
-- [`ui\window\SDL_GetWindowProperties`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50643) — Получить свойства окна.
-- [`ui\window\SDL_GetWindowSurface`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50708) — Получить поверхность SDL, связанную с окном.
-- [`ui\window\SDL_GetWindowSurfaceVSync`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50720) — Получить настройку VSync поверхности окна.
-- [`ui\window\SDL_GetWindowTitle`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50733) — Получить заголовок окна.
+- [`ui\window\EGL_GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L19601) — Получить поверхность EGL, связанную с окном.
+- [`ui\window\GetSystemTheme`](../../docs/core_catalog/bindings/ui.lm2#L19639) — Получить текущую системную тему.
+- [`ui\window\GetWindowFlags`](../../docs/core_catalog/bindings/ui.lm2#L19644) — Получить флаги окна.
+- [`ui\window\GetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L19654) — Получить непрозрачность окна.
+- [`ui\window\GetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L19659) — Получить состояние индикатора выполнения на значке окна в панели задач.
+- [`ui\window\GetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L19660) — Получить значение индикатора выполнения на значке окна в панели задач.
+- [`ui\window\GetWindowProperties`](../../docs/core_catalog/bindings/ui.lm2#L19661) — Получить свойства окна.
+- [`ui\window\GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L19665) — Получить поверхность SDL, связанную с окном.
+- [`ui\window\GetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L19666) — Получить настройку VSync поверхности окна.
+- [`ui\window\GetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L19667) — Получить заголовок окна.
 
 ### Настройки и обработчики
 
@@ -203,13 +203,13 @@ Window выбирает окно для запроса захвата клави
 | `state`, `value` | SDL_ProgressState выбирает состояние системного индикатора задачи; value задаёт прогресс от 0 до 1. |
 | `vsync` | Интервал вертикальной синхронизации surface: 0 отключает ожидание, 1 обновляет каждый цикл. |
 
-- [`ui\window\SDL_SetWindowIcon`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55499) — Установить значок окна.
-- [`ui\window\SDL_SetWindowOpacity`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55592) — Установить непрозрачность окна.
-- [`ui\window\SDL_SetWindowProgressState`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55632) — Установить состояние индикатора выполнения на значке окна в панели задач.
-- [`ui\window\SDL_SetWindowProgressValue`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55645) — Установить значение индикатора выполнения на значке окна в панели задач.
-- [`ui\window\SDL_SetWindowShape`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55684) — Установить форму прозрачного окна.
-- [`ui\window\SDL_SetWindowSurfaceVSync`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55711) — Переключить VSync поверхности окна.
-- [`ui\window\SDL_SetWindowTitle`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55724) — Установить заголовок окна.
+- [`ui\window\SetWindowIcon`](../../docs/core_catalog/bindings/ui.lm2#L19683) — Установить значок окна.
+- [`ui\window\SetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L19690) — Установить непрозрачность окна.
+- [`ui\window\SetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L19693) — Установить состояние индикатора выполнения на значке окна в панели задач.
+- [`ui\window\SetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L19694) — Установить значение индикатора выполнения на значке окна в панели задач.
+- [`ui\window\SetWindowShape`](../../docs/core_catalog/bindings/ui.lm2#L19696) — Установить форму прозрачного окна.
+- [`ui\window\SetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L19698) — Переключить VSync поверхности окна.
+- [`ui\window\SetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L19699) — Установить заголовок окна.
 
 ### Операции над рабочим состоянием
 
@@ -220,9 +220,9 @@ Window выбирает окно для запроса захвата клави
 | `window` | Окно с программным surface для обновления или проверки его наличия. |
 | `rects`, `numrects` | Входной массив из numrects изменённых прямоугольников surface. |
 
-- [`ui\window\SDL_UpdateWindowSurface`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L56576) — Скопировать поверхность окна на экран.
-- [`ui\window\SDL_UpdateWindowSurfaceRects`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L56588) — Скопировать выбранные области поверхности окна на экран.
-- [`ui\window\SDL_WindowHasSurface`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L56942)
+- [`ui\window\UpdateWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L19703) — Скопировать поверхность окна на экран.
+- [`ui\window\UpdateWindowSurfaceRects`](../../docs/core_catalog/bindings/ui.lm2#L19704) — Скопировать выбранные области поверхности окна на экран.
+- [`ui\window\WindowHasSurface`](../../docs/core_catalog/bindings/ui.lm2#L19705)
 
 <a id="purpose-events"></a>
 ## События и платформенное окружение
@@ -243,16 +243,16 @@ Window выбирает окно для запроса захвата клави
 
 EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают аргументов и управляют системной заставкой.
 
-- [`ui\window\SDL_DisableScreenSaver`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45487) — Запретить гашение экрана заставкой.
-- [`ui\window\SDL_EGL_SetAttributeCallbacks`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45676) — Установить callbacks, задающие массивы `EGLAttrib` для инициализации EGL.
-- [`ui\window\SDL_EnableScreenSaver`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45691) — Разрешить гашение экрана заставкой.
-- [`ui\window\SDL_GL_SetAttribute`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46083) — Установить атрибут окна OpenGL до создания окна.
-- [`ui\window\SDL_GL_SetSwapInterval`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46096) — Установить интервал обмена буферов текущего контекста OpenGL.
-- [`ui\window\SDL_ScreenSaverEnabled`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L53887) — Проверить, включена ли экранная заставка.
-- [`ui\window\SDL_SetWindowAlwaysOnTop`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55393)
-- [`ui\window\SDL_SetWindowFillDocument`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55433) — Растянуть окно на всю область текущего документа в Emscripten.
-- [`ui\window\SDL_SetWindowHitTest`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55485) — Установить callback, определяющий специальные свойства области окна.
-- [`ui\window\SDL_SetWindowMouseRect`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55579) — Ограничить курсор заданной областью окна.
+- [`ui\window\DisableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L19597) — Запретить гашение экрана заставкой.
+- [`ui\window\EGL_SetAttributeCallbacks`](../../docs/core_catalog/bindings/ui.lm2#L19602) — Установить callbacks, задающие массивы `EGLAttrib` для инициализации EGL.
+- [`ui\window\EnableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L19603) — Разрешить гашение экрана заставкой.
+- [`ui\window\GL_SetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L19616) — Установить атрибут окна OpenGL до создания окна.
+- [`ui\window\GL_SetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L19617) — Установить интервал обмена буферов текущего контекста OpenGL.
+- [`ui\window\ScreenSaverEnabled`](../../docs/core_catalog/bindings/ui.lm2#L19674) — Проверить, включена ли экранная заставка.
+- [`ui\window\SetWindowAlwaysOnTop`](../../docs/core_catalog/bindings/ui.lm2#L19675)
+- [`ui\window\SetWindowFillDocument`](../../docs/core_catalog/bindings/ui.lm2#L19678) — Растянуть окно на всю область текущего документа в Emscripten.
+- [`ui\window\SetWindowHitTest`](../../docs/core_catalog/bindings/ui.lm2#L19682) — Установить callback, определяющий специальные свойства области окна.
+- [`ui\window\SetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L19689) — Ограничить курсор заданной областью окна.
 
 ### Чтение состояния и параметров
 
@@ -265,22 +265,22 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 | `index`, `id`, `window` | Index выбирает видеодрайвер; id — SDL_WindowID для поиска окна. Window выбирает окно для остальных запросов. |
 | `size`, `rect`, `count` | ICCProfile записывает длину возвращённого профиля в байтах через size. SafeArea заполняет rect, GetWindows — число окон через count. |
 
-- [`ui\window\SDL_EGL_GetCurrentConfig`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45630) — Получить активную конфигурацию EGL.
-- [`ui\window\SDL_EGL_GetProcAddress`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45652) — Получить функцию библиотеки EGL по имени.
-- [`ui\window\SDL_GL_GetAttribute`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45999) — Получить фактическое значение атрибута текущего контекста.
-- [`ui\window\SDL_GL_GetCurrentContext`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46012) — Получить активный контекст OpenGL.
-- [`ui\window\SDL_GL_GetCurrentWindow`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46023) — Получить активное окно OpenGL.
-- [`ui\window\SDL_GL_GetProcAddress`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46034) — Получить функцию OpenGL по имени.
-- [`ui\window\SDL_GL_GetSwapInterval`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46046) — Получить интервал обмена буферов текущего контекста OpenGL.
-- [`ui\window\SDL_GetCurrentVideoDriver`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46957) — Получить имя инициализированного видеодрайвера.
-- [`ui\window\SDL_GetNumVideoDrivers`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L41731) — Получить число видеодрайверов, включённых в сборку SDL.
-- [`ui\window\SDL_GetVideoDriver`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50366) — Получить имя встроенного видеодрайвера.
-- [`ui\window\SDL_GetWindowFromID`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50444) — Найти окно по сохранённому ID.
-- [`ui\window\SDL_GetWindowICCProfile`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50468) — Получить исходные данные профиля ICC для экрана, на котором находится окно.
-- [`ui\window\SDL_GetWindowID`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50481) — Получить числовой ID окна.
-- [`ui\window\SDL_GetWindowMouseRect`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50545) — Получить прямоугольник ограничения мыши в окне.
-- [`ui\window\SDL_GetWindowSafeArea`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50667) — Получить безопасную область окна.
-- [`ui\window\SDL_GetWindows`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50745) — Получить список действительных окон.
+- [`ui\window\EGL_GetCurrentConfig`](../../docs/core_catalog/bindings/ui.lm2#L19598) — Получить активную конфигурацию EGL.
+- [`ui\window\EGL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L19600) — Получить функцию библиотеки EGL по имени.
+- [`ui\window\GL_GetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L19608) — Получить фактическое значение атрибута текущего контекста.
+- [`ui\window\GL_GetCurrentContext`](../../docs/core_catalog/bindings/ui.lm2#L19609) — Получить активный контекст OpenGL.
+- [`ui\window\GL_GetCurrentWindow`](../../docs/core_catalog/bindings/ui.lm2#L19610) — Получить активное окно OpenGL.
+- [`ui\window\GL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L19611) — Получить функцию OpenGL по имени.
+- [`ui\window\GL_GetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L19612) — Получить интервал обмена буферов текущего контекста OpenGL.
+- [`ui\window\GetCurrentVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L19623) — Получить имя инициализированного видеодрайвера.
+- [`ui\window\GetNumVideoDrivers`](../../docs/core_catalog/bindings/ui.lm2#L19637) — Получить число видеодрайверов, включённых в сборку SDL.
+- [`ui\window\GetVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L19640) — Получить имя встроенного видеодрайвера.
+- [`ui\window\GetWindowFromID`](../../docs/core_catalog/bindings/ui.lm2#L19645) — Найти окно по сохранённому ID.
+- [`ui\window\GetWindowICCProfile`](../../docs/core_catalog/bindings/ui.lm2#L19647) — Получить исходные данные профиля ICC для экрана, на котором находится окно.
+- [`ui\window\GetWindowID`](../../docs/core_catalog/bindings/ui.lm2#L19648) — Получить числовой ID окна.
+- [`ui\window\GetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L19653) — Получить прямоугольник ограничения мыши в окне.
+- [`ui\window\GetWindowSafeArea`](../../docs/core_catalog/bindings/ui.lm2#L19662) — Получить безопасную область окна.
+- [`ui\window\GetWindows`](../../docs/core_catalog/bindings/ui.lm2#L19668) — Получить список действительных окон.
 
 ### Операции над рабочим состоянием
 
@@ -292,12 +292,12 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 | `operation` | SDL_FlashOperation выбирает, как привлекать внимание к окну. |
 | `extension`, `path` | Extension — проверяемое имя расширения OpenGL; path — библиотека для загрузки, NULL выбирает системную. |
 
-- [`ui\window\SDL_FlashWindow`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45852) — Запросить привлечение внимания пользователя к окну.
-- [`ui\window\SDL_GL_ExtensionSupported`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45987) — Проверить поддержку расширения OpenGL текущим контекстом.
-- [`ui\window\SDL_GL_LoadLibrary`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46058) — Динамически загрузить библиотеку OpenGL.
-- [`ui\window\SDL_GL_MakeCurrent`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46070) — Подготовить контекст OpenGL для отрисовки в окне.
-- [`ui\window\SDL_GL_SwapWindow`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46108) — Обновить окно после отрисовки OpenGL.
-- [`ui\window\SDL_SyncWindow`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L56233) — Дождаться завершения ожидающих изменений состояния окна.
+- [`ui\window\FlashWindow`](../../docs/core_catalog/bindings/ui.lm2#L19604) — Запросить привлечение внимания пользователя к окну.
+- [`ui\window\GL_ExtensionSupported`](../../docs/core_catalog/bindings/ui.lm2#L19607) — Проверить поддержку расширения OpenGL текущим контекстом.
+- [`ui\window\GL_LoadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L19613) — Динамически загрузить библиотеку OpenGL.
+- [`ui\window\GL_MakeCurrent`](../../docs/core_catalog/bindings/ui.lm2#L19614) — Подготовить контекст OpenGL для отрисовки в окне.
+- [`ui\window\GL_SwapWindow`](../../docs/core_catalog/bindings/ui.lm2#L19618) — Обновить окно после отрисовки OpenGL.
+- [`ui\window\SyncWindow`](../../docs/core_catalog/bindings/ui.lm2#L19702) — Дождаться завершения ожидающих изменений состояния окна.
 
 ### Подготовка и сброс состояния
 
@@ -305,7 +305,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
 Без аргументов. Возвращает атрибуты создаваемого OpenGL context к значениям по умолчанию.
 
-- [`ui\window\SDL_GL_ResetAttributes`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L41644) — Вернуть всем ранее установленным атрибутам контекста OpenGL значения по умолчанию.
+- [`ui\window\GL_ResetAttributes`](../../docs/core_catalog/bindings/ui.lm2#L19615) — Вернуть всем ранее установленным атрибутам контекста OpenGL значения по умолчанию.
 
 ### Завершение и освобождение
 
@@ -313,6 +313,6 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
 Без аргументов. Освобождает библиотеку OpenGL, загруженную SDL_GL_LoadLibrary.
 
-- [`ui\window\SDL_GL_UnloadLibrary`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L41649) — Выгрузить библиотеку OpenGL, загруженную через `SDL_GL_LoadLibrary()`.
+- [`ui\window\GL_UnloadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L19619) — Выгрузить библиотеку OpenGL, загруженную через `SDL_GL_LoadLibrary()`.
 
 [Все группы операторов](../operators.ru.md)

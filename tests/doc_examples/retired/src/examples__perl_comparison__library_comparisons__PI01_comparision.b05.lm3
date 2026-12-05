@@ -1,0 +1,173 @@
+FxMap:
+    @: items
+    @: transform
+    required: items transform
+    return: @
+    map:
+        throws: copy(@FxThrows\traversal)
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
+        @: result FxSeqAllocate\make([]@; count)
+        if: count = 0
+            return: result
+        @: callback transform
+        int: i 0
+        while: i < count
+            @: item FxSeqRead\read(sourceItems; i)
+            result[i] := FxApply\apply(callback; FxOne\make(item))
+            i += 1
+        return: result
+
+FxFilter:
+    @: items
+    @: accepts
+    required: items accepts
+    return: @
+    filter:
+        throws: copy(@FxThrows\traversal)
+        @: sourceItems items
+        @: info FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
+        @: result FxSeqAllocate\make(info\arrayType; count)
+        int: used 0
+        if: count = 0
+            return: result
+        @: callback accepts
+        int: i 0
+        while: i < count
+            @: item FxSeqRead\read(sourceItems; i)
+            @: flagRecord FxApply\apply(callback; FxOne\make(item))
+            # Keep filter's established ordinary int-result admission channel.
+            int: flag \flagRecord
+            if: flag != 0
+                FxKernel\arrayWrite(target := result; index := used; value := item)
+                used += 1
+            i += 1
+        sys\resize(result; used)
+        return: result
+
+FxFold:
+    @: items
+    @: seed
+    @: step
+    required: items seed step
+    return: @
+    fold:
+        throws: FxCallFailure FxKernelFailure FxTypeToken ReceiverIndex
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
+        @: accumulator seed
+        if: count = 0
+            return: accumulator
+        @: callback step
+        int: i 0
+        while: i < count
+            @: item FxSeqRead\read(sourceItems; i)
+            accumulator := FxApply\apply(callback; FxTwo\make(accumulator; item))
+            i += 1
+        return: accumulator
+
+FxScan:
+    @: items
+    @: seed
+    @: step
+    required: items seed step
+    return: @
+    scan:
+        throws: copy(@FxThrows\traversal)
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
+        @: result FxSeqAllocate\make([]@; 0)
+        @: info FxSeqInfo\get(result)
+        int: total FxSeqSize\sum(count; 1; info\maxLength)
+        sys\resize(result; total)
+        @: accumulator seed
+        result[0] := accumulator
+        if: count = 0
+            return: result
+        @: callback step
+        int: i 0
+        while: i < count
+            @: item FxSeqRead\read(sourceItems; i)
+            accumulator := FxApply\apply(callback; FxTwo\make(accumulator; item))
+            result[i + 1] := accumulator
+            i += 1
+        return: result
+
+FxSeqAny:
+    @: items
+    @: accepts
+    required: items accepts
+    return: int
+    any:
+        throws: copy(@FxThrows\predicate)
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
+        if: count = 0
+            return: 0
+        @: callback accepts
+        int: i 0
+        while: i < count
+            @: item FxSeqRead\read(sourceItems; i)
+            @: value FxApply\apply(callback; FxOne\make(item))
+            if: FxSeqPredicate\truth(value) != 0
+                return: 1
+            i += 1
+        return: 0
+
+FxSeqAll:
+    @: items
+    @: accepts
+    required: items accepts
+    return: int
+    all:
+        throws: copy(@FxThrows\predicate)
+        @: sourceItems items
+        FxSeqInfo\get(sourceItems)
+        int: count length(sourceItems)
+        if: count = 0
+            return: 1
+        @: callback accepts
+        int: i 0
+        while: i < count
+            @: item FxSeqRead\read(sourceItems; i)
+            @: value FxApply\apply(callback; FxOne\make(item))
+            if: FxSeqPredicate\truth(value) = 0
+                return: 0
+            i += 1
+        return: 1
+
+FxSeqBind:
+    @: items
+    @: next
+    required: items next
+    return: @
+    bind:
+        throws: copy(@FxThrows\traversal)
+        @: heldItems items
+        FxSeqInfo\get(heldItems)
+        int: count length(heldItems)
+        @: out FxSeqAllocate\make([]@; 0)
+        @: info FxSeqInfo\get(out)
+        if: count = 0
+            return: out
+        @: heldNext next
+        int: i 0
+        while: i < count
+            @: item FxSeqRead\read(heldItems; i)
+            @: part FxApply\apply(heldNext; FxOne\make(item))
+            FxSeqInfo\get(part)
+            int: before length(out)
+            int: added length(part)
+            int: after FxSeqSize\sum(before; added; info\maxLength)
+            sys\resize(out; after)
+            int: j 0
+            while: j < added
+                out[before + j] := FxSeqRead\read(part; j)
+                j += 1
+            i += 1
+        return: out

@@ -1,0 +1,103 @@
+# Typed LMX callback adapters; identical complete DATA is shared.
+# Native registration requires the admitted provider; this is not a C trampoline.
+
+C99CallbackAdapters_documents_md4c:
+    Callbacks:
+        debug_log:
+            @C99Signatures_documents_md4c\Callbacks\debug_log: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_documents_md4c\Callbacks\debug_log; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_documents_md4c\capi_fb7aa75c35935450; sourceId := "capi_fb7aa75c35935450"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        enter_block:
+            @C99Signatures_documents_md4c\Callbacks\enter_block: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_documents_md4c\Callbacks\enter_block; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_documents_md4c\capi_cb59977b33543405; sourceId := "capi_cb59977b33543405"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        enter_span:
+            @C99Signatures_documents_md4c\Callbacks\enter_span: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_documents_md4c\Callbacks\enter_span; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_documents_md4c\capi_aab22dc41bb20dcc; sourceId := "capi_aab22dc41bb20dcc"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        leave_block:
+            @C99Signatures_documents_md4c\Callbacks\leave_block: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_documents_md4c\Callbacks\leave_block; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_documents_md4c\capi_0df56c680b13d491; sourceId := "capi_0df56c680b13d491"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        leave_span:
+            @C99Signatures_documents_md4c\Callbacks\leave_span: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_documents_md4c\Callbacks\leave_span; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_documents_md4c\capi_d4e73910385c183c; sourceId := "capi_d4e73910385c183c"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        md_html__arg_process_output:
+            @C99Signatures_documents_md4c\Callbacks\md_html__arg_process_output: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_documents_md4c\Callbacks\md_html__arg_process_output; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_documents_md4c\capi_cc00007eea7cd145_arg2; sourceId := "capi_cc00007eea7cd145"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        syntax:
+            @C99Signatures_documents_md4c\Callbacks\syntax: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_documents_md4c\Callbacks\syntax; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_documents_md4c\capi_3691cb708e6cebc4; sourceId := "capi_3691cb708e6cebc4"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        text:
+            @C99Signatures_documents_md4c\Callbacks\text: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_documents_md4c\Callbacks\text; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_documents_md4c\capi_73653901bdcd13be; sourceId := "capi_73653901bdcd13be"; context := context; owner := owner; lifetime := lifetime)
+
+C99CallbackBuilderSignatures_documents_md4c:
+    Callbacks:
+        debug_log :: C99CallbackAdapters_documents_md4c\Callbacks\debug_log
+        enter_block :: C99CallbackAdapters_documents_md4c\Callbacks\enter_block
+        enter_span :: C99CallbackAdapters_documents_md4c\Callbacks\enter_span
+        leave_block :: C99CallbackAdapters_documents_md4c\Callbacks\leave_block
+        leave_span :: C99CallbackAdapters_documents_md4c\Callbacks\leave_span
+        md_html__arg_process_output :: C99CallbackAdapters_documents_md4c\Callbacks\md_html__arg_process_output
+        syntax :: C99CallbackAdapters_documents_md4c\Callbacks\syntax
+        text :: C99CallbackAdapters_documents_md4c\Callbacks\text

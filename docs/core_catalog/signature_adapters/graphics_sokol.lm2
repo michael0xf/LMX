@@ -1,0 +1,1617 @@
+# Typed LMX callback adapters; identical complete DATA is shared.
+# Native registration requires the admitted provider; this is not a C trampoline.
+
+C99CallbackAdapters_graphics_sokol:
+    Callbacks:
+        PFNGLXCREATECONTEXTATTRIBSARBPROC:
+            @C99Signatures_graphics_sokol\Callbacks\PFNGLXCREATECONTEXTATTRIBSARBPROC: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\PFNGLXCREATECONTEXTATTRIBSARBPROC; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_1b230f108ed2950c; sourceId := "capi_1b230f108ed2950c"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        PFNGLXCREATEWINDOWPROC:
+            @C99Signatures_graphics_sokol\Callbacks\PFNGLXCREATEWINDOWPROC: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\PFNGLXCREATEWINDOWPROC; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_64805af16f401412; sourceId := "capi_64805af16f401412"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        PFNGLXDESTROYCONTEXTPROC:
+            @C99Signatures_graphics_sokol\Callbacks\PFNGLXDESTROYCONTEXTPROC: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\PFNGLXDESTROYCONTEXTPROC; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_4096546c1278ba1f; sourceId := "capi_4096546c1278ba1f"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        PFNGLXDESTROYWINDOWPROC:
+            @C99Signatures_graphics_sokol\Callbacks\PFNGLXDESTROYWINDOWPROC: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\PFNGLXDESTROYWINDOWPROC; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_21a9d94ba96121ae; sourceId := "capi_21a9d94ba96121ae"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        PFNGLXGETCLIENTSTRINGPROC:
+            @C99Signatures_graphics_sokol\Callbacks\PFNGLXGETCLIENTSTRINGPROC: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\PFNGLXGETCLIENTSTRINGPROC; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_22faad9d615a7f87; sourceId := "capi_22faad9d615a7f87"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        PFNGLXGETFBCONFIGATTRIBPROC:
+            @C99Signatures_graphics_sokol\Callbacks\PFNGLXGETFBCONFIGATTRIBPROC: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\PFNGLXGETFBCONFIGATTRIBPROC; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_5d99d6781b1a93ef; sourceId := "capi_5d99d6781b1a93ef"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        PFNGLXGETFBCONFIGSPROC:
+            @C99Signatures_graphics_sokol\Callbacks\PFNGLXGETFBCONFIGSPROC: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\PFNGLXGETFBCONFIGSPROC; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_b0d9c8c449e3daeb; sourceId := "capi_b0d9c8c449e3daeb"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        PFNGLXGETPROCADDRESSPROC:
+            @C99Signatures_graphics_sokol\Callbacks\PFNGLXGETPROCADDRESSPROC: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\PFNGLXGETPROCADDRESSPROC; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_c3c73355d53d0262; sourceId := "capi_c3c73355d53d0262"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        PFNGLXGETVISUALFROMFBCONFIGPROC:
+            @C99Signatures_graphics_sokol\Callbacks\PFNGLXGETVISUALFROMFBCONFIGPROC: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\PFNGLXGETVISUALFROMFBCONFIGPROC; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_b242c2796c7fc6ae; sourceId := "capi_b242c2796c7fc6ae"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        PFNGLXMAKECURRENTPROC:
+            @C99Signatures_graphics_sokol\Callbacks\PFNGLXMAKECURRENTPROC: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\PFNGLXMAKECURRENTPROC; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_0dd3d41cf0d985d7; sourceId := "capi_0dd3d41cf0d985d7"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        PFNGLXQUERYEXTENSIONPROC:
+            @C99Signatures_graphics_sokol\Callbacks\PFNGLXQUERYEXTENSIONPROC: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\PFNGLXQUERYEXTENSIONPROC; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_5ffb524009fa82b6; sourceId := "capi_5ffb524009fa82b6"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        PFNGLXQUERYEXTENSIONSSTRINGPROC:
+            @C99Signatures_graphics_sokol\Callbacks\PFNGLXQUERYEXTENSIONSSTRINGPROC: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\PFNGLXQUERYEXTENSIONSSTRINGPROC; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_849402fb3a03bb47; sourceId := "capi_849402fb3a03bb47"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        PFNGLXQUERYVERSIONPROC:
+            @C99Signatures_graphics_sokol\Callbacks\PFNGLXQUERYVERSIONPROC: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\PFNGLXQUERYVERSIONPROC; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_1f9a280e3ea85270; sourceId := "capi_1f9a280e3ea85270"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        PFNGLXSWAPBUFFERSPROC:
+            @C99Signatures_graphics_sokol\Callbacks\PFNGLXSWAPBUFFERSPROC: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\PFNGLXSWAPBUFFERSPROC; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_683565c982b59487; sourceId := "capi_683565c982b59487"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        PFNGLXSWAPINTERVALEXTPROC:
+            @C99Signatures_graphics_sokol\Callbacks\PFNGLXSWAPINTERVALEXTPROC: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\PFNGLXSWAPINTERVALEXTPROC; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_41e01c3f04f251b8; sourceId := "capi_41e01c3f04f251b8"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        PFNGLXSWAPINTERVALMESAPROC:
+            @C99Signatures_graphics_sokol\Callbacks\PFNGLXSWAPINTERVALMESAPROC: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\PFNGLXSWAPINTERVALMESAPROC; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_611367d169e83bbe; sourceId := "capi_611367d169e83bbe"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        __GLXextproc:
+            @C99Signatures_graphics_sokol\Callbacks\__GLXextproc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\__GLXextproc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_c173d5112e24c278; sourceId := "capi_c173d5112e24c278"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        _sapp_html5_fetch_callback:
+            @C99Signatures_graphics_sokol\Callbacks\_sapp_html5_fetch_callback: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\_sapp_html5_fetch_callback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_33d0ed11c0f11e74; sourceId := "capi_33d0ed11c0f11e74"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        _sfetch_thread_func_t:
+            @C99Signatures_graphics_sokol\Callbacks\_sfetch_thread_func_t: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\_sfetch_thread_func_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_d9a8159d63380a1c; sourceId := "capi_d9a8159d63380a1c"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        _sg_vk_delete_queue_destructor_t:
+            @C99Signatures_graphics_sokol\Callbacks\_sg_vk_delete_queue_destructor_t: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\_sg_vk_delete_queue_destructor_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_560d041efc56e711; sourceId := "capi_560d041efc56e711"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        alloc_buffer:
+            @C99Signatures_graphics_sokol\Callbacks\alloc_buffer: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\alloc_buffer; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_4481e5cb58f178c9; sourceId := "capi_4481e5cb58f178c9"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        alloc_fn_5f46e63bf5a266ce:
+            @C99Signatures_graphics_sokol\Callbacks\alloc_fn_5f46e63bf5a266ce: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\alloc_fn_5f46e63bf5a266ce; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_5f46e63bf5a266ce; sourceId := "capi_5f46e63bf5a266ce"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        alloc_fn_a175d152edfcb01b:
+            @C99Signatures_graphics_sokol\Callbacks\alloc_fn_a175d152edfcb01b: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\alloc_fn_a175d152edfcb01b; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_a175d152edfcb01b; sourceId := "capi_a175d152edfcb01b"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        alloc_fn_aee6c81e1eb1c785:
+            @C99Signatures_graphics_sokol\Callbacks\alloc_fn_aee6c81e1eb1c785: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\alloc_fn_aee6c81e1eb1c785; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_aee6c81e1eb1c785; sourceId := "capi_aee6c81e1eb1c785"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        alloc_fn_b5b5fddfb5ac8159:
+            @C99Signatures_graphics_sokol\Callbacks\alloc_fn_b5b5fddfb5ac8159: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\alloc_fn_b5b5fddfb5ac8159; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_b5b5fddfb5ac8159; sourceId := "capi_b5b5fddfb5ac8159"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        alloc_fn_b6ce1c3a54f5c54e:
+            @C99Signatures_graphics_sokol\Callbacks\alloc_fn_b6ce1c3a54f5c54e: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\alloc_fn_b6ce1c3a54f5c54e; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_b6ce1c3a54f5c54e; sourceId := "capi_b6ce1c3a54f5c54e"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        alloc_fn_d7255a9b98fcbd83:
+            @C99Signatures_graphics_sokol\Callbacks\alloc_fn_d7255a9b98fcbd83: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\alloc_fn_d7255a9b98fcbd83; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_d7255a9b98fcbd83; sourceId := "capi_d7255a9b98fcbd83"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        alloc_fn_df2bdedae07eef18:
+            @C99Signatures_graphics_sokol\Callbacks\alloc_fn_df2bdedae07eef18: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\alloc_fn_df2bdedae07eef18; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_df2bdedae07eef18; sourceId := "capi_df2bdedae07eef18"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        alloc_fn_e74c99350601eb48:
+            @C99Signatures_graphics_sokol\Callbacks\alloc_fn_e74c99350601eb48: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\alloc_fn_e74c99350601eb48; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_e74c99350601eb48; sourceId := "capi_e74c99350601eb48"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        alloc_image:
+            @C99Signatures_graphics_sokol\Callbacks\alloc_image: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\alloc_image; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_7065be5c86273d40; sourceId := "capi_7065be5c86273d40"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        alloc_pipeline:
+            @C99Signatures_graphics_sokol\Callbacks\alloc_pipeline: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\alloc_pipeline; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_150c49a86085368e; sourceId := "capi_150c49a86085368e"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        alloc_sampler:
+            @C99Signatures_graphics_sokol\Callbacks\alloc_sampler: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\alloc_sampler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_38ea64edbb9db542; sourceId := "capi_38ea64edbb9db542"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        alloc_shader:
+            @C99Signatures_graphics_sokol\Callbacks\alloc_shader: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\alloc_shader; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_103d6142a45c1799; sourceId := "capi_103d6142a45c1799"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        alloc_view:
+            @C99Signatures_graphics_sokol\Callbacks\alloc_view: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\alloc_view; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_a5afa7b01277172b; sourceId := "capi_a5afa7b01277172b"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        apply_bindings:
+            @C99Signatures_graphics_sokol\Callbacks\apply_bindings: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\apply_bindings; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_0c2a039b8259dadc; sourceId := "capi_0c2a039b8259dadc"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        apply_pipeline:
+            @C99Signatures_graphics_sokol\Callbacks\apply_pipeline: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\apply_pipeline; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_a98eca625ce514ce; sourceId := "capi_a98eca625ce514ce"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        apply_scissor_rect:
+            @C99Signatures_graphics_sokol\Callbacks\apply_scissor_rect: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\apply_scissor_rect; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_05d84b679dbdc2fd; sourceId := "capi_05d84b679dbdc2fd"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        apply_uniforms:
+            @C99Signatures_graphics_sokol\Callbacks\apply_uniforms: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\apply_uniforms; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_ee93ceacb9efd1f8; sourceId := "capi_ee93ceacb9efd1f8"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        apply_viewport:
+            @C99Signatures_graphics_sokol\Callbacks\apply_viewport: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\apply_viewport; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_c24cfc60c6e4a25b; sourceId := "capi_c24cfc60c6e4a25b"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        begin_pass:
+            @C99Signatures_graphics_sokol\Callbacks\begin_pass: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\begin_pass; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_ea58ca83f37241f3; sourceId := "capi_ea58ca83f37241f3"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        callback_61e4ff369397a318:
+            @C99Signatures_graphics_sokol\Callbacks\callback_61e4ff369397a318: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\callback_61e4ff369397a318; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_61e4ff369397a318; sourceId := "capi_61e4ff369397a318"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        callback_8b1feb1f9f6c8dff:
+            @C99Signatures_graphics_sokol\Callbacks\callback_8b1feb1f9f6c8dff: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\callback_8b1feb1f9f6c8dff; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_8b1feb1f9f6c8dff; sourceId := "capi_8b1feb1f9f6c8dff"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        cleanup_cb:
+            @C99Signatures_graphics_sokol\Callbacks\cleanup_cb: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\cleanup_cb; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_b41808cc5f45dcbc; sourceId := "capi_b41808cc5f45dcbc"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        cleanup_userdata_cb:
+            @C99Signatures_graphics_sokol\Callbacks\cleanup_userdata_cb: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\cleanup_userdata_cb; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_78e97d7694e3425b; sourceId := "capi_78e97d7694e3425b"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        commit:
+            @C99Signatures_graphics_sokol\Callbacks\commit: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\commit; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_0292378d5e0d997b; sourceId := "capi_0292378d5e0d997b"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        copy_buffer_to_buffer:
+            @C99Signatures_graphics_sokol\Callbacks\copy_buffer_to_buffer: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\copy_buffer_to_buffer; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_8039f40ebfd3b8be; sourceId := "capi_8039f40ebfd3b8be"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        copy_buffer_to_image:
+            @C99Signatures_graphics_sokol\Callbacks\copy_buffer_to_image: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\copy_buffer_to_image; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_f57af31aeeecc0cf; sourceId := "capi_f57af31aeeecc0cf"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        copy_image_to_image:
+            @C99Signatures_graphics_sokol\Callbacks\copy_image_to_image: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\copy_image_to_image; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_48edde970be9e6d4; sourceId := "capi_48edde970be9e6d4"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        dealloc_buffer:
+            @C99Signatures_graphics_sokol\Callbacks\dealloc_buffer: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\dealloc_buffer; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_874628a8220d097c; sourceId := "capi_874628a8220d097c"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        dealloc_image:
+            @C99Signatures_graphics_sokol\Callbacks\dealloc_image: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\dealloc_image; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_19447cb062e8add5; sourceId := "capi_19447cb062e8add5"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        dealloc_pipeline:
+            @C99Signatures_graphics_sokol\Callbacks\dealloc_pipeline: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\dealloc_pipeline; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_ae267003572eb0ae; sourceId := "capi_ae267003572eb0ae"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        dealloc_sampler:
+            @C99Signatures_graphics_sokol\Callbacks\dealloc_sampler: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\dealloc_sampler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_188f3328d33b34b1; sourceId := "capi_188f3328d33b34b1"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        dealloc_shader:
+            @C99Signatures_graphics_sokol\Callbacks\dealloc_shader: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\dealloc_shader; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_39bc93609769b60d; sourceId := "capi_39bc93609769b60d"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        dealloc_view:
+            @C99Signatures_graphics_sokol\Callbacks\dealloc_view: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\dealloc_view; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_8d5b7dcc9376ddd5; sourceId := "capi_8d5b7dcc9376ddd5"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        destroy_buffer:
+            @C99Signatures_graphics_sokol\Callbacks\destroy_buffer: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\destroy_buffer; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_0b1a9222383e4a3f; sourceId := "capi_0b1a9222383e4a3f"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        destroy_image:
+            @C99Signatures_graphics_sokol\Callbacks\destroy_image: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\destroy_image; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_45b8ed07f9efa8b4; sourceId := "capi_45b8ed07f9efa8b4"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        destroy_pipeline:
+            @C99Signatures_graphics_sokol\Callbacks\destroy_pipeline: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\destroy_pipeline; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_f8d94216d0fa2c87; sourceId := "capi_f8d94216d0fa2c87"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        destroy_sampler:
+            @C99Signatures_graphics_sokol\Callbacks\destroy_sampler: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\destroy_sampler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_a9a402888a6621d5; sourceId := "capi_a9a402888a6621d5"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        destroy_shader:
+            @C99Signatures_graphics_sokol\Callbacks\destroy_shader: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\destroy_shader; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_4b305728b1033254; sourceId := "capi_4b305728b1033254"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        destroy_view:
+            @C99Signatures_graphics_sokol\Callbacks\destroy_view: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\destroy_view; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_416ed22db386e54d; sourceId := "capi_416ed22db386e54d"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        dispatch:
+            @C99Signatures_graphics_sokol\Callbacks\dispatch: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\dispatch; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_8c20062eb9fd75df; sourceId := "capi_8c20062eb9fd75df"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        dispatch_indirect:
+            @C99Signatures_graphics_sokol\Callbacks\dispatch_indirect: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\dispatch_indirect; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_b562195fb7e5699d; sourceId := "capi_b562195fb7e5699d"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        draw:
+            @C99Signatures_graphics_sokol\Callbacks\draw: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\draw; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_a5964ff99da2cea7; sourceId := "capi_a5964ff99da2cea7"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        draw_ex:
+            @C99Signatures_graphics_sokol\Callbacks\draw_ex: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\draw_ex; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_7afc82bb8cd0fa83; sourceId := "capi_7afc82bb8cd0fa83"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        draw_indirect:
+            @C99Signatures_graphics_sokol\Callbacks\draw_indirect: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\draw_indirect; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_a31d828b61f4a41b; sourceId := "capi_a31d828b61f4a41b"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        end_pass:
+            @C99Signatures_graphics_sokol\Callbacks\end_pass: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\end_pass; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_eba8f7c840094cd9; sourceId := "capi_eba8f7c840094cd9"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        event_cb:
+            @C99Signatures_graphics_sokol\Callbacks\event_cb: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\event_cb; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_ffcbbe803d6df278; sourceId := "capi_ffcbbe803d6df278"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        event_userdata_cb:
+            @C99Signatures_graphics_sokol\Callbacks\event_userdata_cb: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\event_userdata_cb; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_9319ac85507fbe7d; sourceId := "capi_9319ac85507fbe7d"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        fail_buffer:
+            @C99Signatures_graphics_sokol\Callbacks\fail_buffer: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\fail_buffer; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_8c5c364f561a2f93; sourceId := "capi_8c5c364f561a2f93"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        fail_image:
+            @C99Signatures_graphics_sokol\Callbacks\fail_image: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\fail_image; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_38c2fc24cefb4136; sourceId := "capi_38c2fc24cefb4136"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        fail_pipeline:
+            @C99Signatures_graphics_sokol\Callbacks\fail_pipeline: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\fail_pipeline; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_0a6b280de6d722d6; sourceId := "capi_0a6b280de6d722d6"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        fail_sampler:
+            @C99Signatures_graphics_sokol\Callbacks\fail_sampler: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\fail_sampler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_f304c1aa997dbadc; sourceId := "capi_f304c1aa997dbadc"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        fail_shader:
+            @C99Signatures_graphics_sokol\Callbacks\fail_shader: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\fail_shader; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_6f3e01abad6b7809; sourceId := "capi_6f3e01abad6b7809"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        fail_view:
+            @C99Signatures_graphics_sokol\Callbacks\fail_view: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\fail_view; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_180d8ea21865fd49; sourceId := "capi_180d8ea21865fd49"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        frame_cb:
+            @C99Signatures_graphics_sokol\Callbacks\frame_cb: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\frame_cb; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_db7ce44918040839; sourceId := "capi_db7ce44918040839"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        frame_userdata_cb:
+            @C99Signatures_graphics_sokol\Callbacks\frame_userdata_cb: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\frame_userdata_cb; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_ca054b06777ccf53; sourceId := "capi_ca054b06777ccf53"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        free_fn_0377df60dd695b3e:
+            @C99Signatures_graphics_sokol\Callbacks\free_fn_0377df60dd695b3e: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\free_fn_0377df60dd695b3e; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_0377df60dd695b3e; sourceId := "capi_0377df60dd695b3e"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        free_fn_520b572158dc1f47:
+            @C99Signatures_graphics_sokol\Callbacks\free_fn_520b572158dc1f47: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\free_fn_520b572158dc1f47; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_520b572158dc1f47; sourceId := "capi_520b572158dc1f47"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        free_fn_5f1c19c635052203:
+            @C99Signatures_graphics_sokol\Callbacks\free_fn_5f1c19c635052203: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\free_fn_5f1c19c635052203; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_5f1c19c635052203; sourceId := "capi_5f1c19c635052203"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        free_fn_8c893a36e2285033:
+            @C99Signatures_graphics_sokol\Callbacks\free_fn_8c893a36e2285033: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\free_fn_8c893a36e2285033; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_8c893a36e2285033; sourceId := "capi_8c893a36e2285033"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        free_fn_9f3a9c27a312c41f:
+            @C99Signatures_graphics_sokol\Callbacks\free_fn_9f3a9c27a312c41f: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\free_fn_9f3a9c27a312c41f; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_9f3a9c27a312c41f; sourceId := "capi_9f3a9c27a312c41f"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        free_fn_d180cf770cc730f1:
+            @C99Signatures_graphics_sokol\Callbacks\free_fn_d180cf770cc730f1: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\free_fn_d180cf770cc730f1; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_d180cf770cc730f1; sourceId := "capi_d180cf770cc730f1"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        free_fn_da40948547203008:
+            @C99Signatures_graphics_sokol\Callbacks\free_fn_da40948547203008: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\free_fn_da40948547203008; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_da40948547203008; sourceId := "capi_da40948547203008"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        free_fn_f282db6cf75413c9:
+            @C99Signatures_graphics_sokol\Callbacks\free_fn_f282db6cf75413c9: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\free_fn_f282db6cf75413c9; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_f282db6cf75413c9; sourceId := "capi_f282db6cf75413c9"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        func_1ca26554efd027f1:
+            @C99Signatures_graphics_sokol\Callbacks\func_1ca26554efd027f1: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\func_1ca26554efd027f1; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_1ca26554efd027f1; sourceId := "capi_1ca26554efd027f1"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        func_4138bdd583f6fd59:
+            @C99Signatures_graphics_sokol\Callbacks\func_4138bdd583f6fd59: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\func_4138bdd583f6fd59; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_4138bdd583f6fd59; sourceId := "capi_4138bdd583f6fd59"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        func_7649ca7892866c63:
+            @C99Signatures_graphics_sokol\Callbacks\func_7649ca7892866c63: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\func_7649ca7892866c63; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_7649ca7892866c63; sourceId := "capi_7649ca7892866c63"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        func_a00e28243129d125:
+            @C99Signatures_graphics_sokol\Callbacks\func_a00e28243129d125: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\func_a00e28243129d125; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_a00e28243129d125; sourceId := "capi_a00e28243129d125"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        func_aad29f4cdb646527:
+            @C99Signatures_graphics_sokol\Callbacks\func_aad29f4cdb646527: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\func_aad29f4cdb646527; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_aad29f4cdb646527; sourceId := "capi_aad29f4cdb646527"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        func_f2651e04c35b449c:
+            @C99Signatures_graphics_sokol\Callbacks\func_f2651e04c35b449c: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\func_f2651e04c35b449c; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_f2651e04c35b449c; sourceId := "capi_f2651e04c35b449c"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        init_buffer:
+            @C99Signatures_graphics_sokol\Callbacks\init_buffer: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\init_buffer; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_7a2d1e7f36a5a67d; sourceId := "capi_7a2d1e7f36a5a67d"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        init_cb:
+            @C99Signatures_graphics_sokol\Callbacks\init_cb: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\init_cb; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_e26cd08defc46273; sourceId := "capi_e26cd08defc46273"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        init_image:
+            @C99Signatures_graphics_sokol\Callbacks\init_image: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\init_image; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_d146090a3f0d6897; sourceId := "capi_d146090a3f0d6897"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        init_pipeline:
+            @C99Signatures_graphics_sokol\Callbacks\init_pipeline: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\init_pipeline; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_ccb2819bb9f61fad; sourceId := "capi_ccb2819bb9f61fad"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        init_sampler:
+            @C99Signatures_graphics_sokol\Callbacks\init_sampler: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\init_sampler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_10b0676861e1db65; sourceId := "capi_10b0676861e1db65"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        init_shader:
+            @C99Signatures_graphics_sokol\Callbacks\init_shader: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\init_shader; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_695ec4cd79fdd3dd; sourceId := "capi_695ec4cd79fdd3dd"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        init_userdata_cb:
+            @C99Signatures_graphics_sokol\Callbacks\init_userdata_cb: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\init_userdata_cb; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_2aa2d284da0bc3b0; sourceId := "capi_2aa2d284da0bc3b0"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        init_view:
+            @C99Signatures_graphics_sokol\Callbacks\init_view: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\init_view; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_5a7ecc44529a7891; sourceId := "capi_5a7ecc44529a7891"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        make_buffer:
+            @C99Signatures_graphics_sokol\Callbacks\make_buffer: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\make_buffer; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_c80d7b96dd28eb13; sourceId := "capi_c80d7b96dd28eb13"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        make_image:
+            @C99Signatures_graphics_sokol\Callbacks\make_image: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\make_image; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_8d0f1947c397293f; sourceId := "capi_8d0f1947c397293f"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        make_pipeline:
+            @C99Signatures_graphics_sokol\Callbacks\make_pipeline: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\make_pipeline; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_66cbab90a18fb0e2; sourceId := "capi_66cbab90a18fb0e2"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        make_sampler:
+            @C99Signatures_graphics_sokol\Callbacks\make_sampler: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\make_sampler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_20cfb440e70c91ab; sourceId := "capi_20cfb440e70c91ab"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        make_shader:
+            @C99Signatures_graphics_sokol\Callbacks\make_shader: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\make_shader; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_108f4c89a9892e01; sourceId := "capi_108f4c89a9892e01"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        make_view:
+            @C99Signatures_graphics_sokol\Callbacks\make_view: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\make_view; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_82119708e34d23d0; sourceId := "capi_82119708e34d23d0"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        native_event_cb:
+            @C99Signatures_graphics_sokol\Callbacks\native_event_cb: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\native_event_cb; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_f7c36b046635ce51; sourceId := "capi_f7c36b046635ce51"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        pop_debug_group:
+            @C99Signatures_graphics_sokol\Callbacks\pop_debug_group: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\pop_debug_group; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_f0230059637cd3e2; sourceId := "capi_f0230059637cd3e2"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        push_debug_group:
+            @C99Signatures_graphics_sokol\Callbacks\push_debug_group: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\push_debug_group; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_3aca307001ec3f2f; sourceId := "capi_3aca307001ec3f2f"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        request_handler:
+            @C99Signatures_graphics_sokol\Callbacks\request_handler: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\request_handler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_7500fbe7721eb5b7; sourceId := "capi_7500fbe7721eb5b7"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        reset_state_cache:
+            @C99Signatures_graphics_sokol\Callbacks\reset_state_cache: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\reset_state_cache; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_985627b175fd0313; sourceId := "capi_985627b175fd0313"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        seal_buffer:
+            @C99Signatures_graphics_sokol\Callbacks\seal_buffer: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\seal_buffer; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_81eac3c2ca7587cd; sourceId := "capi_81eac3c2ca7587cd"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        seal_image:
+            @C99Signatures_graphics_sokol\Callbacks\seal_image: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\seal_image; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_9fdaf9ab65441aea; sourceId := "capi_9fdaf9ab65441aea"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        uninit_buffer:
+            @C99Signatures_graphics_sokol\Callbacks\uninit_buffer: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\uninit_buffer; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_84c9cab648e0a3b3; sourceId := "capi_84c9cab648e0a3b3"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        uninit_image:
+            @C99Signatures_graphics_sokol\Callbacks\uninit_image: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\uninit_image; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_acd0a758c835267a; sourceId := "capi_acd0a758c835267a"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        uninit_pipeline:
+            @C99Signatures_graphics_sokol\Callbacks\uninit_pipeline: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\uninit_pipeline; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_2afddf65238f5e3b; sourceId := "capi_2afddf65238f5e3b"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        uninit_sampler:
+            @C99Signatures_graphics_sokol\Callbacks\uninit_sampler: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\uninit_sampler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_0dda7403b1669e39; sourceId := "capi_0dda7403b1669e39"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        uninit_shader:
+            @C99Signatures_graphics_sokol\Callbacks\uninit_shader: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\uninit_shader; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_bfc4bbaf24ef6a1a; sourceId := "capi_bfc4bbaf24ef6a1a"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        uninit_view:
+            @C99Signatures_graphics_sokol\Callbacks\uninit_view: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\uninit_view; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_3d3b4fb6b034f9a6; sourceId := "capi_3d3b4fb6b034f9a6"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        write_buffer_transient:
+            @C99Signatures_graphics_sokol\Callbacks\write_buffer_transient: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\write_buffer_transient; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_3e88ceaaf736c69f; sourceId := "capi_3e88ceaaf736c69f"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        write_buffer_unsealed:
+            @C99Signatures_graphics_sokol\Callbacks\write_buffer_unsealed: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\write_buffer_unsealed; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_83364bf85041af5d; sourceId := "capi_83364bf85041af5d"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        write_image_transient:
+            @C99Signatures_graphics_sokol\Callbacks\write_image_transient: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\write_image_transient; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_5efcecc971117f14; sourceId := "capi_5efcecc971117f14"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        write_image_unsealed:
+            @C99Signatures_graphics_sokol\Callbacks\write_image_unsealed: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_graphics_sokol\Callbacks\write_image_unsealed; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_374111f074a81633; sourceId := "capi_374111f074a81633"; context := context; owner := owner; lifetime := lifetime)
+    ---
+    Frames:
+        GetIntegerv:
+            @C99Signatures_graphics_sokol\CallbackFrames\GetIntegerv: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_19ec090be85c03a6; sourceId := "capi_19ec090be85c03a6"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        PFNWGLCREATECONTEXTATTRIBSARBPROC:
+            @C99Signatures_graphics_sokol\CallbackFrames\PFNWGLCREATECONTEXTATTRIBSARBPROC: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_d903e669cf2c2346; sourceId := "capi_d903e669cf2c2346"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        PFNWGLGETEXTENSIONSSTRINGARBPROC:
+            @C99Signatures_graphics_sokol\CallbackFrames\PFNWGLGETEXTENSIONSSTRINGARBPROC: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_66bc28599beac5cb; sourceId := "capi_66bc28599beac5cb"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        PFNWGLGETEXTENSIONSSTRINGEXTPROC:
+            @C99Signatures_graphics_sokol\CallbackFrames\PFNWGLGETEXTENSIONSSTRINGEXTPROC: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_eb18327fc89242a4; sourceId := "capi_eb18327fc89242a4"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        PFNWGLGETPIXELFORMATATTRIBIVARBPROC:
+            @C99Signatures_graphics_sokol\CallbackFrames\PFNWGLGETPIXELFORMATATTRIBIVARBPROC: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_28a2db50a8ff688c; sourceId := "capi_28a2db50a8ff688c"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        PFNWGLSWAPINTERVALEXTPROC:
+            @C99Signatures_graphics_sokol\CallbackFrames\PFNWGLSWAPINTERVALEXTPROC: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_d34c3c0698fd88fd; sourceId := "capi_d34c3c0698fd88fd"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        PFN_wglCreateContext:
+            @C99Signatures_graphics_sokol\CallbackFrames\PFN_wglCreateContext: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_c95200af18d1e989; sourceId := "capi_c95200af18d1e989"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        PFN_wglDeleteContext:
+            @C99Signatures_graphics_sokol\CallbackFrames\PFN_wglDeleteContext: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_4c4232a95e952e42; sourceId := "capi_4c4232a95e952e42"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        PFN_wglGetCurrentDC:
+            @C99Signatures_graphics_sokol\CallbackFrames\PFN_wglGetCurrentDC: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_559467a8daadc2f0; sourceId := "capi_559467a8daadc2f0"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        PFN_wglGetProcAddress:
+            @C99Signatures_graphics_sokol\CallbackFrames\PFN_wglGetProcAddress: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_32b18279a1be252b; sourceId := "capi_32b18279a1be252b"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        PFN_wglMakeCurrent:
+            @C99Signatures_graphics_sokol\CallbackFrames\PFN_wglMakeCurrent: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_7405e7ed4499572d; sourceId := "capi_7405e7ed4499572d"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        _sg_wglGetProcAddress:
+            @C99Signatures_graphics_sokol\CallbackFrames\_sg_wglGetProcAddress: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_c27b5bd7e762919a; sourceId := "capi_c27b5bd7e762919a"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        func_b716b28be46b9595:
+            @C99Signatures_graphics_sokol\CallbackFrames\func_b716b28be46b9595: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_graphics_sokol\capi_b716b28be46b9595; sourceId := "capi_b716b28be46b9595"; context := context; owner := owner; lifetime := lifetime)
+
+C99CallbackBuilderSignatures_graphics_sokol:
+    Callbacks:
+        PFNGLXCREATECONTEXTATTRIBSARBPROC :: C99CallbackAdapters_graphics_sokol\Callbacks\PFNGLXCREATECONTEXTATTRIBSARBPROC
+        PFNGLXCREATEWINDOWPROC :: C99CallbackAdapters_graphics_sokol\Callbacks\PFNGLXCREATEWINDOWPROC
+        PFNGLXDESTROYCONTEXTPROC :: C99CallbackAdapters_graphics_sokol\Callbacks\PFNGLXDESTROYCONTEXTPROC
+        PFNGLXDESTROYWINDOWPROC :: C99CallbackAdapters_graphics_sokol\Callbacks\PFNGLXDESTROYWINDOWPROC
+        PFNGLXGETCLIENTSTRINGPROC :: C99CallbackAdapters_graphics_sokol\Callbacks\PFNGLXGETCLIENTSTRINGPROC
+        PFNGLXGETFBCONFIGATTRIBPROC :: C99CallbackAdapters_graphics_sokol\Callbacks\PFNGLXGETFBCONFIGATTRIBPROC
+        PFNGLXGETFBCONFIGSPROC :: C99CallbackAdapters_graphics_sokol\Callbacks\PFNGLXGETFBCONFIGSPROC
+        PFNGLXGETPROCADDRESSPROC :: C99CallbackAdapters_graphics_sokol\Callbacks\PFNGLXGETPROCADDRESSPROC
+        PFNGLXGETVISUALFROMFBCONFIGPROC :: C99CallbackAdapters_graphics_sokol\Callbacks\PFNGLXGETVISUALFROMFBCONFIGPROC
+        PFNGLXMAKECURRENTPROC :: C99CallbackAdapters_graphics_sokol\Callbacks\PFNGLXMAKECURRENTPROC
+        PFNGLXQUERYEXTENSIONPROC :: C99CallbackAdapters_graphics_sokol\Callbacks\PFNGLXQUERYEXTENSIONPROC
+        PFNGLXQUERYEXTENSIONSSTRINGPROC :: C99CallbackAdapters_graphics_sokol\Callbacks\PFNGLXQUERYEXTENSIONSSTRINGPROC
+        PFNGLXQUERYVERSIONPROC :: C99CallbackAdapters_graphics_sokol\Callbacks\PFNGLXQUERYVERSIONPROC
+        PFNGLXSWAPBUFFERSPROC :: C99CallbackAdapters_graphics_sokol\Callbacks\PFNGLXSWAPBUFFERSPROC
+        PFNGLXSWAPINTERVALEXTPROC :: C99CallbackAdapters_graphics_sokol\Callbacks\PFNGLXSWAPINTERVALEXTPROC
+        PFNGLXSWAPINTERVALMESAPROC :: C99CallbackAdapters_graphics_sokol\Callbacks\PFNGLXSWAPINTERVALMESAPROC
+        __GLXextproc :: C99CallbackAdapters_graphics_sokol\Callbacks\__GLXextproc
+        _sapp_html5_fetch_callback :: C99CallbackAdapters_graphics_sokol\Callbacks\_sapp_html5_fetch_callback
+        _sfetch_thread_func_t :: C99CallbackAdapters_graphics_sokol\Callbacks\_sfetch_thread_func_t
+        _sg_vk_delete_queue_destructor_t :: C99CallbackAdapters_graphics_sokol\Callbacks\_sg_vk_delete_queue_destructor_t
+        alloc_buffer :: C99CallbackAdapters_graphics_sokol\Callbacks\alloc_buffer
+        alloc_fn_5f46e63bf5a266ce :: C99CallbackAdapters_graphics_sokol\Callbacks\alloc_fn_5f46e63bf5a266ce
+        alloc_fn_a175d152edfcb01b :: C99CallbackAdapters_graphics_sokol\Callbacks\alloc_fn_a175d152edfcb01b
+        alloc_fn_aee6c81e1eb1c785 :: C99CallbackAdapters_graphics_sokol\Callbacks\alloc_fn_aee6c81e1eb1c785
+        alloc_fn_b5b5fddfb5ac8159 :: C99CallbackAdapters_graphics_sokol\Callbacks\alloc_fn_b5b5fddfb5ac8159
+        alloc_fn_b6ce1c3a54f5c54e :: C99CallbackAdapters_graphics_sokol\Callbacks\alloc_fn_b6ce1c3a54f5c54e
+        alloc_fn_d7255a9b98fcbd83 :: C99CallbackAdapters_graphics_sokol\Callbacks\alloc_fn_d7255a9b98fcbd83
+        alloc_fn_df2bdedae07eef18 :: C99CallbackAdapters_graphics_sokol\Callbacks\alloc_fn_df2bdedae07eef18
+        alloc_fn_e74c99350601eb48 :: C99CallbackAdapters_graphics_sokol\Callbacks\alloc_fn_e74c99350601eb48
+        alloc_image :: C99CallbackAdapters_graphics_sokol\Callbacks\alloc_image
+        alloc_pipeline :: C99CallbackAdapters_graphics_sokol\Callbacks\alloc_pipeline
+        alloc_sampler :: C99CallbackAdapters_graphics_sokol\Callbacks\alloc_sampler
+        alloc_shader :: C99CallbackAdapters_graphics_sokol\Callbacks\alloc_shader
+        alloc_view :: C99CallbackAdapters_graphics_sokol\Callbacks\alloc_view
+        apply_bindings :: C99CallbackAdapters_graphics_sokol\Callbacks\apply_bindings
+        apply_pipeline :: C99CallbackAdapters_graphics_sokol\Callbacks\apply_pipeline
+        apply_scissor_rect :: C99CallbackAdapters_graphics_sokol\Callbacks\apply_scissor_rect
+        apply_uniforms :: C99CallbackAdapters_graphics_sokol\Callbacks\apply_uniforms
+        apply_viewport :: C99CallbackAdapters_graphics_sokol\Callbacks\apply_viewport
+        begin_pass :: C99CallbackAdapters_graphics_sokol\Callbacks\begin_pass
+        callback_61e4ff369397a318 :: C99CallbackAdapters_graphics_sokol\Callbacks\callback_61e4ff369397a318
+        callback_8b1feb1f9f6c8dff :: C99CallbackAdapters_graphics_sokol\Callbacks\callback_8b1feb1f9f6c8dff
+        cleanup_cb :: C99CallbackAdapters_graphics_sokol\Callbacks\cleanup_cb
+        cleanup_userdata_cb :: C99CallbackAdapters_graphics_sokol\Callbacks\cleanup_userdata_cb
+        commit :: C99CallbackAdapters_graphics_sokol\Callbacks\commit
+        copy_buffer_to_buffer :: C99CallbackAdapters_graphics_sokol\Callbacks\copy_buffer_to_buffer
+        copy_buffer_to_image :: C99CallbackAdapters_graphics_sokol\Callbacks\copy_buffer_to_image
+        copy_image_to_image :: C99CallbackAdapters_graphics_sokol\Callbacks\copy_image_to_image
+        dealloc_buffer :: C99CallbackAdapters_graphics_sokol\Callbacks\dealloc_buffer
+        dealloc_image :: C99CallbackAdapters_graphics_sokol\Callbacks\dealloc_image
+        dealloc_pipeline :: C99CallbackAdapters_graphics_sokol\Callbacks\dealloc_pipeline
+        dealloc_sampler :: C99CallbackAdapters_graphics_sokol\Callbacks\dealloc_sampler
+        dealloc_shader :: C99CallbackAdapters_graphics_sokol\Callbacks\dealloc_shader
+        dealloc_view :: C99CallbackAdapters_graphics_sokol\Callbacks\dealloc_view
+        destroy_buffer :: C99CallbackAdapters_graphics_sokol\Callbacks\destroy_buffer
+        destroy_image :: C99CallbackAdapters_graphics_sokol\Callbacks\destroy_image
+        destroy_pipeline :: C99CallbackAdapters_graphics_sokol\Callbacks\destroy_pipeline
+        destroy_sampler :: C99CallbackAdapters_graphics_sokol\Callbacks\destroy_sampler
+        destroy_shader :: C99CallbackAdapters_graphics_sokol\Callbacks\destroy_shader
+        destroy_view :: C99CallbackAdapters_graphics_sokol\Callbacks\destroy_view
+        dispatch :: C99CallbackAdapters_graphics_sokol\Callbacks\dispatch
+        dispatch_indirect :: C99CallbackAdapters_graphics_sokol\Callbacks\dispatch_indirect
+        draw :: C99CallbackAdapters_graphics_sokol\Callbacks\draw
+        draw_ex :: C99CallbackAdapters_graphics_sokol\Callbacks\draw_ex
+        draw_indirect :: C99CallbackAdapters_graphics_sokol\Callbacks\draw_indirect
+        end_pass :: C99CallbackAdapters_graphics_sokol\Callbacks\end_pass
+        event_cb :: C99CallbackAdapters_graphics_sokol\Callbacks\event_cb
+        event_userdata_cb :: C99CallbackAdapters_graphics_sokol\Callbacks\event_userdata_cb
+        fail_buffer :: C99CallbackAdapters_graphics_sokol\Callbacks\fail_buffer
+        fail_image :: C99CallbackAdapters_graphics_sokol\Callbacks\fail_image
+        fail_pipeline :: C99CallbackAdapters_graphics_sokol\Callbacks\fail_pipeline
+        fail_sampler :: C99CallbackAdapters_graphics_sokol\Callbacks\fail_sampler
+        fail_shader :: C99CallbackAdapters_graphics_sokol\Callbacks\fail_shader
+        fail_view :: C99CallbackAdapters_graphics_sokol\Callbacks\fail_view
+        frame_cb :: C99CallbackAdapters_graphics_sokol\Callbacks\frame_cb
+        frame_userdata_cb :: C99CallbackAdapters_graphics_sokol\Callbacks\frame_userdata_cb
+        free_fn_0377df60dd695b3e :: C99CallbackAdapters_graphics_sokol\Callbacks\free_fn_0377df60dd695b3e
+        free_fn_520b572158dc1f47 :: C99CallbackAdapters_graphics_sokol\Callbacks\free_fn_520b572158dc1f47
+        free_fn_5f1c19c635052203 :: C99CallbackAdapters_graphics_sokol\Callbacks\free_fn_5f1c19c635052203
+        free_fn_8c893a36e2285033 :: C99CallbackAdapters_graphics_sokol\Callbacks\free_fn_8c893a36e2285033
+        free_fn_9f3a9c27a312c41f :: C99CallbackAdapters_graphics_sokol\Callbacks\free_fn_9f3a9c27a312c41f
+        free_fn_d180cf770cc730f1 :: C99CallbackAdapters_graphics_sokol\Callbacks\free_fn_d180cf770cc730f1
+        free_fn_da40948547203008 :: C99CallbackAdapters_graphics_sokol\Callbacks\free_fn_da40948547203008
+        free_fn_f282db6cf75413c9 :: C99CallbackAdapters_graphics_sokol\Callbacks\free_fn_f282db6cf75413c9
+        func_1ca26554efd027f1 :: C99CallbackAdapters_graphics_sokol\Callbacks\func_1ca26554efd027f1
+        func_4138bdd583f6fd59 :: C99CallbackAdapters_graphics_sokol\Callbacks\func_4138bdd583f6fd59
+        func_7649ca7892866c63 :: C99CallbackAdapters_graphics_sokol\Callbacks\func_7649ca7892866c63
+        func_a00e28243129d125 :: C99CallbackAdapters_graphics_sokol\Callbacks\func_a00e28243129d125
+        func_aad29f4cdb646527 :: C99CallbackAdapters_graphics_sokol\Callbacks\func_aad29f4cdb646527
+        func_f2651e04c35b449c :: C99CallbackAdapters_graphics_sokol\Callbacks\func_f2651e04c35b449c
+        init_buffer :: C99CallbackAdapters_graphics_sokol\Callbacks\init_buffer
+        init_cb :: C99CallbackAdapters_graphics_sokol\Callbacks\init_cb
+        init_image :: C99CallbackAdapters_graphics_sokol\Callbacks\init_image
+        init_pipeline :: C99CallbackAdapters_graphics_sokol\Callbacks\init_pipeline
+        init_sampler :: C99CallbackAdapters_graphics_sokol\Callbacks\init_sampler
+        init_shader :: C99CallbackAdapters_graphics_sokol\Callbacks\init_shader
+        init_userdata_cb :: C99CallbackAdapters_graphics_sokol\Callbacks\init_userdata_cb
+        init_view :: C99CallbackAdapters_graphics_sokol\Callbacks\init_view
+        make_buffer :: C99CallbackAdapters_graphics_sokol\Callbacks\make_buffer
+        make_image :: C99CallbackAdapters_graphics_sokol\Callbacks\make_image
+        make_pipeline :: C99CallbackAdapters_graphics_sokol\Callbacks\make_pipeline
+        make_sampler :: C99CallbackAdapters_graphics_sokol\Callbacks\make_sampler
+        make_shader :: C99CallbackAdapters_graphics_sokol\Callbacks\make_shader
+        make_view :: C99CallbackAdapters_graphics_sokol\Callbacks\make_view
+        native_event_cb :: C99CallbackAdapters_graphics_sokol\Callbacks\native_event_cb
+        pop_debug_group :: C99CallbackAdapters_graphics_sokol\Callbacks\pop_debug_group
+        push_debug_group :: C99CallbackAdapters_graphics_sokol\Callbacks\push_debug_group
+        request_handler :: C99CallbackAdapters_graphics_sokol\Callbacks\request_handler
+        reset_state_cache :: C99CallbackAdapters_graphics_sokol\Callbacks\reset_state_cache
+        seal_buffer :: C99CallbackAdapters_graphics_sokol\Callbacks\seal_buffer
+        seal_image :: C99CallbackAdapters_graphics_sokol\Callbacks\seal_image
+        uninit_buffer :: C99CallbackAdapters_graphics_sokol\Callbacks\uninit_buffer
+        uninit_image :: C99CallbackAdapters_graphics_sokol\Callbacks\uninit_image
+        uninit_pipeline :: C99CallbackAdapters_graphics_sokol\Callbacks\uninit_pipeline
+        uninit_sampler :: C99CallbackAdapters_graphics_sokol\Callbacks\uninit_sampler
+        uninit_shader :: C99CallbackAdapters_graphics_sokol\Callbacks\uninit_shader
+        uninit_view :: C99CallbackAdapters_graphics_sokol\Callbacks\uninit_view
+        write_buffer_transient :: C99CallbackAdapters_graphics_sokol\Callbacks\write_buffer_transient
+        write_buffer_unsealed :: C99CallbackAdapters_graphics_sokol\Callbacks\write_buffer_unsealed
+        write_image_transient :: C99CallbackAdapters_graphics_sokol\Callbacks\write_image_transient
+        write_image_unsealed :: C99CallbackAdapters_graphics_sokol\Callbacks\write_image_unsealed
+    Frames:
+        GetIntegerv :: C99CallbackAdapters_graphics_sokol\Frames\GetIntegerv
+        PFNWGLCREATECONTEXTATTRIBSARBPROC :: C99CallbackAdapters_graphics_sokol\Frames\PFNWGLCREATECONTEXTATTRIBSARBPROC
+        PFNWGLGETEXTENSIONSSTRINGARBPROC :: C99CallbackAdapters_graphics_sokol\Frames\PFNWGLGETEXTENSIONSSTRINGARBPROC
+        PFNWGLGETEXTENSIONSSTRINGEXTPROC :: C99CallbackAdapters_graphics_sokol\Frames\PFNWGLGETEXTENSIONSSTRINGEXTPROC
+        PFNWGLGETPIXELFORMATATTRIBIVARBPROC :: C99CallbackAdapters_graphics_sokol\Frames\PFNWGLGETPIXELFORMATATTRIBIVARBPROC
+        PFNWGLSWAPINTERVALEXTPROC :: C99CallbackAdapters_graphics_sokol\Frames\PFNWGLSWAPINTERVALEXTPROC
+        PFN_wglCreateContext :: C99CallbackAdapters_graphics_sokol\Frames\PFN_wglCreateContext
+        PFN_wglDeleteContext :: C99CallbackAdapters_graphics_sokol\Frames\PFN_wglDeleteContext
+        PFN_wglGetCurrentDC :: C99CallbackAdapters_graphics_sokol\Frames\PFN_wglGetCurrentDC
+        PFN_wglGetProcAddress :: C99CallbackAdapters_graphics_sokol\Frames\PFN_wglGetProcAddress
+        PFN_wglMakeCurrent :: C99CallbackAdapters_graphics_sokol\Frames\PFN_wglMakeCurrent
+        _sg_wglGetProcAddress :: C99CallbackAdapters_graphics_sokol\Frames\_sg_wglGetProcAddress
+        func_b716b28be46b9595 :: C99CallbackAdapters_graphics_sokol\Frames\func_b716b28be46b9595

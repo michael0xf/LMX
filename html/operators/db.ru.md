@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L11) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
 
 ## Связанные группы
 
@@ -39,21 +39,21 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 | `pathname`, `type`, `flags` | Имя и тип хранилища, режим открытия и права доступа. Для memcache timeout/ttl задают срок хранения или время жизни соединений по конкретному вызову. |
 | `host`, `port`, `errcode`, `errbuf`, `errbufsize` | Адрес сервера и пределы пула соединений; stats принимает статистику. Диагностика возвращается кодом и текстовым буфером заданной ёмкости. |
 
-- [`db\apr_dbm_fetch`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4612) — Получить значение записи dbm по ключу.
-- [`db\apr_dbm_firstkey`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4626) — Получить ключ первой записи dbm.
-- [`db\apr_dbm_get_usednames`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4652) — Получить реальные имена файлов и пути, которые создал и использовал бы `apr_dbm_open()` для заданного пути.
-- [`db\apr_dbm_get_usednames_ex`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4667) — Получить реальные имена файлов и пути, которые создал и использовал бы `apr_dbm_open()` для заданного пути.
-- [`db\apr_dbm_geterror`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4683) — Получить дополнительные сведения об ошибке функции `apr_dbm`.
-- [`db\apr_dbm_nextkey`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4698) — Получить ключ следующей записи dbm.
-- [`db\apr_memcache_add_multget_key`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L5189) — Добавить ключ в хеш-таблицу запроса multiget; создать её, если `*value` равен `NULL`.
-- [`db\apr_memcache_find_server`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L5286) — Найти объект сервера по имени узла и порту.
-- [`db\apr_memcache_find_server_hash`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L5300) — Выбрать сервер по хешу.
-- [`db\apr_memcache_find_server_hash_default`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L5313) — Выбрать сервер способом, совместимым со стандартным клиентом Perl.
-- [`db\apr_memcache_getp`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L5327) — Получить значение с сервера, выделив память в пуле `p`.
-- [`db\apr_memcache_multgetp`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L5401) — Получить несколько значений с сервера, выделив память в пуле `p`.
-- [`db\apr_sdbm_fetch`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6252) — Получить значение записи sdbm по ключу.
-- [`db\apr_sdbm_firstkey`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6266) — Получить ключ первой записи dbm.
-- [`db\apr_sdbm_nextkey`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6292) — Получить ключ следующей записи sdbm.
+- [`db\dbm_fetch`](../../docs/core_catalog/bindings/db.lm2#L38162) — Получить значение записи dbm по ключу.
+- [`db\dbm_firstkey`](../../docs/core_catalog/bindings/db.lm2#L38163) — Получить ключ первой записи dbm.
+- [`db\dbm_get_usednames`](../../docs/core_catalog/bindings/db.lm2#L38165) — Получить реальные имена файлов и пути, которые создал и использовал бы `apr_dbm_open()` для заданного пути.
+- [`db\dbm_get_usednames_ex`](../../docs/core_catalog/bindings/db.lm2#L38166) — Получить реальные имена файлов и пути, которые создал и использовал бы `apr_dbm_open()` для заданного пути.
+- [`db\dbm_geterror`](../../docs/core_catalog/bindings/db.lm2#L38167) — Получить дополнительные сведения об ошибке функции `apr_dbm`.
+- [`db\dbm_nextkey`](../../docs/core_catalog/bindings/db.lm2#L38168) — Получить ключ следующей записи dbm.
+- [`db\memcache_add_multget_key`](../../docs/core_catalog/bindings/db.lm2#L38173) — Добавить ключ в хеш-таблицу запроса multiget; создать её, если `*value` равен `NULL`.
+- [`db\memcache_find_server`](../../docs/core_catalog/bindings/db.lm2#L38180) — Найти объект сервера по имени узла и порту.
+- [`db\memcache_find_server_hash`](../../docs/core_catalog/bindings/db.lm2#L38181) — Выбрать сервер по хешу.
+- [`db\memcache_find_server_hash_default`](../../docs/core_catalog/bindings/db.lm2#L38182) — Выбрать сервер способом, совместимым со стандартным клиентом Perl.
+- [`db\memcache_getp`](../../docs/core_catalog/bindings/db.lm2#L38183) — Получить значение с сервера, выделив память в пуле `p`.
+- [`db\memcache_multgetp`](../../docs/core_catalog/bindings/db.lm2#L38188) — Получить несколько значений с сервера, выделив память в пуле `p`.
+- [`db\sdbm_fetch`](../../docs/core_catalog/bindings/db.lm2#L38196) — Получить значение записи sdbm по ключу.
+- [`db\sdbm_firstkey`](../../docs/core_catalog/bindings/db.lm2#L38197) — Получить ключ первой записи dbm.
+- [`db\sdbm_nextkey`](../../docs/core_catalog/bindings/db.lm2#L38199) — Получить ключ следующей записи sdbm.
 
 <a id="purpose-write"></a>
 ## Запись и удаление
@@ -67,10 +67,10 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 | `baton` | Пул задаёт время жизни выделенных объектов, baton/cntxt передаёт пользовательское состояние обработчикам. |
 | `timeout`, `flags` | Имя и тип хранилища, режим открытия и права доступа. Для memcache timeout/ttl задают срок хранения или время жизни соединений по конкретному вызову. |
 
-- [`db\apr_dbm_delete`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4586) — Удалить запись dbm по ключу.
-- [`db\apr_memcache_delete`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L5246) — Удалить ключ с сервера.
-- [`db\apr_memcache_set`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L5452) — Записать значение по ключу на сервере.
-- [`db\apr_sdbm_delete`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6239) — Удалить запись sdbm по ключу.
+- [`db\dbm_delete`](../../docs/core_catalog/bindings/db.lm2#L38160) — Удалить запись dbm по ключу.
+- [`db\memcache_delete`](../../docs/core_catalog/bindings/db.lm2#L38177) — Удалить ключ с сервера.
+- [`db\memcache_set`](../../docs/core_catalog/bindings/db.lm2#L38191) — Записать значение по ключу на сервере.
+- [`db\sdbm_delete`](../../docs/core_catalog/bindings/db.lm2#L38195) — Удалить запись sdbm по ключу.
 
 <a id="purpose-storage"></a>
 ## Открытие и параметры хранилища
@@ -85,31 +85,31 @@ DBM и SDBM ищут запись по ключу и позволяют обхо
 | `name`, `mode`, `flags`, `type`, `perm`, `timeout`, `perms`, `ttl` | Имя и тип хранилища, режим открытия и права доступа. Для memcache timeout/ttl задают срок хранения или время жизни соединений по конкретному вызову. |
 | `n`, `host`, `port`, `min`, `smax`, `max`, `max_servers`, `stats` | Адрес сервера и пределы пула соединений; stats принимает статистику. Диагностика возвращается кодом и текстовым буфером заданной ёмкости. |
 
-- [`db\apr_dbm_close`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4574) — Закрыть файл dbm, ранее открытый через `apr_dbm_open`.
-- [`db\apr_dbm_exists`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4599) — Найти ключ в dbm.
-- [`db\apr_dbm_freedatum`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4639) — Освободить всю память, связанную с `apr_datum_t`.
-- [`db\apr_dbm_open`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4711) — Открыть файл dbm по имени.
-- [`db\apr_dbm_open_ex`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4727) — Открыть файл dbm по имени и типу DBM.
-- [`db\apr_dbm_store`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L4744) — Сохранить значение записи dbm по ключу.
-- [`db\apr_memcache_add`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L5172) — Добавить значение по ключу на сервере.
-- [`db\apr_memcache_add_server`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L5203) — Добавить сервер в объект клиента.
-- [`db\apr_memcache_create`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L5216) — Создать объект клиента memcached.
-- [`db\apr_memcache_decr`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L5231)
-- [`db\apr_memcache_disable_server`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L5260)
-- [`db\apr_memcache_enable_server`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L5273) — Снова разрешить использование сервера.
-- [`db\apr_memcache_hash`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L5344) — Вычислить хеш CRC32 для распределения ключей между серверами.
-- [`db\apr_memcache_hash_crc32`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L5358)
-- [`db\apr_memcache_hash_default`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L5372) — Вычислить хеш, совместимый со стандартным клиентом Perl.
-- [`db\apr_memcache_incr`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L5386)
-- [`db\apr_memcache_replace`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L5416) — Заменить значение по ключу на сервере.
-- [`db\apr_memcache_server_create`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L5433) — Создать объект сервера.
-- [`db\apr_memcache_stats`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L5469) — Запросить статистику сервера.
-- [`db\apr_memcache_version`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L5483) — Запросить версию сервера.
-- [`db\apr_sdbm_close`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6227) — Закрыть файл sdbm, ранее открытый через `apr_sdbm_open`.
-- [`db\apr_sdbm_lock`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6279) — Заблокировать базу sdbm для согласованного выполнения нескольких операций.
-- [`db\apr_sdbm_open`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6305) — Открыть базу sdbm по имени файла.
-- [`db\apr_sdbm_rdonly`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6321)
-- [`db\apr_sdbm_store`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6333) — Сохранить значение записи sdbm по ключу.
-- [`db\apr_sdbm_unlock`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6348) — Снять блокировку sdbm, установленную через `apr_sdbm_lock`.
+- [`db\dbm_close`](../../docs/core_catalog/bindings/db.lm2#L38159) — Закрыть файл dbm, ранее открытый через `apr_dbm_open`.
+- [`db\dbm_exists`](../../docs/core_catalog/bindings/db.lm2#L38161) — Найти ключ в dbm.
+- [`db\dbm_freedatum`](../../docs/core_catalog/bindings/db.lm2#L38164) — Освободить всю память, связанную с `apr_datum_t`.
+- [`db\dbm_open`](../../docs/core_catalog/bindings/db.lm2#L38169) — Открыть файл dbm по имени.
+- [`db\dbm_open_ex`](../../docs/core_catalog/bindings/db.lm2#L38170) — Открыть файл dbm по имени и типу DBM.
+- [`db\dbm_store`](../../docs/core_catalog/bindings/db.lm2#L38171) — Сохранить значение записи dbm по ключу.
+- [`db\memcache_add`](../../docs/core_catalog/bindings/db.lm2#L38172) — Добавить значение по ключу на сервере.
+- [`db\memcache_add_server`](../../docs/core_catalog/bindings/db.lm2#L38174) — Добавить сервер в объект клиента.
+- [`db\memcache_create`](../../docs/core_catalog/bindings/db.lm2#L38175) — Создать объект клиента memcached.
+- [`db\memcache_decr`](../../docs/core_catalog/bindings/db.lm2#L38176)
+- [`db\memcache_disable_server`](../../docs/core_catalog/bindings/db.lm2#L38178)
+- [`db\memcache_enable_server`](../../docs/core_catalog/bindings/db.lm2#L38179) — Снова разрешить использование сервера.
+- [`db\memcache_hash`](../../docs/core_catalog/bindings/db.lm2#L38184) — Вычислить хеш CRC32 для распределения ключей между серверами.
+- [`db\memcache_hash_crc32`](../../docs/core_catalog/bindings/db.lm2#L38185)
+- [`db\memcache_hash_default`](../../docs/core_catalog/bindings/db.lm2#L38186) — Вычислить хеш, совместимый со стандартным клиентом Perl.
+- [`db\memcache_incr`](../../docs/core_catalog/bindings/db.lm2#L38187)
+- [`db\memcache_replace`](../../docs/core_catalog/bindings/db.lm2#L38189) — Заменить значение по ключу на сервере.
+- [`db\memcache_server_create`](../../docs/core_catalog/bindings/db.lm2#L38190) — Создать объект сервера.
+- [`db\memcache_stats`](../../docs/core_catalog/bindings/db.lm2#L38192) — Запросить статистику сервера.
+- [`db\memcache_version`](../../docs/core_catalog/bindings/db.lm2#L38193) — Запросить версию сервера.
+- [`db\sdbm_close`](../../docs/core_catalog/bindings/db.lm2#L38194) — Закрыть файл sdbm, ранее открытый через `apr_sdbm_open`.
+- [`db\sdbm_lock`](../../docs/core_catalog/bindings/db.lm2#L38198) — Заблокировать базу sdbm для согласованного выполнения нескольких операций.
+- [`db\sdbm_open`](../../docs/core_catalog/bindings/db.lm2#L38200) — Открыть базу sdbm по имени файла.
+- [`db\sdbm_rdonly`](../../docs/core_catalog/bindings/db.lm2#L38201)
+- [`db\sdbm_store`](../../docs/core_catalog/bindings/db.lm2#L38202) — Сохранить значение записи sdbm по ключу.
+- [`db\sdbm_unlock`](../../docs/core_catalog/bindings/db.lm2#L38203) — Снять блокировку sdbm, установленную через `apr_sdbm_lock`.
 
 [Все группы операторов](../operators.ru.md)

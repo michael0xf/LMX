@@ -4,8 +4,8 @@ C99Help_databases_mongo_c_driver:
     int: formatVersion 1
     []char: language "en"
     []char: component "databases:mongo_c_driver"
-    []char: revision "2026-11-30"
-    []char: adapterFile "databases_mongo_c_driver.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "document.lm2"
     []char: catalogFile "../catalog/databases_mongo_c_driver.lmx"
     []char: plansFile "../adapter_plans/databases_mongo_c_driver.lmx"
     []char: signaturesFile "../signatures/components/databases_mongo_c_driver.lmx"
@@ -29,24 +29,25 @@ C99Help_databases_mongo_c_driver:
             []char: operation "Чтение старшей части версии библиотеки BSON."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: request "Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture."
         []char: bridge "BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer."
     ---
     Fixture:
         []char: entry "capi_198a741c0cd2d423"
+        []char: adapter "document\\bson\\bson_get_major_version"
+        []char: call "document\\bson\\mongo_c_driver\\prepared\\bson_get_major_version"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         []char: arguments "This selected C operation has no ordinary C arguments; the admitted request/context is still required."
     ---
     Examples:
         usage:
             @BridgeData\CallRequest: request
-            required: request
             return: @BridgeData\CallResult
             run:
                 throws: BridgeLowerError
                 @BridgeData\CallRequest: activeRequest request
-                return: C99Calls_databases_mongo_c_driver\capi_198a741c0cd2d423(request := activeRequest)
+                return: document\bson\mongo_c_driver\prepared\bson_get_major_version(request := activeRequest)
     ---
     Tests:
         []char: file "databases_mongo_c_driver.help.lmx"
@@ -57,7 +58,6 @@ C99Help_databases_mongo_c_driver:
         []char: oracle "Read the major version of the pinned BSON library."
         behavior:
             @BridgeData\CallRequest: request
-            required: request
             return: int
             check:
                 throws: BridgeLowerError

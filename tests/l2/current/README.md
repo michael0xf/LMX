@@ -8,10 +8,12 @@ The 21 pending sources revised in this review have new content-bound revision ID
 
 `assemble_migration.py` combines the three reviewed group maps. `check_migration.py` checks source/hash selection, explicit retirements and NOT_RUN metadata only. Historical TSVs and removed-source hashes are not a current runner selection.
 
-`data_frames/` retains the 12 canonical DATA-reuse examples and 16 pending observations. `../dynamic_binding/` retains the ten canonical binding sources and 18 pending observations. DATA remains the selected CODE's actual parent; normal argument admission overlays retained DATA at any nesting depth, and own CODE locals remain separate. No implicit dispatch to a child named code or run is introduced.
+`data_frames/` retains the 12 canonical DATA-reuse examples and 16 pending observations. `../dynamic_binding/` retains the twelve canonical binding sources and 22 pending observations. DATA remains the selected CODE's actual parent; normal argument admission overlays retained DATA at any nesting depth, and own CODE locals remain separate. No implicit dispatch to a child named code or run is introduced.
 
 The separate [`catch_groups` cohort](../../catch_groups/README.md) adds nine pending language observations for common catch DATA and several named CODE handlers. It distinguishes ordinary direct/reference calls from failure delivery and preserves separate CODE locals. Those sources are not silently added to this 67-case migration map or to a production runner.
 
 [`array_pointer_revision`](../../array_pointer_revision/README.md) adds nine new sources and ten pending observations for storage copying, pointer assignment/admission, lmx-link target addressing and the different sharing contracts of `copy`/`merge`. Numeric-address admission has explicit environment prerequisites; no arbitrary process address is dereferenced during static review.
 
 All changed parser, compiler and runtime cases remain **NOT_RUN**. `DATA_FRAGMENT` requires ordinary graph loading and the written explicit CODE call; `R0_CODE` executes the actual root. Missing arguments, unrelated parser errors, crashes and timeouts cannot stand in for a specified refusal.
+
+[`tests/required_actual`](../../required_actual/README.md) adds 16 pending L2 observations for explicit actuals on every call. Defaults, caller visibility, retained DATA and prior recursive invocations do not satisfy required. Ordinary lexical DATA binding without required remains separately covered.

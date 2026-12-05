@@ -1,6 +1,6 @@
 ---
     Observed:
-        int: seen 9
+        int: seen 0
     end: Observed
 ---
 fn: f ((required (int b 9))) int

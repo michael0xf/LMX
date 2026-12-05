@@ -4,7 +4,7 @@
 
 ## Что изменено
 
-Восстановлены краткие сопоставимые клиенты и реализации. Обобщённые или асинхронные варианты с другим договором сохранены отдельно. В повторяющемся коде используются обычные функции и copy; динамическое связывание не заменяется лексическими обходами.
+Восстановлены краткие сопоставимые клиенты и реализации. Обобщённые или асинхронные варианты с другим договором сохранены отдельно. В повторяющемся коде используются обычные функции и copy; повторная подача того же места DATA опускается там, где действует обычное лексическое связывание; для другого caller namespace сохраняется принимающий dynamic.
 
 Функциональные клиенты имеют обе полные LMX-формы. В исходной восстановленной редакции GoF были изменены два LMX-листинга: Visitor использует общее тело обработчика, Abstract Factory копирует общий набор методов. Эти изменения уже присутствовали в свежем загруженном архиве. В функциональных клиентах 085 Haskell и Scala симметрично удалены неиспользуемая переменная и одноразовое промежуточное имя; их договор и результат сохранены. В 084 Haskell использует собственный ResourceFailure и типизированный catch.
 
@@ -96,8 +96,8 @@
 | `parse(text; base=10) / parse(source; profile; arguments=())` | Strict whole-input signed bigint parse in radix 2..36; optional sign, ASCII digits case-insensitive, no whitespace/prefix/trailing text. | [coreStandardText.lmx](LMX_Fn_Receivers/src/coreStandardText.lmx) |
 | `removePrefix(text; affix; same=0)` | Remove one exact leading affix when present; fresh slice either way. | [coreStandardText.lmx](LMX_Fn_Receivers/src/coreStandardText.lmx) |
 | `removeSuffix(text; affix; same=0)` | The same affix-removal algorithm at the end. | [coreStandardText.lmx](LMX_Fn_Receivers/src/coreStandardText.lmx) |
-| `sum(items; initial=(0 record))` | Left fold over numeric fields using binary `+` at each step; empty input returns the initial value record. | [coreStandardNumeric.lmx](LMX_Fn_Receivers/src/coreStandardNumeric.lmx) |
-| `product(items; initial=(1 record))` | Left fold over numeric fields using binary `*` at each step; empty input returns the initial value record. | [coreStandardNumeric.lmx](LMX_Fn_Receivers/src/coreStandardNumeric.lmx) |
+| `sum(items; initial=(0 record))` | Common (+ initial copy(items)) Expression over actual ready numeric fields; empty input returns the initial value record. | [coreStandardNumeric.lmx](LMX_Fn_Receivers/src/coreStandardNumeric.lmx) |
+| `product(items; initial=(1 record))` | Common (* initial copy(items)) Expression over actual ready numeric fields; empty input returns the initial value record. | [coreStandardNumeric.lmx](LMX_Fn_Receivers/src/coreStandardNumeric.lmx) |
 | `minimum(items)` | First least ordered numeric value as its original typed record; empty input raises SequenceSize. | [coreStandardNumeric.lmx](LMX_Fn_Receivers/src/coreStandardNumeric.lmx) |
 | `maximum(items)` | First greatest ordered numeric value as its original typed record; empty input raises SequenceSize. | [coreStandardNumeric.lmx](LMX_Fn_Receivers/src/coreStandardNumeric.lmx) |
 | `argMin(items)` | Zero-based first index of the least ordered numeric value, using the same extremum loop. | [coreStandardNumeric.lmx](LMX_Fn_Receivers/src/coreStandardNumeric.lmx) |

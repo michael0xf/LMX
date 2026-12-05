@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-02",
+  "revision": "2026-12-05",
   "parser_execution": "NOT_RUN",
   "production_execution": "NOT_RUN",
   "computed_type_contract": "dynamic:x is a complete declaration; a formal in actual DATA/parent, own local in CODE; no separate non-dynamic computed-type declaration",
@@ -107,10 +107,10 @@
       "entrypoint": "RunUnmarkedMissing\\run()",
       "inputs": [],
       "expected": {
-        "diagnostic": "ordinary reached required refuses uninit:int"
+        "diagnostic": "uninit:int is not admitted as int"
       },
       "negative": true,
-      "note": "Отрицательный случай: x остаётся uninit:int и reached CODE required отказывает. Caller x=21 не спасает обычный вход. Конкретное имя диагностики не выдумывается; это требование к поведению нового договора."
+      "note": "Обычный пустой вход не получает одноимённый caller local. Возврат требует int, поэтому отдельный тип uninit:int отвергается обычным допуском; required не используется."
     },
     {
       "id": "dynamic_binding__007_source_write_permission_01",
@@ -146,7 +146,7 @@
         "value": 77
       },
       "negative": false,
-      "note": "Обычное int:value без инициализатора получает 7 только в кадре. Reader с принимающим dynamic получает 7 без actual, затем явная передача даёт 7. Исходные записи обоих value остаются uninit; required достигается внутри CODE читателя."
+      "note": "Обычное int:value без инициализатора получает 7 только в кадре. Reader с принимающим dynamic получает 7 без actual, затем явная передача даёт 7. Исходные записи обоих value остаются uninit; ordinary type admission достигается внутри CODE читателя."
     },
     {
       "id": "dynamic_binding__008_frame_value_binding_02",

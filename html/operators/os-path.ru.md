@@ -12,10 +12,10 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) | Память, строки, контейнеры, файлы и системные службы. |
-| whereami | [Справка](../../docs/core_catalog/bindings/extras_whereami.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/extras_whereami.lm3) | Определение пути текущего исполняемого файла или модуля средствами выбранной платформы. |
-| tinydir | [Справка](../../docs/core_catalog/bindings/systems_tinydir.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/systems_tinydir.lm3) | Перечисление файлов и каталогов и чтение их свойств. |
-| cwalk | [Справка](../../docs/core_catalog/bindings/text_paths_cwalk.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/text_paths_cwalk.lm3) | Обработка корней, разделителей и сегментов . и .. независимо от файловой системы и без открытия файлов. |
+| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L7912) | Память, строки, контейнеры, файлы и системные службы. |
+| whereami | [Справка](../../docs/core_catalog/bindings/extras_whereami.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L8192) | Определение пути текущего исполняемого файла или модуля средствами выбранной платформы. |
+| tinydir | [Справка](../../docs/core_catalog/bindings/systems_tinydir.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L8022) | Перечисление файлов и каталогов и чтение их свойств. |
+| cwalk | [Справка](../../docs/core_catalog/bindings/text_paths_cwalk.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L7367) | Обработка корней, разделителей и сегментов . и .. независимо от файловой системы и без открытия файлов. |
 
 ## Содержание
 
@@ -36,22 +36,22 @@
 | `basename`, `extension`, `length` | basename и extension получают указатель внутрь path, length — длину найденной части в байтах. Расширение cwalk начинается с точки; используйте его выходы только при true. get_dirname и get_root возвращают через length длину начальной части пути. Найденная часть не обязательно заканчивается NUL на своей границе. |
 | `segment` | Структура обхода cwalk: get_first_segment/get_last_segment заполняют её по path, get_next_segment/get_previous_segment изменяют текущую позицию. get_segment_type читает выбранный сегмент; change_segment берёт из него исходный путь и заменяемую часть. |
 
-- [`os\path\cwk_path_change_basename`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L243) — Изменить имя файла в пути.
-- [`os\path\cwk_path_change_extension`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L258) — Изменить расширение файла в пути.
-- [`os\path\cwk_path_change_root`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L273) — Изменить корень пути.
-- [`os\path\cwk_path_change_segment`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L288) — Изменить содержимое сегмента.
-- [`os\path\cwk_path_get_basename`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L318) — Получить имя файла из пути.
-- [`os\path\cwk_path_get_dirname`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L332) — Получить путь к каталогу из пути к файлу.
-- [`os\path\cwk_path_get_extension`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L345) — Получить расширение файла из пути.
-- [`os\path\cwk_path_get_first_segment`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L359) — Получить первый сегмент пути.
-- [`os\path\cwk_path_get_last_segment`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L385) — Получить последний сегмент пути.
-- [`os\path\cwk_path_get_next_segment`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L398) — Перейти к следующему сегменту.
-- [`os\path\cwk_path_get_previous_segment`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L410) — Перейти к предыдущему сегменту.
-- [`os\path\cwk_path_get_root`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L437) — Определить корень пути.
-- [`os\path\cwk_path_get_segment_type`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L450) — Получить тип переданного сегмента пути.
-- [`os\path\cwk_path_has_extension`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L485) — Проверить наличие расширения в пути к файлу.
-- [`os\path\gb_path_extension`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4553)
-- [`os\path\gb_path_is_root`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4602)
+- [`os\path\cwk_path_change_basename`](../../docs/core_catalog/bindings/os.lm2#L8236) — Изменить имя файла в пути.
+- [`os\path\cwk_path_change_extension`](../../docs/core_catalog/bindings/os.lm2#L8237) — Изменить расширение файла в пути.
+- [`os\path\cwk_path_change_root`](../../docs/core_catalog/bindings/os.lm2#L8238) — Изменить корень пути.
+- [`os\path\cwk_path_change_segment`](../../docs/core_catalog/bindings/os.lm2#L8239) — Изменить содержимое сегмента.
+- [`os\path\cwk_path_get_basename`](../../docs/core_catalog/bindings/os.lm2#L8241) — Получить имя файла из пути.
+- [`os\path\cwk_path_get_dirname`](../../docs/core_catalog/bindings/os.lm2#L8242) — Получить путь к каталогу из пути к файлу.
+- [`os\path\cwk_path_get_extension`](../../docs/core_catalog/bindings/os.lm2#L8243) — Получить расширение файла из пути.
+- [`os\path\cwk_path_get_first_segment`](../../docs/core_catalog/bindings/os.lm2#L8244) — Получить первый сегмент пути.
+- [`os\path\cwk_path_get_last_segment`](../../docs/core_catalog/bindings/os.lm2#L8246) — Получить последний сегмент пути.
+- [`os\path\cwk_path_get_next_segment`](../../docs/core_catalog/bindings/os.lm2#L8247) — Перейти к следующему сегменту.
+- [`os\path\cwk_path_get_previous_segment`](../../docs/core_catalog/bindings/os.lm2#L8248) — Перейти к предыдущему сегменту.
+- [`os\path\cwk_path_get_root`](../../docs/core_catalog/bindings/os.lm2#L8250) — Определить корень пути.
+- [`os\path\cwk_path_get_segment_type`](../../docs/core_catalog/bindings/os.lm2#L8251) — Получить тип переданного сегмента пути.
+- [`os\path\cwk_path_has_extension`](../../docs/core_catalog/bindings/os.lm2#L8254) — Проверить наличие расширения в пути к файлу.
+- [`os\path\path_extension`](../../docs/core_catalog/bindings/os.lm2#L8263)
+- [`os\path\path_is_root`](../../docs/core_catalog/bindings/os.lm2#L8267)
 
 <a id="purpose-compose"></a>
 ## Соединение и нормализация
@@ -64,15 +64,15 @@
 | `path_a`, `path_b`, `paths` | join соединяет две строки path_a и path_b; join_multiple получает массив строк paths, заканчивающийся указателем NULL. Все строки путей имеют завершающий NUL. |
 | `buffer`, `buffer_size` | Выходной буфер и его ёмкость в байтах с местом для NUL. Возвращаемое значение — длина полного результата без NUL; сравнивайте её с buffer_size, чтобы обнаружить усечение. Для размещения всего результата нужно на один байт больше возвращённой длины. |
 
-- [`os\path\cwk_path_get_absolute`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L303) — Построить абсолютный путь от указанного базового пути.
-- [`os\path\cwk_path_get_relative`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L422) — Построить относительный путь от указанного базового пути.
-- [`os\path\cwk_path_is_absolute`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L497) — Проверить, является ли путь абсолютным.
-- [`os\path\cwk_path_is_relative`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L509) — Проверить, является ли путь относительным.
-- [`os\path\cwk_path_join`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L533) — Соединить два пути.
-- [`os\path\cwk_path_join_multiple`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L548) — Соединить несколько путей.
-- [`os\path\cwk_path_normalize`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L562)
-- [`os\path\gb_path_is_absolute`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4578)
-- [`os\path\gb_path_is_relative`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4590)
+- [`os\path\cwk_path_get_absolute`](../../docs/core_catalog/bindings/os.lm2#L8240) — Построить абсолютный путь от указанного базового пути.
+- [`os\path\cwk_path_get_relative`](../../docs/core_catalog/bindings/os.lm2#L8249) — Построить относительный путь от указанного базового пути.
+- [`os\path\cwk_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L8255) — Проверить, является ли путь абсолютным.
+- [`os\path\cwk_path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L8256) — Проверить, является ли путь относительным.
+- [`os\path\cwk_path_join`](../../docs/core_catalog/bindings/os.lm2#L8258) — Соединить два пути.
+- [`os\path\cwk_path_join_multiple`](../../docs/core_catalog/bindings/os.lm2#L8259) — Соединить несколько путей.
+- [`os\path\cwk_path_normalize`](../../docs/core_catalog/bindings/os.lm2#L8260)
+- [`os\path\path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L8265)
+- [`os\path\path_is_relative`](../../docs/core_catalog/bindings/os.lm2#L8266)
 
 <a id="example-capi_1470bbef0221734d"></a>
 ### Пример: `os\path\cwk_path_normalize`
@@ -83,12 +83,11 @@
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_text_paths_cwalk\capi_1470bbef0221734d(request := activeRequest)
+            return: os\path\cwalk\prepared\cwk_path_normalize(request := activeRequest)
 ```
 
 Подготовленный request содержит следующие нативные аргументы:
@@ -107,7 +106,7 @@ Examples:
 
 В проверке примера ожидается: `4`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/text_paths_cwalk.help.lmx#L62) · [Тест на LMX](../../docs/core_catalog/bindings/text_paths_cwalk.help.lmx#L84)
+[Пример на LMX](../../docs/core_catalog/bindings/text_paths_cwalk.help.lmx#L64) · [Тест на LMX](../../docs/core_catalog/bindings/text_paths_cwalk.help.lmx#L85)
 
 
 <a id="purpose-comparison"></a>
@@ -126,23 +125,23 @@ Examples:
 | `out`, `capacity` | Буфер whereami и его ёмкость в байтах. Первый вызов с out = NULL и capacity = 0 получает длину пути; выделите длина + 1 байт, повторите вызов и самостоятельно запишите NUL после пути. whereami не добавляет NUL. Возвращается длина без NUL либо -1 при ошибке. |
 | `dirname_length` | Необязательный выходной указатель whereami для длины каталога в полученном пути. Заполняется только при достаточной capacity; NULL означает, что эта длина не нужна. |
 
-- [`os\path\cwk_path_get_intersection`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L372) — Найти общие части двух путей.
-- [`os\path\cwk_path_get_style`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L462) — Получить настройку стиля путей.
-- [`os\path\cwk_path_guess_style`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L473) — Определить стиль пути по его записи.
-- [`os\path\cwk_path_is_separator`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L521) — Проверить, указывает ли переданный указатель на разделитель.
-- [`os\path\cwk_path_set_style`](../../docs/core_catalog/bindings/text_paths_cwalk.lm3#L576) — Задать стиль путей.
-- [`os\path\gb_path_base_name`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4541)
-- [`os\path\gb_path_get_full_name`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4565)
-- [`os\path\tinydir_close`](../../docs/core_catalog/bindings/systems_tinydir.lm3#L81)
-- [`os\path\tinydir_file_open`](../../docs/core_catalog/bindings/systems_tinydir.lm3#L93)
-- [`os\path\tinydir_next`](../../docs/core_catalog/bindings/systems_tinydir.lm3#L106)
-- [`os\path\tinydir_open`](../../docs/core_catalog/bindings/systems_tinydir.lm3#L118)
-- [`os\path\tinydir_open_sorted`](../../docs/core_catalog/bindings/systems_tinydir.lm3#L131)
-- [`os\path\tinydir_open_subdir_n`](../../docs/core_catalog/bindings/systems_tinydir.lm3#L144)
-- [`os\path\tinydir_readfile`](../../docs/core_catalog/bindings/systems_tinydir.lm3#L157)
-- [`os\path\tinydir_readfile_n`](../../docs/core_catalog/bindings/systems_tinydir.lm3#L170)
-- [`os\path\wai_getExecutablePath`](../../docs/core_catalog/bindings/extras_whereami.lm3#L27)
-- [`os\path\wai_getModulePath`](../../docs/core_catalog/bindings/extras_whereami.lm3#L41)
+- [`os\path\cwk_path_get_intersection`](../../docs/core_catalog/bindings/os.lm2#L8245) — Найти общие части двух путей.
+- [`os\path\cwk_path_get_style`](../../docs/core_catalog/bindings/os.lm2#L8252) — Получить настройку стиля путей.
+- [`os\path\cwk_path_guess_style`](../../docs/core_catalog/bindings/os.lm2#L8253) — Определить стиль пути по его записи.
+- [`os\path\cwk_path_is_separator`](../../docs/core_catalog/bindings/os.lm2#L8257) — Проверить, указывает ли переданный указатель на разделитель.
+- [`os\path\cwk_path_set_style`](../../docs/core_catalog/bindings/os.lm2#L8261) — Задать стиль путей.
+- [`os\path\path_base_name`](../../docs/core_catalog/bindings/os.lm2#L8262)
+- [`os\path\path_get_full_name`](../../docs/core_catalog/bindings/os.lm2#L8264)
+- [`os\path\tinydir_close`](../../docs/core_catalog/bindings/os.lm2#L8268)
+- [`os\path\tinydir_file_open`](../../docs/core_catalog/bindings/os.lm2#L8269)
+- [`os\path\tinydir_next`](../../docs/core_catalog/bindings/os.lm2#L8270)
+- [`os\path\tinydir_open`](../../docs/core_catalog/bindings/os.lm2#L8271)
+- [`os\path\tinydir_open_sorted`](../../docs/core_catalog/bindings/os.lm2#L8272)
+- [`os\path\tinydir_open_subdir_n`](../../docs/core_catalog/bindings/os.lm2#L8273)
+- [`os\path\tinydir_readfile`](../../docs/core_catalog/bindings/os.lm2#L8274)
+- [`os\path\tinydir_readfile_n`](../../docs/core_catalog/bindings/os.lm2#L8275)
+- [`os\path\wai_getExecutablePath`](../../docs/core_catalog/bindings/os.lm2#L8276)
+- [`os\path\wai_getModulePath`](../../docs/core_catalog/bindings/os.lm2#L8277)
 
 <a id="example-capi_5f8b741ff264264e"></a>
 ### Пример: `os\path\wai_getExecutablePath`
@@ -153,12 +152,11 @@ Examples:
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_extras_whereami\capi_5f8b741ff264264e(request := activeRequest)
+            return: os\path\whereami\prepared\wai_getExecutablePath(request := activeRequest)
 ```
 
 Подготовленный request содержит следующие нативные аргументы:
@@ -176,7 +174,7 @@ Examples:
 
 В проверке примера ожидается: `expectedPathLength`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/extras_whereami.help.lmx#L52) · [Тест на LMX](../../docs/core_catalog/bindings/extras_whereami.help.lmx#L70)
+[Пример на LMX](../../docs/core_catalog/bindings/extras_whereami.help.lmx#L54) · [Тест на LMX](../../docs/core_catalog/bindings/extras_whereami.help.lmx#L71)
 
 
 <a id="example-capi_a1cfc64ca51a6dae"></a>
@@ -188,12 +186,11 @@ Examples:
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_systems_tinydir\capi_a1cfc64ca51a6dae(request := activeRequest)
+            return: os\path\tinydir\prepared\tinydir_open(request := activeRequest)
 ```
 
 Подготовленный request содержит следующие нативные аргументы:
@@ -209,7 +206,7 @@ Examples:
 
 В проверке примера ожидается: `-1`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/systems_tinydir.help.lmx#L48) · [Тест на LMX](../../docs/core_catalog/bindings/systems_tinydir.help.lmx#L65)
+[Пример на LMX](../../docs/core_catalog/bindings/systems_tinydir.help.lmx#L50) · [Тест на LMX](../../docs/core_catalog/bindings/systems_tinydir.help.lmx#L66)
 
 
 [Все группы операторов](../operators.ru.md)

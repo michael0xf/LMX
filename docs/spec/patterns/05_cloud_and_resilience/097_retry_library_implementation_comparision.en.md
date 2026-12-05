@@ -23,7 +23,6 @@ FxRetryValue:
     int: limit
     @: delay 0
     @: arguments ()
-    required: operation retryOn limit
     return: @
     retry:
         throws: copy(@FxThrows\call) FxArity FxPredicate FxRecordArity ReceiverIndex
@@ -129,7 +128,7 @@ Complete custom implementations of one API are compared, rather than an imported
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 747 | 37 |
+| LMX | 717 | 36 |
 | Go | 276 | 14 |
 | C# | 420 | 20 |
 

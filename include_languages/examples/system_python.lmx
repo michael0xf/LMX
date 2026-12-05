@@ -3,7 +3,6 @@
 PythonSystemExample:
     @PythonGateContext: context
     @: selected
-    required: context selected
     return: i64
     run:
         throws: copy(PythonBridgeThrows)

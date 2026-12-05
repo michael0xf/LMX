@@ -1,16 +1,16 @@
 # Сигнатуры `::` и адаптеры всей коллекции third_party
 
-Редакция 30 ноября 2026. Источник — текущие 181 компонент
+Редакция 5 декабря 2026. Источник — текущие 181 компонент
 `third_party/lmx_c99_compact` и их 54 970 записей в `docs/core_catalog/catalog`.
 Конкретные объявления LMX находятся в [components](components), тела адаптеров
 callbacks — в [signature_adapters](../signature_adapters). Числа и хеши
-полного прохода публикуются в [отчёте генерации](../validation/signatures_20261130.json).
+полного прохода публикуются в [отчёте генерации](../validation/signatures_20261205.json).
 
 ## Что описывает каждая группа
 
 | Группа внутри `C99Signatures_<component>` | Источник договора | Применение |
 |---|---|---|
-| `Facades` | Настоящий DATA существующего `invoke` | Типизированная ссылка на уже написанный LMX-адаптер |
+| `Facades` | Общий DATA группы методов в package `.lm2` | Типизированная ссылка на уже написанный LMX-адаптер |
 | `Native` | Типы LMX после предусмотренного преобразования аргументов и результата C-функции | Договор реализации или замены операции, включая отсутствующие реализации |
 | `Callbacks` | Восстановленный список аргументов и результат callback | Обычный синхронный LMX-метод, выбранный для обратного вызова |
 | `CallbackFrames` | Общий договор `CallbackFrame → CallResult` | Нормализованный адаптер для условного, вариативного или ещё не выбранного C-прототипа |
@@ -33,12 +33,12 @@ callbacks — в [signature_adapters](../signature_adapters). Числа и хе
 ```lmx
 C99Signatures_genann_genann:
     Facades:
-        genann_act_linear :: C99Typed_capi_44616543c9845426
+        genann_act_linear :: ml\genann\context_mixed_ref_BridgeAbi_Pointer_double\arg_ann_arg_a
 ```
 
-При явной передаче адреса того же шаблона справа пишут `@C99Typed_capi_44616543c9845426`. В этом DATA уже объявлены `context`, `arg_ann`, `arg_a` и
+При явной передаче адреса того же шаблона справа пишут `@ml\genann\context_mixed_ref_BridgeAbi_Pointer_double\arg_ann_arg_a`. В этом DATA уже объявлены `context`, `arg_ann`, `arg_a` и
 `return: @BridgeData\CallResult`. Список не повторяется в сигнатуре.
-У direct scalar-адаптера аналогичным источником служит `C99Direct_<id>`.
+У прямого скалярного адаптера сигнатура также ссылается на родительский DATA: например, `math\sdl\double\x`. Несколько тел с одинаковыми полными объявлениями входов и результата используют этот DATA совместно.
 Процедура без результата сохраняет отсутствие `return`.
 
 Для новых договоров функций и callbacks генератор создаёт общие минимальные
@@ -61,21 +61,20 @@ DATA-шаблоны. Их ключ включает **порядок, публи
 `double(const struct genann *, double)`. В LMX его целевой метод принимает
 `@BridgeAbi\Pointer` и `double`, возвращая настоящий `double`.
 
-В [примере](examples/usage.lm3) написан метод `LinearActivation\apply`:
+В [примере](examples/usage.lm2) написан метод `LinearActivation\apply`:
 
 ```lmx
 LinearActivation:
     @BridgeAbi\Pointer: arg_ann
     double: arg_a
-    required: arg_ann arg_a
     return: double
     apply:
         return: arg_a
 ```
 
-Сгенерированный `C99CallbackAdapter_<id>\make` принимает ссылку на него с
+Сгенерированный `C99CallbackAdapters_genann_genann\Callbacks\genann_actfun\make` принимает ссылку на него с
 требованием `@C99Signatures_genann_genann\Callbacks\genann_actfun`.
-Тело делегирует общей [LMX-реализации построения записи](../bridge/signature_adapters.lmx).
+Тело делегирует общей [LMX-реализации построения записи](../bridge/signature_adapters.lm2).
 Она проверяет `satisfies`, создаёт новую запись, сохраняет ссылки на target,
 context и owner и переданную native-сигнатуру. Тела создания записи не
 дублируются во всех компонентах. Использования одного typedef повторно
@@ -110,7 +109,7 @@ CallbackFrameTarget :: CallbackFrameTargetData
 Общая реализация этого договора уже находится в
 `BridgeSignatureAdapters\FrameTarget`. Группа `CallbackFrames` даёт ей
 имена конкретных исходных интерфейсов. Соответствующие
-`C99CallbackFrameAdapter_<id>\make` создают запись с
+`C99CallbackAdapters_<component>\Frames\<name>\make` создают запись с
 `delivery := "ordinary_call_frame"`.
 
 При native-входе провайдер создаёт отдельный `CallbackFrame`: допущенная
@@ -186,8 +185,8 @@ integer-типы загружаются вместе с соответствую
 Для выбранного компонента нужны обычные models/ABI и bridge-зависимости,
 его `catalog`, `adapter_plans` и `bindings`, затем
 `signatures/components/<component>.lmx` и
-`signature_adapters/<component>.lm3`. Общий
-`bridge/signature_adapters.lmx` определяет модели и общие builders.
+`signature_adapters/<component>.lm2`. Общий
+`bridge/signature_adapters.lm2` определяет модели и общие builders.
 Подпись самой callback-фабрики записана после её DATA в том же файле;
 обратной зависимости файла сигнатур от тела фабрики нет. Сборка графа и
 разрешение ссылок следуют обычным правилам LMX.

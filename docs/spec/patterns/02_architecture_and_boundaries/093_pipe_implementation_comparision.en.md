@@ -20,7 +20,6 @@ This is a standalone implementation comparison. All displayed code is counted he
 FxPipe:
     @: value
     @: stages
-    required: value stages
     return: @
     pipe:
         throws: copy(@FxThrows\call) FxArity ReceiverIndex
@@ -89,7 +88,7 @@ In LMX, the shared executor constructs right, and the library explicitly perform
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 390 | 19 |
+| LMX | 370 | 18 |
 | Java | 215 | 8 |
 | Go | 111 | 5 |
 

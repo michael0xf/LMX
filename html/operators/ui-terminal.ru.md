@@ -12,8 +12,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libvterm | [Справка](../../docs/core_catalog/bindings/systems_libvterm.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/systems_libvterm.lm3) | Парсер виртуального терминала обрабатывает байтовые последовательности без реального окна терминала. |
-| Isocline | [Справка](../../docs/core_catalog/bindings/text_hash_extra_isocline.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3) | Интерактивное редактирование строк и компактные предикаты символов для дополнения и синтаксической классификации. |
+| libvterm | [Справка](../../docs/core_catalog/bindings/systems_libvterm.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L15359) | Парсер виртуального терминала обрабатывает байтовые последовательности без реального окна терминала. |
+| Isocline | [Справка](../../docs/core_catalog/bindings/text_hash_extra_isocline.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L13844) | Интерактивное редактирование строк и компактные предикаты символов для дополнения и синтаксической классификации. |
 
 ## Содержание
 
@@ -46,22 +46,22 @@
 | `completer`, `completer_arg`, `highlighter`, `highlighter_arg` | Обработчики дополнения и подсветки для одного readline_ex с соответствующими данными. |
 | `s`, `pos`, `is_token_char`, `tokens` | Входная строка и позиция токена в байтах. Is_token_char определяет допустимые символы, tokens — список проверяемых строк с завершающим NULL. |
 
-- [`ui\terminal\ic_add_completion`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L746)
-- [`ui\terminal\ic_add_completion_ex`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L759)
-- [`ui\terminal\ic_add_completion_prim`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L774)
-- [`ui\terminal\ic_add_completions`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L791)
-- [`ui\terminal\ic_complete_filename`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L933)
-- [`ui\terminal\ic_complete_qword`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L949)
-- [`ui\terminal\ic_complete_qword_ex`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L964)
-- [`ui\terminal\ic_complete_word`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L981)
-- [`ui\terminal\ic_completion_arg`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L996)
-- [`ui\terminal\ic_completion_input`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1008)
-- [`ui\terminal\ic_history_add`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1240)
-- [`ui\terminal\ic_history_clear`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L703)
-- [`ui\terminal\ic_history_remove_last`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L708)
-- [`ui\terminal\ic_match_any_token`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1305)
-- [`ui\terminal\ic_readline`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1398) — Прочитать пользовательский ввод с расширенными возможностями редактирования.
-- [`ui\terminal\ic_readline_ex`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1410)
+- [`ui\terminal\ic_add_completion`](../../docs/core_catalog/bindings/ui.lm2#L16862)
+- [`ui\terminal\ic_add_completion_ex`](../../docs/core_catalog/bindings/ui.lm2#L16863)
+- [`ui\terminal\ic_add_completion_prim`](../../docs/core_catalog/bindings/ui.lm2#L16864)
+- [`ui\terminal\ic_add_completions`](../../docs/core_catalog/bindings/ui.lm2#L16865)
+- [`ui\terminal\ic_complete_filename`](../../docs/core_catalog/bindings/ui.lm2#L16876)
+- [`ui\terminal\ic_complete_qword`](../../docs/core_catalog/bindings/ui.lm2#L16877)
+- [`ui\terminal\ic_complete_qword_ex`](../../docs/core_catalog/bindings/ui.lm2#L16878)
+- [`ui\terminal\ic_complete_word`](../../docs/core_catalog/bindings/ui.lm2#L16879)
+- [`ui\terminal\ic_completion_arg`](../../docs/core_catalog/bindings/ui.lm2#L16880)
+- [`ui\terminal\ic_completion_input`](../../docs/core_catalog/bindings/ui.lm2#L16881)
+- [`ui\terminal\ic_history_add`](../../docs/core_catalog/bindings/ui.lm2#L16900)
+- [`ui\terminal\ic_history_clear`](../../docs/core_catalog/bindings/ui.lm2#L16901)
+- [`ui\terminal\ic_history_remove_last`](../../docs/core_catalog/bindings/ui.lm2#L16902)
+- [`ui\terminal\ic_match_any_token`](../../docs/core_catalog/bindings/ui.lm2#L16907)
+- [`ui\terminal\ic_readline`](../../docs/core_catalog/bindings/ui.lm2#L16914) — Прочитать пользовательский ввод с расширенными возможностями редактирования.
+- [`ui\terminal\ic_readline_ex`](../../docs/core_catalog/bindings/ui.lm2#L16915)
 
 ### Настройки и обработчики
 
@@ -73,9 +73,9 @@
 | `fname`, `max_entries` | Файл истории и предел записей; fname = NULL отключает сохранение на диск, max_entries = -1 выбирает стандартный предел. |
 | `delay_ms` | Задержка перед показом подсказки в миллисекундах. |
 
-- [`ui\terminal\ic_enable_history_duplicates`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1117)
-- [`ui\terminal\ic_set_hint_delay`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1452)
-- [`ui\terminal\ic_set_history`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1464)
+- [`ui\terminal\ic_enable_history_duplicates`](../../docs/core_catalog/bindings/ui.lm2#L16890)
+- [`ui\terminal\ic_set_hint_delay`](../../docs/core_catalog/bindings/ui.lm2#L16918)
+- [`ui\terminal\ic_set_history`](../../docs/core_catalog/bindings/ui.lm2#L16919)
 
 <a id="purpose-styles"></a>
 ## Цвета и атрибуты
@@ -92,10 +92,10 @@
 | `screen`, `default_fg`, `default_bg`, `state` | Экран/состояние VTerm и входные цвета текста и фона по умолчанию. |
 | `index`, `col` | Индекс палитры и новое значение VTermColor для этой записи. |
 
-- [`ui\terminal\ic_enable_color`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1069)
-- [`ui\terminal\vterm_screen_set_default_colors`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1258) — Установить цвета по умолчанию как `vterm_state_set_default_colors()` и сбросить цвета в экранных буферах.
-- [`ui\terminal\vterm_state_set_default_colors`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1513)
-- [`ui\terminal\vterm_state_set_palette_color`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1527)
+- [`ui\terminal\ic_enable_color`](../../docs/core_catalog/bindings/ui.lm2#L16886)
+- [`ui\terminal\vterm_screen_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L16994) — Установить цвета по умолчанию как `vterm_state_set_default_colors()` и сбросить цвета в экранных буферах.
+- [`ui\terminal\vterm_state_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L17013)
+- [`ui\terminal\vterm_state_set_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L17014)
 
 ### Завершение и освобождение
 
@@ -103,7 +103,7 @@
 
 Без аргументов. Закрывает область стиля, открытую ic_style_open, и восстанавливает предшествующий стиль.
 
-- [`ui\terminal\ic_style_close`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L713)
+- [`ui\terminal\ic_style_close`](../../docs/core_catalog/bindings/ui.lm2#L16927)
 
 ### Операции над рабочим состоянием
 
@@ -116,15 +116,15 @@
 | `col`, `idx`, `red`, `green`, `blue` | Color_indexed/rgb записывает VTermColor в col из индекса idx либо входных RGB-компонентов 0…255. |
 | `screen`, `state` | Convert_color_to_rgb использует палитру этого screen/state и заменяет переданный col его RGB-значением. |
 
-- [`ui\terminal\ic_style_def`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1564) — Определить или переопределить стиль.
-- [`ui\terminal\ic_style_open`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1577)
-- [`ui\terminal\ic_term_color_ansi`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1601)
-- [`ui\terminal\ic_term_color_rgb`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1614)
-- [`ui\terminal\ic_term_style`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1651)
-- [`ui\terminal\vterm_color_indexed`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L662) — Создать `VTermColor` для цвета с заданным индексом палитры.
-- [`ui\terminal\vterm_color_rgb`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L688) — Создать `VTermColor` для заданных компонентов RGB.
-- [`ui\terminal\vterm_screen_convert_color_to_rgb`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1071) — Преобразовать цвет как `vterm_state_convert_color_to_rgb()`, передав `screen` вместо `state`.
-- [`ui\terminal\vterm_state_convert_color_to_rgb`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1330) — Привести цвет `col` к представлению RGB.
+- [`ui\terminal\ic_style_def`](../../docs/core_catalog/bindings/ui.lm2#L16928) — Определить или переопределить стиль.
+- [`ui\terminal\ic_style_open`](../../docs/core_catalog/bindings/ui.lm2#L16929)
+- [`ui\terminal\ic_term_color_ansi`](../../docs/core_catalog/bindings/ui.lm2#L16931)
+- [`ui\terminal\ic_term_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L16932)
+- [`ui\terminal\ic_term_style`](../../docs/core_catalog/bindings/ui.lm2#L16940)
+- [`ui\terminal\vterm_color_indexed`](../../docs/core_catalog/bindings/ui.lm2#L16949) — Создать `VTermColor` для цвета с заданным индексом палитры.
+- [`ui\terminal\vterm_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L16951) — Создать `VTermColor` для заданных компонентов RGB.
+- [`ui\terminal\vterm_screen_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L16980) — Преобразовать цвет как `vterm_state_convert_color_to_rgb()`, передав `screen` вместо `state`.
+- [`ui\terminal\vterm_state_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L16999) — Привести цвет `col` к представлению RGB.
 
 ### Чтение состояния и параметров
 
@@ -138,13 +138,13 @@
 
 Ic_term_get_color_bits без аргументов возвращает поддерживаемую терминалом глубину цвета.
 
-- [`ui\terminal\ic_term_get_color_bits`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L728)
-- [`ui\terminal\vterm_color_is_equal`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L675)
-- [`ui\terminal\vterm_get_attr_type`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L730)
-- [`ui\terminal\vterm_screen_get_attrs_extent`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1122)
-- [`ui\terminal\vterm_state_get_default_colors`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1392)
-- [`ui\terminal\vterm_state_get_palette_color`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1419)
-- [`ui\terminal\vterm_state_get_penattr`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1433)
+- [`ui\terminal\ic_term_get_color_bits`](../../docs/core_catalog/bindings/ui.lm2#L16935)
+- [`ui\terminal\vterm_color_is_equal`](../../docs/core_catalog/bindings/ui.lm2#L16950)
+- [`ui\terminal\vterm_get_attr_type`](../../docs/core_catalog/bindings/ui.lm2#L16954)
+- [`ui\terminal\vterm_screen_get_attrs_extent`](../../docs/core_catalog/bindings/ui.lm2#L16984)
+- [`ui\terminal\vterm_state_get_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L17004)
+- [`ui\terminal\vterm_state_get_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L17006)
+- [`ui\terminal\vterm_state_get_penattr`](../../docs/core_catalog/bindings/ui.lm2#L17007)
 
 <a id="purpose-text"></a>
 ## Текст и символы
@@ -162,19 +162,19 @@ Ic_term_get_color_bits без аргументов возвращает подд
 | `vt` | Терминал, у которого запрашивается режим UTF-8. |
 | `screen`, `chars`, `len`, `rect`, `str` | Из прямоугольника screen извлекаются кодовые точки в chars либо UTF-8 в str. Len — ёмкость в элементах uint32_t для chars и в байтах для str; результат сообщает требуемую длину. Завершающий NUL не добавляется. |
 
-- [`ui\terminal\ic_char_is_digit`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L816)
-- [`ui\terminal\ic_char_is_filename_letter`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L829)
-- [`ui\terminal\ic_char_is_hexdigit`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L842)
-- [`ui\terminal\ic_char_is_idletter`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L855)
-- [`ui\terminal\ic_char_is_letter`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L868)
-- [`ui\terminal\ic_char_is_nonseparator`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L881)
-- [`ui\terminal\ic_char_is_nonwhite`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L894)
-- [`ui\terminal\ic_char_is_separator`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L907)
-- [`ui\terminal\ic_char_is_white`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L920)
-- [`ui\terminal\ic_is_token`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1266)
-- [`ui\terminal\vterm_get_utf8`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L768)
-- [`ui\terminal\vterm_screen_get_chars`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1163)
-- [`ui\terminal\vterm_screen_get_text`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1178)
+- [`ui\terminal\ic_char_is_digit`](../../docs/core_catalog/bindings/ui.lm2#L16867)
+- [`ui\terminal\ic_char_is_filename_letter`](../../docs/core_catalog/bindings/ui.lm2#L16868)
+- [`ui\terminal\ic_char_is_hexdigit`](../../docs/core_catalog/bindings/ui.lm2#L16869)
+- [`ui\terminal\ic_char_is_idletter`](../../docs/core_catalog/bindings/ui.lm2#L16870)
+- [`ui\terminal\ic_char_is_letter`](../../docs/core_catalog/bindings/ui.lm2#L16871)
+- [`ui\terminal\ic_char_is_nonseparator`](../../docs/core_catalog/bindings/ui.lm2#L16872)
+- [`ui\terminal\ic_char_is_nonwhite`](../../docs/core_catalog/bindings/ui.lm2#L16873)
+- [`ui\terminal\ic_char_is_separator`](../../docs/core_catalog/bindings/ui.lm2#L16874)
+- [`ui\terminal\ic_char_is_white`](../../docs/core_catalog/bindings/ui.lm2#L16875)
+- [`ui\terminal\ic_is_token`](../../docs/core_catalog/bindings/ui.lm2#L16904)
+- [`ui\terminal\vterm_get_utf8`](../../docs/core_catalog/bindings/ui.lm2#L16957)
+- [`ui\terminal\vterm_screen_get_chars`](../../docs/core_catalog/bindings/ui.lm2#L16987)
+- [`ui\terminal\vterm_screen_get_text`](../../docs/core_catalog/bindings/ui.lm2#L16988)
 
 <a id="example-capi_431c8368cb0a34c1"></a>
 #### Пример: `ui\terminal\ic_char_is_digit`
@@ -185,12 +185,11 @@ Ic_term_get_color_bits без аргументов возвращает подд
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_text_hash_extra_isocline\capi_431c8368cb0a34c1(request := activeRequest)
+            return: ui\terminal\isocline\prepared\ic_char_is_digit(request := activeRequest)
 ```
 
 Подготовленный request содержит следующие нативные аргументы:
@@ -207,7 +206,7 @@ Examples:
 
 В проверке примера ожидается: `1`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/text_hash_extra_isocline.help.lmx#L49) · [Тест на LMX](../../docs/core_catalog/bindings/text_hash_extra_isocline.help.lmx#L66)
+[Пример на LMX](../../docs/core_catalog/bindings/text_hash_extra_isocline.help.lmx#L51) · [Тест на LMX](../../docs/core_catalog/bindings/text_hash_extra_isocline.help.lmx#L67)
 
 
 ### Операции над рабочим состоянием
@@ -220,10 +219,10 @@ Examples:
 | `is_token_char`, `token` | Match_token проверяет совпадение с token, учитывая границы, заданные is_token_char. |
 | `vt`, `c`, `mod` | Keyboard_unichar отправляет терминалу введённую кодовую точку c с маской модификаторов mod. |
 
-- [`ui\terminal\ic_match_token`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1320)
-- [`ui\terminal\ic_next_char`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1335)
-- [`ui\terminal\ic_prev_char`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1348)
-- [`ui\terminal\vterm_keyboard_unichar`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L832)
+- [`ui\terminal\ic_match_token`](../../docs/core_catalog/bindings/ui.lm2#L16908)
+- [`ui\terminal\ic_next_char`](../../docs/core_catalog/bindings/ui.lm2#L16909)
+- [`ui\terminal\ic_prev_char`](../../docs/core_catalog/bindings/ui.lm2#L16910)
+- [`ui\terminal\vterm_keyboard_unichar`](../../docs/core_catalog/bindings/ui.lm2#L16962)
 
 ### Настройки и обработчики
 
@@ -231,7 +230,7 @@ Examples:
 
 Vt выбирает терминал; is_utf8 включает или выключает UTF-8 при разборе входящего текста.
 
-- [`ui\terminal\vterm_set_utf8`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1317)
+- [`ui\terminal\vterm_set_utf8`](../../docs/core_catalog/bindings/ui.lm2#L16998)
 
 <a id="purpose-screen"></a>
 ## Экран и вывод
@@ -249,19 +248,19 @@ Vt выбирает терминал; is_utf8 включает или выклю
 | `dest`, `src`, `copycell`, `user` | Входные прямоугольники назначения и источника; copycell переносит отдельные ячейки, получая user. |
 | `screen` | Flush_damage передаёт накопленные изменения экрана зарегистрированному обработчику. |
 
-- [`ui\terminal\ic_print`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1361)
-- [`ui\terminal\ic_printf`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1373)
-- [`ui\terminal\ic_println`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1386)
-- [`ui\terminal\ic_term_flush`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L723)
-- [`ui\terminal\ic_term_vwritef`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1675)
-- [`ui\terminal\ic_term_write`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1688)
-- [`ui\terminal\ic_term_writef`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1700)
-- [`ui\terminal\ic_term_writeln`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1713)
-- [`ui\terminal\ic_vprintf`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1725)
-- [`ui\terminal\vterm_copy_cells`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L703)
-- [`ui\terminal\vterm_input_write`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L780)
-- [`ui\terminal\vterm_output_read`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L964)
-- [`ui\terminal\vterm_screen_flush_damage`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1110)
+- [`ui\terminal\ic_print`](../../docs/core_catalog/bindings/ui.lm2#L16911)
+- [`ui\terminal\ic_printf`](../../docs/core_catalog/bindings/ui.lm2#L16912)
+- [`ui\terminal\ic_println`](../../docs/core_catalog/bindings/ui.lm2#L16913)
+- [`ui\terminal\ic_term_flush`](../../docs/core_catalog/bindings/ui.lm2#L16934)
+- [`ui\terminal\ic_term_vwritef`](../../docs/core_catalog/bindings/ui.lm2#L16942)
+- [`ui\terminal\ic_term_write`](../../docs/core_catalog/bindings/ui.lm2#L16943)
+- [`ui\terminal\ic_term_writef`](../../docs/core_catalog/bindings/ui.lm2#L16944)
+- [`ui\terminal\ic_term_writeln`](../../docs/core_catalog/bindings/ui.lm2#L16945)
+- [`ui\terminal\ic_vprintf`](../../docs/core_catalog/bindings/ui.lm2#L16946)
+- [`ui\terminal\vterm_copy_cells`](../../docs/core_catalog/bindings/ui.lm2#L16952)
+- [`ui\terminal\vterm_input_write`](../../docs/core_catalog/bindings/ui.lm2#L16958)
+- [`ui\terminal\vterm_output_read`](../../docs/core_catalog/bindings/ui.lm2#L16972)
+- [`ui\terminal\vterm_screen_flush_damage`](../../docs/core_catalog/bindings/ui.lm2#L16983)
 
 <a id="example-capi_1c04d5e5b12cc7e6"></a>
 #### Пример: `ui\terminal\vterm_input_write`
@@ -272,12 +271,11 @@ Vt выбирает терминал; is_utf8 включает или выклю
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_systems_libvterm\capi_1c04d5e5b12cc7e6(request := activeRequest)
+            return: ui\terminal\libvterm\prepared\vterm_input_write(request := activeRequest)
 ```
 
 Подготовленный request содержит следующие нативные аргументы:
@@ -295,7 +293,7 @@ Examples:
 
 В проверке примера ожидается: `3`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/systems_libvterm.help.lmx#L58) · [Тест на LMX](../../docs/core_catalog/bindings/systems_libvterm.help.lmx#L85)
+[Пример на LMX](../../docs/core_catalog/bindings/systems_libvterm.help.lmx#L60) · [Тест на LMX](../../docs/core_catalog/bindings/systems_libvterm.help.lmx#L86)
 
 
 ### Чтение состояния и параметров
@@ -307,10 +305,10 @@ Examples:
 | `vt` | Терминал для запроса занятого места, свободного места или общей ёмкости выходного буфера в байтах. |
 | `screen`, `pos`, `cell` | Get_cell читает ячейку screen в позиции pos и записывает её описание в cell. |
 
-- [`ui\terminal\vterm_output_get_buffer_current`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L928)
-- [`ui\terminal\vterm_output_get_buffer_remaining`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L940)
-- [`ui\terminal\vterm_output_get_buffer_size`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L952)
-- [`ui\terminal\vterm_screen_get_cell`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1149)
+- [`ui\terminal\vterm_output_get_buffer_current`](../../docs/core_catalog/bindings/ui.lm2#L16969)
+- [`ui\terminal\vterm_output_get_buffer_remaining`](../../docs/core_catalog/bindings/ui.lm2#L16970)
+- [`ui\terminal\vterm_output_get_buffer_size`](../../docs/core_catalog/bindings/ui.lm2#L16971)
+- [`ui\terminal\vterm_screen_get_cell`](../../docs/core_catalog/bindings/ui.lm2#L16986)
 
 ### Настройки и обработчики
 
@@ -321,7 +319,7 @@ Examples:
 | `vt` | Терминал, выходные байты которого получает обработчик. |
 | `func`, `user` | Callback получает выходной буфер, его длину и user вместо накопления этих байтов для output_read. |
 
-- [`ui\terminal\vterm_output_set_callback`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L978)
+- [`ui\terminal\vterm_output_set_callback`](../../docs/core_catalog/bindings/ui.lm2#L16973)
 
 <a id="purpose-input"></a>
 ## Ввод и события
@@ -335,11 +333,11 @@ Examples:
 | `button`, `pressed` | Номер кнопки мыши и её новое состояние: true — нажата, false — отпущена. |
 | `row`, `col` | Входная позиция мыши в строках и столбцах терминальных ячеек. |
 
-- [`ui\terminal\vterm_keyboard_end_paste`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L794)
-- [`ui\terminal\vterm_keyboard_key`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L806)
-- [`ui\terminal\vterm_keyboard_start_paste`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L820)
-- [`ui\terminal\vterm_mouse_button`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L846)
-- [`ui\terminal\vterm_mouse_move`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L861)
+- [`ui\terminal\vterm_keyboard_end_paste`](../../docs/core_catalog/bindings/ui.lm2#L16959)
+- [`ui\terminal\vterm_keyboard_key`](../../docs/core_catalog/bindings/ui.lm2#L16960)
+- [`ui\terminal\vterm_keyboard_start_paste`](../../docs/core_catalog/bindings/ui.lm2#L16961)
+- [`ui\terminal\vterm_mouse_button`](../../docs/core_catalog/bindings/ui.lm2#L16963)
+- [`ui\terminal\vterm_mouse_move`](../../docs/core_catalog/bindings/ui.lm2#L16964)
 
 <a id="purpose-cursor"></a>
 ## Курсор и перемещение
@@ -352,9 +350,9 @@ Examples:
 | `downward`, `rightward`, `moverect`, `eraserect`, `user` | Scroll_rect перемещает содержимое rect на заданное число строк/столбцов. Moverect переносит сохранённую область, eraserect очищает освободившуюся; оба получают user. |
 | `state`, `cursorpos` | Get_cursorpos записывает текущую позицию курсора state в cursorpos. |
 
-- [`ui\terminal\vterm_rect_move`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1057)
-- [`ui\terminal\vterm_scroll_rect`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1286)
-- [`ui\terminal\vterm_state_get_cursorpos`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1379)
+- [`ui\terminal\vterm_rect_move`](../../docs/core_catalog/bindings/ui.lm2#L16979)
+- [`ui\terminal\vterm_scroll_rect`](../../docs/core_catalog/bindings/ui.lm2#L16996)
+- [`ui\terminal\vterm_state_get_cursorpos`](../../docs/core_catalog/bindings/ui.lm2#L17003)
 
 <a id="purpose-session"></a>
 ## Сеанс терминала и размеры
@@ -376,26 +374,26 @@ Examples:
 | `a`, `b`, `r`, `p` | Входные позиции для сравнения либо прямоугольник r и позиция p для проверки принадлежности. |
 | `state`, `mask`, `frag` | State получает уведомление о фокусе или отправляет выделение. Mask выбирает вид выделения, frag содержит байты и признаки первого/последнего фрагмента. |
 
-- [`ui\terminal\ic_async_stop`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L805)
-- [`ui\terminal\ic_highlight`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1211)
-- [`ui\terminal\ic_highlight_formatted`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1226)
-- [`ui\terminal\ic_istarts_with`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1280)
-- [`ui\terminal\ic_starts_with`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1527)
-- [`ui\terminal\ic_stop_completing`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1540)
-- [`ui\terminal\ic_strdup`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1552)
-- [`ui\terminal\ic_term_bold`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1589)
-- [`ui\terminal\ic_term_done`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L718)
-- [`ui\terminal\ic_term_italic`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1627)
-- [`ui\terminal\ic_term_reverse`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1639)
-- [`ui\terminal\ic_term_underline`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1663)
-- [`ui\terminal\vterm_build`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L650)
-- [`ui\terminal\vterm_obtain_screen`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L904)
-- [`ui\terminal\vterm_obtain_state`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L916)
-- [`ui\terminal\vterm_pos_cmp`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1031)
-- [`ui\terminal\vterm_rect_contains`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1044)
-- [`ui\terminal\vterm_state_focus_in`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1343)
-- [`ui\terminal\vterm_state_focus_out`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1355)
-- [`ui\terminal\vterm_state_send_selection`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1472)
+- [`ui\terminal\ic_async_stop`](../../docs/core_catalog/bindings/ui.lm2#L16866)
+- [`ui\terminal\ic_highlight`](../../docs/core_catalog/bindings/ui.lm2#L16898)
+- [`ui\terminal\ic_highlight_formatted`](../../docs/core_catalog/bindings/ui.lm2#L16899)
+- [`ui\terminal\ic_istarts_with`](../../docs/core_catalog/bindings/ui.lm2#L16905)
+- [`ui\terminal\ic_starts_with`](../../docs/core_catalog/bindings/ui.lm2#L16924)
+- [`ui\terminal\ic_stop_completing`](../../docs/core_catalog/bindings/ui.lm2#L16925)
+- [`ui\terminal\ic_strdup`](../../docs/core_catalog/bindings/ui.lm2#L16926)
+- [`ui\terminal\ic_term_bold`](../../docs/core_catalog/bindings/ui.lm2#L16930)
+- [`ui\terminal\ic_term_done`](../../docs/core_catalog/bindings/ui.lm2#L16933)
+- [`ui\terminal\ic_term_italic`](../../docs/core_catalog/bindings/ui.lm2#L16937)
+- [`ui\terminal\ic_term_reverse`](../../docs/core_catalog/bindings/ui.lm2#L16939)
+- [`ui\terminal\ic_term_underline`](../../docs/core_catalog/bindings/ui.lm2#L16941)
+- [`ui\terminal\vterm_build`](../../docs/core_catalog/bindings/ui.lm2#L16947)
+- [`ui\terminal\vterm_obtain_screen`](../../docs/core_catalog/bindings/ui.lm2#L16967)
+- [`ui\terminal\vterm_obtain_state`](../../docs/core_catalog/bindings/ui.lm2#L16968)
+- [`ui\terminal\vterm_pos_cmp`](../../docs/core_catalog/bindings/ui.lm2#L16977)
+- [`ui\terminal\vterm_rect_contains`](../../docs/core_catalog/bindings/ui.lm2#L16978)
+- [`ui\terminal\vterm_state_focus_in`](../../docs/core_catalog/bindings/ui.lm2#L17000)
+- [`ui\terminal\vterm_state_focus_out`](../../docs/core_catalog/bindings/ui.lm2#L17001)
+- [`ui\terminal\vterm_state_send_selection`](../../docs/core_catalog/bindings/ui.lm2#L17010)
 
 ### Настройки и обработчики
 
@@ -413,34 +411,34 @@ Examples:
 | `buffer`, `buflen` | Рабочий буфер передачи выделения и его ёмкость в байтах. |
 | `prop`, `val` | Set_termprop получает ID свойства и входное значение соответствующего типа. |
 
-- [`ui\terminal\ic_enable_auto_tab`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1021)
-- [`ui\terminal\ic_enable_beep`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1033)
-- [`ui\terminal\ic_enable_brace_insertion`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1045)
-- [`ui\terminal\ic_enable_brace_matching`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1057)
-- [`ui\terminal\ic_enable_completion_preview`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1081)
-- [`ui\terminal\ic_enable_highlight`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1093)
-- [`ui\terminal\ic_enable_hint`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1105)
-- [`ui\terminal\ic_enable_inline_help`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1129)
-- [`ui\terminal\ic_enable_multiline`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1141)
-- [`ui\terminal\ic_enable_multiline_indent`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1153)
-- [`ui\terminal\ic_set_default_completer`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1426) — Установить обработчик дополнения ввода по умолчанию.
-- [`ui\terminal\ic_set_default_highlighter`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1439)
-- [`ui\terminal\ic_set_insertion_braces`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1477)
-- [`ui\terminal\ic_set_matching_braces`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1489)
-- [`ui\terminal\ic_set_prompt_marker`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1501)
-- [`ui\terminal\ic_set_tty_esc_delay`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1514)
-- [`ui\terminal\vterm_parser_set_callbacks`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1004)
-- [`ui\terminal\vterm_parser_set_emit_nul`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1018)
-- [`ui\terminal\vterm_screen_enable_altscreen`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1084)
-- [`ui\terminal\vterm_screen_enable_reflow`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1097)
-- [`ui\terminal\vterm_screen_set_callbacks`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1231)
-- [`ui\terminal\vterm_screen_set_damage_merge`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1245)
-- [`ui\terminal\vterm_screen_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1272)
-- [`ui\terminal\vterm_state_set_bold_highbright`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1486)
-- [`ui\terminal\vterm_state_set_callbacks`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1499)
-- [`ui\terminal\vterm_state_set_selection_callbacks`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1541)
-- [`ui\terminal\vterm_state_set_termprop`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1557)
-- [`ui\terminal\vterm_state_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1571)
+- [`ui\terminal\ic_enable_auto_tab`](../../docs/core_catalog/bindings/ui.lm2#L16882)
+- [`ui\terminal\ic_enable_beep`](../../docs/core_catalog/bindings/ui.lm2#L16883)
+- [`ui\terminal\ic_enable_brace_insertion`](../../docs/core_catalog/bindings/ui.lm2#L16884)
+- [`ui\terminal\ic_enable_brace_matching`](../../docs/core_catalog/bindings/ui.lm2#L16885)
+- [`ui\terminal\ic_enable_completion_preview`](../../docs/core_catalog/bindings/ui.lm2#L16887)
+- [`ui\terminal\ic_enable_highlight`](../../docs/core_catalog/bindings/ui.lm2#L16888)
+- [`ui\terminal\ic_enable_hint`](../../docs/core_catalog/bindings/ui.lm2#L16889)
+- [`ui\terminal\ic_enable_inline_help`](../../docs/core_catalog/bindings/ui.lm2#L16891)
+- [`ui\terminal\ic_enable_multiline`](../../docs/core_catalog/bindings/ui.lm2#L16892)
+- [`ui\terminal\ic_enable_multiline_indent`](../../docs/core_catalog/bindings/ui.lm2#L16893)
+- [`ui\terminal\ic_set_default_completer`](../../docs/core_catalog/bindings/ui.lm2#L16916) — Установить обработчик дополнения ввода по умолчанию.
+- [`ui\terminal\ic_set_default_highlighter`](../../docs/core_catalog/bindings/ui.lm2#L16917)
+- [`ui\terminal\ic_set_insertion_braces`](../../docs/core_catalog/bindings/ui.lm2#L16920)
+- [`ui\terminal\ic_set_matching_braces`](../../docs/core_catalog/bindings/ui.lm2#L16921)
+- [`ui\terminal\ic_set_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L16922)
+- [`ui\terminal\ic_set_tty_esc_delay`](../../docs/core_catalog/bindings/ui.lm2#L16923)
+- [`ui\terminal\vterm_parser_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L16975)
+- [`ui\terminal\vterm_parser_set_emit_nul`](../../docs/core_catalog/bindings/ui.lm2#L16976)
+- [`ui\terminal\vterm_screen_enable_altscreen`](../../docs/core_catalog/bindings/ui.lm2#L16981)
+- [`ui\terminal\vterm_screen_enable_reflow`](../../docs/core_catalog/bindings/ui.lm2#L16982)
+- [`ui\terminal\vterm_screen_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L16992)
+- [`ui\terminal\vterm_screen_set_damage_merge`](../../docs/core_catalog/bindings/ui.lm2#L16993)
+- [`ui\terminal\vterm_screen_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L16995)
+- [`ui\terminal\vterm_state_set_bold_highbright`](../../docs/core_catalog/bindings/ui.lm2#L17011)
+- [`ui\terminal\vterm_state_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L17012)
+- [`ui\terminal\vterm_state_set_selection_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L17015)
+- [`ui\terminal\vterm_state_set_termprop`](../../docs/core_catalog/bindings/ui.lm2#L17016)
+- [`ui\terminal\vterm_state_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L17017)
 
 ### Завершение и освобождение
 
@@ -448,8 +446,8 @@ Examples:
 
 P — память, выделенная isocline, для ic_free. Vt — терминал VTerm для vterm_free.
 
-- [`ui\terminal\ic_free`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1165)
-- [`ui\terminal\vterm_free`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L718)
+- [`ui\terminal\ic_free`](../../docs/core_catalog/bindings/ui.lm2#L16894)
+- [`ui\terminal\vterm_free`](../../docs/core_catalog/bindings/ui.lm2#L16953)
 
 ### Чтение состояния и параметров
 
@@ -464,20 +462,20 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 | `rowsp`, `colsp`, `rows`, `cols` | Get_size записывает число строк/столбцов через rowsp/colsp; set_size принимает новые размеры rows/cols. |
 | `pos`, `row` | Позиция ячейки для is_eol либо индекс строки для get_lineinfo. |
 
-- [`ui\terminal\ic_get_continuation_prompt_marker`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1177)
-- [`ui\terminal\ic_get_prompt_marker`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1188)
-- [`ui\terminal\ic_has_completions`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1199)
-- [`ui\terminal\vterm_check_version`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L640)
-- [`ui\terminal\vterm_get_prop_type`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L742)
-- [`ui\terminal\vterm_get_size`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L754)
-- [`ui\terminal\vterm_parser_get_cbdata`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L992)
-- [`ui\terminal\vterm_screen_get_cbdata`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1137)
-- [`ui\terminal\vterm_screen_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1193)
-- [`ui\terminal\vterm_screen_is_eol`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1205)
-- [`ui\terminal\vterm_set_size`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1303)
-- [`ui\terminal\vterm_state_get_cbdata`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1367)
-- [`ui\terminal\vterm_state_get_lineinfo`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1406)
-- [`ui\terminal\vterm_state_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1447)
+- [`ui\terminal\ic_get_continuation_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L16895)
+- [`ui\terminal\ic_get_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L16896)
+- [`ui\terminal\ic_has_completions`](../../docs/core_catalog/bindings/ui.lm2#L16897)
+- [`ui\terminal\vterm_check_version`](../../docs/core_catalog/bindings/ui.lm2#L16948)
+- [`ui\terminal\vterm_get_prop_type`](../../docs/core_catalog/bindings/ui.lm2#L16955)
+- [`ui\terminal\vterm_get_size`](../../docs/core_catalog/bindings/ui.lm2#L16956)
+- [`ui\terminal\vterm_parser_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L16974)
+- [`ui\terminal\vterm_screen_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L16985)
+- [`ui\terminal\vterm_screen_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L16989)
+- [`ui\terminal\vterm_screen_is_eol`](../../docs/core_catalog/bindings/ui.lm2#L16990)
+- [`ui\terminal\vterm_set_size`](../../docs/core_catalog/bindings/ui.lm2#L16997)
+- [`ui\terminal\vterm_state_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L17002)
+- [`ui\terminal\vterm_state_get_lineinfo`](../../docs/core_catalog/bindings/ui.lm2#L17005)
+- [`ui\terminal\vterm_state_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L17008)
 
 ### Подготовка и сброс состояния
 
@@ -492,13 +490,13 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
 Ic_term_init/reset вызываются без аргументов и подготавливают/сбрасывают оформление терминала.
 
-- [`ui\terminal\ic_init_custom_alloc`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1252)
-- [`ui\terminal\ic_malloc`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L1293)
-- [`ui\terminal\ic_term_init`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L734)
-- [`ui\terminal\ic_term_reset`](../../docs/core_catalog/bindings/text_hash_extra_isocline.lm3#L739)
-- [`ui\terminal\vterm_new`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L876)
-- [`ui\terminal\vterm_new_with_allocator`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L889)
-- [`ui\terminal\vterm_screen_reset`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1218)
-- [`ui\terminal\vterm_state_reset`](../../docs/core_catalog/bindings/systems_libvterm.lm3#L1459)
+- [`ui\terminal\ic_init_custom_alloc`](../../docs/core_catalog/bindings/ui.lm2#L16903)
+- [`ui\terminal\ic_malloc`](../../docs/core_catalog/bindings/ui.lm2#L16906)
+- [`ui\terminal\ic_term_init`](../../docs/core_catalog/bindings/ui.lm2#L16936)
+- [`ui\terminal\ic_term_reset`](../../docs/core_catalog/bindings/ui.lm2#L16938)
+- [`ui\terminal\vterm_new`](../../docs/core_catalog/bindings/ui.lm2#L16965)
+- [`ui\terminal\vterm_new_with_allocator`](../../docs/core_catalog/bindings/ui.lm2#L16966)
+- [`ui\terminal\vterm_screen_reset`](../../docs/core_catalog/bindings/ui.lm2#L16991)
+- [`ui\terminal\vterm_state_reset`](../../docs/core_catalog/bindings/ui.lm2#L17009)
 
 [Все группы операторов](../operators.ru.md)

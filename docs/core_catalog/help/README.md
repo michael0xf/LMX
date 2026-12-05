@@ -1,16 +1,19 @@
 # LMX library help
 
-This collection has one help topic beside the existing adapter for every C
+This collection has one help topic for every C
 component in the pinned `SOURCES.json`: **181 components**. Each topic contains
 an English `Brief` followed by its Russian translation in `BriefTranslations\ru`.
 The topic is
 an ordinary LMX graph. Its usage example and behavioral test are ordinary LMX
 method bodies, rather than strings containing code.
 
-Start with [the LMX index](../bindings/_help_index.lmx). For a component whose
-adapter is `bindings/<component>.lm3`, open the adjacent
+Start with [the LMX index](../bindings/_help_index.lmx), then open
 `bindings/<component>.help.lmx`. Colons and other non-identifier characters in
-the component ID become underscores in the filename and root key.
+the component ID become underscores in the filename and root key. Adapters
+are grouped by top-level package in `bindings/<package>.lm2`; the topic's
+`adapterFile` identifies the package file containing its selected operation.
+Within a package, each library keeps its own namespace and reuses DATA for
+methods with identical argument declarations and return type.
 
 ## Reading a topic
 
@@ -22,7 +25,7 @@ Pascal help:
 | `Brief` | Purpose, selected operation, C declaration, result models, pinned version and license. |
 | `BriefTranslations` | Adjacent translations of the title, summary, selected operation and Brief notes, grouped by language tag. Technical fields are shared with `Brief`. |
 | `Requirements` | Native build profile, bridge dependencies and operation-specific preconditions. |
-| `Fixture` | Exact catalog entry and every native argument needed for the scenario. |
+| `Fixture` | Catalog ID, public adapter alias, actual call path and every native argument needed for the scenario. |
 | `Contracts` | Ordinary `::` signatures for any explicitly supplied observation functions. |
 | `Examples\usage\run` | Actual LMX code that invokes the selected existing adapter. |
 | `Tests` | The example/test entry paths, expected behavior and execution status. |
@@ -70,8 +73,8 @@ that an active shared DATA frame can be reused along a call chain.
 ## Prepared requests and observations
 
 The other **153 examples** take an explicit, complete
-`@BridgeData\CallRequest` and invoke the existing component-specific
-`C99Calls_<component>\capi_<id>` method. The topic identifies the exact operation,
+`@BridgeData\CallRequest` and invoke the library's
+`package\library\prepared\method` route. The topic identifies the exact operation,
 native arguments, initialization, ownership and expected result. The fixture
 must admit the request for that operation under its selected native profile.
 
@@ -148,7 +151,7 @@ The verification report covers exact component coverage, real adapter entry
 paths and formal names, source hashes and lines, example/test links, concrete
 assertions, bounded lexical/layout checks and deterministic regeneration.
 It is available in
-[the validation directory](../validation/library_help_checks_20261130.json).
+[the validation directory](../validation/library_help_checks_20261205.json).
 Small native probes used while reviewing certain expected values are recorded
 separately; their scope is expected-value research, not LMX execution.
 
@@ -164,7 +167,7 @@ From the project root, the maintenance commands are:
 
 ```sh
 python3 -B docs/core_catalog/tools/build_library_help.py --check
-python3 -B docs/core_catalog/tools/check_library_help.py --report docs/core_catalog/validation/library_help_checks_20261130.json
+python3 -B docs/core_catalog/tools/check_library_help.py --report docs/core_catalog/validation/library_help_checks_20261205.json
 ```
 
 To regenerate reviewed changes, run the first command without `--check`.

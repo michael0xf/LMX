@@ -44,7 +44,6 @@ FxAllOfEngine:
 FxAllOf:
     @: predicates
     @: contract 0
-    required: predicates
     return: @
     allOf:
         throws: copy(@FxThrows\adapter)
@@ -137,7 +136,7 @@ LMX явно строит сохраняемый граф и выбирает в
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 1580 | 65 |
+| LMX | 1561 | 64 |
 | Python | 83 | 4 |
 | C# | 176 | 8 |
 

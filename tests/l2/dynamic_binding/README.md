@@ -11,11 +11,13 @@ Current canonical fixtures and pending observations remain selected by expectati
 | `003_computed_local.lmx` | 1 | `dynamic: x` в CODE — свой локал, не формал/alias; результат 95 |
 | `004_external_place.lmx` | 1 | Принимающее x находится выше действительных DATA; caller x помечен dynamic; непосредственная запись видна в caller как 9 |
 | `005_lexical_and_default.lmx` | 3 | Непомеченное лексическое x даёт 10; собственный dynamic-default сохраняет 7; explicit actual имеет приоритет и даёт 20 |
-| `006_unmarked_missing.lmx` | 1 | Обычный пустой формал не заполняется caller-полем; достигнутый required отказывает |
+| `006_unmarked_missing.lmx` | 1 | Обычный пустой формал не получает unrelated caller local; возврат требует int и отклоняет uninit:int обычным допуском, без required |
 | `007_source_write_permission.lmx` | 2 | Непомеченный caller разрешает чтение 5, но непосредственная динамическая запись в выбранное место отказывает |
 | `008_fused_update.lmx` | 3 | Явные actuals для computed-type scale/bias; `[3 5 7]`, `[2 4 6]`, `[2 3 4]` |
 | `009_fused_assignment.lmx` | 1 | Явные actuals для computed-type scale/bias; `[3 5 7]`, identity назначения сохранена |
 | `010_matrix_bridge_models.lmx` | 3 | Обычные локальные объявления и явные пути при построении reverse Tensor, planar ComplexBuffer и CSR SparseMatrix |
+| `008_frame_value_binding.lmx` | 3 | Активный лексический DATA-кадр инициализируется/обновляется; исходное uninit не отменяет связывание: 77, 7, 1 |
+| `009_uninit_graph_write_rejected.lmx` | 1 | Прямая запись в исходный uninit primitive graph без payload отклоняется; это не запрет обновления активного кадра |
 
 `dynamic: x` одновременно объявляет поле с вычисляемым типом и разрешает
 динамическое связывание. Отдельная не-dynamic форма такого объявления не

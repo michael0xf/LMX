@@ -1,0 +1,26 @@
+RxLiteral:
+    @: value
+    return: @
+    literal:
+        return: RxPrimitiveMake\make(@RxLiteralProbe\probe; value)
+
+RxLiteralProbe:
+    @: payload
+    @RxPreparedSource: source
+    int: position
+    @: captures
+    return: int
+    probe:
+        throws: copy(@FxThrows\pattern)
+        @: heldPayload payload
+        @: heldSource source
+        int: heldPosition position
+        @: heldCaptures captures
+        @: prepare heldSource\domain\literalUnits
+        @: part prepare(value := heldPayload; profile := heldSource\profile)
+        int: count length(part)
+        if: count > length(heldSource\units) - heldPosition
+            return: -1
+        if: FxSequenceDifference\find(heldSource\units; part; 0; heldPosition; count) >= 0
+            return: -1
+        return: heldPosition + count

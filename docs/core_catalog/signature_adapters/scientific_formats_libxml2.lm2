@@ -1,0 +1,1089 @@
+# Typed LMX callback adapters; identical complete DATA is shared.
+# Native registration requires the admitted provider; this is not a C trampoline.
+
+C99CallbackAdapters_scientific_formats_libxml2:
+    Callbacks:
+        attributeDeclSAXFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\attributeDeclSAXFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\attributeDeclSAXFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_b8323e7976f185ab; sourceId := "capi_b8323e7976f185ab"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        attributeSAXFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\attributeSAXFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\attributeSAXFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_97f879ef4a7bc3e3; sourceId := "capi_97f879ef4a7bc3e3"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        cdataBlockSAXFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\cdataBlockSAXFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\cdataBlockSAXFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_5292c6214179ff1f; sourceId := "capi_5292c6214179ff1f"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        charactersSAXFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\charactersSAXFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\charactersSAXFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_894eed683a1e0956; sourceId := "capi_894eed683a1e0956"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        commentSAXFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\commentSAXFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\commentSAXFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_723dd56387ab84ea; sourceId := "capi_723dd56387ab84ea"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        elementDeclSAXFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\elementDeclSAXFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\elementDeclSAXFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_b43a28c7ca7c5413; sourceId := "capi_b43a28c7ca7c5413"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        endDocumentSAXFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\endDocumentSAXFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\endDocumentSAXFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_0d110aebbd26911e; sourceId := "capi_0d110aebbd26911e"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        endElementNsSAX2Func:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\endElementNsSAX2Func: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\endElementNsSAX2Func; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_b6e96e49140753ea; sourceId := "capi_b6e96e49140753ea"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        endElementSAXFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\endElementSAXFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\endElementSAXFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_d866f584f7f254a0; sourceId := "capi_d866f584f7f254a0"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        entityDeclSAXFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\entityDeclSAXFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\entityDeclSAXFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_049540ec5c67d76d; sourceId := "capi_049540ec5c67d76d"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        externalSubsetSAXFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\externalSubsetSAXFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\externalSubsetSAXFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_8b16e754fb513fc4; sourceId := "capi_8b16e754fb513fc4"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        getColumnNumber:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\getColumnNumber: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\getColumnNumber; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_a2798dc129ee2b0b; sourceId := "capi_a2798dc129ee2b0b"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        getEntitySAXFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\getEntitySAXFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\getEntitySAXFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_178c63cd634ccf8a; sourceId := "capi_178c63cd634ccf8a"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        getLineNumber:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\getLineNumber: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\getLineNumber; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_f0ab8265e7ce1996; sourceId := "capi_f0ab8265e7ce1996"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        getParameterEntitySAXFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\getParameterEntitySAXFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\getParameterEntitySAXFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_945b4c0a6beca3ab; sourceId := "capi_945b4c0a6beca3ab"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        getPublicId:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\getPublicId: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\getPublicId; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_ffd46499007733a8; sourceId := "capi_ffd46499007733a8"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        getSystemId:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\getSystemId: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\getSystemId; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_5f2108c29d8d0284; sourceId := "capi_5f2108c29d8d0284"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        hasExternalSubsetSAXFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\hasExternalSubsetSAXFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\hasExternalSubsetSAXFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_dc16a591a459cc9b; sourceId := "capi_dc16a591a459cc9b"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        hasInternalSubsetSAXFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\hasInternalSubsetSAXFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\hasInternalSubsetSAXFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_84036e83b5f37b19; sourceId := "capi_84036e83b5f37b19"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        ignorableWhitespaceSAXFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\ignorableWhitespaceSAXFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\ignorableWhitespaceSAXFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_ba577358771ff541; sourceId := "capi_ba577358771ff541"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        internalSubsetSAXFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\internalSubsetSAXFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\internalSubsetSAXFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_6adf8434c41d7aff; sourceId := "capi_6adf8434c41d7aff"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        isStandaloneSAXFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\isStandaloneSAXFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\isStandaloneSAXFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_ce306f79821b08e1; sourceId := "capi_ce306f79821b08e1"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        notationDeclSAXFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\notationDeclSAXFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\notationDeclSAXFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_cbffee30b3a41d11; sourceId := "capi_cbffee30b3a41d11"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        processingInstructionSAXFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\processingInstructionSAXFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\processingInstructionSAXFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_9fdb7dd22246bbe2; sourceId := "capi_9fdb7dd22246bbe2"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        referenceSAXFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\referenceSAXFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\referenceSAXFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_91ca50588baa70b8; sourceId := "capi_91ca50588baa70b8"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        resolveEntitySAXFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\resolveEntitySAXFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\resolveEntitySAXFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_1f99e6e49989a104; sourceId := "capi_1f99e6e49989a104"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        setDocumentLocatorSAXFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\setDocumentLocatorSAXFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\setDocumentLocatorSAXFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_449ed68f283f41e2; sourceId := "capi_449ed68f283f41e2"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        startDocumentSAXFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\startDocumentSAXFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\startDocumentSAXFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_6efc42244dd13fd3; sourceId := "capi_6efc42244dd13fd3"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        startElementNsSAX2Func:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\startElementNsSAX2Func: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\startElementNsSAX2Func; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_6f66175058de868f; sourceId := "capi_6f66175058de868f"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        startElementSAXFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\startElementSAXFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\startElementSAXFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_0023f91b4e72edec; sourceId := "capi_0023f91b4e72edec"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        unparsedEntityDeclSAXFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\unparsedEntityDeclSAXFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\unparsedEntityDeclSAXFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_59b51f95e64e2c5e; sourceId := "capi_59b51f95e64e2c5e"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xlinkExtendedLinkFunk:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xlinkExtendedLinkFunk: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xlinkExtendedLinkFunk; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_b22ce96c539d60a7; sourceId := "capi_b22ce96c539d60a7"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xlinkExtendedLinkSetFunk:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xlinkExtendedLinkSetFunk: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xlinkExtendedLinkSetFunk; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_de5bddf063a9c71f; sourceId := "capi_de5bddf063a9c71f"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xlinkNodeDetectFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xlinkNodeDetectFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xlinkNodeDetectFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_db8c4ea765ab2c86; sourceId := "capi_db8c4ea765ab2c86"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xlinkSimpleLinkFunk:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xlinkSimpleLinkFunk: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xlinkSimpleLinkFunk; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_de174b302a6d8d8a; sourceId := "capi_de174b302a6d8d8a"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlC14NIsVisibleCallback:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlC14NIsVisibleCallback: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlC14NIsVisibleCallback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_8ab771bc7483c258; sourceId := "capi_8ab771bc7483c258"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlCharEncConvCtxtDtor:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlCharEncConvCtxtDtor: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlCharEncConvCtxtDtor; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_aec193be259ed7c9; sourceId := "capi_aec193be259ed7c9"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlCharEncConvFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlCharEncConvFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlCharEncConvFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_c5e5cd453fdd387a; sourceId := "capi_c5e5cd453fdd387a"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlCharEncConvImpl:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlCharEncConvImpl: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlCharEncConvImpl; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_9b5f6b245bad3c52; sourceId := "capi_9b5f6b245bad3c52"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlCharEncodingInputFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlCharEncodingInputFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlCharEncodingInputFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_641186f1660cd8a8; sourceId := "capi_641186f1660cd8a8"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlCharEncodingOutputFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlCharEncodingOutputFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlCharEncodingOutputFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_001c4fd9fa8ef50a; sourceId := "capi_001c4fd9fa8ef50a"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlDOMWrapAcquireNsFunction:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlDOMWrapAcquireNsFunction: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlDOMWrapAcquireNsFunction; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_03a544340ac9aadb; sourceId := "capi_03a544340ac9aadb"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlDeregisterNodeFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlDeregisterNodeFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlDeregisterNodeFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_df1cb66d94a93300; sourceId := "capi_df1cb66d94a93300"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlExternalEntityLoader:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlExternalEntityLoader: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlExternalEntityLoader; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_b23ec64e4a80af29; sourceId := "capi_b23ec64e4a80af29"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlFreeFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlFreeFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlFreeFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_784d2cf4fc7bbdcb; sourceId := "capi_784d2cf4fc7bbdcb"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlHashCopier:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlHashCopier: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlHashCopier; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_15e1d28692f1d50d; sourceId := "capi_15e1d28692f1d50d"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlHashDeallocator:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlHashDeallocator: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlHashDeallocator; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_830ac88664795bfe; sourceId := "capi_830ac88664795bfe"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlHashScanner:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlHashScanner: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlHashScanner; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_883dd9872e81e958; sourceId := "capi_883dd9872e81e958"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlHashScannerFull:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlHashScannerFull: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlHashScannerFull; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_fad4aaf0f4c7d2be; sourceId := "capi_fad4aaf0f4c7d2be"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlInputCloseCallback:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlInputCloseCallback: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlInputCloseCallback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_8c39fd0566ee364c; sourceId := "capi_8c39fd0566ee364c"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlInputMatchCallback:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlInputMatchCallback: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlInputMatchCallback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_f81fbef23dcffd06; sourceId := "capi_f81fbef23dcffd06"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlInputOpenCallback:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlInputOpenCallback: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlInputOpenCallback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_048ae2b528855cb9; sourceId := "capi_048ae2b528855cb9"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlInputReadCallback:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlInputReadCallback: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlInputReadCallback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_2443bce69f65ea57; sourceId := "capi_2443bce69f65ea57"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlListDataCompare:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlListDataCompare: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlListDataCompare; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_1096dfd8badbf981; sourceId := "capi_1096dfd8badbf981"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlListDeallocator:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlListDeallocator: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlListDeallocator; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_1008eafcd65be458; sourceId := "capi_1008eafcd65be458"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlListWalker:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlListWalker: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlListWalker; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_609e92a02f8b52d3; sourceId := "capi_609e92a02f8b52d3"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlMallocFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlMallocFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlMallocFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_857d2f13389aaf40; sourceId := "capi_857d2f13389aaf40"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlOutputBufferCreateFilenameFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlOutputBufferCreateFilenameFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlOutputBufferCreateFilenameFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_062cdf4922ccf652; sourceId := "capi_062cdf4922ccf652"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlOutputCloseCallback:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlOutputCloseCallback: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlOutputCloseCallback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_654ffa2cc6fde009; sourceId := "capi_654ffa2cc6fde009"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlOutputMatchCallback:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlOutputMatchCallback: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlOutputMatchCallback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_03af2deac4ca8abb; sourceId := "capi_03af2deac4ca8abb"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlOutputOpenCallback:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlOutputOpenCallback: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlOutputOpenCallback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_b50d987dc9600e49; sourceId := "capi_b50d987dc9600e49"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlOutputWriteCallback:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlOutputWriteCallback: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlOutputWriteCallback; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_38920b9f5903418d; sourceId := "capi_38920b9f5903418d"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlParserInputBufferCreateFilenameFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlParserInputBufferCreateFilenameFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlParserInputBufferCreateFilenameFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_96edb44156521e89; sourceId := "capi_96edb44156521e89"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlParserInputDeallocate:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlParserInputDeallocate: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlParserInputDeallocate; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_56f7e03382671497; sourceId := "capi_56f7e03382671497"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlReallocFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlReallocFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlReallocFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_2d4c224ef2bf1655; sourceId := "capi_2d4c224ef2bf1655"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlRegExecCallbacks:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlRegExecCallbacks: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlRegExecCallbacks; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_d452dc1dfbccb5af; sourceId := "capi_d452dc1dfbccb5af"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlRegisterNodeFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlRegisterNodeFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlRegisterNodeFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_ca47284b47fef813; sourceId := "capi_ca47284b47fef813"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlResourceLoader:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlResourceLoader: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlResourceLoader; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_38c7d22beccb0b4a; sourceId := "capi_38c7d22beccb0b4a"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlSchemaValidityLocatorFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlSchemaValidityLocatorFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlSchemaValidityLocatorFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_08351185d11b6f8e; sourceId := "capi_08351185d11b6f8e"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlStrdupFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlStrdupFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlStrdupFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_9c9a608e24538060; sourceId := "capi_9c9a608e24538060"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlStructuredErrorFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlStructuredErrorFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlStructuredErrorFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_6ee2fab760b377d3; sourceId := "capi_6ee2fab760b377d3"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlTextReaderErrorFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlTextReaderErrorFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlTextReaderErrorFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_02dea11b9b277729; sourceId := "capi_02dea11b9b277729"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlXPathAxisFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlXPathAxisFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlXPathAxisFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_2ad8b9ba5cda6861; sourceId := "capi_2ad8b9ba5cda6861"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlXPathConvertFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlXPathConvertFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlXPathConvertFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_1747c3d22f6be7d5; sourceId := "capi_1747c3d22f6be7d5"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlXPathEvalFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlXPathEvalFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlXPathEvalFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_f028a7cf0fbea967; sourceId := "capi_f028a7cf0fbea967"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlXPathFuncLookupFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlXPathFuncLookupFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlXPathFuncLookupFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_93c48731de9f3139; sourceId := "capi_93c48731de9f3139"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlXPathFunction:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlXPathFunction: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlXPathFunction; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_338028b091d573cb; sourceId := "capi_338028b091d573cb"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlXPathVariableLookupFunc:
+            @C99Signatures_scientific_formats_libxml2\Callbacks\xmlXPathVariableLookupFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_scientific_formats_libxml2\Callbacks\xmlXPathVariableLookupFunc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_40b10cb7cd7c86db; sourceId := "capi_40b10cb7cd7c86db"; context := context; owner := owner; lifetime := lifetime)
+    ---
+    Frames:
+        errorSAXFunc:
+            @C99Signatures_scientific_formats_libxml2\CallbackFrames\errorSAXFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_1d6c8cc717c60b55; sourceId := "capi_1d6c8cc717c60b55"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        fatalErrorSAXFunc:
+            @C99Signatures_scientific_formats_libxml2\CallbackFrames\fatalErrorSAXFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_c1b91ce3d58ed1c5; sourceId := "capi_c1b91ce3d58ed1c5"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        warningSAXFunc:
+            @C99Signatures_scientific_formats_libxml2\CallbackFrames\warningSAXFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_e6aae85dd3818880; sourceId := "capi_e6aae85dd3818880"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlGenericErrorFunc:
+            @C99Signatures_scientific_formats_libxml2\CallbackFrames\xmlGenericErrorFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_70c60210db75f3a0; sourceId := "capi_70c60210db75f3a0"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlRelaxNGValidityErrorFunc:
+            @C99Signatures_scientific_formats_libxml2\CallbackFrames\xmlRelaxNGValidityErrorFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_a03c6d77c70d9596; sourceId := "capi_a03c6d77c70d9596"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlRelaxNGValidityWarningFunc:
+            @C99Signatures_scientific_formats_libxml2\CallbackFrames\xmlRelaxNGValidityWarningFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_2a68db6fa7409667; sourceId := "capi_2a68db6fa7409667"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlSchemaValidityErrorFunc:
+            @C99Signatures_scientific_formats_libxml2\CallbackFrames\xmlSchemaValidityErrorFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_892c03323aebffaa; sourceId := "capi_892c03323aebffaa"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlSchemaValidityWarningFunc:
+            @C99Signatures_scientific_formats_libxml2\CallbackFrames\xmlSchemaValidityWarningFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_aea4893b829e2acc; sourceId := "capi_aea4893b829e2acc"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlSchematronValidityErrorFunc:
+            @C99Signatures_scientific_formats_libxml2\CallbackFrames\xmlSchematronValidityErrorFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_e8c690a9df9763ac; sourceId := "capi_e8c690a9df9763ac"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlSchematronValidityWarningFunc:
+            @C99Signatures_scientific_formats_libxml2\CallbackFrames\xmlSchematronValidityWarningFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_a6bc36549e5035ad; sourceId := "capi_a6bc36549e5035ad"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlValidityErrorFunc:
+            @C99Signatures_scientific_formats_libxml2\CallbackFrames\xmlValidityErrorFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_02aecf3056ac331c; sourceId := "capi_02aecf3056ac331c"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        xmlValidityWarningFunc:
+            @C99Signatures_scientific_formats_libxml2\CallbackFrames\xmlValidityWarningFunc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_scientific_formats_libxml2\capi_9d93243cd813f0fe; sourceId := "capi_9d93243cd813f0fe"; context := context; owner := owner; lifetime := lifetime)
+
+C99CallbackBuilderSignatures_scientific_formats_libxml2:
+    Callbacks:
+        attributeDeclSAXFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\attributeDeclSAXFunc
+        attributeSAXFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\attributeSAXFunc
+        cdataBlockSAXFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\cdataBlockSAXFunc
+        charactersSAXFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\charactersSAXFunc
+        commentSAXFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\commentSAXFunc
+        elementDeclSAXFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\elementDeclSAXFunc
+        endDocumentSAXFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\endDocumentSAXFunc
+        endElementNsSAX2Func :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\endElementNsSAX2Func
+        endElementSAXFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\endElementSAXFunc
+        entityDeclSAXFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\entityDeclSAXFunc
+        externalSubsetSAXFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\externalSubsetSAXFunc
+        getColumnNumber :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\getColumnNumber
+        getEntitySAXFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\getEntitySAXFunc
+        getLineNumber :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\getLineNumber
+        getParameterEntitySAXFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\getParameterEntitySAXFunc
+        getPublicId :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\getPublicId
+        getSystemId :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\getSystemId
+        hasExternalSubsetSAXFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\hasExternalSubsetSAXFunc
+        hasInternalSubsetSAXFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\hasInternalSubsetSAXFunc
+        ignorableWhitespaceSAXFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\ignorableWhitespaceSAXFunc
+        internalSubsetSAXFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\internalSubsetSAXFunc
+        isStandaloneSAXFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\isStandaloneSAXFunc
+        notationDeclSAXFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\notationDeclSAXFunc
+        processingInstructionSAXFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\processingInstructionSAXFunc
+        referenceSAXFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\referenceSAXFunc
+        resolveEntitySAXFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\resolveEntitySAXFunc
+        setDocumentLocatorSAXFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\setDocumentLocatorSAXFunc
+        startDocumentSAXFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\startDocumentSAXFunc
+        startElementNsSAX2Func :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\startElementNsSAX2Func
+        startElementSAXFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\startElementSAXFunc
+        unparsedEntityDeclSAXFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\unparsedEntityDeclSAXFunc
+        xlinkExtendedLinkFunk :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xlinkExtendedLinkFunk
+        xlinkExtendedLinkSetFunk :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xlinkExtendedLinkSetFunk
+        xlinkNodeDetectFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xlinkNodeDetectFunc
+        xlinkSimpleLinkFunk :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xlinkSimpleLinkFunk
+        xmlC14NIsVisibleCallback :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlC14NIsVisibleCallback
+        xmlCharEncConvCtxtDtor :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlCharEncConvCtxtDtor
+        xmlCharEncConvFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlCharEncConvFunc
+        xmlCharEncConvImpl :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlCharEncConvImpl
+        xmlCharEncodingInputFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlCharEncodingInputFunc
+        xmlCharEncodingOutputFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlCharEncodingOutputFunc
+        xmlDOMWrapAcquireNsFunction :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlDOMWrapAcquireNsFunction
+        xmlDeregisterNodeFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlDeregisterNodeFunc
+        xmlExternalEntityLoader :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlExternalEntityLoader
+        xmlFreeFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlFreeFunc
+        xmlHashCopier :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlHashCopier
+        xmlHashDeallocator :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlHashDeallocator
+        xmlHashScanner :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlHashScanner
+        xmlHashScannerFull :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlHashScannerFull
+        xmlInputCloseCallback :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlInputCloseCallback
+        xmlInputMatchCallback :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlInputMatchCallback
+        xmlInputOpenCallback :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlInputOpenCallback
+        xmlInputReadCallback :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlInputReadCallback
+        xmlListDataCompare :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlListDataCompare
+        xmlListDeallocator :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlListDeallocator
+        xmlListWalker :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlListWalker
+        xmlMallocFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlMallocFunc
+        xmlOutputBufferCreateFilenameFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlOutputBufferCreateFilenameFunc
+        xmlOutputCloseCallback :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlOutputCloseCallback
+        xmlOutputMatchCallback :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlOutputMatchCallback
+        xmlOutputOpenCallback :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlOutputOpenCallback
+        xmlOutputWriteCallback :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlOutputWriteCallback
+        xmlParserInputBufferCreateFilenameFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlParserInputBufferCreateFilenameFunc
+        xmlParserInputDeallocate :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlParserInputDeallocate
+        xmlReallocFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlReallocFunc
+        xmlRegExecCallbacks :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlRegExecCallbacks
+        xmlRegisterNodeFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlRegisterNodeFunc
+        xmlResourceLoader :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlResourceLoader
+        xmlSchemaValidityLocatorFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlSchemaValidityLocatorFunc
+        xmlStrdupFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlStrdupFunc
+        xmlStructuredErrorFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlStructuredErrorFunc
+        xmlTextReaderErrorFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlTextReaderErrorFunc
+        xmlXPathAxisFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlXPathAxisFunc
+        xmlXPathConvertFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlXPathConvertFunc
+        xmlXPathEvalFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlXPathEvalFunc
+        xmlXPathFuncLookupFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlXPathFuncLookupFunc
+        xmlXPathFunction :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlXPathFunction
+        xmlXPathVariableLookupFunc :: C99CallbackAdapters_scientific_formats_libxml2\Callbacks\xmlXPathVariableLookupFunc
+    Frames:
+        errorSAXFunc :: C99CallbackAdapters_scientific_formats_libxml2\Frames\errorSAXFunc
+        fatalErrorSAXFunc :: C99CallbackAdapters_scientific_formats_libxml2\Frames\fatalErrorSAXFunc
+        warningSAXFunc :: C99CallbackAdapters_scientific_formats_libxml2\Frames\warningSAXFunc
+        xmlGenericErrorFunc :: C99CallbackAdapters_scientific_formats_libxml2\Frames\xmlGenericErrorFunc
+        xmlRelaxNGValidityErrorFunc :: C99CallbackAdapters_scientific_formats_libxml2\Frames\xmlRelaxNGValidityErrorFunc
+        xmlRelaxNGValidityWarningFunc :: C99CallbackAdapters_scientific_formats_libxml2\Frames\xmlRelaxNGValidityWarningFunc
+        xmlSchemaValidityErrorFunc :: C99CallbackAdapters_scientific_formats_libxml2\Frames\xmlSchemaValidityErrorFunc
+        xmlSchemaValidityWarningFunc :: C99CallbackAdapters_scientific_formats_libxml2\Frames\xmlSchemaValidityWarningFunc
+        xmlSchematronValidityErrorFunc :: C99CallbackAdapters_scientific_formats_libxml2\Frames\xmlSchematronValidityErrorFunc
+        xmlSchematronValidityWarningFunc :: C99CallbackAdapters_scientific_formats_libxml2\Frames\xmlSchematronValidityWarningFunc
+        xmlValidityErrorFunc :: C99CallbackAdapters_scientific_formats_libxml2\Frames\xmlValidityErrorFunc
+        xmlValidityWarningFunc :: C99CallbackAdapters_scientific_formats_libxml2\Frames\xmlValidityWarningFunc

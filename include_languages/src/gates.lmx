@@ -4,7 +4,6 @@ PythonGate:
     install:
         @PythonGateContext: context
         @PythonInstallPlan: plan
-        required: context plan
         return: @PythonInstallation
         run:
             throws: copy(PythonBridgeThrows)
@@ -13,7 +12,6 @@ PythonGate:
     open:
         @PythonGateContext: context
         @PythonOpenRequest: request
-        required: context request
         return: @PythonSession
         run:
             throws: copy(PythonBridgeThrows)
@@ -24,7 +22,6 @@ PythonGate:
     close:
         @PythonGateContext: context
         @PythonSession: session
-        required: context session
         run:
             throws: copy(PythonBridgeThrows)
             context\native\assertOwner(session)
@@ -41,7 +38,6 @@ PythonGate:
         @PythonGateContext: context
         @PythonSession: session
         []char: name
-        required: context session name
         return: @PythonHandle
         run:
             throws: copy(PythonBridgeThrows)
@@ -52,7 +48,6 @@ PythonGate:
         @PythonSession: session
         @PythonHandle: object
         []char: name
-        required: context session object name
         return: @PythonHandle
         run:
             throws: copy(PythonBridgeThrows)
@@ -65,7 +60,6 @@ PythonGate:
         @PythonHandle: object
         []char: name
         @PythonHandle: value
-        required: context session object name value
         return: @PythonHandle
         run:
             throws: copy(PythonBridgeThrows)
@@ -79,7 +73,6 @@ PythonGate:
         @PythonHandle: callable
         []@PythonHandle: args
         []@PythonKeyword: kwargs
-        required: context session callable args kwargs
         return: @PythonHandle
         run:
             throws: copy(PythonBridgeThrows)
@@ -91,7 +84,6 @@ PythonGate:
         @PythonSession: session
         @PythonHandle: object
         @PythonHandle: key
-        required: context session object key
         return: @PythonHandle
         run:
             throws: copy(PythonBridgeThrows)
@@ -105,7 +97,6 @@ PythonGate:
         @PythonHandle: object
         @PythonHandle: key
         @PythonHandle: value
-        required: context session object key value
         return: @PythonHandle
         run:
             throws: copy(PythonBridgeThrows)
@@ -118,7 +109,6 @@ PythonGate:
         @PythonGateContext: context
         @PythonSession: session
         @PythonHandle: handle
-        required: context session handle
         return: @PythonHandle
         run:
             throws: copy(PythonBridgeThrows)
@@ -129,7 +119,6 @@ PythonGate:
         @PythonGateContext: context
         @PythonSession: session
         @PythonHandle: handle
-        required: context session handle
         run:
             throws: copy(PythonBridgeThrows)
             private: @: guard context\native\enter(session)
@@ -141,7 +130,6 @@ PythonGate:
         @PythonGateContext: context
         @PythonSession: session
         @PythonValue: value
-        required: context session value
         return: @PythonHandle
         run:
             throws: copy(PythonBridgeThrows)
@@ -153,7 +141,6 @@ PythonGate:
         @PythonHandle: handle
         int: maxDepth
         int: maxItems
-        required: context session handle maxDepth maxItems
         return: @PythonValue
         run:
             throws: copy(PythonBridgeThrows)
@@ -170,7 +157,6 @@ PythonGate:
         @PythonSession: session
         @PythonHandle: handle
         int: writable
-        required: context session handle writable
         return: @PythonBufferLease
         run:
             throws: copy(PythonBridgeThrows)
@@ -187,7 +173,6 @@ PythonGate:
         @PythonGateContext: context
         @PythonSession: session
         @PythonBufferLease: lease
-        required: context session lease
         run:
             throws: copy(PythonBridgeThrows)
             context\native\assertOwner(session)

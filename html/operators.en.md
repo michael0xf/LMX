@@ -690,11 +690,13 @@ The reference includes 33,256 adapter catalog entries, 221 standard-method paths
 
 A method name in a list links to its definition in the file from the Adapters column. The reader opens the source at the corresponding line. Each list starts with argument explanations: what to pass, where results are written and which units sizes use.
 
-Tables retain native parameter names. A `C99Typed_*` definition adds the `arg_` prefix: for example, `key` becomes `arg_key`, and `arg1` becomes `arg_arg1`. Direct adapters, `C99Direct_*`, retain names without this prefix. Where the original declaration supplies only types, the meaning of `arg1`, `arg2` and later positions is explained for the specific method. Each adapter field’s type defines the argument’s LMX representation.
+Adapters are stored in `.lm2` files, with one tree per top-level package. Within a library, methods with identical complete argument and result declarations share DATA. For example, the body `math\sdl\double\x\sqrt` is available through the typed name `math\sdl\sqrt`; `math\sqrt` selects the default implementation. Choose another library explicitly with `math\cephes\sqrt`. Method lists link to these real names, and the Adapters column opens the library group in the appropriate package.
 
-`C99Typed_*` also takes `context`, the prepared call environment with selected conversions and resources. A native function’s own `ctx` or `context` parameter is passed separately as `arg_ctx` or `arg_context`. The typed adapter returns `BridgeData\CallResult`: `ok` reports adapter success, `value` contains the function’s return value and `error` describes a failure. Native output parameters write to the supplied result destinations.
+Tables retain native parameter names. An adapter that converts arguments adds the `arg_` prefix: for example, `key` becomes `arg_key`, and `arg1` becomes `arg_arg1`. Direct scalar adapters retain names without this prefix. Where the original declaration supplies only types, the meaning of `arg1`, `arg2` and later positions is explained for the specific method. Each field's type in the shared DATA defines the argument's LMX representation.
 
-In the examples, `C99Calls_*` takes a prepared `CallRequest` containing `context` and an `arguments` array. Direct adapters, `C99Direct_*`, take their declared arguments and return the result directly. Keep buffers, resources and callbacks alive for the duration specified by the method; provide the required storage for output buffers beforehand.
+An adapter that converts arguments also takes `context`, the prepared call environment with selected conversions and resources. A native function's own `ctx` or `context` parameter is passed separately as `arg_ctx` or `arg_context`. This adapter returns `BridgeData\CallResult`: `ok` reports adapter success, `value` contains the function's return value and `error` describes a failure. Native output parameters write to the supplied result destinations.
+
+In the examples, `package\library\prepared\method` takes a prepared `CallRequest` containing `context` and an `arguments` array. Direct scalar adapters use their published names, take their declared arguments and return the result directly. Keep buffers, resources and callbacks alive for the duration specified by the method; provide the required storage for output buffers beforehand.
 
 [Adapter contracts](../docs/core_catalog/CATALOG_FORMAT.ru.md) · [Examples and request layout](../docs/core_catalog/help/FORMAT.md) · [Standard-method catalog](../docs/core_catalog/core/inventory.lmx)
 
@@ -703,24 +705,24 @@ In the examples, `C99Calls_*` takes a prepared `CallRequest` containing `context
 
 ### Signatures and calls
 
-- [Calling `lmx_sobol_i4_bit_hi1` through a named signature](../docs/core_catalog/signatures/examples/usage.lm3#L6)
-- [Calling `genann_act_linear` with a `BridgeData\CallResult` result](../docs/core_catalog/signatures/examples/usage.lm3#L13)
+- [Calling `lmx_sobol_i4_bit_hi1` through a named signature](../docs/core_catalog/signatures/examples/usage.lm2#L6)
+- [Calling `genann_act_linear` with a `BridgeData\CallResult` result](../docs/core_catalog/signatures/examples/usage.lm2#L13)
 
 ### Callbacks
 
-- [Binding `LinearActivation\apply` to the `genann_actfun` signature](../docs/core_catalog/signatures/examples/usage.lm3#L35)
-- [Creating a callback adapter for `genann_actfun`](../docs/core_catalog/signatures/examples/usage.lm3#L58)
-- [Creating an adapter with `CallbackFrame`](../docs/core_catalog/signatures/examples/usage.lm3#L85)
-- [Retrieving allocation and deallocation functions through `json_get_alloc_funcs`](../docs/core_catalog/signatures/examples/callback_cells.lm3#L5)
+- [Binding `LinearActivation\apply` to the `genann_actfun` signature](../docs/core_catalog/signatures/examples/usage.lm2#L33)
+- [Creating a callback adapter for `genann_actfun`](../docs/core_catalog/signatures/examples/usage.lm2#L54)
+- [Creating an adapter with `CallbackFrame`](../docs/core_catalog/signatures/examples/usage.lm2#L79)
+- [Retrieving allocation and deallocation functions through `json_get_alloc_funcs`](../docs/core_catalog/signatures/examples/callback_cells.lm2#L5)
 
 ### Mathematics
 
-- [Matrix multiplication through `MatrixNativePrepared\liquidFloatMul`](../docs/core_catalog/signatures/examples/usage.lm3#L46)
-- [A `sqrt` wrapper: argument validation and handling `NumericDomain`](../docs/core_catalog/core/wrapper_examples.lm3#L7)
+- [Matrix multiplication through `MatrixNativePrepared\liquidFloatMul`](../docs/core_catalog/signatures/examples/usage.lm2#L43)
+- [A `sqrt` wrapper: argument validation and handling `NumericDomain`](../docs/core_catalog/core/wrapper_examples.lm2#L7)
 
 ### Graph catalog
 
-- [Saving a graph in a SQLite catalog](../docs/core_catalog/sqlite_catalog/examples/catalogue_adapters.lmx#L4)
-- [Saving a graph parsed from LMX text in a SQLite catalog](../docs/core_catalog/sqlite_catalog/examples/catalogue_adapters.lmx#L17)
+- [Saving a graph in a SQLite catalog](../docs/core_catalog/sqlite_catalog/examples/catalogue_adapters.lm2#L4)
+- [Saving a graph parsed from LMX text in a SQLite catalog](../docs/core_catalog/sqlite_catalog/examples/catalogue_adapters.lm2#L16)
 
 [Document catalog](catalog.en.md)

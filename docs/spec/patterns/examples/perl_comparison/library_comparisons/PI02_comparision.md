@@ -12,7 +12,7 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 3554 | 5275 | 143 |
+| LMX | 3405 | 5079 | 137 |
 | Perl | <span style="color:#176233"><u>1168</u></span> | 1532 | 50 |
 
 ## LMX
@@ -23,7 +23,6 @@
 FxSeqIndices:
     @: source
     @: indices
-    required: source indices
     return: @
     check:
         throws: copy(@FxThrows\sequence)
@@ -45,7 +44,6 @@ FxSeqIndices:
 FxSeqSelection:
     @: source
     []int: positions
-    required: source positions
     return: @
     copySelected:
         throws: copy(@FxThrows\sequence)
@@ -62,7 +60,6 @@ FxSeqSelection:
 FxSeqSelect:
     @: source
     @: indices
-    required: source indices
     return: @
     select:
         throws: copy(@FxThrows\sequence)
@@ -73,7 +70,6 @@ FxSeqSlice:
     @: source
     int: begin
     int: end
-    required: source begin end
     return: @
     slice:
         throws: copy(@FxThrows\sequence)
@@ -92,7 +88,6 @@ FxSeqReplaceRange:
     int: begin
     int: end
     @: values
-    required: target begin end values
     return: @
     replaceRange:
         throws: copy(@FxThrows\mutation)
@@ -155,7 +150,6 @@ FxSeqSplice:
     int: begin
     int: end
     @: values
-    required: target begin end values
     return: @
     splice:
         throws: copy(@FxThrows\mutation)

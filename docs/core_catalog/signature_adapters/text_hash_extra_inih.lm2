@@ -1,0 +1,33 @@
+# Typed LMX callback adapters; identical complete DATA is shared.
+# Native registration requires the admitted provider; this is not a C trampoline.
+
+C99CallbackAdapters_text_hash_extra_inih:
+    Callbacks:
+        ini_reader:
+            @C99Signatures_text_hash_extra_inih\Callbacks\ini_reader: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_text_hash_extra_inih\Callbacks\ini_reader; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_text_hash_extra_inih\capi_677c9021508d173b; sourceId := "capi_677c9021508d173b"; context := context; owner := owner; lifetime := lifetime)
+    ---
+    Frames:
+        ini_handler:
+            @C99Signatures_text_hash_extra_inih\CallbackFrames\ini_handler: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_text_hash_extra_inih\capi_e1af3332ecb3e44c; sourceId := "capi_e1af3332ecb3e44c"; context := context; owner := owner; lifetime := lifetime)
+
+C99CallbackBuilderSignatures_text_hash_extra_inih:
+    Callbacks:
+        ini_reader :: C99CallbackAdapters_text_hash_extra_inih\Callbacks\ini_reader
+    Frames:
+        ini_handler :: C99CallbackAdapters_text_hash_extra_inih\Frames\ini_handler

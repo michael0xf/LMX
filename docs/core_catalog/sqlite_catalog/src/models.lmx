@@ -122,7 +122,6 @@ SqlCatalogFactsBind:
     @SqlCatalogBasisAPI: basis
     @SqlCatalogVerifyAPI: verify
     @SqlCatalogFactProjectAPI: project
-    required: catalogue basis verify project
     return: @SqlCatalogFactsPort
     bind:
         @: result (merge(@SqlCatalogFactsPort; ()))
@@ -144,7 +143,6 @@ SqlCatalogProjectFacts:
     @SqlCatalogFactProjectAPI: project 0
     Next:
         @LmxCatalogueCursor: cursor
-        required: cursor
         return: @LmxCatalogueNext
         run:
             throws: copy(@LmxServerPortThrows)
@@ -164,7 +162,6 @@ SqlCatalogProjectFacts:
 # This never claims that the older SQL row shape is structurally equivalent.
 SqlCatalogIdentityProject:
     @LmxCatalogueFact: source
-    required: source
     return: @LmxCatalogueFact
     project:
         throws: copy(@LmxServerPortThrows)

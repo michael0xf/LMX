@@ -755,7 +755,7 @@
       "lmx_native_type": "char",
       "converter_suffix": "char",
       "capability_macro": null,
-      "file": "native_adapters/abi_char.lmx",
+      "file": "native_adapters/abi_char.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -764,7 +764,7 @@
       "lmx_native_type": "schar",
       "converter_suffix": "schar",
       "capability_macro": null,
-      "file": "native_adapters/abi_schar.lmx",
+      "file": "native_adapters/abi_schar.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -773,7 +773,7 @@
       "lmx_native_type": "uchar",
       "converter_suffix": "uchar",
       "capability_macro": null,
-      "file": "native_adapters/abi_uchar.lmx",
+      "file": "native_adapters/abi_uchar.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -782,7 +782,7 @@
       "lmx_native_type": "short",
       "converter_suffix": "short",
       "capability_macro": null,
-      "file": "native_adapters/abi_short.lmx",
+      "file": "native_adapters/abi_short.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -791,7 +791,7 @@
       "lmx_native_type": "ushort",
       "converter_suffix": "ushort",
       "capability_macro": null,
-      "file": "native_adapters/abi_ushort.lmx",
+      "file": "native_adapters/abi_ushort.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -800,7 +800,7 @@
       "lmx_native_type": "int",
       "converter_suffix": "int",
       "capability_macro": null,
-      "file": "native_adapters/abi_int.lmx",
+      "file": "native_adapters/abi_int.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -809,7 +809,7 @@
       "lmx_native_type": "unsigned",
       "converter_suffix": "uint",
       "capability_macro": null,
-      "file": "native_adapters/abi_uint.lmx",
+      "file": "native_adapters/abi_uint.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -818,7 +818,7 @@
       "lmx_native_type": "long",
       "converter_suffix": "long",
       "capability_macro": null,
-      "file": "native_adapters/abi_long.lmx",
+      "file": "native_adapters/abi_long.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -827,7 +827,7 @@
       "lmx_native_type": "ulong",
       "converter_suffix": "ulong",
       "capability_macro": null,
-      "file": "native_adapters/abi_ulong.lmx",
+      "file": "native_adapters/abi_ulong.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -836,7 +836,7 @@
       "lmx_native_type": "llong",
       "converter_suffix": "llong",
       "capability_macro": null,
-      "file": "native_adapters/abi_llong.lmx",
+      "file": "native_adapters/abi_llong.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -845,7 +845,7 @@
       "lmx_native_type": "ullong",
       "converter_suffix": "ullong",
       "capability_macro": null,
-      "file": "native_adapters/abi_ullong.lmx",
+      "file": "native_adapters/abi_ullong.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -854,7 +854,7 @@
       "lmx_native_type": "_Bool",
       "converter_suffix": "bool",
       "capability_macro": null,
-      "file": "native_adapters/abi_bool.lmx",
+      "file": "native_adapters/abi_bool.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -863,7 +863,7 @@
       "lmx_native_type": "size_t",
       "converter_suffix": "size",
       "capability_macro": null,
-      "file": "native_adapters/abi_size.lmx",
+      "file": "native_adapters/abi_size.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -872,7 +872,7 @@
       "lmx_native_type": "c.ptrdiff_t",
       "converter_suffix": "ptrdiff",
       "capability_macro": null,
-      "file": "native_adapters/abi_ptrdiff.lmx",
+      "file": "native_adapters/abi_ptrdiff.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -881,7 +881,7 @@
       "lmx_native_type": "c.intmax_t",
       "converter_suffix": "intmax",
       "capability_macro": null,
-      "file": "native_adapters/abi_intmax.lmx",
+      "file": "native_adapters/abi_intmax.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -890,7 +890,7 @@
       "lmx_native_type": "c.uintmax_t",
       "converter_suffix": "uintmax",
       "capability_macro": null,
-      "file": "native_adapters/abi_uintmax.lmx",
+      "file": "native_adapters/abi_uintmax.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -899,7 +899,7 @@
       "lmx_native_type": "c.wchar_t",
       "converter_suffix": "wchar",
       "capability_macro": null,
-      "file": "native_adapters/abi_wchar.lmx",
+      "file": "native_adapters/abi_wchar.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -908,7 +908,7 @@
       "lmx_native_type": "c.wint_t",
       "converter_suffix": "wint",
       "capability_macro": null,
-      "file": "native_adapters/abi_wint.lmx",
+      "file": "native_adapters/abi_wint.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -917,7 +917,7 @@
       "lmx_native_type": "c.sig_atomic_t",
       "converter_suffix": "sig_atomic",
       "capability_macro": null,
-      "file": "native_adapters/abi_sig_atomic.lmx",
+      "file": "native_adapters/abi_sig_atomic.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -926,7 +926,7 @@
       "lmx_native_type": "c.intptr_t",
       "converter_suffix": "intptr",
       "capability_macro": "INTPTR_MAX",
-      "file": "native_adapters/abi_intptr.lmx",
+      "file": "native_adapters/abi_intptr.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -935,7 +935,7 @@
       "lmx_native_type": "c.uintptr_t",
       "converter_suffix": "uintptr",
       "capability_macro": "UINTPTR_MAX",
-      "file": "native_adapters/abi_uintptr.lmx",
+      "file": "native_adapters/abi_uintptr.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -944,7 +944,7 @@
       "lmx_native_type": "i8",
       "converter_suffix": "i8",
       "capability_macro": "INT8_MAX",
-      "file": "native_adapters/abi_i8.lmx",
+      "file": "native_adapters/abi_i8.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -953,7 +953,7 @@
       "lmx_native_type": "c.int_least8_t",
       "converter_suffix": "least8",
       "capability_macro": null,
-      "file": "native_adapters/abi_least8.lmx",
+      "file": "native_adapters/abi_least8.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -962,7 +962,7 @@
       "lmx_native_type": "c.int_fast8_t",
       "converter_suffix": "fast8",
       "capability_macro": null,
-      "file": "native_adapters/abi_fast8.lmx",
+      "file": "native_adapters/abi_fast8.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -971,7 +971,7 @@
       "lmx_native_type": "u8",
       "converter_suffix": "u8",
       "capability_macro": "UINT8_MAX",
-      "file": "native_adapters/abi_u8.lmx",
+      "file": "native_adapters/abi_u8.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -980,7 +980,7 @@
       "lmx_native_type": "c.uint_least8_t",
       "converter_suffix": "uleast8",
       "capability_macro": null,
-      "file": "native_adapters/abi_uleast8.lmx",
+      "file": "native_adapters/abi_uleast8.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -989,7 +989,7 @@
       "lmx_native_type": "c.uint_fast8_t",
       "converter_suffix": "ufast8",
       "capability_macro": null,
-      "file": "native_adapters/abi_ufast8.lmx",
+      "file": "native_adapters/abi_ufast8.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -998,7 +998,7 @@
       "lmx_native_type": "i16",
       "converter_suffix": "i16",
       "capability_macro": "INT16_MAX",
-      "file": "native_adapters/abi_i16.lmx",
+      "file": "native_adapters/abi_i16.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -1007,7 +1007,7 @@
       "lmx_native_type": "c.int_least16_t",
       "converter_suffix": "least16",
       "capability_macro": null,
-      "file": "native_adapters/abi_least16.lmx",
+      "file": "native_adapters/abi_least16.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -1016,7 +1016,7 @@
       "lmx_native_type": "c.int_fast16_t",
       "converter_suffix": "fast16",
       "capability_macro": null,
-      "file": "native_adapters/abi_fast16.lmx",
+      "file": "native_adapters/abi_fast16.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -1025,7 +1025,7 @@
       "lmx_native_type": "u16",
       "converter_suffix": "u16",
       "capability_macro": "UINT16_MAX",
-      "file": "native_adapters/abi_u16.lmx",
+      "file": "native_adapters/abi_u16.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -1034,7 +1034,7 @@
       "lmx_native_type": "c.uint_least16_t",
       "converter_suffix": "uleast16",
       "capability_macro": null,
-      "file": "native_adapters/abi_uleast16.lmx",
+      "file": "native_adapters/abi_uleast16.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -1043,7 +1043,7 @@
       "lmx_native_type": "c.uint_fast16_t",
       "converter_suffix": "ufast16",
       "capability_macro": null,
-      "file": "native_adapters/abi_ufast16.lmx",
+      "file": "native_adapters/abi_ufast16.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -1052,7 +1052,7 @@
       "lmx_native_type": "i32",
       "converter_suffix": "i32",
       "capability_macro": "INT32_MAX",
-      "file": "native_adapters/abi_i32.lmx",
+      "file": "native_adapters/abi_i32.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -1061,7 +1061,7 @@
       "lmx_native_type": "c.int_least32_t",
       "converter_suffix": "least32",
       "capability_macro": null,
-      "file": "native_adapters/abi_least32.lmx",
+      "file": "native_adapters/abi_least32.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -1070,7 +1070,7 @@
       "lmx_native_type": "c.int_fast32_t",
       "converter_suffix": "fast32",
       "capability_macro": null,
-      "file": "native_adapters/abi_fast32.lmx",
+      "file": "native_adapters/abi_fast32.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -1079,7 +1079,7 @@
       "lmx_native_type": "u32",
       "converter_suffix": "u32",
       "capability_macro": "UINT32_MAX",
-      "file": "native_adapters/abi_u32.lmx",
+      "file": "native_adapters/abi_u32.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -1088,7 +1088,7 @@
       "lmx_native_type": "c.uint_least32_t",
       "converter_suffix": "uleast32",
       "capability_macro": null,
-      "file": "native_adapters/abi_uleast32.lmx",
+      "file": "native_adapters/abi_uleast32.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -1097,7 +1097,7 @@
       "lmx_native_type": "c.uint_fast32_t",
       "converter_suffix": "ufast32",
       "capability_macro": null,
-      "file": "native_adapters/abi_ufast32.lmx",
+      "file": "native_adapters/abi_ufast32.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -1106,7 +1106,7 @@
       "lmx_native_type": "i64",
       "converter_suffix": "i64",
       "capability_macro": "INT64_MAX",
-      "file": "native_adapters/abi_i64.lmx",
+      "file": "native_adapters/abi_i64.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -1115,7 +1115,7 @@
       "lmx_native_type": "c.int_least64_t",
       "converter_suffix": "least64",
       "capability_macro": null,
-      "file": "native_adapters/abi_least64.lmx",
+      "file": "native_adapters/abi_least64.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -1124,7 +1124,7 @@
       "lmx_native_type": "c.int_fast64_t",
       "converter_suffix": "fast64",
       "capability_macro": null,
-      "file": "native_adapters/abi_fast64.lmx",
+      "file": "native_adapters/abi_fast64.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -1133,7 +1133,7 @@
       "lmx_native_type": "u64",
       "converter_suffix": "u64",
       "capability_macro": "UINT64_MAX",
-      "file": "native_adapters/abi_u64.lmx",
+      "file": "native_adapters/abi_u64.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -1142,7 +1142,7 @@
       "lmx_native_type": "c.uint_least64_t",
       "converter_suffix": "uleast64",
       "capability_macro": null,
-      "file": "native_adapters/abi_uleast64.lmx",
+      "file": "native_adapters/abi_uleast64.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     },
@@ -1151,7 +1151,7 @@
       "lmx_native_type": "c.uint_fast64_t",
       "converter_suffix": "ufast64",
       "capability_macro": null,
-      "file": "native_adapters/abi_ufast64.lmx",
+      "file": "native_adapters/abi_ufast64.lm2",
       "native_status": "C99_REFERENCE",
       "lmx_status": "NOT_RUN"
     }

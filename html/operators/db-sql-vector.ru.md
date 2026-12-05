@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| sqlite-vec | [Справка](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.lm3) | Добавление векторных функций и модулей виртуальных таблиц vec0/vec_each в соединение SQLite. |
+| sqlite-vec | [Справка](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lmx) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L37505) | Добавление векторных функций и модулей виртуальных таблиц vec0/vec_each в соединение SQLite. |
 
 <a id="purpose-operations"></a>
 ## Векторный поиск в SQL
@@ -21,9 +21,9 @@
 | --- | --- |
 | `db`, `pzErrMsg`, `pApi` | Соединение SQLite для регистрации расширения, место для текста ошибки и таблица API, передаваемая SQLite в точку входа. |
 
-- [`db\sql\vector\sqlite3_vec_init`](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.lm3#L36)
-- [`db\sql\vector\sqlite3_vec_numpy_init`](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.lm3#L50)
-- [`db\sql\vector\sqlite3_vec_static_blobs_init`](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.lm3#L64)
+- [`db\sql\vector\sqlite3_vec_init`](../../docs/core_catalog/bindings/db.lm2#L37564)
+- [`db\sql\vector\sqlite3_vec_numpy_init`](../../docs/core_catalog/bindings/db.lm2#L37565)
+- [`db\sql\vector\sqlite3_vec_static_blobs_init`](../../docs/core_catalog/bindings/db.lm2#L37566)
 
 <a id="example-capi_ed587c8c4b279f1f"></a>
 ### Пример: `db\sql\vector\sqlite3_vec_init`
@@ -34,12 +34,11 @@
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_sqlite_vec_sqlite_vec\capi_ed587c8c4b279f1f(request := activeRequest)
+            return: db\sql\vector\sqlite_vec\prepared\sqlite3_vec_init(request := activeRequest)
 ```
 
 Подготовленный request содержит следующие нативные аргументы:
@@ -58,6 +57,6 @@ Examples:
 
 В проверке примера ожидается: `0`.
 
-[Пример на LMX](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lmx#L57) · [Тест на LMX](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lmx#L79)
+[Пример на LMX](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lmx#L59) · [Тест на LMX](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lmx#L80)
 
 [Все группы операторов](../operators.ru.md)

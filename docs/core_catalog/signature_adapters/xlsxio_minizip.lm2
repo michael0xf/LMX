@@ -1,0 +1,127 @@
+# Typed LMX callback adapters; identical complete DATA is shared.
+# Native registration requires the admitted provider; this is not a C trampoline.
+
+C99CallbackAdapters_xlsxio_minizip:
+    Frames:
+        close_file_func:
+            @C99Signatures_xlsxio_minizip\CallbackFrames\close_file_func: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_xlsxio_minizip\capi_ed921d2ee792e9ed; sourceId := "capi_ed921d2ee792e9ed"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        open64_file_func:
+            @C99Signatures_xlsxio_minizip\CallbackFrames\open64_file_func: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_xlsxio_minizip\capi_e442cf58932e6ecb; sourceId := "capi_e442cf58932e6ecb"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        open_file_func:
+            @C99Signatures_xlsxio_minizip\CallbackFrames\open_file_func: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_xlsxio_minizip\capi_a1a379914abbdcf3; sourceId := "capi_a1a379914abbdcf3"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        read_file_func:
+            @C99Signatures_xlsxio_minizip\CallbackFrames\read_file_func: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_xlsxio_minizip\capi_d75f1d4da4170459; sourceId := "capi_d75f1d4da4170459"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        seek64_file_func:
+            @C99Signatures_xlsxio_minizip\CallbackFrames\seek64_file_func: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_xlsxio_minizip\capi_af5ac505c3da382d; sourceId := "capi_af5ac505c3da382d"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        seek_file_func:
+            @C99Signatures_xlsxio_minizip\CallbackFrames\seek_file_func: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_xlsxio_minizip\capi_8dece8c38c069492; sourceId := "capi_8dece8c38c069492"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        tell64_file_func:
+            @C99Signatures_xlsxio_minizip\CallbackFrames\tell64_file_func: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_xlsxio_minizip\capi_0182e551cbec28ae; sourceId := "capi_0182e551cbec28ae"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        tell_file_func:
+            @C99Signatures_xlsxio_minizip\CallbackFrames\tell_file_func: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_xlsxio_minizip\capi_31804c32f9dc6233; sourceId := "capi_31804c32f9dc6233"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        testerror_file_func:
+            @C99Signatures_xlsxio_minizip\CallbackFrames\testerror_file_func: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_xlsxio_minizip\capi_0695aa17c194bb6b; sourceId := "capi_0695aa17c194bb6b"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        write_file_func:
+            @C99Signatures_xlsxio_minizip\CallbackFrames\write_file_func: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_xlsxio_minizip\capi_fd6a85f21e4ca532; sourceId := "capi_fd6a85f21e4ca532"; context := context; owner := owner; lifetime := lifetime)
+
+C99CallbackBuilderSignatures_xlsxio_minizip:
+    Frames:
+        close_file_func :: C99CallbackAdapters_xlsxio_minizip\Frames\close_file_func
+        open64_file_func :: C99CallbackAdapters_xlsxio_minizip\Frames\open64_file_func
+        open_file_func :: C99CallbackAdapters_xlsxio_minizip\Frames\open_file_func
+        read_file_func :: C99CallbackAdapters_xlsxio_minizip\Frames\read_file_func
+        seek64_file_func :: C99CallbackAdapters_xlsxio_minizip\Frames\seek64_file_func
+        seek_file_func :: C99CallbackAdapters_xlsxio_minizip\Frames\seek_file_func
+        tell64_file_func :: C99CallbackAdapters_xlsxio_minizip\Frames\tell64_file_func
+        tell_file_func :: C99CallbackAdapters_xlsxio_minizip\Frames\tell_file_func
+        testerror_file_func :: C99CallbackAdapters_xlsxio_minizip\Frames\testerror_file_func
+        write_file_func :: C99CallbackAdapters_xlsxio_minizip\Frames\write_file_func

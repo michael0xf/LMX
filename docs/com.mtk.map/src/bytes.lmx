@@ -11,7 +11,6 @@ MapBytesView:
     int: begin 0
     int: count -1
     int: utf16 0
-    required: units
     return: @
     view:
         throws: copy(@MapThrows)
@@ -49,7 +48,6 @@ MapBytesAllocate:
 
 MapBytesFromText:
     []char: text
-    required: text
     return: @
     fromText:
         throws: copy(@MapThrows)
@@ -66,7 +64,6 @@ MapBytesFromText:
 MapBytesGet:
     @: bytes
     int: index
-    required: bytes index
     return: int
     get:
         throws: copy(@MapThrows)
@@ -77,7 +74,6 @@ MapBytesGet:
 MapBytesGetSigned:
     @: bytes
     int: index
-    required: bytes index
     return: int
     getSigned:
         throws: copy(@MapThrows)
@@ -90,7 +86,6 @@ MapBytesSet:
     @: bytes
     int: index
     int: value
-    required: bytes index value
     return: int
     set:
         throws: copy(@MapThrows)
@@ -104,7 +99,6 @@ MapBytesSlice:
     @: bytes
     int: begin
     int: end
-    required: bytes begin end
     return: @
     slice:
         throws: copy(@MapThrows)
@@ -114,7 +108,6 @@ MapBytesSlice:
 
 MapBytesClone:
     @: bytes
-    required: bytes
     return: @
     clone:
         throws: copy(@MapThrows)
@@ -122,7 +115,6 @@ MapBytesClone:
 
 MapBytesSnapshot:
     @: bytes
-    required: bytes
     return: @
     snapshot:
         throws: copy(@MapThrows)
@@ -131,7 +123,6 @@ MapBytesSnapshot:
 
 MapBytesClear:
     @: bytes
-    required: bytes
     return: @
     clear:
         throws: copy(@MapThrows)
@@ -146,7 +137,6 @@ MapBytesRetarget:
     @: source
     int: begin 0
     int: end -1
-    required: bytes source
     return: @
     retarget:
         throws: copy(@MapThrows)
@@ -162,7 +152,6 @@ MapBytesRetarget:
 MapBytesSetLength:
     @: bytes
     int: count
-    required: bytes count
     return: @
     setLength:
         throws: copy(@MapThrows)
@@ -174,7 +163,6 @@ MapBytesSetLength:
 MapBytesSetOffset:
     @: bytes
     int: begin
-    required: bytes begin
     return: @
     setOffset:
         throws: copy(@MapThrows)
@@ -186,7 +174,6 @@ MapBytesSetOffset:
 MapBytesShift:
     @: bytes
     int: amount
-    required: bytes amount
     return: @
     shift:
         throws: copy(@MapThrows)
@@ -205,7 +192,6 @@ MapBytesShift:
 MapBytesAppend:
     @: bytes
     int: value
-    required: bytes value
     return: int
     append:
         throws: copy(@MapThrows)
@@ -225,7 +211,6 @@ MapBytesCopyFrom:
     int: offset
     int: at
     int: count
-    required: bytes source offset at count
     return: int
     copyFrom:
         throws: copy(@MapThrows)
@@ -240,7 +225,6 @@ MapBytesCopyFrom:
 
 MapBytesFoldAscii:
     int: value
-    required: value
     return: int
     foldAscii:
         throws: copy(@MapThrows)
@@ -253,7 +237,6 @@ MapBytesMatches:
     @: pattern
     int: at 0
     int: fold 0
-    required: bytes pattern
     return: int
     matches:
         throws: copy(@MapThrows)
@@ -275,7 +258,6 @@ MapBytesEqual:
     @: left
     @: right
     int: fold 0
-    required: left right
     return: int
     equal:
         throws: copy(@MapThrows)
@@ -287,7 +269,6 @@ MapBytesWordMatches:
     @: bytes
     @: pattern
     int: at 0
-    required: bytes pattern
     return: int
     wordMatches:
         throws: copy(@MapThrows)
@@ -307,7 +288,6 @@ MapBytesFindSequence:
     int: begin 0
     int: end -1
     int: fold 0
-    required: bytes pattern
     return: int
     findSequence:
         throws: copy(@MapThrows)
@@ -329,7 +309,6 @@ MapBytesFindSet:
     int: end -1
     int: invert 0
     int: direction 1
-    required: bytes set
     return: int
     findSet:
         throws: copy(@MapThrows)
@@ -360,7 +339,6 @@ MapBytesFind:
     int: begin 0
     int: end -1
     int: direction 1
-    required: bytes value
     return: int
     find:
         throws: copy(@MapThrows)
@@ -374,7 +352,6 @@ MapBytesFindClass:
     int: begin 0
     int: end -1
     int: endSymbol 62
-    required: bytes profile
     return: int
     findClass:
         throws: copy(@MapThrows)
@@ -401,7 +378,6 @@ MapBytesAllInSet:
     @: set
     int: begin 0
     int: end -1
-    required: bytes set
     return: int
     allInSet:
         throws: copy(@MapThrows)
@@ -412,7 +388,6 @@ MapBytesCollapse:
     int: ignored
     int: begin 0
     int: end -1
-    required: bytes ignored
     return: int
     collapse:
         throws: copy(@MapThrows)
@@ -440,7 +415,6 @@ MapBytesSplice:
     int: begin
     int: end
     @: replacement
-    required: bytes begin end replacement
     return: int
     splice:
         throws: copy(@MapThrows)
@@ -457,7 +431,6 @@ MapBytesReplaceAll:
     @: bytes
     @: pattern
     @: replacement
-    required: bytes pattern replacement
     return: int
     replaceAll:
         throws: copy(@MapThrows)
@@ -479,7 +452,6 @@ MapBytesReplaceAll:
 MapBytesTrim:
     @: bytes
     int: beginOnly 0
-    required: bytes
     return: @
     trim:
         throws: copy(@MapThrows)
@@ -499,7 +471,6 @@ MapBytesTakePrefix:
     @: bytes
     int: at
     int: skip 0
-    required: bytes at
     return: @
     takePrefix:
         throws: copy(@MapThrows)
@@ -512,7 +483,6 @@ MapBytesTakePrefix:
 MapBytesDivide:
     @: bytes
     int: separator
-    required: bytes separator
     return: @
     divide:
         throws: copy(@MapThrows)
@@ -521,7 +491,6 @@ MapBytesDivide:
 
 MapBytesRemoveFirstLine:
     @: bytes
-    required: bytes
     return: @
     removeFirstLine:
         throws: copy(@MapThrows)
@@ -540,7 +509,6 @@ MapBytesRemoveWord:
     @: bytes
     @: separators
     int: fromEnd 0
-    required: bytes separators
     return: @
     removeWord:
         throws: copy(@MapThrows)
@@ -560,7 +528,6 @@ MapBytesParseInt:
     int: begin 0
     int: end -1
     int: limit 2147483647
-    required: bytes
     return: int
     parseInt:
         throws: copy(@MapThrows)
@@ -597,7 +564,6 @@ MapBytesParseInt:
 MapBytesParseText:
     []char: text
     int: limit 2147483647
-    required: text
     return: int
     parseText:
         throws: copy(@MapThrows)
@@ -608,7 +574,6 @@ MapBytesParseLittleEndian:
     int: begin
     int: count
     int: limit 2147483647
-    required: bytes begin count
     return: int
     parseLittleEndian:
         throws: copy(@MapThrows)
@@ -626,7 +591,6 @@ MapBytesParseLittleEndian:
 
 MapBytesHash:
     @: bytes
-    required: bytes
     return: int
     hash:
         throws: copy(@MapThrows)
@@ -645,7 +609,6 @@ MapBytesHash:
 MapBytesAppendScalar:
     @: bytes
     int: code
-    required: bytes code
     return: @
     appendScalar:
         throws: copy(@MapThrows)
@@ -672,7 +635,6 @@ MapBytesAppendScalar:
 
 MapBytesEncodeUtf8:
     @: scalars
-    required: scalars
     return: @
     encodeUtf8:
         throws: copy(@MapThrows)
@@ -685,7 +647,6 @@ MapBytesEncodeUtf8:
 
 MapBytesDecodeUtf8:
     @: bytes
-    required: bytes
     return: @
     decodeUtf8:
         throws: copy(@MapThrows)
@@ -732,7 +693,6 @@ MapBytesDecodeUtf8:
 MapBytesAppendLegacyUnit:
     @: bytes
     int: unit
-    required: bytes unit
     return: @
     appendLegacyUnit:
         throws: copy(@MapThrows)
@@ -746,7 +706,6 @@ MapBytesAppendLegacyUnit:
 
 MapBytesDecodeLegacy:
     @: bytes
-    required: bytes
     return: @
     decodeLegacy:
         throws: copy(@MapThrows)
@@ -788,7 +747,6 @@ MapBytesDecodeLegacy:
 MapBytesToText:
     @: bytes
     int: charSigned MapTextAbi\charSigned
-    required: bytes
     return: []char
     toText:
         throws: copy(@MapThrows)
@@ -812,7 +770,6 @@ MapBytesToText:
 
 MapBytesEscapeHtml:
     @: bytes
-    required: bytes
     return: @
     escapeHtml:
         throws: copy(@MapThrows)
@@ -847,7 +804,6 @@ MapBytesReplaceEntities:
     int: opening 38
     int: closing 59
     int: fallback 63
-    required: bytes names replacements
     return: int
     replaceEntities:
         throws: copy(@MapThrows)
@@ -894,7 +850,6 @@ MapBytesReplaceEntities:
 MapBytesDivideAt:
     @: bytes
     int: at
-    required: bytes at
     return: @
     divideAt:
         throws: copy(@MapThrows)
@@ -910,7 +865,6 @@ MapBytesTakeWord:
     @: bytes
     @: separators
     int: consume 1
-    required: bytes separators
     return: @
     takeWord:
         throws: copy(@MapThrows)
@@ -934,7 +888,6 @@ MapBytesHtmlFind:
     int: value
     int: begin 0
     int: end -1
-    required: bytes value
     return: int
     htmlFind:
         throws: copy(@MapThrows)
@@ -1017,7 +970,6 @@ MapBytesIndexIn:
     @: bytes
     @: candidates
     int: fold 1
-    required: bytes candidates
     return: int
     indexIn:
         throws: copy(@MapThrows)

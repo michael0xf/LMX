@@ -1,0 +1,91 @@
+# Typed LMX callback adapters; identical complete DATA is shared.
+# Native registration requires the admitted provider; this is not a C trampoline.
+
+C99CallbackAdapters_text_hash_extra_isocline:
+    Callbacks:
+        ic_completer_fun_t:
+            @C99Signatures_text_hash_extra_isocline\Callbacks\ic_completer_fun_t: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_text_hash_extra_isocline\Callbacks\ic_completer_fun_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_text_hash_extra_isocline\capi_2cc6998cc314eca6; sourceId := "capi_2cc6998cc314eca6"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        ic_free_fun_t:
+            @C99Signatures_text_hash_extra_isocline\Callbacks\ic_free_fun_t: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_text_hash_extra_isocline\Callbacks\ic_free_fun_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_text_hash_extra_isocline\capi_6a5deb1955ac0d39; sourceId := "capi_6a5deb1955ac0d39"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        ic_highlight_format_fun_t:
+            @C99Signatures_text_hash_extra_isocline\Callbacks\ic_highlight_format_fun_t: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_text_hash_extra_isocline\Callbacks\ic_highlight_format_fun_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_text_hash_extra_isocline\capi_64e01f4992fa0a86; sourceId := "capi_64e01f4992fa0a86"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        ic_highlight_fun_t:
+            @C99Signatures_text_hash_extra_isocline\Callbacks\ic_highlight_fun_t: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_text_hash_extra_isocline\Callbacks\ic_highlight_fun_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_text_hash_extra_isocline\capi_bbd4209788551fed; sourceId := "capi_bbd4209788551fed"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        ic_is_char_class_fun_t:
+            @C99Signatures_text_hash_extra_isocline\Callbacks\ic_is_char_class_fun_t: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_text_hash_extra_isocline\Callbacks\ic_is_char_class_fun_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_text_hash_extra_isocline\capi_52a6b669e3de24ca; sourceId := "capi_52a6b669e3de24ca"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        ic_malloc_fun_t:
+            @C99Signatures_text_hash_extra_isocline\Callbacks\ic_malloc_fun_t: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_text_hash_extra_isocline\Callbacks\ic_malloc_fun_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_text_hash_extra_isocline\capi_0989fa5356458e82; sourceId := "capi_0989fa5356458e82"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        ic_realloc_fun_t:
+            @C99Signatures_text_hash_extra_isocline\Callbacks\ic_realloc_fun_t: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_text_hash_extra_isocline\Callbacks\ic_realloc_fun_t; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_text_hash_extra_isocline\capi_d8643b0554a7128a; sourceId := "capi_d8643b0554a7128a"; context := context; owner := owner; lifetime := lifetime)
+
+C99CallbackBuilderSignatures_text_hash_extra_isocline:
+    Callbacks:
+        ic_completer_fun_t :: C99CallbackAdapters_text_hash_extra_isocline\Callbacks\ic_completer_fun_t
+        ic_free_fun_t :: C99CallbackAdapters_text_hash_extra_isocline\Callbacks\ic_free_fun_t
+        ic_highlight_format_fun_t :: C99CallbackAdapters_text_hash_extra_isocline\Callbacks\ic_highlight_format_fun_t
+        ic_highlight_fun_t :: C99CallbackAdapters_text_hash_extra_isocline\Callbacks\ic_highlight_fun_t
+        ic_is_char_class_fun_t :: C99CallbackAdapters_text_hash_extra_isocline\Callbacks\ic_is_char_class_fun_t
+        ic_malloc_fun_t :: C99CallbackAdapters_text_hash_extra_isocline\Callbacks\ic_malloc_fun_t
+        ic_realloc_fun_t :: C99CallbackAdapters_text_hash_extra_isocline\Callbacks\ic_realloc_fun_t

@@ -4,8 +4,8 @@ C99Help_text_hash_extra_libdivsufsort:
     int: formatVersion 1
     []char: language "en"
     []char: component "text_hash_extra:libdivsufsort"
-    []char: revision "2026-11-30"
-    []char: adapterFile "text_hash_extra_libdivsufsort.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "text.lm2"
     []char: catalogFile "../catalog/text_hash_extra_libdivsufsort.lmx"
     []char: plansFile "../adapter_plans/text_hash_extra_libdivsufsort.lmx"
     []char: signaturesFile "../signatures/components/text_hash_extra_libdivsufsort.lmx"
@@ -29,7 +29,7 @@ C99Help_text_hash_extra_libdivsufsort:
             []char: operation "Поиск ana в banana через суффиксный массив: два вхождения."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: request "Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture."
         []char: bridge "BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer."
         []char: condition00 "Use the 32-bit index API and the same byte ordering used to construct this suffix array; lengths exclude terminators."
@@ -39,6 +39,8 @@ C99Help_text_hash_extra_libdivsufsort:
     ---
     Fixture:
         []char: entry "capi_c8c7c525f1a33517"
+        []char: adapter "text\\search\\sa_search"
+        []char: call "text\\search\\libdivsufsort\\prepared\\sa_search"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         argument00:
             []char: name "arg_T"
@@ -71,12 +73,11 @@ C99Help_text_hash_extra_libdivsufsort:
     Examples:
         usage:
             @BridgeData\CallRequest: request
-            required: request
             return: @BridgeData\CallResult
             run:
                 throws: BridgeLowerError
                 @BridgeData\CallRequest: activeRequest request
-                return: C99Calls_text_hash_extra_libdivsufsort\capi_c8c7c525f1a33517(request := activeRequest)
+                return: text\search\libdivsufsort\prepared\sa_search(request := activeRequest)
     ---
     Tests:
         []char: file "text_hash_extra_libdivsufsort.help.lmx"
@@ -93,7 +94,6 @@ C99Help_text_hash_extra_libdivsufsort:
         behavior:
             @BridgeData\CallRequest: request
             @C99Help_text_hash_extra_libdivsufsort\Contracts\ObserveLeft: observeLeft
-            required: request observeLeft
             return: int
             check:
                 throws: BridgeLowerError copy(@observeLeft\throws)

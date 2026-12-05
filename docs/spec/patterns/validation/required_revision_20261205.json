@@ -1,0 +1,41 @@
+{
+  "revision": "2026-12-05",
+  "revision_name": "required-explicit-actual-and-lexical-data-2026-12-05",
+  "status": "PASS",
+  "authoritative_input": "git:ca5c47027c082f9f66d9a688098fd344d8363188:docs/spec",
+  "authoritative_input_sha256": "a5132d4278dfdbe77f250825cbe613a0b450fcb12f897c5dd9b18a3a1369e6fc",
+  "input_digest_method": "SHA-256 of git archive --format=tar <commit> docs/spec",
+  "source_baseline_commit": "ca5c47027c082f9f66d9a688098fd344d8363188",
+  "changes": [
+    "required demands an explicit actual for the corresponding input in every call, independent of current value or binding",
+    "source-graph uninitialized declarations do not cancel applicable active lexical DATA binding",
+    "ordinary examples and generated library inputs no longer add blanket required",
+    "same-DATA forwarding actuals removed where they only re-passed the existing lexical value; changed values and foreign-DATA calls retained",
+    "source models, generated metadata, comparison pages, numeric publications and current validators synchronized"
+  ],
+  "checks": {
+    "semantic_source_generator": "38 paired chapters, 14 satisfies cases, both verbatim source snapshots; PASS",
+    "library_static": "52 source parts, 11239 lines, 215 names, 227 variants; limited source checks PASS; no execution",
+    "operand_contract": "269 checks PASS; source/metadata only",
+    "comparative_current_packet": "21742 checks PASS; 112 group comparisons; 99 cross-language example scenarios; source/metadata only",
+    "combined_guide": "530 checks PASS; 24 scenarios, 48 styles",
+    "publication": "21 workbooks and 21 PDFs PASS; 3662 data cells; 71 formula totals; no formula errors",
+    "visual_review": "Functional-computation workbook and PDF page inspected; readable tables and totals; no overflow observed",
+    "lmx_dev_rules": "Seven exact current Markdown sections/text/line ranges/SHA-256 verified through CLI fallback",
+    "diff_check": "PASS"
+  },
+  "evidence": [
+    "validation/current_packet_required_20261205.json",
+    "validation/publication_verification_20261205.json",
+    "validation/source_review_required_20261205.json",
+    "examples/validation/receiver_revision.json",
+    "../validation/lmx_dev_required_rules_20261205.json"
+  ],
+  "language_execution": {
+    "LMX": "NOT_RUN",
+    "foreign": "NOT_RUN_BY_THIS_REVISION",
+    "compilerWindow": "closed",
+    "reason": "No configured accepted producer in this environment"
+  },
+  "historical_runtime_receipts_used_for_acceptance": false
+}

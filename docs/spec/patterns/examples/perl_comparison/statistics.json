@@ -7,8 +7,8 @@
   "totals": {
     "client": {
       "LMX": {
-        "characters": 8956,
-        "nonwhitespace": 6409,
+        "characters": 8955,
+        "nonwhitespace": 6408,
         "nonblank_lines": 314
       },
       "Perl": {
@@ -19,9 +19,9 @@
     },
     "implementation": {
       "LMX": {
-        "characters": 28178,
-        "nonwhitespace": 18495,
-        "nonblank_lines": 860
+        "characters": 27179,
+        "nonwhitespace": 17752,
+        "nonblank_lines": 823
       },
       "Perl": {
         "characters": 13257,
@@ -31,19 +31,19 @@
     }
   },
   "style_totals": {
-    "procedural": 11034,
-    "functional": 6409,
+    "procedural": 11033,
+    "functional": 6408,
     "foreign": 3963
   },
   "shared_lmx": {
-    "characters": 50932,
-    "nonwhitespace": 33701,
-    "nonblank_lines": 1695
+    "characters": 49605,
+    "nonwhitespace": 32723,
+    "nonblank_lines": 1647
   },
   "unique_lmx_implementation": {
-    "characters": 79117,
-    "nonwhitespace": 52196,
-    "nonblank_lines": 2555
+    "characters": 76791,
+    "nonwhitespace": 50475,
+    "nonblank_lines": 2470
   },
   "rows": [
     {
@@ -51,9 +51,9 @@
       "id": "PI01",
       "title": "Общие последовательные коллекции",
       "language": "LMX",
-      "characters": 4928,
-      "nonwhitespace": 3105,
-      "nonblank_lines": 167
+      "characters": 4729,
+      "nonwhitespace": 2957,
+      "nonblank_lines": 160
     },
     {
       "scope": "implementation",
@@ -69,9 +69,9 @@
       "id": "PI02",
       "title": "Срез и изменение диапазона",
       "language": "LMX",
-      "characters": 5275,
-      "nonwhitespace": 3554,
-      "nonblank_lines": 143
+      "characters": 5079,
+      "nonwhitespace": 3405,
+      "nonblank_lines": 137
     },
     {
       "scope": "implementation",
@@ -87,9 +87,9 @@
       "id": "PI03",
       "title": "Стабильная сортировка и unique",
       "language": "LMX",
-      "characters": 3170,
-      "nonwhitespace": 1656,
-      "nonblank_lines": 91
+      "characters": 3122,
+      "nonwhitespace": 1621,
+      "nonblank_lines": 89
     },
     {
       "scope": "implementation",
@@ -105,9 +105,9 @@
       "id": "PI04",
       "title": "Группировка с произвольным ключом",
       "language": "LMX",
-      "characters": 1325,
-      "nonwhitespace": 762,
-      "nonblank_lines": 43
+      "characters": 1305,
+      "nonwhitespace": 748,
+      "nonblank_lines": 42
     },
     {
       "scope": "implementation",
@@ -159,9 +159,9 @@
       "id": "PI07",
       "title": "Построение шаблонов и операции над regex-движком",
       "language": "LMX",
-      "characters": 12811,
-      "nonwhitespace": 8943,
-      "nonblank_lines": 392
+      "characters": 12275,
+      "nonwhitespace": 8546,
+      "nonblank_lines": 371
     },
     {
       "scope": "implementation",
@@ -591,8 +591,8 @@
       "id": "P24",
       "title": "Освобождение ресурса при успехе и исключении",
       "language": "LMX",
-      "characters": 1150,
-      "nonwhitespace": 683,
+      "characters": 1149,
+      "nonwhitespace": 682,
       "nonblank_lines": 47
     },
     {
@@ -1487,11 +1487,11 @@
       "style": "procedural",
       "contract_id": "P24",
       "source_file": "source/lmx/procedural/P24.lm3",
-      "characters": 804,
-      "characters_with_whitespace": 1324,
+      "characters": 803,
+      "characters_with_whitespace": 1323,
       "nonblank_lines": 54,
-      "utf8_bytes": 1324,
-      "sha256": "71884e5229e6806f9db7f425185f431ee6be8a7a07b36a15ddb7145c9be45533"
+      "utf8_bytes": 1323,
+      "sha256": "fc75977f5ff123c6c768f1cf23b6a65be97d0401620ac681ff442c6cc9e9d87a"
     },
     {
       "id": "P24",
@@ -1500,11 +1500,11 @@
       "style": "functional",
       "contract_id": "P24",
       "source_file": "source/lmx/P24.lm3",
-      "characters": 683,
-      "characters_with_whitespace": 1150,
+      "characters": 682,
+      "characters_with_whitespace": 1149,
       "nonblank_lines": 47,
-      "utf8_bytes": 1150,
-      "sha256": "e46818f071a87fe08a58e48180f0c8e2a54fe283461d16f9a8d9c958e59b2c77"
+      "utf8_bytes": 1149,
+      "sha256": "a1e03683e9414055ddf9029b1c9a38445e5c740993e7bf59525b5765ce9c02dc"
     },
     {
       "id": "P24",

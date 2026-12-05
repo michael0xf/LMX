@@ -36,7 +36,9 @@ def main():
     old = TARGET.read_text()
     if MARKER not in old:
         raise ValueError('Authored supplementary chapters must be retained')
-    supplement = old[old.index(MARKER):]
+    sys.path.insert(0, str(PATTERNS/'tools'))
+    from guide_supplement import compose_guide
+    expected = json.loads((EXAMPLES/'expected_results.json').read_text())
     header = '''# Примеры LMX и аналоги Haskell: две полные стилевые записи
 
 Все 24 исходных сценария имеют отдельные Haskell-реализации и страницы сравнения в [haskell_comparision](examples/haskell_comparision/README.md). Сохранены обе LMX-формы одного договора; одинаковый минимальный текст показан один раз. Граница полной пары или ограниченной аналогии указана у каждого сценария.
@@ -51,7 +53,7 @@ LMX запускается с корня как L3 Thread без DATA и пол�
         text = page.read_text().split('\n', 1)[1].strip()
         text = relative_links(text, page.parent, TARGET.parent)
         parts.append(f'<a id="{entry["id"].lower()}"></a>\n### {entry["id"]}. {entry["title"]}\n\n' + text)
-    TARGET.write_text('\n\n'.join(parts) + '\n\n' + supplement)
+    TARGET.write_text(compose_guide('\n\n'.join(parts), EXAMPLES, TARGET, expected['additional_fixtures']))
     print(json.dumps({'guide': str(TARGET.relative_to(PATTERNS)), 'scenarios': len(index['entries']),
                       'source_files_changed': False, 'metrics_recounted': False}))
 

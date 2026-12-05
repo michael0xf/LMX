@@ -34,7 +34,6 @@ FxMemoEngine:
 FxMemo:
     @: operation
     @: sameKey 0
-    required: operation
     return: @
     memo:
         throws: copy(@FxThrows\adapter)

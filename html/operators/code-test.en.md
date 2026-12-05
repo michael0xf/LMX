@@ -12,7 +12,7 @@ An assertion compares an observed value with an expectation and records a mismat
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/code.lm2#L2944) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 ## Contents
 
@@ -29,12 +29,12 @@ Assertions distinguish data types, precision and expected relationships; failure
 | `assertCondition` | Zero means failure; a nonzero value means success. |
 | `assertDescription`, `varargs` | Message text or format string and extra values. `AssertPass` records success without a condition. |
 
-- [`code\test\SDLTest_Assert`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42396) — Assert that logs and break execution flow on failures.
-- [`code\test\SDLTest_AssertCheck`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42410) — Assert for test cases that logs but does not break execution flow on failures.
-- [`code\test\SDLTest_AssertPass`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42424) — Explicitly pass without checking an assertion condition.
-- [`code\test\SDLTest_AssertSummaryToTestResult`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42437)
-- [`code\test\SDLTest_LogAssertSummary`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42840)
-- [`code\test\SDLTest_ResetAssertSummary`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43245)
+- [`code\test\SDLTest_Assert`](../../docs/core_catalog/bindings/code.lm2#L4365) — Assert that logs and break execution flow on failures.
+- [`code\test\SDLTest_AssertCheck`](../../docs/core_catalog/bindings/code.lm2#L4366) — Assert for test cases that logs but does not break execution flow on failures.
+- [`code\test\SDLTest_AssertPass`](../../docs/core_catalog/bindings/code.lm2#L4367) — Explicitly pass without checking an assertion condition.
+- [`code\test\SDLTest_AssertSummaryToTestResult`](../../docs/core_catalog/bindings/code.lm2#L4368)
+- [`code\test\SDLTest_LogAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L4399)
+- [`code\test\SDLTest_ResetAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L4432)
 
 <a id="purpose-execution"></a>
 ## Test execution
@@ -52,16 +52,16 @@ Supporting methods display results and information in a test application.
 | `c`, `s`, `text`, `len` | Character or text to draw; `len` bounds the input byte count. |
 | `fmt`, `varargs` | Format string and substituted values. |
 
-- [`code\test\SDLTest_CleanupTextDrawing`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42448)
-- [`code\test\SDLTest_CommonDrawWindowInfo`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42511) — Draws various window information (position, size, etc.) to the renderer.
-- [`code\test\SDLTest_DrawCharacter`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42738) — Draw a character in the currently selected font.
-- [`code\test\SDLTest_DrawString`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42753) — Draw a UTF-8 string in the currently set font.
-- [`code\test\SDLTest_TextWindowAddText`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43256) — Add text to a multi-line text output window
-- [`code\test\SDLTest_TextWindowAddTextWithLength`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43270) — Add text to a multi-line text output window
-- [`code\test\SDLTest_TextWindowClear`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43284) — Clear the text in a multi-line text output window
-- [`code\test\SDLTest_TextWindowCreate`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43296) — Create a multi-line text output window
-- [`code\test\SDLTest_TextWindowDestroy`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43311) — Free the storage associated with a multi-line text output window
-- [`code\test\SDLTest_TextWindowDisplay`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43323) — Display a multi-line text output window
+- [`code\test\SDLTest_CleanupTextDrawing`](../../docs/core_catalog/bindings/code.lm2#L4369)
+- [`code\test\SDLTest_CommonDrawWindowInfo`](../../docs/core_catalog/bindings/code.lm2#L4374) — Draws various window information (position, size, etc.) to the renderer.
+- [`code\test\SDLTest_DrawCharacter`](../../docs/core_catalog/bindings/code.lm2#L4391) — Draw a character in the currently selected font.
+- [`code\test\SDLTest_DrawString`](../../docs/core_catalog/bindings/code.lm2#L4392) — Draw a UTF-8 string in the currently set font.
+- [`code\test\SDLTest_TextWindowAddText`](../../docs/core_catalog/bindings/code.lm2#L4433) — Add text to a multi-line text output window
+- [`code\test\SDLTest_TextWindowAddTextWithLength`](../../docs/core_catalog/bindings/code.lm2#L4434) — Add text to a multi-line text output window
+- [`code\test\SDLTest_TextWindowClear`](../../docs/core_catalog/bindings/code.lm2#L4435) — Clear the text in a multi-line text output window
+- [`code\test\SDLTest_TextWindowCreate`](../../docs/core_catalog/bindings/code.lm2#L4436) — Create a multi-line text output window
+- [`code\test\SDLTest_TextWindowDestroy`](../../docs/core_catalog/bindings/code.lm2#L4437) — Free the storage associated with a multi-line text output window
+- [`code\test\SDLTest_TextWindowDisplay`](../../docs/core_catalog/bindings/code.lm2#L4438) — Display a multi-line text output window
 
 ### Test execution organization
 
@@ -76,39 +76,39 @@ A runner defines the start, execution and completion of a set of checks.
 | `crcContext`, `mdContext`, `inBuf`, `inLen`, `crc32` | CRC32/MD5 state, an `inLen`-byte input chunk and CRC32 output. `Md5Final` writes the digest field of its context. |
 | `fmt`, `varargs`, `priority`, `prefix`, `buffer`, `size`, `length` | Log format/values, message priority, prefix and input buffer. `LogEscapedString` reads `size` bytes; `GenerateRunSeed` takes requested `length`. |
 
-- [`code\test\SDLTest_CommonArg`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42459) — Process one common argument.
-- [`code\test\SDLTest_CommonCreateState`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42472) — Parse command line parameters and create common state.
-- [`code\test\SDLTest_CommonDefaultArgs`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42485) — Easy argument handling when test app doesn't need any custom args.
-- [`code\test\SDLTest_CommonDestroyState`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42499) — Free the common state object.
-- [`code\test\SDLTest_CommonEvent`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42525) — Common event handler for test windows if you use a standard SDL_main.
-- [`code\test\SDLTest_CommonEventMainCallbacks`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42539) — Common event handler for test windows if you use SDL_AppEvent.
-- [`code\test\SDLTest_CommonInit`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42552)
-- [`code\test\SDLTest_CommonLogUsage`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42564) — Logs command line usage info.
-- [`code\test\SDLTest_CommonQuit`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42578)
-- [`code\test\SDLTest_CompareMemory`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42590) — Compares 2 memory blocks for equality
-- [`code\test\SDLTest_CompareSurfaces`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42605) — Compares a surface and with reference image data for equality
-- [`code\test\SDLTest_CompareSurfacesIgnoreTransparentPixels`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42619)
-- [`code\test\SDLTest_Crc32Calc`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42633) — calculate a crc32 from a data block
-- [`code\test\SDLTest_Crc32CalcBuffer`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42648)
-- [`code\test\SDLTest_Crc32CalcEnd`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42663)
-- [`code\test\SDLTest_Crc32CalcStart`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42676)
-- [`code\test\SDLTest_Crc32Done`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42689) — clean up CRC context
-- [`code\test\SDLTest_Crc32Init`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42701) — Initialize the CRC context
-- [`code\test\SDLTest_CreateTestSuiteRunner`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42713) — Create a new test suite runner, that will execute the given test suites.
-- [`code\test\SDLTest_DestroyTestSuiteRunner`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42726) — Destroy a test suite runner.
-- [`code\test\SDLTest_ExecuteTestSuiteRunner`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42768) — Execute a test suite, using the configured run seed, execution key, filter, etc.
-- [`code\test\SDLTest_GenerateRunSeed`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42792) — Generates a random run seed string for the harness.
-- [`code\test\SDLTest_Log`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42816) — Prints given message with a timestamp in the TEST category and INFO priority.
-- [`code\test\SDLTest_LogAllocations`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42829) — Print a log of any outstanding allocations
-- [`code\test\SDLTest_LogError`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42851) — Prints given message with a timestamp in the TEST category and the ERROR priority.
-- [`code\test\SDLTest_LogEscapedString`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42864) — Prints given prefix and buffer.
-- [`code\test\SDLTest_LogMessage`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42878) — Prints given message with a timestamp in the TEST category and given priority.
-- [`code\test\SDLTest_Md5Final`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42892)
-- [`code\test\SDLTest_Md5Init`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42904)
-- [`code\test\SDLTest_Md5Update`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42916) — update digest from variable length data
-- [`code\test\SDLTest_PrintEvent`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42930) — Print the details of an event.
-- [`code\test\SDLTest_RandFillAllocations`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42942) — Fill allocations with random data
-- [`code\test\SDLTest_TrackAllocations`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43336) — Start tracking SDL memory allocations
+- [`code\test\SDLTest_CommonArg`](../../docs/core_catalog/bindings/code.lm2#L4370) — Process one common argument.
+- [`code\test\SDLTest_CommonCreateState`](../../docs/core_catalog/bindings/code.lm2#L4371) — Parse command line parameters and create common state.
+- [`code\test\SDLTest_CommonDefaultArgs`](../../docs/core_catalog/bindings/code.lm2#L4372) — Easy argument handling when test app doesn't need any custom args.
+- [`code\test\SDLTest_CommonDestroyState`](../../docs/core_catalog/bindings/code.lm2#L4373) — Free the common state object.
+- [`code\test\SDLTest_CommonEvent`](../../docs/core_catalog/bindings/code.lm2#L4375) — Common event handler for test windows if you use a standard SDL_main.
+- [`code\test\SDLTest_CommonEventMainCallbacks`](../../docs/core_catalog/bindings/code.lm2#L4376) — Common event handler for test windows if you use SDL_AppEvent.
+- [`code\test\SDLTest_CommonInit`](../../docs/core_catalog/bindings/code.lm2#L4377)
+- [`code\test\SDLTest_CommonLogUsage`](../../docs/core_catalog/bindings/code.lm2#L4378) — Logs command line usage info.
+- [`code\test\SDLTest_CommonQuit`](../../docs/core_catalog/bindings/code.lm2#L4379)
+- [`code\test\SDLTest_CompareMemory`](../../docs/core_catalog/bindings/code.lm2#L4380) — Compares 2 memory blocks for equality
+- [`code\test\SDLTest_CompareSurfaces`](../../docs/core_catalog/bindings/code.lm2#L4381) — Compares a surface and with reference image data for equality
+- [`code\test\SDLTest_CompareSurfacesIgnoreTransparentPixels`](../../docs/core_catalog/bindings/code.lm2#L4382)
+- [`code\test\SDLTest_Crc32Calc`](../../docs/core_catalog/bindings/code.lm2#L4383) — calculate a crc32 from a data block
+- [`code\test\SDLTest_Crc32CalcBuffer`](../../docs/core_catalog/bindings/code.lm2#L4384)
+- [`code\test\SDLTest_Crc32CalcEnd`](../../docs/core_catalog/bindings/code.lm2#L4385)
+- [`code\test\SDLTest_Crc32CalcStart`](../../docs/core_catalog/bindings/code.lm2#L4386)
+- [`code\test\SDLTest_Crc32Done`](../../docs/core_catalog/bindings/code.lm2#L4387) — clean up CRC context
+- [`code\test\SDLTest_Crc32Init`](../../docs/core_catalog/bindings/code.lm2#L4388) — Initialize the CRC context
+- [`code\test\SDLTest_CreateTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L4389) — Create a new test suite runner, that will execute the given test suites.
+- [`code\test\SDLTest_DestroyTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L4390) — Destroy a test suite runner.
+- [`code\test\SDLTest_ExecuteTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L4393) — Execute a test suite, using the configured run seed, execution key, filter, etc.
+- [`code\test\SDLTest_GenerateRunSeed`](../../docs/core_catalog/bindings/code.lm2#L4395) — Generates a random run seed string for the harness.
+- [`code\test\SDLTest_Log`](../../docs/core_catalog/bindings/code.lm2#L4397) — Prints given message with a timestamp in the TEST category and INFO priority.
+- [`code\test\SDLTest_LogAllocations`](../../docs/core_catalog/bindings/code.lm2#L4398) — Print a log of any outstanding allocations
+- [`code\test\SDLTest_LogError`](../../docs/core_catalog/bindings/code.lm2#L4400) — Prints given message with a timestamp in the TEST category and the ERROR priority.
+- [`code\test\SDLTest_LogEscapedString`](../../docs/core_catalog/bindings/code.lm2#L4401) — Prints given prefix and buffer.
+- [`code\test\SDLTest_LogMessage`](../../docs/core_catalog/bindings/code.lm2#L4402) — Prints given message with a timestamp in the TEST category and given priority.
+- [`code\test\SDLTest_Md5Final`](../../docs/core_catalog/bindings/code.lm2#L4403)
+- [`code\test\SDLTest_Md5Init`](../../docs/core_catalog/bindings/code.lm2#L4404)
+- [`code\test\SDLTest_Md5Update`](../../docs/core_catalog/bindings/code.lm2#L4405) — update digest from variable length data
+- [`code\test\SDLTest_PrintEvent`](../../docs/core_catalog/bindings/code.lm2#L4406) — Print the details of an event.
+- [`code\test\SDLTest_RandFillAllocations`](../../docs/core_catalog/bindings/code.lm2#L4407) — Fill allocations with random data
+- [`code\test\SDLTest_TrackAllocations`](../../docs/core_catalog/bindings/code.lm2#L4439) — Start tracking SDL memory allocations
 
 ### Test data and randomized inputs
 
@@ -120,31 +120,31 @@ Generators prepare assertion values and exercise different input cases.
 | `size`, `maxLength` | Exact or maximum generated ASCII-string length. |
 | `min`, `max`, `boundary1`, `boundary2`, `validDomain` | Numeric bounds. `validDomain` selects boundary values inside the interval or adjacent values outside it. |
 
-- [`code\test\SDLTest_FuzzerInit`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42780) — Initializes the fuzzer for a test
-- [`code\test\SDLTest_GetFuzzerInvocationCount`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42805) — Get the invocation count for the fuzzer since last ...FuzzerInit.
-- [`code\test\SDLTest_RandomAsciiString`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42953) — Generates random null-terminated string.
-- [`code\test\SDLTest_RandomAsciiStringOfSize`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42964) — Generates random null-terminated string.
-- [`code\test\SDLTest_RandomAsciiStringWithMaximumLength`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42976) — Generates random null-terminated string.
-- [`code\test\SDLTest_RandomDouble`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42988)
-- [`code\test\SDLTest_RandomFloat`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L42999)
-- [`code\test\SDLTest_RandomIntegerInRange`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43010)
-- [`code\test\SDLTest_RandomSint16`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43023)
-- [`code\test\SDLTest_RandomSint16BoundaryValue`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43034)
-- [`code\test\SDLTest_RandomSint32`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43048)
-- [`code\test\SDLTest_RandomSint32BoundaryValue`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43059)
-- [`code\test\SDLTest_RandomSint64`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43073)
-- [`code\test\SDLTest_RandomSint64BoundaryValue`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43084)
-- [`code\test\SDLTest_RandomSint8`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43098)
-- [`code\test\SDLTest_RandomSint8BoundaryValue`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43109)
-- [`code\test\SDLTest_RandomUint16`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43123)
-- [`code\test\SDLTest_RandomUint16BoundaryValue`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43134)
-- [`code\test\SDLTest_RandomUint32`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43148)
-- [`code\test\SDLTest_RandomUint32BoundaryValue`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43159)
-- [`code\test\SDLTest_RandomUint64`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43173)
-- [`code\test\SDLTest_RandomUint64BoundaryValue`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43184)
-- [`code\test\SDLTest_RandomUint8`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43198)
-- [`code\test\SDLTest_RandomUint8BoundaryValue`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43209)
-- [`code\test\SDLTest_RandomUnitDouble`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43223)
-- [`code\test\SDLTest_RandomUnitFloat`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43234)
+- [`code\test\SDLTest_FuzzerInit`](../../docs/core_catalog/bindings/code.lm2#L4394) — Initializes the fuzzer for a test
+- [`code\test\SDLTest_GetFuzzerInvocationCount`](../../docs/core_catalog/bindings/code.lm2#L4396) — Get the invocation count for the fuzzer since last ...FuzzerInit.
+- [`code\test\SDLTest_RandomAsciiString`](../../docs/core_catalog/bindings/code.lm2#L4408) — Generates random null-terminated string.
+- [`code\test\SDLTest_RandomAsciiStringOfSize`](../../docs/core_catalog/bindings/code.lm2#L4409) — Generates random null-terminated string.
+- [`code\test\SDLTest_RandomAsciiStringWithMaximumLength`](../../docs/core_catalog/bindings/code.lm2#L4410) — Generates random null-terminated string.
+- [`code\test\SDLTest_RandomDouble`](../../docs/core_catalog/bindings/code.lm2#L4411)
+- [`code\test\SDLTest_RandomFloat`](../../docs/core_catalog/bindings/code.lm2#L4412)
+- [`code\test\SDLTest_RandomIntegerInRange`](../../docs/core_catalog/bindings/code.lm2#L4413)
+- [`code\test\SDLTest_RandomSint16`](../../docs/core_catalog/bindings/code.lm2#L4414)
+- [`code\test\SDLTest_RandomSint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L4415)
+- [`code\test\SDLTest_RandomSint32`](../../docs/core_catalog/bindings/code.lm2#L4416)
+- [`code\test\SDLTest_RandomSint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L4417)
+- [`code\test\SDLTest_RandomSint64`](../../docs/core_catalog/bindings/code.lm2#L4418)
+- [`code\test\SDLTest_RandomSint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L4419)
+- [`code\test\SDLTest_RandomSint8`](../../docs/core_catalog/bindings/code.lm2#L4420)
+- [`code\test\SDLTest_RandomSint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L4421)
+- [`code\test\SDLTest_RandomUint16`](../../docs/core_catalog/bindings/code.lm2#L4422)
+- [`code\test\SDLTest_RandomUint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L4423)
+- [`code\test\SDLTest_RandomUint32`](../../docs/core_catalog/bindings/code.lm2#L4424)
+- [`code\test\SDLTest_RandomUint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L4425)
+- [`code\test\SDLTest_RandomUint64`](../../docs/core_catalog/bindings/code.lm2#L4426)
+- [`code\test\SDLTest_RandomUint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L4427)
+- [`code\test\SDLTest_RandomUint8`](../../docs/core_catalog/bindings/code.lm2#L4428)
+- [`code\test\SDLTest_RandomUint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L4429)
+- [`code\test\SDLTest_RandomUnitDouble`](../../docs/core_catalog/bindings/code.lm2#L4430)
+- [`code\test\SDLTest_RandomUnitFloat`](../../docs/core_catalog/bindings/code.lm2#L4431)
 
 [All operator groups](../operators.en.md)

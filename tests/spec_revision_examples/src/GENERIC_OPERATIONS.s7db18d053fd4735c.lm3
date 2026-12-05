@@ -1,0 +1,43 @@
+RxClassConfig:
+    @: values 0
+    int: inverted 0
+
+RxClassMake:
+    @: values
+    int: inverted
+    return: @
+    make:
+        @: config (@: values 0; int: inverted 0)
+        config\values := values
+        config\inverted := inverted
+        return: RxPrimitiveMake\make(@RxClassProbe\probe; config)
+
+RxMembers:
+    @: values
+    return: @
+    oneOf:
+        return: RxClassMake\make(values; 0)
+    noneOf:
+        return: RxClassMake\make(values; 1)
+
+RxClassProbe:
+    @RxClassConfig: payload
+    @RxPreparedSource: source
+    int: position
+    @: captures
+    return: int
+    probe:
+        throws: copy(@FxThrows\pattern)
+        @: heldPayload payload
+        @: heldSource source
+        int: heldPosition position
+        @: heldCaptures captures
+        @: prepare heldSource\domain\literalUnits
+        @: values prepare(value := heldPayload\values; profile := heldSource\profile)
+        if: heldPosition = length(heldSource\units)
+            return: -1
+        @: item FxSeqRead\read(heldSource\units; heldPosition)
+        int: found FxKeyIndex\find(values; item) >= 0
+        if: found = heldPayload\inverted
+            return: -1
+        return: heldPosition + 1

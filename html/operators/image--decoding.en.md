@@ -10,18 +10,18 @@ Group: `image`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/base_stb.lm3) | Image loading and processing, fonts, geometry and utility containers. |
-| cute_png | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3) | PNG processing and DEFLATE decompression. |
-| gifdec | [Help](../../docs/core_catalog/bindings/graphics_gifdec.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_gifdec.lm3) | Decode GIF frames and compose RGB canvases using a live GIF decoder and its active palette. |
-| libspng | [Help](../../docs/core_catalog/bindings/graphics_libspng.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_libspng.lm3) | Decode and encode PNG data with explicit contexts and checked output sizes. |
-| LodePNG | [Help](../../docs/core_catalog/bindings/graphics_lodepng.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_lodepng.lm3) | LodePNG handles PNG compression, decompression and explicit input/output color modes. |
-| NanoJPEG | [Help](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_nanojpeg.lm3) | Decode baseline JPEG images into library-owned buffers; the retained decoder keeps one global image state. |
-| QOI | [Help](../../docs/core_catalog/bindings/graphics_qoi.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_qoi.lm3) | Encode and decode Quite OK Image data; successful decoding returns an owned pixel buffer. |
-| TJpgDec | [Help](../../docs/core_catalog/bindings/graphics_tjpgdec.help.lmx) | [Adapters](../../docs/core_catalog/bindings/graphics_tjpgdec.lm3) | Decode baseline JPEG through a synchronous stream callback and caller-provided work pool. |
-| libwebp | [Help](../../docs/core_catalog/bindings/media_libwebp.help.lmx) | [Adapters](../../docs/core_catalog/bindings/media_libwebp.lm3) | WebP encoding and decoding, color conversion and animation containers. |
-| LibNSBMP | [Help](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.help.lmx) | [Adapters](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.lm3) | Analyze BMP and ICO data, select the closest icon size and decode through caller-supplied bitmap callbacks. |
-| LibNSGIF | [Help](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lmx) | [Adapters](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.lm3) | Scan and decode animated GIF data, distinguishing global palettes from per-frame palettes. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L92943) | Image loading and processing, fonts, geometry and utility containers. |
+| cute_png | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2669) | PNG processing and DEFLATE decompression. |
+| gifdec | [Help](../../docs/core_catalog/bindings/graphics_gifdec.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2993) | Decode GIF frames and compose RGB canvases using a live GIF decoder and its active palette. |
+| libspng | [Help](../../docs/core_catalog/bindings/graphics_libspng.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L82815) | Decode and encode PNG data with explicit contexts and checked output sizes. |
+| LodePNG | [Help](../../docs/core_catalog/bindings/graphics_lodepng.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L87221) | LodePNG handles PNG compression, decompression and explicit input/output color modes. |
+| NanoJPEG | [Help](../../docs/core_catalog/bindings/graphics_nanojpeg.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L88885) | Decode baseline JPEG images into library-owned buffers; the retained decoder keeps one global image state. |
+| QOI | [Help](../../docs/core_catalog/bindings/graphics_qoi.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L89630) | Encode and decode Quite OK Image data; successful decoding returns an owned pixel buffer. |
+| TJpgDec | [Help](../../docs/core_catalog/bindings/graphics_tjpgdec.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L100542) | Decode baseline JPEG through a synchronous stream callback and caller-provided work pool. |
+| libwebp | [Help](../../docs/core_catalog/bindings/media_libwebp.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L84154) | WebP encoding and decoding, color conversion and animation containers. |
+| LibNSBMP | [Help](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L82306) | Analyze BMP and ICO data, select the closest icon size and decode through caller-supplied bitmap callbacks. |
+| LibNSGIF | [Help](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L82507) | Scan and decode animated GIF data, distinguishing global palettes from per-frame palettes. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L90609) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 <a id="purpose-decoding"></a>
 ## Decoding and reading
@@ -45,20 +45,20 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 | `webp_data` | Input WebP-animation byte-array description. |
 | `arg1`, `arg2`, `arg3`, `arg4` | WebPAnimDecoderNewInternal takes WebP data, options and ABI version. WebPGetFeaturesInternal takes input bytes, byte count, output features and ABI version, in arg1…arg4 order. |
 
-- [`image\WebPAnimDecoderDelete`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1439)
-- [`image\WebPAnimDecoderGetInfo`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1463)
-- [`image\WebPAnimDecoderNew`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1502)
-- [`image\WebPAnimDecoderNewInternal`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1515)
-- [`image\WebPAnimDecoderReset`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1554)
-- [`image\WebPGetFeatures`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2375)
-- [`image\WebPGetFeaturesInternal`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2389)
-- [`image\WebPGetInfo`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2404)
-- [`image\WebPIDecGetRGB`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2433)
-- [`image\WebPIDecGetYUV`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2449)
-- [`image\WebPIDecGetYUVA`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2468)
-- [`image\stbi_zlib_decode_malloc_guesssize_headerflag`](../../docs/core_catalog/bindings/base_stb.lm3#L4323)
-- [`image\stbi_zlib_decode_noheader_buffer`](../../docs/core_catalog/bindings/base_stb.lm3#L4339)
-- [`image\stbi_zlib_decode_noheader_malloc`](../../docs/core_catalog/bindings/base_stb.lm3#L4354)
+- [`image\WebPAnimDecoderDelete`](../../docs/core_catalog/bindings/image.lm2#L100726)
+- [`image\WebPAnimDecoderGetInfo`](../../docs/core_catalog/bindings/image.lm2#L100728)
+- [`image\WebPAnimDecoderNew`](../../docs/core_catalog/bindings/image.lm2#L100731)
+- [`image\WebPAnimDecoderNewInternal`](../../docs/core_catalog/bindings/image.lm2#L100732)
+- [`image\WebPAnimDecoderReset`](../../docs/core_catalog/bindings/image.lm2#L100735)
+- [`image\WebPGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L100796)
+- [`image\WebPGetFeaturesInternal`](../../docs/core_catalog/bindings/image.lm2#L100797)
+- [`image\WebPGetInfo`](../../docs/core_catalog/bindings/image.lm2#L100798)
+- [`image\WebPIDecGetRGB`](../../docs/core_catalog/bindings/image.lm2#L100801)
+- [`image\WebPIDecGetYUV`](../../docs/core_catalog/bindings/image.lm2#L100802)
+- [`image\WebPIDecGetYUVA`](../../docs/core_catalog/bindings/image.lm2#L100803)
+- [`image\stbi_zlib_decode_malloc_guesssize_headerflag`](../../docs/core_catalog/bindings/image.lm2#L101205)
+- [`image\stbi_zlib_decode_noheader_buffer`](../../docs/core_catalog/bindings/image.lm2#L101206)
+- [`image\stbi_zlib_decode_noheader_malloc`](../../docs/core_catalog/bindings/image.lm2#L101207)
 
 <a id="family-decoding-incremental"></a>
 ### Frame and incremental decoding
@@ -79,27 +79,27 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 | `output_stride`, `luma_stride`, `u_stride`, `v_stride`, `a_stride` | Byte row stride of pixels or a plane. GetRGB/GetYUV returns stride with decoded-data addresses; Into/New takes supplied-storage stride. |
 | `arg1`, `arg2` | In WebPInitDecBufferInternal/WebPInitDecoderConfigInternal, arg1 receives the buffer/configuration description; arg2 is the decoder ABI version. |
 
-- [`image\WebPAnimDecoderGetNext`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1476)
-- [`image\WebPAnimDecoderHasMoreFrames`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1490)
-- [`image\WebPIAppend`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2419)
-- [`image\WebPIDecode`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2489)
-- [`image\WebPIDecodedArea`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2503)
-- [`image\WebPIDelete`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2519)
-- [`image\WebPINewDecoder`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2531)
-- [`image\WebPINewRGB`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2543)
-- [`image\WebPINewYUV`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2558)
-- [`image\WebPINewYUVA`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2578)
-- [`image\WebPIUpdate`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2601)
-- [`image\WebPInitDecBuffer`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2615)
-- [`image\WebPInitDecBufferInternal`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2627)
-- [`image\WebPInitDecoderConfig`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2640)
-- [`image\WebPInitDecoderConfigInternal`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2652)
-- [`image\WebPIsAlphaMode`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2665)
-- [`image\WebPIsPremultipliedMode`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2677)
-- [`image\WebPIsRGBMode`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2689)
-- [`image\spng_decode_row`](../../docs/core_catalog/bindings/graphics_libspng.lm3#L650)
-- [`image\spng_decode_scanline`](../../docs/core_catalog/bindings/graphics_libspng.lm3#L664)
-- [`image\stbi_load_gif_from_memory`](../../docs/core_catalog/bindings/base_stb.lm3#L3835)
+- [`image\WebPAnimDecoderGetNext`](../../docs/core_catalog/bindings/image.lm2#L100729)
+- [`image\WebPAnimDecoderHasMoreFrames`](../../docs/core_catalog/bindings/image.lm2#L100730)
+- [`image\WebPIAppend`](../../docs/core_catalog/bindings/image.lm2#L100800)
+- [`image\WebPIDecode`](../../docs/core_catalog/bindings/image.lm2#L100804)
+- [`image\WebPIDecodedArea`](../../docs/core_catalog/bindings/image.lm2#L100805)
+- [`image\WebPIDelete`](../../docs/core_catalog/bindings/image.lm2#L100806)
+- [`image\WebPINewDecoder`](../../docs/core_catalog/bindings/image.lm2#L100807)
+- [`image\WebPINewRGB`](../../docs/core_catalog/bindings/image.lm2#L100808)
+- [`image\WebPINewYUV`](../../docs/core_catalog/bindings/image.lm2#L100809)
+- [`image\WebPINewYUVA`](../../docs/core_catalog/bindings/image.lm2#L100810)
+- [`image\WebPIUpdate`](../../docs/core_catalog/bindings/image.lm2#L100811)
+- [`image\WebPInitDecBuffer`](../../docs/core_catalog/bindings/image.lm2#L100812)
+- [`image\WebPInitDecBufferInternal`](../../docs/core_catalog/bindings/image.lm2#L100813)
+- [`image\WebPInitDecoderConfig`](../../docs/core_catalog/bindings/image.lm2#L100814)
+- [`image\WebPInitDecoderConfigInternal`](../../docs/core_catalog/bindings/image.lm2#L100815)
+- [`image\WebPIsAlphaMode`](../../docs/core_catalog/bindings/image.lm2#L100816)
+- [`image\WebPIsPremultipliedMode`](../../docs/core_catalog/bindings/image.lm2#L100817)
+- [`image\WebPIsRGBMode`](../../docs/core_catalog/bindings/image.lm2#L100818)
+- [`image\spng_decode_row`](../../docs/core_catalog/bindings/image.lm2#L101047)
+- [`image\spng_decode_scanline`](../../docs/core_catalog/bindings/image.lm2#L101048)
+- [`image\stbi_load_gif_from_memory`](../../docs/core_catalog/bindings/image.lm2#L101175)
 
 <a id="family-decoding-files"></a>
 ### Reading files and streams
@@ -116,23 +116,23 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 | `x`, `y` | Output image dimensions in stbi_load*. |
 | `infunc`, `dev`, `pool`, `sz_pool` | JPEG input callback, its context and workspace with byte size. Keep pool alive while decoder jd uses it. |
 
-- [`image\SDL_LoadBMP`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51459) — Load a BMP image from a file.
-- [`image\SDL_LoadBMP_IO`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51471) — Load a BMP image from a seekable SDL data stream.
-- [`image\SDL_LoadPNG`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51550) — Load a PNG image from a file.
-- [`image\SDL_LoadPNG_IO`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51562) — Load a PNG image from a seekable SDL data stream.
-- [`image\SDL_LoadSurface`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51575) — Load a BMP or PNG image from a file.
-- [`image\SDL_LoadSurface_IO`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51587) — Load a BMP or PNG image from a seekable SDL data stream.
-- [`image\jd_prepare`](../../docs/core_catalog/bindings/graphics_tjpgdec.lm3#L41)
-- [`image\lodepng_decode24_file`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1142)
-- [`image\lodepng_decode32_file`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1173)
-- [`image\lodepng_decode_file`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1188)
-- [`image\lodepng_load_file`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1586)
-- [`image\stbi_load_16_from_callbacks`](../../docs/core_catalog/bindings/base_stb.lm3#L3735)
-- [`image\stbi_load_from_callbacks`](../../docs/core_catalog/bindings/base_stb.lm3#L3769)
-- [`image\stbi_load_from_file`](../../docs/core_catalog/bindings/base_stb.lm3#L3786)
-- [`image\stbi_load_from_file_16`](../../docs/core_catalog/bindings/base_stb.lm3#L3802)
-- [`image\stbi_loadf_from_callbacks`](../../docs/core_catalog/bindings/base_stb.lm3#L3870)
-- [`image\stbi_loadf_from_file`](../../docs/core_catalog/bindings/base_stb.lm3#L3887)
+- [`image\LoadBMP`](../../docs/core_catalog/bindings/image.lm2#L100675) — Load a BMP image from a file.
+- [`image\LoadBMP_IO`](../../docs/core_catalog/bindings/image.lm2#L100676) — Load a BMP image from a seekable SDL data stream.
+- [`image\LoadPNG`](../../docs/core_catalog/bindings/image.lm2#L100677) — Load a PNG image from a file.
+- [`image\LoadPNG_IO`](../../docs/core_catalog/bindings/image.lm2#L100678) — Load a PNG image from a seekable SDL data stream.
+- [`image\LoadSurface`](../../docs/core_catalog/bindings/image.lm2#L100679) — Load a BMP or PNG image from a file.
+- [`image\LoadSurface_IO`](../../docs/core_catalog/bindings/image.lm2#L100680) — Load a BMP or PNG image from a seekable SDL data stream.
+- [`image\jd_prepare`](../../docs/core_catalog/bindings/image.lm2#L100906)
+- [`image\lodepng_decode24_file`](../../docs/core_catalog/bindings/image.lm2#L100944)
+- [`image\lodepng_decode32_file`](../../docs/core_catalog/bindings/image.lm2#L100946)
+- [`image\lodepng_decode_file`](../../docs/core_catalog/bindings/image.lm2#L100947)
+- [`image\lodepng_load_file`](../../docs/core_catalog/bindings/image.lm2#L100975)
+- [`image\stbi_load_16_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L101169)
+- [`image\stbi_load_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L101171)
+- [`image\stbi_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L101172)
+- [`image\stbi_load_from_file_16`](../../docs/core_catalog/bindings/image.lm2#L101173)
+- [`image\stbi_loadf_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L101177)
+- [`image\stbi_loadf_from_file`](../../docs/core_catalog/bindings/image.lm2#L101178)
 
 <a id="example-capi_2d369764c2d816c7"></a>
 #### Example: `image\jd_prepare`
@@ -143,12 +143,11 @@ A 16-byte zero stream reaches EOF before an SOI marker and returns JDR_INP.
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_graphics_tjpgdec\capi_2d369764c2d816c7(request := activeRequest)
+            return: image\tjpgdec\prepared\jd_prepare(request := activeRequest)
 ```
 
 The prepared request contains these native arguments:
@@ -168,7 +167,7 @@ Conditions of this example:
 
 The example check expects: `2`.
 
-[LMX example](../../docs/core_catalog/bindings/graphics_tjpgdec.help.lmx#L63) · [LMX test](../../docs/core_catalog/bindings/graphics_tjpgdec.help.lmx#L85)
+[LMX example](../../docs/core_catalog/bindings/graphics_tjpgdec.help.lmx#L65) · [LMX test](../../docs/core_catalog/bindings/graphics_tjpgdec.help.lmx#L86)
 
 <a id="family-decoding-memory"></a>
 ### Decoding memory and reading pixels
@@ -192,61 +191,61 @@ The example check expects: `2`.
 | `flags`, `flag_true_if_should_flip`, `flag_true_if_should_unpremultiply` | Decode flags and stb_image vertical-flip/unpremultiply settings. |
 | `arg1`, `arg2` | In WebPAnimDecoderOptionsInitInternal: arg1 receives animation options; arg2 is the ABI version. |
 
-- [`image\SDL_ReadSurfacePixel`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52703) — Retrieves a single pixel from a surface.
-- [`image\SDL_ReadSurfacePixelFloat`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52721) — Retrieves a single pixel from a surface.
-- [`image\WebPAnimDecoderGetDemuxer`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1451)
-- [`image\WebPAnimDecoderOptionsInit`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1529)
-- [`image\WebPAnimDecoderOptionsInitInternal`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1541)
-- [`image\WebPDecode`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1830)
-- [`image\WebPDecodeARGB`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1844)
-- [`image\WebPDecodeARGBInto`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1859)
-- [`image\WebPDecodeBGR`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1875)
-- [`image\WebPDecodeBGRA`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1890)
-- [`image\WebPDecodeBGRAInto`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1905)
-- [`image\WebPDecodeBGRInto`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1921)
-- [`image\WebPDecodeRGB`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1937)
-- [`image\WebPDecodeRGBA`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1952)
-- [`image\WebPDecodeRGBAInto`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1967)
-- [`image\WebPDecodeRGBInto`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1983)
-- [`image\WebPDecodeYUV`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1999)
-- [`image\WebPDecodeYUVInto`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2018) — WebPDecodeYUVInto() is a variant of WebPDecodeYUV() that operates directly into pre-allocated luma/chroma plane buffers.
-- [`image\WebPGetDecoderVersion`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1307)
-- [`image\WebPValidateDecoderConfig`](../../docs/core_catalog/bindings/media_libwebp.lm3#L3332)
-- [`image\bmp_decode`](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.lm3#L117)
-- [`image\bmp_decode_trans`](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.lm3#L129) — Decode a BMP using "limited transparency"
-- [`image\cp_inflate`](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3#L218)
-- [`image\cp_load_blank`](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3#L233)
-- [`image\cp_load_indexed_png`](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3#L246)
-- [`image\cp_load_indexed_png_mem`](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3#L258)
-- [`image\cp_load_png`](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3#L271)
-- [`image\cp_load_png_mem`](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3#L283)
-- [`image\cp_load_png_wh`](../../docs/core_catalog/bindings/bundles_extra_cute_png.lm3#L296)
-- [`image\jd_decomp`](../../docs/core_catalog/bindings/graphics_tjpgdec.lm3#L27)
-- [`image\lodepng_decode`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1109)
-- [`image\lodepng_decode24`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1126)
-- [`image\lodepng_decode32`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1157)
-- [`image\lodepng_decode_memory`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1205)
-- [`image\lodepng_decoder_settings_init`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1223)
-- [`image\lodepng_inflate`](../../docs/core_catalog/bindings/graphics_lodepng.lm3#L1466)
-- [`image\njDecode`](../../docs/core_catalog/bindings/graphics_nanojpeg.lm3#L81)
-- [`image\nsgif_frame_decode`](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.lm3#L187) — Decodes a GIF frame.
-- [`image\qoi_decode`](../../docs/core_catalog/bindings/graphics_qoi.lm3#L45)
-- [`image\spng_decode_chunks`](../../docs/core_catalog/bindings/graphics_libspng.lm3#L622)
-- [`image\spng_decode_image`](../../docs/core_catalog/bindings/graphics_libspng.lm3#L634)
-- [`image\spng_decoded_image_size`](../../docs/core_catalog/bindings/graphics_libspng.lm3#L678)
-- [`image\stbi_load`](../../docs/core_catalog/bindings/base_stb.lm3#L3703)
-- [`image\stbi_load_16`](../../docs/core_catalog/bindings/base_stb.lm3#L3719)
-- [`image\stbi_load_16_from_memory`](../../docs/core_catalog/bindings/base_stb.lm3#L3752)
-- [`image\stbi_load_from_memory`](../../docs/core_catalog/bindings/base_stb.lm3#L3818)
-- [`image\stbi_loadf`](../../docs/core_catalog/bindings/base_stb.lm3#L3854)
-- [`image\stbi_loadf_from_memory`](../../docs/core_catalog/bindings/base_stb.lm3#L3903)
-- [`image\stbi_set_flip_vertically_on_load`](../../docs/core_catalog/bindings/base_stb.lm3#L3920)
-- [`image\stbi_set_flip_vertically_on_load_thread`](../../docs/core_catalog/bindings/base_stb.lm3#L3932)
-- [`image\stbi_set_unpremultiply_on_load`](../../docs/core_catalog/bindings/base_stb.lm3#L3944)
-- [`image\stbi_set_unpremultiply_on_load_thread`](../../docs/core_catalog/bindings/base_stb.lm3#L3956)
-- [`image\stbi_zlib_decode_buffer`](../../docs/core_catalog/bindings/base_stb.lm3#L4279)
-- [`image\stbi_zlib_decode_malloc`](../../docs/core_catalog/bindings/base_stb.lm3#L4294)
-- [`image\stbi_zlib_decode_malloc_guesssize`](../../docs/core_catalog/bindings/base_stb.lm3#L4308)
+- [`image\ReadSurfacePixel`](../../docs/core_catalog/bindings/image.lm2#L100690) — Retrieves a single pixel from a surface.
+- [`image\ReadSurfacePixelFloat`](../../docs/core_catalog/bindings/image.lm2#L100691) — Retrieves a single pixel from a surface.
+- [`image\WebPAnimDecoderGetDemuxer`](../../docs/core_catalog/bindings/image.lm2#L100727)
+- [`image\WebPAnimDecoderOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L100733)
+- [`image\WebPAnimDecoderOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L100734)
+- [`image\WebPDecode`](../../docs/core_catalog/bindings/image.lm2#L100756)
+- [`image\WebPDecodeARGB`](../../docs/core_catalog/bindings/image.lm2#L100757)
+- [`image\WebPDecodeARGBInto`](../../docs/core_catalog/bindings/image.lm2#L100758)
+- [`image\WebPDecodeBGR`](../../docs/core_catalog/bindings/image.lm2#L100759)
+- [`image\WebPDecodeBGRA`](../../docs/core_catalog/bindings/image.lm2#L100760)
+- [`image\WebPDecodeBGRAInto`](../../docs/core_catalog/bindings/image.lm2#L100761)
+- [`image\WebPDecodeBGRInto`](../../docs/core_catalog/bindings/image.lm2#L100762)
+- [`image\WebPDecodeRGB`](../../docs/core_catalog/bindings/image.lm2#L100763)
+- [`image\WebPDecodeRGBA`](../../docs/core_catalog/bindings/image.lm2#L100764)
+- [`image\WebPDecodeRGBAInto`](../../docs/core_catalog/bindings/image.lm2#L100765)
+- [`image\WebPDecodeRGBInto`](../../docs/core_catalog/bindings/image.lm2#L100766)
+- [`image\WebPDecodeYUV`](../../docs/core_catalog/bindings/image.lm2#L100767)
+- [`image\WebPDecodeYUVInto`](../../docs/core_catalog/bindings/image.lm2#L100768) — WebPDecodeYUVInto() is a variant of WebPDecodeYUV() that operates directly into pre-allocated luma/chroma plane buffers.
+- [`image\WebPGetDecoderVersion`](../../docs/core_catalog/bindings/image.lm2#L100793)
+- [`image\WebPValidateDecoderConfig`](../../docs/core_catalog/bindings/image.lm2#L100866)
+- [`image\bmp_decode`](../../docs/core_catalog/bindings/image.lm2#L100871)
+- [`image\bmp_decode_trans`](../../docs/core_catalog/bindings/image.lm2#L100872) — Decode a BMP using "limited transparency"
+- [`image\cp_inflate`](../../docs/core_catalog/bindings/image.lm2#L100879)
+- [`image\cp_load_blank`](../../docs/core_catalog/bindings/image.lm2#L100880)
+- [`image\cp_load_indexed_png`](../../docs/core_catalog/bindings/image.lm2#L100881)
+- [`image\cp_load_indexed_png_mem`](../../docs/core_catalog/bindings/image.lm2#L100882)
+- [`image\cp_load_png`](../../docs/core_catalog/bindings/image.lm2#L100883)
+- [`image\cp_load_png_mem`](../../docs/core_catalog/bindings/image.lm2#L100884)
+- [`image\cp_load_png_wh`](../../docs/core_catalog/bindings/image.lm2#L100885)
+- [`image\jd_decomp`](../../docs/core_catalog/bindings/image.lm2#L100905)
+- [`image\lodepng_decode`](../../docs/core_catalog/bindings/image.lm2#L100942)
+- [`image\lodepng_decode24`](../../docs/core_catalog/bindings/image.lm2#L100943)
+- [`image\lodepng_decode32`](../../docs/core_catalog/bindings/image.lm2#L100945)
+- [`image\lodepng_decode_memory`](../../docs/core_catalog/bindings/image.lm2#L100948)
+- [`image\lodepng_decoder_settings_init`](../../docs/core_catalog/bindings/image.lm2#L100949)
+- [`image\lodepng_inflate`](../../docs/core_catalog/bindings/image.lm2#L100966)
+- [`image\njDecode`](../../docs/core_catalog/bindings/image.lm2#L100993)
+- [`image\nsgif_frame_decode`](../../docs/core_catalog/bindings/image.lm2#L101005) — Decodes a GIF frame.
+- [`image\qoi_decode`](../../docs/core_catalog/bindings/image.lm2#L101038)
+- [`image\spng_decode_chunks`](../../docs/core_catalog/bindings/image.lm2#L101045)
+- [`image\spng_decode_image`](../../docs/core_catalog/bindings/image.lm2#L101046)
+- [`image\spng_decoded_image_size`](../../docs/core_catalog/bindings/image.lm2#L101049)
+- [`image\stbi_load`](../../docs/core_catalog/bindings/image.lm2#L101167)
+- [`image\stbi_load_16`](../../docs/core_catalog/bindings/image.lm2#L101168)
+- [`image\stbi_load_16_from_memory`](../../docs/core_catalog/bindings/image.lm2#L101170)
+- [`image\stbi_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L101174)
+- [`image\stbi_loadf`](../../docs/core_catalog/bindings/image.lm2#L101176)
+- [`image\stbi_loadf_from_memory`](../../docs/core_catalog/bindings/image.lm2#L101179)
+- [`image\stbi_set_flip_vertically_on_load`](../../docs/core_catalog/bindings/image.lm2#L101180)
+- [`image\stbi_set_flip_vertically_on_load_thread`](../../docs/core_catalog/bindings/image.lm2#L101181)
+- [`image\stbi_set_unpremultiply_on_load`](../../docs/core_catalog/bindings/image.lm2#L101182)
+- [`image\stbi_set_unpremultiply_on_load_thread`](../../docs/core_catalog/bindings/image.lm2#L101183)
+- [`image\stbi_zlib_decode_buffer`](../../docs/core_catalog/bindings/image.lm2#L101202)
+- [`image\stbi_zlib_decode_malloc`](../../docs/core_catalog/bindings/image.lm2#L101203)
+- [`image\stbi_zlib_decode_malloc_guesssize`](../../docs/core_catalog/bindings/image.lm2#L101204)
 
 <a id="example-capi_b4fa37c89c11a23d"></a>
 #### Example: `image\WebPGetDecoderVersion`
@@ -258,7 +257,7 @@ Examples:
     usage:
         return: int
         run:
-            return: C99Direct_capi_b4fa37c89c11a23d\invoke()
+            return: image\WebPGetDecoderVersion()
 ```
 
 Conditions of this example:
@@ -267,7 +266,7 @@ Conditions of this example:
 
 The example check expects: `67072`.
 
-[LMX example](../../docs/core_catalog/bindings/media_libwebp.help.lmx#L40) · [LMX test](../../docs/core_catalog/bindings/media_libwebp.help.lmx#L53)
+[LMX example](../../docs/core_catalog/bindings/media_libwebp.help.lmx#L42) · [LMX test](../../docs/core_catalog/bindings/media_libwebp.help.lmx#L55)
 
 <a id="example-capi_aaeba1d4aaa853bc"></a>
 #### Example: `image\cp_inflate`
@@ -278,12 +277,11 @@ Inflate a single stored DEFLATE block containing the bytes abc.
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_bundles_extra_cute_png\capi_aaeba1d4aaa853bc(request := activeRequest)
+            return: image\cute_png\prepared\cp_inflate(request := activeRequest)
 ```
 
 The prepared request contains these native arguments:
@@ -301,7 +299,7 @@ Conditions of this example:
 
 The example check expects: `1`.
 
-[LMX example](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lmx#L60) · [LMX test](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lmx#L82)
+[LMX example](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lmx#L62) · [LMX test](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lmx#L83)
 
 <a id="example-capi_3d56ff4bdb00c6eb"></a>
 #### Example: `image\qoi_decode`
@@ -312,12 +310,11 @@ Reject a 22-byte all-zero input as an invalid QOI header before allocating pixel
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_graphics_qoi\capi_3d56ff4bdb00c6eb(request := activeRequest)
+            return: image\qoi\prepared\qoi_decode(request := activeRequest)
 ```
 
 The prepared request contains these native arguments:
@@ -331,7 +328,7 @@ The prepared request contains these native arguments:
 
 The example check expects: `1`.
 
-[LMX example](../../docs/core_catalog/bindings/graphics_qoi.help.lmx#L59) · [LMX test](../../docs/core_catalog/bindings/graphics_qoi.help.lmx#L81)
+[LMX example](../../docs/core_catalog/bindings/graphics_qoi.help.lmx#L61) · [LMX test](../../docs/core_catalog/bindings/graphics_qoi.help.lmx#L82)
 
 <a id="example-capi_990f3d70ee3bd816"></a>
 #### Example: `image\spng_decoded_image_size`
@@ -342,12 +339,11 @@ Request the RGBA8 byte count of a valid 1 by 1 PNG: the buffer requires 4 bytes.
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_graphics_libspng\capi_990f3d70ee3bd816(request := activeRequest)
+            return: image\libspng\prepared\spng_decoded_image_size(request := activeRequest)
 ```
 
 The prepared request contains these native arguments:
@@ -364,7 +360,7 @@ Conditions of this example:
 
 The example check expects: `0`.
 
-[LMX example](../../docs/core_catalog/bindings/graphics_libspng.help.lmx#L56) · [LMX test](../../docs/core_catalog/bindings/graphics_libspng.help.lmx#L78)
+[LMX example](../../docs/core_catalog/bindings/graphics_libspng.help.lmx#L58) · [LMX test](../../docs/core_catalog/bindings/graphics_libspng.help.lmx#L79)
 
 <a id="family-decoding-container"></a>
 ### Image setup and buffer release
@@ -379,10 +375,10 @@ The example check expects: `0`.
 | `desc`, `channels` | Output QOI description and requested channel count. |
 | `buffer` | Decoded-buffer description whose storage WebPFreeDecBuffer releases. |
 
-- [`image\WebPFreeDecBuffer`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2363)
-- [`image\bmp_analyse`](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.lm3#L90) — Analyse a BMP prior to decoding.
-- [`image\gd_open_gif`](../../docs/core_catalog/bindings/graphics_gifdec.lm3#L100)
-- [`image\ico_analyse`](../../docs/core_catalog/bindings/netsurf_extra_libnsbmp.lm3#L154) — Analyse an ICO prior to decoding.
-- [`image\qoi_read`](../../docs/core_catalog/bindings/graphics_qoi.lm3#L74)
+- [`image\WebPFreeDecBuffer`](../../docs/core_catalog/bindings/image.lm2#L100792)
+- [`image\bmp_analyse`](../../docs/core_catalog/bindings/image.lm2#L100869) — Analyse a BMP prior to decoding.
+- [`image\gd_open_gif`](../../docs/core_catalog/bindings/image.lm2#L100893)
+- [`image\ico_analyse`](../../docs/core_catalog/bindings/image.lm2#L100901) — Analyse an ICO prior to decoding.
+- [`image\qoi_read`](../../docs/core_catalog/bindings/image.lm2#L101040)
 
 [All operator groups](../operators.en.md) · [Images](image.en.md)

@@ -4,7 +4,7 @@
 
 Checker принимает произвольный кандидат, внедряет read, проверяет результат 28 и ровно одно чтение. Good: True/1, biased: False/1, readsTwice: False/2.
 
-**Сопоставимость: полная пара.** В отличие от прежнего закрытого SampleVariant, checker получает функцию Candidate. Общая sample используется вариантами biased и readsTwice, повторный read действительно выполняется. Обе версии передают gain и read явно: checker задаёт их candidate, а biased/readsTwice передают их общему sample. Наблюдаемый договор checker и три отрицательных/положительных случая совпадают.
+**Сопоставимость: полная пара.** В отличие от прежнего закрытого SampleVariant, checker получает функцию Candidate. Общая sample используется вариантами biased и readsTwice, повторный read действительно выполняется. Checker явно задаёт gain и read при вызове candidate. В LMX biased/readsTwice вызывают sample без повторной передачи: им доступны те же значения активного DATA Measurement. В Haskell helper получает эти аргументы явно. Наблюдаемый договор checker и три отрицательных/положительных случая совпадают.
 
 ## LMX — процедурный
 
@@ -16,10 +16,10 @@ Measurement:
     sample:
         return: read() * gain
     biased:
-        return: sample(gain; read) + 1
+        return: sample() + 1
     readsTwice:
         int: discarded read()
-        return: sample(gain; read)
+        return: sample()
 
 SamplingCheck:
     @: candidate
@@ -36,7 +36,7 @@ SamplingCheck:
         return: node\calls = 1
 ```
 
-[Полный исходник](source/lmx/procedural/V03.lm3). 327 непробельных символов; 24 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/V03.lm3). 309 непробельных символов; 24 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -48,10 +48,10 @@ Measurement:
     sample:
         return: read() * gain
     biased:
-        return: sample(gain; read) + 1
+        return: sample() + 1
     readsTwice:
         int: discarded read()
-        return: sample(gain; read)
+        return: sample()
 
 SamplingCheck:
     @: candidate
@@ -66,7 +66,7 @@ SamplingCheck:
         return: result = 28 && node\calls = 1
 ```
 
-[Полный исходник](source/lmx/V03.lm3). 317 непробельных символов; 22 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/V03.lm3). 299 непробельных символов; 22 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -117,6 +117,6 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 327 | 24 |
-| LMX — функциональный | 317 | 22 |
+| LMX — процедурный | 309 | 24 |
+| LMX — функциональный | 299 | 22 |
 | Haskell | 459 | 14 |

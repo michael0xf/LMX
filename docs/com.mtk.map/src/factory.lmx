@@ -4,7 +4,6 @@
 MapFactoryInvoke:
     @: item
     @: key MapNil
-    required: item
     return: int
     run:
         throws: copy(@MapThrows)
@@ -23,7 +22,6 @@ MapFactoryArgument:
     @: item
     []char: name
     int: create 0
-    required: item name
     return: @
     get:
         throws: copy(@MapThrows)
@@ -35,7 +33,6 @@ MapFactoryArgument:
 
 MapFactoryCopy:
     @: item
-    required: item
     return: @
     run:
         throws: copy(@MapThrows)
@@ -51,7 +48,6 @@ MapFactoryCopy:
 
 MapFactoryIf:
     @: item
-    required: item
     return: int
     run:
         throws: copy(@MapThrows)
@@ -69,7 +65,6 @@ MapFactoryIf:
 MapFactoryAttribute:
     @: item
     int: action
-    required: item action
     return: @
     apply:
         throws: copy(@MapThrows)
@@ -97,7 +92,6 @@ MapFactoryAttribute:
 
 MapFactoryAdd:
     @: item
-    required: item
     return: @
     run:
         throws: copy(@MapThrows)
@@ -105,7 +99,6 @@ MapFactoryAdd:
 
 MapFactorySet:
     @: item
-    required: item
     return: @
     run:
         throws: copy(@MapThrows)
@@ -113,7 +106,6 @@ MapFactorySet:
 
 MapFactoryRemove:
     @: item
-    required: item
     return: @
     run:
         throws: copy(@MapThrows)
@@ -121,7 +113,6 @@ MapFactoryRemove:
 
 MapFactoryDelete:
     @: item
-    required: item
     return: @
     run:
         throws: copy(@MapThrows)
@@ -129,7 +120,6 @@ MapFactoryDelete:
 
 MapFactoryNext:
     @: item
-    required: item
     return: int
     run:
         throws: copy(@MapThrows)
@@ -140,7 +130,6 @@ MapFactoryNext:
 
 MapFactoryCall:
     @: item
-    required: item
     return: int
     run:
         throws: copy(@MapThrows)
@@ -155,7 +144,6 @@ MapFactoryChildren:
     @: keys
     int: clear 0
     int: scanOuter 0
-    required: item keys
     return: int
     apply:
         throws: copy(@MapThrows)
@@ -195,7 +183,6 @@ MapFactoryChildren:
 
 MapFactoryBody:
     @: item
-    required: item
     return: int
     run:
         throws: copy(@MapThrows)
@@ -223,7 +210,6 @@ MapFactoryBind:
     @: document
     []char: name
     @: operation
-    required: document name operation
     return: @
     bind:
         throws: copy(@MapThrows)
@@ -233,7 +219,6 @@ MapFactoryBind:
 
 MapFactoryInstall:
     @: document
-    required: document
     return: @
     install:
         throws: copy(@MapThrows)
@@ -271,7 +256,6 @@ MapObjectTransfer:
     int: direction 0
     int: create 0
     int: local 0
-    required: binding item
     return: int
     transfer:
         throws: copy(@MapThrows)
@@ -318,7 +302,6 @@ MapRecipeStep:
 MapRecipeApply:
     @: context
     @: step
-    required: context step
     return: int
     apply:
         throws: copy(@MapThrows)
@@ -342,7 +325,6 @@ MapRecipeApply:
 MapRecipeRun:
     @: item
     @: steps
-    required: item steps
     return: int
     run:
         throws: copy(@MapThrows)
@@ -358,7 +340,6 @@ MapFactoryBulk:
     @: item
     int: clear 0
     int: scanOuter 0
-    required: item
     return: int
     run:
         throws: copy(@MapThrows)
@@ -375,7 +356,6 @@ MapFactoryBulk:
 
 MapFactoryRemoveAll:
     @: item
-    required: item
     return: int
     run:
         throws: copy(@MapThrows)
@@ -383,7 +363,6 @@ MapFactoryRemoveAll:
 
 MapFactoryRemoveChildren:
     @: item
-    required: item
     return: int
     run:
         throws: copy(@MapThrows)
@@ -391,7 +370,6 @@ MapFactoryRemoveChildren:
 
 MapFactoryClearChildren:
     @: item
-    required: item
     return: int
     run:
         throws: copy(@MapThrows)
@@ -399,7 +377,6 @@ MapFactoryClearChildren:
 
 MapFactoryClearAll:
     @: item
-    required: item
     return: int
     run:
         throws: copy(@MapThrows)
@@ -407,7 +384,6 @@ MapFactoryClearAll:
 
 MapFactoryClearBodies:
     @: item
-    required: item
     return: int
     run:
         throws: copy(@MapThrows)
@@ -435,7 +411,6 @@ MapFactorySetRun:
     @: link
     []char: name
     @: value
-    required: item link name value
     return: int
     run:
         throws: copy(@MapThrows)
@@ -447,7 +422,6 @@ MapFactorySetRun:
 
 MapFactoryMethod:
     @: item
-    required: item
     return: @
     get:
         throws: copy(@MapThrows)

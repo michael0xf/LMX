@@ -14,7 +14,6 @@
 FxSort:
     @: items
     @: compare
-    required: items compare
     return: @
     sort:
         throws: FxCallFailure FxKernelFailure FxTypeToken ReceiverIndex SequenceElement SequenceSize
@@ -74,7 +73,6 @@ FxSort:
 FxUnique:
     @: items
     @: same 0
-    required: items
     return: @
     unique:
         throws: copy(@FxThrows\predicate) SequenceElement SequenceSize
@@ -112,7 +110,6 @@ FxGroupBy:
     @: items
     @: keyOf 0
     @: sameKey 0
-    required: items
     return: @
     groupBy:
         throws: copy(@FxThrows\predicate) SequenceElement SequenceSize
@@ -246,7 +243,7 @@ end
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 2418 | 4496 | 134 |
+| LMX | 2369 | 4428 | 131 |
 | Julia | <span style="color:#176233"><u>1614</u></span> | 2610 | 86 |
 
 Общие зависимости считаются один раз; отдельные style-копии библиотечных тел не создаются. Runtime execution: NOT_RUN.

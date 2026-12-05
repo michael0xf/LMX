@@ -4,8 +4,8 @@ C99Help_micro_mlp_tinn:
     int: formatVersion 1
     []char: language "en"
     []char: component "micro_mlp:tinn"
-    []char: revision "2026-11-30"
-    []char: adapterFile "micro_mlp_tinn.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "ml.lm2"
     []char: catalogFile "../catalog/micro_mlp_tinn.lmx"
     []char: plansFile "../adapter_plans/micro_mlp_tinn.lmx"
     []char: signaturesFile "../signatures/components/micro_mlp_tinn.lmx"
@@ -29,7 +29,7 @@ C99Help_micro_mlp_tinn:
             []char: operation "Сеть 1-1-1 с нулевыми весами и смещениями предсказывает 0.5; для цели 0.5 ошибка нулевая."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: request "Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture."
         []char: bridge "BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer."
         []char: condition00 "Initialize the fixture deterministically; xtbuild randomizes weights and biases, so an unmodified random network does not satisfy this test."
@@ -39,6 +39,8 @@ C99Help_micro_mlp_tinn:
     ---
     Fixture:
         []char: entry "capi_4fb2d4d5251fa733"
+        []char: adapter "ml\\xttrain"
+        []char: call "ml\\tinn\\prepared\\xttrain"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         argument00:
             []char: name "arg1"
@@ -60,12 +62,11 @@ C99Help_micro_mlp_tinn:
     Examples:
         usage:
             @BridgeData\CallRequest: request
-            required: request
             return: @BridgeData\CallResult
             run:
                 throws: BridgeLowerError
                 @BridgeData\CallRequest: activeRequest request
-                return: C99Calls_micro_mlp_tinn\capi_4fb2d4d5251fa733(request := activeRequest)
+                return: ml\tinn\prepared\xttrain(request := activeRequest)
     ---
     Tests:
         []char: file "micro_mlp_tinn.help.lmx"
@@ -82,7 +83,6 @@ C99Help_micro_mlp_tinn:
         behavior:
             @BridgeData\CallRequest: request
             @C99Help_micro_mlp_tinn\Contracts\ObservePrediction: observePrediction
-            required: request observePrediction
             return: int
             check:
                 throws: BridgeLowerError copy(@observePrediction\throws)

@@ -1,5 +1,12 @@
 # Каталог ядра LMX и компактных C99-библиотек
 
+## Группы адаптеров и короткие имена
+
+Все 33 256 кандидатов вызова размещены в 26 файлах верхних пакетов `.lm2`. Полностью одинаковые объявления входов и результата разделяют DATA; реализации остаются в библиотечных группах. Например, `math\sdl\sqrt` и `math\cephes\sqrt` доступны одновременно, а `math\sqrt` выбирает SDL. После `copy: math` доступен короткий `sqrt`. Имена групп являются обычными данными графа.
+
+[Устройство, три пути вызова и воспроизведение](GROUPED_ADAPTERS.ru.md) · [Выбор общих реализаций](default_bindings.lmx).
+
+
 ## Справка на LMX
 
 Для каждого из **181 компонентов** добавлен соседний с адаптером файл
@@ -28,7 +35,7 @@ LMX-проверка результата и источники. [Индекс �
 
 [Устройство и загрузка](signatures/README.ru.md),
 [итог и применение патчей](signatures/RESULTS_2026-11-30.ru.md),
-[реальные LMX-примеры](signatures/examples/usage.lm3),
+[реальные LMX-примеры](signatures/examples/usage.lm2),
 [ячейки callbacks](signatures/CALLBACK_STORAGE.ru.md).
 Текущие квитанции: [генерация](validation/signatures_20261130.json),
 [воспроизведение](validation/signatures_reproduction_20261130.json),
@@ -125,8 +132,8 @@ Markdown и поисковые JSON-файлы являются их справ�
 | [core/publication.lmx](core/publication.lmx) | Предлагаемые пути публикации уже существующих LMX-тел |
 | [package_plan.lmx](package_plan.lmx) | Размещение 181 C-компонента; исключения по имени функции и публичному заголовку |
 | [catalog/schema.lmx](catalog/schema.lmx) и `catalog/*.lmx` | Опись C API; общие таблицы типов, аргументов, исходников и профилей |
-| `bindings/*.lm3` | LMX-контексты и CODE с конкретными вызовами `c.*` внутри `L2:` |
-| [signatures](signatures/README.ru.md) и `signature_adapters/*.lm3` | Именованные договоры `::`, типизированные callback-фабрики и общий frame-интерфейс для сложных C-контрактов |
+| `bindings/*.lm2` | LMX-контексты и CODE с конкретными вызовами `c.*` внутри `L2:` |
+| [signatures](signatures/README.ru.md) и `signature_adapters/*.lm2` | Именованные договоры `::`, типизированные callback-фабрики и общий frame-интерфейс для сложных C-контрактов |
 | [publication.lmx](publication.lmx) | План публикации C-обёрток и разрешение коллизий имён |
 | [adapter_plans/base_sqlite3.lmx](adapter_plans/base_sqlite3.lmx) и `adapter_plans/*.lmx` | Полные планы всех записей API; исходный C-тип, модель LMX, преобразования и нерешённые договоры |
 | [types/common_models.lmx](types/common_models.lmx) | 38 общих моделей данных |

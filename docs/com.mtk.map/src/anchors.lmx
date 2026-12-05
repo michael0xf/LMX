@@ -63,7 +63,6 @@ MapAnchorCreate:
     int: origin 2
     @: scope MapNil
     @: atCursor MapNil
-    required: document position role
     return: @
     create:
         throws: copy(@MapThrows)
@@ -106,7 +105,6 @@ MapAnchorCreate:
 MapAnchorRemove:
     @: mark
     int: origin 2
-    required: mark
     return: @
     remove:
         throws: copy(@MapThrows)
@@ -133,7 +131,6 @@ MapAnchorRemove:
 MapMarkBucket:
     @: state
     @: key
-    required: state key
     return: @
     get:
         throws: copy(@MapThrows)
@@ -151,7 +148,6 @@ MapMarkBucket:
 MapMarkOpen:
     @: state
     @: mark
-    required: state mark
     return: @
     open:
         throws: copy(@MapThrows)
@@ -174,7 +170,6 @@ MapMarkOpen:
 MapMarkFindOpen:
     @: state
     @: mark
-    required: state mark
     return: @
     find:
         throws: copy(@MapThrows)
@@ -193,7 +188,6 @@ MapMarkFindOpen:
 MapMarkUnlink:
     @: state
     @: active
-    required: state active
     unlink:
         throws: copy(@MapThrows)
         if: active\previous != MapNil
@@ -217,7 +211,6 @@ MapMarkUnlink:
 MapMarkClose:
     @: state
     @: mark
-    required: state mark
     return: @
     close:
         throws: copy(@MapThrows)
@@ -247,7 +240,6 @@ MapMarkOrder:
     @: marks
     @: document
     @: scope MapNil
-    required: marks document
     return: @
     ordered:
         throws: copy(@MapThrows)
@@ -274,7 +266,6 @@ MapMarkOrder:
 MapMarkScan:
     @: document
     @: scope MapNil
-    required: document
     return: @
     scan:
         throws: copy(@MapThrows)

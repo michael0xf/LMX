@@ -1,0 +1,103 @@
+# Typed LMX callback adapters; identical complete DATA is shared.
+# Native registration requires the admitted provider; this is not a C trampoline.
+
+C99CallbackAdapters_media_dr_wav:
+    Callbacks:
+        drwav_chunk_proc:
+            @C99Signatures_media_dr_wav\Callbacks\drwav_chunk_proc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_media_dr_wav\Callbacks\drwav_chunk_proc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_media_dr_wav\capi_c11af41348af2ae1; sourceId := "capi_c11af41348af2ae1"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        drwav_read_proc:
+            @C99Signatures_media_dr_wav\Callbacks\drwav_read_proc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_media_dr_wav\Callbacks\drwav_read_proc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_media_dr_wav\capi_3ed29bbc67ada593; sourceId := "capi_3ed29bbc67ada593"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        drwav_seek_proc:
+            @C99Signatures_media_dr_wav\Callbacks\drwav_seek_proc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_media_dr_wav\Callbacks\drwav_seek_proc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_media_dr_wav\capi_a4f9f44a07cb0ca0; sourceId := "capi_a4f9f44a07cb0ca0"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        drwav_tell_proc:
+            @C99Signatures_media_dr_wav\Callbacks\drwav_tell_proc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_media_dr_wav\Callbacks\drwav_tell_proc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_media_dr_wav\capi_510e088dd4d3cd29; sourceId := "capi_510e088dd4d3cd29"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        drwav_write_proc:
+            @C99Signatures_media_dr_wav\Callbacks\drwav_write_proc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_media_dr_wav\Callbacks\drwav_write_proc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_media_dr_wav\capi_68cab103d8d7f11c; sourceId := "capi_68cab103d8d7f11c"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        onFree:
+            @C99Signatures_media_dr_wav\Callbacks\onFree: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_media_dr_wav\Callbacks\onFree; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_media_dr_wav\capi_fcebadbd5406047f; sourceId := "capi_fcebadbd5406047f"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        onMalloc:
+            @C99Signatures_media_dr_wav\Callbacks\onMalloc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_media_dr_wav\Callbacks\onMalloc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_media_dr_wav\capi_eedd2eda7be13f2a; sourceId := "capi_eedd2eda7be13f2a"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        onRealloc:
+            @C99Signatures_media_dr_wav\Callbacks\onRealloc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_media_dr_wav\Callbacks\onRealloc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_media_dr_wav\capi_b8cd7626709c5a43; sourceId := "capi_b8cd7626709c5a43"; context := context; owner := owner; lifetime := lifetime)
+
+C99CallbackBuilderSignatures_media_dr_wav:
+    Callbacks:
+        drwav_chunk_proc :: C99CallbackAdapters_media_dr_wav\Callbacks\drwav_chunk_proc
+        drwav_read_proc :: C99CallbackAdapters_media_dr_wav\Callbacks\drwav_read_proc
+        drwav_seek_proc :: C99CallbackAdapters_media_dr_wav\Callbacks\drwav_seek_proc
+        drwav_tell_proc :: C99CallbackAdapters_media_dr_wav\Callbacks\drwav_tell_proc
+        drwav_write_proc :: C99CallbackAdapters_media_dr_wav\Callbacks\drwav_write_proc
+        onFree :: C99CallbackAdapters_media_dr_wav\Callbacks\onFree
+        onMalloc :: C99CallbackAdapters_media_dr_wav\Callbacks\onMalloc
+        onRealloc :: C99CallbackAdapters_media_dr_wav\Callbacks\onRealloc

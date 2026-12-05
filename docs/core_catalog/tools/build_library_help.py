@@ -15,7 +15,7 @@ import re
 import sys
 
 MAX_HELP_BYTES = 48 * 1024
-REVISION = '2026-11-30'
+REVISION = '2026-12-05'
 PRIMITIVES = {'int', 'unsigned', 'long', 'ulong', 'llong', 'ullong', 'size_t',
               'i8', 'u8', 'i16', 'u16', 'i32', 'u32', 'i64', 'u64',
               'float', 'double', 'short', 'ushort', 'char', 'uchar', 'bool', '_Bool', 'ptrdiff_t'}
@@ -215,7 +215,8 @@ def help_source(topic, language='en'):
              '# Production P0, translator and LMX runtime: NOT_RUN.', root + ':',
              '    int: formatVersion 1']
     for name, value in [('language', language), ('component', component), ('revision', REVISION),
-                        ('adapterFile', key + '.lm3'), ('catalogFile', '../catalog/' + key + '.lmx'),
+                        ('adapterFile', relative(selected['binding_source']['path'])),
+                        ('catalogFile', '../catalog/' + key + '.lmx'),
                         ('plansFile', '../adapter_plans/' + key + '.lmx'),
                         ('signaturesFile', '../signatures/components/' + key + '.lmx')]:
         text_field(lines, 1, name, value)
@@ -240,7 +241,7 @@ def help_source(topic, language='en'):
                 text_field(lines, 3, name, value)
     lines.append('    ---')
     lines.append('    Requirements:')
-    text_field(lines, 2, 'load', 'Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile.')
+    text_field(lines, 2, 'load', 'Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile.')
     if not direct:
         text_field(lines, 2, 'request', 'Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture.')
         text_field(lines, 2, 'bridge', 'BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer.')
@@ -252,6 +253,8 @@ def help_source(topic, language='en'):
     lines.append('    ---')
     lines.append('    Fixture:')
     text_field(lines, 2, 'entry', selected['id'])
+    text_field(lines, 2, 'adapter', selected['public_path'])
+    text_field(lines, 2, 'call', selected['public_path'] if direct else selected['prepared_binding_path'])
     text_field(lines, 2, 'state', 'Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it.')
     if not topic.get('fixture_arguments'):
         text_field(lines, 2, 'arguments', 'No external argument fixture is needed for the shown literal calls.' if direct else 'This selected C operation has no ordinary C arguments; the admitted request/context is still required.')
@@ -281,13 +284,13 @@ def help_source(topic, language='en'):
             lines.append(f'            {formal["type"]}: {formal["name"]} {default}')
         lines.append(f'            return: {selected["exposed_return_lmx"]}')
         lines.append('            run:')
-        lines.append('                return: ' + call_expression(selected['binding_path'], formals, [x['name'] for x in formals]))
+        lines.append('                return: ' + call_expression(selected['public_path'], formals, [x['name'] for x in formals]))
     else:
-        lines.extend(['            @BridgeData\\CallRequest: request', '            required: request',
+        lines.extend(['            @BridgeData\\CallRequest: request',
                       '            return: @BridgeData\\CallResult', '            run:',
                       '                throws: BridgeLowerError',
                       '                @BridgeData\\CallRequest: activeRequest request',
-                      f'                return: C99Calls_{key}\\{selected["id"]}(request := activeRequest)'])
+                      f'                return: {selected["prepared_binding_path"]}(request := activeRequest)'])
     lines.extend(['    ---', '    Tests:'])
     text_field(lines, 2, 'file', key + '.help.lmx')
     text_field(lines, 2, 'entry', test_path)
@@ -311,9 +314,6 @@ def help_source(topic, language='en'):
         lines.append(f'            {fixture_expected["type"]}: {fixture_expected["name"]}')
     for item in observer_entries:
         lines.append(f'            @{root}\\Contracts\\Observe{item["token"]}: {item["formal"]}')
-    required = (['request'] if not direct else []) + ([fixture_expected['name']] if fixture_expected else []) + [x['formal'] for x in observer_entries]
-    if required:
-        lines.append('            required: ' + ' '.join(required))
     lines.extend(['            return: int', '            check:'])
     if not direct or observer_entries:
         throws = ['BridgeLowerError'] if not direct else []

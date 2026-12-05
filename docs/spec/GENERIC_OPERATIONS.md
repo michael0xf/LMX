@@ -96,7 +96,6 @@ FxOperationForms:
 FxForms:
     @: operation
     int: priority
-    required: operation priority
     return: @
     make:
         throws: copy(@FxThrows\selection)
@@ -217,7 +216,6 @@ FxSequenceDifference:
     int: firstStart 0
     int: count
     int: secondStart 0
-    required: first second count
     return: int
     find:
         throws: copy(@FxThrows\predicate)
@@ -252,7 +250,6 @@ FxEqualFields:
     @: first
     @: second
     @: same 0
-    required: first second
     return: int
     equalFields:
         throws: copy(@FxThrows\predicate)
@@ -283,7 +280,6 @@ FxKeyIndex:
     @: same 0
     int: stride 1
     int: field -1
-    required: source key
     return: int
     find:
         throws: copy(@FxThrows\predicate) FxShape
@@ -354,7 +350,6 @@ RxArrayProfile:
 
 RxArrayView:
     @: items
-    required: items
     return: @
     arrayView:
         throws: copy(@FxThrows\pattern)
@@ -368,7 +363,6 @@ RxSourceMake:
     @: units
     @RxSourceDomain: domain
     @: profile
-    required: view units domain profile
     return: @
     make:
         @: source (@: view 0; @: units 0; @RxSourceDomain: domain 0; @: profile 0)
@@ -381,7 +375,6 @@ RxSourceMake:
 RxArrayLiteralUnits:
     @: value
     @: profile
-    required: value profile
     return: @
     make:
         throws: copy(@FxThrows\pattern)
@@ -391,7 +384,6 @@ RxArrayLiteralUnits:
 RxTextLiteralUnits:
     @: value
     @RxPreparedText: profile
-    required: value profile
     return: @
     make:
         throws: copy(@FxThrows\pattern)
@@ -411,7 +403,6 @@ RxTextDomain:
 
 RxArrayPrepare:
     @ArrayView: source
-    required: source
     return: @
     make:
         throws: copy(@FxThrows\pattern)
@@ -425,7 +416,6 @@ RxArrayPrepare:
 
 RxTextPrepareSource:
     @TextView: source
-    required: source
     return: @
     make:
         throws: copy(@FxThrows\pattern)
@@ -446,7 +436,6 @@ RxTextPrepareSource:
 ```lmx
 RxLiteral:
     @: value
-    required: value
     return: @
     literal:
         return: RxPrimitiveMake\make(@RxLiteralProbe\probe; value)
@@ -480,7 +469,6 @@ RxLiteralProbe:
 ```lmx
 RxElement:
     @: value
-    required: value
     return: @
     element:
         return: RxPrimitiveMake\make(@RxElementProbe\probe; value)
@@ -515,7 +503,6 @@ RxElementProbe:
 ```lmx
 FxUnaryPredicate:
     @: operation
-    required: operation
     return: @
     check:
         throws: copy(@FxThrows\selection) FxArity
@@ -533,7 +520,6 @@ FxUnaryPredicate:
 
 RxSatisfy:
     @: predicate
-    required: predicate
     return: @
     satisfy:
         throws: copy(@FxThrows\pattern)
@@ -577,7 +563,6 @@ RxClassConfig:
 RxClassMake:
     @: values
     int: inverted
-    required: values inverted
     return: @
     make:
         @: config (@: values 0; int: inverted 0)
@@ -587,7 +572,6 @@ RxClassMake:
 
 RxMembers:
     @: values
-    required: values
     return: @
     oneOf:
         return: RxClassMake\make(values; 0)
@@ -685,7 +669,6 @@ FxStdCycle:
     @: items
     int: count
     int: rejectNegative 0
-    required: items count
     return: @
     cycle:
         throws: copy(@FxThrows\sequence)

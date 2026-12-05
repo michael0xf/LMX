@@ -4,8 +4,8 @@ C99Help_base_stroud_rule:
     int: formatVersion 1
     []char: language "en"
     []char: component "base:stroud_rule"
-    []char: revision "2026-11-30"
-    []char: adapterFile "base_stroud_rule.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "math.lm2"
     []char: catalogFile "../catalog/base_stroud_rule.lmx"
     []char: plansFile "../adapter_plans/base_stroud_rule.lmx"
     []char: signaturesFile "../signatures/components/base_stroud_rule.lmx"
@@ -29,10 +29,12 @@ C99Help_base_stroud_rule:
             []char: operation "Вычисление объёма трёхмерного единичного шара."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
     ---
     Fixture:
         []char: entry "capi_2b4c9c5c84be171a"
+        []char: adapter "math\\integrate\\lmx_stroud_ball_unit_volume_3d"
+        []char: call "math\\integrate\\lmx_stroud_ball_unit_volume_3d"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         []char: arguments "No external argument fixture is needed for the shown literal calls."
     ---
@@ -40,7 +42,7 @@ C99Help_base_stroud_rule:
         usage:
             return: double
             run:
-                return: C99Direct_capi_2b4c9c5c84be171a\invoke()
+                return: math\integrate\lmx_stroud_ball_unit_volume_3d()
     ---
     Tests:
         []char: file "base_stroud_rule.help.lmx"

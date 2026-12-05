@@ -1577,7 +1577,6 @@ ArrayViewContext:
     @: strides
     @: read
     int: offset 0
-    required: baseParent source owner sourceRegion shape strides read
     return: @
     make:
         throws: copy(@merge\throws) copy(@`:=`\throws)

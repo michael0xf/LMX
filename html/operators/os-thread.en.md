@@ -12,12 +12,12 @@ A thread runs work concurrently; a mutex protects shared data, a condition varia
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| cute_sync | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_sync.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3) | Native atomic, mutex, semaphore and thread-pool primitives for low-level integration. |
-| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/bundles_extra_gb.lm3) | Memory, strings, containers, files and system services. |
-| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_apr.lm3) | Apache Portable Runtime provides pools, collections and operating-system abstractions. |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3) | Additional APR services: encoding, containers, XML and data access. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
-| TinyCThread | [Help](../../docs/core_catalog/bindings/systems_tinycthread.help.lmx) | [Adapters](../../docs/core_catalog/bindings/systems_tinycthread.lm3) | System threads, mutexes, condition variables and thread-local storage. |
+| cute_sync | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_sync.help.lmx) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L12928) | Native atomic, mutex, semaphore and thread-pool primitives for low-level integration. |
+| gb | [Help](../../docs/core_catalog/bindings/bundles_extra_gb.help.lmx) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L13691) | Memory, strings, containers, files and system services. |
+| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lmx) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L10259) | Apache Portable Runtime provides pools, collections and operating-system abstractions. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lmx) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L12489) | Additional APR services: encoding, containers, XML and data access. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lmx) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L14638) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| TinyCThread | [Help](../../docs/core_catalog/bindings/systems_tinycthread.help.lmx) | [Adapters](../../docs/core_catalog/bindings/os.lm2#L15869) | System threads, mutexes, condition variables and thread-local storage. |
 
 ## Contents
 
@@ -43,19 +43,19 @@ A value belongs to the current thread and a thread-local storage key.
 | `value`, `val`, `data`, `priv`, `new_mem` | A setter stores the supplied user pointer; a getter returns it or writes it through an output pointer. |
 | `destructor`, `dtor`, `cleanup`, `dest`, `cont` | A destructor/cleanup releases slot data; APR cont selects the pool owning the key. |
 
-- [`os\thread\SDL_CleanupTLS`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L41629) — Cleanup all TLS data for this thread.
-- [`os\thread\SDL_GetTLS`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L49992) — Get the current thread's value associated with a thread local storage ID.
-- [`os\thread\SDL_SetTLS`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55191) — Set the current thread's value associated with a thread local storage ID.
-- [`os\thread\apr_threadkey_data_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L12161)
-- [`os\thread\apr_threadkey_data_set`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L12175)
-- [`os\thread\apr_threadkey_private_create`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L12190)
-- [`os\thread\apr_threadkey_private_delete`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L12204)
-- [`os\thread\apr_threadkey_private_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L12216)
-- [`os\thread\apr_threadkey_private_set`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L12229)
-- [`os\thread\tss_create`](../../docs/core_catalog/bindings/systems_tinycthread.lm3#L447) — Create a thread-specific storage.
-- [`os\thread\tss_delete`](../../docs/core_catalog/bindings/systems_tinycthread.lm3#L460) — Delete a thread-specific storage.
-- [`os\thread\tss_get`](../../docs/core_catalog/bindings/systems_tinycthread.lm3#L472) — Get the value for a thread-specific storage.
-- [`os\thread\tss_set`](../../docs/core_catalog/bindings/systems_tinycthread.lm3#L484) — Set the value for a thread-specific storage.
+- [`os\thread\CleanupTLS`](../../docs/core_catalog/bindings/os.lm2#L16333) — Cleanup all TLS data for this thread.
+- [`os\thread\GetTLS`](../../docs/core_catalog/bindings/os.lm2#L16362) — Get the current thread's value associated with a thread local storage ID.
+- [`os\thread\SetTLS`](../../docs/core_catalog/bindings/os.lm2#L16379) — Set the current thread's value associated with a thread local storage ID.
+- [`os\thread\threadkey_data_get`](../../docs/core_catalog/bindings/os.lm2#L16645)
+- [`os\thread\threadkey_data_set`](../../docs/core_catalog/bindings/os.lm2#L16646)
+- [`os\thread\threadkey_private_create`](../../docs/core_catalog/bindings/os.lm2#L16647)
+- [`os\thread\threadkey_private_delete`](../../docs/core_catalog/bindings/os.lm2#L16648)
+- [`os\thread\threadkey_private_get`](../../docs/core_catalog/bindings/os.lm2#L16649)
+- [`os\thread\threadkey_private_set`](../../docs/core_catalog/bindings/os.lm2#L16650)
+- [`os\thread\tss_create`](../../docs/core_catalog/bindings/os.lm2#L16651) — Create a thread-specific storage.
+- [`os\thread\tss_delete`](../../docs/core_catalog/bindings/os.lm2#L16652) — Delete a thread-specific storage.
+- [`os\thread\tss_get`](../../docs/core_catalog/bindings/os.lm2#L16653) — Get the value for a thread-specific storage.
+- [`os\thread\tss_set`](../../docs/core_catalog/bindings/os.lm2#L16654) — Set the value for a thread-specific storage.
 
 ### Thread creation and state
 
@@ -72,46 +72,46 @@ A thread runs supplied work; join waits for completion, while detach allows inde
 | `pfnBeginThread`, `pfnEndThread` | Thread start/end functions from the selected Windows runtime for SDL Runtime variants. |
 | `thr0`, `thr1` | Two input handles to test whether they identify the same thread. |
 
-- [`os\thread\SDL_CreateThread`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45025) — Create a new thread with a default stack size.
-- [`os\thread\SDL_CreateThreadRuntime`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45039) — The actual entry point for SDL_CreateThread.
-- [`os\thread\SDL_CreateThreadWithProperties`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45055) — Create a new thread with with the specified properties.
-- [`os\thread\SDL_CreateThreadWithPropertiesRuntime`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45067) — The actual entry point for SDL_CreateThreadWithProperties.
-- [`os\thread\SDL_DetachThread`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45463) — Let a thread clean up on exit without intervention.
-- [`os\thread\SDL_GetCurrentThreadID`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46934) — Get the thread identifier for the current thread.
-- [`os\thread\SDL_GetThreadID`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50138) — Get the thread identifier for the specified thread.
-- [`os\thread\SDL_GetThreadName`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50150) — Get the thread name as it was specified in SDL_CreateThread().
-- [`os\thread\SDL_GetThreadState`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L50162) — Get the current state of a thread.
-- [`os\thread\SDL_SetCurrentThreadPriority`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L54213) — Set the priority for the current thread.
-- [`os\thread\SDL_WaitThread`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L56890) — Wait for a thread to finish.
-- [`os\thread\apr_thread_create`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11817) — Create a new thread of execution
-- [`os\thread\apr_thread_data_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11833)
-- [`os\thread\apr_thread_data_set`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11847) — Set user data associated with the current thread.
-- [`os\thread\apr_thread_detach`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11862)
-- [`os\thread\apr_thread_exit`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11874) — stop the current thread
-- [`os\thread\apr_thread_join`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11887) — block until the desired thread stops executing.
-- [`os\thread\apr_thread_yield`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L12086) — force the current thread to yield the processor
-- [`os\thread\apr_threadattr_create`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L12097) — Create and initialize a new threadattr variable
-- [`os\thread\apr_threadattr_detach_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L12110) — Get the detach state for this threadattr.
-- [`os\thread\apr_threadattr_detach_set`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L12122) — Set if newly created threads should be created in detached state.
-- [`os\thread\cute_thread_create`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L725)
-- [`os\thread\cute_thread_detach`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L739) — An optimization, meaning the thread will never have `cute_thread_wait` called on it.
-- [`os\thread\cute_thread_get_id`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L751)
-- [`os\thread\cute_thread_id`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L763)
-- [`os\thread\cute_thread_wait`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L774) — Waits until the thread exits (unless it has already exited), and returns the thread's return code.
-- [`os\thread\gb_thread_current_id`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L6065)
-- [`os\thread\gb_thread_destroy`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L6076)
-- [`os\thread\gb_thread_init`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L6088)
-- [`os\thread\gb_thread_is_running`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L6100)
-- [`os\thread\gb_thread_join`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L6112)
-- [`os\thread\gb_thread_set_name`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L6124)
-- [`os\thread\gb_thread_start`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L6137)
-- [`os\thread\gb_thread_start_with_stack`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L6151)
-- [`os\thread\thrd_create`](../../docs/core_catalog/bindings/systems_tinycthread.lm3#L371) — Create a new thread.
-- [`os\thread\thrd_current`](../../docs/core_catalog/bindings/systems_tinycthread.lm3#L385) — Identify the calling thread.
-- [`os\thread\thrd_detach`](../../docs/core_catalog/bindings/systems_tinycthread.lm3#L396)
-- [`os\thread\thrd_equal`](../../docs/core_catalog/bindings/systems_tinycthread.lm3#L408) — Compare two thread identifiers.
-- [`os\thread\thrd_exit`](../../docs/core_catalog/bindings/systems_tinycthread.lm3#L208) — Terminate execution of the calling thread.
-- [`os\thread\thrd_join`](../../docs/core_catalog/bindings/systems_tinycthread.lm3#L421) — Wait for a thread to terminate.
+- [`os\thread\CreateThread`](../../docs/core_catalog/bindings/os.lm2#L16344) — Create a new thread with a default stack size.
+- [`os\thread\CreateThreadRuntime`](../../docs/core_catalog/bindings/os.lm2#L16345) — The actual entry point for SDL_CreateThread.
+- [`os\thread\CreateThreadWithProperties`](../../docs/core_catalog/bindings/os.lm2#L16346) — Create a new thread with with the specified properties.
+- [`os\thread\CreateThreadWithPropertiesRuntime`](../../docs/core_catalog/bindings/os.lm2#L16347) — The actual entry point for SDL_CreateThreadWithProperties.
+- [`os\thread\DetachThread`](../../docs/core_catalog/bindings/os.lm2#L16353) — Let a thread clean up on exit without intervention.
+- [`os\thread\GetCurrentThreadID`](../../docs/core_catalog/bindings/os.lm2#L16357) — Get the thread identifier for the current thread.
+- [`os\thread\GetThreadID`](../../docs/core_catalog/bindings/os.lm2#L16363) — Get the thread identifier for the specified thread.
+- [`os\thread\GetThreadName`](../../docs/core_catalog/bindings/os.lm2#L16364) — Get the thread name as it was specified in SDL_CreateThread().
+- [`os\thread\GetThreadState`](../../docs/core_catalog/bindings/os.lm2#L16365) — Get the current state of a thread.
+- [`os\thread\SetCurrentThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L16377) — Set the priority for the current thread.
+- [`os\thread\WaitThread`](../../docs/core_catalog/bindings/os.lm2#L16397) — Wait for a thread to finish.
+- [`os\thread\thread_create`](../../docs/core_catalog/bindings/os.lm2#L16587) — Create a new thread of execution
+- [`os\thread\thread_data_get`](../../docs/core_catalog/bindings/os.lm2#L16589)
+- [`os\thread\thread_data_set`](../../docs/core_catalog/bindings/os.lm2#L16590) — Set user data associated with the current thread.
+- [`os\thread\thread_detach`](../../docs/core_catalog/bindings/os.lm2#L16592)
+- [`os\thread\thread_exit`](../../docs/core_catalog/bindings/os.lm2#L16593) — stop the current thread
+- [`os\thread\thread_join`](../../docs/core_catalog/bindings/os.lm2#L16596) — block until the desired thread stops executing.
+- [`os\thread\thread_yield`](../../docs/core_catalog/bindings/os.lm2#L16639) — force the current thread to yield the processor
+- [`os\thread\threadattr_create`](../../docs/core_catalog/bindings/os.lm2#L16640) — Create and initialize a new threadattr variable
+- [`os\thread\threadattr_detach_get`](../../docs/core_catalog/bindings/os.lm2#L16641) — Get the detach state for this threadattr.
+- [`os\thread\threadattr_detach_set`](../../docs/core_catalog/bindings/os.lm2#L16642) — Set if newly created threads should be created in detached state.
+- [`os\thread\cute_thread_create`](../../docs/core_catalog/bindings/os.lm2#L16481)
+- [`os\thread\cute_thread_detach`](../../docs/core_catalog/bindings/os.lm2#L16482) — An optimization, meaning the thread will never have `cute_thread_wait` called on it.
+- [`os\thread\cute_thread_get_id`](../../docs/core_catalog/bindings/os.lm2#L16483)
+- [`os\thread\cute_thread_id`](../../docs/core_catalog/bindings/os.lm2#L16484)
+- [`os\thread\cute_thread_wait`](../../docs/core_catalog/bindings/os.lm2#L16485) — Waits until the thread exits (unless it has already exited), and returns the thread's return code.
+- [`os\thread\thread_current_id`](../../docs/core_catalog/bindings/os.lm2#L16588)
+- [`os\thread\thread_destroy`](../../docs/core_catalog/bindings/os.lm2#L16591)
+- [`os\thread\thread_init`](../../docs/core_catalog/bindings/os.lm2#L16594)
+- [`os\thread\thread_is_running`](../../docs/core_catalog/bindings/os.lm2#L16595)
+- [`os\thread\gb\thread_join`](../../docs/core_catalog/bindings/os.lm2#L14634)
+- [`os\thread\thread_set_name`](../../docs/core_catalog/bindings/os.lm2#L16636)
+- [`os\thread\thread_start`](../../docs/core_catalog/bindings/os.lm2#L16637)
+- [`os\thread\thread_start_with_stack`](../../docs/core_catalog/bindings/os.lm2#L16638)
+- [`os\thread\thrd_create`](../../docs/core_catalog/bindings/os.lm2#L16573) — Create a new thread.
+- [`os\thread\thrd_current`](../../docs/core_catalog/bindings/os.lm2#L16574) — Identify the calling thread.
+- [`os\thread\thrd_detach`](../../docs/core_catalog/bindings/os.lm2#L16575)
+- [`os\thread\thrd_equal`](../../docs/core_catalog/bindings/os.lm2#L16576) — Compare two thread identifiers.
+- [`os\thread\thrd_exit`](../../docs/core_catalog/bindings/os.lm2#L16577) — Terminate execution of the calling thread.
+- [`os\thread\thrd_join`](../../docs/core_catalog/bindings/os.lm2#L16578) — Wait for a thread to terminate.
 
 <a id="example-capi_dd46ba538bf8ad27"></a>
 #### Example: `os\thread\thrd_equal`
@@ -122,12 +122,11 @@ Compare the identities of two distinct live or still-joinable native threads.
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_systems_tinycthread\capi_dd46ba538bf8ad27(request := activeRequest)
+            return: os\thread\tinycthread\prepared\thrd_equal(request := activeRequest)
 ```
 
 The prepared request contains these native arguments:
@@ -145,7 +144,7 @@ Conditions of this example:
 
 The example check expects: `0`.
 
-[LMX example](../../docs/core_catalog/bindings/systems_tinycthread.help.lmx#L49) · [LMX test](../../docs/core_catalog/bindings/systems_tinycthread.help.lmx#L66)
+[LMX example](../../docs/core_catalog/bindings/systems_tinycthread.help.lmx#L51) · [LMX test](../../docs/core_catalog/bindings/systems_tinycthread.help.lmx#L67)
 
 
 ### Signals and handlers
@@ -154,8 +153,8 @@ A signal can be routed to a handler or have its blocking changed in the current 
 
 `signal_handler` is the callback to which APR passes a received signal number for handling in a dedicated signal thread.
 
-- [`os\thread\apr_setup_signal_thread`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10203) — Setup the process for a single thread to be used for all signal handling.
-- [`os\thread\apr_signal_thread`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10396)
+- [`os\thread\setup_signal_thread`](../../docs/core_catalog/bindings/os.lm2#L16560) — Setup the process for a single thread to be used for all signal handling.
+- [`os\thread\signal_thread`](../../docs/core_catalog/bindings/os.lm2#L16565)
 
 ### One-time initialization
 
@@ -163,8 +162,8 @@ These operations coordinate shared initialization among participants.
 
 `control` is the once control shared by calling threads; `func` executes once. `apr_thread_once_init` creates the control in pool `p`.
 
-- [`os\thread\apr_thread_once`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11975) — Run the specified function one time, regardless of how many threads call it.
-- [`os\thread\apr_thread_once_init`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11988) — Initialize the control variable for apr_thread_once.
+- [`os\thread\thread_once`](../../docs/core_catalog/bindings/os.lm2#L16603) — Run the specified function one time, regardless of how many threads call it.
+- [`os\thread\thread_once_init`](../../docs/core_catalog/bindings/os.lm2#L16604) — Initialize the control variable for apr_thread_once.
 
 ### State and parameter queries
 
@@ -172,8 +171,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 `attr` is the thread-attributes object; `guardsize` sets the guard area and `stacksize` the stack size. Both sizes are bytes.
 
-- [`os\thread\apr_threadattr_guardsize_set`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L12135) — Set the stack guard area size of newly created threads.
-- [`os\thread\apr_threadattr_stacksize_set`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L12148) — Set the stack size of newly created threads.
+- [`os\thread\threadattr_guardsize_set`](../../docs/core_catalog/bindings/os.lm2#L16643) — Set the stack guard area size of newly created threads.
+- [`os\thread\threadattr_stacksize_set`](../../docs/core_catalog/bindings/os.lm2#L16644) — Set the stack size of newly created threads.
 
 ### Timers and time
 
@@ -181,8 +180,8 @@ A timer schedules handling after an interval; time queries help determine the ne
 
 `time_point` specifies a sleep duration as a timespec: seconds and nanoseconds; `remaining` receives the unused duration on interruption. Thrd_yield takes no arguments.
 
-- [`os\thread\thrd_sleep`](../../docs/core_catalog/bindings/systems_tinycthread.lm3#L434) — Put the calling thread to sleep.
-- [`os\thread\thrd_yield`](../../docs/core_catalog/bindings/systems_tinycthread.lm3#L215) — Yield execution to another thread.
+- [`os\thread\thrd_sleep`](../../docs/core_catalog/bindings/os.lm2#L16579) — Put the calling thread to sleep.
+- [`os\thread\thrd_yield`](../../docs/core_catalog/bindings/os.lm2#L16580) — Yield execution to another thread.
 
 <a id="purpose-mutex"></a>
 ## Mutexes and critical sections
@@ -200,30 +199,30 @@ A lock restricts concurrent access to shared data; release it after the protecte
 | `mutex`, `m`, `mtx`, `rwlock` | An output handle or storage for a mutex/rwlock object, as specified by the selected create/init signature. |
 | `flags`, `type`, `mech`, `fname`, `pool` | Flags select the mutex type; APR mech/fname selects an interprocess mechanism and optional lock file, and pool owns the object. |
 
-- [`os\thread\SDL_CreateMutex`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L44780) — Create a new mutex.
-- [`os\thread\SDL_CreateRWLock`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L44856) — Create a new read/write lock.
-- [`os\thread\apr_global_mutex_child_init`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7308) — Re-open a mutex in a child process.
-- [`os\thread\apr_global_mutex_create`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7322) — Create and initialize a mutex that can be used to synchronize both processes and threads.
-- [`os\thread\cute_mutex_create`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L572) — Creates an unlocked mutex.
-- [`os\thread\gb_mutex_init`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4493)
-- [`os\thread\apr_thread_mutex_create`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11900) — Create and initialize a mutex that can be used to synchronize threads.
-- [`os\thread\apr_thread_rwlock_create`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L12001) — Create and initialize a read-write lock that can be used to synchronize threads.
-- [`os\thread\mtx_init`](../../docs/core_catalog/bindings/systems_tinycthread.lm3#L309) — Create a mutex object.
-- [`os\thread\cute_rw_lock_create`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L630) — Constructs an unlocked mutual exclusion read/write lock.
+- [`os\thread\CreateMutex`](../../docs/core_catalog/bindings/os.lm2#L16339) — Create a new mutex.
+- [`os\thread\CreateRWLock`](../../docs/core_catalog/bindings/os.lm2#L16342) — Create a new read/write lock.
+- [`os\thread\global_mutex_child_init`](../../docs/core_catalog/bindings/os.lm2#L16495) — Re-open a mutex in a child process.
+- [`os\thread\global_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L16496) — Create and initialize a mutex that can be used to synchronize both processes and threads.
+- [`os\thread\cute_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L16468) — Creates an unlocked mutex.
+- [`os\thread\mutex_init`](../../docs/core_catalog/bindings/os.lm2#L16512)
+- [`os\thread\thread_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L16597) — Create and initialize a mutex that can be used to synchronize threads.
+- [`os\thread\thread_rwlock_create`](../../docs/core_catalog/bindings/os.lm2#L16629) — Create and initialize a read-write lock that can be used to synchronize threads.
+- [`os\thread\mtx_init`](../../docs/core_catalog/bindings/os.lm2#L16506) — Create a mutex object.
+- [`os\thread\cute_rw_lock_create`](../../docs/core_catalog/bindings/os.lm2#L16473) — Constructs an unlocked mutual exclusion read/write lock.
 
 #### Completion and release
 
 `mutex`, `rwlock`, `m`, `mtx` or `rw` selects a synchronization object to destroy. Use the destroy operation from the same API as create/init.
 
-- [`os\thread\SDL_DestroyMutex`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45319) — Destroy a mutex created with SDL_CreateMutex().
-- [`os\thread\SDL_DestroyRWLock`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45367) — Destroy a read/write lock created with SDL_CreateRWLock().
-- [`os\thread\apr_global_mutex_destroy`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7337) — Destroy the mutex and free the memory associated with the lock.
-- [`os\thread\cute_mutex_destroy`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L583)
-- [`os\thread\gb_mutex_destroy`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4481)
-- [`os\thread\apr_thread_mutex_destroy`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11914) — Destroy the mutex and free the memory associated with the lock.
-- [`os\thread\apr_thread_rwlock_destroy`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L12014) — Destroy the read-write lock and free the associated memory.
-- [`os\thread\mtx_destroy`](../../docs/core_catalog/bindings/systems_tinycthread.lm3#L297) — Release any resources used by the given mutex.
-- [`os\thread\cute_rw_lock_destroy`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L641) — Destroys the internal semaphores, and mutex.
+- [`os\thread\DestroyMutex`](../../docs/core_catalog/bindings/os.lm2#L16349) — Destroy a mutex created with SDL_CreateMutex().
+- [`os\thread\DestroyRWLock`](../../docs/core_catalog/bindings/os.lm2#L16351) — Destroy a read/write lock created with SDL_CreateRWLock().
+- [`os\thread\global_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L16497) — Destroy the mutex and free the memory associated with the lock.
+- [`os\thread\cute_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L16469)
+- [`os\thread\mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L16511)
+- [`os\thread\thread_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L16598) — Destroy the mutex and free the memory associated with the lock.
+- [`os\thread\thread_rwlock_destroy`](../../docs/core_catalog/bindings/os.lm2#L16630) — Destroy the read-write lock and free the associated memory.
+- [`os\thread\mtx_destroy`](../../docs/core_catalog/bindings/os.lm2#L16505) — Release any resources used by the given mutex.
+- [`os\thread\cute_rw_lock_destroy`](../../docs/core_catalog/bindings/os.lm2#L16474) — Destroys the internal semaphores, and mutex.
 
 #### Operations on working state
 
@@ -233,58 +232,58 @@ A lock restricts concurrent access to shared data; release it after the protecte
 | `timeout`, `ts` | APR timedlock takes a relative timeout in microseconds; mtx_timedlock takes an absolute UTC deadline as a timespec. |
 | `a`, `time_out` | A GB atomic spin lock uses atomic a; time_out limits attempts, and a negative value leaves the wait without that limit. |
 
-- [`os\thread\SDL_LockMutex`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51643)
-- [`os\thread\SDL_LockRWLockForReading`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51667) — Lock the read/write lock for _read only_ operations.
-- [`os\thread\SDL_LockRWLockForWriting`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51679) — Lock the read/write lock for _write_ operations.
-- [`os\thread\SDL_LockSpinlock`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51691) — Lock a spin lock by setting it to a non-zero value.
-- [`os\thread\SDL_TryLockMutex`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L56310) — Try to lock a mutex without blocking.
-- [`os\thread\SDL_TryLockRWLockForReading`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L56322) — Try to lock a read/write lock _for reading_ without blocking.
-- [`os\thread\SDL_TryLockRWLockForWriting`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L56334) — Try to lock a read/write lock _for writing_ without blocking.
-- [`os\thread\SDL_TryLockSpinlock`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L56346) — Try to lock a spin lock by setting it to a non-zero value.
-- [`os\thread\SDL_UnlockMutex`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L56432)
-- [`os\thread\SDL_UnlockRWLock`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L56456) — Unlock the read/write lock.
-- [`os\thread\SDL_UnlockSpinlock`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L56468) — Unlock a spin lock by setting it to 0.
-- [`os\thread\apr_global_mutex_lock`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7349) — Acquire the lock for the given mutex.
-- [`os\thread\apr_global_mutex_lockfile`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7361)
-- [`os\thread\apr_global_mutex_mech`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7373) — Get the mechanism of the mutex, as it relates to the actual method used for the underlying apr_proc_mutex_t.
-- [`os\thread\apr_global_mutex_timedlock`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7397) — Attempt to acquire the lock for the given mutex until timeout expires.
-- [`os\thread\apr_global_mutex_trylock`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7410) — Attempt to acquire the lock for the given mutex.
-- [`os\thread\apr_global_mutex_unlock`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7422) — Release the lock for the given mutex.
-- [`os\thread\gb_mutex_lock`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4505)
-- [`os\thread\gb_mutex_try_lock`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4517)
-- [`os\thread\gb_mutex_unlock`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L4529)
-- [`os\thread\apr_thread_mutex_lock`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11926) — Acquire the lock for the given mutex.
-- [`os\thread\apr_thread_mutex_timedlock`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11938) — Attempt to acquire the lock for the given mutex until timeout expires.
-- [`os\thread\apr_thread_mutex_trylock`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11951) — Attempt to acquire the lock for the given mutex.
-- [`os\thread\apr_thread_mutex_unlock`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11963) — Release the lock for the given mutex.
-- [`os\thread\apr_thread_rwlock_rdlock`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L12026) — Acquire a shared-read lock on the given read-write lock.
-- [`os\thread\apr_thread_rwlock_tryrdlock`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L12038) — Attempt to acquire the shared-read lock on the given read-write lock.
-- [`os\thread\apr_thread_rwlock_trywrlock`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L12050) — Attempt to acquire the exclusive-write lock on the given read-write lock.
-- [`os\thread\apr_thread_rwlock_unlock`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L12062) — Release either the read or write lock currently held by the calling thread associated with the given read-write lock.
-- [`os\thread\apr_thread_rwlock_wrlock`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L12074) — Acquire an exclusive-write lock on the given read-write lock.
-- [`os\thread\mtx_lock`](../../docs/core_catalog/bindings/systems_tinycthread.lm3#L322) — Lock the given mutex.
-- [`os\thread\mtx_timedlock`](../../docs/core_catalog/bindings/systems_tinycthread.lm3#L334)
-- [`os\thread\mtx_trylock`](../../docs/core_catalog/bindings/systems_tinycthread.lm3#L347) — Try to lock the given mutex.
-- [`os\thread\mtx_unlock`](../../docs/core_catalog/bindings/systems_tinycthread.lm3#L359) — Unlock the given mutex.
-- [`os\thread\gb_atomic32_spin_lock`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3058)
-- [`os\thread\gb_atomic32_spin_unlock`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3071)
-- [`os\thread\gb_atomic64_spin_lock`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3186)
-- [`os\thread\gb_atomic64_spin_unlock`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3199)
-- [`os\thread\gb_atomic_ptr_spin_lock`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3314)
-- [`os\thread\gb_atomic_ptr_spin_unlock`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3327)
-- [`os\thread\cute_lock`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L560)
-- [`os\thread\cute_read_lock`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L606)
-- [`os\thread\cute_read_unlock`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L618) — Undoes a single call to `cute_read_lock`.
-- [`os\thread\cute_trylock`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L849) — Attempts to lock the mutex without blocking.
-- [`os\thread\cute_unlock`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L861)
-- [`os\thread\cute_write_lock`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L873)
-- [`os\thread\cute_write_unlock`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L885) — Undoes a single call to `cute_write_lock`.
+- [`os\thread\LockMutex`](../../docs/core_catalog/bindings/os.lm2#L16367)
+- [`os\thread\LockRWLockForReading`](../../docs/core_catalog/bindings/os.lm2#L16368) — Lock the read/write lock for _read only_ operations.
+- [`os\thread\LockRWLockForWriting`](../../docs/core_catalog/bindings/os.lm2#L16369) — Lock the read/write lock for _write_ operations.
+- [`os\thread\LockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L16370) — Lock a spin lock by setting it to a non-zero value.
+- [`os\thread\TryLockMutex`](../../docs/core_catalog/bindings/os.lm2#L16384) — Try to lock a mutex without blocking.
+- [`os\thread\TryLockRWLockForReading`](../../docs/core_catalog/bindings/os.lm2#L16385) — Try to lock a read/write lock _for reading_ without blocking.
+- [`os\thread\TryLockRWLockForWriting`](../../docs/core_catalog/bindings/os.lm2#L16386) — Try to lock a read/write lock _for writing_ without blocking.
+- [`os\thread\TryLockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L16387) — Try to lock a spin lock by setting it to a non-zero value.
+- [`os\thread\UnlockMutex`](../../docs/core_catalog/bindings/os.lm2#L16389)
+- [`os\thread\UnlockRWLock`](../../docs/core_catalog/bindings/os.lm2#L16390) — Unlock the read/write lock.
+- [`os\thread\UnlockSpinlock`](../../docs/core_catalog/bindings/os.lm2#L16391) — Unlock a spin lock by setting it to 0.
+- [`os\thread\global_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L16498) — Acquire the lock for the given mutex.
+- [`os\thread\global_mutex_lockfile`](../../docs/core_catalog/bindings/os.lm2#L16499)
+- [`os\thread\global_mutex_mech`](../../docs/core_catalog/bindings/os.lm2#L16500) — Get the mechanism of the mutex, as it relates to the actual method used for the underlying apr_proc_mutex_t.
+- [`os\thread\global_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L16502) — Attempt to acquire the lock for the given mutex until timeout expires.
+- [`os\thread\global_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L16503) — Attempt to acquire the lock for the given mutex.
+- [`os\thread\global_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L16504) — Release the lock for the given mutex.
+- [`os\thread\mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L16513)
+- [`os\thread\mutex_try_lock`](../../docs/core_catalog/bindings/os.lm2#L16514)
+- [`os\thread\mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L16515)
+- [`os\thread\thread_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L16599) — Acquire the lock for the given mutex.
+- [`os\thread\thread_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L16600) — Attempt to acquire the lock for the given mutex until timeout expires.
+- [`os\thread\thread_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L16601) — Attempt to acquire the lock for the given mutex.
+- [`os\thread\thread_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L16602) — Release the lock for the given mutex.
+- [`os\thread\thread_rwlock_rdlock`](../../docs/core_catalog/bindings/os.lm2#L16631) — Acquire a shared-read lock on the given read-write lock.
+- [`os\thread\thread_rwlock_tryrdlock`](../../docs/core_catalog/bindings/os.lm2#L16632) — Attempt to acquire the shared-read lock on the given read-write lock.
+- [`os\thread\thread_rwlock_trywrlock`](../../docs/core_catalog/bindings/os.lm2#L16633) — Attempt to acquire the exclusive-write lock on the given read-write lock.
+- [`os\thread\thread_rwlock_unlock`](../../docs/core_catalog/bindings/os.lm2#L16634) — Release either the read or write lock currently held by the calling thread associated with the given read-write lock.
+- [`os\thread\thread_rwlock_wrlock`](../../docs/core_catalog/bindings/os.lm2#L16635) — Acquire an exclusive-write lock on the given read-write lock.
+- [`os\thread\mtx_lock`](../../docs/core_catalog/bindings/os.lm2#L16507) — Lock the given mutex.
+- [`os\thread\mtx_timedlock`](../../docs/core_catalog/bindings/os.lm2#L16508)
+- [`os\thread\mtx_trylock`](../../docs/core_catalog/bindings/os.lm2#L16509) — Try to lock the given mutex.
+- [`os\thread\mtx_unlock`](../../docs/core_catalog/bindings/os.lm2#L16510) — Unlock the given mutex.
+- [`os\thread\atomic32_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L16404)
+- [`os\thread\atomic32_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L16405)
+- [`os\thread\atomic64_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L16414)
+- [`os\thread\atomic64_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L16415)
+- [`os\thread\atomic_ptr_spin_lock`](../../docs/core_catalog/bindings/os.lm2#L16434)
+- [`os\thread\atomic_ptr_spin_unlock`](../../docs/core_catalog/bindings/os.lm2#L16435)
+- [`os\thread\cute_lock`](../../docs/core_catalog/bindings/os.lm2#L16467)
+- [`os\thread\cute_read_lock`](../../docs/core_catalog/bindings/os.lm2#L16471)
+- [`os\thread\cute_read_unlock`](../../docs/core_catalog/bindings/os.lm2#L16472) — Undoes a single call to `cute_read_lock`.
+- [`os\thread\cute_trylock`](../../docs/core_catalog/bindings/os.lm2#L16491) — Attempts to lock the mutex without blocking.
+- [`os\thread\cute_unlock`](../../docs/core_catalog/bindings/os.lm2#L16492)
+- [`os\thread\cute_write_lock`](../../docs/core_catalog/bindings/os.lm2#L16493)
+- [`os\thread\cute_write_unlock`](../../docs/core_catalog/bindings/os.lm2#L16494) — Undoes a single call to `cute_write_lock`.
 
 #### State and parameter queries
 
 `mutex` is an APR global mutex; the result names the mechanism it uses.
 
-- [`os\thread\apr_global_mutex_name`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7385) — Get the mechanism's name of the mutex, as it relates to the actual method used for the underlying apr_proc_mutex_t.
+- [`os\thread\global_mutex_name`](../../docs/core_catalog/bindings/os.lm2#L16501) — Get the mechanism's name of the mutex, as it relates to the actual method used for the underlying apr_proc_mutex_t.
 
 ### One-time initialization
 
@@ -292,9 +291,9 @@ These operations coordinate shared initialization among participants.
 
 `state` is an SDL_InitState shared between threads. ShouldInit/ShouldQuit selects a thread for the transition; SetInitialized records the outcome according to `initialized`.
 
-- [`os\thread\SDL_SetInitialized`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L54587) — Finish an initialization state transition.
-- [`os\thread\SDL_ShouldInit`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55790)
-- [`os\thread\SDL_ShouldQuit`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55802)
+- [`os\thread\SetInitialized`](../../docs/core_catalog/bindings/os.lm2#L16378) — Finish an initialization state transition.
+- [`os\thread\ShouldInit`](../../docs/core_catalog/bindings/os.lm2#L16380)
+- [`os\thread\ShouldQuit`](../../docs/core_catalog/bindings/os.lm2#L16381)
 
 <a id="purpose-conditions"></a>
 ## Conditions, events and semaphores
@@ -311,24 +310,24 @@ Waiting acquires a permit and post makes a permit available to a waiting partici
 | `initial_count`, `initial_value`, `count` | Initial permit count and the number added by multi-post. |
 | `timeoutMS` | An SDL wait limit in milliseconds; -1 means an unlimited wait. |
 
-- [`os\thread\cute_semaphore_create`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L653) — Creates a semaphore with an initial internal value of `initial_count`.
-- [`os\thread\cute_semaphore_destroy`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L665)
-- [`os\thread\cute_semaphore_post`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L677) — Automically increments the semaphore's value and then wakes a sleeping thread.
-- [`os\thread\cute_semaphore_try`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L689) — Non-blocking version of `cute_semaphore_wait`.
-- [`os\thread\cute_semaphore_value`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L701)
-- [`os\thread\cute_semaphore_wait`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L713) — Suspends the calling thread's execution unless the semaphore's value is positive.
-- [`os\thread\gb_semaphore_destroy`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L5316)
-- [`os\thread\gb_semaphore_init`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L5328)
-- [`os\thread\gb_semaphore_post`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L5340)
-- [`os\thread\gb_semaphore_release`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L5353)
-- [`os\thread\gb_semaphore_wait`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L5365)
-- [`os\thread\SDL_CreateSemaphore`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L44892)
-- [`os\thread\SDL_DestroySemaphore`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45391)
-- [`os\thread\SDL_GetSemaphoreValue`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L49653) — Get the current value of a semaphore.
-- [`os\thread\SDL_SignalSemaphore`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55985) — Atomically increment a semaphore's value and wake waiting threads.
-- [`os\thread\SDL_TryWaitSemaphore`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L56358) — See if a semaphore has a positive value and decrement it if it does.
-- [`os\thread\SDL_WaitSemaphore`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L56865) — Wait until a semaphore has a positive value and then decrements it.
-- [`os\thread\SDL_WaitSemaphoreTimeout`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L56877) — Wait until a semaphore has a positive value and then decrements it.
+- [`os\thread\cute_semaphore_create`](../../docs/core_catalog/bindings/os.lm2#L16475) — Creates a semaphore with an initial internal value of `initial_count`.
+- [`os\thread\cute_semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L16476)
+- [`os\thread\cute_semaphore_post`](../../docs/core_catalog/bindings/os.lm2#L16477) — Automically increments the semaphore's value and then wakes a sleeping thread.
+- [`os\thread\cute_semaphore_try`](../../docs/core_catalog/bindings/os.lm2#L16478) — Non-blocking version of `cute_semaphore_wait`.
+- [`os\thread\cute_semaphore_value`](../../docs/core_catalog/bindings/os.lm2#L16479)
+- [`os\thread\cute_semaphore_wait`](../../docs/core_catalog/bindings/os.lm2#L16480) — Suspends the calling thread's execution unless the semaphore's value is positive.
+- [`os\thread\semaphore_destroy`](../../docs/core_catalog/bindings/os.lm2#L16555)
+- [`os\thread\semaphore_init`](../../docs/core_catalog/bindings/os.lm2#L16556)
+- [`os\thread\semaphore_post`](../../docs/core_catalog/bindings/os.lm2#L16557)
+- [`os\thread\semaphore_release`](../../docs/core_catalog/bindings/os.lm2#L16558)
+- [`os\thread\semaphore_wait`](../../docs/core_catalog/bindings/os.lm2#L16559)
+- [`os\thread\CreateSemaphore`](../../docs/core_catalog/bindings/os.lm2#L16343)
+- [`os\thread\DestroySemaphore`](../../docs/core_catalog/bindings/os.lm2#L16352)
+- [`os\thread\GetSemaphoreValue`](../../docs/core_catalog/bindings/os.lm2#L16361) — Get the current value of a semaphore.
+- [`os\thread\SignalSemaphore`](../../docs/core_catalog/bindings/os.lm2#L16383) — Atomically increment a semaphore's value and wake waiting threads.
+- [`os\thread\TryWaitSemaphore`](../../docs/core_catalog/bindings/os.lm2#L16388) — See if a semaphore has a positive value and decrement it if it does.
+- [`os\thread\WaitSemaphore`](../../docs/core_catalog/bindings/os.lm2#L16395) — Wait until a semaphore has a positive value and then decrements it.
+- [`os\thread\WaitSemaphoreTimeout`](../../docs/core_catalog/bindings/os.lm2#L16396) — Wait until a semaphore has a positive value and then decrements it.
 
 ### Condition variables
 
@@ -339,29 +338,29 @@ Waiting is associated with a mutex and a predicate; signaling wakes waiting thre
 | `cond`, `cv`, `mutex`, `mtx` | A condition is associated with state protected by a mutex. Wait is called with the mutex locked, releases it while waiting and reacquires it before returning. |
 | `timeout`, `timeoutMS`, `ts`, `pool` | APR timeout is relative microseconds; SDL timeoutMS is milliseconds (-1 for unlimited); cnd_timedwait ts is an absolute UTC deadline. A pool owns the APR condition. |
 
-- [`os\thread\apr_thread_cond_broadcast`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11741) — Signals all threads blocking on the given condition variable.
-- [`os\thread\apr_thread_cond_create`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11753) — Create and initialize a condition variable that can be used to signal and schedule threads in a single process.
-- [`os\thread\apr_thread_cond_destroy`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11766) — Destroy the condition variable and free the associated memory.
-- [`os\thread\apr_thread_cond_signal`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11778) — Signals a single thread, if one exists, that is blocking on the given condition variable.
-- [`os\thread\apr_thread_cond_timedwait`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11790) — Put the active calling thread to sleep until signaled to wake up or the timeout is reached.
-- [`os\thread\apr_thread_cond_wait`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11804) — Put the active calling thread to sleep until signaled to wake up.
-- [`os\thread\cnd_broadcast`](../../docs/core_catalog/bindings/systems_tinycthread.lm3#L222) — Broadcast a condition variable.
-- [`os\thread\cnd_destroy`](../../docs/core_catalog/bindings/systems_tinycthread.lm3#L234) — Release any resources used by the given condition variable.
-- [`os\thread\cnd_init`](../../docs/core_catalog/bindings/systems_tinycthread.lm3#L246) — Create a condition variable object.
-- [`os\thread\cnd_signal`](../../docs/core_catalog/bindings/systems_tinycthread.lm3#L258) — Signal a condition variable.
-- [`os\thread\cnd_timedwait`](../../docs/core_catalog/bindings/systems_tinycthread.lm3#L270) — Wait for a condition variable to become signaled.
-- [`os\thread\cnd_wait`](../../docs/core_catalog/bindings/systems_tinycthread.lm3#L284) — Wait for a condition variable to become signaled.
-- [`os\thread\SDL_BroadcastCondition`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L44023) — Restart all threads that are waiting on the condition variable.
-- [`os\thread\SDL_CreateCondition`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L44572) — Create a condition variable.
-- [`os\thread\SDL_DestroyCondition`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45246) — Destroy a condition variable.
-- [`os\thread\SDL_SignalCondition`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55973) — Restart one of the threads that are waiting on the condition variable.
-- [`os\thread\SDL_WaitCondition`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L56759) — Wait until a condition variable is signaled.
-- [`os\thread\SDL_WaitConditionTimeout`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L56772) — Wait until a condition variable is signaled or a certain time has passed.
-- [`os\thread\cute_cv_wait`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L523) — Places a thread to wait on the condition variable.
-- [`os\thread\cute_cv_create`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L500) — Constructs a condition variable, used to sleep or wake threads.
-- [`os\thread\cute_cv_destroy`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L511)
-- [`os\thread\cute_cv_wake_all`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L536) — Signals all sleeping threads to wake that are waiting on the condition variable.
-- [`os\thread\cute_cv_wake_one`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L548) — Signals a single thread to wake that are waiting on the condition variable.
+- [`os\thread\thread_cond_broadcast`](../../docs/core_catalog/bindings/os.lm2#L16581) — Signals all threads blocking on the given condition variable.
+- [`os\thread\thread_cond_create`](../../docs/core_catalog/bindings/os.lm2#L16582) — Create and initialize a condition variable that can be used to signal and schedule threads in a single process.
+- [`os\thread\thread_cond_destroy`](../../docs/core_catalog/bindings/os.lm2#L16583) — Destroy the condition variable and free the associated memory.
+- [`os\thread\thread_cond_signal`](../../docs/core_catalog/bindings/os.lm2#L16584) — Signals a single thread, if one exists, that is blocking on the given condition variable.
+- [`os\thread\thread_cond_timedwait`](../../docs/core_catalog/bindings/os.lm2#L16585) — Put the active calling thread to sleep until signaled to wake up or the timeout is reached.
+- [`os\thread\thread_cond_wait`](../../docs/core_catalog/bindings/os.lm2#L16586) — Put the active calling thread to sleep until signaled to wake up.
+- [`os\thread\cnd_broadcast`](../../docs/core_catalog/bindings/os.lm2#L16447) — Broadcast a condition variable.
+- [`os\thread\cnd_destroy`](../../docs/core_catalog/bindings/os.lm2#L16448) — Release any resources used by the given condition variable.
+- [`os\thread\cnd_init`](../../docs/core_catalog/bindings/os.lm2#L16449) — Create a condition variable object.
+- [`os\thread\cnd_signal`](../../docs/core_catalog/bindings/os.lm2#L16450) — Signal a condition variable.
+- [`os\thread\cnd_timedwait`](../../docs/core_catalog/bindings/os.lm2#L16451) — Wait for a condition variable to become signaled.
+- [`os\thread\cnd_wait`](../../docs/core_catalog/bindings/os.lm2#L16452) — Wait for a condition variable to become signaled.
+- [`os\thread\BroadcastCondition`](../../docs/core_catalog/bindings/os.lm2#L16331) — Restart all threads that are waiting on the condition variable.
+- [`os\thread\CreateCondition`](../../docs/core_catalog/bindings/os.lm2#L16338) — Create a condition variable.
+- [`os\thread\DestroyCondition`](../../docs/core_catalog/bindings/os.lm2#L16348) — Destroy a condition variable.
+- [`os\thread\SignalCondition`](../../docs/core_catalog/bindings/os.lm2#L16382) — Restart one of the threads that are waiting on the condition variable.
+- [`os\thread\WaitCondition`](../../docs/core_catalog/bindings/os.lm2#L16392) — Wait until a condition variable is signaled.
+- [`os\thread\WaitConditionTimeout`](../../docs/core_catalog/bindings/os.lm2#L16393) — Wait until a condition variable is signaled or a certain time has passed.
+- [`os\thread\cute_cv_wait`](../../docs/core_catalog/bindings/os.lm2#L16464) — Places a thread to wait on the condition variable.
+- [`os\thread\cute_cv_create`](../../docs/core_catalog/bindings/os.lm2#L16462) — Constructs a condition variable, used to sleep or wake threads.
+- [`os\thread\cute_cv_destroy`](../../docs/core_catalog/bindings/os.lm2#L16463)
+- [`os\thread\cute_cv_wake_all`](../../docs/core_catalog/bindings/os.lm2#L16465) — Signals all sleeping threads to wake that are waiting on the condition variable.
+- [`os\thread\cute_cv_wake_one`](../../docs/core_catalog/bindings/os.lm2#L16466) — Signals a single thread to wake that are waiting on the condition variable.
 
 <a id="purpose-atomics"></a>
 ## Atomic operations
@@ -378,67 +377,67 @@ Each operation specifies one indivisible action on the selected variable.
 | `v`, `val`, `value`, `addend`, `operand` | A new value for store/exchange or an operand for add/bitwise operations. |
 | `oldval`, `newval`, `with`, `cmp`, `expected`, `desired` | Compare-exchange compares the current value with expected/cmp/oldval and, on a match, writes desired/with/newval; the particular function determines the return form. |
 
-- [`os\thread\SDL_AddAtomicInt`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43388) — Add to an atomic variable.
-- [`os\thread\SDL_AddAtomicU32`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L43401) — Add to an atomic variable.
-- [`os\thread\SDL_CompareAndSwapAtomicInt`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L44285) — Set an atomic variable to a new value if it is currently an old value.
-- [`os\thread\SDL_CompareAndSwapAtomicPointer`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L44299) — Set a pointer to a new value if it is currently an old value.
-- [`os\thread\SDL_CompareAndSwapAtomicU32`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L44313) — Set an atomic variable to a new value if it is currently an old value.
-- [`os\thread\SDL_GetAtomicInt`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46414) — Get the value of an atomic variable.
-- [`os\thread\SDL_GetAtomicPointer`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46426) — Get the value of a pointer atomically.
-- [`os\thread\SDL_GetAtomicU32`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46438) — Get the value of an atomic variable.
-- [`os\thread\SDL_SetAtomicInt`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L54009) — Set an atomic variable to a value.
-- [`os\thread\SDL_SetAtomicPointer`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L54022) — Set a pointer to a value atomically.
-- [`os\thread\SDL_SetAtomicU32`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L54035) — Set an atomic variable to a value.
-- [`os\thread\apr_atomic_add32`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5300) — atomically add 'val' to an apr_uint32_t
-- [`os\thread\apr_atomic_add64`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5313) — atomically add 'val' to an apr_uint64_t
-- [`os\thread\apr_atomic_cas32`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5326) — compare an apr_uint32_t's value with 'cmp'.
-- [`os\thread\apr_atomic_cas64`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5340) — compare an apr_uint64_t's value with 'cmp'.
-- [`os\thread\apr_atomic_casptr`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5354) — compare the pointer's value with cmp.
-- [`os\thread\apr_atomic_dec32`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5368) — atomically decrement an apr_uint32_t by 1
-- [`os\thread\apr_atomic_dec64`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5380) — atomically decrement an apr_uint64_t by 1
-- [`os\thread\apr_atomic_inc32`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5392) — atomically increment an apr_uint32_t by 1
-- [`os\thread\apr_atomic_inc64`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5404) — atomically increment an apr_uint64_t by 1
-- [`os\thread\apr_atomic_init`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5416) — this function is required on some platforms to initialize the atomic operation's internal structures
-- [`os\thread\apr_atomic_read32`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5428) — atomically read an apr_uint32_t from memory
-- [`os\thread\apr_atomic_read64`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5440) — atomically read an apr_uint64_t from memory
-- [`os\thread\apr_atomic_set32`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5452) — atomically set an apr_uint32_t in memory
-- [`os\thread\apr_atomic_set64`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5465) — atomically set an apr_uint64_t in memory
-- [`os\thread\apr_atomic_sub32`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5478) — atomically subtract 'val' from an apr_uint32_t
-- [`os\thread\apr_atomic_sub64`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5491) — atomically subtract 'val' from an apr_uint64_t
-- [`os\thread\apr_atomic_xchg32`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5504) — exchange an apr_uint32_t's value with 'val'.
-- [`os\thread\apr_atomic_xchg64`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5517) — exchange an apr_uint64_t's value with 'val'.
-- [`os\thread\apr_atomic_xchgptr`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5530) — exchange a pair of pointer values
-- [`os\thread\cute_atomic_add`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L387) — Atomically adds `addend` at `atomic` and returns the old value at `atomic`.
-- [`os\thread\cute_atomic_cas`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L400) — Atomically sets `atomic` to `value` if `expected` equals `atomic`.
-- [`os\thread\cute_atomic_get`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L414) — Atomically fetches the value at `atomic`.
-- [`os\thread\cute_atomic_ptr_cas`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L426) — Atomically sets `atomic` to `value` if `expected` equals `atomic`.
-- [`os\thread\cute_atomic_ptr_get`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L440) — Atomically fetches the value at `atomic`.
-- [`os\thread\cute_atomic_ptr_set`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L452) — Atomically sets `value` at `atomic` and returns the old value at `atomic`.
-- [`os\thread\cute_atomic_set`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L465) — Atomically sets `value` at `atomic` and returns the old value at `atomic`.
-- [`os\thread\gb_atomic32_compare_exchange`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2980)
-- [`os\thread\gb_atomic32_exchanged`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L2994)
-- [`os\thread\gb_atomic32_fetch_add`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3007)
-- [`os\thread\gb_atomic32_fetch_and`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3020)
-- [`os\thread\gb_atomic32_fetch_or`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3033)
-- [`os\thread\gb_atomic32_load`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3046)
-- [`os\thread\gb_atomic32_store`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3083)
-- [`os\thread\gb_atomic32_try_acquire_lock`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3096)
-- [`os\thread\gb_atomic64_compare_exchange`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3108)
-- [`os\thread\gb_atomic64_exchanged`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3122)
-- [`os\thread\gb_atomic64_fetch_add`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3135)
-- [`os\thread\gb_atomic64_fetch_and`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3148)
-- [`os\thread\gb_atomic64_fetch_or`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3161)
-- [`os\thread\gb_atomic64_load`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3174)
-- [`os\thread\gb_atomic64_store`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3211)
-- [`os\thread\gb_atomic64_try_acquire_lock`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3224)
-- [`os\thread\gb_atomic_ptr_compare_exchange`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3236)
-- [`os\thread\gb_atomic_ptr_exchanged`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3250)
-- [`os\thread\gb_atomic_ptr_fetch_add`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3263)
-- [`os\thread\gb_atomic_ptr_fetch_and`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3276)
-- [`os\thread\gb_atomic_ptr_fetch_or`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3289)
-- [`os\thread\gb_atomic_ptr_load`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3302)
-- [`os\thread\gb_atomic_ptr_store`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3339)
-- [`os\thread\gb_atomic_ptr_try_acquire_lock`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L3352)
+- [`os\thread\AddAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L16329) — Add to an atomic variable.
+- [`os\thread\AddAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L16330) — Add to an atomic variable.
+- [`os\thread\CompareAndSwapAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L16334) — Set an atomic variable to a new value if it is currently an old value.
+- [`os\thread\CompareAndSwapAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L16335) — Set a pointer to a new value if it is currently an old value.
+- [`os\thread\CompareAndSwapAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L16336) — Set an atomic variable to a new value if it is currently an old value.
+- [`os\thread\GetAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L16354) — Get the value of an atomic variable.
+- [`os\thread\GetAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L16355) — Get the value of a pointer atomically.
+- [`os\thread\GetAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L16356) — Get the value of an atomic variable.
+- [`os\thread\SetAtomicInt`](../../docs/core_catalog/bindings/os.lm2#L16374) — Set an atomic variable to a value.
+- [`os\thread\SetAtomicPointer`](../../docs/core_catalog/bindings/os.lm2#L16375) — Set a pointer to a value atomically.
+- [`os\thread\SetAtomicU32`](../../docs/core_catalog/bindings/os.lm2#L16376) — Set an atomic variable to a value.
+- [`os\thread\atomic_add32`](../../docs/core_catalog/bindings/os.lm2#L16418) — atomically add 'val' to an apr_uint32_t
+- [`os\thread\atomic_add64`](../../docs/core_catalog/bindings/os.lm2#L16419) — atomically add 'val' to an apr_uint64_t
+- [`os\thread\atomic_cas32`](../../docs/core_catalog/bindings/os.lm2#L16420) — compare an apr_uint32_t's value with 'cmp'.
+- [`os\thread\atomic_cas64`](../../docs/core_catalog/bindings/os.lm2#L16421) — compare an apr_uint64_t's value with 'cmp'.
+- [`os\thread\atomic_casptr`](../../docs/core_catalog/bindings/os.lm2#L16422) — compare the pointer's value with cmp.
+- [`os\thread\atomic_dec32`](../../docs/core_catalog/bindings/os.lm2#L16423) — atomically decrement an apr_uint32_t by 1
+- [`os\thread\atomic_dec64`](../../docs/core_catalog/bindings/os.lm2#L16424) — atomically decrement an apr_uint64_t by 1
+- [`os\thread\atomic_inc32`](../../docs/core_catalog/bindings/os.lm2#L16425) — atomically increment an apr_uint32_t by 1
+- [`os\thread\atomic_inc64`](../../docs/core_catalog/bindings/os.lm2#L16426) — atomically increment an apr_uint64_t by 1
+- [`os\thread\atomic_init`](../../docs/core_catalog/bindings/os.lm2#L16427) — this function is required on some platforms to initialize the atomic operation's internal structures
+- [`os\thread\atomic_read32`](../../docs/core_catalog/bindings/os.lm2#L16438) — atomically read an apr_uint32_t from memory
+- [`os\thread\atomic_read64`](../../docs/core_catalog/bindings/os.lm2#L16439) — atomically read an apr_uint64_t from memory
+- [`os\thread\atomic_set32`](../../docs/core_catalog/bindings/os.lm2#L16440) — atomically set an apr_uint32_t in memory
+- [`os\thread\atomic_set64`](../../docs/core_catalog/bindings/os.lm2#L16441) — atomically set an apr_uint64_t in memory
+- [`os\thread\atomic_sub32`](../../docs/core_catalog/bindings/os.lm2#L16442) — atomically subtract 'val' from an apr_uint32_t
+- [`os\thread\atomic_sub64`](../../docs/core_catalog/bindings/os.lm2#L16443) — atomically subtract 'val' from an apr_uint64_t
+- [`os\thread\atomic_xchg32`](../../docs/core_catalog/bindings/os.lm2#L16444) — exchange an apr_uint32_t's value with 'val'.
+- [`os\thread\atomic_xchg64`](../../docs/core_catalog/bindings/os.lm2#L16445) — exchange an apr_uint64_t's value with 'val'.
+- [`os\thread\atomic_xchgptr`](../../docs/core_catalog/bindings/os.lm2#L16446) — exchange a pair of pointer values
+- [`os\thread\cute_atomic_add`](../../docs/core_catalog/bindings/os.lm2#L16453) — Atomically adds `addend` at `atomic` and returns the old value at `atomic`.
+- [`os\thread\cute_atomic_cas`](../../docs/core_catalog/bindings/os.lm2#L16454) — Atomically sets `atomic` to `value` if `expected` equals `atomic`.
+- [`os\thread\cute_atomic_get`](../../docs/core_catalog/bindings/os.lm2#L16455) — Atomically fetches the value at `atomic`.
+- [`os\thread\cute_atomic_ptr_cas`](../../docs/core_catalog/bindings/os.lm2#L16456) — Atomically sets `atomic` to `value` if `expected` equals `atomic`.
+- [`os\thread\cute_atomic_ptr_get`](../../docs/core_catalog/bindings/os.lm2#L16457) — Atomically fetches the value at `atomic`.
+- [`os\thread\cute_atomic_ptr_set`](../../docs/core_catalog/bindings/os.lm2#L16458) — Atomically sets `value` at `atomic` and returns the old value at `atomic`.
+- [`os\thread\cute_atomic_set`](../../docs/core_catalog/bindings/os.lm2#L16459) — Atomically sets `value` at `atomic` and returns the old value at `atomic`.
+- [`os\thread\atomic32_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L16398)
+- [`os\thread\atomic32_exchanged`](../../docs/core_catalog/bindings/os.lm2#L16399)
+- [`os\thread\atomic32_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L16400)
+- [`os\thread\atomic32_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L16401)
+- [`os\thread\atomic32_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L16402)
+- [`os\thread\atomic32_load`](../../docs/core_catalog/bindings/os.lm2#L16403)
+- [`os\thread\atomic32_store`](../../docs/core_catalog/bindings/os.lm2#L16406)
+- [`os\thread\atomic32_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L16407)
+- [`os\thread\atomic64_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L16408)
+- [`os\thread\atomic64_exchanged`](../../docs/core_catalog/bindings/os.lm2#L16409)
+- [`os\thread\atomic64_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L16410)
+- [`os\thread\atomic64_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L16411)
+- [`os\thread\atomic64_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L16412)
+- [`os\thread\atomic64_load`](../../docs/core_catalog/bindings/os.lm2#L16413)
+- [`os\thread\atomic64_store`](../../docs/core_catalog/bindings/os.lm2#L16416)
+- [`os\thread\atomic64_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L16417)
+- [`os\thread\atomic_ptr_compare_exchange`](../../docs/core_catalog/bindings/os.lm2#L16428)
+- [`os\thread\atomic_ptr_exchanged`](../../docs/core_catalog/bindings/os.lm2#L16429)
+- [`os\thread\atomic_ptr_fetch_add`](../../docs/core_catalog/bindings/os.lm2#L16430)
+- [`os\thread\atomic_ptr_fetch_and`](../../docs/core_catalog/bindings/os.lm2#L16431)
+- [`os\thread\atomic_ptr_fetch_or`](../../docs/core_catalog/bindings/os.lm2#L16432)
+- [`os\thread\atomic_ptr_load`](../../docs/core_catalog/bindings/os.lm2#L16433)
+- [`os\thread\atomic_ptr_store`](../../docs/core_catalog/bindings/os.lm2#L16436)
+- [`os\thread\atomic_ptr_try_acquire_lock`](../../docs/core_catalog/bindings/os.lm2#L16437)
 
 <a id="example-capi_1485a27592554898"></a>
 #### Example: `os\thread\cute_atomic_get`
@@ -449,12 +448,11 @@ Read an isolated native atomic integer initialized to 42.
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_bundles_extra_cute_sync\capi_1485a27592554898(request := activeRequest)
+            return: os\thread\cute_sync\prepared\cute_atomic_get(request := activeRequest)
 ```
 
 The prepared request contains these native arguments:
@@ -469,7 +467,7 @@ Conditions of this example:
 
 The example check expects: `42`.
 
-[LMX example](../../docs/core_catalog/bindings/bundles_extra_cute_sync.help.lmx#L44) · [LMX test](../../docs/core_catalog/bindings/bundles_extra_cute_sync.help.lmx#L61)
+[LMX example](../../docs/core_catalog/bindings/bundles_extra_cute_sync.help.lmx#L46) · [LMX test](../../docs/core_catalog/bindings/bundles_extra_cute_sync.help.lmx#L62)
 
 
 ### Memory and synchronization barriers
@@ -478,10 +476,10 @@ Barriers define operation-observation order or coordinate participant progress a
 
 There are no explicit arguments. Compiler/acquire/release barriers impose their respective memory-access ordering; CPU pause supplies a wait instruction for a spin loop.
 
-- [`os\thread\SDL_CPUPauseInstruction`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L41624)
-- [`os\thread\SDL_CompilerBarrier`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L41634)
-- [`os\thread\SDL_MemoryBarrierAcquireFunction`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L41766) — Insert a memory acquire barrier (function version).
-- [`os\thread\SDL_MemoryBarrierReleaseFunction`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L41771) — Insert a memory release barrier (function version).
+- [`os\thread\CPUPauseInstruction`](../../docs/core_catalog/bindings/os.lm2#L16332)
+- [`os\thread\CompilerBarrier`](../../docs/core_catalog/bindings/os.lm2#L16337)
+- [`os\thread\MemoryBarrierAcquireFunction`](../../docs/core_catalog/bindings/os.lm2#L16371) — Insert a memory acquire barrier (function version).
+- [`os\thread\MemoryBarrierReleaseFunction`](../../docs/core_catalog/bindings/os.lm2#L16372) — Insert a memory release barrier (function version).
 
 <a id="purpose-workers"></a>
 ## Work queues and pools
@@ -494,12 +492,12 @@ A synchronization object tracks participants and completion of the current phase
 
 `s` is a gbSync coordinating threads reaching a stage; `count` sets the number of participants needed to complete the stage.
 
-- [`os\thread\gb_sync_reach_and_wait`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L6004)
-- [`os\thread\gb_sync_destroy`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L5968)
-- [`os\thread\gb_sync_init`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L5980)
-- [`os\thread\gb_sync_reach`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L5992)
-- [`os\thread\gb_sync_release`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L6016)
-- [`os\thread\gb_sync_set_target`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L6028)
+- [`os\thread\sync_reach_and_wait`](../../docs/core_catalog/bindings/os.lm2#L16570)
+- [`os\thread\sync_destroy`](../../docs/core_catalog/bindings/os.lm2#L16567)
+- [`os\thread\sync_init`](../../docs/core_catalog/bindings/os.lm2#L16568)
+- [`os\thread\sync_reach`](../../docs/core_catalog/bindings/os.lm2#L16569)
+- [`os\thread\sync_release`](../../docs/core_catalog/bindings/os.lm2#L16571)
+- [`os\thread\sync_set_target`](../../docs/core_catalog/bindings/os.lm2#L16572)
 
 ### Work queues
 
@@ -511,35 +509,35 @@ Work is queued and executed by worker threads; completion is coordinated with re
 | `func`, `param`, `priority`, `owner`, `time` | A task is callback func with param; priority selects order, and owner tags tasks for grouped cancellation. APR schedule time is a delay in microseconds. |
 | `timeout`, `thd`, `val` | APR `timeout` is idle-thread wait time in microseconds. `thd` selects the thread whose task owner is written through `owner`. `val` is the queued-task threshold for creating another worker. |
 
-- [`os\thread\apr_thread_pool_busy_count`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6560) — Get the current number of busy threads
-- [`os\thread\apr_thread_pool_create`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6572) — Create a thread pool
-- [`os\thread\apr_thread_pool_destroy`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6587) — Destroy the thread pool and stop all the threads
-- [`os\thread\apr_thread_pool_idle_count`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6599) — Get the current number of idle threads
-- [`os\thread\apr_thread_pool_idle_max_get`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6611) — Access function for the maximum number of idle threads
-- [`os\thread\apr_thread_pool_idle_max_set`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6623) — Access function for the maximum number of idle threads.
-- [`os\thread\apr_thread_pool_idle_wait_get`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6636) — Access function for the maximum wait time (in microseconds) of an idling thread that exceeds the maximum number of idling threads
-- [`os\thread\apr_thread_pool_idle_wait_set`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6648) — Access function for the maximum wait time (in microseconds) of an idling thread that exceeds the maximum number of idling threads.
-- [`os\thread\apr_thread_pool_push`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6661) — Schedule a task to the bottom of the tasks of same priority.
-- [`os\thread\apr_thread_pool_schedule`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6677) — Schedule a task to be run after a delay
-- [`os\thread\apr_thread_pool_scheduled_tasks_count`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6693) — Get the current number of scheduled tasks waiting in the queue
-- [`os\thread\apr_thread_pool_task_owner_get`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6705) — Get owner of the task currently been executed by the thread.
-- [`os\thread\apr_thread_pool_tasks_cancel`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6718) — Cancel tasks submitted by the owner.
-- [`os\thread\apr_thread_pool_tasks_count`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6731) — Get the current number of tasks waiting in the queue
-- [`os\thread\apr_thread_pool_tasks_high_count`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6743) — Get high water mark of the number of tasks waiting to run
-- [`os\thread\apr_thread_pool_tasks_run_count`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6755) — Get number of tasks that have run
-- [`os\thread\apr_thread_pool_thread_max_get`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6767) — Access function for the maximum number of threads
-- [`os\thread\apr_thread_pool_thread_max_set`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6779) — Access function for the maximum number of threads.
-- [`os\thread\apr_thread_pool_threads_count`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6792) — Get the current number of threads
-- [`os\thread\apr_thread_pool_threads_high_count`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6804) — Get high water mark of the number of threads
-- [`os\thread\apr_thread_pool_threads_idle_timeout_count`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6816) — Get the number of idle threads that were destroyed after timing out
-- [`os\thread\apr_thread_pool_threshold_get`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6828) — Access function for the threshold of tasks in queue to trigger a new thread.
-- [`os\thread\apr_thread_pool_threshold_set`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6840) — Access function for the threshold of tasks in queue to trigger a new thread.
-- [`os\thread\apr_thread_pool_top`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6853) — Schedule a task to the top of the tasks of same priority.
-- [`os\thread\cute_threadpool_add_task`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L786)
-- [`os\thread\cute_threadpool_create`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L800) — Constructs a threadpool containing `thread_count`, useful for implementing job/task systems. `mem_ctx` can be NULL, and is used for custom allocation purposes.
-- [`os\thread\cute_threadpool_destroy`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L813) — Cleans up all resources created from `cute_threadpool_create`.
-- [`os\thread\cute_threadpool_kick`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L825) — Wakes internal threads to perform tasks and immediately returns.
-- [`os\thread\cute_threadpool_kick_and_wait`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L837) — Wakes internal threads to perform tasks, and waits for all tasks to complete before returning.
+- [`os\thread\thread_pool_busy_count`](../../docs/core_catalog/bindings/os.lm2#L16605) — Get the current number of busy threads
+- [`os\thread\thread_pool_create`](../../docs/core_catalog/bindings/os.lm2#L16606) — Create a thread pool
+- [`os\thread\thread_pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L16607) — Destroy the thread pool and stop all the threads
+- [`os\thread\thread_pool_idle_count`](../../docs/core_catalog/bindings/os.lm2#L16608) — Get the current number of idle threads
+- [`os\thread\thread_pool_idle_max_get`](../../docs/core_catalog/bindings/os.lm2#L16609) — Access function for the maximum number of idle threads
+- [`os\thread\thread_pool_idle_max_set`](../../docs/core_catalog/bindings/os.lm2#L16610) — Access function for the maximum number of idle threads.
+- [`os\thread\thread_pool_idle_wait_get`](../../docs/core_catalog/bindings/os.lm2#L16611) — Access function for the maximum wait time (in microseconds) of an idling thread that exceeds the maximum number of idling threads
+- [`os\thread\thread_pool_idle_wait_set`](../../docs/core_catalog/bindings/os.lm2#L16612) — Access function for the maximum wait time (in microseconds) of an idling thread that exceeds the maximum number of idling threads.
+- [`os\thread\thread_pool_push`](../../docs/core_catalog/bindings/os.lm2#L16613) — Schedule a task to the bottom of the tasks of same priority.
+- [`os\thread\thread_pool_schedule`](../../docs/core_catalog/bindings/os.lm2#L16614) — Schedule a task to be run after a delay
+- [`os\thread\thread_pool_scheduled_tasks_count`](../../docs/core_catalog/bindings/os.lm2#L16615) — Get the current number of scheduled tasks waiting in the queue
+- [`os\thread\thread_pool_task_owner_get`](../../docs/core_catalog/bindings/os.lm2#L16616) — Get owner of the task currently been executed by the thread.
+- [`os\thread\thread_pool_tasks_cancel`](../../docs/core_catalog/bindings/os.lm2#L16617) — Cancel tasks submitted by the owner.
+- [`os\thread\thread_pool_tasks_count`](../../docs/core_catalog/bindings/os.lm2#L16618) — Get the current number of tasks waiting in the queue
+- [`os\thread\thread_pool_tasks_high_count`](../../docs/core_catalog/bindings/os.lm2#L16619) — Get high water mark of the number of tasks waiting to run
+- [`os\thread\thread_pool_tasks_run_count`](../../docs/core_catalog/bindings/os.lm2#L16620) — Get number of tasks that have run
+- [`os\thread\thread_pool_thread_max_get`](../../docs/core_catalog/bindings/os.lm2#L16621) — Access function for the maximum number of threads
+- [`os\thread\thread_pool_thread_max_set`](../../docs/core_catalog/bindings/os.lm2#L16622) — Access function for the maximum number of threads.
+- [`os\thread\thread_pool_threads_count`](../../docs/core_catalog/bindings/os.lm2#L16623) — Get the current number of threads
+- [`os\thread\thread_pool_threads_high_count`](../../docs/core_catalog/bindings/os.lm2#L16624) — Get high water mark of the number of threads
+- [`os\thread\thread_pool_threads_idle_timeout_count`](../../docs/core_catalog/bindings/os.lm2#L16625) — Get the number of idle threads that were destroyed after timing out
+- [`os\thread\thread_pool_threshold_get`](../../docs/core_catalog/bindings/os.lm2#L16626) — Access function for the threshold of tasks in queue to trigger a new thread.
+- [`os\thread\thread_pool_threshold_set`](../../docs/core_catalog/bindings/os.lm2#L16627) — Access function for the threshold of tasks in queue to trigger a new thread.
+- [`os\thread\thread_pool_top`](../../docs/core_catalog/bindings/os.lm2#L16628) — Schedule a task to the top of the tasks of same priority.
+- [`os\thread\cute_threadpool_add_task`](../../docs/core_catalog/bindings/os.lm2#L16486)
+- [`os\thread\cute_threadpool_create`](../../docs/core_catalog/bindings/os.lm2#L16487) — Constructs a threadpool containing `thread_count`, useful for implementing job/task systems. `mem_ctx` can be NULL, and is used for custom allocation purposes.
+- [`os\thread\cute_threadpool_destroy`](../../docs/core_catalog/bindings/os.lm2#L16488) — Cleans up all resources created from `cute_threadpool_create`.
+- [`os\thread\cute_threadpool_kick`](../../docs/core_catalog/bindings/os.lm2#L16489) — Wakes internal threads to perform tasks and immediately returns.
+- [`os\thread\cute_threadpool_kick_and_wait`](../../docs/core_catalog/bindings/os.lm2#L16490) — Wakes internal threads to perform tasks, and waits for all tasks to complete before returning.
 
 <a id="purpose-utilities"></a>
 ## Processes and waiting
@@ -562,54 +560,54 @@ Start a process with arguments and an environment; separate methods access its s
 | `datasize`, `block` | `SDL_ReadProcess` writes its captured output length in bytes to `datasize`. `block` selects blocking behavior in `SDL_WaitProcess`. |
 | `mutex`, `fname`, `mech`, `timeout` | The separate APR process-mutex family takes `mutex`, an optional lock file `fname` and mechanism `mech`. `timeout` is relative microseconds; zero or a negative value requests an immediate attempt. |
 
-- [`os\thread\SDL_CreateProcess`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L44820) — Create a new process.
-- [`os\thread\SDL_CreateProcessWithProperties`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L44833) — Create a new process with the specified properties.
-- [`os\thread\SDL_DestroyProcess`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45343) — Destroy a previously created process object.
-- [`os\thread\SDL_GetProcessInput`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L49067) — Get the SDL_IOStream associated with process standard input.
-- [`os\thread\SDL_GetProcessOutput`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L49079) — Get the SDL_IOStream associated with process standard output.
-- [`os\thread\SDL_GetProcessProperties`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L49091) — Get the properties associated with a process.
-- [`os\thread\SDL_KillProcess`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51446)
-- [`os\thread\SDL_ReadProcess`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L52583) — Read all the output from a process.
-- [`os\thread\apr_pool_note_subprocess`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9304) — Register a process to be killed when a pool dies.
-- [`os\thread\apr_proc_create`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9425) — Create a new process and execute a new program within that process.
-- [`os\thread\apr_proc_detach`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9442) — Detach the process from the controlling terminal.
-- [`os\thread\apr_proc_fork`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9454)
-- [`os\thread\apr_proc_kill`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9467)
-- [`os\thread\apr_proc_other_child_alert`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9629) — Notify the maintenance callback of a registered other child process that application has detected an event, such as death.
-- [`os\thread\apr_proc_other_child_refresh`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9643) — Test one specific other child processes and invoke the maintenance callback with the appropriate reason code, if still running, or the appropriate reason code if the process is no longer healthy.
-- [`os\thread\apr_proc_other_child_refresh_all`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9656) — Test all registered other child processes and invoke the maintenance callback with the appropriate reason code, if still running, or the appropriate reason code if the process is no longer healthy.
-- [`os\thread\apr_proc_other_child_register`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9668) — Register an other_child -- a child associated to its registered maintence callback.
-- [`os\thread\apr_proc_other_child_unregister`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9684) — Stop watching the specified other child.
-- [`os\thread\apr_proc_wait`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9696) — Wait for a child process to die
-- [`os\thread\apr_proc_wait_all_procs`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9711) — Wait for any current child process to die and return information about that child.
-- [`os\thread\apr_procattr_addrspace_set`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9727) — Determine if the child should start in its own address space or using the current one from its parent
-- [`os\thread\apr_procattr_child_err_set`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9740) — Set the child_err and parent_err values to existing apr_file_t values.
-- [`os\thread\apr_procattr_child_errfn_set`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9754) — Specify an error function to be called in the child process if APR encounters an error in the child prior to running the specified program.
-- [`os\thread\apr_procattr_child_in_set`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9767) — Set the child_in and/or parent_in values to existing apr_file_t values.
-- [`os\thread\apr_procattr_child_out_set`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9781) — Set the child_out and parent_out values to existing apr_file_t values.
-- [`os\thread\apr_procattr_cmdtype_set`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9795) — Set what type of command the child process will call.
-- [`os\thread\apr_procattr_create`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9808) — Create and initialize a new procattr variable
-- [`os\thread\apr_procattr_detach_set`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9821) — Determine if the child should start in detached state.
-- [`os\thread\apr_procattr_dir_set`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9834) — Set which directory the child process should start executing in.
-- [`os\thread\apr_procattr_error_check_set`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9847) — Specify that apr_proc_create() should do whatever it can to report failures to the caller of apr_proc_create(), rather than find out in the child.
-- [`os\thread\apr_procattr_group_set`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9860) — Set the group used for running process
-- [`os\thread\apr_procattr_io_set`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9873) — Determine if any of stdin, stdout, or stderr should be linked to pipes when starting a child process.
-- [`os\thread\apr_procattr_limit_set`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9888) — Set the Resource Utilization limits when starting a new process.
-- [`os\thread\apr_procattr_perms_set_register`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9902) — Register permission set function
-- [`os\thread\apr_procattr_user_set`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9917) — Set the username used for running process
-- [`os\thread\apr_proc_mutex_child_init`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9480) — Re-open a mutex in a child process.
-- [`os\thread\apr_proc_mutex_cleanup`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9494) — Destroy the mutex and free the memory associated with the lock.
-- [`os\thread\apr_proc_mutex_create`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9506) — Create and initialize a mutex that can be used to synchronize processes.
-- [`os\thread\apr_proc_mutex_defname`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9521) — Display the name of the default mutex: APR_LOCK_DEFAULT
-- [`os\thread\apr_proc_mutex_destroy`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9532) — Destroy the mutex and free the memory associated with the lock.
-- [`os\thread\apr_proc_mutex_lock`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9544) — Acquire the lock for the given mutex.
-- [`os\thread\apr_proc_mutex_lockfile`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9556)
-- [`os\thread\apr_proc_mutex_mech`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9568) — Get the mechanism of the mutex, as it relates to the actual method used for the underlying apr_proc_mutex_t.
-- [`os\thread\apr_proc_mutex_name`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9580) — Get the mechanism's name of the mutex, as it relates to the actual method used for the underlying apr_proc_mutex_t.
-- [`os\thread\apr_proc_mutex_timedlock`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9592) — Attempt to acquire the lock for the given mutex until timeout expires.
-- [`os\thread\apr_proc_mutex_trylock`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9605) — Attempt to acquire the lock for the given mutex.
-- [`os\thread\apr_proc_mutex_unlock`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L9617) — Release the lock for the given mutex.
-- [`os\thread\SDL_WaitProcess`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L56851) — Wait for a process to finish.
+- [`os\thread\CreateProcess`](../../docs/core_catalog/bindings/os.lm2#L16340) — Create a new process.
+- [`os\thread\CreateProcessWithProperties`](../../docs/core_catalog/bindings/os.lm2#L16341) — Create a new process with the specified properties.
+- [`os\thread\DestroyProcess`](../../docs/core_catalog/bindings/os.lm2#L16350) — Destroy a previously created process object.
+- [`os\thread\GetProcessInput`](../../docs/core_catalog/bindings/os.lm2#L16358) — Get the SDL_IOStream associated with process standard input.
+- [`os\thread\GetProcessOutput`](../../docs/core_catalog/bindings/os.lm2#L16359) — Get the SDL_IOStream associated with process standard output.
+- [`os\thread\GetProcessProperties`](../../docs/core_catalog/bindings/os.lm2#L16360) — Get the properties associated with a process.
+- [`os\thread\KillProcess`](../../docs/core_catalog/bindings/os.lm2#L16366)
+- [`os\thread\ReadProcess`](../../docs/core_catalog/bindings/os.lm2#L16373) — Read all the output from a process.
+- [`os\thread\pool_note_subprocess`](../../docs/core_catalog/bindings/os.lm2#L16516) — Register a process to be killed when a pool dies.
+- [`os\thread\proc_create`](../../docs/core_catalog/bindings/os.lm2#L16517) — Create a new process and execute a new program within that process.
+- [`os\thread\proc_detach`](../../docs/core_catalog/bindings/os.lm2#L16518) — Detach the process from the controlling terminal.
+- [`os\thread\proc_fork`](../../docs/core_catalog/bindings/os.lm2#L16519)
+- [`os\thread\proc_kill`](../../docs/core_catalog/bindings/os.lm2#L16520)
+- [`os\thread\proc_other_child_alert`](../../docs/core_catalog/bindings/os.lm2#L16533) — Notify the maintenance callback of a registered other child process that application has detected an event, such as death.
+- [`os\thread\proc_other_child_refresh`](../../docs/core_catalog/bindings/os.lm2#L16534) — Test one specific other child processes and invoke the maintenance callback with the appropriate reason code, if still running, or the appropriate reason code if the process is no longer healthy.
+- [`os\thread\proc_other_child_refresh_all`](../../docs/core_catalog/bindings/os.lm2#L16535) — Test all registered other child processes and invoke the maintenance callback with the appropriate reason code, if still running, or the appropriate reason code if the process is no longer healthy.
+- [`os\thread\proc_other_child_register`](../../docs/core_catalog/bindings/os.lm2#L16536) — Register an other_child -- a child associated to its registered maintence callback.
+- [`os\thread\proc_other_child_unregister`](../../docs/core_catalog/bindings/os.lm2#L16537) — Stop watching the specified other child.
+- [`os\thread\proc_wait`](../../docs/core_catalog/bindings/os.lm2#L16538) — Wait for a child process to die
+- [`os\thread\proc_wait_all_procs`](../../docs/core_catalog/bindings/os.lm2#L16539) — Wait for any current child process to die and return information about that child.
+- [`os\thread\procattr_addrspace_set`](../../docs/core_catalog/bindings/os.lm2#L16540) — Determine if the child should start in its own address space or using the current one from its parent
+- [`os\thread\procattr_child_err_set`](../../docs/core_catalog/bindings/os.lm2#L16541) — Set the child_err and parent_err values to existing apr_file_t values.
+- [`os\thread\procattr_child_errfn_set`](../../docs/core_catalog/bindings/os.lm2#L16542) — Specify an error function to be called in the child process if APR encounters an error in the child prior to running the specified program.
+- [`os\thread\procattr_child_in_set`](../../docs/core_catalog/bindings/os.lm2#L16543) — Set the child_in and/or parent_in values to existing apr_file_t values.
+- [`os\thread\procattr_child_out_set`](../../docs/core_catalog/bindings/os.lm2#L16544) — Set the child_out and parent_out values to existing apr_file_t values.
+- [`os\thread\procattr_cmdtype_set`](../../docs/core_catalog/bindings/os.lm2#L16545) — Set what type of command the child process will call.
+- [`os\thread\procattr_create`](../../docs/core_catalog/bindings/os.lm2#L16546) — Create and initialize a new procattr variable
+- [`os\thread\procattr_detach_set`](../../docs/core_catalog/bindings/os.lm2#L16547) — Determine if the child should start in detached state.
+- [`os\thread\procattr_dir_set`](../../docs/core_catalog/bindings/os.lm2#L16548) — Set which directory the child process should start executing in.
+- [`os\thread\procattr_error_check_set`](../../docs/core_catalog/bindings/os.lm2#L16549) — Specify that apr_proc_create() should do whatever it can to report failures to the caller of apr_proc_create(), rather than find out in the child.
+- [`os\thread\procattr_group_set`](../../docs/core_catalog/bindings/os.lm2#L16550) — Set the group used for running process
+- [`os\thread\procattr_io_set`](../../docs/core_catalog/bindings/os.lm2#L16551) — Determine if any of stdin, stdout, or stderr should be linked to pipes when starting a child process.
+- [`os\thread\procattr_limit_set`](../../docs/core_catalog/bindings/os.lm2#L16552) — Set the Resource Utilization limits when starting a new process.
+- [`os\thread\procattr_perms_set_register`](../../docs/core_catalog/bindings/os.lm2#L16553) — Register permission set function
+- [`os\thread\procattr_user_set`](../../docs/core_catalog/bindings/os.lm2#L16554) — Set the username used for running process
+- [`os\thread\proc_mutex_child_init`](../../docs/core_catalog/bindings/os.lm2#L16521) — Re-open a mutex in a child process.
+- [`os\thread\proc_mutex_cleanup`](../../docs/core_catalog/bindings/os.lm2#L16522) — Destroy the mutex and free the memory associated with the lock.
+- [`os\thread\proc_mutex_create`](../../docs/core_catalog/bindings/os.lm2#L16523) — Create and initialize a mutex that can be used to synchronize processes.
+- [`os\thread\proc_mutex_defname`](../../docs/core_catalog/bindings/os.lm2#L16524) — Display the name of the default mutex: APR_LOCK_DEFAULT
+- [`os\thread\proc_mutex_destroy`](../../docs/core_catalog/bindings/os.lm2#L16525) — Destroy the mutex and free the memory associated with the lock.
+- [`os\thread\proc_mutex_lock`](../../docs/core_catalog/bindings/os.lm2#L16526) — Acquire the lock for the given mutex.
+- [`os\thread\proc_mutex_lockfile`](../../docs/core_catalog/bindings/os.lm2#L16527)
+- [`os\thread\proc_mutex_mech`](../../docs/core_catalog/bindings/os.lm2#L16528) — Get the mechanism of the mutex, as it relates to the actual method used for the underlying apr_proc_mutex_t.
+- [`os\thread\proc_mutex_name`](../../docs/core_catalog/bindings/os.lm2#L16529) — Get the mechanism's name of the mutex, as it relates to the actual method used for the underlying apr_proc_mutex_t.
+- [`os\thread\proc_mutex_timedlock`](../../docs/core_catalog/bindings/os.lm2#L16530) — Attempt to acquire the lock for the given mutex until timeout expires.
+- [`os\thread\proc_mutex_trylock`](../../docs/core_catalog/bindings/os.lm2#L16531) — Attempt to acquire the lock for the given mutex.
+- [`os\thread\proc_mutex_unlock`](../../docs/core_catalog/bindings/os.lm2#L16532) — Release the lock for the given mutex.
+- [`os\thread\WaitProcess`](../../docs/core_catalog/bindings/os.lm2#L16394) — Wait for a process to finish.
 
 ### Signals and handlers
 
@@ -617,11 +615,11 @@ A signal can be routed to a handler or have its blocking changed in the current 
 
 `signo`/`signum` selects a signal; `func` is its handler. Block/unblock changes the signal mask, description_get returns its description, and init takes pool `pglobal`.
 
-- [`os\thread\apr_signal`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10347) — Set the signal handler function for a given signal
-- [`os\thread\apr_signal_block`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10360) — Block the delivery of a particular signal
-- [`os\thread\apr_signal_description_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10372) — Get the description for a specific signal number
-- [`os\thread\apr_signal_init`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10384)
-- [`os\thread\apr_signal_unblock`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L10408) — Enable the delivery of a particular signal
+- [`os\thread\signal`](../../docs/core_catalog/bindings/os.lm2#L16561) — Set the signal handler function for a given signal
+- [`os\thread\signal_block`](../../docs/core_catalog/bindings/os.lm2#L16562) — Block the delivery of a particular signal
+- [`os\thread\signal_description_get`](../../docs/core_catalog/bindings/os.lm2#L16563) — Get the description for a specific signal number
+- [`os\thread\signal_init`](../../docs/core_catalog/bindings/os.lm2#L16564)
+- [`os\thread\signal_unblock`](../../docs/core_catalog/bindings/os.lm2#L16566) — Enable the delivery of a particular signal
 
 ### State and parameter queries
 
@@ -629,9 +627,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 There are no arguments; the results report cache-line size in bytes, CPU core count and RAM in megabytes.
 
-- [`os\thread\cute_cacheline_size`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L478)
-- [`os\thread\cute_core_count`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L489)
-- [`os\thread\cute_ram_size`](../../docs/core_catalog/bindings/bundles_extra_cute_sync.lm3#L595)
+- [`os\thread\cute_cacheline_size`](../../docs/core_catalog/bindings/os.lm2#L16460)
+- [`os\thread\cute_core_count`](../../docs/core_catalog/bindings/os.lm2#L16461)
+- [`os\thread\cute_ram_size`](../../docs/core_catalog/bindings/os.lm2#L16470)
 
 <a id="base-synchronized"></a>
 ## L2 structural synchronization

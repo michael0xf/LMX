@@ -20,7 +20,8 @@ FxRetryEmptyFailure:
         @: outcome (int: ok 0; @: value 0; []char: failure ""; @: payload 0)
         sys\resize(outcome\failure; length(name))
         outcome\failure := name
-        outcome\payload := (copy(()))
+        @: emptyPayload ()
+        outcome\payload := emptyPayload
         return: outcome
 
 FxRetryPostResult:
@@ -205,7 +206,6 @@ FxRetryPost:
     int: maxDelay
     int: timeoutMs
     @: complete
-    required: request retryOn attempts delay firstDelay maxDelay timeoutMs complete
     return: @
     retryPost:
         throws: FxIndex
@@ -213,7 +213,7 @@ FxRetryPost:
             throw: FxIndex()
         # Deep merge constructs the real job owner before external refs.
         @: job (merge(@FxRetryPostJob; ()))
-        job := parent(job\dispatch)
+        job := parent(@job\dispatch)
         job\request := request
         job\retryOn := retryOn
         job\limit := attempts
@@ -473,7 +473,7 @@ public sealed class RetryJob<T> {
 
 | Язык | Непробельные символы |
 | --- | ---: |
-| LMX | 3896 |
+| LMX | 3973 |
 | Go | 2456 |
 | C# | 3462 |
 

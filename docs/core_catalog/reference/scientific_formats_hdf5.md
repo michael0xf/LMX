@@ -1,6 +1,8 @@
 # scientific_formats:hdf5
 
-[Первичный LMX-каталог](../catalog/scientific_formats_hdf5.lmx) · [Тела LMX](../bindings/scientific_formats_hdf5.lm3) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
+[Первичный LMX-каталог](../catalog/scientific_formats_hdf5.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
+
+Адаптеры: [document\hdf5](../bindings/document.lm2#L50922) · [document\table](../bindings/document.lm2#L118303) · [image\hdf5](../bindings/image.lm2#L81933).
 
 Версия: `2.3.0`.
 Записей: **1525**; кандидатов вызова: **1047**; scalar prototypes: **0**.
@@ -21,4 +23,4 @@ CMake: `LMX::hdf5`, `LMX::hdf5_hl`, `LMX::scientific_hdf5`.
 
 ## Типизированные черновики 2026-11-29
 
-[Планы параметров и результата](../adapter_plans/scientific_formats_hdf5.lmx) описывают все **1525** записи этого компонента. Для **1047** кандидатов есть конкретный `c.*` переход; сложные вызовы дополнены именованными типизированными DATA-контекстами. `C99Typed_<capi_id>\invoke` строит точный позиционный запрос и использует прежний `C99Calls_...` без дублирования native-тела. Метаданные callback/template не становятся вызываемыми API. [Договор и воспроизведение](../ADAPTER_DRAFTS_2026-11-29.ru.md). Статус исполнения LMX остаётся **NOT_RUN**.
+[Планы параметров и результата](../adapter_plans/scientific_formats_hdf5.lmx) описывают все **1525** записи этого компонента. Для **1047** кандидатов есть конкретный `c.*` переход; сложные вызовы дополнены именованными типизированными DATA-контекстами. Группированный метод строит точный позиционный запрос и использует библиотечную группу `prepared` без дублирования native-тела. Метаданные callback/template не становятся вызываемыми API. [Договор и воспроизведение](../ADAPTER_DRAFTS_2026-11-29.ru.md). Статус исполнения LMX остаётся **NOT_RUN**.

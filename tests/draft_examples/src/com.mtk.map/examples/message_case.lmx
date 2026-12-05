@@ -10,7 +10,6 @@ MapMessageExample:
     int: completed 0
     submit:
         throws: copy(@MapThrows)
-        required: owner request
         post:
             ask:
                 owner\apply(request := request)
@@ -19,12 +18,10 @@ MapMessageExample:
     ---
     accepted:
         throws: copy(@MapThrows)
-        required: receipt
         node\receipt := receipt
         node\completed := 1
     readSnapshot:
         throws: copy(@MapThrows)
-        required: owner
         post:
             ask:
                 owner\snapshot()
@@ -33,7 +30,6 @@ MapMessageExample:
     ---
     snapshotReceived:
         throws: copy(@MapThrows)
-        required: receipt
         []char: text sys\toLmx(receipt)
         sys\resize(node\snapshotText; length(text))
         node\snapshotText := text
@@ -44,7 +40,6 @@ MapLoadExample:
     @: owner
     @: fileOwner
     []char: path
-    required: owner fileOwner path
     return: int
     start:
         throws: copy(@MapThrows)

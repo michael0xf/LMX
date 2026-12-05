@@ -7,7 +7,6 @@ P0MixNoticeReceiver:
         int: subscriberId 0
     Endpoint:
         []char: text
-        required: text
         return: @MapNoticeAck
         changed:
             throws: copy(@P0MixThrows)
@@ -31,7 +30,6 @@ P0MixNoticeReceiver:
 P0MixSubscribe:
     @: session
     @: documentOwner
-    required: session documentOwner
     return: @
     subscribe:
         throws: copy(@P0MixThrows)

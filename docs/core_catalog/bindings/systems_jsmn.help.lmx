@@ -4,8 +4,8 @@ C99Help_systems_jsmn:
     int: formatVersion 1
     []char: language "en"
     []char: component "systems:jsmn"
-    []char: revision "2026-11-30"
-    []char: adapterFile "systems_jsmn.lm3"
+    []char: revision "2026-12-05"
+    []char: adapterFile "document.lm2"
     []char: catalogFile "../catalog/systems_jsmn.lmx"
     []char: plansFile "../adapter_plans/systems_jsmn.lmx"
     []char: signaturesFile "../signatures/components/systems_jsmn.lmx"
@@ -29,7 +29,7 @@ C99Help_systems_jsmn:
             []char: operation "Токенизация семибайтового объекта JSON {\"a\":1}: ожидаются токены объекта, ключа и примитива."
     ---
     Requirements:
-        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the adjacent adapter under its admitted native build profile."
+        []char: load "Load the selected catalog, common BridgeData/BridgeAbi types and the package adapter named by adapterFile under its admitted native build profile."
         []char: request "Pass a complete, admitted CallRequest for the exact entry below. Arguments, native types, owners, storage and callback lifetimes must match this fixture."
         []char: bridge "BridgeLower and the selected C gate require runtime integration. Supply an admitted request with the stated native profile, values and owners; this help does not invent a native pointer."
         []char: condition00 "The parser does not allocate or copy text. Keep the original bytes and token array live while consumers interpret token start/end offsets."
@@ -38,6 +38,8 @@ C99Help_systems_jsmn:
     ---
     Fixture:
         []char: entry "capi_b68087f984a35ebb"
+        []char: adapter "document\\json\\jsmn_parse"
+        []char: call "document\\json\\jsmn\\prepared\\jsmn_parse"
         []char: state "Use fresh or explicitly reset native fixture state for each independent check. DATA reuse applies within the active call chain; an independent activation is fresh, but a native resource can outlive it."
         argument00:
             []char: name "arg_parser"
@@ -71,12 +73,11 @@ C99Help_systems_jsmn:
     Examples:
         usage:
             @BridgeData\CallRequest: request
-            required: request
             return: @BridgeData\CallResult
             run:
                 throws: BridgeLowerError
                 @BridgeData\CallRequest: activeRequest request
-                return: C99Calls_systems_jsmn\capi_b68087f984a35ebb(request := activeRequest)
+                return: document\json\jsmn\prepared\jsmn_parse(request := activeRequest)
     ---
     Tests:
         []char: file "systems_jsmn.help.lmx"
@@ -141,7 +142,6 @@ C99Help_systems_jsmn:
             @C99Help_systems_jsmn\Contracts\ObserveTokens2Type: observeTokens2Type
             @C99Help_systems_jsmn\Contracts\ObserveTokens2Start: observeTokens2Start
             @C99Help_systems_jsmn\Contracts\ObserveTokens2End: observeTokens2End
-            required: request observeTokens0Type observeTokens0Start observeTokens0End observeTokens1Type observeTokens1Start observeTokens1End observeTokens2Type observeTokens2Start observeTokens2End
             return: int
             check:
                 throws: BridgeLowerError copy(@observeTokens0Type\throws) copy(@observeTokens0Start\throws) copy(@observeTokens0End\throws) copy(@observeTokens1Type\throws) copy(@observeTokens1Start\throws) copy(@observeTokens1End\throws) copy(@observeTokens2Type\throws) copy(@observeTokens2Start\throws) copy(@observeTokens2End\throws)

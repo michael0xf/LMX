@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-05",
+  "baseline_commit": "ca5c47027c082f9f66d9a688098fd344d8363188",
+  "scope": "Exact source changes reviewed for this author-requested revision; no runtime execution claim.",
+  "files": {
+    "haskell_comparision/source/lmx/procedural/V03.lm3": {
+      "before_sha256": "01bc10819056eb333207967392962fc1061a0878f3dd477390fb6910d6b2c1e5",
+      "after_sha256": "a258c1fd3af2e73c6b8ef37bdbd5dd877bc96acfacbf6113e85bca86e796573c",
+      "reason": "The author clarified explicit-actual-only required and ordinary lexical DATA reuse. Remove blanket required where present; V03 biased/readsTwice call sample() using the same active Measurement DATA, preserving the candidate call and read counts."
+    },
+    "haskell_comparision/source/lmx/V03.lm3": {
+      "before_sha256": "1fc42673e5026eb905c7ee9842546943039d0209e2f118eade88c9db73477339",
+      "after_sha256": "e8bd80ba43be8d3915e7b909667301159007dc009fcee5f90ae47cae69d120e4",
+      "reason": "The author clarified explicit-actual-only required and ordinary lexical DATA reuse. Remove blanket required where present; V03 biased/readsTwice call sample() using the same active Measurement DATA, preserving the candidate call and read counts."
+    }
+  }
+}

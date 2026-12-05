@@ -1,6 +1,8 @@
 # text_hash_extra:libdivsufsort
 
-[Первичный LMX-каталог](../catalog/text_hash_extra_libdivsufsort.lmx) · [Тела LMX](../bindings/text_hash_extra_libdivsufsort.lm3) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
+[Первичный LMX-каталог](../catalog/text_hash_extra_libdivsufsort.lmx) · [Формат и shim по запросу](../CATALOG_FORMAT.ru.md)
+
+Адаптеры: [text\search](../bindings/text.lm2#L10189).
 
 Версия: `2.0.2-1; pinned upstream commit`.
 Записей: **16**; кандидатов вызова: **16**; scalar prototypes: **0**.
@@ -18,4 +20,4 @@ CMake: `LMX::divsufsort`, `LMX::divsufsort64`.
 
 ## Типизированные черновики 2026-11-29
 
-[Планы параметров и результата](../adapter_plans/text_hash_extra_libdivsufsort.lmx) описывают все **16** записи этого компонента. Для **16** кандидатов есть конкретный `c.*` переход; сложные вызовы дополнены именованными типизированными DATA-контекстами. `C99Typed_<capi_id>\invoke` строит точный позиционный запрос и использует прежний `C99Calls_...` без дублирования native-тела. Метаданные callback/template не становятся вызываемыми API. [Договор и воспроизведение](../ADAPTER_DRAFTS_2026-11-29.ru.md). Статус исполнения LMX остаётся **NOT_RUN**.
+[Планы параметров и результата](../adapter_plans/text_hash_extra_libdivsufsort.lmx) описывают все **16** записи этого компонента. Для **16** кандидатов есть конкретный `c.*` переход; сложные вызовы дополнены именованными типизированными DATA-контекстами. Группированный метод строит точный позиционный запрос и использует библиотечную группу `prepared` без дублирования native-тела. Метаданные callback/template не становятся вызываемыми API. [Договор и воспроизведение](../ADAPTER_DRAFTS_2026-11-29.ru.md). Статус исполнения LMX остаётся **NOT_RUN**.

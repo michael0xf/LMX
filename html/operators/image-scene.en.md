@@ -10,8 +10,8 @@ Group: `image\scene`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| cgltf | [Help](../../docs/core_catalog/bindings/documents_cgltf.help.lmx) | [Adapters](../../docs/core_catalog/bindings/documents_cgltf.lm3) | glTF 2 parsing, validation and accessor helpers. |
-| fast_obj | [Help](../../docs/core_catalog/bindings/documents_fast_obj.help.lmx) | [Adapters](../../docs/core_catalog/bindings/documents_fast_obj.lm3) | Load Wavefront OBJ meshes and materials using default or host-provided file callbacks. |
+| cgltf | [Help](../../docs/core_catalog/bindings/documents_cgltf.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L89732) | glTF 2 parsing, validation and accessor helpers. |
+| fast_obj | [Help](../../docs/core_catalog/bindings/documents_fast_obj.help.lmx) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L90496) | Load Wavefront OBJ meshes and materials using default or host-provided file callbacks. |
 
 ## Contents
 
@@ -35,15 +35,15 @@ Parsing creates a scene description; external buffers and geometry data are load
 | `path`, `gltf_path`, `data`, `base64` | Document path or input bytes and length. gltf_path provides the base for locating external glTF resources. |
 | `accessor` | Accessor, element index and element size for structured-data reads. |
 
-- [`image\scene\cgltf_accessor_read_float`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L373)
-- [`image\scene\cgltf_accessor_read_index`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L388)
-- [`image\scene\cgltf_accessor_read_uint`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L401)
-- [`image\scene\cgltf_load_buffer_base64`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L651)
-- [`image\scene\cgltf_load_buffers`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L666)
-- [`image\scene\cgltf_parse`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L757)
-- [`image\scene\cgltf_parse_file`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L772)
-- [`image\scene\fast_obj_read`](../../docs/core_catalog/bindings/documents_fast_obj.lm3#L48)
-- [`image\scene\fast_obj_read_with_callbacks`](../../docs/core_catalog/bindings/documents_fast_obj.lm3#L60)
+- [`image\scene\cgltf_accessor_read_float`](../../docs/core_catalog/bindings/image.lm2#L90568)
+- [`image\scene\cgltf_accessor_read_index`](../../docs/core_catalog/bindings/image.lm2#L90569)
+- [`image\scene\cgltf_accessor_read_uint`](../../docs/core_catalog/bindings/image.lm2#L90570)
+- [`image\scene\cgltf_load_buffer_base64`](../../docs/core_catalog/bindings/image.lm2#L90589)
+- [`image\scene\cgltf_load_buffers`](../../docs/core_catalog/bindings/image.lm2#L90590)
+- [`image\scene\cgltf_parse`](../../docs/core_catalog/bindings/image.lm2#L90597)
+- [`image\scene\cgltf_parse_file`](../../docs/core_catalog/bindings/image.lm2#L90598)
+- [`image\scene\fast_obj_read`](../../docs/core_catalog/bindings/image.lm2#L90607)
+- [`image\scene\fast_obj_read_with_callbacks`](../../docs/core_catalog/bindings/image.lm2#L90608)
 
 <a id="example-capi_5849ffce6b154bdf"></a>
 ### Example: `image\scene\fast_obj_read_with_callbacks`
@@ -54,12 +54,11 @@ Check the explicit rejection of an absent file-callback table before I/O.
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_documents_fast_obj\capi_5849ffce6b154bdf(request := activeRequest)
+            return: image\scene\fast_obj\prepared\fast_obj_read_with_callbacks(request := activeRequest)
 ```
 
 The prepared request contains these native arguments:
@@ -72,7 +71,7 @@ The prepared request contains these native arguments:
 
 The example check expects: `1`.
 
-[LMX example](../../docs/core_catalog/bindings/documents_fast_obj.help.lmx#L57) · [LMX test](../../docs/core_catalog/bindings/documents_fast_obj.help.lmx#L79)
+[LMX example](../../docs/core_catalog/bindings/documents_fast_obj.help.lmx#L59) · [LMX test](../../docs/core_catalog/bindings/documents_fast_obj.help.lmx#L80)
 
 <a id="purpose-nodes"></a>
 ## Nodes, geometry and materials
@@ -87,16 +86,16 @@ Nodes define hierarchy and transforms, meshes define geometry, and materials def
 | `node`, `object`, `animation` | Node or document object being queried. |
 | `out_matrix` | Sixteen-number array for a node’s local or world matrix. |
 
-- [`image\scene\cgltf_animation_channel_index`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L445)
-- [`image\scene\cgltf_animation_index`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L458)
-- [`image\scene\cgltf_animation_sampler_index`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L471)
-- [`image\scene\cgltf_material_index`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L680)
-- [`image\scene\cgltf_mesh_index`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L693)
-- [`image\scene\cgltf_node_index`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L706)
-- [`image\scene\cgltf_node_transform_local`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L719)
-- [`image\scene\cgltf_node_transform_world`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L732)
-- [`image\scene\cgltf_skin_index`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L812)
-- [`image\scene\cgltf_texture_index`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L825)
+- [`image\scene\cgltf_animation_channel_index`](../../docs/core_catalog/bindings/image.lm2#L90573)
+- [`image\scene\cgltf_animation_index`](../../docs/core_catalog/bindings/image.lm2#L90574)
+- [`image\scene\cgltf_animation_sampler_index`](../../docs/core_catalog/bindings/image.lm2#L90575)
+- [`image\scene\cgltf_material_index`](../../docs/core_catalog/bindings/image.lm2#L90591)
+- [`image\scene\cgltf_mesh_index`](../../docs/core_catalog/bindings/image.lm2#L90592)
+- [`image\scene\cgltf_node_index`](../../docs/core_catalog/bindings/image.lm2#L90593)
+- [`image\scene\cgltf_node_transform_local`](../../docs/core_catalog/bindings/image.lm2#L90594)
+- [`image\scene\cgltf_node_transform_world`](../../docs/core_catalog/bindings/image.lm2#L90595)
+- [`image\scene\cgltf_skin_index`](../../docs/core_catalog/bindings/image.lm2#L90601)
+- [`image\scene\cgltf_texture_index`](../../docs/core_catalog/bindings/image.lm2#L90602)
 
 <a id="purpose-resources"></a>
 ## Data access and resources
@@ -114,29 +113,29 @@ An accessor defines element type, component count and data layout. Reading helpe
 | `out`, `dest` | Output array or value storage. |
 | `path`, `uri`, `string` | Path, URI or string and its available buffer size. |
 
-- [`image\scene\cgltf_accessor_index`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L360)
-- [`image\scene\cgltf_accessor_unpack_floats`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L416)
-- [`image\scene\cgltf_accessor_unpack_indices`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L430)
-- [`image\scene\cgltf_buffer_index`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L484)
-- [`image\scene\cgltf_buffer_view_data`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L497)
-- [`image\scene\cgltf_buffer_view_index`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L509)
-- [`image\scene\cgltf_calc_size`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L522)
-- [`image\scene\cgltf_camera_index`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L535)
-- [`image\scene\cgltf_component_size`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L548)
-- [`image\scene\cgltf_copy_extras_json`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L560)
-- [`image\scene\cgltf_decode_string`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L575)
-- [`image\scene\cgltf_decode_uri`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L587)
-- [`image\scene\cgltf_find_accessor`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L599)
-- [`image\scene\cgltf_free`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L613)
-- [`image\scene\cgltf_image_index`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L625)
-- [`image\scene\cgltf_light_index`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L638)
-- [`image\scene\cgltf_num_components`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L745)
-- [`image\scene\cgltf_sampler_index`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L786)
-- [`image\scene\cgltf_scene_index`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L799)
-- [`image\scene\cgltf_validate`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L838)
-- [`image\scene\cgltf_write`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L850)
-- [`image\scene\cgltf_write_file`](../../docs/core_catalog/bindings/documents_cgltf.lm3#L865)
-- [`image\scene\fast_obj_destroy`](../../docs/core_catalog/bindings/documents_fast_obj.lm3#L36)
+- [`image\scene\cgltf_accessor_index`](../../docs/core_catalog/bindings/image.lm2#L90567)
+- [`image\scene\cgltf_accessor_unpack_floats`](../../docs/core_catalog/bindings/image.lm2#L90571)
+- [`image\scene\cgltf_accessor_unpack_indices`](../../docs/core_catalog/bindings/image.lm2#L90572)
+- [`image\scene\cgltf_buffer_index`](../../docs/core_catalog/bindings/image.lm2#L90576)
+- [`image\scene\cgltf_buffer_view_data`](../../docs/core_catalog/bindings/image.lm2#L90577)
+- [`image\scene\cgltf_buffer_view_index`](../../docs/core_catalog/bindings/image.lm2#L90578)
+- [`image\scene\cgltf_calc_size`](../../docs/core_catalog/bindings/image.lm2#L90579)
+- [`image\scene\cgltf_camera_index`](../../docs/core_catalog/bindings/image.lm2#L90580)
+- [`image\scene\cgltf_component_size`](../../docs/core_catalog/bindings/image.lm2#L90581)
+- [`image\scene\cgltf_copy_extras_json`](../../docs/core_catalog/bindings/image.lm2#L90582)
+- [`image\scene\cgltf_decode_string`](../../docs/core_catalog/bindings/image.lm2#L90583)
+- [`image\scene\cgltf_decode_uri`](../../docs/core_catalog/bindings/image.lm2#L90584)
+- [`image\scene\cgltf_find_accessor`](../../docs/core_catalog/bindings/image.lm2#L90585)
+- [`image\scene\cgltf_free`](../../docs/core_catalog/bindings/image.lm2#L90586)
+- [`image\scene\cgltf_image_index`](../../docs/core_catalog/bindings/image.lm2#L90587)
+- [`image\scene\cgltf_light_index`](../../docs/core_catalog/bindings/image.lm2#L90588)
+- [`image\scene\cgltf_num_components`](../../docs/core_catalog/bindings/image.lm2#L90596)
+- [`image\scene\cgltf_sampler_index`](../../docs/core_catalog/bindings/image.lm2#L90599)
+- [`image\scene\cgltf_scene_index`](../../docs/core_catalog/bindings/image.lm2#L90600)
+- [`image\scene\cgltf_validate`](../../docs/core_catalog/bindings/image.lm2#L90603)
+- [`image\scene\cgltf_write`](../../docs/core_catalog/bindings/image.lm2#L90604)
+- [`image\scene\cgltf_write_file`](../../docs/core_catalog/bindings/image.lm2#L90605)
+- [`image\scene\fast_obj_destroy`](../../docs/core_catalog/bindings/image.lm2#L90606)
 
 <a id="example-capi_0e4d6da9bdb099c2"></a>
 ### Example: `image\scene\cgltf_num_components`
@@ -147,12 +146,11 @@ Read the number of scalar components in a vec3 accessor type.
 Examples:
     usage:
         @BridgeData\CallRequest: request
-        required: request
         return: @BridgeData\CallResult
         run:
             throws: BridgeLowerError
             @BridgeData\CallRequest: activeRequest request
-            return: C99Calls_documents_cgltf\capi_0e4d6da9bdb099c2(request := activeRequest)
+            return: image\scene\cgltf\prepared\cgltf_num_components(request := activeRequest)
 ```
 
 The prepared request contains these native arguments:
@@ -163,6 +161,6 @@ The prepared request contains these native arguments:
 
 The example check expects: `3`.
 
-[LMX example](../../docs/core_catalog/bindings/documents_cgltf.help.lmx#L43) · [LMX test](../../docs/core_catalog/bindings/documents_cgltf.help.lmx#L60)
+[LMX example](../../docs/core_catalog/bindings/documents_cgltf.help.lmx#L45) · [LMX test](../../docs/core_catalog/bindings/documents_cgltf.help.lmx#L61)
 
 [All operator groups](../operators.en.md)

@@ -28,7 +28,7 @@ CompressionCapacity:
     int: inputSize 10
     return: int
     run:
-        return: C99Direct_capi_0ee85d15bc2c0093\invoke(inputSize := inputSize)
+        return: archive\compressBound(inputSize := inputSize)
 ```
 
 Вызов `CompressionCapacity\run(inputSize := 257)` возвращает `274`. Оба случая приведены в [LMX-примере и проверках](../../docs/core_catalog/bindings/systems_lz4.help.lmx); [операции сжатия](archive--compression.ru.md) описаны отдельно.

@@ -1,0 +1,429 @@
+# Typed LMX callback adapters; identical complete DATA is shared.
+# Native registration requires the admitted provider; this is not a C trampoline.
+
+C99CallbackAdapters_bundles_extra_gb:
+    Callbacks:
+        THREAD_START_ROUTINE:
+            @C99Signatures_bundles_extra_gb\Callbacks\THREAD_START_ROUTINE: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_bundles_extra_gb\Callbacks\THREAD_START_ROUTINE; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_gb\capi_51990eb2b8eb82fe; sourceId := "capi_51990eb2b8eb82fe"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        WNDPROC:
+            @C99Signatures_bundles_extra_gb\Callbacks\WNDPROC: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_bundles_extra_gb\Callbacks\WNDPROC; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_gb\capi_f18434db0289cf1b; sourceId := "capi_f18434db0289cf1b"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        gbAllocatorProc:
+            @C99Signatures_bundles_extra_gb\Callbacks\gbAllocatorProc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_bundles_extra_gb\Callbacks\gbAllocatorProc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_gb\capi_aea0bcd1e491dcaf; sourceId := "capi_aea0bcd1e491dcaf"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        gbAllocatorProc_eea02cb18fcce498:
+            @C99Signatures_bundles_extra_gb\Callbacks\gbAllocatorProc_eea02cb18fcce498: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_bundles_extra_gb\Callbacks\gbAllocatorProc_eea02cb18fcce498; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_gb\capi_eea02cb18fcce498; sourceId := "capi_eea02cb18fcce498"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        gbCompareProc:
+            @C99Signatures_bundles_extra_gb\Callbacks\gbCompareProc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_bundles_extra_gb\Callbacks\gbCompareProc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_gb\capi_00a862b0d5f6dae2; sourceId := "capi_00a862b0d5f6dae2"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        gbCompareProc_795d60b5acc04a08:
+            @C99Signatures_bundles_extra_gb\Callbacks\gbCompareProc_795d60b5acc04a08: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_bundles_extra_gb\Callbacks\gbCompareProc_795d60b5acc04a08; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_gb\capi_795d60b5acc04a08; sourceId := "capi_795d60b5acc04a08"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        gbDllProc:
+            @C99Signatures_bundles_extra_gb\Callbacks\gbDllProc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_bundles_extra_gb\Callbacks\gbDllProc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_gb\capi_20a9435f88772103; sourceId := "capi_20a9435f88772103"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        gbFileCloseProc:
+            @C99Signatures_bundles_extra_gb\Callbacks\gbFileCloseProc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_bundles_extra_gb\Callbacks\gbFileCloseProc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_gb\capi_2b15a975d59e724d; sourceId := "capi_2b15a975d59e724d"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        gbFileCloseProc_7e2673e4d3a6d4b9:
+            @C99Signatures_bundles_extra_gb\Callbacks\gbFileCloseProc_7e2673e4d3a6d4b9: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_bundles_extra_gb\Callbacks\gbFileCloseProc_7e2673e4d3a6d4b9; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_gb\capi_7e2673e4d3a6d4b9; sourceId := "capi_7e2673e4d3a6d4b9"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        gbFileOpenProc:
+            @C99Signatures_bundles_extra_gb\Callbacks\gbFileOpenProc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_bundles_extra_gb\Callbacks\gbFileOpenProc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_gb\capi_2d21c43834b104fe; sourceId := "capi_2d21c43834b104fe"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        gbFileOpenProc_f3695448be9db3ee:
+            @C99Signatures_bundles_extra_gb\Callbacks\gbFileOpenProc_f3695448be9db3ee: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_bundles_extra_gb\Callbacks\gbFileOpenProc_f3695448be9db3ee; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_gb\capi_f3695448be9db3ee; sourceId := "capi_f3695448be9db3ee"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        gbFileReadProc:
+            @C99Signatures_bundles_extra_gb\Callbacks\gbFileReadProc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_bundles_extra_gb\Callbacks\gbFileReadProc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_gb\capi_a3dd920466133299; sourceId := "capi_a3dd920466133299"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        gbFileReadProc_efd24fb6157069ef:
+            @C99Signatures_bundles_extra_gb\Callbacks\gbFileReadProc_efd24fb6157069ef: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_bundles_extra_gb\Callbacks\gbFileReadProc_efd24fb6157069ef; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_gb\capi_efd24fb6157069ef; sourceId := "capi_efd24fb6157069ef"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        gbFileSeekProc:
+            @C99Signatures_bundles_extra_gb\Callbacks\gbFileSeekProc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_bundles_extra_gb\Callbacks\gbFileSeekProc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_gb\capi_1758cffe4d10fe9a; sourceId := "capi_1758cffe4d10fe9a"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        gbFileSeekProc_38995c2d795e6598:
+            @C99Signatures_bundles_extra_gb\Callbacks\gbFileSeekProc_38995c2d795e6598: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_bundles_extra_gb\Callbacks\gbFileSeekProc_38995c2d795e6598; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_gb\capi_38995c2d795e6598; sourceId := "capi_38995c2d795e6598"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        gbFileWriteProc:
+            @C99Signatures_bundles_extra_gb\Callbacks\gbFileWriteProc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_bundles_extra_gb\Callbacks\gbFileWriteProc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_gb\capi_dbfc59b3d6de18cb; sourceId := "capi_dbfc59b3d6de18cb"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        gbFileWriteProc_e616f043a23a0b77:
+            @C99Signatures_bundles_extra_gb\Callbacks\gbFileWriteProc_e616f043a23a0b77: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_bundles_extra_gb\Callbacks\gbFileWriteProc_e616f043a23a0b77; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_gb\capi_e616f043a23a0b77; sourceId := "capi_e616f043a23a0b77"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        gbIniHandler:
+            @C99Signatures_bundles_extra_gb\Callbacks\gbIniHandler: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_bundles_extra_gb\Callbacks\gbIniHandler; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_gb\capi_7638703c558ab3ca; sourceId := "capi_7638703c558ab3ca"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        gbIniHandler_9763c6ddfc8cd27e:
+            @C99Signatures_bundles_extra_gb\Callbacks\gbIniHandler_9763c6ddfc8cd27e: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_bundles_extra_gb\Callbacks\gbIniHandler_9763c6ddfc8cd27e; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_gb\capi_9763c6ddfc8cd27e; sourceId := "capi_9763c6ddfc8cd27e"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        gbThreadProc:
+            @C99Signatures_bundles_extra_gb\Callbacks\gbThreadProc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_bundles_extra_gb\Callbacks\gbThreadProc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_gb\capi_650954331f496d6c; sourceId := "capi_650954331f496d6c"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        gbThreadProc_e1e1dee9254e2af5:
+            @C99Signatures_bundles_extra_gb\Callbacks\gbThreadProc_e1e1dee9254e2af5: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_bundles_extra_gb\Callbacks\gbThreadProc_e1e1dee9254e2af5; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_gb\capi_e1e1dee9254e2af5; sourceId := "capi_e1e1dee9254e2af5"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        gbXInputGetStateProc:
+            @C99Signatures_bundles_extra_gb\Callbacks\gbXInputGetStateProc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_bundles_extra_gb\Callbacks\gbXInputGetStateProc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_gb\capi_8ae96ca26bebe47f; sourceId := "capi_8ae96ca26bebe47f"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        gbXInputSetStateProc:
+            @C99Signatures_bundles_extra_gb\Callbacks\gbXInputSetStateProc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_bundles_extra_gb\Callbacks\gbXInputSetStateProc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_gb\capi_89a1fe5c79e3efc2; sourceId := "capi_89a1fe5c79e3efc2"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        gb_char_cmp:
+            @C99Signatures_bundles_extra_gb\Callbacks\gb_char_cmp: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_bundles_extra_gb\Callbacks\gb_char_cmp; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_gb\capi_53ae20d333886d72; sourceId := "capi_53ae20d333886d72"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        gb_f32_cmp:
+            @C99Signatures_bundles_extra_gb\Callbacks\gb_f32_cmp: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_bundles_extra_gb\Callbacks\gb_f32_cmp; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_gb\capi_31ab0779973672a5; sourceId := "capi_31ab0779973672a5"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        gb_f64_cmp:
+            @C99Signatures_bundles_extra_gb\Callbacks\gb_f64_cmp: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_bundles_extra_gb\Callbacks\gb_f64_cmp; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_gb\capi_7e205bc6862fbccb; sourceId := "capi_7e205bc6862fbccb"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        gb_i16_cmp:
+            @C99Signatures_bundles_extra_gb\Callbacks\gb_i16_cmp: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_bundles_extra_gb\Callbacks\gb_i16_cmp; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_gb\capi_e2bc79e958d6c0a3; sourceId := "capi_e2bc79e958d6c0a3"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        gb_i32_cmp:
+            @C99Signatures_bundles_extra_gb\Callbacks\gb_i32_cmp: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_bundles_extra_gb\Callbacks\gb_i32_cmp; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_gb\capi_8d76e2114241ea63; sourceId := "capi_8d76e2114241ea63"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        gb_i64_cmp:
+            @C99Signatures_bundles_extra_gb\Callbacks\gb_i64_cmp: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_bundles_extra_gb\Callbacks\gb_i64_cmp; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_gb\capi_1ad8423ffe8cd99b; sourceId := "capi_1ad8423ffe8cd99b"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        gb_isize_cmp:
+            @C99Signatures_bundles_extra_gb\Callbacks\gb_isize_cmp: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_bundles_extra_gb\Callbacks\gb_isize_cmp; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_gb\capi_cd08e4f78e4c1b10; sourceId := "capi_cd08e4f78e4c1b10"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        gb_str_cmp:
+            @C99Signatures_bundles_extra_gb\Callbacks\gb_str_cmp: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_bundles_extra_gb\Callbacks\gb_str_cmp; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_gb\capi_f707f6702ac0deee; sourceId := "capi_f707f6702ac0deee"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        wglCreateContextAttribsARB_Proc:
+            @C99Signatures_bundles_extra_gb\Callbacks\wglCreateContextAttribsARB_Proc: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureCallbackBuild\make(target := target; targetSignature := C99Signatures_bundles_extra_gb\Callbacks\wglCreateContextAttribsARB_Proc; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_gb\capi_41ae071e77626c3f; sourceId := "capi_41ae071e77626c3f"; context := context; owner := owner; lifetime := lifetime)
+    ---
+    Frames:
+        FARPROC:
+            @C99Signatures_bundles_extra_gb\CallbackFrames\FARPROC: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_gb\capi_c775baee308342cf; sourceId := "capi_c775baee308342cf"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        NEARPROC:
+            @C99Signatures_bundles_extra_gb\CallbackFrames\NEARPROC: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_gb\capi_e54f00e6618f5b97; sourceId := "capi_e54f00e6618f5b97"; context := context; owner := owner; lifetime := lifetime)
+        ---
+        PROC:
+            @C99Signatures_bundles_extra_gb\CallbackFrames\PROC: target
+            @BridgeAbi\Signature: nativeSignature
+            @: context
+            @: owner
+            []char: lifetime
+            return: @BridgeSignatureAdapters\Callback
+            make:
+                throws: BridgeLowerError
+                return: BridgeSignatureFrameCallbackBuild\make(target := target; nativeSignature := nativeSignature; sourceContract := C99SignatureEvidence_bundles_extra_gb\capi_1a7e6fb92dc57f75; sourceId := "capi_1a7e6fb92dc57f75"; context := context; owner := owner; lifetime := lifetime)
+
+C99CallbackBuilderSignatures_bundles_extra_gb:
+    Callbacks:
+        THREAD_START_ROUTINE :: C99CallbackAdapters_bundles_extra_gb\Callbacks\THREAD_START_ROUTINE
+        WNDPROC :: C99CallbackAdapters_bundles_extra_gb\Callbacks\WNDPROC
+        gbAllocatorProc :: C99CallbackAdapters_bundles_extra_gb\Callbacks\gbAllocatorProc
+        gbAllocatorProc_eea02cb18fcce498 :: C99CallbackAdapters_bundles_extra_gb\Callbacks\gbAllocatorProc_eea02cb18fcce498
+        gbCompareProc :: C99CallbackAdapters_bundles_extra_gb\Callbacks\gbCompareProc
+        gbCompareProc_795d60b5acc04a08 :: C99CallbackAdapters_bundles_extra_gb\Callbacks\gbCompareProc_795d60b5acc04a08
+        gbDllProc :: C99CallbackAdapters_bundles_extra_gb\Callbacks\gbDllProc
+        gbFileCloseProc :: C99CallbackAdapters_bundles_extra_gb\Callbacks\gbFileCloseProc
+        gbFileCloseProc_7e2673e4d3a6d4b9 :: C99CallbackAdapters_bundles_extra_gb\Callbacks\gbFileCloseProc_7e2673e4d3a6d4b9
+        gbFileOpenProc :: C99CallbackAdapters_bundles_extra_gb\Callbacks\gbFileOpenProc
+        gbFileOpenProc_f3695448be9db3ee :: C99CallbackAdapters_bundles_extra_gb\Callbacks\gbFileOpenProc_f3695448be9db3ee
+        gbFileReadProc :: C99CallbackAdapters_bundles_extra_gb\Callbacks\gbFileReadProc
+        gbFileReadProc_efd24fb6157069ef :: C99CallbackAdapters_bundles_extra_gb\Callbacks\gbFileReadProc_efd24fb6157069ef
+        gbFileSeekProc :: C99CallbackAdapters_bundles_extra_gb\Callbacks\gbFileSeekProc
+        gbFileSeekProc_38995c2d795e6598 :: C99CallbackAdapters_bundles_extra_gb\Callbacks\gbFileSeekProc_38995c2d795e6598
+        gbFileWriteProc :: C99CallbackAdapters_bundles_extra_gb\Callbacks\gbFileWriteProc
+        gbFileWriteProc_e616f043a23a0b77 :: C99CallbackAdapters_bundles_extra_gb\Callbacks\gbFileWriteProc_e616f043a23a0b77
+        gbIniHandler :: C99CallbackAdapters_bundles_extra_gb\Callbacks\gbIniHandler
+        gbIniHandler_9763c6ddfc8cd27e :: C99CallbackAdapters_bundles_extra_gb\Callbacks\gbIniHandler_9763c6ddfc8cd27e
+        gbThreadProc :: C99CallbackAdapters_bundles_extra_gb\Callbacks\gbThreadProc
+        gbThreadProc_e1e1dee9254e2af5 :: C99CallbackAdapters_bundles_extra_gb\Callbacks\gbThreadProc_e1e1dee9254e2af5
+        gbXInputGetStateProc :: C99CallbackAdapters_bundles_extra_gb\Callbacks\gbXInputGetStateProc
+        gbXInputSetStateProc :: C99CallbackAdapters_bundles_extra_gb\Callbacks\gbXInputSetStateProc
+        gb_char_cmp :: C99CallbackAdapters_bundles_extra_gb\Callbacks\gb_char_cmp
+        gb_f32_cmp :: C99CallbackAdapters_bundles_extra_gb\Callbacks\gb_f32_cmp
+        gb_f64_cmp :: C99CallbackAdapters_bundles_extra_gb\Callbacks\gb_f64_cmp
+        gb_i16_cmp :: C99CallbackAdapters_bundles_extra_gb\Callbacks\gb_i16_cmp
+        gb_i32_cmp :: C99CallbackAdapters_bundles_extra_gb\Callbacks\gb_i32_cmp
+        gb_i64_cmp :: C99CallbackAdapters_bundles_extra_gb\Callbacks\gb_i64_cmp
+        gb_isize_cmp :: C99CallbackAdapters_bundles_extra_gb\Callbacks\gb_isize_cmp
+        gb_str_cmp :: C99CallbackAdapters_bundles_extra_gb\Callbacks\gb_str_cmp
+        wglCreateContextAttribsARB_Proc :: C99CallbackAdapters_bundles_extra_gb\Callbacks\wglCreateContextAttribsARB_Proc
+    Frames:
+        FARPROC :: C99CallbackAdapters_bundles_extra_gb\Frames\FARPROC
+        NEARPROC :: C99CallbackAdapters_bundles_extra_gb\Frames\NEARPROC
+        PROC :: C99CallbackAdapters_bundles_extra_gb\Frames\PROC

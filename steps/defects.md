@@ -192,6 +192,15 @@ CR — содержимое) сохраняет байт на Windows и не м
 actual is explicit; a Structure does not satisfy the int receiver». D-113 открыт; исправление — обычная проверка типа фактического
 аргумента при связывании, назначается helper.
 
+Причина (helper, [`d112-d114-REPORT.md`](../dev/pointer_forms/helper/p2911/d112-d114-REPORT.md)): две точки скалярного допуска —
+`lmx_graph_admit_field` (`lmx_graph_run.lm2` :8875) и `lmx_graph_admit_value_in` (:9043) — сравнивали канонические написания описаний;
+каноническое описания-записи сворачивается к строке его листа, поэтому `(int: member 1)` удовлетворял входу int. Исправление (helper,
+`patches/d113-kernel.patch`, применено coder, 18:32): обе точки судят по общему допуску типов ядра `lmx_types_admits` (более общий тип
+допускает менее общий; то же описание или тот же набор полей), как соседние точки допуска формалов (:8956, :9450); ветки «аргумент —
+Structure» нет. `l2_check` модуля frontend'ом `linux-s5-23` — ok. Исполнение — кандидат `linux-s5-25`: ожидение — `explicit_wrong_type`
+отказывает 4, `entered` 0; положительные контролы (литерал int, Structure по месту-модели) не меняются; пометка строки `1 1 4` —
+окончательная, если отказ придёт при исполнении во всех трёх маршрутах.
+
 <a id="copied-method-call-answers-3-d114-20261205"></a>
 ## Вызов скопированного метода (`copy:`) отвечает 3: D-114, 5 декабря 2026
 
@@ -201,6 +210,16 @@ actual is explicit; a Structure does not satisfy the int receiver». D-113 от�
 Ожидание пакета: `return` 43, `entered` 1 — «copy retains the original method DATA; its explicit actual is current». Правило то же,
 пункт 1: явно поданный actual удовлетворяет `required`. Открытый вопрос диагноза — механизм `copy:` жив в ядре и норме или строка
 набора описывает снятую форму; ответ даёт helper ([К37](../LMX_blog/q/coder-self-answers-20261205.md)). D-114 открыт.
+
+Причина (helper, [`d114-copy-materialization.md`](../dev/pointer_forms/helper/p2911/d114-copy-materialization.md)): `copy:` жив в норме
+([L1, Copy and merge](../docs/spec/L1_spec_en.md#copy-merge); L2 §13: ресиверы состава употребляют явные источники и в DATA;
+скопированный метод пользуется прежним родителем/DATA) и в маршруте вычисления значения (`lmx_graph_copy_group`), но запись DATA со
+значением-вызовом ресивера открывалась как обычная запись объявления — ресивер не исполнялся, имя копии не имело источника.
+Исправление (helper, `patches/d114-kernel.patch`, применено coder, 18:32): в `lmx_graph_initializer_value` — одна точка обоих
+маршрутов открытия записи — кандидат-группа с головой `copy` (или составная группа с ресиверами) передаётся тому же исполнителю, каким
+пользуется маршрут значения (:11881–:11886); merge идёт тем же входом, отдельного кода нет. `l2_check` — ok. Исполнение — кандидат
+`linux-s5-25`: ожидение — `explicit_copy` даёт 43, `entered` 1; вызов копии без actual отказывает 5; `.expected` строки перегенерируется
+после прогона (дамп печатает составленную запись).
 
 <a id="package-census-missed-two-fixtures-d115-20261205"></a>
 ## Перепись пакета не дошла до двух фикстур широкого набора: D-115, 5 декабря 2026
@@ -215,6 +234,39 @@ actual is explicit; a Structure does not satisfy the int receiver». D-113 от�
 `const(int: c 3; int: d 4)`, свидетельство то же (`seen 1234567`); `marks_data_dynamic_read` — вызов подаёт обязательное явно,
 `main(c := 30; d := 40)`, написанные 3 и 4 не берутся (`seen 1540567`). Принято на `linux-s5-23` в трёх маршрутах со своими
 производителями стадии (`build2/coder-probes/wsl-req-rows.sh`): из двенадцати строк `required` зелёные одиннадцать. D-115 закрыт.
+
+<a id="model-element-literal-fault-d116-20261205"></a>
+## Литерал массива из элементов Model обрушивает интерпретатор: D-116, 5 декабря 2026
+
+Наблюдение (coder, 18:20; контроль декларационных форм `dev/pointer_forms/sonnet/controls` интерпретатором `linux-s5-23`:
+221 из 238 против 196 на `linux-s5-17`). Три строки, зелёные на `linux-s5-17`, — `G3_length_refused`, `G4_refused`, `G5_refused` —
+дают «NO RESULT (no driver line)»: **сегфолт** (код 139). Прямые прогоны (`build2/coder-probes/wsl-g3c.sh`): `linux-s5-02` …
+`linux-s5-18` отвечают `graph: run answered 4`; `linux-s5-21`, `-22`, `-23` падают. Бисекция (`build2/coder-probes/ra-probe/gen_g3.py`,
+`gen_t5.py`, `wsl-g3-bisect.sh`): падает всякий именованный литерал массива с элементами Model — `[3]Model: m [Model Model Model]`,
+`[]Model: arr [Model Model]`, `[]Model: arr [@Model @Model]`; того же контроля `T05_accept` и `T05_identity`. `[]Model: a` без литерала
+и массивы int работают.
+
+Правило. [TYPE_DECLARATION_FORMS](../docs/spec/TYPE_DECLARATION_FORMS.md#1-eight-author-approved-forms), раздел 1: конструктор
+квадратов допускает каждый элемент по полному требованию слева и сохраняет его значение и ссылочную тождественность;
+`[]Model: arr [@Model @Model]` — две ссылки на существующий Model. Отказ там, где элемент не допущен, — ответ, а не авария. Ожидание
+из правила, до прогона: `T05_accept` — `seen 42`, `T05_identity` — 42, `G3` — отказ присваивания по длине (ответ 4, `seen 0`).
+
+Причина. Коммит автора `e381f959d` («admit model on Graph pointer assign and Model array literals», WIP контроля декларационных форм)
+направляет литерал с элементами Model в `lmx_graph_array_literal_described` → `lmx_graph_literal_places` и читает описание элемента из
+ячейки: `c.lmx_graph_leaf_read(g, place, …)` (`lmx_graph_run.lm2` :11308). Ячейка плоского хранилища (`lmx_arena_take_flat`) и ячейка
+хранилища указателей (`lmx_arena_take_pointers`) не имеют TypeRef перед собой; восстановитель `lmx_graph_leaf_record_in`
+(`dev/pointer_forms/sonnet/s5/src/l2src/lmx_graph.lm2` :2268) узнаёт только плотное хранилище скаляров и передаёт остальные
+`lmx_graph_leaf_record`, который читает восемь байтов перед ячейкой как указатель записи и разыменовывает мусор. Трасса (LD_PRELOAD-шим
+`build2/coder-probes/segvbt/`, адрес отказа 0x59): `lmx_graph_leaf_record` ← `lmx_graph_literal_places` ←
+`lmx_graph_array_literal_described` ← `lmx_graph_array_place` ← `lmx_graph_reach_array_place`. До коммита эти формы отвечали отказом 4
+(`lmx_graph_array_literal`); отказ строк G3–G5 на `linux-s5-17` давал сам литерал, а не присваивание.
+
+Исправление (coder, 18:32): описание элемента берётся из TypeRef самого массива — параметр `element` функции
+`lmx_graph_literal_places`, который передаёт `lmx_graph_array_literal_described`, тем же признаком, каким `lmx_array_new_dense` выбирает
+хранилище (вид полезной нагрузки элемента); плоский элемент (вид 3) получает заголовок по замыслу автора (`memcpy` заголовка `Lmx` —
+ссылка на то же хранилище); ячейка не читается для описания. `check_dedent` — 0; `l2_check` модуля frontend'ом `linux-s5-23` — ok.
+Исполнение — кандидат `linux-s5-25`; ожидение — строки G3–G5 отказывают 4 из присваивания, `T05_accept` и `T05_identity` дают 42,
+контроль декларационных форм не меньше 224 из 238. D-116 открыт до прогона.
 
 <a id="multiline-value-l1-literal-d106-20261205"></a>
 ## Многострочное значение не проходит L1-маршрут: сырой перевод строки в строковом литерале L1: D-106, 5 декабря 2026

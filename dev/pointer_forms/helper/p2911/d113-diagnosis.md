@@ -62,3 +62,29 @@ pair: (a) the site probe — `(int: member 1)` for the int receiver answers 4, e
 actual for a Structure-model formal admitted, and the census rows' verdicts reproduced
 unchanged (that reproduction is exactly what the norm reading cannot give without the
 migration decision).
+
+## The patch (after K39; the stop lifted)
+
+patches/d113b-kernel.patch — one edit in : the form-1 test
+reads through , so the one-field parenthesized spelling of a
+written declaration reaches the DATA receiver  (whose
+own admission refuses a value formal by R158 — the declarg_a01/a03n witnesses) instead
+of collapsing through eval_record. git apply --check against 57d3e6eaf, l2_check ok
+(the s5-23 frontend). The correction of the first census is accepted: the nine
+DATA-in-parentheses fixtures = the builder's path, untouched by this route.
+
+The probe pair and the table: (a) the site probes  /
+ — today 9 and 8; after the patch = the DATA receiver's
+refusal (the code = R158's, read off the candidate run); the body not entered. (b) the
+controls: the literal int actual admitted;  = 7 stays (the
+model input admits the declaration); the nine DATA-in-parentheses fixtures print
+today's verdicts (the builder's path — untouched). (c) THE TABLE OF THE CHANGING ROWS,
+written before the run, from the norm: p0_argument_structure — 
+= 7 (the first statement),  refuses -> the program stops at the
+second statement, Observed stays 0 -> a refusal row, the proposed pin  with
+the .expected = the dump after the refusal; the red rows (struct_launch_literal,
+admission_structure_values, grouped_actual_contract, received_structure_values,
+descriptor, merge_arguments) = a refusal at the same or an earlier statement — the
+code read off the candidate run and marked by the rule. THE NAMED OPEN ITEM: the merge
+sources and the  idiom — if the form-1 route changes what
+the norm's lines do not explain, it is named with the deciding line.

@@ -1,0 +1,14 @@
+# string_quotes_length_bytes: the value of """a""""b""" keeps M - 1 = 3 quotes of the inner run of 4
+# Norm: next_core_tasks_v3.md#triple-quotes-parser-first-20261204; docs/spec/LMX_grammar.en.md#raw-quotes
+# N = 3 opens; the run of 4 stays content and its value loses one quote; the run of 3 closes.
+Case:
+    int: seen 0
+    run:
+        @char: s """a""""b"""
+        int: n 0
+        while: s[n] != 0
+            n := n + 1
+        if: n != 5
+            data\seen := 1
+        if: s[0] != 97 || s[1] != 34 || s[2] != 34 || s[3] != 34 || s[4] != 98 || s[5] != 0
+            data\seen := 2

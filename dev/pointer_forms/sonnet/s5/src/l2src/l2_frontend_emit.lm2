@@ -5426,7 +5426,13 @@ fn: lm_compiler_check_primary (const: (c.LmP0Node@: source_node); int: mi; const
             return: (cast: (int) (0))
         if: c.lm_compiler_quoted((cast: (const: c.LmP0Text@) (source_node\as\atom)))
             return: (cast: (int) (0))
-        if: source_node\as\atom\length >= 3U && source_node\as\atom\data[0] = 39 && source_node\as\atom\data[source_node\as\atom\length - 1U] = 39
+        # A char literal is one character in quotes (the grammar, character_literal: a C99
+        # single-quoted character constant, escapes included): the plain 39-x-39 spelling of one
+        # byte or one escape spelling 39-92-x-39. Raw literals (an opening series of 3+ quotes)
+        # are not char literals. The value stays with the emitter; the form test is structural.
+        if: ((source_node\as\atom\length = 3U) && (source_node\as\atom\data[0] = 39) && (source_node\as\atom\data[2] = 39))
+            return: (cast: (int) (0))
+        if: ((source_node\as\atom\length = 4U) && (source_node\as\atom\data[0] = 39) && (source_node\as\atom\data[1] = 92) && (source_node\as\atom\data[3] = 39))
             return: (cast: (int) (0))
         if: source_node\as\atom\length >= 2U && source_node\as\atom\data[0] = 99 && source_node\as\atom\data[1] = 46
             return: (cast: (int) (0))

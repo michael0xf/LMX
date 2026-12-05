@@ -1,0 +1,15 @@
+# string_raw_comment: a file raw comment (*) interrupts the Case body; the executable graph is unchanged
+# Norm: next_core_tasks_v3.md#triple-quotes-parser-first-20261204; docs/spec/LMX_grammar.en.md#raw-quotes
+# The fence holds N = 4; the inner star words (a 4-star word kept whole, a pure line of 5 stars
+# keeping 4 in the value) stay comment content and never close it; only the pure line of 4 closes.
+Case:
+    int: seen 0
+****
+comment text
+**** kept
+*****
+****
+    run:
+        const: @(char s) """k"""
+        if: s[0] != 107 || s[1] != 0
+            data\seen := 1

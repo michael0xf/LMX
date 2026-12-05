@@ -3417,5 +3417,149 @@
     "exit": 0,
     "authority": "Slice P0/MIX A4 (coder, 2026-11-28; DESIGN-P0MIX-A4.md sections 2 and 5; Sol SOL-CODER-P0MIX-A4-DESIGN-REVIEW-20261128): the graph of a file built from the document read whole and from the document read in parts -- the same builder, the document released before the print -- must print the same lines; the graph pinned here is the print of the base coder-p0a303 for the whole file, the last line is the model of the reading. A refusal of the parse, a refusal of the build and a failure of the harness are three answers, never equality",
     "stdout_file": "tests/parser/current/mix_marks_chars.lmx.parts-each-offsets.boundaries.out"
+  },
+  {
+    "path": "tests/parser/current/quotes_n3.lmx",
+    "exit": 0,
+    "authority": "Norm-derived record of next_core_tasks_v3.md#triple-quotes-parser-first-20261204 (acceptance table; docs/spec/LMX_grammar.en.md#raw-quotes): the whole opening run selects N, 3 <= N <= 80; exactly N same quotes close; an inner run M > N stays content and its value loses one character (M - 1); a run M <= N is kept whole. First production print: candidate linux-str08 (4 December 2026); the record is the print of that parser. The tree atom keeps the source text as written; the value is the decoded string. Cases N = 3 of both quote kinds close at a run of three.",
+    "stdout_exact": "structure fields=2\n  frame head=\"x\" body=structure fields=1\n    atom \"\"\"\"abc\"\"\"\"\n  frame head=\"y\" body=structure fields=1\n    atom \"'''abc'''\"\n"
+  },
+  {
+    "path": "tests/parser/current/quotes_n4.lmx",
+    "exit": 0,
+    "authority": "Norm-derived record of next_core_tasks_v3.md#triple-quotes-parser-first-20261204 (acceptance table; docs/spec/LMX_grammar.en.md#raw-quotes): the whole opening run selects N, 3 <= N <= 80; exactly N same quotes close; an inner run M > N stays content and its value loses one character (M - 1); a run M <= N is kept whole. First production print: candidate linux-str08 (4 December 2026); the record is the print of that parser. The tree atom keeps the source text as written; the value is the decoded string. Case N = 4 of both quote kinds, the D-96 shape \"\"\"\"hello\"\"\"\".",
+    "stdout_exact": "structure fields=2\n  frame head=\"x\" body=structure fields=1\n    atom \"\"\"\"\"abc\"\"\"\"\"\n  frame head=\"y\" body=structure fields=1\n    atom \"''''abc''''\"\n"
+  },
+  {
+    "path": "tests/parser/current/quotes_n80.lmx",
+    "exit": 0,
+    "authority": "Norm-derived record of next_core_tasks_v3.md#triple-quotes-parser-first-20261204 (acceptance table; docs/spec/LMX_grammar.en.md#raw-quotes): the whole opening run selects N, 3 <= N <= 80; exactly N same quotes close; an inner run M > N stays content and its value loses one character (M - 1); a run M <= N is kept whole. First production print: candidate linux-str08 (4 December 2026); the record is the print of that parser. The tree atom keeps the source text as written; the value is the decoded string. Case N = 80 of both quote kinds closes at a run of eighty.",
+    "stdout_exact": "structure fields=2\n  frame head=\"x\" body=structure fields=1\n    atom \"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"abc\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\n  frame head=\"y\" body=structure fields=1\n    atom \"''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''abc''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''\"\n"
+  },
+  {
+    "path": "tests/parser/current/quotes_inner_n3.lmx",
+    "exit": 0,
+    "authority": "Norm-derived record of next_core_tasks_v3.md#triple-quotes-parser-first-20261204 (acceptance table; docs/spec/LMX_grammar.en.md#raw-quotes): the whole opening run selects N, 3 <= N <= 80; exactly N same quotes close; an inner run M > N stays content and its value loses one character (M - 1); a run M <= N is kept whole. First production print: candidate linux-str08 (4 December 2026); the record is the print of that parser. The tree atom keeps the source text as written; the value is the decoded string. Inner runs M = N-1, N, N+1, N+2 for N = 3: M = N closes (the cont field proves the parse continues), longer runs stay content with a value of M - 1; both quote kinds.",
+    "stdout_exact": "structure fields=9\n  frame head=\"a\" body=structure fields=1\n    atom \"\"\"\"x\"\"y\"\"\"\"\n  frame head=\"b\" body=structure fields=1\n    atom \"\"\"\"x\"\"\"\"\n  frame head=\"cont\" body=structure fields=1\n    atom \"1\"\n  frame head=\"d\" body=structure fields=1\n    atom \"\"\"\"x\"\"\"\"y\"\"\"\"\n  frame head=\"e\" body=structure fields=1\n    atom \"\"\"\"x\"\"\"\"\"y\"\"\"\"\n  frame head=\"f\" body=structure fields=1\n    atom \"'''x''y'''\"\n  frame head=\"g\" body=structure fields=1\n    atom \"'''x'''\"\n  frame head=\"h\" body=structure fields=1\n    atom \"'''x''''y'''\"\n  frame head=\"i\" body=structure fields=1\n    atom \"'''x'''''y'''\"\n"
+  },
+  {
+    "path": "tests/parser/current/quotes_inner_n4.lmx",
+    "exit": 0,
+    "authority": "Norm-derived record of next_core_tasks_v3.md#triple-quotes-parser-first-20261204 (acceptance table; docs/spec/LMX_grammar.en.md#raw-quotes): the whole opening run selects N, 3 <= N <= 80; exactly N same quotes close; an inner run M > N stays content and its value loses one character (M - 1); a run M <= N is kept whole. First production print: candidate linux-str08 (4 December 2026); the record is the print of that parser. The tree atom keeps the source text as written; the value is the decoded string. Inner runs M = N-1, N, N+1, N+2 for N = 4: M = N closes (the cont field proves the parse continues), longer runs stay content with a value of M - 1; both quote kinds.",
+    "stdout_exact": "structure fields=9\n  frame head=\"a\" body=structure fields=1\n    atom \"\"\"\"\"x\"\"\"y\"\"\"\"\"\n  frame head=\"b\" body=structure fields=1\n    atom \"\"\"\"\"x\"\"\"\"\"\n  frame head=\"cont\" body=structure fields=1\n    atom \"1\"\n  frame head=\"d\" body=structure fields=1\n    atom \"\"\"\"\"x\"\"\"\"\"y\"\"\"\"\"\n  frame head=\"e\" body=structure fields=1\n    atom \"\"\"\"\"x\"\"\"\"\"\"y\"\"\"\"\"\n  frame head=\"f\" body=structure fields=1\n    atom \"''''x'''y''''\"\n  frame head=\"g\" body=structure fields=1\n    atom \"''''x''''\"\n  frame head=\"h\" body=structure fields=1\n    atom \"''''x'''''y''''\"\n  frame head=\"i\" body=structure fields=1\n    atom \"''''x''''''y''''\"\n"
+  },
+  {
+    "path": "tests/parser/current/quotes_inner_n80.lmx",
+    "exit": 0,
+    "authority": "Norm-derived record of next_core_tasks_v3.md#triple-quotes-parser-first-20261204 (acceptance table; docs/spec/LMX_grammar.en.md#raw-quotes): the whole opening run selects N, 3 <= N <= 80; exactly N same quotes close; an inner run M > N stays content and its value loses one character (M - 1); a run M <= N is kept whole. First production print: candidate linux-str08 (4 December 2026); the record is the print of that parser. The tree atom keeps the source text as written; the value is the decoded string. Inner runs M = N-1, N, N+1, N+2 for N = 80: M = N closes (the cont field proves the parse continues), longer runs stay content with a value of M - 1; both quote kinds.",
+    "stdout_exact": "structure fields=9\n  frame head=\"a\" body=structure fields=1\n    atom \"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"x\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"y\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\n  frame head=\"b\" body=structure fields=1\n    atom \"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"x\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\n  frame head=\"cont\" body=structure fields=1\n    atom \"1\"\n  frame head=\"d\" body=structure fields=1\n    atom \"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"x\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"y\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\n  frame head=\"e\" body=structure fields=1\n    atom \"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"x\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"y\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\n  frame head=\"f\" body=structure fields=1\n    atom \"''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''x'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''y''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''\"\n  frame head=\"g\" body=structure fields=1\n    atom \"''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''x''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''\"\n  frame head=\"h\" body=structure fields=1\n    atom \"''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''x'''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''y''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''\"\n  frame head=\"i\" body=structure fields=1\n    atom \"''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''x''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''y''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''\"\n"
+  },
+  {
+    "path": "tests/parser/current/quotes_81_double_refused.lmx",
+    "exit": 1,
+    "authority": "Norm-derived record of next_core_tasks_v3.md#triple-quotes-parser-first-20261204 (acceptance table; docs/spec/LMX_grammar.en.md#raw-quotes): the whole opening run selects N, 3 <= N <= 80; exactly N same quotes close; an inner run M > N stays content and its value loses one character (M - 1); a run M <= N is kept whole. First production print: candidate linux-str08 (4 December 2026); the record is the print of that parser. The tree atom keeps the source text as written; the value is the decoded string. An opening run of 81 double quotes refuses at the length boundary; the run is not split into a delimiter and content. The diagnostic code mirrors the = and * fence boundary refusal (23) and the position of the run start; the code of the quote-form boundary is pinned at the first production run.",
+    "diagnostic": "23@1:4"
+  },
+  {
+    "path": "tests/parser/current/quotes_81_single_refused.lmx",
+    "exit": 1,
+    "authority": "Norm-derived record of next_core_tasks_v3.md#triple-quotes-parser-first-20261204 (acceptance table; docs/spec/LMX_grammar.en.md#raw-quotes): the whole opening run selects N, 3 <= N <= 80; exactly N same quotes close; an inner run M > N stays content and its value loses one character (M - 1); a run M <= N is kept whole. First production print: candidate linux-str08 (4 December 2026); the record is the print of that parser. The tree atom keeps the source text as written; the value is the decoded string. An opening run of 81 single quotes refuses at the length boundary, as the double-quote form; see quotes_81_double_refused.",
+    "diagnostic": "23@1:4"
+  },
+  {
+    "path": "tests/parser/current/quotes_unclosed_double_refused.lmx",
+    "exit": 1,
+    "authority": "Norm-derived record of next_core_tasks_v3.md#triple-quotes-parser-first-20261204 (acceptance table; docs/spec/LMX_grammar.en.md#raw-quotes): the whole opening run selects N, 3 <= N <= 80; exactly N same quotes close; an inner run M > N stays content and its value loses one character (M - 1); a run M <= N is kept whole. First production print: candidate linux-str08 (4 December 2026); the record is the print of that parser. The tree atom keeps the source text as written; the value is the decoded string. A string with no closing run refuses (diagnostic 4, unterminated python-like string literal, at the start of the string).",
+    "diagnostic": "4@1:4"
+  },
+  {
+    "path": "tests/parser/current/quotes_unclosed_single_refused.lmx",
+    "exit": 1,
+    "authority": "Norm-derived record of next_core_tasks_v3.md#triple-quotes-parser-first-20261204 (acceptance table; docs/spec/LMX_grammar.en.md#raw-quotes): the whole opening run selects N, 3 <= N <= 80; exactly N same quotes close; an inner run M > N stays content and its value loses one character (M - 1); a run M <= N is kept whole. First production print: candidate linux-str08 (4 December 2026); the record is the print of that parser. The tree atom keeps the source text as written; the value is the decoded string. A single-quote string with no closing run refuses (diagnostic 4), as the double-quote form.",
+    "diagnostic": "4@1:4"
+  },
+  {
+    "path": "tests/parser/current/quotes_unclosed_n80_refused.lmx",
+    "exit": 1,
+    "authority": "Norm-derived record of next_core_tasks_v3.md#triple-quotes-parser-first-20261204 (acceptance table; docs/spec/LMX_grammar.en.md#raw-quotes): the whole opening run selects N, 3 <= N <= 80; exactly N same quotes close; an inner run M > N stays content and its value loses one character (M - 1); a run M <= N is kept whole. First production print: candidate linux-str08 (4 December 2026); the record is the print of that parser. The tree atom keeps the source text as written; the value is the decoded string. An N = 80 string with no closing run of eighty refuses (diagnostic 4); a shorter run does not close a long delimiter.",
+    "diagnostic": "4@1:4"
+  },
+  {
+    "path": "tests/parser/current/quotes_table_examples.lmx",
+    "exit": 0,
+    "authority": "Norm-derived record of next_core_tasks_v3.md#triple-quotes-parser-first-20261204 (acceptance table; docs/spec/LMX_grammar.en.md#raw-quotes): the whole opening run selects N, 3 <= N <= 80; exactly N same quotes close; an inner run M > N stays content and its value loses one character (M - 1); a run M <= N is kept whole. First production print: candidate linux-str08 (4 December 2026); the record is the print of that parser. The tree atom keeps the source text as written; the value is the decoded string. The two examples of the acceptance table: \"\"\"''''text\"\"\" is one string with the value ''''text and '''text\"\"''' is one string with the value text\"\"; the quotes of the other kind are kept whole.",
+    "stdout_exact": "structure fields=2\n  frame head=\"x\" body=structure fields=1\n    atom \"\"\"\"''''text\"\"\"\"\n  frame head=\"y\" body=structure fields=1\n    atom \"'''text\"\"'''\"\n"
+  },
+  {
+    "path": "tests/parser/current/quotes_adjacent_separate.lmx",
+    "exit": 0,
+    "authority": "Norm-derived record of next_core_tasks_v3.md#triple-quotes-parser-first-20261204 (acceptance table; docs/spec/LMX_grammar.en.md#raw-quotes): the whole opening run selects N, 3 <= N <= 80; exactly N same quotes close; an inner run M > N stays content and its value loses one character (M - 1); a run M <= N is kept whole. First production print: candidate linux-str08 (4 December 2026); the record is the print of that parser. The tree atom keeps the source text as written; the value is the decoded string. Ordinary string literals keep their delimiters and stay separate elements; only a consumer joins values (the author's example in the plan task).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"\"a\"\"\n    atom \"\"b\"\"\n"
+  },
+  {
+    "path": "tests/parser/current/quotes_backslash.lmx",
+    "exit": 0,
+    "authority": "Norm-derived record of next_core_tasks_v3.md#triple-quotes-parser-first-20261204 (acceptance table; docs/spec/LMX_grammar.en.md#raw-quotes): the whole opening run selects N, 3 <= N <= 80; exactly N same quotes close; an inner run M > N stays content and its value loses one character (M - 1); a run M <= N is kept whole. First production print: candidate linux-str08 (4 December 2026); the record is the print of that parser. The tree atom keeps the source text as written; the value is the decoded string. The backslash is an ordinary character of a raw string in both quote kinds; it escapes nothing.",
+    "stdout_exact": "structure fields=2\n  frame head=\"x\" body=structure fields=1\n    atom \"\"\"\"a\\b\\c\"\"\"\"\n  frame head=\"y\" body=structure fields=1\n    atom \"'''a\\b\\c'''\"\n"
+  },
+  {
+    "path": "tests/parser/current/quotes_nul.lmx",
+    "exit": 0,
+    "authority": "Norm-derived record of next_core_tasks_v3.md#triple-quotes-parser-first-20261204 (acceptance table; docs/spec/LMX_grammar.en.md#raw-quotes): the whole opening run selects N, 3 <= N <= 80; exactly N same quotes close; an inner run M > N stays content and its value loses one character (M - 1); a run M <= N is kept whole. First production print: candidate linux-str08 (4 December 2026); the record is the print of that parser. The tree atom keeps the source text as written; the value is the decoded string. Code 0 inside the string is ordinary content written as the byte itself; the expectation carries it as the JSON escape \\u0000, which the suite compares by byte count.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"\"\"a\u0000b\"\"\"\"\n"
+  },
+  {
+    "path": "tests/parser/current/quotes_field_and_nested.lmx",
+    "exit": 0,
+    "authority": "Norm-derived record of next_core_tasks_v3.md#triple-quotes-parser-first-20261204 (acceptance table; docs/spec/LMX_grammar.en.md#raw-quotes): the whole opening run selects N, 3 <= N <= 80; exactly N same quotes close; an inner run M > N stays content and its value loses one character (M - 1); a run M <= N is kept whole. First production print: candidate linux-str08 (4 December 2026); the record is the print of that parser. The tree atom keeps the source text as written; the value is the decoded string. Strings among fields and in a nested form: after a correct close the parse continues in the surrounding structure.",
+    "stdout_exact": "structure fields=2\n  frame head=\"D\" body=structure fields=1\n    structure fields=2\n      frame head=\"x\" body=structure fields=1\n        atom \"\"\"\"s\"\"\"\"\n      frame head=\"y\" body=structure fields=1\n        atom \"'''t'''\"\n  frame head=\"z\" body=structure fields=1\n    atom \"\"\"\"u\"\"\"\"\n"
+  },
+  {
+    "path": "tests/parser/current/quotes_block_n3.lmx",
+    "exit": 0,
+    "authority": "Norm-derived record of next_core_tasks_v3.md#triple-quotes-parser-first-20261204 (acceptance table; docs/spec/LMX_grammar.en.md#raw-quotes): the whole opening run selects N, 3 <= N <= 80; exactly N same quotes close; an inner run M > N stays content and its value loses one character (M - 1); a run M <= N is kept whole. First production print: candidate linux-str08 (4 December 2026); the record is the print of that parser. The tree atom keeps the source text as written; the value is the decoded string. Block text with N = 3: the inner pure lines M = N-1, N+1, N+2 stay content (the value keeps M - 1 signs) and never close; only the pure line of exactly N signs closes; the closing fence is required.",
+    "stdout_exact": "structure fields=1\n  frame head=\"doc\" body=structure fields=1\n    atom \"line one\n==\n====\n=====\"\n    Tail cutter trailer spelling=\"end\" fields=1\n      atom \"doc\"\n"
+  },
+  {
+    "path": "tests/parser/current/quotes_block_n4.lmx",
+    "exit": 0,
+    "authority": "Norm-derived record of next_core_tasks_v3.md#triple-quotes-parser-first-20261204 (acceptance table; docs/spec/LMX_grammar.en.md#raw-quotes): the whole opening run selects N, 3 <= N <= 80; exactly N same quotes close; an inner run M > N stays content and its value loses one character (M - 1); a run M <= N is kept whole. First production print: candidate linux-str08 (4 December 2026); the record is the print of that parser. The tree atom keeps the source text as written; the value is the decoded string. Block text with N = 4: the inner pure lines M = N-1, N+1, N+2 stay content (the value keeps M - 1 signs) and never close; only the pure line of exactly N signs closes; the closing fence is required.",
+    "stdout_exact": "structure fields=1\n  frame head=\"doc\" body=structure fields=1\n    atom \"line one\n===\n=====\n======\"\n    Tail cutter trailer spelling=\"end\" fields=1\n      atom \"doc\"\n"
+  },
+  {
+    "path": "tests/parser/current/quotes_block_n80.lmx",
+    "exit": 0,
+    "authority": "Norm-derived record of next_core_tasks_v3.md#triple-quotes-parser-first-20261204 (acceptance table; docs/spec/LMX_grammar.en.md#raw-quotes): the whole opening run selects N, 3 <= N <= 80; exactly N same quotes close; an inner run M > N stays content and its value loses one character (M - 1); a run M <= N is kept whole. First production print: candidate linux-str08 (4 December 2026); the record is the print of that parser. The tree atom keeps the source text as written; the value is the decoded string. Block text with N = 80: the inner pure lines M = N-1, N+1, N+2 stay content (the value keeps M - 1 signs) and never close; only the pure line of exactly N signs closes; the closing fence is required.",
+    "stdout_exact": "structure fields=1\n  frame head=\"doc\" body=structure fields=1\n    atom \"line one\n===============================================================================\n=================================================================================\n==================================================================================\"\n    Tail cutter trailer spelling=\"end\" fields=1\n      atom \"doc\"\n"
+  },
+  {
+    "path": "tests/parser/current/quotes_raw_n3.lmx",
+    "exit": 0,
+    "authority": "Norm-derived record of next_core_tasks_v3.md#triple-quotes-parser-first-20261204 (acceptance table; docs/spec/LMX_grammar.en.md#raw-quotes): the whole opening run selects N, 3 <= N <= 80; exactly N same quotes close; an inner run M > N stays content and its value loses one character (M - 1); a run M <= N is kept whole. First production print: candidate linux-str08 (4 December 2026); the record is the print of that parser. The tree atom keeps the source text as written; the value is the decoded string. File raw comment with N = 3: the inner pure lines M = N-1, N+1, N+2 stay comment content and never close it; only the pure line of exactly N signs closes. The comment is not part of this P0 tree print; the fields around it prove the fences.",
+    "stdout_exact": "structure fields=2\n  frame head=\"a\" body=structure fields=1\n    atom \"1\"\n  frame head=\"b\" body=structure fields=1\n    atom \"2\"\n"
+  },
+  {
+    "path": "tests/parser/current/quotes_raw_n4.lmx",
+    "exit": 0,
+    "authority": "Norm-derived record of next_core_tasks_v3.md#triple-quotes-parser-first-20261204 (acceptance table; docs/spec/LMX_grammar.en.md#raw-quotes): the whole opening run selects N, 3 <= N <= 80; exactly N same quotes close; an inner run M > N stays content and its value loses one character (M - 1); a run M <= N is kept whole. First production print: candidate linux-str08 (4 December 2026); the record is the print of that parser. The tree atom keeps the source text as written; the value is the decoded string. File raw comment with N = 4: the inner pure lines M = N-1, N+1, N+2 stay comment content and never close it; only the pure line of exactly N signs closes. The comment is not part of this P0 tree print; the fields around it prove the fences.",
+    "stdout_exact": "structure fields=2\n  frame head=\"a\" body=structure fields=1\n    atom \"1\"\n  frame head=\"b\" body=structure fields=1\n    atom \"2\"\n"
+  },
+  {
+    "path": "tests/parser/current/quotes_raw_n80.lmx",
+    "exit": 0,
+    "authority": "Norm-derived record of next_core_tasks_v3.md#triple-quotes-parser-first-20261204 (acceptance table; docs/spec/LMX_grammar.en.md#raw-quotes): the whole opening run selects N, 3 <= N <= 80; exactly N same quotes close; an inner run M > N stays content and its value loses one character (M - 1); a run M <= N is kept whole. First production print: candidate linux-str08 (4 December 2026); the record is the print of that parser. The tree atom keeps the source text as written; the value is the decoded string. File raw comment with N = 80: the inner pure lines M = N-1, N+1, N+2 stay comment content and never close it; only the pure line of exactly N signs closes. The comment is not part of this P0 tree print; the fields around it prove the fences.",
+    "stdout_exact": "structure fields=2\n  frame head=\"a\" body=structure fields=1\n    atom \"1\"\n  frame head=\"b\" body=structure fields=1\n    atom \"2\"\n"
+  },
+  {
+    "path": "tests/parser/current/quotes_dash_lengths.lmx",
+    "exit": 0,
+    "authority": "Norm-derived record of next_core_tasks_v3.md#triple-quotes-parser-first-20261204 (acceptance table; docs/spec/LMX_grammar.en.md#raw-quotes): the whole opening run selects N, 3 <= N <= 80; exactly N same quotes close; an inner run M > N stays content and its value loses one character (M - 1); a run M <= N is kept whole. First production print: candidate linux-str08 (4 December 2026); the record is the print of that parser. The tree atom keeps the source text as written; the value is the decoded string. The dash level marker holds lengths 3, 4 and 80 and closes levels by the trailer rules; 80 is the last valid length.",
+    "stdout_exact": "structure fields=1\n  frame head=\"D\" body=structure fields=1\n    structure fields=4\n      frame head=\"Point\" body=structure fields=1\n        frame head=\"int\" body=structure fields=2\n          atom \"x\"\n          atom \"4\"\n      frame head=\"Mid\" body=structure fields=1\n        frame head=\"int\" body=structure fields=2\n          atom \"m\"\n          atom \"1\"\n      frame head=\"Tail\" body=structure fields=1\n        frame head=\"int\" body=structure fields=2\n          atom \"t\"\n          atom \"9\"\n      frame head=\"int\" body=structure fields=2\n        atom \"y\"\n        atom \"2\"\n"
+  },
+  {
+    "path": "tests/parser/current/quotes_dash_81_refused.lmx",
+    "exit": 1,
+    "authority": "Norm-derived record of next_core_tasks_v3.md#triple-quotes-parser-first-20261204 (acceptance table; docs/spec/LMX_grammar.en.md#raw-quotes): the whole opening run selects N, 3 <= N <= 80; exactly N same quotes close; an inner run M > N stays content and its value loses one character (M - 1); a run M <= N is kept whole. First production print: candidate linux-str08 (4 December 2026); the record is the print of that parser. The tree atom keeps the source text as written; the value is the decoded string. A dash fence of 81 refuses (diagnostic 25, dash delimiter fence length exceeds 80 characters, at the fence line and its first column).",
+    "diagnostic": "25@2:1"
   }
 ]

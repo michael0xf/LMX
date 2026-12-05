@@ -533,18 +533,31 @@ fn: lm_compiler_empty_struct (const: (c.LmP0Node@: source_node)) int
     return: (cast: (int) (lm_compiler_count_active((cast: (const: c.LmP0Structure@) source_node\as\structure)) = 0))
 end: lm_compiler_empty_struct
 
+# The N-reader of a raw quoted atom: the atom carries its opening series of N equal
+# signs (a quote) and its closing series of the same length, 3 <= N <= 80. Returns N,
+# 0 when the atom is not such a form.
 fn: lm_compiler_triple_fence_n (const: (c.LmP0Text@: t)) size_t
+    size_t: n 0U
+    size_t: k 0U
     int: q
-    if: t = 0 || t\data = 0 || t\length < 6U
+    if: t = 0 || t\data = 0
         return: (cast: (size_t) (0U))
     q := (cast: (int) t\data[0])
     if: q != 34 && q != 39
         return: (cast: (size_t) (0U))
-    if: t\data[1] != t\data[0] || t\data[2] != t\data[0]
+    while: n < t\length && t\data[n] = t\data[0]
+        n := n + 1U
+    ---
+    if: n < 3U || n > 80U
         return: (cast: (size_t) (0U))
-    if: t\data[t\length - 1U] != t\data[0] || t\data[t\length - 2U] != t\data[0] || t\data[t\length - 3U] != t\data[0]
+    if: t\length < n + n
         return: (cast: (size_t) (0U))
-    return: (cast: (size_t) (3U))
+    while: k < n
+        if: t\data[t\length - 1U - k] != t\data[0]
+            return: (cast: (size_t) (0U))
+        k := k + 1U
+    ---
+    return: (cast: (size_t) (n))
 end: lm_compiler_triple_fence_n
 
 fn: lm_compiler_triple_q (const: (c.LmP0Text@: t)) int
@@ -554,13 +567,17 @@ fn: lm_compiler_triple_q (const: (c.LmP0Text@: t)) int
 end: lm_compiler_triple_q
 
 fn: lm_compiler_quoted (const: (c.LmP0Text@: t)) int
+    size_t: n 1U
     if: t = 0 || t\data = 0 || t\length < 2U
         return: (cast: (int) (0))
     if: lm_compiler_triple_q(t) != 0
         return: (cast: (int) (1))
     if: t\data[0] != 34 || t\data[t\length - 1U] != 34
         return: (cast: (int) (0))
-    if: t\length >= 6U && t\data[1] = 34 && t\data[2] = 34
+    while: n < t\length && t\data[n] = 34
+        n := n + 1U
+    ---
+    if: n >= 3U && n <= 80U && t\length >= n + n
         return: (cast: (int) (0))
     return: (cast: (int) (1))
 end: lm_compiler_quoted

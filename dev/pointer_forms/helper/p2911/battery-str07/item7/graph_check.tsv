@@ -1,0 +1,54 @@
+== entry_puts_triple exit=1
+GRAPH-CHECK interp /mnt/c/Nyasha_Planet/LMX/dev/l2src_sandbox/tests/entry_puts_triple.lm2 FAIL (/home/mtk/bat/item7/entry_puts_triple/interp.log)
+GRAPH-CHECK native /mnt/c/Nyasha_Planet/LMX/dev/l2src_sandbox/tests/entry_puts_triple.lm2 FAIL (/home/mtk/bat/item7/entry_puts_triple/native)
+GRAPH-CHECK forced /mnt/c/Nyasha_Planet/LMX/dev/l2src_sandbox/tests/entry_puts_triple.lm2 FAIL (/home/mtk/bat/item7/entry_puts_triple/forced)
+l2_eternal_driver: exit 1, expected 0
+l2_eternal_driver: 1 failed of 42
+== entry_puts_triple_fence4 exit=1
+GRAPH-CHECK interp /mnt/c/Nyasha_Planet/LMX/dev/l2src_sandbox/tests/entry_puts_triple_fence4.lm2 FAIL (/home/mtk/bat/item7/entry_puts_triple_fence4/interp.log)
+GRAPH-CHECK native /mnt/c/Nyasha_Planet/LMX/dev/l2src_sandbox/tests/entry_puts_triple_fence4.lm2 FAIL (/home/mtk/bat/item7/entry_puts_triple_fence4/native)
+GRAPH-CHECK forced /mnt/c/Nyasha_Planet/LMX/dev/l2src_sandbox/tests/entry_puts_triple_fence4.lm2 FAIL (/home/mtk/bat/item7/entry_puts_triple_fence4/forced)
+l2_eternal_driver: exit 1, expected 0
+l2_eternal_driver: 1 failed of 42
+== entry_puts_triple_lead exit=1
+GRAPH-CHECK interp /mnt/c/Nyasha_Planet/LMX/dev/l2src_sandbox/tests/entry_puts_triple_lead.lm2 FAIL (/home/mtk/bat/item7/entry_puts_triple_lead/interp.log)
+GRAPH-CHECK native /mnt/c/Nyasha_Planet/LMX/dev/l2src_sandbox/tests/entry_puts_triple_lead.lm2 FAIL (/home/mtk/bat/item7/entry_puts_triple_lead/native)
+GRAPH-CHECK forced /mnt/c/Nyasha_Planet/LMX/dev/l2src_sandbox/tests/entry_puts_triple_lead.lm2 FAIL (/home/mtk/bat/item7/entry_puts_triple_lead/forced)
+l2_eternal_driver: exit 1, expected 0
+l2_eternal_driver: 1 failed of 42
+== entry_puts_triple_lead_sq exit=1
+GRAPH-CHECK interp /mnt/c/Nyasha_Planet/LMX/dev/l2src_sandbox/tests/entry_puts_triple_lead_sq.lm2 FAIL (/home/mtk/bat/item7/entry_puts_triple_lead_sq/interp.log)
+GRAPH-CHECK native /mnt/c/Nyasha_Planet/LMX/dev/l2src_sandbox/tests/entry_puts_triple_lead_sq.lm2 FAIL (/home/mtk/bat/item7/entry_puts_triple_lead_sq/native)
+GRAPH-CHECK forced /mnt/c/Nyasha_Planet/LMX/dev/l2src_sandbox/tests/entry_puts_triple_lead_sq.lm2 FAIL (/home/mtk/bat/item7/entry_puts_triple_lead_sq/forced)
+l2_eternal_driver: exit 1, expected 0
+l2_eternal_driver: 1 failed of 42
+== entry_puts_triple_long exit=1
+GRAPH-CHECK interp /mnt/c/Nyasha_Planet/LMX/dev/l2src_sandbox/tests/entry_puts_triple_long.lm2 FAIL (/home/mtk/bat/item7/entry_puts_triple_long/interp.log)
+GRAPH-CHECK native /mnt/c/Nyasha_Planet/LMX/dev/l2src_sandbox/tests/entry_puts_triple_long.lm2 FAIL (/home/mtk/bat/item7/entry_puts_triple_long/native)
+GRAPH-CHECK forced /mnt/c/Nyasha_Planet/LMX/dev/l2src_sandbox/tests/entry_puts_triple_long.lm2 FAIL (/home/mtk/bat/item7/entry_puts_triple_long/forced)
+l2_eternal_driver: exit 1, expected 0
+l2_eternal_driver: 1 failed of 42
+== entry_puts_triple_runs exit=1
+GRAPH-CHECK interp /mnt/c/Nyasha_Planet/LMX/dev/l2src_sandbox/tests/entry_puts_triple_runs.lm2 FAIL (/home/mtk/bat/item7/entry_puts_triple_runs/interp.log)
+GRAPH-CHECK native /mnt/c/Nyasha_Planet/LMX/dev/l2src_sandbox/tests/entry_puts_triple_runs.lm2 FAIL (/home/mtk/bat/item7/entry_puts_triple_runs/native)
+GRAPH-CHECK forced /mnt/c/Nyasha_Planet/LMX/dev/l2src_sandbox/tests/entry_puts_triple_runs.lm2 FAIL (/home/mtk/bat/item7/entry_puts_triple_runs/forced)
+l2_eternal_driver: exit 1, expected 0
+l2_eternal_driver: 1 failed of 42
+== entry_puts_triple_seven exit=1
+GRAPH-CHECK interp /mnt/c/Nyasha_Planet/LMX/dev/l2src_sandbox/tests/entry_puts_triple_seven.lm2 FAIL (/home/mtk/bat/item7/entry_puts_triple_seven/interp.log)
+GRAPH-CHECK native /mnt/c/Nyasha_Planet/LMX/dev/l2src_sandbox/tests/entry_puts_triple_seven.lm2 FAIL (/home/mtk/bat/item7/entry_puts_triple_seven/native)
+GRAPH-CHECK forced /mnt/c/Nyasha_Planet/LMX/dev/l2src_sandbox/tests/entry_puts_triple_seven.lm2 FAIL (/home/mtk/bat/item7/entry_puts_triple_seven/forced)
+l2_eternal_driver: exit 1, expected 0
+l2_eternal_driver: 1 failed of 42
+== entry_puts_triple_seven_sq exit=1
+GRAPH-CHECK interp /mnt/c/Nyasha_Planet/LMX/dev/l2src_sandbox/tests/entry_puts_triple_seven_sq.lm2 FAIL (/home/mtk/bat/item7/entry_puts_triple_seven_sq/interp.log)
+GRAPH-CHECK native /mnt/c/Nyasha_Planet/LMX/dev/l2src_sandbox/tests/entry_puts_triple_seven_sq.lm2 FAIL (/home/mtk/bat/item7/entry_puts_triple_seven_sq/native)
+GRAPH-CHECK forced /mnt/c/Nyasha_Planet/LMX/dev/l2src_sandbox/tests/entry_puts_triple_seven_sq.lm2 FAIL (/home/mtk/bat/item7/entry_puts_triple_seven_sq/forced)
+l2_eternal_driver: exit 1, expected 0
+l2_eternal_driver: 1 failed of 42
+== entry_puts_triple_single exit=1
+GRAPH-CHECK interp /mnt/c/Nyasha_Planet/LMX/dev/l2src_sandbox/tests/entry_puts_triple_single.lm2 FAIL (/home/mtk/bat/item7/entry_puts_triple_single/interp.log)
+GRAPH-CHECK native /mnt/c/Nyasha_Planet/LMX/dev/l2src_sandbox/tests/entry_puts_triple_single.lm2 FAIL (/home/mtk/bat/item7/entry_puts_triple_single/native)
+GRAPH-CHECK forced /mnt/c/Nyasha_Planet/LMX/dev/l2src_sandbox/tests/entry_puts_triple_single.lm2 FAIL (/home/mtk/bat/item7/entry_puts_triple_single/forced)
+l2_eternal_driver: exit 1, expected 0
+l2_eternal_driver: 1 failed of 42

@@ -60,3 +60,25 @@ where a number is asked; row2 cast: c.Lmx p and row7 cast: int (a + b) = a machi
 function reads a name of its unit (the library context -- the probes need the machine
 context fix, next session). The probe units: dev/pointer_forms/coder/p2911/d97-pair/
 row1..row7.lm2.
+
+## The phase A delivery state (the fixes after the review)
+
+B fixed per the review: the branch fires for a first field that is NOT a Structure (the
+one-word type included); the type prints in the source spelling probed from the graph
+dumps: [] = the empty group prints [], [2] = the group of one numeric word prints [2],
+@@ = one atom, c.Lmx = one atom; the join is without spaces. The four walk helpers take
+the shared lm_compiler_graph_cast_type_end (the value index; the print walk with f = 0).
+C fixed per the review: the base word prints by c.l1_emit_type_token (the group branch
+'s first token emitter), not write_type_spelling. The pair gained the machine rows
+(mrow2/mrow7 ok, mrow3 = the site refusal) and the L1 rows (l1_old_text/l1_new_text:
+today the old emits (((int *)p)), the new emits (((@)int p)) garbage; after edit C the
+new emits the old C byte-equal) and the call-valued rows per type shape (the observable
+= the callee resolution: the walk seeing the call takes the callee; unseen = the unit
+translates as if the call did not exist).
+
+The delivery = one report when the scratch frontend finishes: the touched files =
+l2_frontend_graph.lm2 (s5), l2_frontend_resolve.lm2 (sonnet src), l1_backend_emit.lm2
+(tree1c, its inputs.sha256 line to refresh), the patches d97a/d97b-fixed/d97c-fixed/
+d97e (the helpers + the fixed B), the l2_checks ok for all three modules, the scratch
+frontend (wsl-scratch-fe97.sh, the s5-25 stage copy + the three files), on it: the
+twins byte-equal, the L1 rows, the self-checks, one untouched unit byte-equal.

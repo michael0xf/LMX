@@ -1,1 +1,0 @@
-str3_char_admit_raw interp exit 1

@@ -1,4 +1,0 @@
-255:        l2_gv4: lmx_graph_word(l2_g, "'''''''x'''''''", 15U)
-295:        l2_gv10: lmx_graph_word(l2_g, "\"\"", 2U)
-309:        l2_gv12: lmx_graph_word(l2_g, "\"\"", 2U)
-321:        l2_gv13: lmx_graph_word(l2_g, "return", 6U)

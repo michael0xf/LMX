@@ -1,0 +1,12 @@
+fn: mytest (int: c 3; int: a) int
+    return: ((c * 10) + a)
+end: mytest
+sub: main () (
+    @: pack (merge ((mytest \ args)) (((int a 5))))
+)
+end: main
+main:
+int: r (mytest ((main \ data) \ pack))
+int: x 4
+int: y (x + 1)
+@: observed_pack ((main \ data) \ pack)

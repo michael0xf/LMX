@@ -1,0 +1,12 @@
+Case:
+    FactModel:
+        char: missing
+    end: FactModel
+    FactValue:
+        int: x 11
+    end: FactValue
+    @FactModel: held (@ FactValue)
+    int: done 1
+    int: seen 0
+    run: (:= (data \ seen) 1)
+end: Case

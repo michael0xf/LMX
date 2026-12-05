@@ -1,0 +1,27 @@
+# наблюдение явной записью: локалы не публикуются (#flush-receiver-contract)
+# Migration (K4, coder 4 Dec 2026): a call cannot substitute another DATA (book :628, :1206, :1587); zero(zero\data) refuses 5, defaults(zero\data) refuses 4 (probes we_z1, we_d1); the DATA substitution is removed (removed-builtins :1308-1310).
+(
+    Observed:
+        int: z0 0
+        int: z1 0
+        int: d0 0
+        int: d1 0
+)
+fn: zero () int
+    return: 7
+end: zero
+fn: defaults (int: c 3) int
+    return: c
+end: defaults
+int: z0 zero()
+int: z1 zero(zero\data)
+int: d0 defaults()
+int: d1 defaults(zero\data)
+
+sub: main ()
+    @: shared node[0]
+    shared\Observed\z0 := z0
+    shared\Observed\z1 := z1
+    shared\Observed\d0 := d0
+    shared\Observed\d1 := d1
+main()

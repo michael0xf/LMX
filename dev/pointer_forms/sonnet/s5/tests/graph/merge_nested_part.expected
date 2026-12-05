@@ -1,0 +1,32 @@
+sub: main () (
+    A:
+        int: x 1
+        P:
+            int: u 2
+        end: P
+    end: A
+    B:
+        P:
+            int: v 3
+        end: P
+    end: B
+    @: R (merge (A) (B))
+    int: a_count 0
+    int: a_p_count 0
+    int: b_count 0
+    int: b_p_count 0
+)
+    :=: a_count (length A)
+    :=: a_p_count (length (A \ P))
+    :=: b_count (length B)
+    :=: b_p_count (length (B \ P))
+end: main
+main:
+int: u ((((main \ data) \ R) \ P) \ u)
+int: v ((((main \ data) \ R) \ P) \ v)
+int: x (((main \ data) \ R) \ x)
+int: a_count ((main \ data) \ a_count)
+int: a_p_count ((main \ data) \ a_p_count)
+int: b_count ((main \ data) \ b_count)
+int: b_p_count ((main \ data) \ b_p_count)
+@: observed_R ((main \ data) \ R)

@@ -20,8 +20,8 @@ bind_private_outer_not_barrier	graph	tests/graph/bind_private_outer_not_barrier.
 bind_private_source_explicit	graph	tests/graph/bind_private_source_explicit.lm3	0 1 0	
 bridge_calls_structure	graph	tests/graph/bridge_calls_structure.lm3	0 1 0	
 bridge_head_once	graph	tests/graph/bridge_head_once.lm3	0 1 0	
-c6_call_result_type	graph	tests/graph/c6_call_result_type.lm3	0 1 0	
-c6_expr_type_selects	graph	tests/graph/c6_expr_type_selects.lm3	0 1 0	
+c6_call_result_type	graph	tests/graph/c6_call_result_type.lm3	1 1 3	
+c6_expr_type_selects	graph	tests/graph/c6_expr_type_selects.lm3	1 1 3	
 c6_one_decl_ok	graph	tests/graph/c6_one_decl_ok.lm3	0 1 0	
 call_data_whole	graph	tests/graph/call_data_whole.lm3	1 1 4	
 callable_data_call	graph	tests/graph/callable_data_call.lm3	0 1 0	
@@ -47,7 +47,7 @@ copy_declaration_refused	graph	tests/graph/copy_declaration_refused.lm3	1 1 5
 copy_pending_refused	graph	tests/graph/copy_pending_refused.lm3	1 1 3	
 data_launch_current	graph	tests/graph/data_launch_current.lm3	0 1 0	
 declaration_site_formal_self	graph	tests/graph/declaration_site_formal_self.lm3	0 1 0	
-declaration_site_reference	graph	tests/graph/declaration_site_reference.lm3	1 1 3	
+declaration_site_reference	graph	tests/graph/declaration_site_reference.lm3	1 1 2	
 declare_nested	graph	tests/graph/declare_nested.lm3	0 1 0	
 declarg_a01_literal_matched	graph	tests/graph/declarg_a01_literal_matched.lm3	1 1 4	
 declarg_a03c_absent_computed_alone	graph	tests/graph/declarg_a03c_absent_computed_alone.lm3	0 1 0	
@@ -64,7 +64,7 @@ declsel_both_readings	graph	tests/graph/declsel_both_readings.lm2	1 1 3
 declsel_c04	graph	tests/graph/declsel_c04.lm3	0 1 0	
 declsel_c08	graph	tests/graph/declsel_c08.lm3	0 1 0	
 declsel_c10	graph	tests/graph/declsel_c10.lm3	0 1 0	
-declsel_g01	graph	tests/graph/declsel_g01.lm3	1 1 3	
+declsel_g01	graph	tests/graph/declsel_g01.lm3	0 1 0	
 declsel_launch_calls	graph	tests/graph/declsel_launch_calls.lm3	0 1 0	
 declsel_t02c	graph	tests/graph/declsel_t02c.lm3	1 1 4	
 declsel_t05	graph	tests/graph/declsel_t05.lm3	1 1 3	
@@ -130,7 +130,7 @@ receiving_whole_read	graph	tests/graph/receiving_whole_read.lm3	1 1 3
 reference_model_refused	graph	tests/graph/reference_model_refused.lm3	1 1 4	
 root_closed_names	graph	tests/graph/root_closed_names.lm3	0 1 0	
 root_frame_error	graph	tests/graph/root_frame_error.lm3	1 1 6	
-root_repeat_refused	graph	tests/graph/root_repeat_refused.lm3	0 1 0	
+root_repeat_refused	graph	tests/graph/root_repeat_refused.lm3	1 1 2	
 sc_declared_data_ordinary	graph	tests/graph/sc_declared_data_ordinary.lm3	0 1 0	Main
 sc_input_default_nested	graph	tests/graph/sc_input_default_nested.lm3	0 1 0	Outer\run
 sc_nested_bare_return	graph	tests/graph/sc_nested_bare_return.lm3	1 1 5	Main
@@ -148,9 +148,9 @@ sc_typed_place_range_char	graph	tests/graph/sc_typed_place_range_char.lm3	2 1 2	
 scan_callable_below_call	graph	tests/graph/scan_callable_below_call.lm3	0 1 0	
 scan_free_name_held_argument	graph	tests/graph/scan_free_name_held_argument.lm3	0 1 0	
 scan_unreached_branch_unknown	graph	tests/graph/scan_unreached_branch_unknown.lm3	0 1 0	
-select_both_one_field	graph	tests/graph/select_both_one_field.lm3	1 1 3	
+select_both_one_field	graph	tests/graph/select_both_one_field.lm3	0 1 0	
 select_named_reverse_effects	graph	tests/graph/select_named_reverse_effects.lm3	0 1 0	
-select_opened_name_field	graph	tests/graph/select_opened_name_field.lm3	1 1 3	
+select_opened_name_field	graph	tests/graph/select_opened_name_field.lm3	0 1 0	
 select_operator_long	graph	tests/graph/select_operator_long.lm3	1 1 4	
 select_required_default	graph	tests/graph/select_required_default.lm3	0 1 0	
 select_w_e_two_decls	graph	tests/graph/select_w_e_two_decls.lm3	1 1 3	
@@ -165,4 +165,4 @@ sub_calls	graph	tests/graph/sub_calls.lm3	0 1 0
 trailer_return_fn_empty	graph	tests/graph/trailer_return_fn_empty.lm3	0 1 0	
 typeof	graph	tests/graph/typeof.lm3	0 1 0	
 uninit_reference_visibility	graph	tests/graph/uninit_reference_visibility.lm3	0 1 0	
-whole_empty	graph	tests/graph/whole_empty.lm3	0 1 0	
+whole_empty	graph	tests/graph/whole_empty.lm3	1 1 5	

@@ -1,0 +1,2 @@
+# str_adjacent_mixed: an ordinary literal glued to a raw one.
+x: "a""""b"""

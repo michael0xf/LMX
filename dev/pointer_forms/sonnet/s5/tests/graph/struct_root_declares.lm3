@@ -1,0 +1,8 @@
+# At the root `S(1; 2)` is a call by the ordinary CODE contract (the book #root-entry: R0 has no data that would
+# declare S); no S is declared, so the call refuses as the call of an unknown name, answer 3, before the
+# following write.
+# Migration (K4, coder 4 Dec 2026): same-named methods on one level refuse without the explicit occurrence index; arity and actual types do not select (book :1583, :1598); the refusal is 3 before effects (:1588 п. 5).
+int: reached 0
+reached := 1
+S(1; 2)
+reached := 2

@@ -1,0 +1,13 @@
+---
+    Observed:
+        int: seen 7
+    end: Observed
+---
+sub: main ((M (int x 0)); (S (int x 7)))
+    @: shared (node [] 0)
+    fn: f (@: v M) int
+        return: (v \ x)
+    end: f
+    :=: ((shared \ Observed) \ seen) (f S)
+end: main
+main:

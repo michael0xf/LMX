@@ -8,7 +8,7 @@ bind_place_autofill_kind	graph	tests/graph/bind_place_autofill_kind.lm3	0 1 0
 bind_place_autofill_read	graph	tests/graph/bind_place_autofill_read.lm3	0 1 0	
 bind_place_chain_fallback	graph	tests/graph/bind_place_chain_fallback.lm3	0 1 0	
 bind_place_code_autofill_nested	graph	tests/graph/bind_place_code_autofill_nested.lm3	0 1 0	
-bind_place_code_autofill_repeat	graph	tests/graph/bind_place_code_autofill_repeat.lm3	0 1 0	
+bind_place_code_autofill_repeat	graph	tests/graph/bind_place_code_autofill_repeat.lm3	1 1 2	
 bind_place_computed_once	graph	tests/graph/bind_place_computed_once.lm3	0 1 0	
 bind_place_fallback_lexical	graph	tests/graph/bind_place_fallback_lexical.lm3	0 1 0	
 bind_place_owner_refusal_own	graph	tests/graph/bind_place_owner_refusal_own.lm3	1 1 3	
@@ -19,7 +19,7 @@ bind_private_receiver	graph	tests/graph/bind_private_receiver.lm3	0 1 0
 bind_private_write_own_copy	graph	tests/graph/bind_private_write_own_copy.lm3	0 1 0	
 bridge_explicit_store	graph	tests/graph/bridge_explicit_store.lm3	0 1 0	
 bridge_local_head	graph	tests/graph/bridge_local_head.lm3	0 1 0	
-c6_decl_folded	graph	tests/graph/c6_decl_folded.lm3	1 1 4	
+c6_decl_folded	graph	tests/graph/c6_decl_folded.lm3	1 1 3	
 c6_fncall_result	graph	tests/graph/c6_fncall_result.lm3	0 1 0	
 c6_one_decl_refused	graph	tests/graph/c6_one_decl_refused.lm3	1 1 4	
 call_frame_local	graph	tests/graph/call_frame_local.lm3	0 1 0	
@@ -149,10 +149,10 @@ scan_free_name_address_assigned	graph	tests/graph/scan_free_name_address_assigne
 scan_free_name_written	graph	tests/graph/scan_free_name_written.lm3	0 1 0	
 scan_variable_below_read	graph	tests/graph/scan_variable_below_read.lm3	1 1 3	
 select_computed_opened	graph	tests/graph/select_computed_opened.lm3	0 1 0	
-select_named_whole	graph	tests/graph/select_named_whole.lm3	0 1 0	
-select_opened_one	graph	tests/graph/select_opened_one.lm3	0 1 0	
+select_named_whole	graph	tests/graph/select_named_whole.lm3	1 1 3	
+select_opened_one	graph	tests/graph/select_opened_one.lm3	1 1 4	
 select_operator_u8	graph	tests/graph/select_operator_u8.lm3	1 1 4	
-select_required_hidden	graph	tests/graph/select_required_hidden.lm3	0 1 0	
+select_required_hidden	graph	tests/graph/select_required_hidden.lm3	1 1 3	
 select_whole_w	graph	tests/graph/select_whole_w.lm3	0 1 0	
 selector_call_heads	graph	tests/graph/selector_call_heads.lm3	0 1 0	
 selector_escaped	graph	tests/graph/selector_escaped.lm3	0 1 0	

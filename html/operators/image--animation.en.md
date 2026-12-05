@@ -4,6 +4,8 @@ Frames and animation — the gifdec, jo_gif, LibNSGIF, libwebp, msf_gif and Oliv
 
 [All operator groups](../operators.en.md) · [Images](image.en.md)
 
+Tables use native parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
+
 Group: `image`.
 
 | Library | Help | Adapters | What it does |
@@ -23,38 +25,50 @@ An animation combines frames, timing and rules for updating the composed image. 
 <a id="family-animation-read"></a>
 ### Reading frames and animation chunks
 
-- `image\WebPDemux`
-- `image\WebPDemuxDelete`
-- `image\WebPDemuxGetChunk`
-- `image\WebPDemuxGetFrame`
-- `image\WebPDemuxGetI`
-- `image\WebPDemuxInternal`
-- `image\WebPDemuxNextChunk`
-- `image\WebPDemuxNextFrame`
-- `image\WebPDemuxPartial`
-- `image\WebPDemuxPrevChunk`
-- `image\WebPDemuxPrevFrame`
-- `image\WebPDemuxReleaseChunkIterator`
-- `image\WebPDemuxReleaseIterator`
-- `image\WebPGetDemuxVersion`
-- `image\gd_close_gif`
-- `image\gd_get_frame`
-- `image\gd_is_bgcolor`
-- `image\gd_render_frame`
-- `image\gd_rewind`
-- `image\nsgif_create` — Create the NSGIF object.
-- `image\nsgif_data_complete` — Tell libnsgif that all the gif data has been provided.
-- `image\nsgif_data_scan` — Scan the source image data.
-- `image\nsgif_destroy` — Free a NSGIF object.
-- `image\nsgif_frame_prepare` — Prepare to show a frame.
-- `image\nsgif_get_frame_info` — Get information about a GIF from an nsgif_t object.
-- `image\nsgif_get_info` — Get information about a GIF from an nsgif_t object.
-- `image\nsgif_global_palette` — Get the global colour palette.
-- `image\nsgif_local_palette` — Get the local colour palette for a frame.
-- `image\nsgif_reset` — Reset a GIF animation.
-- `image\nsgif_set_frame_delay_behaviour` — Configure handling of small frame delays.
-- `image\nsgif_str_disposal` — Convert a disposal method to a string.
-- `image\nsgif_strerror` — Convert an error code to a string.
+**Arguments**
+
+| Parameters | Meaning and use |
+| --- | --- |
+| `arg1`, `arg2`, `arg3`, `arg4` | In WebPDemuxInternal: WebP byte description, partial-input flag, parser-state output and ABI version, in arg1…arg4 order. |
+| `gif`, `dmux`, `state` | Active animation, decoder or container state. |
+| `data`, `size`, `buffer` | Container input/output data or frame pixels; pitchInBytes specifies byte row stride. |
+| `frame`, `frame_new`, `frame_number`, `iter`, `chunk_number`, `fourcc` | Frame/chunk index, chunk identifier and storage for its description or count. |
+| `delay_cs`, `delay_default`, `delay_min`, `disposal` | Frame duration in hundredths of a second, animation repetition and disposal of the preceding frame. |
+| `table`, `entries`, `color`, `bitmap_fmt`, `bitmap_vt`, `feature` | Palette, pixel format, quality/container options and ownership of copied data. |
+| `gif_out`, `area`, `err` | Output sink or storage for the result, changed region and error code. |
+
+- [`image\WebPDemux`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2040)
+- [`image\WebPDemuxDelete`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2052)
+- [`image\WebPDemuxGetChunk`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2064)
+- [`image\WebPDemuxGetFrame`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2079)
+- [`image\WebPDemuxGetI`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2093)
+- [`image\WebPDemuxInternal`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2106)
+- [`image\WebPDemuxNextChunk`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2121)
+- [`image\WebPDemuxNextFrame`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2133)
+- [`image\WebPDemuxPartial`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2145)
+- [`image\WebPDemuxPrevChunk`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2158)
+- [`image\WebPDemuxPrevFrame`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2170)
+- [`image\WebPDemuxReleaseChunkIterator`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2182)
+- [`image\WebPDemuxReleaseIterator`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2194)
+- [`image\WebPGetDemuxVersion`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1313)
+- [`image\gd_close_gif`](../../docs/core_catalog/bindings/graphics_gifdec.lm3#L63)
+- [`image\gd_get_frame`](../../docs/core_catalog/bindings/graphics_gifdec.lm3#L75)
+- [`image\gd_is_bgcolor`](../../docs/core_catalog/bindings/graphics_gifdec.lm3#L87)
+- [`image\gd_render_frame`](../../docs/core_catalog/bindings/graphics_gifdec.lm3#L112)
+- [`image\gd_rewind`](../../docs/core_catalog/bindings/graphics_gifdec.lm3#L125)
+- [`image\nsgif_create`](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.lm3#L135) — Create the NSGIF object.
+- [`image\nsgif_data_complete`](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.lm3#L149) — Tell libnsgif that all the gif data has been provided.
+- [`image\nsgif_data_scan`](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.lm3#L161) — Scan the source image data.
+- [`image\nsgif_destroy`](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.lm3#L175) — Free a NSGIF object.
+- [`image\nsgif_frame_prepare`](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.lm3#L201) — Prepare to show a frame.
+- [`image\nsgif_get_frame_info`](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.lm3#L216) — Get information about a GIF from an nsgif_t object.
+- [`image\nsgif_get_info`](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.lm3#L229) — Get information about a GIF from an nsgif_t object.
+- [`image\nsgif_global_palette`](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.lm3#L241) — Get the global colour palette.
+- [`image\nsgif_local_palette`](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.lm3#L255) — Get the local colour palette for a frame.
+- [`image\nsgif_reset`](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.lm3#L270) — Reset a GIF animation.
+- [`image\nsgif_set_frame_delay_behaviour`](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.lm3#L282) — Configure handling of small frame delays.
+- [`image\nsgif_str_disposal`](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.lm3#L296) — Convert a disposal method to a string.
+- [`image\nsgif_strerror`](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.lm3#L308) — Convert an error code to a string.
 
 <a id="example-capi_f3edcc8f2606fd75"></a>
 #### Example: `image\gd_is_bgcolor`
@@ -125,16 +139,27 @@ The example check expects: `0`.
 <a id="family-animation-write"></a>
 ### Creating an animation
 
-- `image\jo_gif_end`
-- `image\jo_gif_frame`
-- `image\jo_gif_start`
-- `image\msf_gif_begin`
-- `image\msf_gif_begin_to_file`
-- `image\msf_gif_end`
-- `image\msf_gif_end_to_file`
-- `image\msf_gif_frame`
-- `image\msf_gif_frame_to_file`
-- `image\msf_gif_free`
+**Arguments**
+
+| Parameters | Meaning and use |
+| --- | --- |
+| `gif`, `handle` | Active animation, decoder or container state. |
+| `width`, `height` | Width and height in pixels. A conversion specifies its input and output dimensions separately. |
+| `rgba`, `pixelData`, `pitchInBytes` | Container input/output data or frame pixels; pitchInBytes specifies byte row stride. |
+| `centiSecondsPerFrame`, `delayCsec`, `repeat` | Frame duration in hundredths of a second, animation repetition and disposal of the preceding frame. |
+| `quality`, `localPalette`, `palSize` | Palette, pixel format, quality/container options and ownership of copied data. |
+| `filePointer`, `filename`, `func`, `result` | Output sink or storage for the result, changed region and error code. |
+
+- [`image\jo_gif_end`](../../docs/core_catalog/bindings/media_jo_gif.lm3#L36)
+- [`image\jo_gif_frame`](../../docs/core_catalog/bindings/media_jo_gif.lm3#L48)
+- [`image\jo_gif_start`](../../docs/core_catalog/bindings/media_jo_gif.lm3#L63)
+- [`image\msf_gif_begin`](../../docs/core_catalog/bindings/graphics_msf_gif.lm3#L72)
+- [`image\msf_gif_begin_to_file`](../../docs/core_catalog/bindings/graphics_msf_gif.lm3#L86)
+- [`image\msf_gif_end`](../../docs/core_catalog/bindings/graphics_msf_gif.lm3#L102)
+- [`image\msf_gif_end_to_file`](../../docs/core_catalog/bindings/graphics_msf_gif.lm3#L114)
+- [`image\msf_gif_frame`](../../docs/core_catalog/bindings/graphics_msf_gif.lm3#L126)
+- [`image\msf_gif_frame_to_file`](../../docs/core_catalog/bindings/graphics_msf_gif.lm3#L142)
+- [`image\msf_gif_free`](../../docs/core_catalog/bindings/graphics_msf_gif.lm3#L158)
 
 <a id="example-capi_004a3b6330597532"></a>
 #### Example: `image\jo_gif_start`
@@ -211,37 +236,63 @@ The example check expects: `1`.
 <a id="family-animation-data"></a>
 ### Animation data storage
 
-- `image\WebPDataClear`
-- `image\WebPDataCopy`
-- `image\WebPDataInit`
+**Arguments**
+
+| Parameters | Meaning and use |
+| --- | --- |
+| `webp_data`, `src`, `dst` | WebP byte-array description; copying reads src and gives dst its own copy. Clear releases the selected description’s data. |
+
+- [`image\WebPDataClear`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1793)
+- [`image\WebPDataCopy`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1805)
+- [`image\WebPDataInit`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1818)
 
 <a id="family-animation-container"></a>
 ### WebP container frames and chunks
 
-- `image\WebPGetMuxVersion`
-- `image\WebPMuxAssemble`
-- `image\WebPMuxCreate`
-- `image\WebPMuxCreateInternal`
-- `image\WebPMuxDelete`
-- `image\WebPMuxDeleteChunk`
-- `image\WebPMuxDeleteFrame`
-- `image\WebPMuxGetAnimationParams`
-- `image\WebPMuxGetCanvasSize`
-- `image\WebPMuxGetChunk`
-- `image\WebPMuxGetFeatures`
-- `image\WebPMuxGetFrame`
-- `image\WebPMuxNew`
-- `image\WebPMuxNumChunks`
-- `image\WebPMuxPushFrame`
-- `image\WebPMuxSetAnimationParams`
-- `image\WebPMuxSetCanvasSize`
-- `image\WebPMuxSetChunk`
-- `image\WebPMuxSetImage`
-- `image\WebPNewInternal`
+**Arguments**
+
+| Parameters | Meaning and use |
+| --- | --- |
+| `arg1`, `arg2`, `arg3` | WebPMuxCreateInternal takes an input bitstream, copy-data flag and ABI version. WebPNewInternal has only arg1, the ABI version. |
+| `mux` | Active animation, decoder or container state. |
+| `width`, `height` | Width and height in pixels. A conversion specifies its input and output dimensions separately. |
+| `bitstream`, `chunk_data`, `assembled_data` | Container input/output data or frame pixels; pitchInBytes specifies byte row stride. |
+| `frame`, `nth`, `fourcc`, `id`, `num_elements` | Frame/chunk index, chunk identifier and storage for its description or count. |
+| `params`, `flags`, `copy_data` | Palette, pixel format, quality/container options and ownership of copied data. |
+
+- [`image\WebPGetMuxVersion`](../../docs/core_catalog/bindings/media_libwebp.lm3#L1325)
+- [`image\WebPMuxAssemble`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2751)
+- [`image\WebPMuxCreate`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2764)
+- [`image\WebPMuxCreateInternal`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2777)
+- [`image\WebPMuxDelete`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2791)
+- [`image\WebPMuxDeleteChunk`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2803)
+- [`image\WebPMuxDeleteFrame`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2816)
+- [`image\WebPMuxGetAnimationParams`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2829)
+- [`image\WebPMuxGetCanvasSize`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2842)
+- [`image\WebPMuxGetChunk`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2856)
+- [`image\WebPMuxGetFeatures`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2870)
+- [`image\WebPMuxGetFrame`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2883)
+- [`image\WebPMuxNew`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2897)
+- [`image\WebPMuxNumChunks`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2908)
+- [`image\WebPMuxPushFrame`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2922)
+- [`image\WebPMuxSetAnimationParams`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2936)
+- [`image\WebPMuxSetCanvasSize`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2949)
+- [`image\WebPMuxSetChunk`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2963)
+- [`image\WebPMuxSetImage`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2978)
+- [`image\WebPNewInternal`](../../docs/core_catalog/bindings/media_libwebp.lm3#L2992)
 
 <a id="family-animation-frame"></a>
-### Frame output
+### Drawing a rectangular outline
 
-- `image\olivec_frame`
+**Arguments**
+
+| Parameters | Meaning and use |
+| --- | --- |
+| `oc` | Destination canvas. |
+| `x`, `y`, `w`, `h` | Outline top-left position, width and height in pixels. |
+| `color` | Packed outline color. |
+| `thiccness` | Outline thickness in pixels. |
+
+- [`image\olivec_frame`](../../docs/core_catalog/bindings/graphics_olive.lm3#L312)
 
 [All operator groups](../operators.en.md) · [Images](image.en.md)

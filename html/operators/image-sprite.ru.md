@@ -4,6 +4,8 @@
 
 [Все группы операторов](../operators.ru.md)
 
+Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
+
 Группа: `image\sprite`.
 
 | Библиотека | Справка | Адаптеры | Что делает |
@@ -21,28 +23,45 @@
 
 Атлас объединяет несколько изображений в одну текстуру. Готовый атлас можно зарегистрировать заранее; координаты каждого фрагмента затем используются при построении пакетов спрайтов.
 
-- `image\sprite\spritebatch_register_premade_atlas`
+**Аргументы**
+
+| Параметры | Назначение и использование |
+| --- | --- |
+| `sb` | Состояние построителя пакетов спрайтов. |
+| `texture_id`, `w`, `h` | Идентификатор готовой текстуры атласа и её размеры. |
+| `sprites`, `sprite_count` | Массив описаний спрайтов в атласе и число описаний. |
+
+- [`image\sprite\spritebatch_register_premade_atlas`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L232)
 
 <a id="purpose-sprites"></a>
 ## Спрайты и анимация
 
 Спрайты добавляются в очередь, после чего flush передаёт собранные пакеты на рисование. Данные Aseprite содержат кадры и слои исходной анимации; их время жизни связано с загруженным документом.
 
-- `image\sprite\cute_aseprite_free`
-- `image\sprite\cute_aseprite_load_from_file`
-- `image\sprite\cute_aseprite_load_from_memory`
-- `image\sprite\spritebatch_clear`
-- `image\sprite\spritebatch_defrag`
-- `image\sprite\spritebatch_fetch`
-- `image\sprite\spritebatch_flush`
-- `image\sprite\spritebatch_init`
-- `image\sprite\spritebatch_invalidate`
-- `image\sprite\spritebatch_prefetch`
-- `image\sprite\spritebatch_push`
-- `image\sprite\spritebatch_reset_function_ptrs`
-- `image\sprite\spritebatch_set_default_config`
-- `image\sprite\spritebatch_term`
-- `image\sprite\spritebatch_tick`
+**Аргументы**
+
+| Параметры | Назначение и использование |
+| --- | --- |
+| `sb`, `config` | Построитель пакетов и его настройки. |
+| `sprite`, `image_id`, `w`, `h` | Добавляемый спрайт, идентификатор его изображения и размеры. |
+| `generate_texture_callback`, `delete_texture_callback`, `get_pixels_callback`, `batch_callback`, `sprites_sorter_callback`, `udata` | Обработчики создания/удаления текстур, получения пикселей, вывода пакета и сортировки; udata передаётся им как данные приложения. |
+| `aseprite`, `memory`, `size`, `path`, `mem_ctx` | Документ Aseprite, его источник в памяти/файле и контекст выделения памяти. |
+
+- [`image\sprite\cute_aseprite_free`](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.lm3#L36)
+- [`image\sprite\cute_aseprite_load_from_file`](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.lm3#L48)
+- [`image\sprite\cute_aseprite_load_from_memory`](../../docs/core_catalog/bindings/bundles_extra_cute_aseprite.lm3#L61)
+- [`image\sprite\spritebatch_clear`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L126)
+- [`image\sprite\spritebatch_defrag`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L138)
+- [`image\sprite\spritebatch_fetch`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L150)
+- [`image\sprite\spritebatch_flush`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L165)
+- [`image\sprite\spritebatch_init`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L177)
+- [`image\sprite\spritebatch_invalidate`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L191)
+- [`image\sprite\spritebatch_prefetch`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L204)
+- [`image\sprite\spritebatch_push`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L219)
+- [`image\sprite\spritebatch_reset_function_ptrs`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L249)
+- [`image\sprite\spritebatch_set_default_config`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L266)
+- [`image\sprite\spritebatch_term`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L278)
+- [`image\sprite\spritebatch_tick`](../../docs/core_catalog/bindings/bundles_extra_cute_spritebatch.lm3#L290)
 
 <a id="example-capi_b2567857a78fadec"></a>
 ### Пример: `image\sprite\cute_aseprite_load_from_file`

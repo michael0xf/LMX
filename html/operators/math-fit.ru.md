@@ -4,6 +4,8 @@
 
 [Все группы операторов](../operators.ru.md)
 
+Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
+
 Группа: `math\fit`.
 
 Для подбора параметров задайте начальное приближение и метод вычисления невязок. `lmdif` и `lmder` решают задачу нелинейных наименьших квадратов; `hybrd` и `hybrj` ищут корень системы. Варианты с Якобианом получают его от приложения.
@@ -21,17 +23,27 @@
 <a id="purpose-fit"></a>
 ## Подбор параметров и корни систем
 
-- `math\fit\lmstr1`
-- `math\fit\lmstr`
-- `math\fit\hybrj1`
-- `math\fit\hybrj`
-- `math\fit\hybrd1`
-- `math\fit\hybrd`
-- `math\fit\lmder`
-- `math\fit\lmder1`
-- `math\fit\lmdif`
-- `math\fit\lmdif1`
-- `math\fit\mpfit`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `n`, `m`, `x` | Число искомых параметров, число функций/остатков и массив параметров: на входе начальная оценка, на выходе найденное решение. |
+| `fvec`, `fjac`, `ldfjac` | Значения функций/остатков и Jacobian; `ldfjac` задаёт ведущую размерность хранилища Jacobian. |
+| `p` | Данные, передаваемые callback функции и Jacobian. |
+| `tol`, `xtol`, `ftol`, `gtol`, `maxfev` | Допуски остановки и лимит вычислений функции. |
+| `diag`, `mode`, `factor` | Масштабы параметров, способ выбора масштабов и размер начальной области шага. |
+| `wa`, `wa1`, `wa2`, `wa3`, `wa4`, `lwa`, `ipvt`, `qtf` | Рабочие массивы, их доступная длина и результаты факторизации; вместимость определяется выбранным solver и n/m. |
+| `nfev`, `njev`, `nprint` | Выходные счётчики функций/Jacobian и период диагностического callback. |
+
+- [`math\fit\lmstr1`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L650)
+- [`math\fit\lmstr`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L615)
+- [`math\fit\hybrj1`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L457)
+- [`math\fit\hybrj`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L424)
+- [`math\fit\hybrd1`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L405)
+- [`math\fit\hybrd`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L370)
+- [`math\fit\lmder`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L478)
+- [`math\fit\lmder1`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L513)
+- [`math\fit\lmdif`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L536)
+- [`math\fit\lmdif1`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L571)
+- [`math\fit\mpfit`](../../docs/core_catalog/bindings/base_cmpfit.lm3#L18)
 
 <a id="example-capi_093ab4309a828439"></a>
 ### Пример: `math\fit\mpfit`
@@ -77,21 +89,29 @@ Examples:
 
 Размер рабочей памяти зависит от числа параметров и невязок. Допуски задают условие остановки, а результат включает код завершения, по которому оценивают исход подбора.
 
-- `math\fit\chkder`
-- `math\fit\covar`
-- `math\fit\covar1`
-- `math\fit\dogleg`
-- `math\fit\dpmpar`
-- `math\fit\enorm`
-- `math\fit\fdjac1`
-- `math\fit\fdjac2`
-- `math\fit\lmpar`
-- `math\fit\qform`
-- `math\fit\qrfac`
-- `math\fit\qrsolv`
-- `math\fit\r1mpyq`
-- `math\fit\r1updt`
-- `math\fit\rwupdt`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `m`, `n`, `x`, `fvec` | Размеры задачи, точка вычисления и значения функций. |
+| `fjac`, `ldfjac`, `r`, `ldr` | Матрица Jacobian/треугольный множитель и ведущая размерность каждого хранилища. |
+| `diag`, `delta`, `par` | Масштабирование, радиус допустимого шага и параметр Levenberg–Marquardt. |
+| `wa`, `wa1`, `wa2`, `sdiag`, `qtb`, `ipvt` | Рабочие буферы, диагональ/преобразованный правый вектор и перестановка столбцов. |
+| `tol`, `epsfcn`, `p` | Допуск, оценка относительной ошибки функции и данные callback. |
+
+- [`math\fit\chkder`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L236)
+- [`math\fit\covar`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L257)
+- [`math\fit\covar1`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L274)
+- [`math\fit\dogleg`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L293)
+- [`math\fit\dpmpar`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L226)
+- [`math\fit\enorm`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L313)
+- [`math\fit\fdjac1`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L326)
+- [`math\fit\fdjac2`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L349)
+- [`math\fit\lmpar`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L592)
+- [`math\fit\qform`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L673)
+- [`math\fit\qrfac`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L689)
+- [`math\fit\qrsolv`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L710)
+- [`math\fit\r1mpyq`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L730)
+- [`math\fit\r1updt`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L747)
+- [`math\fit\rwupdt`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L766)
 
 <a id="example-capi_a3b86c2a6774e584"></a>
 ### Пример: `math\fit\enorm`

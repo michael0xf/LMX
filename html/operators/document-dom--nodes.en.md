@@ -4,6 +4,8 @@ Nodes and elements — the LibDOM library.
 
 [All operator groups](../operators.en.md) · [DOM document trees](document-dom.en.md)
 
+Tables use native parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
+
 Group: `document\dom`.
 
 | Library | Help | Adapters | What it does |
@@ -17,167 +19,192 @@ A node links parents, children and siblings. Insertion and removal change the tr
 
 ### Node relationships and operations
 
-- `document\dom\dom_node_append_child`
-- `document\dom\dom_node_clone_node`
-- `document\dom\dom_node_get_attributes`
-- `document\dom\dom_node_get_base`
-- `document\dom\dom_node_get_child_nodes`
-- `document\dom\dom_node_get_feature`
-- `document\dom\dom_node_get_first_child`
-- `document\dom\dom_node_get_last_child`
-- `document\dom\dom_node_get_local_name`
-- `document\dom\dom_node_get_namespace`
-- `document\dom\dom_node_get_next_sibling`
-- `document\dom\dom_node_get_node_name`
-- `document\dom\dom_node_get_node_type`
-- `document\dom\dom_node_get_node_value`
-- `document\dom\dom_node_get_parent_node`
-- `document\dom\dom_node_get_prefix`
-- `document\dom\dom_node_get_previous_sibling`
-- `document\dom\dom_node_get_text_content`
-- `document\dom\dom_node_get_user_data`
-- `document\dom\dom_node_has_attributes`
-- `document\dom\dom_node_has_child_nodes`
-- `document\dom\dom_node_insert_before`
-- `document\dom\dom_node_is_default_namespace`
-- `document\dom\dom_node_is_equal`
-- `document\dom\dom_node_is_same`
-- `document\dom\dom_node_is_supported`
-- `document\dom\dom_node_lookup_namespace`
-- `document\dom\dom_node_lookup_prefix`
-- `document\dom\dom_node_normalize`
-- `document\dom\dom_node_ref`
-- `document\dom\dom_node_remove_child`
-- `document\dom\dom_node_replace_child`
-- `document\dom\dom_node_set_node_value`
-- `document\dom\dom_node_set_prefix`
-- `document\dom\dom_node_set_text_content`
-- `document\dom\dom_node_set_user_data`
-- `document\dom\dom_node_try_destroy`
-- `document\dom\dom_node_unref`
-- `document\dom\dom_nodelist_get_length`
-- `document\dom\dom_nodelist_ref`
-- `document\dom\dom_nodelist_unref`
+| Arguments | Meaning and use |
+| --- | --- |
+| `node` | The DOM document, node or specialized element whose content/property is processed. Its type determines the available operations. |
+| `result`, `namespace`, `prefix`, `value`, `data`, `content` | A name, namespace, text or property value. Get methods write the retrieved property through a result parameter; set methods receive its new value. |
+| `list`, `length` | A collection, item index/name and length-result storage. Classes with n_classes is an array of the element’s class names. |
+| `node`, `new_child`, `old_child`, `other`, `ref_child`, `deep` | Nodes for insertion, replacement and comparison. Ref_child selects the position before an existing child; deep includes descendants in a copy. |
+
+- [`document\dom\dom_node_append_child`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16354)
+- [`document\dom\dom_node_clone_node`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16368)
+- [`document\dom\dom_node_get_attributes`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16396)
+- [`document\dom\dom_node_get_base`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16409)
+- [`document\dom\dom_node_get_child_nodes`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16422)
+- [`document\dom\dom_node_get_feature`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16435)
+- [`document\dom\dom_node_get_first_child`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16450)
+- [`document\dom\dom_node_get_last_child`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16463)
+- [`document\dom\dom_node_get_local_name`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16476)
+- [`document\dom\dom_node_get_namespace`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16489)
+- [`document\dom\dom_node_get_next_sibling`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16502)
+- [`document\dom\dom_node_get_node_name`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16515)
+- [`document\dom\dom_node_get_node_type`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16528)
+- [`document\dom\dom_node_get_node_value`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16541)
+- [`document\dom\dom_node_get_parent_node`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16567)
+- [`document\dom\dom_node_get_prefix`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16580)
+- [`document\dom\dom_node_get_previous_sibling`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16593)
+- [`document\dom\dom_node_get_text_content`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16606)
+- [`document\dom\dom_node_get_user_data`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16619)
+- [`document\dom\dom_node_has_attributes`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16633)
+- [`document\dom\dom_node_has_child_nodes`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16646)
+- [`document\dom\dom_node_insert_before`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16659)
+- [`document\dom\dom_node_is_default_namespace`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16674)
+- [`document\dom\dom_node_is_equal`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16688)
+- [`document\dom\dom_node_is_same`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16702)
+- [`document\dom\dom_node_is_supported`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16716)
+- [`document\dom\dom_node_lookup_namespace`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16731)
+- [`document\dom\dom_node_lookup_prefix`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16745)
+- [`document\dom\dom_node_normalize`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16759)
+- [`document\dom\dom_node_ref`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16771)
+- [`document\dom\dom_node_remove_child`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16783)
+- [`document\dom\dom_node_replace_child`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16797)
+- [`document\dom\dom_node_set_node_value`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16812)
+- [`document\dom\dom_node_set_prefix`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16825)
+- [`document\dom\dom_node_set_text_content`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16838)
+- [`document\dom\dom_node_set_user_data`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16851)
+- [`document\dom\dom_node_try_destroy`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16867)
+- [`document\dom\dom_node_unref`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16879)
+- [`document\dom\dom_nodelist_get_length`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16891)
+- [`document\dom\dom_nodelist_ref`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16904)
+- [`document\dom\dom_nodelist_unref`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16916)
 
 ### Elements, attributes and namespaces
 
-- `document\dom\dom_attr_get_owner_element`
-- `document\dom\dom_element_get_attribute`
-- `document\dom\dom_element_get_attribute_node`
-- `document\dom\dom_element_get_attribute_node_ns`
-- `document\dom\dom_element_get_attribute_ns`
-- `document\dom\dom_element_get_classes`
-- `document\dom\dom_element_get_elements_by_tag_name`
-- `document\dom\dom_element_get_elements_by_tag_name_ns`
-- `document\dom\dom_element_get_schema_type_info`
-- `document\dom\dom_element_get_tag_name`
-- `document\dom\dom_element_has_attribute`
-- `document\dom\dom_element_has_attribute_ns`
-- `document\dom\dom_element_has_class`
-- `document\dom\dom_element_named_ancestor_node`
-- `document\dom\dom_element_named_parent_node`
-- `document\dom\dom_element_parent_node`
-- `document\dom\dom_element_remove_attribute`
-- `document\dom\dom_element_remove_attribute_node`
-- `document\dom\dom_element_remove_attribute_ns`
-- `document\dom\dom_element_set_attribute`
-- `document\dom\dom_element_set_attribute_node`
-- `document\dom\dom_element_set_attribute_node_ns`
-- `document\dom\dom_element_set_attribute_ns`
-- `document\dom\dom_element_set_id_attribute`
-- `document\dom\dom_element_set_id_attribute_node`
-- `document\dom\dom_element_set_id_attribute_ns`
-- `document\dom\dom_namednodemap_get_length`
-- `document\dom\dom_namednodemap_ref`
-- `document\dom\dom_namednodemap_unref`
+| Arguments | Meaning and use |
+| --- | --- |
+| `element`, `attr` | The DOM document, node or specialized element whose content/property is processed. Its type determines the available operations. |
+| `result`, `name`, `namespace`, `localname`, `value`, `qname` | A name, namespace, text or property value. Get methods write the retrieved property through a result parameter; set methods receive its new value. |
+| `name`, `map`, `length`, `classes`, `n_classes` | A collection, item index/name and length-result storage. Classes with n_classes is an array of the element’s class names. |
+
+- [`document\dom\dom_attr_get_owner_element`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L7185)
+- [`document\dom\dom_element_get_attribute`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L7977)
+- [`document\dom\dom_element_get_attribute_node`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L7991)
+- [`document\dom\dom_element_get_attribute_node_ns`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L8005)
+- [`document\dom\dom_element_get_attribute_ns`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L8020)
+- [`document\dom\dom_element_get_classes`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L8035)
+- [`document\dom\dom_element_get_elements_by_tag_name`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L8049)
+- [`document\dom\dom_element_get_elements_by_tag_name_ns`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L8063)
+- [`document\dom\dom_element_get_schema_type_info`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L8078)
+- [`document\dom\dom_element_get_tag_name`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L8091)
+- [`document\dom\dom_element_has_attribute`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L8104)
+- [`document\dom\dom_element_has_attribute_ns`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L8118)
+- [`document\dom\dom_element_has_class`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L8133)
+- [`document\dom\dom_element_named_ancestor_node`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L8147)
+- [`document\dom\dom_element_named_parent_node`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L8161)
+- [`document\dom\dom_element_parent_node`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L8175)
+- [`document\dom\dom_element_remove_attribute`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L8188)
+- [`document\dom\dom_element_remove_attribute_node`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L8201)
+- [`document\dom\dom_element_remove_attribute_ns`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L8215)
+- [`document\dom\dom_element_set_attribute`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L8229)
+- [`document\dom\dom_element_set_attribute_node`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L8243)
+- [`document\dom\dom_element_set_attribute_node_ns`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L8257)
+- [`document\dom\dom_element_set_attribute_ns`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L8271)
+- [`document\dom\dom_element_set_id_attribute`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L8286)
+- [`document\dom\dom_element_set_id_attribute_node`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L8300)
+- [`document\dom\dom_element_set_id_attribute_ns`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L8314)
+- [`document\dom\dom_namednodemap_get_length`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16306)
+- [`document\dom\dom_namednodemap_ref`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16319)
+- [`document\dom\dom_namednodemap_unref`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16331)
 
 ### Text, comments and character data
 
-- `document\dom\dom_characterdata_append_data`
-- `document\dom\dom_characterdata_delete_data`
-- `document\dom\dom_characterdata_get_data`
-- `document\dom\dom_characterdata_get_length`
-- `document\dom\dom_characterdata_insert_data`
-- `document\dom\dom_characterdata_replace_data`
-- `document\dom\dom_characterdata_set_data`
-- `document\dom\dom_characterdata_substring_data`
-- `document\dom\dom_text_get_is_element_content_whitespace`
-- `document\dom\dom_text_get_whole_text`
-- `document\dom\dom_text_replace_whole_text`
-- `document\dom\dom_text_split_text`
+| Arguments | Meaning and use |
+| --- | --- |
+| `cdata` | The DOM document, node or specialized element whose content/property is processed. Its type determines the available operations. |
+| `data`, `result`, `text`, `content` | A name, namespace, text or property value. Get methods write the retrieved property through a result parameter; set methods receive its new value. |
+| `offset`, `count`, `length` | A position and character count in character data. Insert/delete/replace selects a text range; length receives the current length. |
+
+- [`document\dom\dom_characterdata_append_data`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L7339)
+- [`document\dom\dom_characterdata_delete_data`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L7352)
+- [`document\dom\dom_characterdata_get_data`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L7366)
+- [`document\dom\dom_characterdata_get_length`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L7379)
+- [`document\dom\dom_characterdata_insert_data`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L7392)
+- [`document\dom\dom_characterdata_replace_data`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L7406)
+- [`document\dom\dom_characterdata_set_data`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L7421)
+- [`document\dom\dom_characterdata_substring_data`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L7434)
+- [`document\dom\dom_text_get_is_element_content_whitespace`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L17233)
+- [`document\dom\dom_text_get_whole_text`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L17246)
+- [`document\dom\dom_text_replace_whole_text`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L17259)
+- [`document\dom\dom_text_split_text`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L17273)
 
 ### Specialized HTML elements
 
-- `document\dom\dom_html_base_font_element_get_color`
-- `document\dom\dom_html_base_font_element_get_face`
-- `document\dom\dom_html_base_font_element_get_size`
-- `document\dom\dom_html_base_font_element_set_color`
-- `document\dom\dom_html_base_font_element_set_face`
-- `document\dom\dom_html_base_font_element_set_size`
-- `document\dom\dom_html_br_element_get_clear`
-- `document\dom\dom_html_br_element_set_clear`
-- `document\dom\dom_html_canvas_element_get_height`
-- `document\dom\dom_html_canvas_element_get_width`
-- `document\dom\dom_html_canvas_element_set_height`
-- `document\dom\dom_html_canvas_element_set_width`
-- `document\dom\dom_html_directory_element_get_compact`
-- `document\dom\dom_html_directory_element_set_compact`
-- `document\dom\dom_html_div_element_get_align`
-- `document\dom\dom_html_div_element_set_align`
-- `document\dom\dom_html_dlist_element_get_compact`
-- `document\dom\dom_html_dlist_element_set_compact`
-- `document\dom\dom_html_font_element_get_color`
-- `document\dom\dom_html_font_element_get_face`
-- `document\dom\dom_html_font_element_get_size`
-- `document\dom\dom_html_font_element_set_color`
-- `document\dom\dom_html_font_element_set_face`
-- `document\dom\dom_html_font_element_set_size`
-- `document\dom\dom_html_heading_element_get_align`
-- `document\dom\dom_html_heading_element_set_align`
-- `document\dom\dom_html_hr_element_get_align`
-- `document\dom\dom_html_hr_element_get_no_shade`
-- `document\dom\dom_html_hr_element_get_size`
-- `document\dom\dom_html_hr_element_get_width`
-- `document\dom\dom_html_hr_element_set_align`
-- `document\dom\dom_html_hr_element_set_no_shade`
-- `document\dom\dom_html_hr_element_set_size`
-- `document\dom\dom_html_hr_element_set_width`
-- `document\dom\dom_html_isindex_element_get_prompt`
-- `document\dom\dom_html_isindex_element_set_prompt`
-- `document\dom\dom_html_legend_element_get_access_key`
-- `document\dom\dom_html_legend_element_get_align`
-- `document\dom\dom_html_legend_element_set_access_key`
-- `document\dom\dom_html_legend_element_set_align`
-- `document\dom\dom_html_li_element_get_type`
-- `document\dom\dom_html_li_element_get_value`
-- `document\dom\dom_html_li_element_set_type`
-- `document\dom\dom_html_li_element_set_value`
-- `document\dom\dom_html_menu_element_get_compact`
-- `document\dom\dom_html_menu_element_set_compact`
-- `document\dom\dom_html_mod_element_get_cite`
-- `document\dom\dom_html_mod_element_get_date_time`
-- `document\dom\dom_html_mod_element_set_cite`
-- `document\dom\dom_html_mod_element_set_date_time`
-- `document\dom\dom_html_olist_element_get_compact`
-- `document\dom\dom_html_olist_element_get_start`
-- `document\dom\dom_html_olist_element_get_type`
-- `document\dom\dom_html_olist_element_set_compact`
-- `document\dom\dom_html_olist_element_set_start`
-- `document\dom\dom_html_olist_element_set_type`
-- `document\dom\dom_html_opt_group_element_get_disabled`
-- `document\dom\dom_html_opt_group_element_get_label`
-- `document\dom\dom_html_opt_group_element_set_disabled`
-- `document\dom\dom_html_opt_group_element_set_label`
-- `document\dom\dom_html_paragraph_element_get_align`
-- `document\dom\dom_html_paragraph_element_set_align`
-- `document\dom\dom_html_pre_element_get_width`
-- `document\dom\dom_html_pre_element_set_width`
-- `document\dom\dom_html_quote_element_get_cite`
-- `document\dom\dom_html_quote_element_set_cite`
-- `document\dom\dom_html_u_list_element_get_compact`
-- `document\dom\dom_html_u_list_element_get_type`
-- `document\dom\dom_html_u_list_element_set_compact`
-- `document\dom\dom_html_u_list_element_set_type`
-- `document\dom\libdom_treewalk`
+| Arguments | Meaning and use |
+| --- | --- |
+| `ele`, `element`, `object` | The DOM document, node or specialized element whose content/property is processed. Its type determines the available operations. |
+| `value` | A name, namespace, text or property value. Get methods write the retrieved property through a result parameter; set methods receive its new value. |
+| `align`, `compact`, `size`, `width`, `type`, `color`, `face`, `height` | Properties of the specific HTML element; get reads and set changes them. During traversal, root/mask selects the root and node set, and cb/pw supplies a handler and state. |
+
+- [`document\dom\dom_html_base_font_element_get_color`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L9325)
+- [`document\dom\dom_html_base_font_element_get_face`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L9338)
+- [`document\dom\dom_html_base_font_element_get_size`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L9351)
+- [`document\dom\dom_html_base_font_element_set_color`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L9364)
+- [`document\dom\dom_html_base_font_element_set_face`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L9377)
+- [`document\dom\dom_html_base_font_element_set_size`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L9390)
+- [`document\dom\dom_html_br_element_get_clear`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L9559)
+- [`document\dom\dom_html_br_element_set_clear`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L9572)
+- [`document\dom\dom_html_canvas_element_get_height`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L9741)
+- [`document\dom\dom_html_canvas_element_get_width`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L9754)
+- [`document\dom\dom_html_canvas_element_set_height`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L9767)
+- [`document\dom\dom_html_canvas_element_set_width`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L9780)
+- [`document\dom\dom_html_directory_element_get_compact`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L9858)
+- [`document\dom\dom_html_directory_element_set_compact`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L9871)
+- [`document\dom\dom_html_div_element_get_align`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L9884)
+- [`document\dom\dom_html_div_element_set_align`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L9897)
+- [`document\dom\dom_html_dlist_element_get_compact`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L9910)
+- [`document\dom\dom_html_dlist_element_set_compact`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L9923)
+- [`document\dom\dom_html_font_element_get_color`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L10338)
+- [`document\dom\dom_html_font_element_get_face`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L10351)
+- [`document\dom\dom_html_font_element_get_size`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L10364)
+- [`document\dom\dom_html_font_element_set_color`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L10377)
+- [`document\dom\dom_html_font_element_set_face`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L10390)
+- [`document\dom\dom_html_font_element_set_size`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L10403)
+- [`document\dom\dom_html_heading_element_get_align`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L10895)
+- [`document\dom\dom_html_heading_element_set_align`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L10908)
+- [`document\dom\dom_html_hr_element_get_align`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L10921)
+- [`document\dom\dom_html_hr_element_get_no_shade`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L10934)
+- [`document\dom\dom_html_hr_element_get_size`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L10947)
+- [`document\dom\dom_html_hr_element_get_width`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L10960)
+- [`document\dom\dom_html_hr_element_set_align`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L10973)
+- [`document\dom\dom_html_hr_element_set_no_shade`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L10986)
+- [`document\dom\dom_html_hr_element_set_size`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L10999)
+- [`document\dom\dom_html_hr_element_set_width`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L11012)
+- [`document\dom\dom_html_isindex_element_get_prompt`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L12139)
+- [`document\dom\dom_html_isindex_element_set_prompt`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L12152)
+- [`document\dom\dom_html_legend_element_get_access_key`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L12230)
+- [`document\dom\dom_html_legend_element_get_align`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L12243)
+- [`document\dom\dom_html_legend_element_set_access_key`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L12269)
+- [`document\dom\dom_html_legend_element_set_align`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L12282)
+- [`document\dom\dom_html_li_element_get_type`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L12295)
+- [`document\dom\dom_html_li_element_get_value`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L12308)
+- [`document\dom\dom_html_li_element_set_type`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L12321)
+- [`document\dom\dom_html_li_element_set_value`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L12334)
+- [`document\dom\dom_html_menu_element_get_compact`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L12620)
+- [`document\dom\dom_html_menu_element_set_compact`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L12633)
+- [`document\dom\dom_html_mod_element_get_cite`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L12750)
+- [`document\dom\dom_html_mod_element_get_date_time`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L12763)
+- [`document\dom\dom_html_mod_element_set_cite`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L12776)
+- [`document\dom\dom_html_mod_element_set_date_time`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L12789)
+- [`document\dom\dom_html_olist_element_get_compact`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L13270)
+- [`document\dom\dom_html_olist_element_get_start`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L13283)
+- [`document\dom\dom_html_olist_element_get_type`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L13296)
+- [`document\dom\dom_html_olist_element_set_compact`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L13309)
+- [`document\dom\dom_html_olist_element_set_start`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L13322)
+- [`document\dom\dom_html_olist_element_set_type`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L13335)
+- [`document\dom\dom_html_opt_group_element_get_disabled`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L13348)
+- [`document\dom\dom_html_opt_group_element_get_label`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L13374)
+- [`document\dom\dom_html_opt_group_element_set_disabled`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L13387)
+- [`document\dom\dom_html_opt_group_element_set_label`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L13400)
+- [`document\dom\dom_html_paragraph_element_get_align`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L13660)
+- [`document\dom\dom_html_paragraph_element_set_align`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L13673)
+- [`document\dom\dom_html_pre_element_get_width`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L13790)
+- [`document\dom\dom_html_pre_element_set_width`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L13803)
+- [`document\dom\dom_html_quote_element_get_cite`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L13816)
+- [`document\dom\dom_html_quote_element_set_cite`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L13829)
+- [`document\dom\dom_html_u_list_element_get_compact`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16086)
+- [`document\dom\dom_html_u_list_element_get_type`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16099)
+- [`document\dom\dom_html_u_list_element_set_compact`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16112)
+- [`document\dom\dom_html_u_list_element_set_type`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L16125)
+- [`document\dom\libdom_treewalk`](../../docs/core_catalog/bindings/netsurf_extra_libdom.lm3#L17458)
 
 [All operator groups](../operators.en.md) · [DOM document trees](document-dom.en.md)

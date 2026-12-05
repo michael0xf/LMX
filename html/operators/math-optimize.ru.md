@@ -4,6 +4,8 @@
 
 [Все группы операторов](../operators.ru.md)
 
+Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
+
 Группа: `math\optimize`.
 
 L-BFGS минимизирует функцию нескольких переменных, используя её значение и градиент. Задайте начальный вектор и параметры, передайте синхронный метод вычисления функции и градиента, затем прочитайте найденный вектор и код завершения.
@@ -15,11 +17,19 @@ L-BFGS минимизирует функцию нескольких переме
 <a id="purpose-operations"></a>
 ## Минимизация и поиск оптимума
 
-- `math\optimize\lbfgs` — Запустить оптимизацию L-BFGS.
-- `math\optimize\lbfgs_free` — Освободить массив переменных.
-- `math\optimize\lbfgs_malloc` — Выделить массив переменных.
-- `math\optimize\lbfgs_parameter_init` — Инициализировать параметры L-BFGS значениями по умолчанию.
-- `math\optimize\lbfgs_strerror` — Получить строковое описание кода результата `lbfgs()`.
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `n`, `x` | Размер и изменяемый вектор параметров: начальная точка на входе, найденный минимум на выходе. |
+| `proc_evaluate`, `instance` | Callback вычисляет значение функции и градиент из n элементов; `instance` передаёт ему данные задачи. |
+| `proc_progress` | Необязательный callback прогресса, вызываемый после итераций. |
+| `param`, `ptr_fx` | Параметры остановки/поиска шага и место для итогового значения функции. |
+| `err` | Код завершения для получения текстового описания. |
+
+- [`math\optimize\lbfgs`](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.lm3#L54) — Запустить оптимизацию L-BFGS.
+- [`math\optimize\lbfgs_free`](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.lm3#L72) — Освободить массив переменных.
+- [`math\optimize\lbfgs_malloc`](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.lm3#L84) — Выделить массив переменных.
+- [`math\optimize\lbfgs_parameter_init`](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.lm3#L96) — Инициализировать параметры L-BFGS значениями по умолчанию.
+- [`math\optimize\lbfgs_strerror`](../../docs/core_catalog/bindings/knowledge_extra_liblbfgs.lm3#L108) — Получить строковое описание кода результата `lbfgs()`.
 
 <a id="example-capi_3269b6dba5e31cab"></a>
 ### Пример: `math\optimize\lbfgs`

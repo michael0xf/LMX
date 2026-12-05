@@ -4,6 +4,8 @@ Curve fitting — the CMinpack and CMPFIT libraries.
 
 [All operator groups](../operators.en.md)
 
+Tables use native parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
+
 Group: `math\fit`.
 
 Provide an initial estimate and a residual method for parameter fitting. `lmdif` and `lmder` solve nonlinear least-squares problems; `hybrd` and `hybrj` find a system's root. Jacobian variants receive that matrix from the application.
@@ -21,17 +23,27 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 <a id="purpose-fit"></a>
 ## Parameter fitting and system roots
 
-- `math\fit\lmstr1`
-- `math\fit\lmstr`
-- `math\fit\hybrj1`
-- `math\fit\hybrj`
-- `math\fit\hybrd1`
-- `math\fit\hybrd`
-- `math\fit\lmder`
-- `math\fit\lmder1`
-- `math\fit\lmdif`
-- `math\fit\lmdif1`
-- `math\fit\mpfit`
+| Arguments | Meaning and use |
+| --- | --- |
+| `n`, `m`, `x` | Parameter count, function/residual count and parameter array: initial estimate on input, solution on output. |
+| `fvec`, `fjac`, `ldfjac` | Function/residual values and Jacobian; `ldfjac` is the Jacobian storage’s leading dimension. |
+| `p` | User data passed to function/Jacobian callbacks. |
+| `tol`, `xtol`, `ftol`, `gtol`, `maxfev` | Stopping tolerances and function-evaluation limit. |
+| `diag`, `mode`, `factor` | Parameter scales, scale-selection mode and initial step-region size. |
+| `wa`, `wa1`, `wa2`, `wa3`, `wa4`, `lwa`, `ipvt`, `qtf` | Work arrays, their available length and factorization results; capacity depends on the solver and n/m. |
+| `nfev`, `njev`, `nprint` | Output function/Jacobian counters and diagnostic-callback interval. |
+
+- [`math\fit\lmstr1`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L650)
+- [`math\fit\lmstr`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L615)
+- [`math\fit\hybrj1`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L457)
+- [`math\fit\hybrj`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L424)
+- [`math\fit\hybrd1`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L405)
+- [`math\fit\hybrd`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L370)
+- [`math\fit\lmder`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L478)
+- [`math\fit\lmder1`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L513)
+- [`math\fit\lmdif`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L536)
+- [`math\fit\lmdif1`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L571)
+- [`math\fit\mpfit`](../../docs/core_catalog/bindings/base_cmpfit.lm3#L18)
 
 <a id="example-capi_093ab4309a828439"></a>
 ### Example: `math\fit\mpfit`
@@ -77,21 +89,29 @@ The example check expects: `-17`.
 
 Workspace size depends on the number of parameters and residuals. Tolerances define stopping conditions, and a completion code describes the fit's outcome.
 
-- `math\fit\chkder`
-- `math\fit\covar`
-- `math\fit\covar1`
-- `math\fit\dogleg`
-- `math\fit\dpmpar`
-- `math\fit\enorm`
-- `math\fit\fdjac1`
-- `math\fit\fdjac2`
-- `math\fit\lmpar`
-- `math\fit\qform`
-- `math\fit\qrfac`
-- `math\fit\qrsolv`
-- `math\fit\r1mpyq`
-- `math\fit\r1updt`
-- `math\fit\rwupdt`
+| Arguments | Meaning and use |
+| --- | --- |
+| `m`, `n`, `x`, `fvec` | Problem dimensions, evaluation point and function values. |
+| `fjac`, `ldfjac`, `r`, `ldr` | Jacobian/triangular factor and each storage’s leading dimension. |
+| `diag`, `delta`, `par` | Scaling, allowed step radius and Levenberg–Marquardt parameter. |
+| `wa`, `wa1`, `wa2`, `sdiag`, `qtb`, `ipvt` | Work buffers, diagonal/transformed right-hand vector and column permutation. |
+| `tol`, `epsfcn`, `p` | Tolerance, estimated relative function error and callback user data. |
+
+- [`math\fit\chkder`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L236)
+- [`math\fit\covar`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L257)
+- [`math\fit\covar1`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L274)
+- [`math\fit\dogleg`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L293)
+- [`math\fit\dpmpar`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L226)
+- [`math\fit\enorm`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L313)
+- [`math\fit\fdjac1`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L326)
+- [`math\fit\fdjac2`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L349)
+- [`math\fit\lmpar`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L592)
+- [`math\fit\qform`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L673)
+- [`math\fit\qrfac`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L689)
+- [`math\fit\qrsolv`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L710)
+- [`math\fit\r1mpyq`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L730)
+- [`math\fit\r1updt`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L747)
+- [`math\fit\rwupdt`](../../docs/core_catalog/bindings/numeric_extra_cminpack.lm3#L766)
 
 <a id="example-capi_a3b86c2a6774e584"></a>
 ### Example: `math\fit\enorm`

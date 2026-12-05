@@ -4,6 +4,8 @@ Orbits — the SGP4 library.
 
 [All operator groups](../operators.en.md)
 
+Tables use native parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
+
 Group: `orbit`.
 
 A pair of TLE lines specifies orbital elements and an epoch. After parsing and initialization, SGP4 calculates position and velocity at the requested time; calendar and sidereal-time functions prepare time arguments.
@@ -20,16 +22,23 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 <a id="purpose-propagation"></a>
 ## Orbital position calculation
 
-- `orbit\dpper`
-- `orbit\dscom`
-- `orbit\dsinit`
-- `orbit\dspace`
-- `orbit\getgravconst`
-- `orbit\gstime`
-- `orbit\initl`
-- `orbit\jday`
-- `orbit\sgp4`
-- `orbit\sgp4init`
+| Arguments | Meaning and use |
+| --- | --- |
+| `rec`, `satrec` | Prepared SGP4 state containing orbital elements and selected gravity constants; evaluation updates its work fields. |
+| `tsince`, `tc` | Time since the orbit epoch in minutes in propagation routines. |
+| `r`, `v` | Three-component output arrays: position in km and velocity in km/s. |
+| `epoch`, `opsmode` | Epoch and selected SGP4 operating mode at initialization. |
+
+- [`orbit\dpper`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L137)
+- [`orbit\dscom`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L183)
+- [`orbit\dsinit`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L202)
+- [`orbit\dspace`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L216)
+- [`orbit\getgravconst`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L259)
+- [`orbit\gstime`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L127)
+- [`orbit\initl`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L272)
+- [`orbit\jday`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L285)
+- [`orbit\sgp4`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L331)
+- [`orbit\sgp4init`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L346)
 
 <a id="example-capi_321d925afa0ec545"></a>
 ### Example: `orbit\gstime`
@@ -66,9 +75,16 @@ The example check expects: `4.894961212823059`.
 <a id="purpose-elements"></a>
 ## Orbital elements and time
 
-- `orbit\getRV`
-- `orbit\getRVForDate`
-- `orbit\parseEpoch`
-- `orbit\parseLines`
+| Arguments | Meaning and use |
+| --- | --- |
+| `tle`, `line1`, `line2` | Orbit structure and the two TLE lines used to populate it. |
+| `minutesAfterEpoch`, `millisSince1970` | Evaluation time: minutes since the TLE epoch or milliseconds since the Unix epoch. |
+| `r`, `v` | Three-component output arrays: km and km/s. |
+| `rec`, `str` | Orbit state and TLE epoch text for `parseEpoch`. |
+
+- [`orbit\getRV`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L229)
+- [`orbit\getRVForDate`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L244)
+- [`orbit\parseEpoch`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L304)
+- [`orbit\parseLines`](../../docs/core_catalog/bindings/orbits_sgp4.lm3#L317)
 
 [All operator groups](../operators.en.md)

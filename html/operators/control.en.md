@@ -4,6 +4,8 @@ Control systems — the PID library.
 
 [All operator groups](../operators.en.md)
 
+Tables use native parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
+
 Group: `control`.
 
 A PID controller retains state between measurements. Set its gains, sample period `T` and limits, call `PIDController_Init`, then pass the setpoint and measurement to `PIDController_Update` at each step.
@@ -17,8 +19,13 @@ A PID controller retains state between measurements. Set its gains, sample perio
 
 `Init` clears the accumulated integral, measurement history and output. `Update` computes `setpoint − measurement`, updates the state and returns the control output.
 
-- `control\PIDController_Init`
-- `control\PIDController_Update`
+| Arguments | Meaning and use |
+| --- | --- |
+| `pid` | PID state. Before updating, set `Kp`, `Ki`, `Kd`, sample period `T` in seconds and output/integrator limits. |
+| `setpoint`, `measurement` | Target and measured values; error is `setpoint − measurement`, and the result is the new control output. |
+
+- [`control\PIDController_Init`](../../docs/core_catalog/bindings/control_extra_pid.lm3#L27)
+- [`control\PIDController_Update`](../../docs/core_catalog/bindings/control_extra_pid.lm3#L39)
 
 <a id="example-capi_939f3e869425716a"></a>
 ### Example: `control\PIDController_Update`

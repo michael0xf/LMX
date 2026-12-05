@@ -4,6 +4,8 @@ Astronomical calculations — the ERFA library.
 
 [All operator groups](../operators.en.md)
 
+Tables use native parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
+
 Group: `astro`.
 
 Start by choosing a time scale and coordinate system. Compute observer or transformation parameters, then use them to obtain the object's position. Angle, vector and matrix operations provide the individual building blocks.
@@ -26,56 +28,69 @@ Start by choosing a time scale and coordinate system. Compute observer or transf
 
 Conversions explicitly identify the source and destination scales: UTC, TAI, TT, UT1 or TDB. In interfaces using a two-part Julian date, both parts together represent one date.
 
-- `astro\eraA2tf`
-- `astro\eraCal2jd`
-- `astro\eraD2dtf`
-- `astro\eraD2tf`
-- `astro\eraDat`
-- `astro\eraDtdb`
-- `astro\eraDtf2d`
-- `astro\eraEpb`
-- `astro\eraEpb2jd`
-- `astro\eraEpj`
-- `astro\eraEpj2jd`
-- `astro\eraJd2cal`
-- `astro\eraJdcalf`
-- `astro\eraTaitt`
-- `astro\eraTaiut1`
-- `astro\eraTaiutc`
-- `astro\eraTcbtdb`
-- `astro\eraTcgtt`
-- `astro\eraTdbtcb`
-- `astro\eraTdbtt`
-- `astro\eraTf2a`
-- `astro\eraTf2d`
-- `astro\eraTttai`
-- `astro\eraTttcg`
-- `astro\eraTttdb`
-- `astro\eraTtut1`
-- `astro\eraUt1tai`
-- `astro\eraUt1tt`
-- `astro\eraUt1utc`
-- `astro\eraUtctai`
-- `astro\eraUtcut1`
+| Arguments | Meaning and use |
+| --- | --- |
+| `iy`, `im`, `id`, `ihmsf`, `ndp` | Year, month, day; `ihmsf` holds hours, minutes, seconds and fraction. `ndp` sets decimal places for formatting. |
+| `dj1`, `dj2`, `djm0`, `djm` | Two parts of a Julian Date, or Modified Julian Date origin and offset; the parts are summed. |
+| `tai1`, `tai2`, `tt1`, `tt2`, `utc1`, `utc2`, `ut11`, `ut12`, `tdb1`, `tdb2` | Two-part dates in the scale indicated by the prefix; UTC uses a quasi-Julian Date accounting for leap seconds. |
+| `dut1`, `dta`, `dtr`, `dt`, `sec` | Time-scale offsets and calendar seconds are expressed in seconds. |
+
+- [`astro\eraA2tf`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2312)
+- [`astro\eraCal2jd`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3212)
+- [`astro\eraD2dtf`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3267)
+- [`astro\eraD2tf`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3286)
+- [`astro\eraDat`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3301)
+- [`astro\eraDtdb`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L1881)
+- [`astro\eraDtf2d`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3317)
+- [`astro\eraEpb`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L1950)
+- [`astro\eraEpb2jd`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3395)
+- [`astro\eraEpj`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L1959)
+- [`astro\eraEpj2jd`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3409)
+- [`astro\eraJd2cal`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3815)
+- [`astro\eraJdcalf`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3832)
+- [`astro\eraTaitt`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5112)
+- [`astro\eraTaiut1`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5127)
+- [`astro\eraTaiutc`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5143)
+- [`astro\eraTcbtdb`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5158)
+- [`astro\eraTcgtt`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5173)
+- [`astro\eraTdbtcb`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5188)
+- [`astro\eraTdbtt`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5203)
+- [`astro\eraTf2a`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5219)
+- [`astro\eraTf2d`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5235)
+- [`astro\eraTttai`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5391)
+- [`astro\eraTttcg`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5406)
+- [`astro\eraTttdb`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5421)
+- [`astro\eraTtut1`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5437)
+- [`astro\eraUt1tai`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5453)
+- [`astro\eraUt1tt`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5469)
+- [`astro\eraUt1utc`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5485)
+- [`astro\eraUtctai`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5501)
+- [`astro\eraUtcut1`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5516)
 
 <a id="purpose-angles"></a>
 ## Angles and atmospheric refraction
 
 Normalization places an angle in a specified range; conversion to hours, degrees, minutes and seconds changes its representation. The `eraAnp` example below returns an angle in `[0, 2π)`.
 
-- `astro\eraA2af`
-- `astro\eraAe2hd`
-- `astro\eraAf2a`
-- `astro\eraAnp`
-- `astro\eraAnpm`
-- `astro\eraFapa03`
-- `astro\eraHd2ae`
-- `astro\eraHd2pa`
-- `astro\eraPap`
-- `astro\eraPas`
-- `astro\eraRefco`
-- `astro\eraSepp`
-- `astro\eraSeps`
+| Arguments | Meaning and use |
+| --- | --- |
+| `a`, `angle`, `phi`, `ha`, `dec`, `az`, `el`, `al`, `ap`, `bl`, `bp` | Angles in radians: latitude, hour angle, declination, azimuth/elevation or two direction coordinates. |
+| `ideg`, `iamin`, `asec`, `s`, `sign`, `idmsf`, `ndp` | Degrees/arcminutes/arcseconds, sign and angle decomposition; `ndp` specifies fractional second digits. |
+| `phpa`, `tc`, `rh`, `wl`, `refa`, `refb` | For refraction: pressure in hPa, temperature in °C, humidity 0–1 and wavelength in µm; `refa`/`refb` receive coefficients. |
+
+- [`astro\eraA2af`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2297)
+- [`astro\eraAe2hd`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2343)
+- [`astro\eraAf2a`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2359)
+- [`astro\eraAnp`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L1865)
+- [`astro\eraAnpm`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L1873)
+- [`astro\eraFapa03`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2066)
+- [`astro\eraHd2ae`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3753)
+- [`astro\eraHd2pa`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2169)
+- [`astro\eraPap`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4195)
+- [`astro\eraPas`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2197)
+- [`astro\eraRefco`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4816)
+- [`astro\eraSepp`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5002)
+- [`astro\eraSeps`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2257)
 
 <a id="example-capi_d75e5c4f7bf302fb"></a>
 ### Example: `astro\eraAnp`
@@ -110,233 +125,265 @@ The example check expects: `6.183185307179587`.
 
 These operations convert celestial coordinates and calculate observed coordinates. Prepared astrometry parameters let successive objects use the same observing conditions.
 
-- `astro\eraApcg`
-- `astro\eraApcg13`
-- `astro\eraApci`
-- `astro\eraApci13`
-- `astro\eraApco`
-- `astro\eraApco13`
-- `astro\eraApcs`
-- `astro\eraApcs13`
-- `astro\eraApio`
-- `astro\eraApio13`
-- `astro\eraAtci13`
-- `astro\eraAtciq`
-- `astro\eraAtciqn`
-- `astro\eraAtciqz`
-- `astro\eraAtco13`
-- `astro\eraAtic13`
-- `astro\eraAticq`
-- `astro\eraAticqn`
-- `astro\eraAtio13`
-- `astro\eraAtioq`
-- `astro\eraAtoi13`
-- `astro\eraAtoiq`
-- `astro\eraC2i00a`
-- `astro\eraC2i00b`
-- `astro\eraC2i06a`
-- `astro\eraC2ibpn`
-- `astro\eraC2ixy`
-- `astro\eraC2ixys`
-- `astro\eraC2s`
-- `astro\eraC2t00a`
-- `astro\eraC2t00b`
-- `astro\eraC2t06a`
-- `astro\eraC2tcio`
-- `astro\eraC2teqx`
-- `astro\eraC2tpe`
-- `astro\eraC2txy`
-- `astro\eraEform`
-- `astro\eraFk425`
-- `astro\eraFk45z`
-- `astro\eraFk524`
-- `astro\eraFk52h`
-- `astro\eraFk54z`
-- `astro\eraFk5hip`
-- `astro\eraFk5hz`
-- `astro\eraG2icrs`
-- `astro\eraGc2gd`
-- `astro\eraGc2gde`
-- `astro\eraGd2gc`
-- `astro\eraGd2gce`
-- `astro\eraH2fk5`
-- `astro\eraHfk5z`
-- `astro\eraIcrs2g`
-- `astro\eraS2c`
-- `astro\eraS2p`
-- `astro\eraS2pv`
-- `astro\eraS2xpv`
+| Arguments | Meaning and use |
+| --- | --- |
+| `astrom` | Prepared astrometry parameters. `Ap*` populates them and fast `*q` forms reuse them for many stars. |
+| `rc`, `dc`, `ri`, `di`, `elong`, `phi`, `xp`, `yp` | Angular coordinates, observer longitude/latitude and polar motion in radians. |
+| `pr`, `pd`, `px`, `rv`, `hm` | Proper motion in rad/year, parallax in arcsec, radial velocity in km/s and observer height in meters. |
+| `date1`, `date2`, `utc1`, `utc2` | Two-part date; `Atci13` takes TDB in `date1/date2`, while `utc1/utc2` is UTC. |
+| `rc2i`, `rc2t`, `rbpn` | 3 × 3 rotation matrices between coordinate systems. |
+| `phpa`, `tc`, `rh`, `wl` | Pressure in hPa, temperature in °C, relative humidity 0–1 and wavelength in µm for atmospheric correction. |
+
+- [`astro\eraApcg`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2375)
+- [`astro\eraApcg13`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2391)
+- [`astro\eraApci`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2405)
+- [`astro\eraApci13`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2424)
+- [`astro\eraApco`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2439)
+- [`astro\eraApco13`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2467)
+- [`astro\eraApcs`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2492)
+- [`astro\eraApcs13`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2509)
+- [`astro\eraApio`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2551)
+- [`astro\eraApio13`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2572)
+- [`astro\eraAtci13`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2637)
+- [`astro\eraAtciq`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2659)
+- [`astro\eraAtciqn`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2679)
+- [`astro\eraAtciqz`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2701)
+- [`astro\eraAtco13`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2717)
+- [`astro\eraAtic13`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2752)
+- [`astro\eraAticq`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2770)
+- [`astro\eraAticqn`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2786)
+- [`astro\eraAtio13`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2804)
+- [`astro\eraAtioq`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2834)
+- [`astro\eraAtoi13`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2881)
+- [`astro\eraAtoiq`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2909)
+- [`astro\eraC2i00a`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2986)
+- [`astro\eraC2i00b`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3000)
+- [`astro\eraC2i06a`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3014)
+- [`astro\eraC2ibpn`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3028)
+- [`astro\eraC2ixy`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3043)
+- [`astro\eraC2ixys`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3059)
+- [`astro\eraC2s`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3074)
+- [`astro\eraC2t00a`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3088)
+- [`astro\eraC2t00b`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3106)
+- [`astro\eraC2t06a`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3124)
+- [`astro\eraC2tcio`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3142)
+- [`astro\eraC2teqx`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3157)
+- [`astro\eraC2tpe`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3172)
+- [`astro\eraC2txy`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3192)
+- [`astro\eraEform`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3368)
+- [`astro\eraFk425`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3455)
+- [`astro\eraFk45z`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3478)
+- [`astro\eraFk524`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3494)
+- [`astro\eraFk52h`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3517)
+- [`astro\eraFk54z`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3540)
+- [`astro\eraFk5hip`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3558)
+- [`astro\eraFk5hz`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3571)
+- [`astro\eraG2icrs`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3621)
+- [`astro\eraGc2gd`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3636)
+- [`astro\eraGc2gde`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3652)
+- [`astro\eraGd2gc`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3669)
+- [`astro\eraGd2gce`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3685)
+- [`astro\eraH2fk5`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3730)
+- [`astro\eraHfk5z`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3769)
+- [`astro\eraIcrs2g`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3788)
+- [`astro\eraS2c`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4940)
+- [`astro\eraS2p`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4954)
+- [`astro\eraS2pv`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4969)
+- [`astro\eraS2xpv`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4987)
 
 <a id="purpose-earth"></a>
 ## Earth rotation, precession and nutation
 
 Precession, nutation, Earth rotation and polar-motion matrices describe distinct parts of a transformation. Each operation takes the model-specific date and parameters it needs.
 
-- `astro\eraBp00`
-- `astro\eraBp06`
-- `astro\eraBpn2xy`
-- `astro\eraEe00`
-- `astro\eraEe00a`
-- `astro\eraEe00b`
-- `astro\eraEe06a`
-- `astro\eraEect00`
-- `astro\eraEo06a`
-- `astro\eraEors`
-- `astro\eraEra00`
-- `astro\eraGmst00`
-- `astro\eraGmst06`
-- `astro\eraGmst82`
-- `astro\eraGst00a`
-- `astro\eraGst00b`
-- `astro\eraGst06`
-- `astro\eraGst06a`
-- `astro\eraGst94`
-- `astro\eraNut00a`
-- `astro\eraNut00b`
-- `astro\eraNut06a`
-- `astro\eraNut80`
-- `astro\eraNutm80`
-- `astro\eraObl06`
-- `astro\eraObl80`
-- `astro\eraPn`
-- `astro\eraPn00`
-- `astro\eraPn00a`
-- `astro\eraPn00b`
-- `astro\eraPn06`
-- `astro\eraPn06a`
-- `astro\eraPnm00a`
-- `astro\eraPnm00b`
-- `astro\eraPnm06a`
-- `astro\eraPnm80`
-- `astro\eraPom00`
-- `astro\eraPrec76`
-- `astro\eraS00`
-- `astro\eraS00a`
-- `astro\eraS00b`
-- `astro\eraS06`
-- `astro\eraS06a`
-- `astro\eraSp00`
-- `astro\eraXy06`
-- `astro\eraXys00a`
-- `astro\eraXys00b`
-- `astro\eraXys06a`
+| Arguments | Meaning and use |
+| --- | --- |
+| `date1`, `date2`, `tta`, `ttb` | Two-part TT date for precession/nutation; the parts are summed. |
+| `uta`, `utb` | Two-part UT1 date for Earth rotation. |
+| `dpsi`, `deps`, `epsa`, `x`, `y`, `s` | Nutation angles, mean obliquity and celestial-pole/CIO parameters in radians. |
+| `rb`, `rp`, `rbp`, `rn`, `rbpn`, `rnpb` | 3 × 3 matrices for frame bias, precession, nutation and their composition: builders populate them and angle queries use existing matrices. |
+
+- [`astro\eraBp00`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2940)
+- [`astro\eraBp06`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2956)
+- [`astro\eraBpn2xy`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2972)
+- [`astro\eraEe00`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L1894)
+- [`astro\eraEe00a`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L1905)
+- [`astro\eraEe00b`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L1914)
+- [`astro\eraEe06a`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L1923)
+- [`astro\eraEect00`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L1932)
+- [`astro\eraEo06a`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L1941)
+- [`astro\eraEors`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3382)
+- [`astro\eraEra00`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L1977)
+- [`astro\eraGmst00`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2098)
+- [`astro\eraGmst06`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2109)
+- [`astro\eraGmst82`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2120)
+- [`astro\eraGst00a`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2129)
+- [`astro\eraGst00b`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2140)
+- [`astro\eraGst06`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3714)
+- [`astro\eraGst06a`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2149)
+- [`astro\eraGst94`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2160)
+- [`astro\eraNut00a`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4064)
+- [`astro\eraNut00b`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4079)
+- [`astro\eraNut06a`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4094)
+- [`astro\eraNut80`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4109)
+- [`astro\eraNutm80`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4124)
+- [`astro\eraObl06`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2179)
+- [`astro\eraObl80`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2188)
+- [`astro\eraPn`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4384)
+- [`astro\eraPn00`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4398)
+- [`astro\eraPn00a`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4419)
+- [`astro\eraPn00b`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4440)
+- [`astro\eraPn06`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4461)
+- [`astro\eraPn06a`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4482)
+- [`astro\eraPnm00a`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4503)
+- [`astro\eraPnm00b`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4517)
+- [`astro\eraPnm06a`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4531)
+- [`astro\eraPnm80`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4545)
+- [`astro\eraPom00`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4559)
+- [`astro\eraPrec76`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4618)
+- [`astro\eraS00`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2208)
+- [`astro\eraS00a`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2219)
+- [`astro\eraS00b`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2228)
+- [`astro\eraS06`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2237)
+- [`astro\eraS06a`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2248)
+- [`astro\eraSp00`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2268)
+- [`astro\eraXy06`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5543)
+- [`astro\eraXys00a`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5558)
+- [`astro\eraXys00b`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5574)
+- [`astro\eraXys06a`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5590)
 
 <a id="purpose-ephemerides"></a>
 ## Ephemerides and body motion
 
 Ephemerides relate a date to a body's position and velocity. The selected model defines its coordinate system and time scale.
 
-- `astro\eraEpv00`
-- `astro\eraLd`
-- `astro\eraLdn`
-- `astro\eraLdsun`
-- `astro\eraMoon98`
-- `astro\eraPlan94`
-- `astro\eraPmpx`
-- `astro\eraPmsafe`
-- `astro\eraPvstar`
-- `astro\eraStarpm`
-- `astro\eraStarpv`
+| Arguments | Meaning and use |
+| --- | --- |
+| `date1`, `date2`, `ep1a`, `ep1b`, `ep2a`, `ep2b` | Two-part date/epoch pairs; catalog motion uses TDB dates. |
+| `ra1`, `dec1`, `pmr1`, `pmd1`, `px1`, `rv1` | Initial RA/Dec in radians, proper motions in rad/year, parallax in arcsec and radial velocity in km/s. |
+| `ra2`, `dec2`, `pmr2`, `pmd2`, `px2`, `rv2` | Output catalog parameters in the same units. |
+| `pv`, `pvh`, `pvb` | 2 × 3 array: position and velocity. ERFA ephemerides use au and au/day. |
+
+- [`astro\eraEpv00`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3423)
+- [`astro\eraLd`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3847)
+- [`astro\eraLdn`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3865)
+- [`astro\eraLdsun`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3881)
+- [`astro\eraMoon98`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3993)
+- [`astro\eraPlan94`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4254)
+- [`astro\eraPmpx`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4337)
+- [`astro\eraPmsafe`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4357)
+- [`astro\eraPvstar`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4723)
+- [`astro\eraStarpm`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5039)
+- [`astro\eraStarpv`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5066)
 
 <a id="purpose-vectors"></a>
 ## Vectors, matrices and kinematics
 
 Positions use three-component vectors; position–velocity pairs have separate operations. Vector rotation and matrix multiplication retain the operand order.
 
-- `astro\eraAb`
-- `astro\eraAper`
-- `astro\eraAper13`
-- `astro\eraAtcc13`
-- `astro\eraAtccq`
-- `astro\eraAtoc13`
-- `astro\eraBi00`
-- `astro\eraCp`
-- `astro\eraCpv`
-- `astro\eraCr`
-- `astro\eraEceq06`
-- `astro\eraEcm06`
-- `astro\eraEqec06`
-- `astro\eraEqeq94`
-- `astro\eraFad03`
-- `astro\eraFae03`
-- `astro\eraFaf03`
-- `astro\eraFaju03`
-- `astro\eraFal03`
-- `astro\eraFalp03`
-- `astro\eraFama03`
-- `astro\eraFame03`
-- `astro\eraFane03`
-- `astro\eraFaom03`
-- `astro\eraFasa03`
-- `astro\eraFaur03`
-- `astro\eraFave03`
-- `astro\eraFw2m`
-- `astro\eraFw2xy`
-- `astro\eraGetLeapSeconds`
-- `astro\eraIr`
-- `astro\eraLteceq`
-- `astro\eraLtecm`
-- `astro\eraLteqec`
-- `astro\eraLtp`
-- `astro\eraLtpb`
-- `astro\eraLtpecl`
-- `astro\eraLtpequ`
-- `astro\eraNum00a`
-- `astro\eraNum00b`
-- `astro\eraNum06a`
-- `astro\eraNumat`
-- `astro\eraP06e`
-- `astro\eraP2pv`
-- `astro\eraP2s`
-- `astro\eraPb06`
-- `astro\eraPdp`
-- `astro\eraPfw06`
-- `astro\eraPm`
-- `astro\eraPmat00`
-- `astro\eraPmat06`
-- `astro\eraPmat76`
-- `astro\eraPmp`
-- `astro\eraPpp`
-- `astro\eraPpsp`
-- `astro\eraPr00`
-- `astro\eraPv2p`
-- `astro\eraPv2s`
-- `astro\eraPvdpv`
-- `astro\eraPvm`
-- `astro\eraPvmpv`
-- `astro\eraPvppv`
-- `astro\eraPvtob`
-- `astro\eraPvu`
-- `astro\eraPvup`
-- `astro\eraPvxpv`
-- `astro\eraPxp`
-- `astro\eraRm2v`
-- `astro\eraRv2m`
-- `astro\eraRx`
-- `astro\eraRxp`
-- `astro\eraRxpv`
-- `astro\eraRxr`
-- `astro\eraRy`
-- `astro\eraRz`
-- `astro\eraSetLeapSeconds`
-- `astro\eraSofaVersion`
-- `astro\eraSxp`
-- `astro\eraSxpv`
-- `astro\eraTpors`
-- `astro\eraTporv`
-- `astro\eraTpsts`
-- `astro\eraTpstv`
-- `astro\eraTpxes`
-- `astro\eraTpxev`
-- `astro\eraTr`
-- `astro\eraTrxp`
-- `astro\eraTrxpv`
-- `astro\eraVersion`
-- `astro\eraVersionMajor`
-- `astro\eraVersionMicro`
-- `astro\eraVersionMinor`
-- `astro\eraZp`
-- `astro\eraZpv`
-- `astro\eraZr`
+| Arguments | Meaning and use |
+| --- | --- |
+| `p`, `a`, `b`, `v` | `p`/`v` are three-component vectors. `a`/`b` have shape 3, 2 × 3 or 3 × 3 in vector, PV and matrix operations; in gnomonic forms they are angular coordinates. |
+| `r` | 3 × 3 rotation matrix, or scalar radius in spherical conversions. |
+| `pv` | 2 × 3 vector pair: position and velocity. |
+| `theta`, `phi`, `psi` | Spherical coordinates and rotation angles in radians. |
+| `t`, `date1`, `date2`, `epj` | In fundamental arguments, `t` is Julian centuries since J2000.0; dates have two parts and `epj` is a Julian epoch. |
+| `xi`, `eta` | Tangent-plane coordinates for gnomonic projection. |
+
+- [`astro\eraAb`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2327)
+- [`astro\eraAper`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2524)
+- [`astro\eraAper13`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2537)
+- [`astro\eraAtcc13`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2596)
+- [`astro\eraAtccq`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2617)
+- [`astro\eraAtoc13`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2853)
+- [`astro\eraBi00`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2926)
+- [`astro\eraCp`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3228)
+- [`astro\eraCpv`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3241)
+- [`astro\eraCr`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3254)
+- [`astro\eraEceq06`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3337)
+- [`astro\eraEcm06`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3354)
+- [`astro\eraEqec06`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3438)
+- [`astro\eraEqeq94`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L1968)
+- [`astro\eraFad03`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L1986)
+- [`astro\eraFae03`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L1994)
+- [`astro\eraFaf03`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2002)
+- [`astro\eraFaju03`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2010)
+- [`astro\eraFal03`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2018)
+- [`astro\eraFalp03`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2026)
+- [`astro\eraFama03`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2034)
+- [`astro\eraFame03`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2042)
+- [`astro\eraFane03`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2050)
+- [`astro\eraFaom03`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2058)
+- [`astro\eraFasa03`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2074)
+- [`astro\eraFaur03`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2082)
+- [`astro\eraFave03`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2090)
+- [`astro\eraFw2m`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3588)
+- [`astro\eraFw2xy`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3604)
+- [`astro\eraGetLeapSeconds`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3702)
+- [`astro\eraIr`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3803)
+- [`astro\eraLteceq`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3896)
+- [`astro\eraLtecm`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3912)
+- [`astro\eraLteqec`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3925)
+- [`astro\eraLtp`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3941)
+- [`astro\eraLtpb`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3954)
+- [`astro\eraLtpecl`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3967)
+- [`astro\eraLtpequ`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L3980)
+- [`astro\eraNum00a`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4007)
+- [`astro\eraNum00b`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4021)
+- [`astro\eraNum06a`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4035)
+- [`astro\eraNumat`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4049)
+- [`astro\eraP06e`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4138)
+- [`astro\eraP2pv`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4167)
+- [`astro\eraP2s`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4180)
+- [`astro\eraPb06`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4208)
+- [`astro\eraPdp`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4224)
+- [`astro\eraPfw06`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4237)
+- [`astro\eraPm`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4269)
+- [`astro\eraPmat00`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4281)
+- [`astro\eraPmat06`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4295)
+- [`astro\eraPmat76`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4309)
+- [`astro\eraPmp`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4323)
+- [`astro\eraPpp`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4574)
+- [`astro\eraPpsp`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4588)
+- [`astro\eraPr00`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4603)
+- [`astro\eraPv2p`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4636)
+- [`astro\eraPv2s`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4649)
+- [`astro\eraPvdpv`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4667)
+- [`astro\eraPvm`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4681)
+- [`astro\eraPvmpv`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4695)
+- [`astro\eraPvppv`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4709)
+- [`astro\eraPvtob`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4741)
+- [`astro\eraPvu`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4760)
+- [`astro\eraPvup`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4774)
+- [`astro\eraPvxpv`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4788)
+- [`astro\eraPxp`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4802)
+- [`astro\eraRm2v`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4833)
+- [`astro\eraRv2m`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4846)
+- [`astro\eraRx`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4859)
+- [`astro\eraRxp`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4872)
+- [`astro\eraRxpv`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4886)
+- [`astro\eraRxr`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4900)
+- [`astro\eraRy`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4914)
+- [`astro\eraRz`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L4927)
+- [`astro\eraSetLeapSeconds`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5015)
+- [`astro\eraSofaVersion`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5028)
+- [`astro\eraSxp`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5084)
+- [`astro\eraSxpv`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5098)
+- [`astro\eraTpors`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5251)
+- [`astro\eraTporv`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5270)
+- [`astro\eraTpsts`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5286)
+- [`astro\eraTpstv`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5303)
+- [`astro\eraTpxes`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5318)
+- [`astro\eraTpxev`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5335)
+- [`astro\eraTr`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5350)
+- [`astro\eraTrxp`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5363)
+- [`astro\eraTrxpv`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5377)
+- [`astro\eraVersion`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5532)
+- [`astro\eraVersionMajor`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2277)
+- [`astro\eraVersionMicro`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2283)
+- [`astro\eraVersionMinor`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L2289)
+- [`astro\eraZp`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5606)
+- [`astro\eraZpv`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5618)
+- [`astro\eraZr`](../../docs/core_catalog/bindings/science_extra_erfa.lm3#L5630)
 
 [All operator groups](../operators.en.md)

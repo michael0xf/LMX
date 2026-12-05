@@ -4,6 +4,8 @@
 
 [Все группы операторов](../operators.ru.md)
 
+Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
+
 Группа: `document\map`.
 
 | Библиотека | Справка | Адаптеры | Что делает |
@@ -15,15 +17,20 @@
 
 Tiled-карта содержит слои, объекты и наборы тайлов. Загрузка создаёт объект карты; в GID тайла отдельные биты задают отражение, поэтому флаги отделяют от собственно номера тайла.
 
-- `document\map\cute_tiled_free_external_tileset` — Освободить всю динамическую память внешнего набора тайлов.
-- `document\map\cute_tiled_free_map` — Освободить всю динамическую память карты.
-- `document\map\cute_tiled_get_flags` — Обработать данные тайлов в поле data структуры cute_tiled_layer_t.
-- `document\map\cute_tiled_load_external_tileset` — Загрузить внешний набор тайлов с диска в динамически выделенную память; mem_ctx может быть NULL.
-- `document\map\cute_tiled_load_external_tileset_from_memory` — Загрузить внешний набор тайлов из памяти; mem_ctx может быть NULL.
-- `document\map\cute_tiled_load_map_from_file` — Загрузить карту с диска в динамически выделенную память; mem_ctx может быть NULL.
-- `document\map\cute_tiled_load_map_from_memory` — Загрузить карту из памяти; mem_ctx может быть NULL.
-- `document\map\cute_tiled_reverse_layers` — Развернуть порядок слоёв относительно порядка в редакторе Tiled.
-- `document\map\cute_tiled_unset_flags` — Обработать данные тайлов в поле data структуры cute_tiled_layer_t.
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `mem_ctx`, `path`, `memory`, `size_in_bytes`, `map`, `tileset` | Файл или JSON в памяти с длиной в байтах; map/tileset выбирают загруженный объект, mem_ctx передаётся аллокаторам. |
+| `tile_data_gid`, `flip_horizontal`, `flip_vertical`, `flip_diagonal` | GID тайла с битами отражения. Выходные flip_* получают отдельные флаги; unset_flags возвращает номер тайла без этих битов. |
+
+- [`document\map\cute_tiled_free_external_tileset`](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.lm3#L92) — Освободить всю динамическую память внешнего набора тайлов.
+- [`document\map\cute_tiled_free_map`](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.lm3#L104) — Освободить всю динамическую память карты.
+- [`document\map\cute_tiled_get_flags`](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.lm3#L116) — Обработать данные тайлов в поле data структуры cute_tiled_layer_t.
+- [`document\map\cute_tiled_load_external_tileset`](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.lm3#L131) — Загрузить внешний набор тайлов с диска в динамически выделенную память; mem_ctx может быть NULL.
+- [`document\map\cute_tiled_load_external_tileset_from_memory`](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.lm3#L144) — Загрузить внешний набор тайлов из памяти; mem_ctx может быть NULL.
+- [`document\map\cute_tiled_load_map_from_file`](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.lm3#L158) — Загрузить карту с диска в динамически выделенную память; mem_ctx может быть NULL.
+- [`document\map\cute_tiled_load_map_from_memory`](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.lm3#L171) — Загрузить карту из памяти; mem_ctx может быть NULL.
+- [`document\map\cute_tiled_reverse_layers`](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.lm3#L185) — Развернуть порядок слоёв относительно порядка в редакторе Tiled.
+- [`document\map\cute_tiled_unset_flags`](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.lm3#L82) — Обработать данные тайлов в поле data структуры cute_tiled_layer_t.
 
 <a id="example-capi_1ff8f679298e1845"></a>
 ### Пример: `document\map\cute_tiled_unset_flags`

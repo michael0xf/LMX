@@ -4,6 +4,8 @@ Embeddings — the LMX Static Embeddings module.
 
 [All operator groups](../operators.en.md)
 
+Tables use native parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
+
 Group: `ml\embedding`.
 
 Rows are selected from a prepared vector table by ID and averaged. The `normalize` option enables L2 normalization of the result. Inputs are already available IDs and a `float` table with equally sized rows.
@@ -17,8 +19,16 @@ Rows are selected from a prepared vector table by ID and averaged. The `normaliz
 
 `lmx_static_embeddings_encode_ids` writes the vector to the supplied array. `lmx_embedding_status_string` explains the returned status code.
 
-- `ml\embedding\lmx_embedding_status_string`
-- `ml\embedding\lmx_static_embeddings_encode_ids`
+| Arguments | Meaning and use |
+| --- | --- |
+| `table` | Table of `vocabulary_size` rows, each containing `dimensions` float values, stored row by row. |
+| `ids`, `token_count` | ID array and length. The corresponding rows are selected; repeated IDs count repeatedly. |
+| `normalize` | 0 gives the mean vector, 1 its L2 normalization; a zero vector remains zero. |
+| `output`, `output_count` | Buffer of at least `dimensions` float elements; capacity is an element count. |
+| `status` | Result code to obtain its textual description. |
+
+- [`ml\embedding\lmx_embedding_status_string`](../../docs/core_catalog/bindings/embeddings_static_embeddings.lm3#L27)
+- [`ml\embedding\lmx_static_embeddings_encode_ids`](../../docs/core_catalog/bindings/embeddings_static_embeddings.lm3#L39)
 
 <a id="example-capi_1366d11eaa6d7b12"></a>
 ### Example: `ml\embedding\lmx_static_embeddings_encode_ids`

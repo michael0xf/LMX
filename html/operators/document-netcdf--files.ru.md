@@ -4,6 +4,8 @@
 
 [Все группы операторов](../operators.ru.md) · [Многомерные научные данные](document-netcdf.ru.md)
 
+Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
+
 Группа: `document\netcdf`.
 
 | Библиотека | Справка | Адаптеры | Что делает |
@@ -18,72 +20,95 @@
 
 ### Открытие, создание и закрытие
 
-- `document\netcdf\NC_RO_create`
-- `document\netcdf\cdl_hdr_close`
-- `document\netcdf\cdl_hdr_open`
-- `document\netcdf\nc__create`
-- `document\netcdf\nc__create_mp`
-- `document\netcdf\nc__open`
-- `document\netcdf\nc__open_mp`
-- `document\netcdf\nc_abort`
-- `document\netcdf\nc_close`
-- `document\netcdf\nc_create`
-- `document\netcdf\nc_create_mem`
-- `document\netcdf\nc_delete`
-- `document\netcdf\nc_delete_mp`
-- `document\netcdf\nc_open`
-- `document\netcdf\nc_open_mem`
-- `document\netcdf\ncabort`
-- `document\netcdf\ncclose`
-- `document\netcdf\nccreate`
-- `document\netcdf\ncopen`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `ncid`, `hid` | Идентификатор файла/группы и, при работе с данными, переменной. Суффиксы in/out различают источник и назначение копирования. |
+| `path`, `filename` | Имя объекта/атрибута или путь к файлу. При inq имя используется для поиска либо заполняется результатом, как указано в сигнатуре метода. |
+| `ncidp`, `mode`, `cmode`, `chunksizehintp`, `initialsz`, `initialsize`, `memory`, `size` | Режим создания/открытия и место для идентификатора файла; память с размером задаёт источник in-memory. Параллельное открытие получает MPI comm и info. |
+
+- [`document\netcdf\NC_RO_create`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L5605)
+- [`document\netcdf\cdl_hdr_close`](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.lm3#L8325)
+- [`document\netcdf\cdl_hdr_open`](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.lm3#L8440)
+- [`document\netcdf\nc__create`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L5801)
+- [`document\netcdf\nc__create_mp`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L5817)
+- [`document\netcdf\nc__open`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L5850)
+- [`document\netcdf\nc__open_mp`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L5865)
+- [`document\netcdf\nc_abort`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L5881)
+- [`document\netcdf\nc_close`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L5908)
+- [`document\netcdf\nc_create`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L5995)
+- [`document\netcdf\nc_create_mem`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L6009)
+- [`document\netcdf\nc_delete`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L6355)
+- [`document\netcdf\nc_delete_mp`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L6367)
+- [`document\netcdf\nc_open`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L9078)
+- [`document\netcdf\nc_open_mem`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L9092)
+- [`document\netcdf\ncabort`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L10940)
+- [`document\netcdf\ncclose`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L11479)
+- [`document\netcdf\nccreate`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L11491)
+- [`document\netcdf\ncopen`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L11588)
 
 ### Режим описания, заполнение и сохранение
 
-- `document\netcdf\NC_RO__enddef`
-- `document\netcdf\NC_RO_redef`
-- `document\netcdf\NC_RO_set_fill`
-- `document\netcdf\NC_RO_sync`
-- `document\netcdf\nc__enddef`
-- `document\netcdf\nc_enddef`
-- `document\netcdf\nc_redef`
-- `document\netcdf\nc_set_fill`
-- `document\netcdf\nc_sync`
-- `document\netcdf\ncendef`
-- `document\netcdf\ncredef`
-- `document\netcdf\ncsetfill`
-- `document\netcdf\ncsync`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `ncid` | Идентификатор файла/группы и, при работе с данными, переменной. Суффиксы in/out различают источник и назначение копирования. |
+| `fillmode`, `old_modep`, `h_minfree`, `v_align`, `v_minfree`, `r_align` | Режим заполнения и его прежнее значение; параметры enddef резервируют место заголовка/данных и выравнивают размещение переменных и записей. |
+
+- [`document\netcdf\NC_RO__enddef`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L5589)
+- [`document\netcdf\NC_RO_redef`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L5720)
+- [`document\netcdf\NC_RO_set_fill`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L5775)
+- [`document\netcdf\NC_RO_sync`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L5789)
+- [`document\netcdf\nc__enddef`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L5834)
+- [`document\netcdf\nc_enddef`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L6380)
+- [`document\netcdf\nc_redef`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L10715)
+- [`document\netcdf\nc_set_fill`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L10836)
+- [`document\netcdf\nc_sync`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L10914)
+- [`document\netcdf\ncendef`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L11560)
+- [`document\netcdf\ncredef`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L11771)
+- [`document\netcdf\ncsetfill`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L11783)
+- [`document\netcdf\ncsync`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L11796)
 
 ### Сведения о файле и переменных
 
-- `document\netcdf\NC_NOTNC4_inq_ncid`
-- `document\netcdf\cdl_hdr_inq_format`
-- `document\netcdf\cdl_hdr_inq_nattrs`
-- `document\netcdf\cdl_hdr_inq_ndims`
-- `document\netcdf\cdl_hdr_inq_nvars`
-- `document\netcdf\nc_inq`
-- `document\netcdf\nc_inq_format`
-- `document\netcdf\nc_inq_format_extended`
-- `document\netcdf\nc_inq_libvers`
-- `document\netcdf\nc_inq_natts`
-- `document\netcdf\nc_inq_ncid`
-- `document\netcdf\nc_inq_ndims`
-- `document\netcdf\nc_inq_nvars`
-- `document\netcdf\nc_inq_user_format`
-- `document\netcdf\ncinquire`
-- `document\netcdf\ncrecinq`
-- `document\netcdf\ncvarinq`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `ncid`, `hid`, `varid`, `grp_ncid` | Идентификатор файла/группы и, при работе с данными, переменной. Суффиксы in/out различают источник и назначение копирования. |
+| `name` | Имя объекта/атрибута или путь к файлу. При inq имя используется для поиска либо заполняется результатом, как указано в сигнатуре метода. |
+| `xtypep` | Тип хранимого или передаваемого значения. Аргументы с окончанием p возвращают идентификатор типа там, где метод его создаёт/запрашивает. |
+| `ndimsp`, `nattsp`, `nvarsp`, `formatp`, `unlimdimidp`, `modep`, `xtypep`, `dimidsp` | Места для сведений о файле/переменной: количества измерений, переменных и атрибутов, формат, тип и список измерений. |
+
+- [`document\netcdf\NC_NOTNC4_inq_ncid`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L5361)
+- [`document\netcdf\cdl_hdr_inq_format`](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.lm3#L8370)
+- [`document\netcdf\cdl_hdr_inq_nattrs`](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.lm3#L8383)
+- [`document\netcdf\cdl_hdr_inq_ndims`](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.lm3#L8397)
+- [`document\netcdf\cdl_hdr_inq_nvars`](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.lm3#L8410)
+- [`document\netcdf\nc_inq`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L7960)
+- [`document\netcdf\nc_inq_format`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L8365)
+- [`document\netcdf\nc_inq_format_extended`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L8378)
+- [`document\netcdf\nc_inq_libvers`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L8487)
+- [`document\netcdf\nc_inq_natts`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L8498)
+- [`document\netcdf\nc_inq_ncid`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L8511)
+- [`document\netcdf\nc_inq_ndims`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L8525)
+- [`document\netcdf\nc_inq_nvars`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L8538)
+- [`document\netcdf\nc_inq_user_format`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L8666)
+- [`document\netcdf\ncinquire`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L11572)
+- [`document\netcdf\ncrecinq`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L11742)
+- [`document\netcdf\ncvarinq`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L11915)
 
 ### Инициализация, параметры и диагностика
 
-- `document\netcdf\nc_def_user_format`
-- `document\netcdf\nc_finalize`
-- `document\netcdf\nc_initialize`
-- `document\netcdf\nc_rc_get`
-- `document\netcdf\nc_rc_set`
-- `document\netcdf\nc_set_default_format`
-- `document\netcdf\nc_set_log_level`
-- `document\netcdf\nc_strerror`
-- `document\netcdf\util_initialize`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `key` | Имя объекта/атрибута или путь к файлу. При inq имя используется для поиска либо заполняется результатом, как указано в сигнатуре метода. |
+| `key`, `value`, `new_level`, `ncerr`, `format`, `old_formatp`, `mode_flag`, `dispatch_table` | Настройка runtime, уровень журнала или код ошибки; регистрация пользовательского формата задаёт режим, таблицу операций и начальные байты распознавания. |
+
+- [`document\netcdf\nc_def_user_format`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L6130)
+- [`document\netcdf\nc_finalize`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L6404)
+- [`document\netcdf\nc_initialize`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L7949)
+- [`document\netcdf\nc_rc_get`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L10660)
+- [`document\netcdf\nc_rc_set`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L10672)
+- [`document\netcdf\nc_set_default_format`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L10823)
+- [`document\netcdf\nc_set_log_level`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L10850)
+- [`document\netcdf\nc_strerror`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L10902)
+- [`document\netcdf\util_initialize`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L12013)
 
 [Все группы операторов](../operators.ru.md) · [Многомерные научные данные](document-netcdf.ru.md)

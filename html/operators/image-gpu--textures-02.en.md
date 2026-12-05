@@ -4,6 +4,8 @@ Textures, images and samplers — the SDL 3 and Sokol libraries.
 
 [All operator groups](../operators.en.md) · [Graphics and GPU](image-gpu.en.md)
 
+Tables use native parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
+
 Group: `image\gpu`.
 
 | Library | Help | Adapters | What it does |
@@ -19,334 +21,413 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 <a id="family-textures-lifetime"></a>
 ### Creation, dimensions and storage
 
-- `image\gpu\glMultiTexGendEXT`
-- `image\gpu\glMultiTexGendvEXT`
-- `image\gpu\glMultiTexGenfEXT`
-- `image\gpu\glMultiTexGenfvEXT`
-- `image\gpu\glMultiTexGeniEXT`
-- `image\gpu\glMultiTexGenivEXT`
-- `image\gpu\glPathTexGenNV`
-- `image\gpu\glPixelTexGenParameterfSGIS`
-- `image\gpu\glPixelTexGenParameterfvSGIS`
-- `image\gpu\glPixelTexGenParameteriSGIS`
-- `image\gpu\glPixelTexGenParameterivSGIS`
-- `image\gpu\glPixelTexGenSGIX`
-- `image\gpu\glTexGend`
-- `image\gpu\glTexGendv`
-- `image\gpu\glTexGenf`
-- `image\gpu\glTexGenfv`
-- `image\gpu\glTexGeni`
-- `image\gpu\glTexGeniv`
-- `image\gpu\glTexGenxOES`
-- `image\gpu\glTexGenxvOES`
-- `image\gpu\glTexImage2DMultisampleCoverageNV`
-- `image\gpu\glTexImage3DMultisampleCoverageNV`
-- `image\gpu\glTexStorage1D`
-- `image\gpu\glTexStorage1DEXT`
-- `image\gpu\glTexStorage2D`
-- `image\gpu\glTexStorage2DEXT`
-- `image\gpu\glTexStorage2DMultisample`
-- `image\gpu\glTexStorage3D`
-- `image\gpu\glTexStorage3DEXT`
-- `image\gpu\glTexStorage3DMultisample`
-- `image\gpu\glTexStorage3DMultisampleOES`
-- `image\gpu\glTexStorageAttribs2DEXT`
-- `image\gpu\glTexStorageAttribs3DEXT`
-- `image\gpu\glTexStorageMem1DEXT`
-- `image\gpu\glTexStorageMem2DEXT`
-- `image\gpu\glTexStorageMem2DMultisampleEXT`
-- `image\gpu\glTexStorageMem3DEXT`
-- `image\gpu\glTexStorageMem3DMultisampleEXT`
-- `image\gpu\glTexStorageSparseAMD`
-- `image\gpu\glTextureImage2DMultisampleCoverageNV`
-- `image\gpu\glTextureImage3DMultisampleCoverageNV`
+**Arguments**
+
+| Parameters | Meaning and use |
+| --- | --- |
+| `texture`, `texunit`, `target` | Texture, sampler or their arrays; unit/texunit selects a texture unit, and first selects the first slot for a multi-object binding. |
+| `width`, `height`, `depth`, `layers`, `levels`, `samples`, `colorSamples`, `coverageSamples`, `fixedSampleLocations`, `fixedsamplelocations` | Texture dimensions, layers and mip levels. level/lod selects a level; samples is the multisample count, and fixedSampleLocations controls sample positions. SDL depth_or_layer_count is 3D depth or array-layer count. |
+| `internalformat`, `internalFormat` | Storage format and transferred component type. internalformat describes GPU storage; format/type describes transferred data. |
+| `attrib_list`, `flags` | Texture/sampler description, storage usage and allowed access. |
+| `memory`, `offset` | External memory object with byte offset, or an existing native image/surface. |
+| `coord`, `texCoordSet`, `genMode`, `coeffs`, `components`, `mode`, `param`, `params`, `pname` | Coordinate generation or a selected texture property: coordinate set/components, coefficients and value. |
+
+- [`image\gpu\glMultiTexGendEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L85029)
+- [`image\gpu\glMultiTexGendvEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L85044)
+- [`image\gpu\glMultiTexGenfEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L85059)
+- [`image\gpu\glMultiTexGenfvEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L85074)
+- [`image\gpu\glMultiTexGeniEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L85089)
+- [`image\gpu\glMultiTexGenivEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L85104)
+- [`image\gpu\glPathTexGenNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L87398)
+- [`image\gpu\glPixelTexGenParameterfSGIS`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L87544)
+- [`image\gpu\glPixelTexGenParameterfvSGIS`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L87557)
+- [`image\gpu\glPixelTexGenParameteriSGIS`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L87570)
+- [`image\gpu\glPixelTexGenParameterivSGIS`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L87583)
+- [`image\gpu\glPixelTexGenSGIX`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L87596)
+- [`image\gpu\glTexGend`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96349)
+- [`image\gpu\glTexGendv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96363)
+- [`image\gpu\glTexGenf`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96377)
+- [`image\gpu\glTexGenfv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96391)
+- [`image\gpu\glTexGeni`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96405)
+- [`image\gpu\glTexGeniv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96419)
+- [`image\gpu\glTexGenxOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96433)
+- [`image\gpu\glTexGenxvOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96447)
+- [`image\gpu\glTexImage2DMultisampleCoverageNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96517)
+- [`image\gpu\glTexImage3DMultisampleCoverageNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96595)
+- [`image\gpu\glTexStorage1D`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96901)
+- [`image\gpu\glTexStorage1DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96916)
+- [`image\gpu\glTexStorage2D`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96931)
+- [`image\gpu\glTexStorage2DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96947)
+- [`image\gpu\glTexStorage2DMultisample`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96963)
+- [`image\gpu\glTexStorage3D`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96980)
+- [`image\gpu\glTexStorage3DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96997)
+- [`image\gpu\glTexStorage3DMultisample`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97014)
+- [`image\gpu\glTexStorage3DMultisampleOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97032)
+- [`image\gpu\glTexStorageAttribs2DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97050)
+- [`image\gpu\glTexStorageAttribs3DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97067)
+- [`image\gpu\glTexStorageMem1DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97085)
+- [`image\gpu\glTexStorageMem2DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97102)
+- [`image\gpu\glTexStorageMem2DMultisampleEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97120)
+- [`image\gpu\glTexStorageMem3DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97139)
+- [`image\gpu\glTexStorageMem3DMultisampleEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97158)
+- [`image\gpu\glTexStorageSparseAMD`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97178)
+- [`image\gpu\glTextureImage2DMultisampleCoverageNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97535)
+- [`image\gpu\glTextureImage3DMultisampleCoverageNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97594)
 
 <a id="family-textures-pixels"></a>
 ### Pixel transfer and reading
 
-- `image\gpu\glMultiTexImage1DEXT`
-- `image\gpu\glMultiTexImage2DEXT`
-- `image\gpu\glMultiTexImage3DEXT`
-- `image\gpu\glMultiTexSubImage1DEXT`
-- `image\gpu\glMultiTexSubImage2DEXT`
-- `image\gpu\glMultiTexSubImage3DEXT`
-- `image\gpu\glMulticastCopyImageSubDataNV`
-- `image\gpu\glTexImage1D`
-- `image\gpu\glTexImage2D`
-- `image\gpu\glTexImage2DMultisample`
-- `image\gpu\glTexImage3D`
-- `image\gpu\glTexImage3DEXT`
-- `image\gpu\glTexImage3DMultisample`
-- `image\gpu\glTexImage3DOES`
-- `image\gpu\glTexImage4DSGIS`
-- `image\gpu\glTexSubImage1D`
-- `image\gpu\glTexSubImage1DEXT`
-- `image\gpu\glTexSubImage2D`
-- `image\gpu\glTexSubImage2DEXT`
-- `image\gpu\glTexSubImage3D`
-- `image\gpu\glTexSubImage3DEXT`
-- `image\gpu\glTexSubImage3DOES`
-- `image\gpu\glTexSubImage4DSGIS`
-- `image\gpu\glTextureImage1DEXT`
-- `image\gpu\glTextureImage2DEXT`
-- `image\gpu\glTextureImage2DMultisampleNV`
-- `image\gpu\glTextureImage3DEXT`
-- `image\gpu\glTextureImage3DMultisampleNV`
+**Arguments**
+
+| Parameters | Meaning and use |
+| --- | --- |
+| `texture`, `texunit`, `target` | Texture, sampler or their arrays; unit/texunit selects a texture unit, and first selects the first slot for a multi-object binding. |
+| `xoffset`, `yoffset`, `zoffset`, `dstX`, `dstY`, `dstZ`, `srcX`, `srcY`, `srcZ`, `width`, `height`, `depth`, `srcWidth`, `srcHeight`, `srcDepth` | Region origin and dimensions in pixels or texels. src/dst refer to source and destination images; 3D regions also have depth. |
+| `format`, `internalformat`, `internalFormat`, `type` | Storage format and transferred component type. internalformat describes GPU storage; format/type describes transferred data. |
+| `pixels` | Pixel storage: input to Upload/Image/SubImage and output of Get/Read. With a pixel-buffer object bound, the pointer can specify a buffer offset. |
+| `size4d`, `border`, `woffset` | Readback capacity in bytes, compressed-image size, fourth-dimension extent/offset and the operation’s border. |
+| `level`, `dstLevel`, `srcLevel` | Mip level, layer or cubemap face; sourceBaseLevel/sourceLevelCount selects a mip-level range. |
+| `srcName`, `dstName`, `srcTarget`, `dstTarget`, `srcGpu`, `dstGpuMask` | Copy pass and source/destination images or region descriptions; multi-GPU copies select source GPU and destination mask separately. |
+| `samples`, `fixedSampleLocations`, `fixedsamplelocations` | Multisample count/positions, or scaling filter for a copy. |
+
+- [`image\gpu\glMultiTexImage1DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L85119)
+- [`image\gpu\glMultiTexImage2DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L85139)
+- [`image\gpu\glMultiTexImage3DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L85160)
+- [`image\gpu\glMultiTexSubImage1DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L85286)
+- [`image\gpu\glMultiTexSubImage2DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L85305)
+- [`image\gpu\glMultiTexSubImage3DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L85326)
+- [`image\gpu\glMulticastCopyImageSubDataNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L85417)
+- [`image\gpu\glTexImage1D`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96461)
+- [`image\gpu\glTexImage2D`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96480)
+- [`image\gpu\glTexImage2DMultisample`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96500)
+- [`image\gpu\glTexImage3D`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96535)
+- [`image\gpu\glTexImage3DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96556)
+- [`image\gpu\glTexImage3DMultisample`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96577)
+- [`image\gpu\glTexImage3DOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96614)
+- [`image\gpu\glTexImage4DSGIS`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96635)
+- [`image\gpu\glTexSubImage1D`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97196)
+- [`image\gpu\glTexSubImage1DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97214)
+- [`image\gpu\glTexSubImage2D`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97232)
+- [`image\gpu\glTexSubImage2DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97252)
+- [`image\gpu\glTexSubImage3D`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97272)
+- [`image\gpu\glTexSubImage3DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97294)
+- [`image\gpu\glTexSubImage3DOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97316)
+- [`image\gpu\glTexSubImage4DSGIS`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97338)
+- [`image\gpu\glTextureImage1DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97494)
+- [`image\gpu\glTextureImage2DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97514)
+- [`image\gpu\glTextureImage2DMultisampleNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97554)
+- [`image\gpu\glTextureImage3DEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97572)
+- [`image\gpu\glTextureImage3DMultisampleNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97614)
 
 <a id="family-textures-sampling"></a>
 ### Samplers, filtering and parameters
 
-- `image\gpu\glMultiTexParameterIivEXT`
-- `image\gpu\glMultiTexParameterIuivEXT`
-- `image\gpu\glMultiTexParameterfEXT`
-- `image\gpu\glMultiTexParameterfvEXT`
-- `image\gpu\glMultiTexParameteriEXT`
-- `image\gpu\glMultiTexParameterivEXT`
-- `image\gpu\glSamplerParameterIiv`
-- `image\gpu\glSamplerParameterIivEXT`
-- `image\gpu\glSamplerParameterIivOES`
-- `image\gpu\glSamplerParameterIuiv`
-- `image\gpu\glSamplerParameterIuivEXT`
-- `image\gpu\glSamplerParameterIuivOES`
-- `image\gpu\glSamplerParameterf`
-- `image\gpu\glSamplerParameterfv`
-- `image\gpu\glSamplerParameteri`
-- `image\gpu\glSamplerParameteriv`
-- `image\gpu\glTexBumpParameterfvATI`
-- `image\gpu\glTexBumpParameterivATI`
-- `image\gpu\glTexFilterFuncSGIS`
-- `image\gpu\glTexParameterIiv`
-- `image\gpu\glTexParameterIivEXT`
-- `image\gpu\glTexParameterIivOES`
-- `image\gpu\glTexParameterIuiv`
-- `image\gpu\glTexParameterIuivEXT`
-- `image\gpu\glTexParameterIuivOES`
-- `image\gpu\glTexParameterf`
-- `image\gpu\glTexParameterfv`
-- `image\gpu\glTexParameteri`
-- `image\gpu\glTexParameteriv`
-- `image\gpu\glTexParameterxOES`
-- `image\gpu\glTexParameterxvOES`
-- `image\gpu\glTextureFoveationParametersQCOM`
-- `image\gpu\glTextureParameterIiv`
+**Arguments**
+
+| Parameters | Meaning and use |
+| --- | --- |
+| `texture`, `texunit`, `sampler`, `target` | Texture, sampler or their arrays; unit/texunit selects a texture unit, and first selects the first slot for a multi-object binding. |
+| `pname`, `param`, `params` | pname/attribute selects a property. Set/Parameter takes its new value; Get/Query writes an output parameter. |
+| `n` | Texture/sampler pairs, pass, first slot and binding/object count. |
+| `filter`, `weights` | Selected filter and its weight array. |
+| `layer`, `focalPoint`, `focalX`, `focalY`, `gainX`, `gainY`, `foveaArea` | Foveated-rendering layer/focal point: position, per-axis gain and high-detail area. |
+
+- [`image\gpu\glMultiTexParameterIivEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L85182)
+- [`image\gpu\glMultiTexParameterIuivEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L85197)
+- [`image\gpu\glMultiTexParameterfEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L85212)
+- [`image\gpu\glMultiTexParameterfvEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L85227)
+- [`image\gpu\glMultiTexParameteriEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L85242)
+- [`image\gpu\glMultiTexParameterivEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L85257)
+- [`image\gpu\glSamplerParameterIiv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L92915)
+- [`image\gpu\glSamplerParameterIivEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L92929)
+- [`image\gpu\glSamplerParameterIivOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L92943)
+- [`image\gpu\glSamplerParameterIuiv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L92957)
+- [`image\gpu\glSamplerParameterIuivEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L92971)
+- [`image\gpu\glSamplerParameterIuivOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L92985)
+- [`image\gpu\glSamplerParameterf`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L92999)
+- [`image\gpu\glSamplerParameterfv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L93013)
+- [`image\gpu\glSamplerParameteri`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L93027)
+- [`image\gpu\glSamplerParameteriv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L93041)
+- [`image\gpu\glTexBumpParameterfvATI`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95062)
+- [`image\gpu\glTexBumpParameterivATI`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95075)
+- [`image\gpu\glTexFilterFuncSGIS`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96334)
+- [`image\gpu\glTexParameterIiv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96720)
+- [`image\gpu\glTexParameterIivEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96734)
+- [`image\gpu\glTexParameterIivOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96748)
+- [`image\gpu\glTexParameterIuiv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96762)
+- [`image\gpu\glTexParameterIuivEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96776)
+- [`image\gpu\glTexParameterIuivOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96790)
+- [`image\gpu\glTexParameterf`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96804)
+- [`image\gpu\glTexParameterfv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96818)
+- [`image\gpu\glTexParameteri`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96832)
+- [`image\gpu\glTexParameteriv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96846)
+- [`image\gpu\glTexParameterxOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96860)
+- [`image\gpu\glTexParameterxvOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96874)
+- [`image\gpu\glTextureFoveationParametersQCOM`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97475)
+- [`image\gpu\glTextureParameterIiv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97713)
 
 <a id="family-textures-coordinates"></a>
 ### Texture coordinates
 
-- `image\gpu\glMultiTexCoord2dvARB`
-- `image\gpu\glMultiTexCoord2f`
-- `image\gpu\glMultiTexCoord2fARB`
-- `image\gpu\glMultiTexCoord2fv`
-- `image\gpu\glMultiTexCoord2fvARB`
-- `image\gpu\glMultiTexCoord2hNV`
-- `image\gpu\glMultiTexCoord2hvNV`
-- `image\gpu\glMultiTexCoord2i`
-- `image\gpu\glMultiTexCoord2iARB`
-- `image\gpu\glMultiTexCoord2iv`
-- `image\gpu\glMultiTexCoord2ivARB`
-- `image\gpu\glMultiTexCoord2s`
-- `image\gpu\glMultiTexCoord2sARB`
-- `image\gpu\glMultiTexCoord2sv`
-- `image\gpu\glMultiTexCoord2svARB`
-- `image\gpu\glMultiTexCoord2xOES`
-- `image\gpu\glMultiTexCoord2xvOES`
-- `image\gpu\glMultiTexCoord3bOES`
-- `image\gpu\glMultiTexCoord3bvOES`
-- `image\gpu\glMultiTexCoord3d`
-- `image\gpu\glMultiTexCoord3dARB`
-- `image\gpu\glMultiTexCoord3dv`
-- `image\gpu\glMultiTexCoord3dvARB`
-- `image\gpu\glMultiTexCoord3f`
-- `image\gpu\glMultiTexCoord3fARB`
-- `image\gpu\glMultiTexCoord3fv`
-- `image\gpu\glMultiTexCoord3fvARB`
-- `image\gpu\glMultiTexCoord3hNV`
-- `image\gpu\glMultiTexCoord3hvNV`
-- `image\gpu\glMultiTexCoord3i`
-- `image\gpu\glMultiTexCoord3iARB`
-- `image\gpu\glMultiTexCoord3iv`
-- `image\gpu\glMultiTexCoord3ivARB`
-- `image\gpu\glMultiTexCoord3s`
-- `image\gpu\glMultiTexCoord3sARB`
-- `image\gpu\glMultiTexCoord3sv`
-- `image\gpu\glMultiTexCoord3svARB`
-- `image\gpu\glMultiTexCoord3xOES`
-- `image\gpu\glMultiTexCoord3xvOES`
-- `image\gpu\glMultiTexCoord4bOES`
-- `image\gpu\glMultiTexCoord4bvOES`
-- `image\gpu\glMultiTexCoord4d`
-- `image\gpu\glMultiTexCoord4dARB`
-- `image\gpu\glMultiTexCoord4dv`
-- `image\gpu\glMultiTexCoord4dvARB`
-- `image\gpu\glMultiTexCoord4f`
-- `image\gpu\glMultiTexCoord4fARB`
-- `image\gpu\glMultiTexCoord4fv`
-- `image\gpu\glMultiTexCoord4fvARB`
-- `image\gpu\glMultiTexCoord4hNV`
-- `image\gpu\glMultiTexCoord4hvNV`
-- `image\gpu\glMultiTexCoord4i`
-- `image\gpu\glMultiTexCoord4iARB`
-- `image\gpu\glMultiTexCoord4iv`
-- `image\gpu\glMultiTexCoord4ivARB`
-- `image\gpu\glMultiTexCoord4s`
-- `image\gpu\glMultiTexCoord4sARB`
-- `image\gpu\glMultiTexCoord4sv`
-- `image\gpu\glMultiTexCoord4svARB`
-- `image\gpu\glMultiTexCoord4xOES`
-- `image\gpu\glMultiTexCoord4xvOES`
-- `image\gpu\glMultiTexCoordP1ui`
-- `image\gpu\glMultiTexCoordP1uiv`
-- `image\gpu\glMultiTexCoordP2ui`
-- `image\gpu\glMultiTexCoordP2uiv`
-- `image\gpu\glMultiTexCoordP3ui`
-- `image\gpu\glMultiTexCoordP3uiv`
-- `image\gpu\glMultiTexCoordP4ui`
-- `image\gpu\glMultiTexCoordP4uiv`
-- `image\gpu\glMultiTexCoordPointerEXT`
-- `image\gpu\glPassTexCoordATI`
-- `image\gpu\glReplacementCodeuiTexCoord2fColor4fNormal3fVertex3fSUN`
-- `image\gpu\glReplacementCodeuiTexCoord2fColor4fNormal3fVertex3fvSUN`
-- `image\gpu\glReplacementCodeuiTexCoord2fNormal3fVertex3fSUN`
-- `image\gpu\glReplacementCodeuiTexCoord2fNormal3fVertex3fvSUN`
-- `image\gpu\glReplacementCodeuiTexCoord2fVertex3fSUN`
-- `image\gpu\glReplacementCodeuiTexCoord2fVertex3fvSUN`
-- `image\gpu\glTexCoord1bOES`
-- `image\gpu\glTexCoord1bvOES`
-- `image\gpu\glTexCoord1d`
-- `image\gpu\glTexCoord1dv`
-- `image\gpu\glTexCoord1f`
-- `image\gpu\glTexCoord1fv`
-- `image\gpu\glTexCoord1hNV`
-- `image\gpu\glTexCoord1hvNV`
-- `image\gpu\glTexCoord1i`
-- `image\gpu\glTexCoord1iv`
-- `image\gpu\glTexCoord1s`
-- `image\gpu\glTexCoord1sv`
-- `image\gpu\glTexCoord1xOES`
-- `image\gpu\glTexCoord1xvOES`
-- `image\gpu\glTexCoord2bOES`
-- `image\gpu\glTexCoord2bvOES`
-- `image\gpu\glTexCoord2d`
-- `image\gpu\glTexCoord2dv`
-- `image\gpu\glTexCoord2f`
-- `image\gpu\glTexCoord2fColor3fVertex3fSUN`
-- `image\gpu\glTexCoord2fColor3fVertex3fvSUN`
-- `image\gpu\glTexCoord2fColor4fNormal3fVertex3fSUN`
-- `image\gpu\glTexCoord2fColor4fNormal3fVertex3fvSUN`
-- `image\gpu\glTexCoord2fColor4ubVertex3fSUN`
-- `image\gpu\glTexCoord2fColor4ubVertex3fvSUN`
-- `image\gpu\glTexCoord2fNormal3fVertex3fSUN`
-- `image\gpu\glTexCoord2fNormal3fVertex3fvSUN`
-- `image\gpu\glTexCoord2fVertex3fSUN`
-- `image\gpu\glTexCoord2fVertex3fvSUN`
-- `image\gpu\glTexCoord2fv`
-- `image\gpu\glTexCoord2hNV`
-- `image\gpu\glTexCoord2hvNV`
-- `image\gpu\glTexCoord2i`
-- `image\gpu\glTexCoord2iv`
-- `image\gpu\glTexCoord2s`
-- `image\gpu\glTexCoord2sv`
-- `image\gpu\glTexCoord2xOES`
-- `image\gpu\glTexCoord2xvOES`
-- `image\gpu\glTexCoord3bOES`
-- `image\gpu\glTexCoord3bvOES`
-- `image\gpu\glTexCoord3d`
-- `image\gpu\glTexCoord3dv`
-- `image\gpu\glTexCoord3f`
-- `image\gpu\glTexCoord3fv`
-- `image\gpu\glTexCoord3hNV`
-- `image\gpu\glTexCoord3hvNV`
-- `image\gpu\glTexCoord3i`
-- `image\gpu\glTexCoord3iv`
-- `image\gpu\glTexCoord3s`
-- `image\gpu\glTexCoord3sv`
-- `image\gpu\glTexCoord3xOES`
-- `image\gpu\glTexCoord3xvOES`
-- `image\gpu\glTexCoord4bOES`
-- `image\gpu\glTexCoord4bvOES`
-- `image\gpu\glTexCoord4d`
-- `image\gpu\glTexCoord4dv`
-- `image\gpu\glTexCoord4f`
-- `image\gpu\glTexCoord4fColor4fNormal3fVertex4fSUN`
-- `image\gpu\glTexCoord4fColor4fNormal3fVertex4fvSUN`
-- `image\gpu\glTexCoord4fVertex4fSUN`
-- `image\gpu\glTexCoord4fVertex4fvSUN`
-- `image\gpu\glTexCoord4fv`
-- `image\gpu\glTexCoord4hNV`
-- `image\gpu\glTexCoord4hvNV`
-- `image\gpu\glTexCoord4i`
-- `image\gpu\glTexCoord4iv`
-- `image\gpu\glTexCoord4s`
-- `image\gpu\glTexCoord4sv`
-- `image\gpu\glTexCoord4xOES`
-- `image\gpu\glTexCoord4xvOES`
-- `image\gpu\glTexCoordFormatNV`
-- `image\gpu\glTexCoordP1ui`
-- `image\gpu\glTexCoordP1uiv`
-- `image\gpu\glTexCoordP2ui`
-- `image\gpu\glTexCoordP2uiv`
-- `image\gpu\glTexCoordP3ui`
-- `image\gpu\glTexCoordP3uiv`
-- `image\gpu\glTexCoordP4ui`
-- `image\gpu\glTexCoordP4uiv`
-- `image\gpu\glTexCoordPointer`
-- `image\gpu\glTexCoordPointerEXT`
-- `image\gpu\glTexCoordPointerListIBM`
-- `image\gpu\glTexCoordPointervINTEL`
+**Arguments**
+
+Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` selects packing.
+
+| Parameters | Meaning and use |
+| --- | --- |
+| `s`, `t`, `r`, `q`, `v`, `w`, `x`, `y`, `z`, `coords`, `p` | Texture-coordinate components or their array. Vector variants read the number of components stated in the method name. |
+| `target`, `texture`, `texunit` | Texture unit or object whose coordinates are set/read. |
+| `pointer`, `ptr`, `stride`, `ptrstride`, `size`, `type` | Coordinate array or buffer with offset; size is component count, type is component type, and stride is record spacing in bytes. vaobj selects a vertex array. |
+| `coord`, `count`, `n`, `tc`, `rc`, `swizzle`, `dst` | Selected coordinate, record count, component swizzle and result storage. |
+| `nx`, `ny`, `nz`, `g`, `b`, `a`, `c` | Additional normal or color in combined vertex-submission methods. |
+
+- [`image\gpu\glMultiTexCoord2dvARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L83985)
+- [`image\gpu\glMultiTexCoord2f`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L83998)
+- [`image\gpu\glMultiTexCoord2fARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84012)
+- [`image\gpu\glMultiTexCoord2fv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84026)
+- [`image\gpu\glMultiTexCoord2fvARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84039)
+- [`image\gpu\glMultiTexCoord2hNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84052)
+- [`image\gpu\glMultiTexCoord2hvNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84066)
+- [`image\gpu\glMultiTexCoord2i`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84079)
+- [`image\gpu\glMultiTexCoord2iARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84093)
+- [`image\gpu\glMultiTexCoord2iv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84107)
+- [`image\gpu\glMultiTexCoord2ivARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84120)
+- [`image\gpu\glMultiTexCoord2s`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84133)
+- [`image\gpu\glMultiTexCoord2sARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84147)
+- [`image\gpu\glMultiTexCoord2sv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84161)
+- [`image\gpu\glMultiTexCoord2svARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84174)
+- [`image\gpu\glMultiTexCoord2xOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84187)
+- [`image\gpu\glMultiTexCoord2xvOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84201)
+- [`image\gpu\glMultiTexCoord3bOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84214)
+- [`image\gpu\glMultiTexCoord3bvOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84229)
+- [`image\gpu\glMultiTexCoord3d`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84242)
+- [`image\gpu\glMultiTexCoord3dARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84257)
+- [`image\gpu\glMultiTexCoord3dv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84272)
+- [`image\gpu\glMultiTexCoord3dvARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84285)
+- [`image\gpu\glMultiTexCoord3f`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84298)
+- [`image\gpu\glMultiTexCoord3fARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84313)
+- [`image\gpu\glMultiTexCoord3fv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84328)
+- [`image\gpu\glMultiTexCoord3fvARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84341)
+- [`image\gpu\glMultiTexCoord3hNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84354)
+- [`image\gpu\glMultiTexCoord3hvNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84369)
+- [`image\gpu\glMultiTexCoord3i`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84382)
+- [`image\gpu\glMultiTexCoord3iARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84397)
+- [`image\gpu\glMultiTexCoord3iv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84412)
+- [`image\gpu\glMultiTexCoord3ivARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84425)
+- [`image\gpu\glMultiTexCoord3s`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84438)
+- [`image\gpu\glMultiTexCoord3sARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84453)
+- [`image\gpu\glMultiTexCoord3sv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84468)
+- [`image\gpu\glMultiTexCoord3svARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84481)
+- [`image\gpu\glMultiTexCoord3xOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84494)
+- [`image\gpu\glMultiTexCoord3xvOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84509)
+- [`image\gpu\glMultiTexCoord4bOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84522)
+- [`image\gpu\glMultiTexCoord4bvOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84538)
+- [`image\gpu\glMultiTexCoord4d`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84551)
+- [`image\gpu\glMultiTexCoord4dARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84567)
+- [`image\gpu\glMultiTexCoord4dv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84583)
+- [`image\gpu\glMultiTexCoord4dvARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84596)
+- [`image\gpu\glMultiTexCoord4f`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84609)
+- [`image\gpu\glMultiTexCoord4fARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84625)
+- [`image\gpu\glMultiTexCoord4fv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84641)
+- [`image\gpu\glMultiTexCoord4fvARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84654)
+- [`image\gpu\glMultiTexCoord4hNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84667)
+- [`image\gpu\glMultiTexCoord4hvNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84683)
+- [`image\gpu\glMultiTexCoord4i`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84696)
+- [`image\gpu\glMultiTexCoord4iARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84712)
+- [`image\gpu\glMultiTexCoord4iv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84728)
+- [`image\gpu\glMultiTexCoord4ivARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84741)
+- [`image\gpu\glMultiTexCoord4s`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84754)
+- [`image\gpu\glMultiTexCoord4sARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84770)
+- [`image\gpu\glMultiTexCoord4sv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84786)
+- [`image\gpu\glMultiTexCoord4svARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84799)
+- [`image\gpu\glMultiTexCoord4xOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84812)
+- [`image\gpu\glMultiTexCoord4xvOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84828)
+- [`image\gpu\glMultiTexCoordP1ui`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84841)
+- [`image\gpu\glMultiTexCoordP1uiv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84855)
+- [`image\gpu\glMultiTexCoordP2ui`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84869)
+- [`image\gpu\glMultiTexCoordP2uiv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84883)
+- [`image\gpu\glMultiTexCoordP3ui`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84897)
+- [`image\gpu\glMultiTexCoordP3uiv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84911)
+- [`image\gpu\glMultiTexCoordP4ui`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84925)
+- [`image\gpu\glMultiTexCoordP4uiv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84939)
+- [`image\gpu\glMultiTexCoordPointerEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84953)
+- [`image\gpu\glPassTexCoordATI`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L86993)
+- [`image\gpu\glReplacementCodeuiTexCoord2fColor4fNormal3fVertex3fSUN`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L92455)
+- [`image\gpu\glReplacementCodeuiTexCoord2fColor4fNormal3fVertex3fvSUN`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L92479)
+- [`image\gpu\glReplacementCodeuiTexCoord2fNormal3fVertex3fSUN`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L92495)
+- [`image\gpu\glReplacementCodeuiTexCoord2fNormal3fVertex3fvSUN`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L92515)
+- [`image\gpu\glReplacementCodeuiTexCoord2fVertex3fSUN`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L92530)
+- [`image\gpu\glReplacementCodeuiTexCoord2fVertex3fvSUN`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L92547)
+- [`image\gpu\glTexCoord1bOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95088)
+- [`image\gpu\glTexCoord1bvOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95100)
+- [`image\gpu\glTexCoord1d`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95112)
+- [`image\gpu\glTexCoord1dv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95124)
+- [`image\gpu\glTexCoord1f`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95136)
+- [`image\gpu\glTexCoord1fv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95148)
+- [`image\gpu\glTexCoord1hNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95160)
+- [`image\gpu\glTexCoord1hvNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95172)
+- [`image\gpu\glTexCoord1i`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95184)
+- [`image\gpu\glTexCoord1iv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95196)
+- [`image\gpu\glTexCoord1s`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95208)
+- [`image\gpu\glTexCoord1sv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95220)
+- [`image\gpu\glTexCoord1xOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95232)
+- [`image\gpu\glTexCoord1xvOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95244)
+- [`image\gpu\glTexCoord2bOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95256)
+- [`image\gpu\glTexCoord2bvOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95269)
+- [`image\gpu\glTexCoord2d`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95281)
+- [`image\gpu\glTexCoord2dv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95294)
+- [`image\gpu\glTexCoord2f`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95306)
+- [`image\gpu\glTexCoord2fColor3fVertex3fSUN`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95319)
+- [`image\gpu\glTexCoord2fColor3fVertex3fvSUN`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95338)
+- [`image\gpu\glTexCoord2fColor4fNormal3fVertex3fSUN`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95352)
+- [`image\gpu\glTexCoord2fColor4fNormal3fVertex3fvSUN`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95375)
+- [`image\gpu\glTexCoord2fColor4ubVertex3fSUN`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95390)
+- [`image\gpu\glTexCoord2fColor4ubVertex3fvSUN`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95410)
+- [`image\gpu\glTexCoord2fNormal3fVertex3fSUN`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95424)
+- [`image\gpu\glTexCoord2fNormal3fVertex3fvSUN`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95443)
+- [`image\gpu\glTexCoord2fVertex3fSUN`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95457)
+- [`image\gpu\glTexCoord2fVertex3fvSUN`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95473)
+- [`image\gpu\glTexCoord2fv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95486)
+- [`image\gpu\glTexCoord2hNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95498)
+- [`image\gpu\glTexCoord2hvNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95511)
+- [`image\gpu\glTexCoord2i`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95523)
+- [`image\gpu\glTexCoord2iv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95536)
+- [`image\gpu\glTexCoord2s`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95548)
+- [`image\gpu\glTexCoord2sv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95561)
+- [`image\gpu\glTexCoord2xOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95573)
+- [`image\gpu\glTexCoord2xvOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95586)
+- [`image\gpu\glTexCoord3bOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95598)
+- [`image\gpu\glTexCoord3bvOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95612)
+- [`image\gpu\glTexCoord3d`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95624)
+- [`image\gpu\glTexCoord3dv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95638)
+- [`image\gpu\glTexCoord3f`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95650)
+- [`image\gpu\glTexCoord3fv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95664)
+- [`image\gpu\glTexCoord3hNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95676)
+- [`image\gpu\glTexCoord3hvNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95690)
+- [`image\gpu\glTexCoord3i`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95702)
+- [`image\gpu\glTexCoord3iv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95716)
+- [`image\gpu\glTexCoord3s`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95728)
+- [`image\gpu\glTexCoord3sv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95742)
+- [`image\gpu\glTexCoord3xOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95754)
+- [`image\gpu\glTexCoord3xvOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95768)
+- [`image\gpu\glTexCoord4bOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95780)
+- [`image\gpu\glTexCoord4bvOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95795)
+- [`image\gpu\glTexCoord4d`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95807)
+- [`image\gpu\glTexCoord4dv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95822)
+- [`image\gpu\glTexCoord4f`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95834)
+- [`image\gpu\glTexCoord4fColor4fNormal3fVertex4fSUN`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95849)
+- [`image\gpu\glTexCoord4fColor4fNormal3fVertex4fvSUN`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95875)
+- [`image\gpu\glTexCoord4fVertex4fSUN`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95890)
+- [`image\gpu\glTexCoord4fVertex4fvSUN`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95909)
+- [`image\gpu\glTexCoord4fv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95922)
+- [`image\gpu\glTexCoord4hNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95934)
+- [`image\gpu\glTexCoord4hvNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95949)
+- [`image\gpu\glTexCoord4i`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95961)
+- [`image\gpu\glTexCoord4iv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95976)
+- [`image\gpu\glTexCoord4s`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95988)
+- [`image\gpu\glTexCoord4sv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96003)
+- [`image\gpu\glTexCoord4xOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96015)
+- [`image\gpu\glTexCoord4xvOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96030)
+- [`image\gpu\glTexCoordFormatNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96042)
+- [`image\gpu\glTexCoordP1ui`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96056)
+- [`image\gpu\glTexCoordP1uiv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96069)
+- [`image\gpu\glTexCoordP2ui`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96082)
+- [`image\gpu\glTexCoordP2uiv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96095)
+- [`image\gpu\glTexCoordP3ui`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96108)
+- [`image\gpu\glTexCoordP3uiv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96121)
+- [`image\gpu\glTexCoordP4ui`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96134)
+- [`image\gpu\glTexCoordP4uiv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96147)
+- [`image\gpu\glTexCoordPointer`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96160)
+- [`image\gpu\glTexCoordPointerEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96175)
+- [`image\gpu\glTexCoordPointerListIBM`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96191)
+- [`image\gpu\glTexCoordPointervINTEL`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96207)
 
 <a id="family-textures-settings"></a>
 ### Color, sampling and environment settings
 
-- `image\gpu\glMultiTexEnvfEXT`
-- `image\gpu\glMultiTexEnvfvEXT`
-- `image\gpu\glMultiTexEnviEXT`
-- `image\gpu\glMultiTexEnvivEXT`
-- `image\gpu\glPrioritizeTextures`
-- `image\gpu\glPrioritizeTexturesEXT`
-- `image\gpu\glPrioritizeTexturesxOES`
-- `image\gpu\glSharpenTexFuncSGIS`
-- `image\gpu\glTexEnvf`
-- `image\gpu\glTexEnvfv`
-- `image\gpu\glTexEnvi`
-- `image\gpu\glTexEnviv`
-- `image\gpu\glTexEnvxOES`
-- `image\gpu\glTexEnvxvOES`
-- `image\gpu\glTextureColorMaskSGIS`
-- `image\gpu\glTextureLightEXT`
-- `image\gpu\glTextureMaterialEXT`
-- `image\gpu\glTextureNormalEXT`
+**Arguments**
+
+| Parameters | Meaning and use |
+| --- | --- |
+| `textures`, `texunit`, `target` | Texture, sampler or their arrays; unit/texunit selects a texture unit, and first selects the first slot for a multi-object binding. |
+| `pname`, `param`, `params` | pname/attribute selects a property. Set/Parameter takes its new value; Get/Query writes an output parameter. |
+| `alpha`, `red`, `green`, `blue` | Texture color-modulation factors. |
+| `mode`, `face` | Blend/scale mode or selected face/texture-environment mode. |
+| `n`, `priorities`, `points` | Texture count and priorities, color/control-point table or texture debug name. |
+
+- [`image\gpu\glMultiTexEnvfEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84969)
+- [`image\gpu\glMultiTexEnvfvEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84984)
+- [`image\gpu\glMultiTexEnviEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L84999)
+- [`image\gpu\glMultiTexEnvivEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L85014)
+- [`image\gpu\glPrioritizeTextures`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L88285)
+- [`image\gpu\glPrioritizeTexturesEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L88299)
+- [`image\gpu\glPrioritizeTexturesxOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L88313)
+- [`image\gpu\glSharpenTexFuncSGIS`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L94180)
+- [`image\gpu\glTexEnvf`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96221)
+- [`image\gpu\glTexEnvfv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96235)
+- [`image\gpu\glTexEnvi`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96249)
+- [`image\gpu\glTexEnviv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96263)
+- [`image\gpu\glTexEnvxOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96277)
+- [`image\gpu\glTexEnvxvOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96291)
+- [`image\gpu\glTextureColorMaskSGIS`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97460)
+- [`image\gpu\glTextureLightEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97633)
+- [`image\gpu\glTextureMaterialEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97645)
+- [`image\gpu\glTextureNormalEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97658)
 
 <a id="family-textures-view"></a>
 ### Views and memory placement
 
-- `image\gpu\glTexAttachMemoryNV`
-- `image\gpu\glTexBuffer`
-- `image\gpu\glTexBufferARB`
-- `image\gpu\glTexBufferEXT`
-- `image\gpu\glTexBufferOES`
-- `image\gpu\glTexBufferRange`
-- `image\gpu\glTexBufferRangeEXT`
-- `image\gpu\glTexBufferRangeOES`
-- `image\gpu\glTexPageCommitmentARB`
-- `image\gpu\glTexPageCommitmentEXT`
-- `image\gpu\glTexPageCommitmentMemNV`
-- `image\gpu\glTextureAttachMemoryNV`
-- `image\gpu\glTextureBuffer`
-- `image\gpu\glTextureBufferEXT`
-- `image\gpu\glTextureBufferRange`
-- `image\gpu\glTextureBufferRangeEXT`
-- `image\gpu\glTexturePageCommitmentEXT`
-- `image\gpu\glTexturePageCommitmentMemNV`
+**Arguments**
+
+| Parameters | Meaning and use |
+| --- | --- |
+| `texture`, `target` | Texture, sampler or their arrays; unit/texunit selects a texture unit, and first selects the first slot for a multi-object binding. |
+| `internalformat` | Storage format and transferred component type. internalformat describes GPU storage; format/type describes transferred data. |
+| `buffer`, `memory`, `offset`, `size` | Buffer/memory object, byte offset/range length; pointer is an external-memory address. |
+| `level`, `layer`, `xoffset`, `yoffset`, `zoffset`, `width`, `height`, `depth`, `commit` | Sparse-texture region and whether its pages are committed or released. |
+
+- [`image\gpu\glTexAttachMemoryNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L94944)
+- [`image\gpu\glTexBuffer`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L94958)
+- [`image\gpu\glTexBufferARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L94972)
+- [`image\gpu\glTexBufferEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L94986)
+- [`image\gpu\glTexBufferOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95000)
+- [`image\gpu\glTexBufferRange`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95014)
+- [`image\gpu\glTexBufferRangeEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95030)
+- [`image\gpu\glTexBufferRangeOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L95046)
+- [`image\gpu\glTexPageCommitmentARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96657)
+- [`image\gpu\glTexPageCommitmentEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96677)
+- [`image\gpu\glTexPageCommitmentMemNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96697)
+- [`image\gpu\glTextureAttachMemoryNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97362)
+- [`image\gpu\glTextureBuffer`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97398)
+- [`image\gpu\glTextureBufferEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97412)
+- [`image\gpu\glTextureBufferRange`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97427)
+- [`image\gpu\glTextureBufferRangeEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97443)
+- [`image\gpu\glTexturePageCommitmentEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97670)
+- [`image\gpu\glTexturePageCommitmentMemNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L97690)
 
 <a id="family-textures-motion"></a>
 ### Motion estimation and extrapolation
 
-- `image\gpu\glTexEstimateMotionQCOM`
-- `image\gpu\glTexEstimateMotionRegionsQCOM`
+**Arguments**
+
+| Parameters | Meaning and use |
+| --- | --- |
+| `ref`, `target` | Equal-sized input images: GL_R8 or an EGLImage with a luminance plane. Dimensions are multiples of the motion-search block size. |
+| `output` | GL_RGBA16F output texture with one texel per search block. R/G receives X/Y displacement in pixels. |
+| `mask` | GL_R8UI texture matching output dimensions. Zero skips the corresponding block; a nonzero texel enables it. |
+
+- [`image\gpu\glTexEstimateMotionQCOM`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96305)
+- [`image\gpu\glTexEstimateMotionRegionsQCOM`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L96319)
 
 <a id="family-textures-coordinates-extra"></a>
 ### Texture coordinates and matrix
 
-- `image\gpu\sgl_t2f`
+**Arguments**
+
+| Parameters | Meaning and use |
+| --- | --- |
+| `u`, `v` | Two texture coordinates of the current vertex. The texture-matrix selection method takes no arguments. |
+
+- [`image\gpu\sgl_t2f`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L8532)
 
 [All operator groups](../operators.en.md) · [Graphics and GPU](image-gpu.en.md)

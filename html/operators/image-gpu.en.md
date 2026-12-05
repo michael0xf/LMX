@@ -4,6 +4,8 @@ Graphics and GPU — the SDL 3 and Sokol libraries.
 
 [All operator groups](../operators.en.md)
 
+Tables use native parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
+
 Group: `image\gpu`.
 
 | Library | Help | Adapters | What it does |
@@ -54,51 +56,67 @@ Group: `image\gpu`.
 
 Resource loading separates submitting a request from handling arriving data. Initialize the loader, send a request, advance its work regularly and retain the destination buffer until the request completes.
 
-- `image\gpu\sfetch_bind_buffer`
-- `image\gpu\sfetch_cancel`
-- `image\gpu\sfetch_continue`
-- `image\gpu\sfetch_desc`
-- `image\gpu\sfetch_dowork`
-- `image\gpu\sfetch_handle_valid`
-- `image\gpu\sfetch_max_path`
-- `image\gpu\sfetch_max_userdata_bytes`
-- `image\gpu\sfetch_pause`
-- `image\gpu\sfetch_send`
-- `image\gpu\sfetch_setup`
-- `image\gpu\sfetch_shutdown`
-- `image\gpu\sfetch_unbind_buffer`
-- `image\gpu\sfetch_valid`
+**Arguments**
+
+| Parameters | Meaning and use |
+| --- | --- |
+| `desc`, `request` | Resource or request description: source, destination and loading options. |
+| `h`, `buffer` | Request handle and buffer supplied to the loader. Keep the buffer alive until the request completes. |
+
+- [`image\gpu\sfetch_bind_buffer`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5712)
+- [`image\gpu\sfetch_cancel`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5725)
+- [`image\gpu\sfetch_continue`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5737)
+- [`image\gpu\sfetch_desc`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5749)
+- [`image\gpu\sfetch_dowork`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L4006)
+- [`image\gpu\sfetch_handle_valid`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5760)
+- [`image\gpu\sfetch_max_path`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L4011)
+- [`image\gpu\sfetch_max_userdata_bytes`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L4017)
+- [`image\gpu\sfetch_pause`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5772)
+- [`image\gpu\sfetch_send`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5784)
+- [`image\gpu\sfetch_setup`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5796)
+- [`image\gpu\sfetch_shutdown`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L4023)
+- [`image\gpu\sfetch_unbind_buffer`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5808)
+- [`image\gpu\sfetch_valid`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5820)
 
 <a id="purpose-geometry"></a>
 ## Geometric primitives
 
 Primitive generators fill vertex and index arrays. Determine the required sizes, then provide storage for the selected plane, box, sphere, cylinder or torus.
 
-- `image\gpu\sshape_box_sizes`
-- `image\gpu\sshape_build_box`
-- `image\gpu\sshape_build_cylinder`
-- `image\gpu\sshape_build_plane`
-- `image\gpu\sshape_build_sphere`
-- `image\gpu\sshape_build_torus`
-- `image\gpu\sshape_color_3b`
-- `image\gpu\sshape_color_3f`
-- `image\gpu\sshape_color_4b`
-- `image\gpu\sshape_color_4f`
-- `image\gpu\sshape_color_vertex_attr_state`
-- `image\gpu\sshape_cylinder_sizes`
-- `image\gpu\sshape_element_range`
-- `image\gpu\sshape_index_buffer_desc`
-- `image\gpu\sshape_mat4`
-- `image\gpu\sshape_mat4_transpose`
-- `image\gpu\sshape_normal_vertex_attr_state`
-- `image\gpu\sshape_plane_sizes`
-- `image\gpu\sshape_position_vertex_attr_state`
-- `image\gpu\sshape_sphere_sizes`
-- `image\gpu\sshape_texcoord_vertex_attr_state`
-- `image\gpu\sshape_torus_sizes`
-- `image\gpu\sshape_vertex_buffer_desc`
-- `image\gpu\sshape_vertex_buffer_layout_state`
-- `image\gpu\sshape_vertex_size`
+**Arguments**
+
+| Parameters | Meaning and use |
+| --- | --- |
+| `state`, `params` | Mesh-builder state and shape parameters. |
+| `rings`, `sides`, `slices`, `stacks`, `tiles` | Circumferential, vertical or grid subdivisions controlling shape detail. |
+| `r`, `g`, `b`, `a` | Geometry color components. |
+| `m`, `components`, `vertex_size` | Transform matrix, vertex-component selection and size of one vertex record. |
+
+- [`image\gpu\sshape_box_sizes`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L9116)
+- [`image\gpu\sshape_build_box`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L9129)
+- [`image\gpu\sshape_build_cylinder`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L9142)
+- [`image\gpu\sshape_build_plane`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L9155)
+- [`image\gpu\sshape_build_sphere`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L9168)
+- [`image\gpu\sshape_build_torus`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L9181)
+- [`image\gpu\sshape_color_3b`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L9194)
+- [`image\gpu\sshape_color_3f`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L9208)
+- [`image\gpu\sshape_color_4b`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L9222)
+- [`image\gpu\sshape_color_4f`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L9237)
+- [`image\gpu\sshape_color_vertex_attr_state`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L9252)
+- [`image\gpu\sshape_cylinder_sizes`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L9264)
+- [`image\gpu\sshape_element_range`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L9278)
+- [`image\gpu\sshape_index_buffer_desc`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L9290)
+- [`image\gpu\sshape_mat4`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L9302)
+- [`image\gpu\sshape_mat4_transpose`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L9314)
+- [`image\gpu\sshape_normal_vertex_attr_state`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L9326)
+- [`image\gpu\sshape_plane_sizes`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L9338)
+- [`image\gpu\sshape_position_vertex_attr_state`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L9351)
+- [`image\gpu\sshape_sphere_sizes`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L9363)
+- [`image\gpu\sshape_texcoord_vertex_attr_state`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L9377)
+- [`image\gpu\sshape_torus_sizes`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L9389)
+- [`image\gpu\sshape_vertex_buffer_desc`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L9403)
+- [`image\gpu\sshape_vertex_buffer_layout_state`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L9415)
+- [`image\gpu\sshape_vertex_size`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L9427)
 
 <a id="purpose-feedback"></a>
 ## Transform feedback
@@ -108,248 +126,343 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 <a id="family-feedback-primitive-feedback"></a>
 ### Processed-primitive feedback buffer
 
-- `image\gpu\glFeedbackBuffer`
-- `image\gpu\glFeedbackBufferxOES`
+**Arguments**
+
+| Parameters | Meaning and use |
+| --- | --- |
+| `buffer`, `size`, `n` | Feedback output array and capacity in elements. Prepare it before enabling feedback mode. |
+| `type` | Feedback record layout: coordinates, color and other returned components. |
+
+- [`image\gpu\glFeedbackBuffer`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70734)
+- [`image\gpu\glFeedbackBufferxOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70748)
 
 <a id="family-feedback-capture"></a>
 ### Controlling vertex-output capture
 
-- `image\gpu\glBeginTransformFeedback`
-- `image\gpu\glBeginTransformFeedbackEXT`
-- `image\gpu\glBeginTransformFeedbackNV`
-- `image\gpu\glEndTransformFeedback`
-- `image\gpu\glEndTransformFeedbackEXT`
-- `image\gpu\glEndTransformFeedbackNV`
-- `image\gpu\glPauseTransformFeedback`
-- `image\gpu\glPauseTransformFeedbackNV`
-- `image\gpu\glResumeTransformFeedback`
-- `image\gpu\glResumeTransformFeedbackNV`
+**Arguments**
+
+| Parameters | Meaning and use |
+| --- | --- |
+| `primitiveMode` | Primitive category captured by BeginTransformFeedback: points, lines or triangles. End/Pause/Resume operate on the current capture without arguments. |
+
+- [`image\gpu\glBeginTransformFeedback`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L61616)
+- [`image\gpu\glBeginTransformFeedbackEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L61628)
+- [`image\gpu\glBeginTransformFeedbackNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L61640)
+- [`image\gpu\glEndTransformFeedback`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70233)
+- [`image\gpu\glEndTransformFeedbackEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70244)
+- [`image\gpu\glEndTransformFeedbackNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70255)
+- [`image\gpu\glPauseTransformFeedback`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L87413)
+- [`image\gpu\glPauseTransformFeedbackNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L87424)
+- [`image\gpu\glResumeTransformFeedback`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L92732)
+- [`image\gpu\glResumeTransformFeedbackNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L92743)
 
 <a id="family-feedback-outputs"></a>
 ### Selecting outputs and destination buffers
 
-- `image\gpu\glActiveVaryingNV`
-- `image\gpu\glGetActiveVaryingNV`
-- `image\gpu\glGetTransformFeedbackVarying`
-- `image\gpu\glGetTransformFeedbackVaryingEXT`
-- `image\gpu\glGetTransformFeedbackVaryingNV`
-- `image\gpu\glGetVaryingLocationNV`
-- `image\gpu\glTransformFeedbackAttribsNV`
-- `image\gpu\glTransformFeedbackBufferBase`
-- `image\gpu\glTransformFeedbackBufferRange`
-- `image\gpu\glTransformFeedbackStreamAttribsNV`
-- `image\gpu\glTransformFeedbackVaryings`
-- `image\gpu\glTransformFeedbackVaryingsEXT`
-- `image\gpu\glTransformFeedbackVaryingsNV`
+**Arguments**
+
+| Parameters | Meaning and use |
+| --- | --- |
+| `size`, `length` | For Get*Varying, size returns the variable’s element count and length its name length. For TransformFeedbackBufferRange, size is the bound range’s byte length. |
+| `program`, `xfb` | Program providing vertex-stage outputs, or transform-feedback object. |
+| `varyings`, `name`, `attribs`, `locations`, `location`, `bufstreams`, `count` | Names or indices of outputs to capture and their count. locations/attribs select outputs; bufstreams assigns streams. |
+| `buffer`, `bufferMode`, `index`, `nbuffers` | Destination buffer, interleaved/separate storage mode and binding index. nbuffers counts buffer descriptions. |
+| `offset` | Buffer offset and range length in bytes. offsets/sizes arrays specify one range per bound buffer. |
+| `bufSize`, `type` | Name-buffer capacity, actual name length and queried variable type. |
+
+- [`image\gpu\glActiveVaryingNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L61140)
+- [`image\gpu\glGetActiveVaryingNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L72861)
+- [`image\gpu\glGetTransformFeedbackVarying`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L78155)
+- [`image\gpu\glGetTransformFeedbackVaryingEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L78173)
+- [`image\gpu\glGetTransformFeedbackVaryingNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L78191)
+- [`image\gpu\glGetVaryingLocationNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L78623)
+- [`image\gpu\glTransformFeedbackAttribsNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L98393)
+- [`image\gpu\glTransformFeedbackBufferBase`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L98407)
+- [`image\gpu\glTransformFeedbackBufferRange`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L98421)
+- [`image\gpu\glTransformFeedbackStreamAttribsNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L98437)
+- [`image\gpu\glTransformFeedbackVaryings`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L98453)
+- [`image\gpu\glTransformFeedbackVaryingsEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L98468)
+- [`image\gpu\glTransformFeedbackVaryingsNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L98483)
 
 <a id="family-feedback-reuse"></a>
 ### Drawing captured results
 
-- `image\gpu\glDrawTransformFeedback`
-- `image\gpu\glDrawTransformFeedbackEXT`
-- `image\gpu\glDrawTransformFeedbackInstanced`
-- `image\gpu\glDrawTransformFeedbackInstancedEXT`
-- `image\gpu\glDrawTransformFeedbackNV`
-- `image\gpu\glDrawTransformFeedbackStream`
-- `image\gpu\glDrawTransformFeedbackStreamInstanced`
+**Arguments**
+
+| Parameters | Meaning and use |
+| --- | --- |
+| `id` | Transform-feedback object containing previously captured vertices. |
+| `mode`, `stream`, `instancecount` | Primitive mode, selected stream and draw instance count. |
+
+- [`image\gpu\glDrawTransformFeedback`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L69581)
+- [`image\gpu\glDrawTransformFeedbackEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L69594)
+- [`image\gpu\glDrawTransformFeedbackInstanced`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L69607)
+- [`image\gpu\glDrawTransformFeedbackInstancedEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L69621)
+- [`image\gpu\glDrawTransformFeedbackNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L69635)
+- [`image\gpu\glDrawTransformFeedbackStream`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L69648)
+- [`image\gpu\glDrawTransformFeedbackStreamInstanced`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L69662)
 
 <a id="family-feedback-objects"></a>
 ### Transform-feedback objects and state
 
-- `image\gpu\glBindTransformFeedback`
-- `image\gpu\glBindTransformFeedbackNV`
-- `image\gpu\glCreateTransformFeedbacks`
-- `image\gpu\glDeleteTransformFeedbacks`
-- `image\gpu\glDeleteTransformFeedbacksNV`
-- `image\gpu\glGenTransformFeedbacks`
-- `image\gpu\glGenTransformFeedbacksNV`
-- `image\gpu\glGetTransformFeedbacki64_v`
-- `image\gpu\glGetTransformFeedbacki_v`
-- `image\gpu\glGetTransformFeedbackiv`
-- `image\gpu\glIsTransformFeedback`
-- `image\gpu\glIsTransformFeedbackNV`
+**Arguments**
+
+| Parameters | Meaning and use |
+| --- | --- |
+| `id`, `ids`, `xfb`, `n` | Transform-feedback object, or object array and count. Creation fills the ID array; deletion reads it. |
+| `target` | Bound-object category or operation endpoint. For example, target selects a buffer or texture kind, rather than an object ID. |
+| `pname`, `param` | pname/attribute selects a property. Set/Parameter takes its new value; Get/Query writes an output parameter. |
+| `index` | Buffer-binding index to query. |
+
+- [`image\gpu\glBindTransformFeedback`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L62274)
+- [`image\gpu\glBindTransformFeedbackNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L62287)
+- [`image\gpu\glCreateTransformFeedbacks`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L67361)
+- [`image\gpu\glDeleteTransformFeedbacks`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L68160)
+- [`image\gpu\glDeleteTransformFeedbacksNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L68173)
+- [`image\gpu\glGenTransformFeedbacks`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L72522)
+- [`image\gpu\glGenTransformFeedbacksNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L72535)
+- [`image\gpu\glGetTransformFeedbacki64_v`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L78205)
+- [`image\gpu\glGetTransformFeedbacki_v`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L78220)
+- [`image\gpu\glGetTransformFeedbackiv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L78235)
+- [`image\gpu\glIsTransformFeedback`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L81185)
+- [`image\gpu\glIsTransformFeedbackNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L81197)
 
 <a id="purpose-surfaces"></a>
 ## Surface evaluation and tessellation
 
 These operations describe parametric surfaces and subdivision settings. Control points define the shape; the selected evaluation mode determines the resulting drawing primitives.
 
-- `image\gpu\glDeformSGIX`
-- `image\gpu\glDeformationMap3dSGIX`
-- `image\gpu\glDeformationMap3fSGIX`
-- `image\gpu\glEvalCoord1d`
-- `image\gpu\glEvalCoord1dv`
-- `image\gpu\glEvalCoord1f`
-- `image\gpu\glEvalCoord1fv`
-- `image\gpu\glEvalCoord1xOES`
-- `image\gpu\glEvalCoord1xvOES`
-- `image\gpu\glEvalCoord2d`
-- `image\gpu\glEvalCoord2dv`
-- `image\gpu\glEvalCoord2f`
-- `image\gpu\glEvalCoord2fv`
-- `image\gpu\glEvalCoord2xOES`
-- `image\gpu\glEvalCoord2xvOES`
-- `image\gpu\glEvalMapsNV`
-- `image\gpu\glEvalMesh1`
-- `image\gpu\glEvalMesh2`
-- `image\gpu\glEvalPoint1`
-- `image\gpu\glEvalPoint2`
-- `image\gpu\glEvaluateDepthValuesARB`
-- `image\gpu\glLoadIdentityDeformationMapSGIX`
-- `image\gpu\glMap1d`
-- `image\gpu\glMap1f`
-- `image\gpu\glMap1xOES`
-- `image\gpu\glMap2d`
-- `image\gpu\glMap2f`
-- `image\gpu\glMap2xOES`
-- `image\gpu\glMapGrid1d`
-- `image\gpu\glMapGrid1f`
-- `image\gpu\glMapGrid1xOES`
-- `image\gpu\glMapGrid2d`
-- `image\gpu\glMapGrid2f`
-- `image\gpu\glMapGrid2xOES`
-- `image\gpu\glMapParameterfvNV`
-- `image\gpu\glMapParameterivNV`
-- `image\gpu\glPatchParameterfv`
-- `image\gpu\glPatchParameteri`
-- `image\gpu\glPatchParameteriEXT`
-- `image\gpu\glPatchParameteriOES`
-- `image\gpu\glReferencePlaneSGIX`
-- `image\gpu\glTessellationFactorAMD`
-- `image\gpu\glTessellationModeAMD`
-- `image\gpu\glMapControlPointsNV`
-- `image\gpu\glPNTrianglesfATI`
-- `image\gpu\glPNTrianglesiATI`
+**Arguments**
+
+| Parameters | Meaning and use |
+| --- | --- |
+| `ustride`, `vstride`, `packed` | Map1/Map2 strides use array elements. MapControlPointsNV ustride/vstride uses bytes, and packed selects densely ordered control points. |
+| `target` | Bound-object category or operation endpoint. For example, target selects a buffer or texture kind, rather than an object ID. |
+| `points`, `coords`, `values` | Control points for a parametric curve/surface, or patch parameter values. |
+| `u`, `v`, `u1`, `u2`, `v1`, `v2`, `w1`, `w2` | Parametric coordinates and per-axis domain bounds. |
+| `stride`, `wstride`, `order`, `uorder`, `vorder`, `worder` | Control-point spacing in array elements and control-point count along each axis. |
+| `i`, `j`, `i1`, `i2`, `j1`, `j2`, `un`, `vn`, `n`, `factor` | Grid indices/bounds and subdivisions. factor specifies tessellation density. |
+| `mode`, `type`, `equation`, `mask`, `index`, `pname`, `param`, `params`, `value` | Evaluation mode, selected surface/patch parameter and its value. equation supplies clipping-plane coefficients; packed is a packed value. |
+
+- [`image\gpu\glDeformSGIX`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L67623)
+- [`image\gpu\glDeformationMap3dSGIX`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L67635)
+- [`image\gpu\glDeformationMap3fSGIX`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L67660)
+- [`image\gpu\glEvalCoord1d`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70289)
+- [`image\gpu\glEvalCoord1dv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70301)
+- [`image\gpu\glEvalCoord1f`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70313)
+- [`image\gpu\glEvalCoord1fv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70325)
+- [`image\gpu\glEvalCoord1xOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70337)
+- [`image\gpu\glEvalCoord1xvOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70349)
+- [`image\gpu\glEvalCoord2d`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70361)
+- [`image\gpu\glEvalCoord2dv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70374)
+- [`image\gpu\glEvalCoord2f`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70386)
+- [`image\gpu\glEvalCoord2fv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70399)
+- [`image\gpu\glEvalCoord2xOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70411)
+- [`image\gpu\glEvalCoord2xvOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70424)
+- [`image\gpu\glEvalMapsNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70436)
+- [`image\gpu\glEvalMesh1`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70449)
+- [`image\gpu\glEvalMesh2`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70463)
+- [`image\gpu\glEvalPoint1`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70479)
+- [`image\gpu\glEvalPoint2`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70491)
+- [`image\gpu\glEvaluateDepthValuesARB`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70504)
+- [`image\gpu\glLoadIdentityDeformationMapSGIX`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L81674)
+- [`image\gpu\glMap1d`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L81982)
+- [`image\gpu\glMap1f`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L81999)
+- [`image\gpu\glMap1xOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L82016)
+- [`image\gpu\glMap2d`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L82033)
+- [`image\gpu\glMap2f`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L82054)
+- [`image\gpu\glMap2xOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L82075)
+- [`image\gpu\glMapGrid1d`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L82185)
+- [`image\gpu\glMapGrid1f`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L82199)
+- [`image\gpu\glMapGrid1xOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L82213)
+- [`image\gpu\glMapGrid2d`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L82227)
+- [`image\gpu\glMapGrid2f`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L82244)
+- [`image\gpu\glMapGrid2xOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L82261)
+- [`image\gpu\glMapParameterfvNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L82345)
+- [`image\gpu\glMapParameterivNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L82359)
+- [`image\gpu\glPatchParameterfv`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L87031)
+- [`image\gpu\glPatchParameteri`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L87044)
+- [`image\gpu\glPatchParameteriEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L87057)
+- [`image\gpu\glPatchParameteriOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L87070)
+- [`image\gpu\glReferencePlaneSGIX`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L92051)
+- [`image\gpu\glTessellationFactorAMD`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L94883)
+- [`image\gpu\glTessellationModeAMD`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L94895)
+- [`image\gpu\glMapControlPointsNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L82165)
+- [`image\gpu\glPNTrianglesfATI`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L86967)
+- [`image\gpu\glPNTrianglesiATI`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L86980)
 
 <a id="purpose-interop"></a>
 ## Video resource interoperability
 
 Resource interoperation connects a graphics object to memory or an image owned by another subsystem. Ownership, format and synchronization remain part of that boundary.
 
-- `image\gpu\SDL_GDKResumeGPU` — Call this to resume GPU operation on Xbox when you receive the SDL_EVENT_WILL_ENTER_FOREGROUND event.
-- `image\gpu\glBeginVideoCaptureNV`
-- `image\gpu\glBindVideoCaptureStreamBufferNV`
-- `image\gpu\glBindVideoCaptureStreamTextureNV`
-- `image\gpu\glEndVideoCaptureNV`
-- `image\gpu\glGetVideoCaptureStreamdvNV`
-- `image\gpu\glGetVideoCaptureStreamfvNV`
-- `image\gpu\glGetVideoCaptureStreamivNV`
-- `image\gpu\glGetVideoCaptureivNV`
-- `image\gpu\glLGPUInterlockNVX`
-- `image\gpu\glPresentFrameDualFillNV`
-- `image\gpu\glPresentFrameKeyedNV`
-- `image\gpu\glVDPAUFiniNV`
-- `image\gpu\glVDPAUGetSurfaceivNV`
-- `image\gpu\glVDPAUInitNV`
-- `image\gpu\glVDPAUIsSurfaceNV`
-- `image\gpu\glVDPAUMapSurfacesNV`
-- `image\gpu\glVDPAURegisterOutputSurfaceNV`
-- `image\gpu\glVDPAURegisterVideoSurfaceNV`
-- `image\gpu\glVDPAURegisterVideoSurfaceWithPictureStructureNV`
-- `image\gpu\glVDPAUSurfaceAccessNV`
-- `image\gpu\glVDPAUUnmapSurfacesNV`
-- `image\gpu\glVDPAUUnregisterSurfaceNV`
-- `image\gpu\glVideoCaptureNV`
-- `image\gpu\glVideoCaptureStreamParameterdvNV`
-- `image\gpu\glVideoCaptureStreamParameterfvNV`
-- `image\gpu\glVideoCaptureStreamParameterivNV`
+**Arguments**
+
+| Parameters | Meaning and use |
+| --- | --- |
+| `type`, `target0`, `target1`, `target2`, `target3`, `fill0`, `fill1`, `fill2`, `fill3`, `key0`, `key1` | type selects a complete frame or field pair. target0…target3 specifies a texture/renderbuffer kind; fill supplies color images, key supplies key-channel images. |
+| `minPresentTime`, `beginPresentTimeId`, `presentDurationId` | Earliest presentation time in nanoseconds and queries for actual presentation start/frame presentation count. |
+| `vdpDevice`, `device`, `getProcAddress` | Native video device and its procedure lookup function. |
+| `vdpSurface`, `surface`, `surfaces`, `numSurface`, `numSurfaces`, `access` | Video surfaces, their count and allowed access for GPU sharing. |
+| `target`, `texture`, `textureNames`, `numTextureNames` | Texture kind and texture IDs associated with the video surface. |
+| `video_slot`, `video_capture_slot`, `stream` | Presentation/capture slot and stream index within the slot. |
+| `capture_time`, `sequence_num` | Earliest presentation time, queries for presentation start/duration and output capture time/frame number. |
+| `pname`, `params`, `values`, `count`, `length`, `offset`, `frame_region`, `isFrameStructure` | Selected video-stream property, value array and length; offset locates data, frame_region selects the frame region, and isFrameStructure specifies frame structure. |
+
+- [`image\gpu\SDL_GDKResumeGPU`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45939) — Call this to resume GPU operation on Xbox when you receive the SDL_EVENT_WILL_ENTER_FOREGROUND event.
+- [`image\gpu\glBeginVideoCaptureNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L61663)
+- [`image\gpu\glBindVideoCaptureStreamBufferNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L62379)
+- [`image\gpu\glBindVideoCaptureStreamTextureNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L62394)
+- [`image\gpu\glEndVideoCaptureNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L70277)
+- [`image\gpu\glGetVideoCaptureStreamdvNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L79060)
+- [`image\gpu\glGetVideoCaptureStreamfvNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L79075)
+- [`image\gpu\glGetVideoCaptureStreamivNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L79090)
+- [`image\gpu\glGetVideoCaptureivNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L79105)
+- [`image\gpu\glLGPUInterlockNVX`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L81299)
+- [`image\gpu\glPresentFrameDualFillNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L88147)
+- [`image\gpu\glPresentFrameKeyedNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L88171)
+- [`image\gpu\glVDPAUFiniNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L100553)
+- [`image\gpu\glVDPAUGetSurfaceivNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L100564)
+- [`image\gpu\glVDPAUInitNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L100580)
+- [`image\gpu\glVDPAUIsSurfaceNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L100593)
+- [`image\gpu\glVDPAUMapSurfacesNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L100605)
+- [`image\gpu\glVDPAURegisterOutputSurfaceNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L100618)
+- [`image\gpu\glVDPAURegisterVideoSurfaceNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L100633)
+- [`image\gpu\glVDPAURegisterVideoSurfaceWithPictureStructureNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L100648)
+- [`image\gpu\glVDPAUSurfaceAccessNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L100664)
+- [`image\gpu\glVDPAUUnmapSurfacesNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L100677)
+- [`image\gpu\glVDPAUUnregisterSurfaceNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L100690)
+- [`image\gpu\glVideoCaptureNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L105739)
+- [`image\gpu\glVideoCaptureStreamParameterdvNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L105753)
+- [`image\gpu\glVideoCaptureStreamParameterfvNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L105768)
+- [`image\gpu\glVideoCaptureStreamParameterivNV`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L105783)
 
 <a id="purpose-selection"></a>
 ## Object selection and identifiers
 
 Selection operations associate rendered objects with numeric names. Those names and the selection result identify objects that intersect the region of interest.
 
-- `image\gpu\glDeleteNamesAMD`
-- `image\gpu\glGenNamesAMD`
-- `image\gpu\glGenSymbolsEXT`
-- `image\gpu\glInitNames`
-- `image\gpu\glLoadName`
-- `image\gpu\glPassThrough`
-- `image\gpu\glPassThroughxOES`
-- `image\gpu\glPopName`
-- `image\gpu\glPushName`
-- `image\gpu\glRenderMode`
-- `image\gpu\glSelectBuffer`
+**Arguments**
+
+| Parameters | Meaning and use |
+| --- | --- |
+| `buffer`, `size` | Selection output buffer and capacity in elements. |
+| `name`, `names`, `identifier`, `num`, `range` | Selected object name or generated-name range. |
+| `mode`, `token`, `datatype`, `storagetype`, `components` | Selection/render mode, or generated-symbol description: data type, storage class and component count. |
+
+- [`image\gpu\glDeleteNamesAMD`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L67840)
+- [`image\gpu\glGenNamesAMD`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L72273)
+- [`image\gpu\glGenSymbolsEXT`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L72481)
+- [`image\gpu\glInitNames`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L80407)
+- [`image\gpu\glLoadName`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L81722)
+- [`image\gpu\glPassThrough`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L87007)
+- [`image\gpu\glPassThroughxOES`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L87019)
+- [`image\gpu\glPopName`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L88136)
+- [`image\gpu\glPushName`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L91271)
+- [`image\gpu\glRenderMode`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L92099)
+- [`image\gpu\glSelectBuffer`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L93798)
 
 <a id="purpose-debug-text"></a>
 ## Debug text
 
 Debug text is assembled from glyphs in the selected font and submitted for drawing. Color, cursor position and text-canvas size are configured separately.
 
-- `image\gpu\sdtx_canvas`
-- `image\gpu\sdtx_color1i`
-- `image\gpu\sdtx_color3b`
-- `image\gpu\sdtx_color3f`
-- `image\gpu\sdtx_color4b`
-- `image\gpu\sdtx_color4f`
-- `image\gpu\sdtx_context_draw`
-- `image\gpu\sdtx_context_draw_layer`
-- `image\gpu\sdtx_crlf`
-- `image\gpu\sdtx_default_context`
-- `image\gpu\sdtx_destroy_context`
-- `image\gpu\sdtx_draw`
-- `image\gpu\sdtx_draw_layer`
-- `image\gpu\sdtx_font`
-- `image\gpu\sdtx_font_c64`
-- `image\gpu\sdtx_font_cpc`
-- `image\gpu\sdtx_font_kc853`
-- `image\gpu\sdtx_font_kc854`
-- `image\gpu\sdtx_font_oric`
-- `image\gpu\sdtx_font_z1013`
-- `image\gpu\sdtx_get_cleared_fmt_buffer`
-- `image\gpu\sdtx_get_context`
-- `image\gpu\sdtx_home`
-- `image\gpu\sdtx_layer`
-- `image\gpu\sdtx_make_context`
-- `image\gpu\sdtx_move`
-- `image\gpu\sdtx_move_x`
-- `image\gpu\sdtx_move_y`
-- `image\gpu\sdtx_origin`
-- `image\gpu\sdtx_pos`
-- `image\gpu\sdtx_pos_x`
-- `image\gpu\sdtx_pos_y`
-- `image\gpu\sdtx_printf`
-- `image\gpu\sdtx_putc`
-- `image\gpu\sdtx_putr`
-- `image\gpu\sdtx_puts`
-- `image\gpu\sdtx_set_context`
-- `image\gpu\sdtx_setup`
-- `image\gpu\sdtx_shutdown`
-- `image\gpu\sdtx_vprintf`
+**Arguments**
+
+| Parameters | Meaning and use |
+| --- | --- |
+| `ctx`, `desc`, `font_index`, `layer_id` | Text-rendering context, configuration, font index and output layer. |
+| `str`, `len`, `fmt`, `args`, `varargs`, `c` | String and length, a format with arguments, or an individual character. |
+| `x`, `y`, `dx`, `dy`, `w`, `h` | Text position, cursor movement and text-canvas dimensions. |
+| `r`, `g`, `b`, `a`, `rgba` | Text color as separate components or packed RGBA. |
+
+- [`image\gpu\sdtx_canvas`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5093)
+- [`image\gpu\sdtx_color1i`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5106)
+- [`image\gpu\sdtx_color3b`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5118)
+- [`image\gpu\sdtx_color3f`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5132)
+- [`image\gpu\sdtx_color4b`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5146)
+- [`image\gpu\sdtx_color4f`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5161)
+- [`image\gpu\sdtx_context_draw`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5176)
+- [`image\gpu\sdtx_context_draw_layer`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5188)
+- [`image\gpu\sdtx_crlf`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5201)
+- [`image\gpu\sdtx_default_context`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5212)
+- [`image\gpu\sdtx_destroy_context`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5223)
+- [`image\gpu\sdtx_draw`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5235)
+- [`image\gpu\sdtx_draw_layer`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5246)
+- [`image\gpu\sdtx_font`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5258)
+- [`image\gpu\sdtx_font_c64`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5270)
+- [`image\gpu\sdtx_font_cpc`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5281)
+- [`image\gpu\sdtx_font_kc853`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5292)
+- [`image\gpu\sdtx_font_kc854`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5303)
+- [`image\gpu\sdtx_font_oric`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5314)
+- [`image\gpu\sdtx_font_z1013`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5325)
+- [`image\gpu\sdtx_get_cleared_fmt_buffer`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5336)
+- [`image\gpu\sdtx_get_context`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5347)
+- [`image\gpu\sdtx_home`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5358)
+- [`image\gpu\sdtx_layer`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5369)
+- [`image\gpu\sdtx_make_context`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5381)
+- [`image\gpu\sdtx_move`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5393)
+- [`image\gpu\sdtx_move_x`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5406)
+- [`image\gpu\sdtx_move_y`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5418)
+- [`image\gpu\sdtx_origin`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5430)
+- [`image\gpu\sdtx_pos`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5443)
+- [`image\gpu\sdtx_pos_x`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5456)
+- [`image\gpu\sdtx_pos_y`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5468)
+- [`image\gpu\sdtx_printf`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5480)
+- [`image\gpu\sdtx_putc`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5493)
+- [`image\gpu\sdtx_putr`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5505)
+- [`image\gpu\sdtx_puts`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5518)
+- [`image\gpu\sdtx_set_context`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5530)
+- [`image\gpu\sdtx_setup`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5542)
+- [`image\gpu\sdtx_shutdown`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5554)
+- [`image\gpu\sdtx_vprintf`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L5565)
 
 <a id="purpose-timing"></a>
 ## Time and frame counters
 
 Time counters measure intervals, while frame information relates them to the application loop. Capture two values from the same clock and convert their difference to the required time unit.
 
-- `image\gpu\stm_diff`
-- `image\gpu\stm_laptime`
-- `image\gpu\stm_ms`
-- `image\gpu\stm_now`
-- `image\gpu\stm_ns`
-- `image\gpu\stm_round_to_common_refresh_rate`
-- `image\gpu\stm_sec`
-- `image\gpu\stm_setup`
-- `image\gpu\stm_since`
-- `image\gpu\stm_us`
+**Arguments**
+
+| Parameters | Meaning and use |
+| --- | --- |
+| `ticks`, `start_ticks`, `old_ticks`, `new_ticks`, `frame_ticks`, `last_time` | Timer values: interval endpoints, frame duration or saved previous time. Conversion methods translate a tick difference to the requested units. |
+
+- [`image\gpu\stm_diff`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L9439)
+- [`image\gpu\stm_laptime`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L9452)
+- [`image\gpu\stm_ms`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L9464)
+- [`image\gpu\stm_now`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L9476)
+- [`image\gpu\stm_ns`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L9487)
+- [`image\gpu\stm_round_to_common_refresh_rate`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L9499)
+- [`image\gpu\stm_sec`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L9511)
+- [`image\gpu\stm_setup`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L9523)
+- [`image\gpu\stm_since`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L9534)
+- [`image\gpu\stm_us`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L9546)
 
 <a id="purpose-arguments"></a>
 ## Application arguments
 
 Application arguments are exposed as key–value pairs. After parser setup, enumerate pairs, check whether a key exists and retrieve its value.
 
-- `image\gpu\sargs_boolean`
-- `image\gpu\sargs_equals`
-- `image\gpu\sargs_exists`
-- `image\gpu\sargs_find`
-- `image\gpu\sargs_isvalid`
-- `image\gpu\sargs_key_at`
-- `image\gpu\sargs_num_args`
-- `image\gpu\sargs_setup`
-- `image\gpu\sargs_shutdown`
-- `image\gpu\sargs_value`
-- `image\gpu\sargs_value_at`
-- `image\gpu\sargs_value_def`
+**Arguments**
+
+| Parameters | Meaning and use |
+| --- | --- |
+| `desc` | Application-startup parameter description. |
+| `key`, `val`, `def`, `index` | Parameter key, tested value, default value and entry index for enumeration. |
+
+- [`image\gpu\sargs_boolean`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L4672)
+- [`image\gpu\sargs_equals`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L4684)
+- [`image\gpu\sargs_exists`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L4697)
+- [`image\gpu\sargs_find`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L4709)
+- [`image\gpu\sargs_isvalid`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L4721)
+- [`image\gpu\sargs_key_at`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L4732)
+- [`image\gpu\sargs_num_args`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L4744)
+- [`image\gpu\sargs_setup`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L4755)
+- [`image\gpu\sargs_shutdown`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L4767)
+- [`image\gpu\sargs_value`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L4778)
+- [`image\gpu\sargs_value_at`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L4790)
+- [`image\gpu\sargs_value_def`](../../docs/core_catalog/bindings/graphics_sokol.lm3#L4802)
 
 <a id="example-capi_e48bd3f1f2923583"></a>
 ### Example: `image\gpu\sargs_num_args`

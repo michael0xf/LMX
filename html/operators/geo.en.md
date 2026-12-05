@@ -4,6 +4,8 @@ Geometry and coordinates — the GeographicLib C, H3, minmea, rtree.c and Shapel
 
 [All operator groups](../operators.en.md)
 
+Tables use native parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
+
 Group: `geo`.
 
 Choose the representation that fits the task: geographic coordinates, grid cells, indexed rectangles or file geometry. H3 accepts angles in radians; ellipsoidal geodesic operations use degrees and distances in meters.
@@ -35,33 +37,41 @@ Choose the representation that fits the task: geographic coordinates, grid cells
 
 Coordinate conversion, navigation-message parsing and grid-cell selection take different inputs. For repeated geodesic calculations, initialize an ellipsoid before solving direct or inverse problems.
 
-- `geo\radsToDegs`
-- `geo\degsToRads`
-- `geo\cellToLatLng`
-- `geo\geod_direct` — Solve the direct geodesic problem.
-- `geo\geod_directline` — Initialize a geod_geodesicline object in terms of the direct geodesic problem.
-- `geo\geod_gendirect` — The general direct geodesic problem.
-- `geo\geod_gendirectline` — Initialize a geod_geodesicline object in terms of the direct geodesic problem specified in terms of either distance or arc length.
-- `geo\geod_geninverse` — The general inverse geodesic calculation.
-- `geo\geod_genposition` — The general position function.
-- `geo\geod_gensetdistance` — Specify position of point 3 in terms of either distance or arc length.
-- `geo\geod_init` — Initialize a geod_geodesic object.
-- `geo\geod_inverse` — Solve the inverse geodesic problem.
-- `geo\geod_inverseline` — Initialize a geod_geodesicline object in terms of the inverse geodesic problem.
-- `geo\geod_lineinit` — Initialize a geod_geodesicline object.
-- `geo\geod_polygon_addedge` — Add an edge to the polygon or polyline.
-- `geo\geod_polygon_addpoint` — Add a point to the polygon or polyline.
-- `geo\geod_polygon_clear` — Clear the polygon, allowing a new polygon to be started.
-- `geo\geod_polygon_compute`
-- `geo\geod_polygon_init` — Initialize a geod_polygon object.
-- `geo\geod_polygon_testedge`
-- `geo\geod_polygon_testpoint`
-- `geo\geod_polygonarea` — A simple interface for computing the area of a geodesic polygon.
-- `geo\geod_position` — Compute the position along a geod_geodesicline.
-- `geo\geod_setdistance` — Specify position of point 3 in terms of distance.
-- `geo\latLngToCell`
-- `geo\minmea_tocoord` — Convert a raw coordinate to a floating point DD.DDD... value.
-- `geo\vertexToLatLng`
+| Arguments | Meaning and use |
+| --- | --- |
+| `g`, `l`, `p` | Ellipsoid description, prepared geodesic line or accumulating polygon. |
+| `lat1`, `lon1`, `lat2`, `lon2`, `azi1` | geodesic latitudes, longitudes and azimuths use degrees. H3 `LatLng` stores radians. |
+| `s12`, `s12_a12`, `flags`, `caps` | Distance in meters; with the appropriate flag, `s12_a12` is an arc in degrees. `caps` selects the line’s available calculations. |
+| `plat2`, `plon2`, `pazi2`, `ps12`, `pm12`, `pM12`, `pM21`, `pS12` | Output coordinates/azimuth, distance and reduced length in meters, geodesic scales and area in m². |
+| `pA`, `pP` | Output area in m² and perimeter in meters. |
+
+- [`geo\radsToDegs`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1710)
+- [`geo\degsToRads`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L992)
+- [`geo\cellToLatLng`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L851)
+- [`geo\geod_direct`](../../docs/core_catalog/bindings/geospatial_geodesic.lm3#L198) — Solve the direct geodesic problem.
+- [`geo\geod_directline`](../../docs/core_catalog/bindings/geospatial_geodesic.lm3#L217) — Initialize a geod_geodesicline object in terms of the direct geodesic problem.
+- [`geo\geod_gendirect`](../../docs/core_catalog/bindings/geospatial_geodesic.lm3#L235) — The general direct geodesic problem.
+- [`geo\geod_gendirectline`](../../docs/core_catalog/bindings/geospatial_geodesic.lm3#L260) — Initialize a geod_geodesicline object in terms of the direct geodesic problem specified in terms of either distance or arc length.
+- [`geo\geod_geninverse`](../../docs/core_catalog/bindings/geospatial_geodesic.lm3#L279) — The general inverse geodesic calculation.
+- [`geo\geod_genposition`](../../docs/core_catalog/bindings/geospatial_geodesic.lm3#L302) — The general position function.
+- [`geo\geod_gensetdistance`](../../docs/core_catalog/bindings/geospatial_geodesic.lm3#L324) — Specify position of point 3 in terms of either distance or arc length.
+- [`geo\geod_init`](../../docs/core_catalog/bindings/geospatial_geodesic.lm3#L338) — Initialize a geod_geodesic object.
+- [`geo\geod_inverse`](../../docs/core_catalog/bindings/geospatial_geodesic.lm3#L352) — Solve the inverse geodesic problem.
+- [`geo\geod_inverseline`](../../docs/core_catalog/bindings/geospatial_geodesic.lm3#L371) — Initialize a geod_geodesicline object in terms of the inverse geodesic problem.
+- [`geo\geod_lineinit`](../../docs/core_catalog/bindings/geospatial_geodesic.lm3#L389) — Initialize a geod_geodesicline object.
+- [`geo\geod_polygon_addedge`](../../docs/core_catalog/bindings/geospatial_geodesic.lm3#L406) — Add an edge to the polygon or polyline.
+- [`geo\geod_polygon_addpoint`](../../docs/core_catalog/bindings/geospatial_geodesic.lm3#L421) — Add a point to the polygon or polyline.
+- [`geo\geod_polygon_clear`](../../docs/core_catalog/bindings/geospatial_geodesic.lm3#L436) — Clear the polygon, allowing a new polygon to be started.
+- [`geo\geod_polygon_compute`](../../docs/core_catalog/bindings/geospatial_geodesic.lm3#L448)
+- [`geo\geod_polygon_init`](../../docs/core_catalog/bindings/geospatial_geodesic.lm3#L465) — Initialize a geod_polygon object.
+- [`geo\geod_polygon_testedge`](../../docs/core_catalog/bindings/geospatial_geodesic.lm3#L478)
+- [`geo\geod_polygon_testpoint`](../../docs/core_catalog/bindings/geospatial_geodesic.lm3#L497)
+- [`geo\geod_polygonarea`](../../docs/core_catalog/bindings/geospatial_geodesic.lm3#L516) — A simple interface for computing the area of a geodesic polygon.
+- [`geo\geod_position`](../../docs/core_catalog/bindings/geospatial_geodesic.lm3#L533) — Compute the position along a geod_geodesicline.
+- [`geo\geod_setdistance`](../../docs/core_catalog/bindings/geospatial_geodesic.lm3#L549) — Specify position of point 3 in terms of distance.
+- [`geo\latLngToCell`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1557)
+- [`geo\minmea_tocoord`](../../docs/core_catalog/bindings/geospatial_minmea.lm3#L445) — Convert a raw coordinate to a floating point DD.DDD... value.
+- [`geo\vertexToLatLng`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1790)
 
 <a id="example-capi_3932e2695b69a859"></a>
 ### Example: `geo\degsToRads`
@@ -139,66 +149,93 @@ The example check expects: `0.0`.
 
 An R-tree selects objects by intersection of their bounding rectangles. Application data remains associated with inserted items while the tree stores the spatial index.
 
-- `geo\SHPTreeFindLikelyShapes`
-- `geo\SHPSearchDiskTreeEx`
-- `geo\SHPSearchDiskTree`
-- `geo\SBNSearchDiskTreeInteger`
-- `geo\SBNSearchDiskTree`
-- `geo\rtree_search` — rtree_search searches the rtree and iterates over each item that intersect the provided rectangle.
-- `geo\SHPCheckBoundsOverlap`
+| Arguments | Meaning and use |
+| --- | --- |
+| `hTree`, `hDiskTree`, `hSBN`, `tr` | Spatial search tree in memory or on disk. |
+| `padfBoundsMin`, `padfBoundsMax`, `min`, `max` | Minimum/maximum query-box coordinates along each axis. |
+| `pnShapeCount` | Destination for the number of matching shapes. |
+| `iter`, `udata` | Callback processing matching R-tree items and user data. |
+
+- [`geo\SHPTreeFindLikelyShapes`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1647)
+- [`geo\SHPSearchDiskTreeEx`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1606)
+- [`geo\SHPSearchDiskTree`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1591)
+- [`geo\SBNSearchDiskTreeInteger`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1283)
+- [`geo\SBNSearchDiskTree`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1268)
+- [`geo\rtree_search`](../../docs/core_catalog/bindings/geospatial_rtree.lm3#L282) — rtree_search searches the rtree and iterates over each item that intersect the provided rectangle.
+- [`geo\SHPCheckBoundsOverlap`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1312)
 
 <a id="purpose-shapes"></a>
 ## Shapes and bounds
 
 Grid operations use cell indexes and boundaries; shapefile operations use geometry objects and open files. Geometry objects and file handles have separate release operations.
 
-- `geo\cellToBoundary`
-- `geo\cellsToDirectedEdge`
-- `geo\cellsToLinkedMultiPolygon`
-- `geo\destroyLinkedMultiPolygon`
-- `geo\directedEdgeToBoundary`
-- `geo\directedEdgeToCells`
-- `geo\getDirectedEdgeDestination`
-- `geo\getDirectedEdgeOrigin`
-- `geo\greatCircleDistanceKm`
-- `geo\greatCircleDistanceM`
-- `geo\greatCircleDistanceRads`
-- `geo\isValidDirectedEdge`
-- `geo\maxPolygonToCellsSize`
-- `geo\maxPolygonToCellsSizeExperimental`
-- `geo\originToDirectedEdges`
-- `geo\polygonToCells`
-- `geo\polygonToCellsExperimental`
-- `geo\reverseDirectedEdge`
-- `geo\rtree_rect` — rtree_rect returns the MBR.
+| Arguments | Meaning and use |
+| --- | --- |
+| `h3`, `origin`, `destination`, `edge` | H3 cell indices or a directed edge between cells. |
+| `polygon`, `geoPolygon`, `gp`, `res` | Polygon with coordinates in radians and H3 resolution from 0 to 15. |
+| `out`, `gb`, `originDestination`, `edges`, `size` | Destinations for boundaries, cell pairs, edges or required element count. |
+| `h3Set`, `numHexes` | Cell array and element count when reconstructing the set’s boundary. |
+
+- [`geo\cellToBoundary`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L782)
+- [`geo\cellsToDirectedEdge`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L920)
+- [`geo\cellsToLinkedMultiPolygon`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L934)
+- [`geo\destroyLinkedMultiPolygon`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1016)
+- [`geo\directedEdgeToBoundary`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1028)
+- [`geo\directedEdgeToCells`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1041)
+- [`geo\getDirectedEdgeDestination`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1119)
+- [`geo\getDirectedEdgeOrigin`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1132)
+- [`geo\greatCircleDistanceKm`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1274)
+- [`geo\greatCircleDistanceM`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1287)
+- [`geo\greatCircleDistanceRads`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1300)
+- [`geo\isValidDirectedEdge`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1521)
+- [`geo\maxPolygonToCellsSize`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1625)
+- [`geo\maxPolygonToCellsSizeExperimental`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1640)
+- [`geo\originToDirectedEdges`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1655)
+- [`geo\polygonToCells`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1679)
+- [`geo\polygonToCellsExperimental`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1694)
+- [`geo\reverseDirectedEdge`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1733)
+- [`geo\rtree_rect`](../../docs/core_catalog/bindings/geospatial_rtree.lm3#L254) — rtree_rect returns the MBR.
 
 <a id="purpose-mesh"></a>
 ## Grid-cell vertices
 
-- `geo\cellToVertex`
-- `geo\cellToVertexes`
-- `geo\edgeToVertexes`
-- `geo\isValidVertex`
+| Arguments | Meaning and use |
+| --- | --- |
+| `origin`, `vertexNum` | H3 cell index and its local vertex number. |
+| `vertex`, `edge`, `v1`, `v2` | Vertex/edge index or vertex numbers when converting representations. |
+| `out`, `vertexes` | Destination for one vertex index or a cell’s vertex array. |
+
+- [`geo\cellToVertex`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L893)
+- [`geo\cellToVertexes`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L907)
+- [`geo\edgeToVertexes`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1093)
+- [`geo\isValidVertex`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1545)
 
 <a id="purpose-measures"></a>
 ## Distances, areas and orientation
 
 Area, length and distance use the units of the selected representation. Ellipsoid parameters define the Earth's shape for geodesic calculations.
 
-- `geo\getHexagonEdgeLengthAvgM`
-- `geo\getHexagonEdgeLengthAvgKm`
-- `geo\edgeLengthRads`
-- `geo\edgeLengthM`
-- `geo\edgeLengthKm`
-- `geo\cellAreaKm2`
-- `geo\cellAreaM2`
-- `geo\cellAreaRads2`
-- `geo\getHexagonAreaAvgKm2`
-- `geo\getHexagonAreaAvgM2`
-- `geo\gridDiskDistances`
-- `geo\gridDiskDistancesSafe`
-- `geo\gridDiskDistancesUnsafe`
-- `geo\gridDistance`
+| Arguments | Meaning and use |
+| --- | --- |
+| `h`, `h3`, `edge`, `origin` | H3 cell, edge or origin cell whose metric is computed. |
+| `res` | H3 resolution 0–15 for average area/length. |
+| `k` | Neighborhood radius in grid steps rather than physical units. |
+| `out`, `length`, `distance`, `distances` | Result destinations; Km/M/Rads suffixes specify units, areas use their squares, and grid distance counts steps. |
+
+- [`geo\getHexagonEdgeLengthAvgM`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1184)
+- [`geo\getHexagonEdgeLengthAvgKm`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1171)
+- [`geo\edgeLengthRads`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1080)
+- [`geo\edgeLengthM`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1067)
+- [`geo\edgeLengthKm`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1054)
+- [`geo\cellAreaKm2`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L743)
+- [`geo\cellAreaM2`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L756)
+- [`geo\cellAreaRads2`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L769)
+- [`geo\getHexagonAreaAvgKm2`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1145)
+- [`geo\getHexagonAreaAvgM2`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1158)
+- [`geo\gridDiskDistances`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1327)
+- [`geo\gridDiskDistancesSafe`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1342)
+- [`geo\gridDiskDistancesUnsafe`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1357)
+- [`geo\gridDistance`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1401)
 
 <a id="purpose-support"></a>
 ## Files, spatial indexing and grid data
@@ -207,18 +244,25 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 <a id="family-index"></a>
 ### Spatial index
 
-- `geo\rtree_clone` — Clone the R-tree using copy-on-write for modified nodes.
-- `geo\rtree_count` — rtree_count returns the number of items in the rtree.
-- `geo\rtree_delete` — rtree_delete deletes an item from the rtree.
-- `geo\rtree_delete_with_comparator` — rtree_delete_with_comparator deletes an item from the rtree.
-- `geo\rtree_free` — rtree_free frees an rtree
-- `geo\rtree_insert` — rtree_insert inserts an item into the rtree.
-- `geo\rtree_new` — rtree_new returns a new rtree
-- `geo\rtree_new_with_allocator`
-- `geo\rtree_opt_relaxed_atomics`
-- `geo\rtree_scan` — rtree_scan iterates over every item in the rtree.
-- `geo\rtree_set_item_callbacks` — rtree_set_item_callbacks sets the item clone and free callbacks that will be called internally by the rtree when items are inserted and removed.
-- `geo\rtree_set_udata` — rtree_set_udata sets the user-defined data.
+| Arguments | Meaning and use |
+| --- | --- |
+| `tr` | Mutable R-tree. |
+| `min`, `max` | Per-axis object bounds; coordinate count matches tree dimension. |
+| `data` | Item user data associated with its bounds. |
+| `iter`, `compare`, `clone`, `free`, `udata` | Traversal, comparison, cloning and item-release callbacks with user data. |
+
+- [`geo\rtree_clone`](../../docs/core_catalog/bindings/geospatial_rtree.lm3#L135) — Clone the R-tree using copy-on-write for modified nodes.
+- [`geo\rtree_count`](../../docs/core_catalog/bindings/geospatial_rtree.lm3#L147) — rtree_count returns the number of items in the rtree.
+- [`geo\rtree_delete`](../../docs/core_catalog/bindings/geospatial_rtree.lm3#L159) — rtree_delete deletes an item from the rtree.
+- [`geo\rtree_delete_with_comparator`](../../docs/core_catalog/bindings/geospatial_rtree.lm3#L174) — rtree_delete_with_comparator deletes an item from the rtree.
+- [`geo\rtree_free`](../../docs/core_catalog/bindings/geospatial_rtree.lm3#L191) — rtree_free frees an rtree
+- [`geo\rtree_insert`](../../docs/core_catalog/bindings/geospatial_rtree.lm3#L203) — rtree_insert inserts an item into the rtree.
+- [`geo\rtree_new`](../../docs/core_catalog/bindings/geospatial_rtree.lm3#L218) — rtree_new returns a new rtree
+- [`geo\rtree_new_with_allocator`](../../docs/core_catalog/bindings/geospatial_rtree.lm3#L229)
+- [`geo\rtree_opt_relaxed_atomics`](../../docs/core_catalog/bindings/geospatial_rtree.lm3#L242)
+- [`geo\rtree_scan`](../../docs/core_catalog/bindings/geospatial_rtree.lm3#L268) — rtree_scan iterates over every item in the rtree.
+- [`geo\rtree_set_item_callbacks`](../../docs/core_catalog/bindings/geospatial_rtree.lm3#L298) — rtree_set_item_callbacks sets the item clone and free callbacks that will be called internally by the rtree when items are inserted and removed.
+- [`geo\rtree_set_udata`](../../docs/core_catalog/bindings/geospatial_rtree.lm3#L312) — rtree_set_udata sets the user-defined data.
 
 <a id="example-capi_d9aef1298360f406"></a>
 #### Example: `geo\rtree_count`
@@ -256,44 +300,52 @@ The example check expects: `2`.
 <a id="family-attributes"></a>
 ### Attribute tables
 
-- `geo\DBFWriteAttributeDirectly`
-- `geo\DBFCloneEmpty`
-- `geo\DBFAddField`
-- `geo\DBFAddNativeFieldType`
-- `geo\DBFAlterFieldDefn`
-- `geo\DBFClose`
-- `geo\DBFCreate`
-- `geo\DBFCreateEx`
-- `geo\DBFCreateLL`
-- `geo\DBFDeleteField`
-- `geo\DBFGetCodePage`
-- `geo\DBFGetFieldCount`
-- `geo\DBFGetFieldIndex`
-- `geo\DBFGetFieldInfo`
-- `geo\DBFGetNativeFieldType`
-- `geo\DBFGetRecordCount`
-- `geo\DBFIsAttributeNULL`
-- `geo\DBFIsRecordDeleted`
-- `geo\DBFMarkRecordDeleted`
-- `geo\DBFOpen`
-- `geo\DBFOpenLL`
-- `geo\DBFReadDateAttribute`
-- `geo\DBFReadDoubleAttribute`
-- `geo\DBFReadIntegerAttribute`
-- `geo\DBFReadLogicalAttribute`
-- `geo\DBFReadStringAttribute`
-- `geo\DBFReadTuple`
-- `geo\DBFReorderFields`
-- `geo\DBFSetLastModifiedDate`
-- `geo\DBFSetWriteEndOfFileChar`
-- `geo\DBFUpdateHeader`
-- `geo\DBFWriteDateAttribute`
-- `geo\DBFWriteDoubleAttribute`
-- `geo\DBFWriteIntegerAttribute`
-- `geo\DBFWriteLogicalAttribute`
-- `geo\DBFWriteNULLAttribute`
-- `geo\DBFWriteStringAttribute`
-- `geo\DBFWriteTuple`
+| Arguments | Meaning and use |
+| --- | --- |
+| `hDBF`, `psDBF` | Open DBF attribute table. |
+| `iShape`, `hEntity`, `iField` | Zero-based record and field indices. |
+| `pszFieldName`, `eType`, `chType`, `nWidth`, `nDecimals` | Field name/type, storage width and decimal places. |
+| `pValue`, `bIsDeleted`, `panMap` | Field value, deleted-record flag and field permutation. |
+| `pszDBFFile`, `pszFilename`, `pszAccess`, `pszCodePage`, `psHooks` | File, access mode, code page and file-I/O callbacks. |
+
+- [`geo\DBFWriteAttributeDirectly`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1101)
+- [`geo\DBFCloneEmpty`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L742)
+- [`geo\DBFAddField`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L693)
+- [`geo\DBFAddNativeFieldType`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L709)
+- [`geo\DBFAlterFieldDefn`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L725)
+- [`geo\DBFClose`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L755)
+- [`geo\DBFCreate`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L767)
+- [`geo\DBFCreateEx`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L779)
+- [`geo\DBFCreateLL`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L792)
+- [`geo\DBFDeleteField`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L806)
+- [`geo\DBFGetCodePage`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L819)
+- [`geo\DBFGetFieldCount`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L831)
+- [`geo\DBFGetFieldIndex`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L843)
+- [`geo\DBFGetFieldInfo`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L856)
+- [`geo\DBFGetNativeFieldType`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L872)
+- [`geo\DBFGetRecordCount`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L885)
+- [`geo\DBFIsAttributeNULL`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L897)
+- [`geo\DBFIsRecordDeleted`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L911)
+- [`geo\DBFMarkRecordDeleted`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L924)
+- [`geo\DBFOpen`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L938)
+- [`geo\DBFOpenLL`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L951)
+- [`geo\DBFReadDateAttribute`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L965)
+- [`geo\DBFReadDoubleAttribute`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L979)
+- [`geo\DBFReadIntegerAttribute`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L993)
+- [`geo\DBFReadLogicalAttribute`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1007)
+- [`geo\DBFReadStringAttribute`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1021)
+- [`geo\DBFReadTuple`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1035)
+- [`geo\DBFReorderFields`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1048)
+- [`geo\DBFSetLastModifiedDate`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1061)
+- [`geo\DBFSetWriteEndOfFileChar`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1076)
+- [`geo\DBFUpdateHeader`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1089)
+- [`geo\DBFWriteDateAttribute`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1116)
+- [`geo\DBFWriteDoubleAttribute`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1131)
+- [`geo\DBFWriteIntegerAttribute`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1146)
+- [`geo\DBFWriteLogicalAttribute`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1161)
+- [`geo\DBFWriteNULLAttribute`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1176)
+- [`geo\DBFWriteStringAttribute`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1190)
+- [`geo\DBFWriteTuple`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1205)
 
 <a id="example-capi_cf7b23ed3f7790a9"></a>
 #### Example: `geo\DBFGetFieldCount`
@@ -330,107 +382,131 @@ The example check expects: `2`.
 <a id="family-geometry-files"></a>
 ### Geometry files and spatial trees
 
-- `geo\SASetupDefaultHooks`
-- `geo\SASetupUtf8Hooks`
-- `geo\SBNCloseDiskTree`
-- `geo\SBNOpenDiskTree`
-- `geo\SBNSearchFreeIds`
-- `geo\SHPClose`
-- `geo\SHPCloseDiskTree`
-- `geo\SHPComputeExtents`
-- `geo\SHPCreate`
-- `geo\SHPCreateLL`
-- `geo\SHPCreateObject`
-- `geo\SHPCreateSimpleObject`
-- `geo\SHPCreateTree`
-- `geo\SHPDestroyObject`
-- `geo\SHPDestroyTree`
-- `geo\SHPGetInfo`
-- `geo\SHPOpen`
-- `geo\SHPOpenDiskTree`
-- `geo\SHPOpenLL`
-- `geo\SHPOpenLLEx`
-- `geo\SHPPartTypeName`
-- `geo\SHPReadObject`
-- `geo\SHPRestoreSHX`
-- `geo\SHPRewindObject`
-- `geo\SHPSetFastModeReadObject`
-- `geo\SHPTreeAddShapeId`
-- `geo\SHPTreeTrimExtraNodes`
-- `geo\SHPTypeName`
-- `geo\SHPWriteHeader`
-- `geo\SHPWriteObject`
-- `geo\SHPWriteTree`
-- `geo\SHPWriteTreeLL`
+| Arguments | Meaning and use |
+| --- | --- |
+| `hSHP`, `psObject`, `hTree`, `hSBN`, `hDiskTree` | Open SHP, shape object and spatial index. |
+| `nVertices`, `padfX`, `padfY`, `padfZ` | Vertex count and equally sized coordinate arrays. |
+| `nParts`, `panPartStart`, `panPartType` | Shape-part count, part start indices and part types. |
+| `nShapeType`, `nSHPType`, `iShape`, `nShapeId`, `panShapeId` | Shape type and IDs of objects to read/write. |
+| `pszShapeFile`, `pszFilename`, `pszSBNFilename`, `pszAccess`, `psHooks` | Path, access mode and file-I/O callbacks. |
+
+- [`geo\SASetupDefaultHooks`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1219)
+- [`geo\SASetupUtf8Hooks`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1231)
+- [`geo\SBNCloseDiskTree`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1243)
+- [`geo\SBNOpenDiskTree`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1255)
+- [`geo\SBNSearchFreeIds`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1300)
+- [`geo\SHPClose`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1328)
+- [`geo\SHPCloseDiskTree`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1340)
+- [`geo\SHPComputeExtents`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1352)
+- [`geo\SHPCreate`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1364)
+- [`geo\SHPCreateLL`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1377)
+- [`geo\SHPCreateObject`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1391)
+- [`geo\SHPCreateSimpleObject`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1412)
+- [`geo\SHPCreateTree`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1428)
+- [`geo\SHPDestroyObject`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1444)
+- [`geo\SHPDestroyTree`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1456)
+- [`geo\SHPGetInfo`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1468)
+- [`geo\SHPOpen`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1484)
+- [`geo\SHPOpenDiskTree`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1497)
+- [`geo\SHPOpenLL`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1510)
+- [`geo\SHPOpenLLEx`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1524)
+- [`geo\SHPPartTypeName`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1539)
+- [`geo\SHPReadObject`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1551)
+- [`geo\SHPRestoreSHX`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1564)
+- [`geo\SHPRewindObject`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1578)
+- [`geo\SHPSetFastModeReadObject`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1621)
+- [`geo\SHPTreeAddShapeId`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1634)
+- [`geo\SHPTreeTrimExtraNodes`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1662)
+- [`geo\SHPTypeName`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1674)
+- [`geo\SHPWriteHeader`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1686)
+- [`geo\SHPWriteObject`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1698)
+- [`geo\SHPWriteTree`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1712)
+- [`geo\SHPWriteTreeLL`](../../docs/core_catalog/bindings/geospatial_shapelib.lm3#L1725)
 
 
 <a id="family-grid"></a>
 ### Geographic grid cells
 
-- `geo\areNeighborCells`
-- `geo\cellToCenterChild`
-- `geo\cellToChildPos`
-- `geo\cellToChildren`
-- `geo\cellToChildrenSize`
-- `geo\cellToLocalIj`
-- `geo\cellToParent`
-- `geo\childPosToCell`
-- `geo\compactCells`
-- `geo\constructCell`
-- `geo\describeH3Error`
-- `geo\getBaseCellNumber`
-- `geo\getIcosahedronFaces`
-- `geo\getIndexDigit`
-- `geo\getNumCells`
-- `geo\getPentagons`
-- `geo\getRes0Cells`
-- `geo\getResolution`
-- `geo\gridDisk`
-- `geo\gridDiskUnsafe`
-- `geo\gridDisksUnsafe`
-- `geo\gridPathCells`
-- `geo\gridPathCellsSize`
-- `geo\gridRing`
-- `geo\gridRingUnsafe`
-- `geo\h3ToString`
-- `geo\isPentagon`
-- `geo\isResClassIII`
-- `geo\isValidCell`
-- `geo\isValidIndex`
-- `geo\localIjToCell`
-- `geo\maxFaceCount`
-- `geo\maxGridDiskSize`
-- `geo\maxGridRingSize`
-- `geo\pentagonCount`
-- `geo\res0CellCount`
-- `geo\stringToH3`
-- `geo\uncompactCells`
-- `geo\uncompactCellsSize`
+| Arguments | Meaning and use |
+| --- | --- |
+| `h`, `h3`, `origin`, `start`, `end`, `destination`, `parent`, `child` | H3 cell indices for neighbors, paths and hierarchy. |
+| `res`, `parentRes`, `childRes` | H3 resolution 0–15: lower for a parent, higher for a child. |
+| `k` | Search radius in grid steps. |
+| `h3Set`, `numHexes`, `compactedSet`, `numCompacted`, `children`, `out` | Input/output cell sets and counts; query the required result-array size with the corresponding size operation first. |
+| `str`, `childPos` | Text H3 index or a child’s ordinal position in the hierarchy. |
+
+- [`geo\areNeighborCells`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L729)
+- [`geo\cellToCenterChild`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L795)
+- [`geo\cellToChildPos`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L809)
+- [`geo\cellToChildren`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L823)
+- [`geo\cellToChildrenSize`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L837)
+- [`geo\cellToLocalIj`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L864)
+- [`geo\cellToParent`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L879)
+- [`geo\childPosToCell`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L948)
+- [`geo\compactCells`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L963)
+- [`geo\constructCell`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L977)
+- [`geo\describeH3Error`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1004)
+- [`geo\getBaseCellNumber`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1107)
+- [`geo\getIcosahedronFaces`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1197)
+- [`geo\getIndexDigit`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1210)
+- [`geo\getNumCells`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1224)
+- [`geo\getPentagons`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1237)
+- [`geo\getRes0Cells`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1250)
+- [`geo\getResolution`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1262)
+- [`geo\gridDisk`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1313)
+- [`geo\gridDiskUnsafe`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1372)
+- [`geo\gridDisksUnsafe`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1386)
+- [`geo\gridPathCells`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1415)
+- [`geo\gridPathCellsSize`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1429)
+- [`geo\gridRing`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1443)
+- [`geo\gridRingUnsafe`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1457)
+- [`geo\h3ToString`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1471)
+- [`geo\isPentagon`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1485)
+- [`geo\isResClassIII`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1497)
+- [`geo\isValidCell`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1509)
+- [`geo\isValidIndex`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1533)
+- [`geo\localIjToCell`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1571)
+- [`geo\maxFaceCount`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1586)
+- [`geo\maxGridDiskSize`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1599)
+- [`geo\maxGridRingSize`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1612)
+- [`geo\pentagonCount`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1668)
+- [`geo\res0CellCount`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1722)
+- [`geo\stringToH3`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1746)
+- [`geo\uncompactCells`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1759)
+- [`geo\uncompactCellsSize`](../../docs/core_catalog/bindings/geospatial_h3.lm3#L1775)
 
 
 <a id="family-navigation"></a>
 ### NMEA navigation messages
 
-- `geo\minmea_check` — Check sentence validity and checksum.
-- `geo\minmea_checksum` — Calculate raw sentence checksum.
-- `geo\minmea_getdatetime` — Convert GPS UTC date/time representation to a UNIX calendar time.
-- `geo\minmea_gettime` — Convert GPS UTC date/time representation to a UNIX timestamp.
-- `geo\minmea_isfield` — Check whether a character belongs to the set of characters allowed in a sentence data field.
-- `geo\minmea_parse_gbs`
-- `geo\minmea_parse_gga`
-- `geo\minmea_parse_gll`
-- `geo\minmea_parse_gsa`
-- `geo\minmea_parse_gst`
-- `geo\minmea_parse_gsv`
-- `geo\minmea_parse_rmc`
-- `geo\minmea_parse_vtg`
-- `geo\minmea_parse_zda`
-- `geo\minmea_rescale` — Rescale a fixed-point value to a different scale.
-- `geo\minmea_scan` — Scanf-like processor for NMEA sentences.
-- `geo\minmea_sentence` — Get sentence id as string.
-- `geo\minmea_sentence_id`
-- `geo\minmea_talker_id`
-- `geo\minmea_tofloat` — Convert a fixed-point value to a floating-point value.
+| Arguments | Meaning and use |
+| --- | --- |
+| `sentence`, `frame` | Input NMEA sentence and structure for the parsed fields of the selected message type. |
+| `strict` | Enables strict format/checksum validation. |
+| `date`, `time_`, `tm`, `ts` | Parsed date/time and destination for calendar time or a timestamp. |
+| `f`, `new_scale` | minmea value/scale number and a new scale for rescaling. |
+| `format`, `varargs`, `talker`, `id` | Parsing format with output arguments or sender/message-type identifiers. |
+
+- [`geo\minmea_check`](../../docs/core_catalog/bindings/geospatial_minmea.lm3#L198) — Check sentence validity and checksum.
+- [`geo\minmea_checksum`](../../docs/core_catalog/bindings/geospatial_minmea.lm3#L211) — Calculate raw sentence checksum.
+- [`geo\minmea_getdatetime`](../../docs/core_catalog/bindings/geospatial_minmea.lm3#L223) — Convert GPS UTC date/time representation to a UNIX calendar time.
+- [`geo\minmea_gettime`](../../docs/core_catalog/bindings/geospatial_minmea.lm3#L237) — Convert GPS UTC date/time representation to a UNIX timestamp.
+- [`geo\minmea_isfield`](../../docs/core_catalog/bindings/geospatial_minmea.lm3#L251) — Check whether a character belongs to the set of characters allowed in a sentence data field.
+- [`geo\minmea_parse_gbs`](../../docs/core_catalog/bindings/geospatial_minmea.lm3#L263)
+- [`geo\minmea_parse_gga`](../../docs/core_catalog/bindings/geospatial_minmea.lm3#L276)
+- [`geo\minmea_parse_gll`](../../docs/core_catalog/bindings/geospatial_minmea.lm3#L289)
+- [`geo\minmea_parse_gsa`](../../docs/core_catalog/bindings/geospatial_minmea.lm3#L302)
+- [`geo\minmea_parse_gst`](../../docs/core_catalog/bindings/geospatial_minmea.lm3#L315)
+- [`geo\minmea_parse_gsv`](../../docs/core_catalog/bindings/geospatial_minmea.lm3#L328)
+- [`geo\minmea_parse_rmc`](../../docs/core_catalog/bindings/geospatial_minmea.lm3#L341)
+- [`geo\minmea_parse_vtg`](../../docs/core_catalog/bindings/geospatial_minmea.lm3#L354)
+- [`geo\minmea_parse_zda`](../../docs/core_catalog/bindings/geospatial_minmea.lm3#L367)
+- [`geo\minmea_rescale`](../../docs/core_catalog/bindings/geospatial_minmea.lm3#L380) — Rescale a fixed-point value to a different scale.
+- [`geo\minmea_scan`](../../docs/core_catalog/bindings/geospatial_minmea.lm3#L393) — Scanf-like processor for NMEA sentences.
+- [`geo\minmea_sentence`](../../docs/core_catalog/bindings/geospatial_minmea.lm3#L407) — Get sentence id as string.
+- [`geo\minmea_sentence_id`](../../docs/core_catalog/bindings/geospatial_minmea.lm3#L419)
+- [`geo\minmea_talker_id`](../../docs/core_catalog/bindings/geospatial_minmea.lm3#L432)
+- [`geo\minmea_tofloat`](../../docs/core_catalog/bindings/geospatial_minmea.lm3#L457) — Convert a fixed-point value to a floating-point value.
 
 <a id="example-capi_5c12e8e371fabc52"></a>
 #### Example: `geo\minmea_tofloat`

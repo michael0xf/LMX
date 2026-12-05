@@ -4,6 +4,8 @@
 
 [Все группы операторов](../operators.ru.md)
 
+Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
+
 Группа: `document\markup`.
 
 | Библиотека | Справка | Адаптеры | Что делает |
@@ -26,29 +28,35 @@
 
 Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Потоковые обработчики получают события по мере чтения; интерфейсы, строящие дерево, возвращают отдельный объект документа.
 
-- `document\markup\XML_ExternalEntityParserCreate`
-- `document\markup\XML_Parse`
-- `document\markup\XML_Parse64`
-- `document\markup\XML_ParseBuffer`
-- `document\markup\XML_ParseBuffer64`
-- `document\markup\XML_ParserCreate`
-- `document\markup\XML_ParserCreateNS`
-- `document\markup\XML_ParserCreate_MM`
-- `document\markup\XML_ParserFree`
-- `document\markup\XML_ParserReset`
-- `document\markup\XML_ResumeParser`
-- `document\markup\XML_SetReparseDeferralEnabled`
-- `document\markup\XML_SetUnparsedEntityDeclHandler`
-- `document\markup\XML_StopParser`
-- `document\markup\XML_UseParserAsHandlerArg`
-- `document\markup\ezxml_parse_fd`
-- `document\markup\ezxml_parse_file`
-- `document\markup\ezxml_parse_fp`
-- `document\markup\ezxml_parse_str`
-- `document\markup\gumbo_parse` — Разобрать буфер текста UTF-8 в дерево GumboNode.
-- `document\markup\gumbo_parse_with_options` — Выполнить `gumbo_parse` с явно заданными параметрами, буфером и длиной.
-- `document\markup\md_parse`
-- `document\markup\yxml_parse`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `parser`, `context`, `options` | Парсер или разобранный документ выбранной библиотеки. Options задаёт конфигурацию Gumbo; её же используют при освобождении output. |
+| `len`, `isFinal`, `s`, `buffer`, `text`, `size`, `buffer_length`, `userdata` | Порция исходного текста и её длина в байтах; isFinal завершает поток Expat. MD4C передаёт готовые порции HTML в process_output с userdata. |
+| `encoding`, `namespaceSeparator`, `handler`, `memsuite` | Callbacks событий и передаваемое им состояние, кодировка и разделитель namespace-имён Expat. Memsuite задаёт согласованные аллокаторы парсера. |
+
+- [`document\markup\XML_ExternalEntityParserCreate`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L829)
+- [`document\markup\XML_Parse`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1160)
+- [`document\markup\XML_Parse64`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1175)
+- [`document\markup\XML_ParseBuffer`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1190)
+- [`document\markup\XML_ParseBuffer64`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1204)
+- [`document\markup\XML_ParserCreate`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1218)
+- [`document\markup\XML_ParserCreateNS`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1230)
+- [`document\markup\XML_ParserCreate_MM`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1243)
+- [`document\markup\XML_ParserFree`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1257)
+- [`document\markup\XML_ParserReset`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1269)
+- [`document\markup\XML_ResumeParser`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1282)
+- [`document\markup\XML_SetReparseDeferralEnabled`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1717)
+- [`document\markup\XML_SetUnparsedEntityDeclHandler`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1822)
+- [`document\markup\XML_StopParser`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1861)
+- [`document\markup\XML_UseParserAsHandlerArg`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1887)
+- [`document\markup\ezxml_parse_fd`](../../docs/core_catalog/bindings/documents_ezxml.lm3#L308)
+- [`document\markup\ezxml_parse_file`](../../docs/core_catalog/bindings/documents_ezxml.lm3#L320)
+- [`document\markup\ezxml_parse_fp`](../../docs/core_catalog/bindings/documents_ezxml.lm3#L332)
+- [`document\markup\ezxml_parse_str`](../../docs/core_catalog/bindings/documents_ezxml.lm3#L344)
+- [`document\markup\gumbo_parse`](../../docs/core_catalog/bindings/documents_gumbo.lm3#L167) — Разобрать буфер текста UTF-8 в дерево GumboNode.
+- [`document\markup\gumbo_parse_with_options`](../../docs/core_catalog/bindings/documents_gumbo.lm3#L179) — Выполнить `gumbo_parse` с явно заданными параметрами, буфером и длиной.
+- [`document\markup\md_parse`](../../docs/core_catalog/bindings/documents_md4c.lm3#L44)
+- [`document\markup\yxml_parse`](../../docs/core_catalog/bindings/documents_yxml.lm3#L71)
 
 <a id="example-capi_30bf1b1fd3228f1f"></a>
 ### Пример: `document\markup\md_parse`
@@ -89,10 +97,15 @@ Examples:
 
 Дерево ezXML позволяет найти дочерний элемент или добавить новый. Expat сообщает объявления атрибутов обработчику и предоставляет описание возможностей парсера.
 
-- `document\markup\XML_GetFeatureList`
-- `document\markup\XML_SetAttlistDeclHandler`
-- `document\markup\ezxml_add_child`
-- `document\markup\ezxml_child`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `xml`, `parser` | Парсер или разобранный документ выбранной библиотеки. Options задаёт конфигурацию Gumbo; её же используют при освобождении output. |
+| `name`, `off` | Имя/значение элемента или атрибута ezXML, индекс одноимённого ребёнка и место вставки; off задаёт позицию текста при вставке. |
+
+- [`document\markup\XML_GetFeatureList`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1002)
+- [`document\markup\XML_SetAttlistDeclHandler`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1320)
+- [`document\markup\ezxml_add_child`](../../docs/core_catalog/bindings/documents_ezxml.lm3#L180)
+- [`document\markup\ezxml_child`](../../docs/core_catalog/bindings/documents_ezxml.lm3#L207)
 
 <a id="purpose-rendering"></a>
 ## Обработчики, текст и позиции
@@ -101,64 +114,75 @@ Examples:
 
 ### Обработчики событий и настройки парсера
 
-- `document\markup\XML_DefaultCurrent`
-- `document\markup\XML_SetAllocTrackerActivationThreshold`
-- `document\markup\XML_SetAllocTrackerMaximumAmplification`
-- `document\markup\XML_SetBase`
-- `document\markup\XML_SetBillionLaughsAttackProtectionActivationThreshold`
-- `document\markup\XML_SetBillionLaughsAttackProtectionMaximumAmplification`
-- `document\markup\XML_SetCdataSectionHandler`
-- `document\markup\XML_SetCharacterDataHandler`
-- `document\markup\XML_SetCommentHandler`
-- `document\markup\XML_SetDefaultHandler`
-- `document\markup\XML_SetDefaultHandlerExpand`
-- `document\markup\XML_SetDoctypeDeclHandler`
-- `document\markup\XML_SetElementDeclHandler`
-- `document\markup\XML_SetElementHandler`
-- `document\markup\XML_SetEncoding`
-- `document\markup\XML_SetEndCdataSectionHandler`
-- `document\markup\XML_SetEndDoctypeDeclHandler`
-- `document\markup\XML_SetEndElementHandler`
-- `document\markup\XML_SetEndNamespaceDeclHandler`
-- `document\markup\XML_SetEntityDeclHandler`
-- `document\markup\XML_SetExternalEntityRefHandler`
-- `document\markup\XML_SetExternalEntityRefHandlerArg`
-- `document\markup\XML_SetHashSalt`
-- `document\markup\XML_SetHashSalt16Bytes`
-- `document\markup\XML_SetNamespaceDeclHandler`
-- `document\markup\XML_SetNotStandaloneHandler`
-- `document\markup\XML_SetNotationDeclHandler`
-- `document\markup\XML_SetParamEntityParsing`
-- `document\markup\XML_SetProcessingInstructionHandler`
-- `document\markup\XML_SetPropertyBool`
-- `document\markup\XML_SetPropertyDouble`
-- `document\markup\XML_SetPropertyUInt64`
-- `document\markup\XML_SetReturnNSTriplet`
-- `document\markup\XML_SetSkippedEntityHandler`
-- `document\markup\XML_SetStartCdataSectionHandler`
-- `document\markup\XML_SetStartDoctypeDeclHandler`
-- `document\markup\XML_SetStartElementHandler`
-- `document\markup\XML_SetStartNamespaceDeclHandler`
-- `document\markup\XML_SetUnknownEncodingHandler`
-- `document\markup\XML_SetUserData`
-- `document\markup\XML_SetXmlDeclHandler`
-- `document\markup\XML_UseForeignDTD`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `parser` | Парсер или разобранный документ выбранной библиотеки. Options задаёт конфигурацию Gumbo; её же используют при освобождении output. |
+| `handler`, `start`, `end`, `userData`, `encodingHandlerData`, `arg`, `encoding` | Callbacks событий и передаваемое им состояние, кодировка и разделитель namespace-имён Expat. Memsuite задаёт согласованные аллокаторы парсера. |
+| `property`, `value`, `activationThresholdBytes`, `maximumAmplificationFactor`, `hash_salt`, `entropy`, `parsing`, `do_nst` | Свойство парсера и его значение, предел усиления данных, hash salt и настройки DTD/пространств имён. ThresholdBytes измеряется в байтах входа. |
+
+- [`document\markup\XML_DefaultCurrent`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L783)
+- [`document\markup\XML_SetAllocTrackerActivationThreshold`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1294)
+- [`document\markup\XML_SetAllocTrackerMaximumAmplification`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1307)
+- [`document\markup\XML_SetBase`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1333)
+- [`document\markup\XML_SetBillionLaughsAttackProtectionActivationThreshold`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1346)
+- [`document\markup\XML_SetBillionLaughsAttackProtectionMaximumAmplification`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1359)
+- [`document\markup\XML_SetCdataSectionHandler`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1372)
+- [`document\markup\XML_SetCharacterDataHandler`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1386)
+- [`document\markup\XML_SetCommentHandler`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1399)
+- [`document\markup\XML_SetDefaultHandler`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1412)
+- [`document\markup\XML_SetDefaultHandlerExpand`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1425)
+- [`document\markup\XML_SetDoctypeDeclHandler`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1438)
+- [`document\markup\XML_SetElementDeclHandler`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1452)
+- [`document\markup\XML_SetElementHandler`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1465)
+- [`document\markup\XML_SetEncoding`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1479)
+- [`document\markup\XML_SetEndCdataSectionHandler`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1492)
+- [`document\markup\XML_SetEndDoctypeDeclHandler`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1505)
+- [`document\markup\XML_SetEndElementHandler`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1518)
+- [`document\markup\XML_SetEndNamespaceDeclHandler`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1531)
+- [`document\markup\XML_SetEntityDeclHandler`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1544)
+- [`document\markup\XML_SetExternalEntityRefHandler`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1557)
+- [`document\markup\XML_SetExternalEntityRefHandlerArg`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1570)
+- [`document\markup\XML_SetHashSalt`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1583)
+- [`document\markup\XML_SetHashSalt16Bytes`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1596)
+- [`document\markup\XML_SetNamespaceDeclHandler`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1609)
+- [`document\markup\XML_SetNotStandaloneHandler`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1623)
+- [`document\markup\XML_SetNotationDeclHandler`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1636)
+- [`document\markup\XML_SetParamEntityParsing`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1649)
+- [`document\markup\XML_SetProcessingInstructionHandler`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1662)
+- [`document\markup\XML_SetPropertyBool`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1675)
+- [`document\markup\XML_SetPropertyDouble`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1689)
+- [`document\markup\XML_SetPropertyUInt64`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1703)
+- [`document\markup\XML_SetReturnNSTriplet`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1730)
+- [`document\markup\XML_SetSkippedEntityHandler`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1743)
+- [`document\markup\XML_SetStartCdataSectionHandler`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1756)
+- [`document\markup\XML_SetStartDoctypeDeclHandler`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1769)
+- [`document\markup\XML_SetStartElementHandler`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1782)
+- [`document\markup\XML_SetStartNamespaceDeclHandler`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1795)
+- [`document\markup\XML_SetUnknownEncodingHandler`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1808)
+- [`document\markup\XML_SetUserData`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1835)
+- [`document\markup\XML_SetXmlDeclHandler`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1848)
+- [`document\markup\XML_UseForeignDTD`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1874)
 
 ### Позиции, ошибки и состояние разбора
 
-- `document\markup\XML_ErrorString`
-- `document\markup\XML_ExpatVersion`
-- `document\markup\XML_ExpatVersionInfo`
-- `document\markup\XML_GetCurrentByteCount`
-- `document\markup\XML_GetCurrentByteCount64`
-- `document\markup\XML_GetCurrentByteIndex`
-- `document\markup\XML_GetCurrentByteIndex64`
-- `document\markup\XML_GetCurrentColumnNumber`
-- `document\markup\XML_GetCurrentColumnNumber64`
-- `document\markup\XML_GetCurrentLineNumber`
-- `document\markup\XML_GetCurrentLineNumber64`
-- `document\markup\XML_GetErrorCode`
-- `document\markup\XML_GetParsingStatus`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `parser` | Парсер или разобранный документ выбранной библиотеки. Options задаёт конфигурацию Gumbo; её же используют при освобождении output. |
+| `code`, `status` | Код ошибки для текстового описания либо место для текущего XML_ParsingStatus. |
+
+- [`document\markup\XML_ErrorString`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L795)
+- [`document\markup\XML_ExpatVersion`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L807)
+- [`document\markup\XML_ExpatVersionInfo`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L818)
+- [`document\markup\XML_GetCurrentByteCount`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L894)
+- [`document\markup\XML_GetCurrentByteCount64`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L906)
+- [`document\markup\XML_GetCurrentByteIndex`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L918)
+- [`document\markup\XML_GetCurrentByteIndex64`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L930)
+- [`document\markup\XML_GetCurrentColumnNumber`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L942)
+- [`document\markup\XML_GetCurrentColumnNumber64`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L954)
+- [`document\markup\XML_GetCurrentLineNumber`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L966)
+- [`document\markup\XML_GetCurrentLineNumber64`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L978)
+- [`document\markup\XML_GetErrorCode`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L990)
+- [`document\markup\XML_GetParsingStatus`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1053)
 
 <a id="example-capi_34b7ef32abb4b031"></a>
 #### Пример: `document\markup\XML_GetCurrentLineNumber64`
@@ -194,40 +218,52 @@ Examples:
 
 ### Буферы и данные парсера
 
-- `document\markup\XML_FreeContentModel`
-- `document\markup\XML_GetBase`
-- `document\markup\XML_GetBuffer`
-- `document\markup\XML_GetBuffer64`
-- `document\markup\XML_GetIdAttributeIndex`
-- `document\markup\XML_GetInputContext`
-- `document\markup\XML_GetInputContext64`
-- `document\markup\XML_GetPropertyBool`
-- `document\markup\XML_GetPropertyDouble`
-- `document\markup\XML_GetPropertyUInt64`
-- `document\markup\XML_GetSpecifiedAttributeCount`
-- `document\markup\XML_MemFree`
-- `document\markup\XML_MemMalloc`
-- `document\markup\XML_MemRealloc`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `parser` | Парсер или разобранный документ выбранной библиотеки. Options задаёт конфигурацию Gumbo; её же используют при освобождении output. |
+| `size`, `len` | Порция исходного текста и её длина в байтах; isFinal завершает поток Expat. MD4C передаёт готовые порции HTML в process_output с userdata. |
+| `property`, `value`, `ptr`, `offset`, `model` | Память/модель содержимого, выделенная парсером, либо запрашиваемое свойство. Offset получает смещение текущего участка входного контекста. |
+
+- [`document\markup\XML_FreeContentModel`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L843)
+- [`document\markup\XML_GetBase`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L856)
+- [`document\markup\XML_GetBuffer`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L868)
+- [`document\markup\XML_GetBuffer64`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L881)
+- [`document\markup\XML_GetIdAttributeIndex`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1013)
+- [`document\markup\XML_GetInputContext`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1025)
+- [`document\markup\XML_GetInputContext64`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1039)
+- [`document\markup\XML_GetPropertyBool`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1066)
+- [`document\markup\XML_GetPropertyDouble`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1080)
+- [`document\markup\XML_GetPropertyUInt64`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1094)
+- [`document\markup\XML_GetSpecifiedAttributeCount`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1108)
+- [`document\markup\XML_MemFree`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1120)
+- [`document\markup\XML_MemMalloc`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1133)
+- [`document\markup\XML_MemRealloc`](../../docs/core_catalog/bindings/xlsxio_expat.lm3#L1146)
 
 ### Текст, имена и операции над деревом
 
-- `document\markup\ezxml_attr`
-- `document\markup\ezxml_cut`
-- `document\markup\ezxml_error`
-- `document\markup\ezxml_free`
-- `document\markup\ezxml_get`
-- `document\markup\ezxml_idx`
-- `document\markup\ezxml_insert`
-- `document\markup\ezxml_new`
-- `document\markup\ezxml_pi`
-- `document\markup\ezxml_set_attr`
-- `document\markup\ezxml_set_flag`
-- `document\markup\ezxml_set_txt`
-- `document\markup\ezxml_toxml`
-- `document\markup\md_html`
-- `document\markup\yxml_eof`
-- `document\markup\yxml_init`
-- `document\markup\yxml_symlen`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `xml`, `x` | Парсер или разобранный документ выбранной библиотеки. Options задаёт конфигурацию Gumbo; её же используют при освобождении output. |
+| `s`, `input`, `input_size`, `userdata`, `process_output` | Порция исходного текста и её длина в байтах; isFinal завершает поток Expat. MD4C передаёт готовые порции HTML в process_output с userdata. |
+| `name`, `attr`, `value`, `txt`, `idx`, `off`, `dest`, `target` | Имя/значение элемента или атрибута ezXML, индекс одноимённого ребёнка и место вставки; off задаёт позицию текста при вставке. |
+
+- [`document\markup\ezxml_attr`](../../docs/core_catalog/bindings/documents_ezxml.lm3#L194)
+- [`document\markup\ezxml_cut`](../../docs/core_catalog/bindings/documents_ezxml.lm3#L220)
+- [`document\markup\ezxml_error`](../../docs/core_catalog/bindings/documents_ezxml.lm3#L232)
+- [`document\markup\ezxml_free`](../../docs/core_catalog/bindings/documents_ezxml.lm3#L244)
+- [`document\markup\ezxml_get`](../../docs/core_catalog/bindings/documents_ezxml.lm3#L256)
+- [`document\markup\ezxml_idx`](../../docs/core_catalog/bindings/documents_ezxml.lm3#L269)
+- [`document\markup\ezxml_insert`](../../docs/core_catalog/bindings/documents_ezxml.lm3#L282)
+- [`document\markup\ezxml_new`](../../docs/core_catalog/bindings/documents_ezxml.lm3#L296)
+- [`document\markup\ezxml_pi`](../../docs/core_catalog/bindings/documents_ezxml.lm3#L357)
+- [`document\markup\ezxml_set_attr`](../../docs/core_catalog/bindings/documents_ezxml.lm3#L370)
+- [`document\markup\ezxml_set_flag`](../../docs/core_catalog/bindings/documents_ezxml.lm3#L384)
+- [`document\markup\ezxml_set_txt`](../../docs/core_catalog/bindings/documents_ezxml.lm3#L397)
+- [`document\markup\ezxml_toxml`](../../docs/core_catalog/bindings/documents_ezxml.lm3#L410)
+- [`document\markup\md_html`](../../docs/core_catalog/bindings/documents_md4c.lm3#L27)
+- [`document\markup\yxml_eof`](../../docs/core_catalog/bindings/documents_yxml.lm3#L45)
+- [`document\markup\yxml_init`](../../docs/core_catalog/bindings/documents_yxml.lm3#L57)
+- [`document\markup\yxml_symlen`](../../docs/core_catalog/bindings/documents_yxml.lm3#L84)
 
 <a id="example-capi_d40db43917262b03"></a>
 #### Пример: `document\markup\ezxml_attr`
@@ -294,16 +330,21 @@ Examples:
 
 Gumbo различает исходное написание тега и нормализованное имя. Срезы строк указывают на байты исходника; результат разбора освобождают с теми настройками, с которыми он создавался.
 
-- `document\markup\gumbo_destroy_output` — Освободить память дерева разбора и ошибок парсера.
-- `document\markup\gumbo_get_attribute` — Найти атрибут с заданным именем в векторе `GumboAttribute` и вернуть его либо `NULL`, если атрибута нет.
-- `document\markup\gumbo_normalize_svg_tagname` — Исправить регистр имён элементов SVG, которые записываются не только строчными буквами.
-- `document\markup\gumbo_normalized_tagname`
-- `document\markup\gumbo_string_equals` — Сравнить два `GumboStringPiece`; вернуть `true` при равенстве, иначе `false`.
-- `document\markup\gumbo_string_equals_ignore_case` — Сравнить два `GumboStringPiece` без учёта регистра; вернуть `true` при равенстве, иначе `false`.
-- `document\markup\gumbo_tag_enum` — Преобразовать имя тега в значение перечисления, допуская прописной и смешанный регистр.
-- `document\markup\gumbo_tag_from_original_text` — Извлечь имя тега из `original_text` элемента или токена, убрав символы `</>` и атрибуты и обновив переданный `GumboStringPiece`.
-- `document\markup\gumbo_tagn_enum`
-- `document\markup\gumbo_vector_index_of`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `options`, `output` | Парсер или разобранный документ выбранной библиотеки. Options задаёт конфигурацию Gumbo; её же используют при освобождении output. |
+| `tagname`, `str1`, `str2`, `tag`, `name`, `attrs`, `text`, `length` | Имя тега/атрибута или строковый диапазон Gumbo. Вектор содержит элементы разобранного дерева; element выбирает искомое вхождение. |
+
+- [`document\markup\gumbo_destroy_output`](../../docs/core_catalog/bindings/documents_gumbo.lm3#L117) — Освободить память дерева разбора и ошибок парсера.
+- [`document\markup\gumbo_get_attribute`](../../docs/core_catalog/bindings/documents_gumbo.lm3#L130) — Найти атрибут с заданным именем в векторе `GumboAttribute` и вернуть его либо `NULL`, если атрибута нет.
+- [`document\markup\gumbo_normalize_svg_tagname`](../../docs/core_catalog/bindings/documents_gumbo.lm3#L143) — Исправить регистр имён элементов SVG, которые записываются не только строчными буквами.
+- [`document\markup\gumbo_normalized_tagname`](../../docs/core_catalog/bindings/documents_gumbo.lm3#L155)
+- [`document\markup\gumbo_string_equals`](../../docs/core_catalog/bindings/documents_gumbo.lm3#L193) — Сравнить два `GumboStringPiece`; вернуть `true` при равенстве, иначе `false`.
+- [`document\markup\gumbo_string_equals_ignore_case`](../../docs/core_catalog/bindings/documents_gumbo.lm3#L206) — Сравнить два `GumboStringPiece` без учёта регистра; вернуть `true` при равенстве, иначе `false`.
+- [`document\markup\gumbo_tag_enum`](../../docs/core_catalog/bindings/documents_gumbo.lm3#L219) — Преобразовать имя тега в значение перечисления, допуская прописной и смешанный регистр.
+- [`document\markup\gumbo_tag_from_original_text`](../../docs/core_catalog/bindings/documents_gumbo.lm3#L231) — Извлечь имя тега из `original_text` элемента или токена, убрав символы `</>` и атрибуты и обновив переданный `GumboStringPiece`.
+- [`document\markup\gumbo_tagn_enum`](../../docs/core_catalog/bindings/documents_gumbo.lm3#L243)
+- [`document\markup\gumbo_vector_index_of`](../../docs/core_catalog/bindings/documents_gumbo.lm3#L256)
 
 <a id="example-capi_cafcbfab56552dae"></a>
 ### Пример: `document\markup\gumbo_string_equals`

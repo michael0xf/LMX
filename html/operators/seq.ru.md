@@ -4,6 +4,8 @@
 
 [Все группы операторов](../operators.ru.md)
 
+Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
+
 Группа: `seq`.
 
 | Библиотека | Справка | Адаптеры | Что делает |
@@ -174,99 +176,111 @@
 
 Динамические массивы хранят элементы по индексам; таблицы свойств SDL — именованные типизированные значения. У контейнера сохраняются собственные правила выделения памяти и владения элементами.
 
-- `seq\SDL_ClearProperty` — Удалить свойство из группы свойств.
-- `seq\SDL_CopyProperties` — Скопировать группу свойств.
-- `seq\SDL_CreateProperties` — Создать группу свойств.
-- `seq\SDL_DestroyProperties` — Уничтожить группу свойств.
-- `seq\SDL_EnumerateProperties` — Перечислить свойства в группе.
-- `seq\SDL_GetBooleanProperty` — Получить булево свойство из группы.
-- `seq\SDL_GetFloatProperty` — Получить свойство с плавающей точкой из группы.
-- `seq\SDL_GetGlobalProperties` — Получить глобальные свойства SDL.
-- `seq\SDL_GetNumberProperty` — Получить числовое свойство из группы.
-- `seq\SDL_GetPointerProperty` — Получить свойство-указатель из группы.
-- `seq\SDL_GetPropertyType` — Получить тип свойства в группе.
-- `seq\SDL_HasProperty`
-- `seq\SDL_LockProperties` — Заблокировать группу свойств.
-- `seq\SDL_UnlockProperties` — Разблокировать группу свойств.
-- `seq\apr_array_append` — Создать новый массив, добавив один массив в конец другого.
-- `seq\apr_array_cat` — Соединить два массива.
-- `seq\apr_array_clear` — Удалить все элементы массива.
-- `seq\apr_array_copy` — Скопировать весь массив.
-- `seq\apr_array_copy_hdr` — Скопировать заголовки массива, отложив копирование элементов до последующего `push` или `arraycat`.
-- `seq\apr_array_make`
-- `seq\apr_array_pop` — Удалить элемент из массива, используемого как стек: первым вошёл — последним вышел.
-- `seq\apr_array_push` — Добавить элемент в массив, используемый как стек: первым вошёл — последним вышел.
-- `seq\apr_is_empty_array` — Проверить, пуст ли массив: равен `NULL` или не содержит элементов.
-- `seq\apr_is_empty_table` — Проверить, пуста ли таблица: равна `NULL` или не содержит элементов.
-- `seq\apr_table_add` — Добавить данные в таблицу независимо от наличия элемента с тем же ключом.
-- `seq\apr_table_addn` — Добавить данные в таблицу независимо от наличия элемента с тем же ключом.
-- `seq\apr_table_clear` — Удалить все элементы таблицы.
-- `seq\apr_table_clone` — Создать новую таблицу с глубокой копией содержимого указанной таблицы.
-- `seq\apr_table_compress` — Удалить избыточные записи таблицы, перезаписав или объединив дубликаты.
-- `seq\apr_table_copy` — Создать новую таблицу и скопировать в неё другую таблицу.
-- `seq\apr_table_do` — Обойти таблицу, вызвав указанную функцию один раз для каждого элемента.
-- `seq\apr_table_elts` — Получить элементы таблицы.
-- `seq\apr_table_get` — Получить значение по указанному ключу из таблицы.
-- `seq\apr_table_getm` — Получить значения по указанному ключу из таблицы.
-- `seq\apr_table_make` — Создать новую таблицу.
-- `seq\apr_table_merge` — Добавить данные в таблицу, объединив значение с уже сохранёнными данными.
-- `seq\apr_table_mergen` — Добавить данные в таблицу, объединив значение с уже сохранёнными данными.
-- `seq\apr_table_overlap` — Добавить элементы таблицы `b` в `a`: объединить значения при `APR_OVERLAP_TABLES_MERGE`, сохранить дубликаты при `APR_OVERLAP_TABLES_ADD`, иначе заменить значения совпадающих ключей.
-- `seq\apr_table_overlay` — Объединить две таблицы в новую.
-- `seq\apr_table_set` — Добавить пару ключ–значение в таблицу.
-- `seq\apr_table_setn` — Добавить пару ключ–значение в таблицу.
-- `seq\apr_table_unset` — Удалить данные из таблицы.
-- `seq\apr_table_vdo` — Обойти таблицу, вызвав указанную функцию один раз для каждого элемента.
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `t`, `props`, `arr`, `a`, `b` | Контейнер выбранного семейства: массив, таблица, очередь, список или brigade. Индексы и операции относятся к этому экземпляру. |
+| `key`, `name`, `val`, `default_value` | Ключ/имя свойства, значение и запасное значение при отсутствии ключа. В APR hash klen задаёт длину ключа; hi хранит текущую позицию итератора. |
+| `p`, `src`, `dst`, `nelts`, `first`, `second`, `overlay`, `base` | Источник/назначение копирования или объединения, размеры массива и callbacks сравнения/слияния/освобождения. Pool задаёт время жизни APR-контейнера. |
+
+- [`seq\SDL_ClearProperty`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L44133) — Удалить свойство из группы свойств.
+- [`seq\SDL_CopyProperties`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L44492) — Скопировать группу свойств.
+- [`seq\SDL_CreateProperties`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L44845) — Создать группу свойств.
+- [`seq\SDL_DestroyProperties`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45355) — Уничтожить группу свойств.
+- [`seq\SDL_EnumerateProperties`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L45769) — Перечислить свойства в группе.
+- [`seq\SDL_GetBooleanProperty`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L46686) — Получить булево свойство из группы.
+- [`seq\SDL_GetFloatProperty`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L47260) — Получить свойство с плавающей точкой из группы.
+- [`seq\SDL_GetGlobalProperties`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L47979) — Получить глобальные свойства SDL.
+- [`seq\SDL_GetNumberProperty`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L48854) — Получить числовое свойство из группы.
+- [`seq\SDL_GetPointerProperty`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L48993) — Получить свойство-указатель из группы.
+- [`seq\SDL_GetPropertyType`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L49103) — Получить тип свойства в группе.
+- [`seq\SDL_HasProperty`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51027)
+- [`seq\SDL_LockProperties`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L51655) — Заблокировать группу свойств.
+- [`seq\SDL_UnlockProperties`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L56444) — Разблокировать группу свойств.
+- [`seq\apr_array_append`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5171) — Создать новый массив, добавив один массив в конец другого.
+- [`seq\apr_array_cat`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5185) — Соединить два массива.
+- [`seq\apr_array_clear`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5198) — Удалить все элементы массива.
+- [`seq\apr_array_copy`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5210) — Скопировать весь массив.
+- [`seq\apr_array_copy_hdr`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5223) — Скопировать заголовки массива, отложив копирование элементов до последующего `push` или `arraycat`.
+- [`seq\apr_array_make`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5236)
+- [`seq\apr_array_pop`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5250) — Удалить элемент из массива, используемого как стек: первым вошёл — последним вышел.
+- [`seq\apr_array_push`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L5276) — Добавить элемент в массив, используемый как стек: первым вошёл — последним вышел.
+- [`seq\apr_is_empty_array`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7697) — Проверить, пуст ли массив: равен `NULL` или не содержит элементов.
+- [`seq\apr_is_empty_table`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7709) — Проверить, пуста ли таблица: равна `NULL` или не содержит элементов.
+- [`seq\apr_table_add`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11448) — Добавить данные в таблицу независимо от наличия элемента с тем же ключом.
+- [`seq\apr_table_addn`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11462) — Добавить данные в таблицу независимо от наличия элемента с тем же ключом.
+- [`seq\apr_table_clear`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11476) — Удалить все элементы таблицы.
+- [`seq\apr_table_clone`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11488) — Создать новую таблицу с глубокой копией содержимого указанной таблицы.
+- [`seq\apr_table_compress`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11501) — Удалить избыточные записи таблицы, перезаписав или объединив дубликаты.
+- [`seq\apr_table_copy`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11514) — Создать новую таблицу и скопировать в неё другую таблицу.
+- [`seq\apr_table_do`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11527) — Обойти таблицу, вызвав указанную функцию один раз для каждого элемента.
+- [`seq\apr_table_elts`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11542) — Получить элементы таблицы.
+- [`seq\apr_table_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11554) — Получить значение по указанному ключу из таблицы.
+- [`seq\apr_table_getm`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11567) — Получить значения по указанному ключу из таблицы.
+- [`seq\apr_table_make`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11581) — Создать новую таблицу.
+- [`seq\apr_table_merge`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11594) — Добавить данные в таблицу, объединив значение с уже сохранёнными данными.
+- [`seq\apr_table_mergen`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11608) — Добавить данные в таблицу, объединив значение с уже сохранёнными данными.
+- [`seq\apr_table_overlap`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11622) — Добавить элементы таблицы `b` в `a`: объединить значения при `APR_OVERLAP_TABLES_MERGE`, сохранить дубликаты при `APR_OVERLAP_TABLES_ADD`, иначе заменить значения совпадающих ключей.
+- [`seq\apr_table_overlay`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11636) — Объединить две таблицы в новую.
+- [`seq\apr_table_set`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11650) — Добавить пару ключ–значение в таблицу.
+- [`seq\apr_table_setn`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11664) — Добавить пару ключ–значение в таблицу.
+- [`seq\apr_table_unset`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11678) — Удалить данные из таблицы.
+- [`seq\apr_table_vdo`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L11691) — Обойти таблицу, вызвав указанную функцию один раз для каждого элемента.
 
 <a id="purpose-hash"></a>
 ## Хеш-таблицы и множества
 
 Хеш-таблица связывает ключи со значениями. APR поддерживает обход и объединение таблиц; SDL setters задают значения свойств и при необходимости обработчик их освобождения.
 
-- `seq\SDL_SetBooleanProperty` — Задать булево свойство в группе.
-- `seq\SDL_SetFloatProperty` — Задать свойство с плавающей точкой в группе.
-- `seq\SDL_SetNumberProperty` — Задать целочисленное свойство в группе.
-- `seq\SDL_SetPointerProperty` — Задать свойство-указатель в группе.
-- `seq\SDL_SetPointerPropertyWithCleanup` — Задать свойство-указатель в группе и функцию очистки, вызываемую при удалении свойства.
-- `seq\SDL_SetStringProperty` — Задать строковое свойство в группе.
-- `seq\apr_bucket_file_set_buf_size` — Задать размер буфера чтения bucket типа `FILE` при выключенном отображении памяти; по умолчанию `APR_BUCKET_BUFF_SIZE`.
-- `seq\apr_hash_clear` — Удалить все пары ключ–значение из хеш-таблицы.
-- `seq\apr_hash_copy` — Скопировать хеш-таблицу.
-- `seq\apr_hash_count` — Получить число пар ключ–значение в хеш-таблице.
-- `seq\apr_hash_do` — Обойти хеш-таблицу, вызвав указанную функцию один раз для каждого элемента.
-- `seq\apr_hash_first` — Начать обход записей хеш-таблицы.
-- `seq\apr_hash_get` — Найти значение по ключу в хеш-таблице.
-- `seq\apr_hash_make` — Создать хеш-таблицу.
-- `seq\apr_hash_make_custom` — Создать хеш-таблицу с пользовательской хеш-функцией.
-- `seq\apr_hash_merge` — Объединить две хеш-таблицы в новую.
-- `seq\apr_hash_next` — Продолжить обход записей хеш-таблицы.
-- `seq\apr_hash_overlay` — Объединить две хеш-таблицы в новую.
-- `seq\apr_hash_set` — Связать значение с ключом в хеш-таблице.
-- `seq\apr_hash_this` — Получить сведения о текущей записи из состояния обхода.
-- `seq\apr_hash_this_key` — Получить ключ текущей записи из состояния обхода.
-- `seq\apr_hash_this_key_len` — Получить длину ключа текущей записи из состояния обхода.
-- `seq\apr_hash_this_val` — Получить значение текущей записи из состояния обхода.
-- `seq\apr_hashfunc_default` — Вычислить хеш функцией по умолчанию.
-- `seq\bgzf_set_cache_size` — Задать размер кеша.
-- `seq\c_basehash_n`
-- `seq\c_hash_n`
-- `seq\c_hash_str`
-- `seq\cbits_set_all`
-- `seq\cbits_set_pattern`
-- `seq\csview_hash`
-- `seq\ke_set_default_func`
-- `seq\ke_set_int`
-- `seq\ke_set_real`
-- `seq\ke_set_real_func1`
-- `seq\ke_set_real_func2`
-- `seq\ke_set_str`
-- `seq\kh_hash_bytes`
-- `seq\kh_hash_str`
-- `seq\kh_hash_uint32`
-- `seq\kh_hash_uint64`
-- `seq\stbds_hash_bytes`
-- `seq\stbds_hash_string`
-- `seq\zsview_hash`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `ht`, `props`, `self`, `b` | Контейнер выбранного семейства: массив, таблица, очередь, список или brigade. Индексы и операции относятся к этому экземпляру. |
+| `name`, `value`, `key`, `ke`, `hi`, `klen`, `len`, `val` | Ключ/имя свойства, значение и запасное значение при отсутствии ключа. В APR hash klen задаёт длину ключа; hi хранит текущую позицию итератора. |
+| `p`, `pool`, `size`, `overlay`, `base`, `hash_func`, `merger`, `cleanup` | Источник/назначение копирования или объединения, размеры массива и callbacks сравнения/слияния/освобождения. Pool задаёт время жизни APR-контейнера. |
+
+- [`seq\SDL_SetBooleanProperty`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L54171) — Задать булево свойство в группе.
+- [`seq\SDL_SetFloatProperty`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L54317) — Задать свойство с плавающей точкой в группе.
+- [`seq\SDL_SetNumberProperty`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L54820) — Задать целочисленное свойство в группе.
+- [`seq\SDL_SetPointerProperty`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L54849) — Задать свойство-указатель в группе.
+- [`seq\SDL_SetPointerPropertyWithCleanup`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L54863) — Задать свойство-указатель в группе и функцию очистки, вызываемую при удалении свойства.
+- [`seq\SDL_SetStringProperty`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L55070) — Задать строковое свойство в группе.
+- [`seq\apr_bucket_file_set_buf_size`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L3385) — Задать размер буфера чтения bucket типа `FILE` при выключенном отображении памяти; по умолчанию `APR_BUCKET_BUFF_SIZE`.
+- [`seq\apr_hash_clear`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7434) — Удалить все пары ключ–значение из хеш-таблицы.
+- [`seq\apr_hash_copy`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7446) — Скопировать хеш-таблицу.
+- [`seq\apr_hash_count`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7459) — Получить число пар ключ–значение в хеш-таблице.
+- [`seq\apr_hash_do`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7471) — Обойти хеш-таблицу, вызвав указанную функцию один раз для каждого элемента.
+- [`seq\apr_hash_first`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7485) — Начать обход записей хеш-таблицы.
+- [`seq\apr_hash_get`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7498) — Найти значение по ключу в хеш-таблице.
+- [`seq\apr_hash_make`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7512) — Создать хеш-таблицу.
+- [`seq\apr_hash_make_custom`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7524) — Создать хеш-таблицу с пользовательской хеш-функцией.
+- [`seq\apr_hash_merge`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7537) — Объединить две хеш-таблицы в новую.
+- [`seq\apr_hash_next`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7553) — Продолжить обход записей хеш-таблицы.
+- [`seq\apr_hash_overlay`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7565) — Объединить две хеш-таблицы в новую.
+- [`seq\apr_hash_set`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7579) — Связать значение с ключом в хеш-таблице.
+- [`seq\apr_hash_this`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7594) — Получить сведения о текущей записи из состояния обхода.
+- [`seq\apr_hash_this_key`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7609) — Получить ключ текущей записи из состояния обхода.
+- [`seq\apr_hash_this_key_len`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7621) — Получить длину ключа текущей записи из состояния обхода.
+- [`seq\apr_hash_this_val`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7633) — Получить значение текущей записи из состояния обхода.
+- [`seq\apr_hashfunc_default`](../../docs/core_catalog/bindings/platform_extra_apr.lm3#L7645) — Вычислить хеш функцией по умолчанию.
+- [`seq\bgzf_set_cache_size`](../../docs/core_catalog/bindings/base_klib.lm3#L1499) — Задать размер кеша.
+- [`seq\c_basehash_n`](../../docs/core_catalog/bindings/base_stc.lm3#L1290)
+- [`seq\c_hash_n`](../../docs/core_catalog/bindings/base_stc.lm3#L1303)
+- [`seq\c_hash_str`](../../docs/core_catalog/bindings/base_stc.lm3#L1316)
+- [`seq\cbits_set_all`](../../docs/core_catalog/bindings/base_stc.lm3#L1430)
+- [`seq\cbits_set_pattern`](../../docs/core_catalog/bindings/base_stc.lm3#L1443)
+- [`seq\csview_hash`](../../docs/core_catalog/bindings/base_stc.lm3#L2309)
+- [`seq\ke_set_default_func`](../../docs/core_catalog/bindings/base_klib.lm3#L2025)
+- [`seq\ke_set_int`](../../docs/core_catalog/bindings/base_klib.lm3#L2037)
+- [`seq\ke_set_real`](../../docs/core_catalog/bindings/base_klib.lm3#L2051)
+- [`seq\ke_set_real_func1`](../../docs/core_catalog/bindings/base_klib.lm3#L2065)
+- [`seq\ke_set_real_func2`](../../docs/core_catalog/bindings/base_klib.lm3#L2079)
+- [`seq\ke_set_str`](../../docs/core_catalog/bindings/base_klib.lm3#L2093)
+- [`seq\kh_hash_bytes`](../../docs/core_catalog/bindings/base_klib.lm3#L2177)
+- [`seq\kh_hash_str`](../../docs/core_catalog/bindings/base_klib.lm3#L2190)
+- [`seq\kh_hash_uint32`](../../docs/core_catalog/bindings/base_klib.lm3#L2202)
+- [`seq\kh_hash_uint64`](../../docs/core_catalog/bindings/base_klib.lm3#L2214)
+- [`seq\stbds_hash_bytes`](../../docs/core_catalog/bindings/base_stb.lm3#L3091)
+- [`seq\stbds_hash_string`](../../docs/core_catalog/bindings/base_stb.lm3#L3105)
+- [`seq\zsview_hash`](../../docs/core_catalog/bindings/base_stc.lm3#L2796)
 
 <a id="example-capi_3abbbeae1e474cb4"></a>
 ### Пример: `seq\apr_hash_count`
@@ -305,150 +319,170 @@ Examples:
 
 Очередь передаёт элементы между производителем и потребителем. Блокирующие и пробные операции различаются ожиданием; bucket-объекты отдельно описывают блоки памяти или потоковых данных.
 
-- `seq\apr_bucket_heap_create` — Создать bucket со ссылкой на память в куче.
-- `seq\apr_bucket_heap_make` — Установить в переданном bucket ссылку на данные в куче.
-- `seq\apr_bucket_pool_create` — Создать bucket со ссылкой на память, выделенную из пула.
-- `seq\apr_bucket_pool_make` — Установить в переданном bucket ссылку на данные в пуле.
-- `seq\apr_queue_create` — Создать очередь FIFO.
-- `seq\apr_queue_interrupt_all` — Прервать все потоки, ожидающие в этой очереди.
-- `seq\apr_queue_pop` — Извлечь объект из очереди, ожидая, если она пуста.
-- `seq\apr_queue_push` — Добавить объект в очередь, ожидая, если она заполнена.
-- `seq\apr_queue_size`
-- `seq\apr_queue_term` — Завершить работу очереди, отправив прерывание всем ожидающим потокам.
-- `seq\apr_queue_trypop` — Извлечь объект из очереди, немедленно вернувшись, если она пуста.
-- `seq\apr_queue_trypush` — Добавить объект в очередь, немедленно вернувшись, если она заполнена.
-- `seq\apr_reslist_acquire` — Получить ресурс из списка, при необходимости создав новый.
-- `seq\apr_reslist_acquired_count`
-- `seq\apr_reslist_cleanup_order_set` — Задать порядок очистки `reslist`.
-- `seq\apr_reslist_create` — Создать новый список ресурсов с заданными параметрами.
-- `seq\apr_reslist_destroy` — Уничтожить указанный список ресурсов и все ресурсы, которыми он управляет.
-- `seq\apr_reslist_invalidate` — Пометить ресурс пула как непригодный, например безвозвратно потерянное соединение с базой данных.
-- `seq\apr_reslist_maintain` — Выполнить регулярное обслуживание списка ресурсов.
-- `seq\apr_reslist_release`
-- `seq\apr_reslist_timeout_set` — Задать тайм-аут ожидания свободного ресурса при достижении максимального числа ресурсов.
-- `seq\kmp_alloc`
-- `seq\kmp_destroy`
-- `seq\kmp_free`
-- `seq\kmp_init`
-- `seq\kt_forpool`
-- `seq\kt_forpool_destroy`
-- `seq\kt_forpool_init`
-- `seq\ncproplistadd`
-- `seq\ncproplistaddbytes`
-- `seq\ncproplistaddx`
-- `seq\ncproplistclone`
-- `seq\ncproplistfree`
-- `seq\ncproplistget`
-- `seq\ncproplistith`
-- `seq\ncproplistnew`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `reslist`, `queue`, `plist`, `list`, `b`, `a` | Контейнер выбранного семейства: массив, таблица, очередь, список или brigade. Индексы и операции относятся к этому экземпляру. |
+| `data`, `resource`, `pool`, `free_func`, `datap`, `queue_capacity`, `min`, `smax` | Передаваемый элемент или ресурс, ёмкость очереди/пула и время ожидания. Con/de создают и уничтожают ресурс с переданными params. |
+| `buf`, `key`, `mp`, `nbyte`, `length`, `size`, `sizep`, `p` | Буфер/пул памяти с размером, ключ/значение списка или исходный элемент клонирования. Sizep/keyp/valuep получают сведения о текущем элементе соответствующего контейнера. |
+
+- [`seq\apr_bucket_heap_create`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L3434) — Создать bucket со ссылкой на память в куче.
+- [`seq\apr_bucket_heap_make`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L3449) — Установить в переданном bucket ссылку на данные в куче.
+- [`seq\apr_bucket_pool_create`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L3548) — Создать bucket со ссылкой на память, выделенную из пула.
+- [`seq\apr_bucket_pool_make`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L3563) — Установить в переданном bucket ссылку на данные в пуле.
+- [`seq\apr_queue_create`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L5538) — Создать очередь FIFO.
+- [`seq\apr_queue_interrupt_all`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L5552) — Прервать все потоки, ожидающие в этой очереди.
+- [`seq\apr_queue_pop`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L5564) — Извлечь объект из очереди, ожидая, если она пуста.
+- [`seq\apr_queue_push`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L5577) — Добавить объект в очередь, ожидая, если она заполнена.
+- [`seq\apr_queue_size`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L5590)
+- [`seq\apr_queue_term`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L5602) — Завершить работу очереди, отправив прерывание всем ожидающим потокам.
+- [`seq\apr_queue_trypop`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L5614) — Извлечь объект из очереди, немедленно вернувшись, если она пуста.
+- [`seq\apr_queue_trypush`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L5627) — Добавить объект в очередь, немедленно вернувшись, если она заполнена.
+- [`seq\apr_reslist_acquire`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L5960) — Получить ресурс из списка, при необходимости создав новый.
+- [`seq\apr_reslist_acquired_count`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L5973)
+- [`seq\apr_reslist_cleanup_order_set`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L5985) — Задать порядок очистки `reslist`.
+- [`seq\apr_reslist_create`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L5998) — Создать новый список ресурсов с заданными параметрами.
+- [`seq\apr_reslist_destroy`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6018) — Уничтожить указанный список ресурсов и все ресурсы, которыми он управляет.
+- [`seq\apr_reslist_invalidate`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6030) — Пометить ресурс пула как непригодный, например безвозвратно потерянное соединение с базой данных.
+- [`seq\apr_reslist_maintain`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6043) — Выполнить регулярное обслуживание списка ресурсов.
+- [`seq\apr_reslist_release`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6055)
+- [`seq\apr_reslist_timeout_set`](../../docs/core_catalog/bindings/platform_extra_apr_util.lm3#L6068) — Задать тайм-аут ожидания свободного ресурса при достижении максимального числа ресурсов.
+- [`seq\kmp_alloc`](../../docs/core_catalog/bindings/base_klib.lm3#L2351)
+- [`seq\kmp_destroy`](../../docs/core_catalog/bindings/base_klib.lm3#L2363)
+- [`seq\kmp_free`](../../docs/core_catalog/bindings/base_klib.lm3#L2375)
+- [`seq\kmp_init`](../../docs/core_catalog/bindings/base_klib.lm3#L2388)
+- [`seq\kt_forpool`](../../docs/core_catalog/bindings/base_klib.lm3#L3008)
+- [`seq\kt_forpool_destroy`](../../docs/core_catalog/bindings/base_klib.lm3#L3023)
+- [`seq\kt_forpool_init`](../../docs/core_catalog/bindings/base_klib.lm3#L3035)
+- [`seq\ncproplistadd`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L11601)
+- [`seq\ncproplistaddbytes`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L11615)
+- [`seq\ncproplistaddx`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L11644)
+- [`seq\ncproplistclone`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L11661)
+- [`seq\ncproplistfree`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L11674)
+- [`seq\ncproplistget`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L11686)
+- [`seq\ncproplistith`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L11701)
+- [`seq\ncproplistnew`](../../docs/core_catalog/bindings/scientific_formats_netcdf.lm3#L11717)
 
 <a id="purpose-sorting"></a>
 ## Сортировка и поиск
 
 Сортировка задаёт порядок элементов через сравнение или разряды ключа. Двоичный поиск используют с уже упорядоченными данными и тем же правилом сравнения.
 
-- `seq\SDL_bsearch` — Выполнить двоичный поиск в отсортированном массиве.
-- `seq\SDL_bsearch_r` — Выполнить двоичный поиск в отсортированном массиве, передавая функции сравнения указатель `userdata`.
-- `seq\SDL_qsort`
-- `seq\SDL_qsort_r` — Отсортировать массив, передавая функции сравнения указатель `userdata`.
-- `seq\gb_radix_sort_u16`
-- `seq\gb_radix_sort_u32`
-- `seq\gb_radix_sort_u64`
-- `seq\gb_radix_sort_u8`
-- `seq\gb_sort`
-- `seq\kson_by_index`
-- `seq\kson_by_key`
-- `seq\kson_by_path`
-- `seq\kson_destroy`
-- `seq\kson_format`
-- `seq\kson_parse`
-- `seq\lmx_ea_bsearch`
-- `seq\lmx_ea_heapsort`
-- `seq\lmx_ea_heapsort_r`
-- `seq\lmx_ea_qsort`
-- `seq\lmx_ea_qsort_r`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `base`, `count`, `size`, `compare`, `items`, `temp`, `nmemb`, `key` | Массив, число и размер элементов, рабочая память и сравнение с пользовательским контекстом. Key задаёт искомое значение для поиска в упорядоченном массиве. |
+
+- [`seq\SDL_bsearch`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57309) — Выполнить двоичный поиск в отсортированном массиве.
+- [`seq\SDL_bsearch_r`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57325) — Выполнить двоичный поиск в отсортированном массиве, передавая функции сравнения указатель `userdata`.
+- [`seq\SDL_qsort`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57955)
+- [`seq\SDL_qsort_r`](../../docs/core_catalog/bindings/platform_extra_sdl3.lm3#L57970) — Отсортировать массив, передавая функции сравнения указатель `userdata`.
+- [`seq\gb_radix_sort_u16`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L5045)
+- [`seq\gb_radix_sort_u32`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L5059)
+- [`seq\gb_radix_sort_u64`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L5073)
+- [`seq\gb_radix_sort_u8`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L5087)
+- [`seq\gb_sort`](../../docs/core_catalog/bindings/bundles_extra_gb.lm3#L5457)
+- [`seq\kson_by_index`](../../docs/core_catalog/bindings/base_klib.lm3#L2831)
+- [`seq\kson_by_key`](../../docs/core_catalog/bindings/base_klib.lm3#L2844)
+- [`seq\kson_by_path`](../../docs/core_catalog/bindings/base_klib.lm3#L2857)
+- [`seq\kson_destroy`](../../docs/core_catalog/bindings/base_klib.lm3#L2871)
+- [`seq\kson_format`](../../docs/core_catalog/bindings/base_klib.lm3#L2883)
+- [`seq\kson_parse`](../../docs/core_catalog/bindings/base_klib.lm3#L2895)
+- [`seq\lmx_ea_bsearch`](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3#L707)
+- [`seq\lmx_ea_heapsort`](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3#L773)
+- [`seq\lmx_ea_heapsort_r`](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3#L788)
+- [`seq\lmx_ea_qsort`](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3#L1122)
+- [`seq\lmx_ea_qsort_r`](../../docs/core_catalog/bindings/bundles_extra_ea_libc.lm3#L1137)
 
 <a id="purpose-expressions"></a>
 ## Разбор выражений и преобразования
 
 Численные помощники вычисляют выражения, собственные значения и статистики битовых представлений. Их состояния и входные массивы относятся к конкретному алгоритму, отдельно от стандартных методов seq.
 
-- `seq\cco_make_timer_sec`
-- `seq\kbi_DNAcount64`
-- `seq\kbi_popcount64`
-- `seq\ke_core_sstq` — Вычислить собственные значения и векторы трёхдиагональной матрицы.
-- `seq\ke_core_strq` — Преобразовать вещественную симметричную матрицу в трёхдиагональную.
-- `seq\ke_destroy`
-- `seq\ke_eigen_sd` — Вычислить собственные значения и векторы плотной симметричной матрицы.
-- `seq\ke_eval`
-- `seq\ke_eval_int`
-- `seq\ke_eval_real`
-- `seq\ke_parse`
-- `seq\ke_print`
-- `seq\ke_unset`
-- `seq\kurl_buflen`
-- `seq\kurl_close`
-- `seq\kurl_destroy`
-- `seq\kurl_dopen`
-- `seq\kurl_eof`
-- `seq\kurl_error`
-- `seq\kurl_fileno`
-- `seq\kurl_init`
-- `seq\kurl_open`
-- `seq\kurl_read`
-- `seq\kurl_seek`
-- `seq\kurl_tell`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `b`, `a` | Контейнер выбранного семейства: массив, таблица, очередь, список или brigade. Индексы и операции относятся к этому экземпляру. |
+| `ku`, `ke`, `err`, `n`, `_s`, `b`, `q`, `y` | Разобранное выражение и его значение/тип либо численные массивы и параметры алгоритма. Eps/max_iter задают точность и предел итераций, err принимает ошибку разбора. |
+| `fd`, `url`, `buf`, `nbytes`, `offset`, `whence` | Источник потока, байтовый буфер и длина для вспомогательного I/O; offset/whence задают позицию чтения. |
+
+- [`seq\cco_make_timer_sec`](../../docs/core_catalog/bindings/base_stc.lm3#L1507)
+- [`seq\kbi_DNAcount64`](../../docs/core_catalog/bindings/base_klib.lm3#L1845)
+- [`seq\kbi_popcount64`](../../docs/core_catalog/bindings/base_klib.lm3#L1858)
+- [`seq\ke_core_sstq`](../../docs/core_catalog/bindings/base_klib.lm3#L1896) — Вычислить собственные значения и векторы трёхдиагональной матрицы.
+- [`seq\ke_core_strq`](../../docs/core_catalog/bindings/base_klib.lm3#L1914) — Преобразовать вещественную симметричную матрицу в трёхдиагональную.
+- [`seq\ke_destroy`](../../docs/core_catalog/bindings/base_klib.lm3#L1929)
+- [`seq\ke_eigen_sd`](../../docs/core_catalog/bindings/base_klib.lm3#L1941) — Вычислить собственные значения и векторы плотной симметричной матрицы.
+- [`seq\ke_eval`](../../docs/core_catalog/bindings/base_klib.lm3#L1958)
+- [`seq\ke_eval_int`](../../docs/core_catalog/bindings/base_klib.lm3#L1974)
+- [`seq\ke_eval_real`](../../docs/core_catalog/bindings/base_klib.lm3#L1987)
+- [`seq\ke_parse`](../../docs/core_catalog/bindings/base_klib.lm3#L2000)
+- [`seq\ke_print`](../../docs/core_catalog/bindings/base_klib.lm3#L2013)
+- [`seq\ke_unset`](../../docs/core_catalog/bindings/base_klib.lm3#L2107)
+- [`seq\kurl_buflen`](../../docs/core_catalog/bindings/base_klib.lm3#L3062)
+- [`seq\kurl_close`](../../docs/core_catalog/bindings/base_klib.lm3#L3075)
+- [`seq\kurl_destroy`](../../docs/core_catalog/bindings/base_klib.lm3#L1333)
+- [`seq\kurl_dopen`](../../docs/core_catalog/bindings/base_klib.lm3#L3087)
+- [`seq\kurl_eof`](../../docs/core_catalog/bindings/base_klib.lm3#L3099)
+- [`seq\kurl_error`](../../docs/core_catalog/bindings/base_klib.lm3#L3111)
+- [`seq\kurl_fileno`](../../docs/core_catalog/bindings/base_klib.lm3#L3123)
+- [`seq\kurl_init`](../../docs/core_catalog/bindings/base_klib.lm3#L1338)
+- [`seq\kurl_open`](../../docs/core_catalog/bindings/base_klib.lm3#L3135)
+- [`seq\kurl_read`](../../docs/core_catalog/bindings/base_klib.lm3#L3148)
+- [`seq\kurl_seek`](../../docs/core_catalog/bindings/base_klib.lm3#L3162)
+- [`seq\kurl_tell`](../../docs/core_catalog/bindings/base_klib.lm3#L3176)
 
 <a id="purpose-statistical"></a>
 ## Случайные и статистические последовательности
 
 Генераторы сохраняют состояние между выборками, распределения преобразуют случайные значения, а HMM-методы работают с параметрами модели. Для воспроизводимого примера задают начальное состояние явно.
 
-- `seq\calloc2`
-- `seq\crand32_from`
-- `seq\crand32_make_uniform`
-- `seq\crand32_real`
-- `seq\crand32_real_r`
-- `seq\crand32_seed`
-- `seq\crand32_seed_r`
-- `seq\crand32_uint`
-- `seq\crand32_uint_r`
-- `seq\crand32_uniform`
-- `seq\crand32_uniform_r`
-- `seq\crand64_from`
-- `seq\crand64_make_uniform`
-- `seq\crand64_normal`
-- `seq\crand64_normal_r`
-- `seq\crand64_real`
-- `seq\crand64_real_r`
-- `seq\crand64_seed`
-- `seq\crand64_seed_r`
-- `seq\crand64_uint`
-- `seq\crand64_uint_r`
-- `seq\crand64_uniform`
-- `seq\crand64_uniform_r`
-- `seq\hmm_Q`
-- `seq\hmm_Q0`
-- `seq\hmm_Viterbi`
-- `seq\hmm_add_expect`
-- `seq\hmm_backward`
-- `seq\hmm_delete_data`
-- `seq\hmm_delete_exp`
-- `seq\hmm_delete_par`
-- `seq\hmm_expect`
-- `seq\hmm_forward`
-- `seq\hmm_lk`
-- `seq\hmm_new_data`
-- `seq\hmm_new_exp`
-- `seq\hmm_new_par`
-- `seq\hmm_post_decode`
-- `seq\hmm_post_state`
-- `seq\hmm_pre_backward`
-- `seq\hmm_simulate`
-- `seq\kr_drand_r`
-- `seq\kr_rand_r`
-- `seq\kr_srand_r`
-- `seq\stbds_rand_seed`
+| Аргументы | Назначение и использование |
+| --- | --- |
+| `hp`, `rng`, `seed`, `hd`, `stream`, `d`, `r`, `he` | Состояние генератора/распределения и seed либо параметры HMM и последовательность наблюдений. Low/high задают диапазон выборки, размеры матриц — отдельные аргументы. |
+
+- [`seq\calloc2`](../../docs/core_catalog/bindings/base_klib.lm3#L1526)
+- [`seq\crand32_from`](../../docs/core_catalog/bindings/base_stc.lm3#L1656)
+- [`seq\crand32_make_uniform`](../../docs/core_catalog/bindings/base_stc.lm3#L1668)
+- [`seq\crand32_real`](../../docs/core_catalog/bindings/base_stc.lm3#L1252)
+- [`seq\crand32_real_r`](../../docs/core_catalog/bindings/base_stc.lm3#L1681)
+- [`seq\crand32_seed`](../../docs/core_catalog/bindings/base_stc.lm3#L1694)
+- [`seq\crand32_seed_r`](../../docs/core_catalog/bindings/base_stc.lm3#L1706)
+- [`seq\crand32_uint`](../../docs/core_catalog/bindings/base_stc.lm3#L1719)
+- [`seq\crand32_uint_r`](../../docs/core_catalog/bindings/base_stc.lm3#L1730)
+- [`seq\crand32_uniform`](../../docs/core_catalog/bindings/base_stc.lm3#L1743)
+- [`seq\crand32_uniform_r`](../../docs/core_catalog/bindings/base_stc.lm3#L1755)
+- [`seq\crand64_from`](../../docs/core_catalog/bindings/base_stc.lm3#L1769)
+- [`seq\crand64_make_uniform`](../../docs/core_catalog/bindings/base_stc.lm3#L1781)
+- [`seq\crand64_normal`](../../docs/core_catalog/bindings/base_stc.lm3#L1794)
+- [`seq\crand64_normal_r`](../../docs/core_catalog/bindings/base_stc.lm3#L1806)
+- [`seq\crand64_real`](../../docs/core_catalog/bindings/base_stc.lm3#L1258)
+- [`seq\crand64_real_r`](../../docs/core_catalog/bindings/base_stc.lm3#L1820)
+- [`seq\crand64_seed`](../../docs/core_catalog/bindings/base_stc.lm3#L1833)
+- [`seq\crand64_seed_r`](../../docs/core_catalog/bindings/base_stc.lm3#L1845)
+- [`seq\crand64_uint`](../../docs/core_catalog/bindings/base_stc.lm3#L1858)
+- [`seq\crand64_uint_r`](../../docs/core_catalog/bindings/base_stc.lm3#L1869)
+- [`seq\crand64_uniform`](../../docs/core_catalog/bindings/base_stc.lm3#L1882)
+- [`seq\crand64_uniform_r`](../../docs/core_catalog/bindings/base_stc.lm3#L1894)
+- [`seq\hmm_Q`](../../docs/core_catalog/bindings/base_klib.lm3#L1540)
+- [`seq\hmm_Q0`](../../docs/core_catalog/bindings/base_klib.lm3#L1553)
+- [`seq\hmm_Viterbi`](../../docs/core_catalog/bindings/base_klib.lm3#L1566)
+- [`seq\hmm_add_expect`](../../docs/core_catalog/bindings/base_klib.lm3#L1579)
+- [`seq\hmm_backward`](../../docs/core_catalog/bindings/base_klib.lm3#L1592)
+- [`seq\hmm_delete_data`](../../docs/core_catalog/bindings/base_klib.lm3#L1605)
+- [`seq\hmm_delete_exp`](../../docs/core_catalog/bindings/base_klib.lm3#L1617)
+- [`seq\hmm_delete_par`](../../docs/core_catalog/bindings/base_klib.lm3#L1629)
+- [`seq\hmm_expect`](../../docs/core_catalog/bindings/base_klib.lm3#L1641)
+- [`seq\hmm_forward`](../../docs/core_catalog/bindings/base_klib.lm3#L1654)
+- [`seq\hmm_lk`](../../docs/core_catalog/bindings/base_klib.lm3#L1667)
+- [`seq\hmm_new_data`](../../docs/core_catalog/bindings/base_klib.lm3#L1679)
+- [`seq\hmm_new_exp`](../../docs/core_catalog/bindings/base_klib.lm3#L1693)
+- [`seq\hmm_new_par`](../../docs/core_catalog/bindings/base_klib.lm3#L1705)
+- [`seq\hmm_post_decode`](../../docs/core_catalog/bindings/base_klib.lm3#L1718)
+- [`seq\hmm_post_state`](../../docs/core_catalog/bindings/base_klib.lm3#L1731)
+- [`seq\hmm_pre_backward`](../../docs/core_catalog/bindings/base_klib.lm3#L1746)
+- [`seq\hmm_simulate`](../../docs/core_catalog/bindings/base_klib.lm3#L1758)
+- [`seq\kr_drand_r`](../../docs/core_catalog/bindings/base_klib.lm3#L2635)
+- [`seq\kr_rand_r`](../../docs/core_catalog/bindings/base_klib.lm3#L2659)
+- [`seq\kr_srand_r`](../../docs/core_catalog/bindings/base_klib.lm3#L2683)
+- [`seq\stbds_rand_seed`](../../docs/core_catalog/bindings/base_stb.lm3#L3223)
 
 <a id="base-array-access"></a>
 ## Индексирование, срезы и broadcasting

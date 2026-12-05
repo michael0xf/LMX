@@ -50,6 +50,7 @@ whose C the seed holds — the headers of another generation abort `build-runtim
 the Linux run of 4 Dec 2026). `base/HELD.txt` also lists the files the target's delivery overlay held (17.6, 5 Dec 2026: the
 Astra delivery merged into the line — the overlay removed; the HELD list stays as the record of
 the files the base leaves to the line layers); `assemble_base` refuses to mix a base of another target in.
+Laying a candidate tree from the WSL clone needs the base stage named: `LW_BASE_STAGE=/opt/apps/LMX/build2/seed-build/<label>-check/base-stage bash dev/leaf_writer/opus/l1/make_wt_tree.sh …` (the default `build2/opus-s3/stage-s3-01` does not exist in the clone; 17.6, 5 Dec 2026).
 
 ## Use
 

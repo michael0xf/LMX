@@ -70,11 +70,17 @@ echo "EXTRA:${LW_EXTRA_OVERLAY:-}" >> $O/$L-overlay.out
 # the inputs taken from it even where build2 holds them); lw_build.sh and lw_selftests.sh get its seed.env
 # as LW_SEED_ENV. With the build2 stages present and LW_SEED_ONLY unset nothing changes.
 if [[ ",${LW_SEED_ONLY:-}," == *,1,* || ",${LW_SEED_ONLY:-}," == *,BASE,* || ( -z ${LW_BASE_STAGE:-} && ! -e $R/build2/opus-s3/stage-s3-01/inputs.sha256 ) ]]; then
-  while :; do
-    LW_SEED_ENV=$(bash "$R/tools/build_from_seed.sh" --env); seed_rc=$?
-    [[ $seed_rc == 4 ]] || break   # 4: the machine lock is held, wait for the other producer
-    sleep 2
-  done
+  # Honor a caller-supplied LW_SEED_ENV (Mac/Linux bootstrap from an already-built seed).
+  if [[ -n ${LW_SEED_ENV:-} ]]; then
+    [[ -f $LW_SEED_ENV ]] || { echo "SEED ENV MISSING: $LW_SEED_ENV" >> $O/$L-overlay.out; exit 4; }
+    seed_rc=0
+  else
+    while :; do
+      LW_SEED_ENV=$(bash "$R/tools/build_from_seed.sh" --env); seed_rc=$?
+      [[ $seed_rc == 4 ]] || break   # 4: the machine lock is held, wait for the other producer
+      sleep 2
+    done
+  fi
   [[ $seed_rc == 0 ]] || { echo "SEED BUILD FAILED ($seed_rc)" >> $O/$L-overlay.out; exit 4; }
   export LW_SEED_ENV
   . "$LW_SEED_ENV"

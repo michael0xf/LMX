@@ -27,8 +27,14 @@ import os
 # its own manifest. Each target has its own base stage: seed/base (win), seed/<target>/base; a base stage of another
 # generation does not fit the target's runtime.
 # One entry for both targets (K19): the acceptance machine is the Linux host -- there the default target is the
-# linux seed; LMX_SEED_TARGET overrides.
-TARGET = os.environ.get("LMX_SEED_TARGET", "linux" if sys.platform.startswith("linux") else "win")
+# linux seed; LMX_SEED_TARGET overrides. Darwin uses the same POSIX (linux) seed as Linux (5 Dec 2026).
+def _default_seed_target():
+    if sys.platform.startswith("linux") or sys.platform == "darwin":
+        return "linux"
+    return "win"
+
+
+TARGET = os.environ.get("LMX_SEED_TARGET", _default_seed_target())
 SEED_ALL = ROOT / "seed"
 SEED = SEED_ALL if TARGET == "win" else SEED_ALL / TARGET
 MANIFEST = SEED / "MANIFEST.tsv"

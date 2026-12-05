@@ -14,6 +14,19 @@ case "$(uname -s 2>/dev/null)" in
     LW_HOST=win
     PYBIN=python
     LW_GUARD="powershell -NoProfile -ExecutionPolicy Bypass -File $R/dev/acceptance/guarded_build.ps1" ;;
+  Darwin)
+    # Same POSIX seed/recipes as Linux; Apple clang needs tools/darwin_cc.sh (fortify + ld flags).
+    LW_HOST=linux
+    PYBIN=
+    for _c in python3 python; do
+      if command -v "$_c" >/dev/null 2>&1 && "$_c" -I -B -c pass >/dev/null 2>&1; then PYBIN=$(command -v "$_c"); break; fi
+    done
+    [ -n "$PYBIN" ] || { echo "no working python" >&2; exit 6; }
+    LW_GUARD="bash $R/dev/acceptance/guarded_build.sh"
+    # Recipe builds look up LM_CC then CC then os_build_default_cc(); seed build uses LMX_GCC.
+    if [ -z "${LM_CC:-}" ]; then export LM_CC="$R/tools/darwin_cc.sh"; fi
+    if [ -z "${LMX_GCC:-}" ]; then export LMX_GCC="$R/tools/darwin_cc.sh"; fi
+    if [ -z "${CC:-}" ]; then export CC="$R/tools/darwin_cc.sh"; fi ;;
   *)
     LW_HOST=linux
     PYBIN=

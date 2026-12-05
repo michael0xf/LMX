@@ -50,7 +50,21 @@ now_hms() { date +%H:%M:%S; }
 
 now_epoch() { date +%s; }
 
-free_mb() { awk '/^MemAvailable:/ { print int($2 / 1024) }' /proc/meminfo; }
+free_mb() {
+    if [ -r /proc/meminfo ]; then
+        awk '/^MemAvailable:/ { print int($2 / 1024) }' /proc/meminfo
+        return
+    fi
+    # macOS: no MemAvailable; approximate reclaimable pages (free + speculative + inactive + purgeable).
+    /usr/bin/vm_stat 2>/dev/null | awk '
+        /page size of/ { ps = $8 }
+        /^Pages free:/ { gsub(/\./, "", $3); f = $3 }
+        /^Pages speculative:/ { gsub(/\./, "", $3); s = $3 }
+        /^Pages inactive:/ { gsub(/\./, "", $3); i = $3 }
+        /^Pages purgeable:/ { gsub(/\./, "", $3); p = $3 }
+        END { if (ps + 0 == 0) ps = 4096; print int((f + s + i + p) * ps / 1024 / 1024) }
+    '
+}
 
 # A zombie has already exited, but kill -0 still succeeds on it until it is reaped, so check the state.
 alive() {
@@ -75,10 +89,16 @@ fi
 
 # The tool runs in its own session and process group, so the whole tree can be killed by group.
 # The inner shell records its PID (the group id, since setsid made it a group leader) before it execs the tool.
+# macOS has no setsid(1): run under job control and kill the process group via the recorded PID when possible.
 read -r -a ARGS <<< "$TOOLARGS"
 PIDFILE=$(mktemp "${TMPDIR:-/tmp}/guarded_build.XXXXXX") || exit 1
-setsid -w bash -c 'echo $$ > "$1"; cd "$2" && shift 2 && exec "$@"' guarded "$PIDFILE" "$DIR" "$TOOL" "${ARGS[@]}" \
-    > "$LOG" 2> "$LOG.err" &
+if command -v setsid >/dev/null 2>&1; then
+    setsid -w bash -c 'echo $$ > "$1"; cd "$2" && shift 2 && exec "$@"' guarded "$PIDFILE" "$DIR" "$TOOL" "${ARGS[@]}" \
+        > "$LOG" 2> "$LOG.err" &
+else
+    bash -c 'echo $$ > "$1"; cd "$2" && shift 2 && exec "$@"' guarded "$PIDFILE" "$DIR" "$TOOL" "${ARGS[@]}" \
+        > "$LOG" 2> "$LOG.err" &
+fi
 pid=$!
 while [ ! -s "$PIDFILE" ] && alive "$pid"; do
     sleep 0.05
@@ -102,7 +122,7 @@ while alive "$pid"; do
     fi
     if [ "$free" -lt "$FLOOR" ]; then
         stopped=1
-        kill -KILL -- "-$pgid" 2>/dev/null
+        kill -KILL -- "-$pgid" 2>/dev/null || kill -KILL "$pgid" 2>/dev/null || kill -KILL "$pid" 2>/dev/null
         break
     fi
 done

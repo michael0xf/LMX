@@ -1,0 +1,32 @@
+# Bootstrap probe, rung 10: the cost of executed steps: a loop of 200 000 additions and 20 000 calls of a method.
+# Entry: probe\run. Expected by the rule: Seen\total 200000, Seen\calls 20000; the run answers 0.
+# The time of the run is the observation: a translator of the kernel's own sources executes many millions of steps.
+probe:
+    work:
+        limit:
+            int: limit
+            return: int
+            spin:
+                int: i 0
+                int: total 0
+                while: i < limit
+                    total := total + 1
+                    i := i + 1
+                return: total
+            one:
+                return: 1
+            calls:
+                int: i 0
+                int: total 0
+                int: bound limit
+                while: i < bound
+                    total := total + one()
+                    i := i + 1
+                return: total
+    ---
+    Seen:
+        int: total 0
+        int: calls 0
+    run:
+        Seen\total := work\limit\spin(200000)
+        Seen\calls := work\limit\calls(20000)

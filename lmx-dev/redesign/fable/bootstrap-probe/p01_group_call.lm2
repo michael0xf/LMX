@@ -1,0 +1,23 @@
+# Bootstrap probe, rung 1: a group of uniform arguments.
+# Rule: methods whose argument and result declarations match share one DATA parent; a method is called by its
+# path; actuals fill the places of the group in their written order; a named actual is written `name := value`.
+# Entry: probe\run. Expected by the rule: Seen\sum 5, Seen\product 20, Seen\named 13; the run answers 0.
+probe:
+    calc:
+        a_b:
+            int: a
+            int: b
+            return: int
+            add:
+                return: a + b
+            mul:
+                return: a * b
+    ---
+    Seen:
+        int: sum 0
+        int: product 0
+        int: named 0
+    run:
+        Seen\sum := calc\a_b\add(2; 3)
+        Seen\product := calc\a_b\mul(4; 5)
+        Seen\named := calc\a_b\add(b := 6; a := 7)

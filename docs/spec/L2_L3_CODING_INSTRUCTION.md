@@ -140,6 +140,8 @@ refs:
   kernel component.
 - Methods of one group call each other by the short name. An omitted actual keeps the value that the shared place
   already holds, so a call inside a group passes only what changes.
+- A method may call a sibling that is described later: the DATA of the group is complete before its code runs
+  ([declaration visibility](../../html/LMX_semantics.en.md#declaration-visibility)).
 
 ### 0.4 Places: the shared frame and the locals of a body
 
@@ -156,11 +158,11 @@ tree:
     Node:
         @Node: left 0
         @Node: right 0
-    node:
-        @Node: node
+    item:
+        @Node: item
         return: size_t
         count:
-            @Node: here node
+            @Node: here item
             size_t: total 1U
             if: here\left != 0
                 total := total + count(here\left)
@@ -169,8 +171,9 @@ tree:
             return: total
 ```
 
-  The nested call stores `here\left` into the shared place `node`. After it returns, `node` is no longer the node
-  of this invocation; `here` is.
+  The nested call stores `here\left` into the shared place `item`. After it returns, `item` is no longer the
+  node of this invocation; `here` is. The group and its input are not named `node`: `node` is a word of the
+  language (`node\x` is an explicit path).
 - A body does not assign to an input of a group unless the write is the purpose of the method. The translator
   may pass an input by value only where that keeps the place contract
   ([kernel contract](kernel-implementation.en.md#interpreter)). The inputs that no body rewrites, and that no
@@ -243,16 +246,20 @@ Until the first build is accepted, `src/` uses only the forms that the bootstrap
 - groups, nested subgroups, methods, `return` in DATA and `return:` in code;
 - declarations of primitives, of pointers and of Arrays in the prefix forms, and named records;
 - `:=`, the C operators with their C priorities, `=` for equality, `@x`, `\p`, `p\field`, `a[i]`;
-- `if:`, `else:`, `while:`, the cutters `---` and `end: head` where the grammar asks for them;
+- `if:`, `else:`, `while:`, the cutters `---` and `end: head` where the grammar asks for them: a `return:` closes
+  its method, and where the source then drops by two or more levels a `---` stands at the level of the next
+  line, as in the adapters;
 - calls by path with positional and named actuals; the C door `c.name(args)`, with `c.sizeof`; `cast:` as an
   ordinary Frame;
 - typed references and `Name :: DATA`.
 
 A form that is not shown in the model sources is looked up in the [grammar](../../html/LMX_grammar.en.md) and
 the [semantics](../../html/LMX_semantics.en.md). If the first build needs it, it is added to the bootstrap
-translator and to this list in the same change. `throw`, `catch`, `copy`, `merge`, `import`, `dynamic` and the
-Array operations are valid LMX and enter the kernel's own sources after the first build, when the kernel itself
-translates them.
+translator and to this list in the same change. `test`, `throw`, `catch`, `copy`, `merge`, `import`, `dynamic`
+and the Array operations are valid LMX and enter the kernel's own sources after the first build, when the kernel
+itself translates them. The bootstrap translator refuses a form outside this list; it does not pass over it. In
+particular it refuses a source that needs a check executed at build time
+([first build](CORE.md#first-build)).
 
 ### 0.10 One carried section, step by step
 

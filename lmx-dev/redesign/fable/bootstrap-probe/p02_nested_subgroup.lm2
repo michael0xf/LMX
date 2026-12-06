@@ -1,0 +1,43 @@
+# Bootstrap probe, rung 2: an internal method in a nested subgroup (the logic of nested procedures).
+# Rule: the subgroup declares only what the helper adds; the helper reads the places of the enclosing group,
+# whose frame is active while it runs; a method may call a sibling described later once the owning DATA is
+# complete (declaration visibility, the author's clarification of 2026-11-30).
+# Entry: probe\run. Expected by the rule: Seen\fits 3, Seen\full -1, Seen\later 3; the run answers 0.
+probe:
+    buffer:
+        limit_used:
+            int: limit
+            int: used
+            return: int
+            room:
+                int: need
+                return: int
+                short:
+                    if: need <= limit
+                        return: 0
+                    return: 1
+            ---
+            take:
+                if: room\short(used + 1) != 0
+                    return: 0 - 1
+                return: used + 1
+            take_before:
+                if: space\short(used + 1) != 0
+                    return: 0 - 1
+                return: used + 1
+            space:
+                int: need
+                return: int
+                short:
+                    if: need <= limit
+                        return: 0
+                    return: 1
+    ---
+    Seen:
+        int: fits 0
+        int: full 0
+        int: later 0
+    run:
+        Seen\fits := buffer\limit_used\take(4; 2)
+        Seen\full := buffer\limit_used\take(4; 4)
+        Seen\later := buffer\limit_used\take_before(4; 2)

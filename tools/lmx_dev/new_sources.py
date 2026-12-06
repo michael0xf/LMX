@@ -1,0 +1,216 @@
+"""Checks of the new LMX source tree by the temporary Python bootstrap.
+
+This is a source-only route. It never grants a legacy compiler permit, runs a C
+compiler, or executes LMX. Both routes still use the same machine lock.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+from pathlib import Path
+import sys
+import time
+import uuid
+
+from .process import available_memory_mb, execute
+
+
+NAME = "python-bootstrap"
+MANIFEST = "bootstrap-check.json"
+PHASES = {
+    "syntax": "Python bootstrap syntax",
+    "static": "Python bootstrap validation (C lowering in memory)",
+    "translate": "Python bootstrap C translation",
+}
+
+
+def selected(root: Path, file: str | None, closure: str) -> bool:
+    if closure:
+        return closure == NAME
+    if not file:
+        return False
+    source = (root / file).resolve()
+    return any(source.is_relative_to(root / part) for part in ("src", "lmx-dev"))
+
+
+def source_set(root: Path, source: Path, entry: str = "") -> dict:
+    if not source.is_relative_to(root) or not source.is_file():
+        raise ValueError("file must be an existing file inside the project")
+    if source.suffix.lower() != ".lm2":
+        raise ValueError("The temporary Python bootstrap supports .lm2 sources only")
+    manifest = next((directory / MANIFEST for directory in (source.parent, *source.parent.parents)
+                     if directory.is_relative_to(root) and (directory / MANIFEST).is_file()), None)
+    data = {}
+    arguments = [source]
+    if manifest:
+        if not manifest.resolve().is_relative_to(root):
+            raise ValueError("bootstrap-check manifest must be inside the project")
+        data = json.loads(manifest.read_text(encoding="utf-8-sig"))
+        if not isinstance(data, dict) or data.get("format") != "lmx-bootstrap-check-1":
+            raise ValueError("Unsupported bootstrap-check manifest format")
+        extra = set(data) - {"format", "inputs", "entry", "data_model"}
+        if extra:
+            raise ValueError("Unknown bootstrap-check fields: " + ", ".join(sorted(extra)))
+        inputs = data.get("inputs")
+        if not isinstance(inputs, list) or not inputs or not all(isinstance(item, str) and item for item in inputs):
+            raise ValueError("bootstrap-check inputs must be a nonempty list of relative paths")
+        if any(Path(item).is_absolute() for item in inputs):
+            raise ValueError("bootstrap-check inputs are relative to their manifest")
+        arguments = [(manifest.parent / item).resolve() for item in inputs]
+    files = set()
+    for path in arguments:
+        if not path.is_relative_to(root) or not path.exists():
+            raise ValueError("bootstrap-check input must exist inside the project: " + str(path))
+        candidates = sorted(path.rglob("*.lm2")) if path.is_dir() else [path]
+        for item in candidates:
+            actual = item.resolve()
+            if not actual.is_relative_to(root) or not actual.is_file() or actual.suffix.lower() != ".lm2":
+                raise ValueError("bootstrap-check input is not an in-project .lm2 file: " + str(item))
+            files.add(actual)
+    if source not in files:
+        raise ValueError("The selected source is not part of its bootstrap-check manifest")
+    chosen = entry or data.get("entry", "")
+    model = data.get("data_model", "auto")
+    if not isinstance(chosen, str) or "\0" in chosen:
+        raise ValueError("bootstrap-check entry must be a method path")
+    if model not in ("auto", "lp64", "llp64", "ilp32"):
+        raise ValueError("Unsupported bootstrap-check data_model")
+    return {"sources": [str(path) for path in sorted(files)], "entry": chosen,
+            "data_model": model, "manifest": str(manifest) if manifest else None,
+            "inputs": [str(path) for path in arguments]}
+
+
+def settings(runner) -> dict:
+    if runner.config.exists():
+        config = runner.load()
+        options = config.get("bootstrapSourceChecks", {})
+        if not isinstance(options, dict):
+            raise ValueError("bootstrapSourceChecks must be an object")
+        if options.get("enabled", True) is not True:
+            from .runner import Unavailable
+            raise Unavailable("Python bootstrap source checks are disabled in the service configuration")
+        return dict(config, _bootstrap_timeout=options.get("timeout", 300))
+    return {"lock": str(runner.root / "build2/lmx_dev/machine.lock.d"),
+            "runs": str(runner.root / "build2/lmx_dev/runs"), "busy_markers": [],
+            "memory_start_mb": 0, "memory_floor_mb": 0, "_bootstrap_timeout": 300}
+
+
+def status(runner) -> dict:
+    producer = runner.root / "lmx-dev/bootstrap/bootstrap.py"
+    answer = {"name": NAME, "automaticRoots": ["src/", "lmx-dev/"],
+              "producer": str(producer), "configured": producer.is_file(),
+              "legacyPermitRequired": False, "executesProgram": False,
+              "phases": PHASES,
+              "coverage": "The temporary bootstrap subset, not the complete language or a kernel self-build."}
+    try:
+        config = settings(runner)
+        answer.update(lock=config["lock"], pipelineBusy=Path(config["lock"]).exists())
+    except Exception as error:
+        answer.update(configured=False, reason=str(error))
+    return answer
+
+
+def run(runner, operation: str, file: str, cancel, closure: str, entry: str) -> dict:
+    from .runner import Unavailable, machine_lock, sha, snapshot, write_json
+    result = {"operation": operation, "execution": "unavailable", "result": "notRun",
+              "achievedPhase": None, "stale": None, "executesProgram": False}
+    run_dir = None
+    try:
+        phase = operation.removeprefix("check:")
+        if phase not in PHASES:
+            raise Unavailable("The Python bootstrap route supports source checks only")
+        source = (runner.root / file).resolve()
+        if source.suffix.lower() != ".lm2":
+            raise Unavailable("The temporary Python bootstrap supports .lm2 sources only")
+        request = source_set(runner.root, source, entry)
+        if phase != "syntax" and not request["entry"]:
+            raise Unavailable("This phase needs an entry in bootstrap-check.json or the explicit entry argument; "
+                              "the service does not guess an application entry")
+        bootstrap = runner.root / "lmx-dev/bootstrap"
+        if not (bootstrap / "bootstrap.py").is_file():
+            raise Unavailable("The temporary Python bootstrap translator is missing")
+        config = settings(runner)
+        with machine_lock(Path(config["lock"]), [Path(p) for p in config.get("busy_markers", [])]):
+            if runner.config.exists():
+                if config.get("_loadedHash") != sha(runner.config):
+                    raise Unavailable("Service configuration changed before the source check; retry on the current configuration")
+            elif config.get("_loadedHash"):
+                raise Unavailable("Service configuration disappeared before the source check")
+            # Re-read after taking the shared lock; an edited manifest is never silently
+            # combined with an earlier source list.
+            request = source_set(runner.root, source, entry)
+            available = available_memory_mb()
+            if available is not None and available < config.get("memory_start_mb", 0):
+                raise Unavailable(f"Insufficient available RAM/commit: {available} MiB")
+            run_dir = Path(config["runs"]) / (time.strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:12])
+            run_dir.mkdir(parents=True)
+            producer_files = sorted(bootstrap.glob("*.py")) + sorted(Path(__file__).parent.glob("*.py"))
+            producer_hashes = {str(path): sha(path) for path in producer_files}
+            effective = hashlib.sha256(json.dumps(producer_hashes, sort_keys=True).encode()).hexdigest()
+            result.update(runId=run_dir.name, runDirectory=str(run_dir), receipt=str(run_dir / "receipt.json"),
+                          log=str(run_dir / "output.log"), entry=request["entry"],
+                          sourceFiles=request["sources"], sourceManifest=request["manifest"],
+                          closure={"name": NAME, "role": "bootstrap", "selection": "explicit" if closure else "automatic",
+                                   "effectiveHash": effective, "producers": producer_hashes,
+                                   "permit": "source-only route; legacy compiler permit unchanged"})
+            watch = [Path(p) for p in request["sources"]] + producer_files
+            if request["manifest"]:
+                watch.append(Path(request["manifest"]))
+            if runner.config.exists():
+                watch.append(runner.config)
+            before = snapshot(watch)
+            write_json(run_dir / "inputs-before.json", before)
+            request.update(root=str(runner.root), phase=phase, output=str(run_dir / "output.c"),
+                           output_manifest=str(run_dir / "closure.json"), report=str(run_dir / "validation.json"))
+            request_path = run_dir / "request.json"
+            write_json(request_path, request)
+            argv = [sys.executable, "-B", str(Path(__file__).with_name("bootstrap_worker.py")), str(request_path)]
+            env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+            result.update(argv=argv, cwd=str(runner.root), inputSnapshot=str(run_dir / "inputs-before.json"),
+                          inputCoverage="All listed source files, closure manifest, bootstrap and service Python modules; "
+                                        "source membership and hashes are checked again after the run.")
+            write_json(run_dir / "receipt.json", dict(result, execution="running", result="indeterminate"))
+            started = time.monotonic()
+            state, code = execute(argv, runner.root, env, run_dir / "output.log", config["_bootstrap_timeout"],
+                                  cancel, config.get("memory_floor_mb", 0))
+            result.update(execution=state, exitCode=code, result="indeterminate",
+                          durationSeconds=round(time.monotonic() - started, 3))
+            report_path = run_dir / "validation.json"
+            if state == "completed":
+                if code not in (0, 1, 3) or not report_path.is_file():
+                    result.update(execution="crash" if code < 0 else "protocolError",
+                                  message="Bootstrap checker did not produce a completed validation report")
+                else:
+                    report = json.loads(report_path.read_bytes())
+                    expected = {0: "passed", 1: "rejected", 3: "notRun"}[code]
+                    if report.get("format") != "lmx-bootstrap-validation-1" or report.get("result") != expected:
+                        raise ValueError("Bootstrap report contradicts its process exit")
+                    result.update({key: value for key, value in report.items() if key != "format"})
+                    if code == 0:
+                        result["achievedPhase"] = PHASES[phase]
+                        if phase == "translate":
+                            result["artifacts"] = {str(run_dir / name): sha(run_dir / name)
+                                                   for name in ("output.c", "closure.json")}
+                    if code == 3:
+                        result["execution"] = "unavailable"
+            after = snapshot(watch)
+            write_json(run_dir / "inputs-after.json", after)
+            try:
+                latest = source_set(runner.root, source, entry)
+                result["stale"] = (before != after or latest["sources"] != request["sources"]
+                                   or latest["entry"] != request["entry"] or latest["data_model"] != request["data_model"])
+            except (OSError, ValueError):
+                result["stale"] = True
+            if result["stale"]:
+                result.update(result="indeterminate", message="Inputs changed during this run; not a verdict on the current tree.")
+    except Unavailable as error:
+        result["message"] = str(error)
+    except KeyboardInterrupt:
+        result.update(execution="cancelled", result="indeterminate", message="Interrupted; owned process tree terminated")
+    except Exception as error:
+        result.update(execution="protocolError", result="indeterminate", message=str(error))
+    finally:
+        if run_dir:
+            write_json(run_dir / "receipt.json", result)
+    return result

@@ -68,7 +68,7 @@ def main(argv=None) -> int:
             raise ValueError("C output and manifest need different paths")
         common_parent = Path(os.path.commonpath([path.parent for path in files]))
         sources = [(path.relative_to(common_parent).as_posix(), path.read_text(encoding="utf-8-sig")) for path in files]
-        program = analyze(sources)
+        program = analyze(sources, entry=args.entry)
         entries = []
         for root in program.roots:
             try:

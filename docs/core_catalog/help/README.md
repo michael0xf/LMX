@@ -45,6 +45,59 @@ The links at the topic root lead to the full existing catalog, typed plans and
 signature collection. A short topic demonstrates one selected operation; it
 does not claim that every function of the component has a behavioral test.
 
+## Source layout and completion
+
+The parser builds nesting from indentation and retains each written form at
+that position. Block completion is optional in both DATA and CODE: a decrease
+to an established indentation level, including a decrease through several
+levels, requires no closing word, `return` or fence. A fence of 3–80 dashes
+remains an explicit boundary. Blank lines and matching brackets retain their
+structural contracts.
+
+`return` never serves as a trailer and never attaches to the preceding
+Structure. In DATA it describes the result; in CODE it acts only at its written
+level. `end` is also an ordinary P0 node. Its optional completion role belongs
+to the semantic handler and does not change the indentation-derived parent.
+Semantic analysis still checks the applicable result and control-flow
+contracts; it introduces no requirement to close every block.
+
+Inside a method, the final `return` in this fragment is a sibling of `if` and
+`else`, so it executes after either selected branch:
+
+```lmx
+@size_t: place reserve_query\find(arena; item)
+if: place = 0
+    \result := item.length
+else:
+    \result := \place
+return: 0
+```
+
+No fence is needed to prevent that return from being absorbed into `else`.
+This is the common placement rule, independent of the head's name or whether
+its opening line has arguments. See [the parser/checker boundary](../../spec/LMX_grammar.en.md#parser-semantic-boundary),
+[semantic completion](../../spec/LMX_semantics.en.md#completion-semantics) and
+[return](../../spec/LMX_semantics.en.md#return-in-data).
+
+A headed form in CODE calls its target; Structure declarations belong to DATA.
+The result description and executable return are separate written forms:
+
+```lmx
+SquareData:
+    int: x
+    return: int
+    square:
+        return: x * x
+```
+
+Here `return: int` belongs to DATA, while `return: x * x` is inside `square`.
+Placing the latter beside `square` would not make it that method's return.
+
+The same parser/semantic-checker boundary governs future MIX support: nested
+documents preserve their written structure, and semantic handlers do not
+rewrite it. This rule does not claim that the temporary bootstrap implements
+MIX or that the help corpus has passed a production semantic check.
+
 ## Direct examples
 
 There are **28 direct scalar examples**. Their test calls contain literal

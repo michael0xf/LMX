@@ -19,7 +19,7 @@ Building the pure graph is a grammatical operation. All written Structures and l
 - [14. Bounded forms: brackets](#bounded)
 - [15. Source levels and indentation](#levels)
 - [16. Dotted delimiters and dash fences](#markers)
-- [17. Closing by head and terminal forms](#close)
+- [17. Return and optional end](#close)
 - [18. Missing arguments and an empty vertical body](#empty-colon)
 - [19. Braces and Mix anchoring](#mix)
 - [20. Spelling intersecting marks](#mix-overlay)
@@ -37,13 +37,45 @@ Building the pure graph is a grammatical operation. All written Structures and l
 - [32. Surface-form EBNF](#ebnf)
 - [33. Structural-result EBNF](#normal-form)
 
+<a id="parser-semantic-boundary"></a>
+## Source levels and semantic roles
+
+P0 builds the source tree from indentation and the common structural boundaries. A decrease to any established level completes the intervening vertical blocks and selects the next field's parent. This rule applies equally to DATA and CODE, including decreases through several levels. Indentation is sufficient to complete a block; an explicit closing word or fence is optional.
+
+`return`, `end` and `until` use ordinary atom and Frame forms. Every occurrence stays at its written level. In DATA, `return` describes the result contract. In CODE, it performs the return from the enclosing callable. A written `end` receives its optional completion meaning from the semantic handler for its context.
+
+In this method-body fragment, `if`, `else` and the last `return` are siblings:
+
+```lmx
+@size_t: place reserve_query\find(arena; item)
+if: place = 0
+    \result := item.length
+else:
+    \result := \place
+return: 0
+```
+
+Both branches continue to `return: 0` in the enclosing method. A headed Structure in CODE calls its target; the following sibling return belongs to that enclosing CODE. [Return and end](#close).
+
+The same indentation rule applies to stored data. The following root has three fields: Document, end and return. The end and return fields keep their written data:
+
+```lmx
+Document:
+    section:
+        leaf: 1
+end: heading
+return: "label"
+```
+
+A fence of 3–80 dashes remains an explicit structural boundary. Blank physical lines, paired delimiters and protected literals follow their own structural rules. A local Mix document uses the same parser; the Mix consumer interprets its end occurrences.
+
 <a id="scope"></a>
 
 ## 1. Scope and sources
 
 **Current extension:** [types, universal sequences, generic patterns, and callable adapters](CORE_SEQUENCES_REGEX.en.md). The root specifications of this uploaded archive govern this edition; old contradictory spellings are superseded.
 
-This grammar specifies P0 lexing and structural parsing: fields, Frames, levels, closers, and Mix. Value, call, and kernel semantics belong to [L3](LMX_semantics.en.md). The accepted author clarifications through 2026-11-23 govern this revision. The field-stream rule makes `import`, `copy`, and `merge` consume ordinary CODE arguments everywhere, including when a DATA context accepts their results ([composition](LMX_semantics.en.md#composition)). The full source representation, including terminal typed leaves with zero payload for uninit, and ordinary replacement of graph fragments are stated in [program representation](LMX_semantics.en.md#program-representation) and [graph assignment](LMX_semantics.en.md#graph-fragment-assignment). [Source comparison](source-comparison.en.md) records provenance. Extracts attributed to the former `Lingvamyxa_spec.txt` illustrate unchanged lexical rules or are explicitly historical; they do not establish an alternative current language.
+This grammar specifies P0 lexing and structural parsing: fields, Frames, levels, closers, and Mix. Value, call, and kernel semantics belong to [L3](LMX_semantics.en.md). The accepted author clarifications, including the parser/semantic boundary of 2026-12-06, govern this revision. The field-stream rule makes `import`, `copy`, and `merge` consume ordinary CODE arguments everywhere, including when a DATA context accepts their results ([composition](LMX_semantics.en.md#composition)). The full source representation, including terminal typed leaves with zero payload for uninit, and ordinary replacement of graph fragments are stated in [program representation](LMX_semantics.en.md#program-representation) and [graph assignment](LMX_semantics.en.md#graph-fragment-assignment). [Source comparison](source-comparison.en.md) records provenance. Extracts attributed to the former `Lingvamyxa_spec.txt` illustrate unchanged lexical rules or are explicitly historical; they do not establish an alternative current language.
 
 The grammar introduces no nested-function declaration inside executing CODE. A headed Structure there is interpreted by its ordinary receiving/call contract; DATA describes method Structures. P0 preserves the written nesting without manufacturing captured CODE environments or runtime frames. Actual-parent DATA, including `parent = 0`, and retention of active outer DATA belong to [execution semantics](LMX_semantics.en.md#retained-data-frame), not to a second parser or a lexical-nesting syntax extension.
 
@@ -272,7 +304,7 @@ line two
 
 Source: §4.10.
 
-Outside a shielded literal, `#` starts a comment through the end of the physical line or of the document; preceding code is parsed normally. A parsed comment is retained in the clean graph and is available when [emitting LMX text](LMX_semantics.en.md#source-codec). The comment text does not execute. `%` at the start of an item after its indentation zone disables that item and its vertical body. Space after `%` is optional; the marker does not affect the level. P0 retains an inactive placeholder rather than the body's ordinary subtree. Lightweight validation still checks levels, admitted closers, balanced bounded forms, and literal closure. Ordinary semantic processing and definition registration are not performed for the disabled body.
+Outside a shielded literal, `#` starts a comment through the end of the physical line or of the document; preceding code is parsed normally. A parsed comment is retained in the clean graph and is available when [emitting LMX text](LMX_semantics.en.md#source-codec). The comment text does not execute. `%` at the start of an item after its indentation zone disables that item and its vertical body. Space after `%` is optional; the marker does not affect the level. P0 retains an inactive placeholder rather than the body's ordinary subtree. Lightweight validation checks structural levels and boundaries, balanced delimiters and literal closure. Indentation alone completes vertical blocks in the disabled source too. Ordinary semantic processing and definition registration are not performed for the disabled body.
 
 A raw file-comment fence is a column-zero line of N `*` characters, where 3 ≤ N ≤ 80, with only optional trailing spaces and tabs. Its closing fence must have the same length. Inside, any characters are allowed, including the character with code 0; brackets and indentation remain text. A word of M asterisks, where M > N, loses one character: M − 1 remain, and the word stays content. Shorter runs are kept in full. The comment text is retained in the graph. Fences do not nest; a closing fence is required.
 
@@ -424,7 +456,7 @@ Expression sequences consist of atoms, groups and operators. `print: a+b c` and 
 
 Sources: §§4.4, 4.5.2.1, 15.
 
-`(...)` bounds a Structure; empty `()` is allowed. `f()` is an empty compact Frame. `(): value` has the distinct head `()`, like `[]:`, rather than an empty Structure with an added value. The same P0, short forms, separators, level transitions, and closers apply inside round, square, and Mix contexts. An ordinary decrease exceeding one level requires an admitted tail cutter; a matching `)` or `]` completes its bounded form and its open short forms. A tail cutter does not synthesize missing delimiters. In particular, a blank physical line closes to the current document root and reports an error if an internal paired form is still unmatched ([§15](#levels)); it cannot be ignored so that the form continues below the boundary. The outer `{...}` shell of the current Mix document is not such an internal unmatched form.
+`(...)` bounds a Structure; empty `()` is allowed. `f()` is an empty compact Frame. `(): value` has the distinct head `()`, like `[]:`, rather than an empty Structure with an added value. The same P0, short forms, separators, level transitions, and closers apply inside round, square, and Mix contexts. A decrease to an established level completes the intervening vertical forms in DATA and CODE; no additional closing form is required. A matching `)` or `]` completes its bounded form and its open short forms. Completion words do not supply missing delimiters. In particular, a blank physical line closes to the current document root and reports an error if an internal paired form is still unmatched ([§15](#levels)); it cannot be ignored so that the form continues below the boundary. The outer `{...}` shell of the current Mix document is not such an internal unmatched form.
 
 After a physical newline, a bounded continuation must remain deeper than the opening line: at the corresponding dotted level or a deeper indentation column. A line whose next token is the matching closer may return to the opener level. `end:` and terminal closers do not replace missing `)`/`]`.
 
@@ -503,12 +535,12 @@ The canonical leading zone contains dots, spaces, and tabs; the dot count gives 
 | K → K | The next sibling, subject to the open short or bounded context. |
 | K → K − 1 | Complete the current vertical Structure before reading the next item at its own level. |
 | Increase exceeding one level | Invalid jump; inline nesting cannot replace a missing visible level on the next line. |
-| Decrease exceeding one level | Not an ordinary cut: an admitted tail cutter is required. |
+| Decrease through several levels | Complete the intervening blocks and return to the indicated established level; no explicit closing form is required in DATA or CODE. |
 | Blank physical line outside shielded payload | Complete all open short/vertical forms to the current document root at virtual level −1; retain that root and create no field. |
 
 These are universal structural actions, not special rules for `if`, `match`, calls, or declarations. An increase explicitly requests a nested Structure field; a scalar item does not become its named head merely because deeper indentation follows. An ordinary cut completes the open field without turning the following item into a special closing method. For example, a sibling declaration closes the preceding Frame by its level, not by its declaration semantics. Naming a Frame does not require `end:`.
 
-The “head — primary body Structure — trailer” envelope describes opening, contents, and completion. A trailer is a completion event, not a mandatory source word. The head and structural close are not appended as ordinary fields of the primary body. Terminal method roles and preservation of their executable action are defined in [§17](#close).
+A Frame retains its head, body Structure and structural completion boundary. Written return/end/until occurrences remain ordinary fields at their own source levels. Their semantic roles follow the consuming context, as described in [§17](#close).
 
 ### Short forms and the next physical level
 
@@ -516,7 +548,7 @@ The “head — primary body Structure — trailer” envelope describes opening
 
 A newline in an open short form resets the counter to the level of **the physical line that just ended**, not to the deepest head written inside its tail. Inline nesting does not carry its implicit level across a newline. The next leading zone supplies the next visible level; an increase from the completed physical line's level can be only one step. The number of colons on the preceding line therefore does not permit skipping several levels on the next line.
 
-The newline itself is a separator, not a trailer. It means neither unconditional closure of all Frames nor preservation of the deepest inline body through any following line. The next level, visible marker, and open context determine ownership of the next item. The asymmetry is intentional: an increase opens a Structure, whereas completion requires a visible next item/marker, `;`, a matching bracket, an admitted tail cutter, a blank-line full boundary, or EOF.
+A newline alone neither closes every Frame nor preserves the deepest inline body through arbitrary following indentation. The next level, visible marker and bounded context determine the next field's parent. The parser applies these structural events directly. The same indentation boundaries complete blocks in DATA and CODE.
 
 The following two spellings have different structures:
 
@@ -540,7 +572,7 @@ The marker is written at level 1, in `r`'s body. It completes the empty short fo
 
 ### Visible markers and closing scope
 
-**Closing blocks.** A one-level decrease closes the preceding block without a closing word. An ordinary decrease of more than one level requires an admitted tail cutter: `end: head`, `---`, or a terminal form in a permitted position. A blank physical line supplies full closure at virtual level −1, so no additional visible cutter is needed at that boundary. EOF also closes ordinary open forms under [§24](#automaton). The same mechanism applies inside bounded forms, subject to matching delimiters: no cut can replace a missing `)`, `]`, or inner `}`. The distinction is between an ordinary level transition and an explicit completion event, not between kinds of method.
+**Closing blocks.** P0 follows the next established indentation level, including a decrease through several levels, without waiting for `end`, `return` or another completion word. This is sufficient to complete vertical blocks in DATA and CODE. Fences, blank-line full boundaries and EOF keep their structural effects. Paired delimiters remain mandatory; neither an indentation cut nor a semantic completion supplies a missing `)`, `]` or inner `}`.
 
 One level — no closing is needed:
 
@@ -550,7 +582,7 @@ Point:
 int: after 1
 ```
 
-Two levels — a cutter is needed (the fence `---` may stand in place of `end: Point` if the profile admits it and the position is unambiguous, [§16](#markers)); without the line `end: Point` the jump from `int: x 4` to `int: y 2` is a parse error:
+Several levels can be left without a closing word in either DATA or CODE. The following example includes an optional `end: Point` as an ordinary sibling Frame; its closing-head meaning is handled semantically. Omitting that end field preserves the nesting of Point and y:
 
 ```text
 D:
@@ -563,7 +595,7 @@ D:
 
 Anonymous sibling sections at the same level require a visible marker: without a smaller level between them, indentation does not show their boundary. A dotted line or `---` materializes **its own** level K, not the level of the last inline head. When children at K + 1 follow, the marker opens an anonymous Structure at K; the same marker may close the preceding section and open the next. It is not a call and carries no arguments ([§16](#markers)).
 
-A body-level `return` does not become a universal tail cutter by spelling; terminal `return` closes its own executable definition in the position described in [§17](#close). A tail cutter does not close unmatched brackets (`(`, `[` or `{`); a closing bracket without an opening one is a parse error ([§14](#bounded)). The adapted example below uses ordinary executable Structures to illustrate levels; named signatures are descriptions written with `::`.
+A body-level `return` acts in its written CODE context. A return in DATA describes the result contract there, as specified in [§17](#close). Paired delimiters retain their required matching boundaries.
 
 ### Brackets, literals, and empty lines
 
@@ -592,7 +624,7 @@ Next:
     int: value 2
 ```
 
-The first block needs no additional trailer. By contrast, omitting that blank line and jumping directly from `int: value 1` to `Next:` without another admitted cutter remains an invalid multi-level dedent. Pretty-printers may insert blank lines only where full block closure is intended; visual spacing inside a continuing block must not change its tree.
+The first block needs no additional completion. Without the blank line, the written dedent itself completes the intervening blocks, in DATA and CODE. Pretty-printers may insert blank lines only where their full-root boundary is intended, because that independent structural rule remains in effect.
 
 Both declarations in this example occupy level zero. The blank line between
 them suffices without `---` or `end`. A root-level fence immediately before
@@ -617,7 +649,7 @@ that blank line adds no boundary and is redundant.
 | 13 | Parse → output of the source → reparse | The structure of the tree is kept; formatting inserts no blank lines that break a block. |
 | 14 | A deferred line with only Mix, then a blank line and a new declaration | The binding is completed before the full boundary and does not pass to the next declaration. |
 | 15 | An empty `f:`, then a blank line and a new root declaration | `f` has an empty body equivalent to `f()`; the new declaration does not get into it. |
-| 16 | A deep block, then a jump down by more than one level without a blank line and without another admissible cutter | The former jump error is kept; the novelty does not allow arbitrary dedent. |
+| 16 | A deep block, then a decrease through several established levels without a blank line or completion word | The dedent completes the intervening blocks and P0 builds the indicated tree. This is valid in DATA and CODE without a closing word or fence. |
 
 Compare the Factory of the guide with the equivalent variant with `---` in which the two returns keep `merge(@Product (int: payload 10))` and `merge(@Product (int: payload 20))` from the guide: when only the ways of completion differ, the structure of the graph and the behavior must be kept. If the kernel is available, `Demo\run()` must return `32`; the products kept after `small` and `large` must read `10` and `20`. Behavioral tests complement the check of the tree and do not replace it.
 
@@ -662,7 +694,7 @@ A dotted line contains only a leading zone with at least one dot and an admitted
 
 A fence of 3–80 dashes after the leading zone has the same role. Only horizontal whitespace and a `#` comment may follow it. It calls no method, has no argument, and cannot prefix `else:`, `return:`, or another item. On a decrease, it admits closing several open levels down to its own level K; a following K + 1 item may open a new anonymous Structure.
 
-An anonymous Structure continues until another marker at K, an ordinary item at K − 1, an admitted named/terminal close, a blank-line full boundary, or EOF. A blank line closes the entire current block to its document root; it neither acts as a visible marker at K nor opens a following anonymous sibling. Replacing a named close with a fence depends on profile admission and lack of ambiguity. Matrix rows and nested arrays use the same rules, without separate table syntax.
+An anonymous Structure is delimited by the common source levels, markers, paired delimiters, blank-line full boundary and EOF. Written end and return forms keep their ordinary positions and acquire their roles from the consuming context. A blank line closes the entire current block to its document root without opening a following anonymous sibling. Matrix rows and nested arrays use these same structural rules.
 
 An explicitly formed empty vertical body preserves a Frame with an empty Structure-body. P0 normalizes it exactly like `f()` and `f:`: there is no extra anonymous empty field; `f: ()`, by contrast, holds one field — an empty Structure. See [empty bodies](#empty-colon).
 
@@ -694,52 +726,38 @@ match: value
 ````
 
 <a id="close"></a>
+## 17. Return and optional end
 
-## 17. Closing by head and terminal forms
-
-Sources: §§4.6, 7.5, 8.1–8.4, 15.
-
-Named closure is unnecessary when a blank line already provides the boundary:
-it completes levels `K >= 1` and resets the following fragment to `K = 0`
-under [§15](#levels). Inside protected payload a blank line remains content.
-
-`end: head` closes the open Structure headed by `head`. Its head is repeated literally after the colon; the target is not evaluated as an expression. The written head is matched, including an exact identifier's enclosing backticks. Body fields do not participate in closing-target selection.
-
-`dataset: harvest` is closed by `end: dataset`, while `[]: matrix` is closed by `end: []`.
+A written `end: head` is an ordinary Frame at its source level. Its optional completion role belongs to the semantic handler of the consuming context. That handler matches the complete written head and source position of the corresponding Structure. For `dataset: harvest`, the head is dataset; for `[]: matrix`, it is []. Exact-identifier spelling is retained.
 
 ```lmx
-[]: matrix
-    1 2
-    3 4
-end: []
+D:
+    Point:
+        Inner:
+            int: x 4
+    end: Point
+    int: y 2
 ```
 
-The expression operand in `SignatureName :: DataTemplate` does not itself open a colon Frame or introduce a special `end: SignatureName` target. Its right occurrences obey the ordinary expression, grouping and source-level boundaries. An explicitly written named Frame inside its description retains only its own ordinary close rules; a left identifier does not turn the operator application into that Frame. Closure may cross open implicit levels but never synthesize a missing bounded delimiter. A named Frame may also end by an admitted level cut, a blank-line full boundary, or EOF. Bare `end` and `end <head>` do not form a trailer.
+P0 gives D the sibling fields Point, end and int. The semantic handler refers to the existing Point while every source parent stays unchanged. The same nesting is valid with the end field omitted: the dedent itself completes the intervening blocks, in DATA and in CODE. If end is written with a completion meaning, the handler checks its target and applicable context. In ordinary stored data, end may be an ordinary field.
 
-`return`, `return: value`, and `until: condition` are terminal-form candidates only in admitting contexts. Terminal `return` at the opening level of a named executable Structure, including any ordinary Structure, appends a return to its body and closes its Frame. The same method at body level or deeper is an internal return, not definition closure. `until:` may close a postcondition-loop body: an anonymous body closed by `until:` is an inline postcondition loop in the enclosing activation, and a named Frame closed by `until:` declares, in data, an ordinary named Structure whose executable body is that loop — declaring it does not run it; only an explicit call does — by the method `call` or, in code, by a form whose head is this Structure; in code the same Frame is a call of its head: the selected Structure is executed, its data are its `parent`, and the tail of the form is the actual arguments, which the common declaration selection accepts ([choosing the declaration](LMX_semantics.en.md#declaration-selection)); it is an error when the head names neither a callable nor a Structure ([semantics](LMX_semantics.en.md#data-code-roles)). No construct requires any of these trailers: they are P0 boundaries, not a condition of declaration. A named Structure closed by an ordinary level cut is declared the same way, by a form of data ([L3 §9](LMX_semantics.en.md#construction)); reaching the end of the code of a named Structure does not create `return`: no return is synthesized there ([`return` in data](LMX_semantics.en.md#return-in-data)). Their spelling alone does not make these words universal tail cutters. The adapted example below uses an ordinary callable to illustrate terminal return; a signature declaration written with `::` has no executable body.
+A `Name :: description` form has the head and operands of its ordinary expression. An optional completion by head addresses an actual written Frame. Paired `)` and `]` retain their own required parser boundaries. Mix gives its end occurrences the completion meaning of the mark profile.
 
-When Structures with the same head are open at different levels, the closing line's level participates: a parent-level close selects the parent Structure and cuts its open tail; an inner-level close selects the inner Structure. Ambiguous, invisible, or positionally invalid targets are rejected. `end:` in an ordinary body position is not executable and is rejected by close validation unless a profile explicitly defines another non-runtime meaning.
+### Return in its written context
 
-**Current-syntax adaptation** of the terminal-return example from `Lingvamyxa_spec.txt`, 6622–6623.
+The role of return follows its written DATA or CODE context:
 
-````text
+```lmx
 SquareData:
     int: x
     return: int
     square:
-    return: x * x
-````
+        return: x * x
+```
 
-**Source excerpt** — `Lingvamyxa_spec.txt`, 6393–6398.
+`return: int` belongs to SquareData and describes the result of methods using that DATA. `return: x * x` is inside square's CODE and performs square's return. The two occurrences have separate source positions and roles. A return written alongside square instead remains in SquareData; it does not supply square's final action. A return after a call, if or else at the same body level acts in the enclosing callable, as in the [indentation example](#parser-semantic-boundary).
 
-````text
-if: condition
-    bodyCall()
-end: if
-else:
-    fallbackCall()
-end: else
-````
+`until: condition` is an ordinary form whose postcondition-loop meaning is supplied by its consuming semantic contract. Its written occurrence remains at its source level. Completion by indentation, a fence, a blank line or EOF creates no return value. [Return](LMX_semantics.en.md#return-in-data) · [control flow](LMX_semantics.en.md#branches).
 
 <a id="empty-colon"></a>
 
@@ -761,7 +779,7 @@ f(arg0 := (copy(@A)))
 
 In the first example, the body of `f` directly contains the `copy` Frame; the second records an anonymous group between them. The graph retains these Structures as written. **When evaluating an Expression**, the runtime removes single-element wrappers under the common rule: `(((1)))` → `1`, `(((1 2 3)))` → `(1 2 3)`. This is execution semantics, not a graph transformation. When the argument is demanded for evaluation, both of the first two forms call `copy(@A)` once; the call itself is not a removable wrapper. Values and group fields are consumed under the [argument contract](LMX_semantics.en.md#whole-arguments).
 
-Bare `f:` without arguments and without a vertical body is the short form without arguments: a Frame with an empty body, like `f()`. Bare `f` is an ordinary admitted atomic expression; P0 retains it as an atom and does not create a call Frame. A whole-value consumer reads a reference under its own contract. In CODE/Expression, the [name/actual-parent guard](LMX_semantics.en.md#expression-structure-parent-guard) distinguishes a group from ordinary method/call handling; P0 itself makes neither decision. Explicit `call: f` and `f()` remain ordinary launch forms. The translator does not distinguish Frame forms by COLON/COMPACT or source spelling. An empty inline tail followed by a nonempty vertical body is valid. Bare `end` remains forbidden.
+Bare `f:` without arguments and without a vertical body is the short form without arguments: a Frame with an empty body, like `f()`. Bare `f` is an ordinary admitted atomic expression; P0 retains it as an atom and does not create a call Frame. A whole-value consumer reads a reference under its own contract. In CODE/Expression, the [name/actual-parent guard](LMX_semantics.en.md#expression-structure-parent-guard) distinguishes a group from ordinary method/call handling; P0 itself makes neither decision. Explicit `call: f` and `f()` remain ordinary launch forms. The translator does not distinguish Frame forms by COLON/COMPACT or source spelling. An empty inline tail followed by a nonempty vertical body is valid. Bare `end` remains an ordinary atom; it is not the `end: head` semantic completion form.
 
 **Valid: the same empty P0 Frame; parentheses do not select a call** — author, 2026-09-23.
 
@@ -956,7 +974,7 @@ Source: §15.0; this is the normative recognition model, and the EBNF below is i
 
 `P0 = (S, E, delta, O)`. State S contains source position/span base, lexical mode, normalized level, form stack, and output insertion cursor. Modes are `SOURCE`, `C_STRING`, `EXACT_IDENTIFIER`, `PYTHON_RAW_QUOTE`, `BLOCK_STRING`, `RAW_COMMENT`, and `LINE_COMMENT`. Stack forms are the level-0 root, vertical form K, short head N with body N + 1, parenthesized/index forms with base B, and Mix with local base 0.
 
-Events E are `LEVEL(K)`, `BLANK_LINE`, `ATOM(value)`, `HEAD(value)`, `COLON`, `CONDITIONAL_QUESTION`, `NEWLINE`, `COMMA_SEPARATOR`, `SEMICOLON_SEPARATOR`, opening/closing parenthesis, index, and Mix delimiters, a `TAIL_CUTTER` candidate, and `EOF`. Transitions follow the preceding sections. All bounded forms use the contexts and lexical rules of this automaton. Every structural `[` enters one square subparser. It delegates full expressions and nested regions back to P0, consumes its own `]` and returns the exact continuation position. No independent line, brace, or expression parser is introduced.
+Events E are `LEVEL(K)`, `BLANK_LINE`, `ATOM(value)`, `HEAD(value)`, `COLON`, `CONDITIONAL_QUESTION`, `NEWLINE`, `COMMA_SEPARATOR`, `SEMICOLON_SEPARATOR`, opening/closing parenthesis, index, and Mix delimiters, and `EOF`. Transitions follow the preceding sections. All bounded forms use the contexts and lexical rules of this automaton. Every structural `[` enters one square subparser. It delegates full expressions and nested regions back to P0, consumes its own `]` and returns the exact continuation position. No independent line, brace, or expression parser is introduced.
 
 In a shielded lexical mode, brackets, separators, colons, dots, and closer words are content until the mode closes. The line-comment mode (`LINE_COMMENT`, `#`) ends at the end of the line or of the document, and for the document of a Mix mark that end is its closing `}` ([§9](#comments), [§19](#mix)). Delimiter recognition belongs to this same parser and uses those same modes. The square subparser never pre-scans a delegated expression or Mix region for its end; it resumes at the position returned by the main parser. Braces are neither a comment nor a lexical mode: a mark is a bounded form, its content is parsed by the same automaton, and a closing bracket inside a mark with an error does not become the pair of an outer opening bracket (`f(a {)} b)` is an error). The content of an already delimited string payload passes the Mix scanner as a separate bounded context: it does not remove this shielding, does not alter the string's bounds, and an error in a mark does not fail the string ([§19](#mix)).
 
@@ -1537,7 +1555,6 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
 
     line_content        ::= dot_only_marker [ comment_body ]
                           | level_fence [ comment_body ]
-                          | named_trailer [ comment_body ]
                           | comment_body
                           | disabled_body [ comment_body ]
                           | line_item_sequence [ comment_body ]
@@ -1550,18 +1567,9 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
                             where 3 <= N <= 80, with the permitted trailing
                             whitespace, comment and attached Mix markup ?
 
-    named_trailer       ::= "end" ":" closing_head
-
-    closing_head        ::= head
-                            ? the literal head of an open Structure, selected
-                            at the closing line's source level ?
-
-    // A closing target is the complete written head, never a body field:
-    // dataset: harvest closes with end: dataset; []: matrix with end: [].
-    // A named trailer completes the selected open tail but supplies no
-    // missing ) or ]. An isolated end: blue in its own Mix document remains
-    // an ordinary Frame; connecting Mix marks belongs to their semantics.
-    // Bare end and end head do not form this trailer.
+    // return, end and until use ordinary atom/Frame productions.
+    // Their semantic roles follow their written DATA/CODE context.
+    // An optional end is handled semantically; return stays in its own context.
 
     comment_body        ::= "#" ignored_until_newline_or_document_end
 
@@ -1796,7 +1804,7 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
 
 ## 33. Structural-result EBNF
 
-In this projection, `Structure(...)` and `Frame(...)` describe the parse result. A Frame retains its head, body and completion reason separately. A comma separates fields; `;` closes a short form at its depth or, with no such form open, delimits anonymous Structures. Brackets, level changes, a blank line, EOF and closure by head retain their completion reasons. This describes the stored Structure; semantics determines its later use.
+In this projection, `Structure(...)` and `Frame(...)` describe the parse result. A Frame retains its head, body and completion reason separately. A comma separates fields; `;` closes a short form at its depth or, with no such form open, delimits anonymous Structures. Brackets, level changes, fences, blank lines and EOF retain their structural completion reasons. This describes the stored Structure; semantics determines its later use.
 
 ```ebnf
     SourceFile
@@ -1817,7 +1825,7 @@ In this projection, `Structure(...)` and `Frame(...)` describe the parse result.
          |  MixStructure
 
     FrameElement(K)
-        ::= Frame(Head, BodyStructure, FrameTrailer)
+        ::= Frame(Head, BodyStructure, FrameBoundary)
 
     Head
         ::= BareIdentifier
@@ -1853,19 +1861,17 @@ In this projection, `Structure(...)` and `Frame(...)` describe the parse result.
     MixStructure
         ::= Structure(LocalRootBlock, MIX_BRACES)
 
-    FrameTrailer
+    FrameBoundary
         ::= SEMICOLON_SHORT
          |  RPAREN_BOUNDED
          |  RBRACKET_BOUNDED
          |  LEVEL_DECREASE
          |  LEVEL_MARKER
-         |  NAMED_TRAILER
-         |  TERMINAL_TRAILER
          |  BLANK_LINE_TO_ROOT
          |  EOF
 
-    // NAMED_TRAILER records closure by the complete written head and level.
-    // It does not use a body's name-like argument as the closing target.
+    // Written end/return/until remain ordinary fields at their source levels.
+    // Semantic interpretation uses their original occurrences at those levels.
     // All Structures and literal spellings remain as written; evaluating
     // an Expression later does not modify this grammatical result.
 ```

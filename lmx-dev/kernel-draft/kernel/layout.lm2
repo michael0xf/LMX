@@ -1,0 +1,35 @@
+include: "<stddef.h>"
+include: "<stdint.h>"
+layout:
+    KernelHeader:
+        @c.KernelHeader: parent
+        size_t: length
+        @: storage
+    KernelChunk:
+        @c.KernelChunk: next
+        size_t: capacity
+        size_t: used
+        @byte: bytes
+    KernelArena:
+        @c.KernelChunk: first
+        @c.KernelChunk: last
+        size_t: chunk_size
+        @c.KernelHeader: root
+        int: ready
+    KernelHeaderAlignment:
+        char: prefix
+        c.KernelHeader: value
+    KernelPointerAlignment:
+        char: prefix
+        @: value
+    KernelSizeAlignment:
+        char: prefix
+        size_t: value
+    KernelDoubleAlignment:
+        char: prefix
+        double: value
+    KernelIntAlignment:
+        char: prefix
+        int: value
+end: layout
+sys\c\layout:

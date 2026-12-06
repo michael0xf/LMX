@@ -1,0 +1,6 @@
+{
+  "format": "lmx-bootstrap-check-1",
+  "inputs": ["kernel", "tests"],
+  "entry": "DraftChecks\\run",
+  "data_model": "auto"
+}

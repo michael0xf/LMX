@@ -174,6 +174,25 @@ S retains both field occurrences and both 7 occurrences. `S\[0]field` reads 10; 
 LMX also supports **Mix**, markup in which named spans of text can overlap. The [grammar's Mix chapter](LMX_grammar.en.md#mix) explains its notation. Its literal and marked regions matter when deciding where ordinary source blocks end.
 
 <a id="blocks-and-visibility"></a>
+<a id="source-level-completion"></a>
+## Reading indentation and return
+
+P0 places each written form by its indentation and the common structural boundaries. A dedent to any established level completes the intervening blocks in both DATA and CODE. An explicit closing word or fence is optional, even after several nested levels. In a method body, if, else and a following return at the same indentation are siblings; the return executes after either branch.
+
+A return in DATA describes the result contract. A return inside CODE performs the return from that callable:
+
+```lmx
+SquareData:
+    int: x
+    return: int
+    square:
+        return: x * x
+```
+
+The outer `return: int` describes the result, and the inner `return: x * x` produces it. Each occurrence has the role of its own written context. A headed form in CODE calls its target, so a return following that call at the same body level acts in the enclosing callable.
+
+`end` is an ordinary source occurrence; its optional closing meaning is handled semantically. A fence of 3–80 dashes remains an explicit boundary. Blank lines, paired delimiters and protected text retain their own structural rules. See the [complete positive example](LMX_semantics.en.md#completion-semantics) and [parser boundary](LMX_grammar.en.md#parser-semantic-boundary).
+
 <a id="blank-line-blocks"></a>
 ### 2.3 A blank line closes open blocks
 
@@ -192,7 +211,7 @@ First and Second are siblings. Indenting a line after the blank cannot resume Ch
 
 A blank line only closes the written blocks; it creates no field or group. A line with a comment or level dots contains source text and is therefore not blank.
 
-Parentheses and square brackets still require their matching closers: a blank line with an unclosed internal `(` or `[` is an error. Inside Mix it closes the local document's blocks, while the enclosing `}` retains its role. End of file finishes the last ordinary block without an additional trailer. [Trailers and nesting levels](LMX_grammar.en.md#levels)
+Parentheses and square brackets still require their matching closers: a blank line with an unclosed internal `(` or `[` is an error. Inside Mix it closes the local document's blocks, while the enclosing `}` retains its role. End of file finishes the last ordinary block without an additional trailer. [Structural boundaries and nesting levels](LMX_grammar.en.md#levels)
 
 <a id="guide-consumption"></a>
 <a id="graph-records-and-execution"></a>

@@ -1,0 +1,430 @@
+include: "<string.h>"
+include: "<stdint.h>"
+
+Types:
+    initialization:
+        @c.KernelArena: arena
+        return: int
+        start:
+            if: arena = 0 || arena.ready != 0 || arena.root != 0
+                return: 1
+            @c.KernelHeader: meta_type (cast: (@c.KernelHeader) Records\request\write(arena; 0; c.sizeof(c.KernelHeader); c.offsetof(c.KernelHeaderAlignment; value); 0))
+            if: meta_type = 0
+                return: 1
+            @c.KernelHeader: size_type (cast: (@c.KernelHeader) Records\request\write(arena; 0; c.sizeof(c.KernelHeader); c.offsetof(c.KernelHeaderAlignment; value); 0))
+            if: size_type = 0
+                return: 1
+            @c.KernelHeader: pointer_type (cast: (@c.KernelHeader) Records\request\write(arena; 0; c.sizeof(c.KernelHeader); c.offsetof(c.KernelHeaderAlignment; value); 0))
+            if: pointer_type = 0
+                return: 1
+            @c.KernelHeader: structure_type (cast: (@c.KernelHeader) Records\request\write(arena; 0; c.sizeof(c.KernelHeader); c.offsetof(c.KernelHeaderAlignment; value); 0))
+            if: structure_type = 0
+                return: 1
+            @c.KernelHeader: character_type (cast: (@c.KernelHeader) Records\request\write(arena; 0; c.sizeof(c.KernelHeader); c.offsetof(c.KernelHeaderAlignment; value); 0))
+            if: character_type = 0
+                return: 1
+            @c.KernelHeader: integer_type (cast: (@c.KernelHeader) Records\request\write(arena; 0; c.sizeof(c.KernelHeader); c.offsetof(c.KernelHeaderAlignment; value); 0))
+            if: integer_type = 0
+                return: 1
+            @c.KernelHeader: real_type (cast: (@c.KernelHeader) Records\request\write(arena; 0; c.sizeof(c.KernelHeader); c.offsetof(c.KernelHeaderAlignment; value); 0))
+            if: real_type = 0
+                return: 1
+            @c.KernelHeader: characters_type (cast: (@c.KernelHeader) Records\request\write(arena; 0; c.sizeof(c.KernelHeader); c.offsetof(c.KernelHeaderAlignment; value); 0))
+            if: characters_type = 0
+                return: 1
+            @c.KernelHeader: slots_type (cast: (@c.KernelHeader) Records\request\write(arena; 0; c.sizeof(c.KernelHeader); c.offsetof(c.KernelHeaderAlignment; value); 0))
+            if: slots_type = 0
+                return: 1
+            @c.KernelHeader: root_slots_type (cast: (@c.KernelHeader) Records\request\write(arena; 0; c.sizeof(c.KernelHeader); c.offsetof(c.KernelHeaderAlignment; value); 0))
+            if: root_slots_type = 0
+                return: 1
+            @c.KernelHeader: initial_text_type (cast: (@c.KernelHeader) Records\request\write(arena; 0; c.sizeof(c.KernelHeader); c.offsetof(c.KernelHeaderAlignment; value); 0))
+            if: initial_text_type = 0
+                return: 1
+            @c.KernelHeader: absent_size_type (cast: (@c.KernelHeader) Records\request\write(arena; 0; c.sizeof(c.KernelHeader); c.offsetof(c.KernelHeaderAlignment; value); 0))
+            if: absent_size_type = 0
+                return: 1
+            @c.KernelHeader: root seed\build(arena; meta_type; size_type; pointer_type; structure_type; character_type; integer_type; real_type; characters_type; slots_type; root_slots_type; initial_text_type; absent_size_type)
+            if: root = 0
+                return: 1
+            arena.root := root
+            arena.ready := 1
+            return: 0
+    ---
+    seed:
+        @c.KernelArena: arena
+        @c.KernelHeader: meta_type
+        @c.KernelHeader: size_type
+        @c.KernelHeader: pointer_type
+        @c.KernelHeader: structure_type
+        @c.KernelHeader: character_type
+        @c.KernelHeader: integer_type
+        @c.KernelHeader: real_type
+        @c.KernelHeader: characters_type
+        @c.KernelHeader: slots_type
+        @c.KernelHeader: root_slots_type
+        @c.KernelHeader: initial_text_type
+        @c.KernelHeader: absent_size_type
+        return: @c.KernelHeader
+        build:
+            if: description\fill(meta_type; "description"; c.sizeof(c.KernelHeader); c.offsetof(c.KernelHeaderAlignment; value); 0) != 0
+                return: 0
+            if: description\fill(size_type; "size_t"; c.sizeof(size_t); c.offsetof(c.KernelSizeAlignment; value); 0) != 0
+                return: 0
+            if: description\fill(pointer_type; "pointer"; c.sizeof(@); c.offsetof(c.KernelPointerAlignment; value); 0) != 0
+                return: 0
+            if: description\fill(structure_type; "structure"; c.sizeof(c.KernelHeader); c.offsetof(c.KernelHeaderAlignment; value); 0) != 0
+                return: 0
+            if: description\fill(character_type; "char"; c.sizeof(char); 1U; 0) != 0
+                return: 0
+            if: description\fill(integer_type; "int"; c.sizeof(int); c.offsetof(c.KernelIntAlignment; value); 0) != 0
+                return: 0
+            if: description\fill(real_type; "double"; c.sizeof(double); c.offsetof(c.KernelDoubleAlignment; value); 0) != 0
+                return: 0
+            if: description\fill(characters_type; "array"; c.sizeof(c.KernelHeader); c.offsetof(c.KernelHeaderAlignment; value); character_type) != 0
+                return: 0
+            if: description\fill(slots_type; "native-buffer"; 6U * c.sizeof(@); c.offsetof(c.KernelPointerAlignment; value); 0) != 0
+                return: 0
+            if: description\fill(root_slots_type; "native-buffer"; 23U * c.sizeof(@); c.offsetof(c.KernelPointerAlignment; value); 0) != 0
+                return: 0
+            if: description\fill(initial_text_type; "native-buffer"; 32U; 1U; 0) != 0
+                return: 0
+            if: description\fill(absent_size_type; "uninit"; 0U; 1U; size_type) != 0
+                return: 0
+            @c.KernelHeader: axes (cast: (@c.KernelHeader) Records\request\write(arena; structure_type; c.sizeof(c.KernelHeader); c.offsetof(c.KernelHeaderAlignment; value); 0))
+            @byte: axis_slots Records\request\write(arena; slots_type; 6U * c.sizeof(@); c.offsetof(c.KernelPointerAlignment; value); 0)
+            @byte: absent Records\request\write(arena; absent_size_type; 0U; 1U; 0)
+            if: axes = 0 || axis_slots = 0 || absent = 0
+                return: 0
+            axes.parent := characters_type
+            axes.length := 1U
+            axes.storage := axis_slots
+            @@: axis_values (cast: (@@) axis_slots)
+            axis_values[0] := absent
+            @@: character_fields (cast: (@@) characters_type.storage)
+            @@: character_axes (cast: (@@) character_fields[4])
+            \character_axes := axes
+            @c.KernelHeader: root (cast: (@c.KernelHeader) Records\request\write(arena; structure_type; c.sizeof(c.KernelHeader); c.offsetof(c.KernelHeaderAlignment; value); 0))
+            @byte: root_storage Records\request\write(arena; root_slots_type; 23U * c.sizeof(@); c.offsetof(c.KernelPointerAlignment; value); 0)
+            if: root = 0 || root_storage = 0
+                return: 0
+            root.parent := 0
+            root.length := 23U
+            root.storage := root_storage
+            @@: roots (cast: (@@) root_storage)
+            roots[0] := meta_type
+            meta_type.parent := root
+            roots[1] := size_type
+            size_type.parent := root
+            roots[2] := pointer_type
+            pointer_type.parent := root
+            roots[3] := structure_type
+            structure_type.parent := root
+            roots[4] := character_type
+            character_type.parent := root
+            roots[5] := integer_type
+            integer_type.parent := root
+            roots[6] := real_type
+            real_type.parent := root
+            roots[7] := characters_type
+            characters_type.parent := root
+            roots[8] := slots_type
+            slots_type.parent := root
+            roots[9] := root_slots_type
+            root_slots_type.parent := root
+            roots[10] := initial_text_type
+            initial_text_type.parent := root
+            roots[11] := absent_size_type
+            absent_size_type.parent := root
+            @: empty 0
+            size_t: index 12U
+            while: index < 20U
+                roots[index] := Records\request\write(arena; pointer_type; c.sizeof(@); c.offsetof(c.KernelPointerAlignment; value); @empty)
+                if: roots[index] = 0
+                    return: 0
+                index += 1U
+            ---
+            @: own_address arena
+            size_t: no_children 0U
+            roots[20] := Records\request\write(arena; pointer_type; c.sizeof(@); c.offsetof(c.KernelPointerAlignment; value); @own_address)
+            roots[21] := Records\request\write(arena; pointer_type; c.sizeof(@); c.offsetof(c.KernelPointerAlignment; value); @empty)
+            roots[22] := Records\request\write(arena; size_type; c.sizeof(size_t); c.offsetof(c.KernelSizeAlignment; value); @no_children)
+            if: roots[20] = 0 || roots[21] = 0 || roots[22] = 0
+                return: 0
+            @c.KernelHeader: previous 0
+            index := 0U
+            while: index < 12U
+                @c.KernelHeader: item (cast: (@c.KernelHeader) roots[index])
+                if: Records\address\type_of((cast: (@byte) item)) != meta_type || item.length != 6U
+                    return: 0
+                @c.KernelHeader: row (cast: (@c.KernelHeader) Records\request\write(arena; structure_type; c.sizeof(c.KernelHeader); c.offsetof(c.KernelHeaderAlignment; value); 0))
+                @byte: row_storage Records\request\write(arena; slots_type; 6U * c.sizeof(@); c.offsetof(c.KernelPointerAlignment; value); 0)
+                @: previous_address previous
+                @byte: next_place Records\request\write(arena; pointer_type; c.sizeof(@); c.offsetof(c.KernelPointerAlignment; value); @previous_address)
+                if: row = 0 || row_storage = 0 || next_place = 0
+                    return: 0
+                row.parent := root
+                row.length := 2U
+                row.storage := row_storage
+                @@: values (cast: (@@) row_storage)
+                values[0] := item
+                values[1] := next_place
+                previous := row
+                index += 1U
+            ---
+            @@: head (cast: (@@) roots[12])
+            \head := previous
+            return: root
+        ---
+        description:
+            @c.KernelHeader: item
+            @char: family
+            size_t: bytes
+            size_t: alignment
+            @c.KernelHeader: target
+            return: int
+            fill:
+                @@: prefix (cast: (@@) ((cast: (@byte) item) - c.sizeof(@)))
+                \prefix := meta_type
+                @byte: backing Records\request\write(arena; slots_type; 6U * c.sizeof(@); c.offsetof(c.KernelPointerAlignment; value); 0)
+                if: backing = 0
+                    return: 1
+                item.parent := 0
+                item.length := 6U
+                item.storage := backing
+                @@: fields (cast: (@@) backing)
+                @c.KernelHeader: text (cast: (@c.KernelHeader) Records\request\write(arena; characters_type; c.sizeof(c.KernelHeader); c.offsetof(c.KernelHeaderAlignment; value); 0))
+                @byte: text_storage Records\request\write(arena; initial_text_type; 32U; 1U; 0)
+                size_t: count c.strlen(family)
+                if: text = 0 || text_storage = 0 || count > 32U
+                    return: 1
+                text.parent := item
+                text.length := count
+                text.storage := text_storage
+                c.memcpy(text_storage; family; count)
+                fields[0] := text
+                fields[1] := Records\request\write(arena; size_type; c.sizeof(size_t); c.offsetof(c.KernelSizeAlignment; value); @bytes)
+                fields[2] := Records\request\write(arena; size_type; c.sizeof(size_t); c.offsetof(c.KernelSizeAlignment; value); @alignment)
+                @: target_address target
+                fields[3] := Records\request\write(arena; pointer_type; c.sizeof(@); c.offsetof(c.KernelPointerAlignment; value); @target_address)
+                @: empty 0
+                fields[4] := Records\request\write(arena; pointer_type; c.sizeof(@); c.offsetof(c.KernelPointerAlignment; value); @empty)
+                fields[5] := Records\request\write(arena; pointer_type; c.sizeof(@); c.offsetof(c.KernelPointerAlignment; value); @empty)
+                size_t: position 1U
+                while: position < 6U
+                    if: fields[position] = 0
+                        return: 1
+                    position += 1U
+                return: 0
+    ---
+    owner:
+        @c.KernelArena: arena
+        return: @c.KernelHeader
+        meta:
+            return: (cast: (@c.KernelHeader) Records\value\read(arena.root; 0U))
+        size:
+            return: (cast: (@c.KernelHeader) Records\value\read(arena.root; 1U))
+        pointer:
+            return: (cast: (@c.KernelHeader) Records\value\read(arena.root; 2U))
+        structure:
+            return: (cast: (@c.KernelHeader) Records\value\read(arena.root; 3U))
+        character:
+            return: (cast: (@c.KernelHeader) Records\value\read(arena.root; 4U))
+        integer:
+            return: (cast: (@c.KernelHeader) Records\value\read(arena.root; 5U))
+        real:
+            return: (cast: (@c.KernelHeader) Records\value\read(arena.root; 6U))
+        characters:
+            return: (cast: (@c.KernelHeader) Records\value\read(arena.root; 7U))
+        slots:
+            return: (cast: (@c.KernelHeader) Records\value\read(arena.root; 8U))
+        root_slots:
+            return: (cast: (@c.KernelHeader) Records\value\read(arena.root; 9U))
+        initial_text:
+            return: (cast: (@c.KernelHeader) Records\value\read(arena.root; 10U))
+        absent_size:
+            return: (cast: (@c.KernelHeader) Records\value\read(arena.root; 11U))
+    ---
+    description:
+        @c.KernelHeader: item
+        return: size_t
+        bytes:
+            @size_t: place (cast: (@size_t) Records\value\read(item; 1U))
+            return: \place
+        alignment:
+            @size_t: place (cast: (@size_t) Records\value\read(item; 2U))
+            return: \place
+    ---
+    buffer:
+        @c.KernelArena: arena
+        size_t: bytes
+        size_t: alignment
+        return: @c.KernelHeader
+        intern:
+            return: composition\intern(arena; "native-buffer"; bytes; alignment; 0; 0; 0)
+    ---
+    target:
+        @c.KernelArena: arena
+        @c.KernelHeader: item
+        return: @c.KernelHeader
+        pointer:
+            return: composition\intern(arena; "pointer"; c.sizeof(@); c.offsetof(c.KernelPointerAlignment; value); item; 0; 0)
+        absent:
+            return: composition\intern(arena; "uninit"; 0U; 1U; item; 0; 0)
+    ---
+    array:
+        @c.KernelArena: arena
+        @c.KernelHeader: element
+        @c.KernelHeader: axes
+        return: @c.KernelHeader
+        intern:
+            return: composition\intern(arena; "array"; c.sizeof(c.KernelHeader); c.offsetof(c.KernelHeaderAlignment; value); element; axes; 0)
+    ---
+    axes:
+        @c.KernelHeader: left
+        @c.KernelHeader: right
+        return: int
+        equal:
+            if: left = right
+                return: 1
+            if: left = 0 || right = 0 || left.length != right.length
+                return: 0
+            @@: a (cast: (@@) left.storage)
+            @@: b (cast: (@@) right.storage)
+            size_t: i 0U
+            while: i < left.length
+                @c.KernelHeader: at Records\address\type_of((cast: (@byte) a[i]))
+                @c.KernelHeader: bt Records\address\type_of((cast: (@byte) b[i]))
+                if: at != bt
+                    return: 0
+                size_t: count description\bytes(at)
+                if: count != 0U && c.memcmp(a[i]; b[i]; count) != 0
+                    return: 0
+                i += 1U
+            return: 1
+    ---
+    axis_source:
+        @c.KernelArena: arena
+        @c.KernelHeader: source
+        return: @c.KernelHeader
+        preserve:
+            if: source = 0
+                return: 0
+            @c.KernelArena: local_arena arena
+            @c.KernelHeader: local_source source
+            if: local_source.length > (cast: (size_t) -1) / c.sizeof(@)
+                return: 0
+            @c.KernelHeader: backing buffer\intern(local_arena; local_source.length * c.sizeof(@); c.offsetof(c.KernelPointerAlignment; value))
+            @c.KernelHeader: result Records\header\create(local_arena; owner\structure(local_arena); backing; 0; local_source.length)
+            if: result = 0
+                return: 0
+            @@: from (cast: (@@) local_source.storage)
+            @@: into (cast: (@@) result.storage)
+            size_t: i 0U
+            while: i < local_source.length
+                @c.KernelHeader: actual Records\address\type_of((cast: (@byte) from[i]))
+                if: actual != owner\size(local_arena) && actual != owner\absent_size(local_arena)
+                    return: 0
+                into[i] := Records\typed\write(local_arena; actual; from[i])
+                if: into[i] = 0
+                    return: 0
+                i += 1U
+            return: result
+    ---
+    composition:
+        @c.KernelArena: arena
+        @char: family
+        size_t: bytes
+        size_t: alignment
+        @c.KernelHeader: target
+        @c.KernelHeader: shape
+        @c.KernelHeader: requirements
+        return: @c.KernelHeader
+        intern:
+            if: arena = 0 || arena.ready = 0 || requirements != 0 || alignment = 0U || (alignment & (alignment - 1U)) != 0U
+                return: 0
+            @c.KernelArena: canonical Message\context\canonical(arena)
+            if: canonical = 0
+                return: 0
+            if: canonical != arena
+                return: intern(canonical; family; bytes; alignment; target; shape; requirements)
+            if: target != 0 && Records\address\type_of((cast: (@byte) target)) != owner\meta(arena)
+                return: 0
+            if: c.strcmp(family; "native-buffer") != 0 && c.strcmp(family; "pointer") != 0 && c.strcmp(family; "array") != 0 && c.strcmp(family; "uninit") != 0
+                return: 0
+            if: c.strcmp(family; "native-buffer") = 0 && (target != 0 || shape != 0)
+                return: 0
+            if: c.strcmp(family; "pointer") = 0 && (bytes != c.sizeof(@) || alignment != c.offsetof(c.KernelPointerAlignment; value) || shape != 0)
+                return: 0
+            if: c.strcmp(family; "array") = 0 && (target = 0 || shape = 0 || shape.length = 0U || bytes != c.sizeof(c.KernelHeader) || alignment != c.offsetof(c.KernelHeaderAlignment; value))
+                return: 0
+            if: c.strcmp(family; "uninit") = 0
+                if: target = 0 || bytes != 0U || alignment != 1U || shape != 0
+                    return: 0
+                @c.KernelHeader: target_family (cast: (@c.KernelHeader) Records\value\read(target; 0U))
+                int: scalar target = owner\size(arena) || target = owner\character(arena) || target = owner\integer(arena) || target = owner\real(arena)
+                int: pointer target_family.length = 7U && c.memcmp(target_family.storage; "pointer"; 7U) = 0
+                if: scalar = 0 && pointer = 0
+                    return: 0
+            ---
+            @c.KernelArena: local_arena arena
+            @c.KernelHeader: local_target target
+            @c.KernelHeader: local_shape shape
+            size_t: local_bytes bytes
+            size_t: local_alignment alignment
+            size_t: family_count c.strlen(family)
+            @@: head_place (cast: (@@) Records\value\read(arena.root; 12U))
+            @c.KernelHeader: row (cast: (@c.KernelHeader) \head_place)
+            @c.KernelHeader: family_text 0
+            while: row != 0
+                @c.KernelHeader: item (cast: (@c.KernelHeader) Records\value\read(row; 0U))
+                @c.KernelHeader: text (cast: (@c.KernelHeader) Records\value\read(item; 0U))
+                if: text.length = family_count && c.memcmp(text.storage; family; family_count) = 0
+                    family_text := text
+                    @@: target_place (cast: (@@) Records\value\read(item; 3U))
+                    @@: shape_place (cast: (@@) Records\value\read(item; 4U))
+                    if: description\bytes(item) = local_bytes && description\alignment(item) = local_alignment && \target_place = local_target
+                        if: axes\equal((cast: (@c.KernelHeader) \shape_place); local_shape) != 0
+                            return: item
+                ---
+                @@: next_place (cast: (@@) Records\value\read(row; 1U))
+                row := (cast: (@c.KernelHeader) \next_place)
+            ---
+            if: family_text = 0
+                return: 0
+            @c.KernelHeader: saved_shape 0
+            if: local_shape != 0
+                saved_shape := axis_source\preserve(local_arena; local_shape)
+                if: saved_shape = 0
+                    return: 0
+            ---
+            @c.KernelHeader: item Records\header\create(local_arena; owner\meta(local_arena); owner\slots(local_arena); local_arena.root; 6U)
+            if: item = 0
+                return: 0
+            @@: fields (cast: (@@) item.storage)
+            fields[0] := family_text
+            fields[1] := Records\typed\write(local_arena; owner\size(local_arena); @local_bytes)
+            fields[2] := Records\typed\write(local_arena; owner\size(local_arena); @local_alignment)
+            @: target_address local_target
+            @: shape_address saved_shape
+            fields[3] := Records\typed\write(local_arena; owner\pointer(local_arena); @target_address)
+            fields[4] := Records\typed\write(local_arena; owner\pointer(local_arena); @shape_address)
+            @: empty 0
+            fields[5] := Records\typed\write(local_arena; owner\pointer(local_arena); @empty)
+            size_t: i 1U
+            while: i < 6U
+                if: fields[i] = 0
+                    return: 0
+                i += 1U
+            ---
+            @c.KernelHeader: link Records\header\create(local_arena; owner\structure(local_arena); owner\slots(local_arena); local_arena.root; 2U)
+            if: link = 0
+                return: 0
+            @@: links (cast: (@@) link.storage)
+            links[0] := item
+            @: previous \head_place
+            links[1] := Records\typed\write(local_arena; owner\pointer(local_arena); @previous)
+            if: links[1] = 0
+                return: 0
+            \head_place := link
+            return: item

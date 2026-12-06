@@ -126,7 +126,8 @@ def public_result(result: dict) -> dict:
     """Keep commands/snapshots in the receipt, rather than every model response."""
     keys = ("operation", "execution", "result", "achievedPhase", "stale", "message",
             "runId", "exitCode", "logicalExitCode", "durationSeconds", "log", "receipt", "diagnostics",
-            "diagnosticCount", "unparsedDiagnosticLines", "diagnosticsOmitted", "closure", "coverage", "writtenFiles")
+            "diagnosticCount", "unparsedDiagnosticLines", "diagnosticsOmitted", "closure", "coverage", "writtenFiles",
+            "entry", "sourceFiles", "sourceManifest", "executesProgram", "serverIssue")
     answer = {key: result[key] for key in keys if key in result}
     if result.get("artifacts"):
         answer["artifactFiles"] = list(result["artifacts"])
@@ -205,6 +206,7 @@ class Runner:
         except (OSError, ValueError, KeyError, Unavailable):
             permit = None
         lock = config.get("lock")
+        from .new_sources import status as bootstrap_status
         return {"compilerWindow": "permitted" if ready else "closed", "reason": reason,
                 "pipelineBusy": bool(lock and Path(lock).exists()), "config": str(self.config),
                 "operations": {name: {"description": op.get("description"),
@@ -212,14 +214,20 @@ class Runner:
                                       "reason": op.get("unavailable")}
                                for name, op in config.get("operations", {}).items()},
                 # admitted: the permit names the closure and its registered content; the window is compilerWindow.
-                "closures": listing(config, permit)}
+                "closures": listing(config, permit), "sourceChecks": bootstrap_status(self)}
 
-    def run(self, operation: str, file: str | None = None, cancel: Event | None = None, closure: str = "") -> dict:
+    def run(self, operation: str, file: str | None = None, cancel: Event | None = None, closure: str = "",
+            entry: str = "") -> dict:
         cancel = cancel or Event()
+        from .new_sources import run as bootstrap_run, selected as bootstrap_selected
+        if operation.startswith("check:") and bootstrap_selected(self.root, file, closure):
+            return bootstrap_run(self, operation, file or "", cancel, closure, entry)
         result = {"operation": operation, "execution": "unavailable", "result": "notRun",
                   "achievedPhase": None, "stale": None}
         run_dir = None
         try:
+            if entry:
+                raise ValueError("entry applies only to the Python bootstrap source-check route")
             config = self.load()
             op = config.get("operations", {}).get(operation)
             if op is None or op.get("unavailable"):

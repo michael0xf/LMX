@@ -209,8 +209,8 @@ Data: # group
 int main(void) {
     const char *expected[] = { "# header", "# group", "# inline", "# label", "# nested",
                                "# closed", "# before", "# code", "# tail" };
-    const size_t indices[] = { 0, 0, 0, 1, 2, 2, 3, 0, 0 };
-    const size_t placements[] = { 0, 1, 1, 1, 1, 2, 0, 1, 2 };
+    const size_t indices[] = { 0, 0, 0, 1, 2, 3, 4, 0, 0 };
+    const size_t placements[] = { 0, 1, 1, 1, 1, 1, 0, 1, 2 };
     unsigned seen = 0;
     LmContext e;
     Lmx *data, *method;
@@ -219,10 +219,12 @@ int main(void) {
     lm_build_graph(&e);
     REQUIRE(e.root->length == 1);
     data = (Lmx *)e.root->storage[0];
-    REQUIRE(data->length == 4);
+    REQUIRE(data->length == 5);
     REQUIRE(*(int *)data->storage[0] == 7);
     REQUIRE(((Lmx *)data->storage[2])->length == 1);
-    method = (Lmx *)data->storage[3];
+    /* end: Inner remains its own written Frame, before method. */
+    REQUIRE(((Lmx *)data->storage[3])->length == 2);
+    method = (Lmx *)data->storage[4];
     REQUIRE(method->length == 1);
     REQUIRE(e.comments->length == 9);
     for (i = 0; i < e.comments->length; ++i) {
@@ -293,7 +295,7 @@ class RuntimeRequirements(unittest.TestCase):
     return: int
     run:
         return: 0
-''')])
+''')], entry='P\\run')
         backend = Backend(program)
         package = program.roots[0]
         children = package.children

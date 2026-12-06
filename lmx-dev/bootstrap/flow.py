@@ -233,6 +233,12 @@ class _Analysis:
         expr = _unwrap(expr)
         if expr.kind == "name":
             return self.bare(str(expr.value), context, state, expr)
+        if expr.kind == "path" and expr.token is not None and expr.token.text == ".":
+            # Described native C fields are foreign storage, not LMX DATA places.
+            # The backend checks their types and names. Read the base here so an
+            # uninitialized pointer cannot acquire a value through field access.
+            self.expression(expr.args[0], context, state)
+            return None
         if expr.kind == "path" and expr.token is not None and expr.token.text == "\\":
             base = self.location(expr.args[0], context, state)
             if isinstance(base, Scope):
@@ -354,7 +360,7 @@ class _Analysis:
         if expr.kind == "call":
             c_name = _c_name(expr.args[0])
             if c_name is not None:
-                if c_name != "sizeof":
+                if c_name not in {"sizeof", "offsetof"}:
                     for actual in expr.args[1:]:
                         self.expression(actual.args[0] if actual.kind == "named" else actual, context, state)
                 return Value()
@@ -452,6 +458,7 @@ class _Analysis:
                 state.active.pop(owner, None)
 
     def block(self, statements: list[Statement], context: Context, state: State) -> list[Exit]:
+        statements = [stmt for stmt in statements if id(stmt) not in self.program.semantic_closers]
         current: State | None = state
         completed: list[Exit] = []
         index = 0
@@ -505,7 +512,8 @@ class _Analysis:
                                                 value=Value(value.target, item.type))
                     context.blocks[-1][item.name] = place
                 else:
-                    self.expression(parse_expression(tokens), context, current)
+                    expression = self.program.code_calls.get(id(stmt)) or parse_expression(tokens)
+                    self.expression(expression, context, current)
             index += 1
         if current is not None:
             completed.append(Exit("normal", current))

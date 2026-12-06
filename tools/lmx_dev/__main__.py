@@ -52,7 +52,8 @@ def main() -> int:
     check.add_argument("file")
     check.add_argument("--phase", choices=["syntax", "static", "translate"], default="syntax")
     check.add_argument("--closure", default="",
-                       help="Registered producer closure for syntax/translate/static (name only); default: the accepted bundle")
+                       help="Producer name; new sources automatically select python-bootstrap")
+    check.add_argument("--entry", default="", help="Bootstrap method path; otherwise read bootstrap-check.json")
     bootstrap = sub.add_parser("bootstrap")
     bootstrap.add_argument("profile", choices=["smoke", "selfHost"], default="smoke", nargs="?")
     permit = sub.add_parser("permit", help="Lead only: admit compiler jobs after releasing the shared pipeline")
@@ -62,6 +63,9 @@ def main() -> int:
                         help="Admit exactly the closures named here (repeatable; the accepted bundle is `accepted`); "
                              "without the flag the permit admits the accepted bundle only")
     sub.add_parser("close-window")
+    sandbox = sub.add_parser("sandbox-build", help="Independent application build in the shared second slot")
+    sandbox.add_argument("--cwd", type=Path, required=True)
+    sandbox.add_argument("argv", nargs=argparse.REMAINDER, help="-- ABSOLUTE-EXE [ARGS...]")
     args = parser.parse_args()
     root = args.root.resolve()
     config = (args.config or root / "build2/lmx_dev/config.json").resolve()
@@ -88,8 +92,11 @@ def main() -> int:
         elif args.command == "close-window":
             Path(runner.load()["permit"]).unlink(missing_ok=True)
             result = {"compilerWindow": "closed", "note": "Running jobs keep their lock until completion/cancellation."}
+        elif args.command == "sandbox-build":
+            from .sandbox import run as sandbox_run
+            result = sandbox_run(runner, args.cwd, args.argv)
         else:
-            result = (runner.run("check:" + args.phase, args.file, closure=args.closure) if args.command == "check"
+            result = (runner.run("check:" + args.phase, args.file, closure=args.closure, entry=args.entry) if args.command == "check"
                       else runner.run("bootstrap:" + args.profile))
             result = public_result(result)
     except Exception as error:
@@ -97,7 +104,14 @@ def main() -> int:
             print(f"LMX MCP startup failed: {error}", file=sys.stderr)
             return 1
         result = {"execution": "protocolError", "result": "indeterminate", "message": str(error)}
+    from .incidents import record
+    note = record(config, args.command, None, result)
+    if note and note["kind"] == "serverError":
+        result["serverIssue"] = note
     print(json.dumps(result, ensure_ascii=False, indent=2))
+    if args.command == "sandbox-build" and result.get("execution") == "completed":
+        code = result.get("exitCode", 1)
+        return code if isinstance(code, int) and code > 0 else (0 if code == 0 else 1)
     return 1 if result.get("execution") in ("crash", "protocolError", "timeout", "unavailable") or result.get("result") in ("rejected", "indeterminate") or result.get("status") == "indexError" else 0
 
 

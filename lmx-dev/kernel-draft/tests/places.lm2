@@ -1,0 +1,69 @@
+include: "<stdio.h>"
+
+PlacesCheck:
+    lexical:
+        int: a
+        return: int
+        read:
+            return: a
+        fill:
+            a := 1
+            int: first read()
+            read(7)
+            return: first * 10 + read()
+    ---
+    shared:
+        int: x 3
+        return: int
+        read:
+            return: x
+        write:
+            return: x
+        check:
+            int: before read()
+            @int: original @x
+            @int: nested address\get()
+            if: original != nested || original = @PlacesCheck\shared\x
+                return: -1
+            write(9)
+            if: \original != 9 || PlacesCheck\shared\x != 3
+                return: -2
+            return: before * 100 + read() * 10 + x
+        ---
+        address:
+            return: @int
+            get:
+                return: @x
+    ---
+    recursive:
+        int: n
+        return: int
+        kept:
+            int: mine n
+            if: mine <= 1
+                return: 1
+            int: product kept(mine - 1)
+            return: mine * product
+        shared:
+            if: n <= 1
+                return: 1
+            int: product shared(n - 1)
+            return: product * n
+        check:
+            int: product kept(5)
+            return: product * 10 + n
+    ---
+    return: int
+    run:
+        if: lexical\fill() != 17
+            return: 10
+        if: shared\check() != 399
+            return: 11
+        if: PlacesCheck\shared\x != 3 || shared\read() != 3
+            return: 12
+        if: recursive\check() != 1201
+            return: 13
+        if: recursive\shared(5) != 1
+            return: 14
+        c.puts("DATA places: PASS")
+        return: 0

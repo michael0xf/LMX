@@ -1,0 +1,21 @@
+probe:
+    Seen:
+        int: value 0
+        int: invoked 0
+        int: raw 0
+    Raw:
+        Deep:
+            Nested:
+                int: value 19
+        Other:
+            int: end 7
+        end: missing
+    Names:
+        return: int
+        end:
+            return: 23
+    ---
+    run:
+        probe\Seen\value := Raw\Other\end
+        probe\Seen\invoked := Names\end()
+        probe\Seen\raw := Raw\Deep\Nested\value

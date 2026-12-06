@@ -7,21 +7,16 @@ import subprocess
 import sys
 
 ROOT=Path(__file__).resolve().parents[1]
-from rebuild import production, metrics, public_roots, closure
-from lmx_style_variants import get_variants, validate_variants
 
 def lmx_checks(text):
-    errors=[];stack=[];last=None;quote=None;escaped=False
+    """Bounded format checks; return/end remain ordinary source forms."""
+    errors=[];stack=[];quote=None;escaped=False
     for n,line in enumerate(text.splitlines(),1):
         if not line.strip():
-            last=None
             continue
         if "\t" in line: errors.append(f"{n}: tab")
         indent=len(line)-len(line.lstrip())
         if indent%4: errors.append(f"{n}: indentation {indent}")
-        if last is not None and indent<last-4 and line.strip()!="---" and not line.lstrip().startswith("end:"):
-            errors.append(f"{n}: multi-level decrease {last}->{indent} without cutter")
-        last=indent
         for c in line:
             if quote:
                 if escaped: escaped=False
@@ -40,6 +35,8 @@ def lmx_checks(text):
     return errors
 
 def main():
+    from rebuild import production, metrics, public_roots, closure
+    from lmx_style_variants import get_variants, validate_variants
     data=json.loads((ROOT/"examples.json").read_text())
     runtime=subprocess.run(["perl","-MList::Util","-e",'print "$^V / List::Util $List::Util::VERSION"'],capture_output=True,text=True)
     client_rows=[];source_rows=[];failures=[]
@@ -143,9 +140,9 @@ def main():
     if implementation_run.stderr:
         failures.append("implementation diagnostics: "+implementation_run.stderr.strip())
     result={"runtime":runtime.stdout,"status":"PASS" if not failures else "FAIL","executed_cases":sum(len(r["cases"]) for r in client_rows),"implementation_executed_checks":implementation_checks,"clients":client_rows,"failures":failures,"lmx":"NOT_RUN"}
-    (ROOT/"validation/final_consistency.json").write_text(json.dumps({"status":result["status"],"checked_comparisons":len(md_entries),"checked_primary_source_files":len(md_entries)*2,"shared_source_files":1,"entries":md_entries,"dependency_definitions_checked":len(all_names),"errors":failures,"review":"Current canonical roots, source/JSON/MD/count consistency, named end syntax, complete alternative selection and transitive shared dependencies checked. LMX binding/types/lifetime remain runtime acceptance requirements.","lmx_execution":"NOT_RUN"},ensure_ascii=False,indent=2)+"\n")
+    (ROOT/"validation/final_consistency.json").write_text(json.dumps({"status":result["status"],"checked_comparisons":len(md_entries),"checked_primary_source_files":len(md_entries)*2,"shared_source_files":1,"entries":md_entries,"dependency_definitions_checked":len(all_names),"errors":failures,"review":"Current canonical roots, source/JSON/MD/count consistency, indentation-defined boundaries, complete alternative selection and transitive shared dependencies checked. LMX binding/types/lifetime remain runtime acceptance requirements.","lmx_execution":"NOT_RUN"},ensure_ascii=False,indent=2)+"\n")
     (ROOT/"validation/client_tests.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n")
-    (ROOT/"validation/source_checks.json").write_text(json.dumps({"scope":"Brackets, indentation, fences/named end cutters, obsolete forms, source equality, allowed client imports; not full parsing/name/type/runtime proof.","lmx_runtime_executed":False,"rows":source_rows},ensure_ascii=False,indent=2)+"\n")
+    (ROOT/"validation/source_checks.json").write_text(json.dumps({"scope":"Brackets, generated indentation, obsolete forms, source equality, allowed client imports; not full parsing/name/type/runtime proof.","lmx_runtime_executed":False,"rows":source_rows},ensure_ascii=False,indent=2)+"\n")
     print(json.dumps({"runtime":runtime.stdout,"cases":result["executed_cases"],"implementation_checks":implementation_checks,"status":result["status"],"failures":failures},ensure_ascii=False))
     return bool(failures)
 

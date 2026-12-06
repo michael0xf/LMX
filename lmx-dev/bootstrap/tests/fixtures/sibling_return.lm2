@@ -1,0 +1,32 @@
+probe:
+    Seen:
+        int: first 0
+        int: second 0
+        int: first_exit 99
+        int: second_exit 99
+        int: after_call 0
+    branch:
+        int: choice
+        @int: result
+        return: int
+        read:
+            if: choice = 0
+                \result := 11
+            else:
+                \result := 22
+            return: 0
+    ---
+    Caller:
+        return: int
+        after:
+            int: value 0
+            branch\read(1; @value)
+            return: value + 1
+    end: Caller
+    run:
+        int: value 0
+        probe\Seen\first_exit := branch\read(0; @value)
+        probe\Seen\first := value
+        probe\Seen\second_exit := branch\read(1; @value)
+        probe\Seen\second := value
+        probe\Seen\after_call := Caller\after()

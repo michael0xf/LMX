@@ -2,17 +2,29 @@
 
 Ежедневный порядок для агентов: [инструкция использования](USAGE.md).
 
-Сервер `lmx-dev.exe` на L2 предоставляет поиск действующих правил и проверки
-проекта. Каждый MCP-клиент запускает процесс через `stdio` по требованию.
-Для поиска, статуса и управления permit у бинарника также есть CLI.
+По поручению автора от 6 декабря 2026 действующий сервер временно работает на
+Python. Прежняя LMX-реализация сохранена в
+[previous-lmx-implementation/](previous-lmx-implementation/README.md).
+Четыре MCP-инструмента, поиск текущих правил, legacy producers, permit, общий
+lock, отмена с остановкой дерева процессов и расписки сохранены. Из LMX-сервера
+перенесены также CLI прикладных сборок и сообщения об инцидентах.
 
 ## Установка и подключение
 
-Соберите `lmx-dev.exe` по [инструкции L2](native/README.md). Из корня проекта
-проверьте конфигурацию сервиса:
+На Windows установите зависимости через `tools/lmx_dev/install.ps1`.
+На Linux:
+
+```sh
+python3 -m venv build2/lmx_dev/venv
+build2/lmx_dev/venv/bin/python -m pip install -r tools/lmx_dev/requirements.txt
+build2/lmx_dev/venv/bin/python -B tools/lmx_dev/entry.py status
+```
+
+Команды CLI ниже предполагают Python с установленными зависимостями сервера.
+Из корня проекта:
 
 ```powershell
-build2/lmx_dev/native/lmx-dev.exe status
+python -B tools/lmx_dev/entry.py status
 ```
 
 Для клиента MCP (например, Claude Code) добавьте запись в его конфигурацию:
@@ -21,8 +33,8 @@ build2/lmx_dev/native/lmx-dev.exe status
 {
   "mcpServers": {
     "lmx-dev": {
-      "command": "C:/Nyasha_Planet/LMX/build2/lmx_dev/native/lmx-dev.exe",
-      "args": ["--root", "C:/Nyasha_Planet/LMX", "serve"]
+      "command": "C:/Nyasha_Planet/LMX/build2/lmx_dev/venv/Scripts/python.exe",
+      "args": ["-B", "C:/Nyasha_Planet/LMX/tools/lmx_dev/entry.py", "--root", "C:/Nyasha_Planet/LMX", "serve"]
     }
   }
 }
@@ -32,18 +44,18 @@ build2/lmx_dev/native/lmx-dev.exe status
 
 ```toml
 [mcp_servers.lmx-dev]
-command = "C:/Nyasha_Planet/LMX/build2/lmx_dev/native/lmx-dev.exe"
-args = ["--root", "C:/Nyasha_Planet/LMX", "serve"]
+command = "C:/Nyasha_Planet/LMX/build2/lmx_dev/venv/Scripts/python.exe"
+args = ["-B", "C:/Nyasha_Planet/LMX/tools/lmx_dev/entry.py", "--root", "C:/Nyasha_Planet/LMX", "serve"]
 startup_timeout_sec = 30
 tool_timeout_sec = 90000
 ```
 
-На этой машине Codex читает запись `lmx-dev` в `C:/Users/mtkra/.codex/config.toml`.
-Пускатели агентов в `C:/claude/new/` передают общий [mcp.json](mcp.json).
-При возобновлении с тем же ID сессии клиент читает актуальную запись.
+В клиентской конфигурации замените команду старого executable на Python и
+`entry.py`; пути соответствуют вашему клону. Общий [mcp.json](mcp.json) обновлён.
+Уже запущенный MCP-процесс продолжает прежнюю работу до штатного переподключения.
 Пускатель `lmx_uds.bat` работает отдельно.
 
-Готовый Windows launcher: `tools/lmx_dev/start.bat`. Вручную запускать его перед
+Готовые launcher: `tools/lmx_dev/start.bat` и `sh tools/lmx_dev/start.sh`. Вручную запускать их перед
 подключением клиента не требуется. В stdout идут только сообщения MCP;
 служебные сообщения — в stderr, вывод компилятора — в файлы запусков.
 
@@ -52,9 +64,9 @@ tool_timeout_sec = 90000
 | MCP | Резервный CLI после `python tools/lmx_dev/entry.py` | Что выполняется |
 | --- | --- | --- |
 | `get_spec_rule(topic, max_chars=2600, include_history=false)` | `spec "R0"` | Дословный раздел текущих Markdown |
-| `check_file(file, phase="syntax", closure="")` | `check file.lm2 --phase syntax [--closure NAME]` | Graph `p0`, только синтаксический разбор |
-| `check_file(file, phase="static", closure="")` | `check file.lm2 --phase static [--closure NAME]` | Hosted L2 CHECK `.lm2` исходника (FE `--check-only`); только в объявившей его связке |
-| `check_file(file, phase="translate", closure="")` | `check file.lm2 --phase translate [--closure NAME]` | Принятый FE, перевод L2 в L1, включая его CHECK |
+| `check_file(file, phase="syntax", closure="", entry="")` | `check file.lm2 --phase syntax [--closure NAME]` | Новый `.lm2`: parser затравки; прежняя связка: Graph P0 |
+| `check_file(file, phase="static", closure="", entry="")` | `check file.lm2 --phase static [--entry PATH]` | Новый исходник: проверка subset и lowering в памяти; прежняя связка: hosted CHECK |
+| `check_file(file, phase="translate", closure="", entry="")` | `check file.lm2 --phase translate [--entry PATH]` | Новый исходник: C и closure manifest; прежняя связка: L1 |
 | `bootstrap(profile="smoke")` | `bootstrap smoke` | Компонентный suite10, исполняет программы |
 | `bootstrap(profile="selfHost")` | `bootstrap selfHost` | Явная полная G1/G2, full-suite и штатные сравнения |
 | `service_status()` | `status` | Покрытие команд, окно и блокировка |
@@ -62,16 +74,63 @@ tool_timeout_sec = 90000
 Проверка файла не вызывает `run`, `emit-check`, тесты или тело программы.
 `translate` не называется нормативным `sys\translate`, Graph `check` не выдаётся
 за `sys\check`. Ошибка компилятора возвращается как отказ, а недоступная фаза —
-как `notRun`. `bootstrap quick` не используется под именем smoke. `static` — hosted
-L2 CHECK исходника в контексте программы, не нормативный `sys\check` (раздел
-«Фаза static»).
+как `notRun`. `bootstrap quick` не используется под именем smoke. Для нового кода
+смотрите следующий раздел; «Фаза static» ниже описывает прежний hosted frontend.
 
-## Текущие producers и единственный конвейер
+<a id="python-bootstrap-checks"></a>
+## Автоматические проверки нового кода
+
+Если `closure` не задан, файлы под `src/` и `lmx-dev/` проверяются временной
+затравкой [lmx-dev/bootstrap](../../lmx-dev/bootstrap/README.md). Для другого
+файла её можно выбрать явно: `closure="python-bootstrap"`. Новые `.lm3` и другие
+ещё неподдержанные входы получают `unavailable/notRun`; старый frontend не
+подставляется молча.
+
+`syntax` только разбирает форму. `static` запускает анализ и все проверки
+ограниченного набора затравки, включая понижение в C **в памяти**, после чего
+текст отбрасывается. `translate` вызывает настоящий `bootstrap.py` и сохраняет
+`output.c` и `closure.json`. Ни одна из трёх фаз не компилирует C и не исполняет
+программу или её тесты. Успех — ровно `achievedPhase` и `coverage` ответа, без
+заявления полного `sys\check` или нового поколения ядра.
+
+Для `static` и `translate` нужен точный вход. Его задаёт ближайший родительский
+`bootstrap-check.json` либо параметр `entry`. Сервис не выбирает `Main` и не
+угадывает метод. Пример манифеста (пути относительно этого файла):
+
+```json
+{
+  "format": "lmx-bootstrap-check-1",
+  "inputs": ["kernel", "tests"],
+  "entry": "DraftChecks\\run",
+  "data_model": "auto"
+}
+```
+
+Каталоги раскрываются в полный отсортированный набор `.lm2`. Выбранный файл
+должен принадлежать набору; входы не выходят за пределы репозитория. Проверка
+одного файла с манифестом проверяет **всё объявленное замыкание**, включая
+невызываемые методы. Без манифеста входом служит один файл.
+
+По прямому поручению автора эта проверка исходников доступна без permit
+прежнего producer. Она захватывает **тот же machine lock**, уважает маркеры
+занятости и ограничения памяти из существующей конфигурации. Permit не
+открывается и не изменяется. При отсутствии конфигурации прежней линии берётся
+`build2/lmx_dev/machine.lock.d`; старые проверки и сборки остаются недоступными.
+`sourceChecks` в `service_status` показывает этот маршрут отдельно от
+`compilerWindow` старой линии. Администратор может выключить его через
+`"bootstrapSourceChecks": {"enabled": false}` в конфигурации.
+
+Расписка фиксирует все входные файлы, манифест, хеши исходников переводчика и
+сервера, точную команду и журнал. После проверки повторно сверяются хеши и
+состав замыкания: изменение во время проверки даёт `stale/indeterminate`.
+
+<a id="legacy-window"></a>
+## Прежние producers и общий конвейер
 
 `configure-w3` создаёт **локальный, игнорируемый Git** файл
 `build2/lmx_dev/config.json` из принятого комплекта W3 (`cb7a8798a…`). Команда
 сверяет наличие файлов, записывает SHA-256 producer binaries и списка smoke;
-имеющуюся конфигурацию не перезаписывает. На этой машине она уже выполнена.
+имеющуюся конфигурацию не перезаписывает. Наличие комплекта проверяется на конкретной машине.
 Исполняемые команды описаны массивами argv, `shell=False`; произвольной команды
 или параметра shell у MCP-клиента нет.
 
@@ -86,9 +145,9 @@ Compiler permit по умолчанию **закрыт**. Поиск прави�
 занимают конвейер LMX. После освобождения окна ведущий выполняет:
 
 ```powershell
-build2/lmx_dev/native/lmx-dev.exe permit --seconds 300 --reason "Свободное окно конвейера"
+python -B tools/lmx_dev/entry.py permit --seconds 300 --reason "Свободное окно конвейера"
 # После адресной работы:
-build2/lmx_dev/native/lmx-dev.exe close-window
+python -B tools/lmx_dev/entry.py close-window
 ```
 
 Permit связан с хешем конфигурации и сроком начала запуска. Он не доступен как
@@ -140,9 +199,9 @@ Permit открывает ведущий. С `--closure` он допускает
 
 ```powershell
 # только кандидат: проверка без closure (accepted) в этом окне закрыта
-build2/lmx_dev/native/lmx-dev.exe permit --seconds 300 --reason "…" --closure return-at-graph05
+python -B tools/lmx_dev/entry.py permit --seconds 300 --reason "…" --closure return-at-graph05
 # приняты оба, каждый назван явно
-build2/lmx_dev/native/lmx-dev.exe permit --seconds 300 --reason "…" --closure accepted --closure return-at-graph05
+python -B tools/lmx_dev/entry.py permit --seconds 300 --reason "…" --closure accepted --closure return-at-graph05
 ```
 
 Такой permit содержит `scopedConfigHash`, `closures` и `effectiveHashes` и **не
@@ -232,6 +291,33 @@ machine-модуля — той же процедурой, которой нач
 отвергаются. Так ведущий проверяет модуль в его настоящем режиме; сервис в этом срезе
 передаёт только контекст программы.
 
+<a id="sandbox-build"></a>
+## Прикладные сборки
+
+CLI `sandbox-build --cwd DIR -- ABSOLUTE-EXE [ARGS...]` перенесён из LMX-сервера.
+Для всех прикладных проектов указывается один `--root` с рабочей конфигурацией.
+Команда использует `sandbox-build.lock.d` рядом с lock основного конвейера,
+отдельно от compiler permit и его маркеров. Занятый прикладной слот даёт `notRun`.
+Процесс запускается без shell, с общей политикой памяти; журнал и расписка
+лежат под `runs/sandbox-builds`. Отмена останавливает всё принадлежащее команде
+дерево процессов. Этот CLI может исполнять приложение; `check_file` этого не делает.
+
+<a id="incidents"></a>
+## Инциденты
+
+Как в предыдущем сервере, ошибки различаются по категориям: `requestError`,
+`serverError`, `producerError`, `sourceRejected`, `notRun`, `resourceLimit`,
+`cancelled`, `stale`. В ответе MCP есть дополнительный текст и
+`_meta["lmx-dev/incident"]` с incident ID, исходным request ID, operation,
+receipt и log. Ошибка сервера дополнительно получает `serverIssue` и
+`isError=true`. Отказ исходника остаётся обычным результатом `rejected`.
+Инцидент пишется в stderr и `lmx-dev-errors.jsonl` рядом с используемым
+конфигом; сбой записи журнала не скрывает первоначальную причину.
+
+Отсутствие конфигурации прежнего compiler на чистом клоне не является поломкой
+нового source-check маршрута. Статус показывает закрытое прежнее окно и
+доступность Python-затравки раздельно.
+
 ## Правила и границы индекса
 
 `catalogue.json` содержит только пути, идентификаторы, роли и поисковые синонимы,
@@ -306,6 +392,10 @@ tokens и единицы координат не додумываются. По�
 пишутся в один полный лог; MCP возвращает первые шесть распознанных ошибок.
 
 ## Проверка самого сервиса
+
+Текущий результат переноса на Python и проверки нового маршрута записан в
+[VERIFICATION.md](VERIFICATION.md). Далее сохранены также исторические
+контрольные результаты прежних producers; они не являются приёмкой нового ядра.
 
 ```powershell
 build2/lmx_dev/venv/Scripts/python.exe -m unittest tools.lmx_dev.tests.test_services tools.lmx_dev.tests.test_closures tools.lmx_dev.tests.test_static -v

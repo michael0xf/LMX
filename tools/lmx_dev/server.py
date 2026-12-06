@@ -1,17 +1,51 @@
-"""Thin MCP facade; all useful operations also have CLI entry points."""
+"""MCP facade for rule lookup, source-only bootstrap checks and legacy jobs."""
 import asyncio
 import anyio
+import json
 from threading import Event
 from typing import Literal
 
 from fastmcp import FastMCP
+from fastmcp.exceptions import NotFoundError, ValidationError
+from fastmcp.server.middleware import Middleware
+from fastmcp.tools.base import ToolResult
+from mcp.types import TextContent
 
+from .incidents import record
 from .runner import Runner, public_result
 from .spec import SpecIndex
 
 
 def create_server(index: SpecIndex, runner: Runner) -> FastMCP:
-    mcp = FastMCP("LMX local development")
+    mcp = FastMCP("LMX local development (Python)")
+
+    class Incidents(Middleware):
+        async def on_call_tool(self, context, call_next):
+            ctx = context.fastmcp_context
+            request_id = ctx.request_context.request_id if ctx and ctx.request_context else None
+            kind = None
+            try:
+                result = await call_next(context)
+                payload = result.structured_content
+            except Exception as error:
+                kind = "requestError" if isinstance(error, (NotFoundError, ValidationError, ValueError)) else "serverError"
+                payload = {"execution": "protocolError", "result": "indeterminate", "message": str(error)}
+                result = ToolResult(structured_content=payload, is_error=True)
+            if not isinstance(payload, dict):
+                return result
+            note = record(runner.config, context.message.name, request_id, payload, kind)
+            if note:
+                payload = dict(payload)
+                if note["kind"] == "serverError":
+                    payload["serverIssue"] = note
+                result = ToolResult(
+                    content=[TextContent(type="text", text=json.dumps(payload, ensure_ascii=False)),
+                             TextContent(type="text", text=note["message"])],
+                    structured_content=payload, meta={"lmx-dev/incident": note},
+                    is_error=result.is_error or note["kind"] == "serverError")
+            return result
+
+    mcp.add_middleware(Incidents())
 
     @mcp.tool(annotations={"readOnlyHint": True, "openWorldHint": False})
     def get_spec_rule(topic: str, max_chars: int = 2600, include_history: bool = False) -> dict:
@@ -21,31 +55,35 @@ def create_server(index: SpecIndex, runner: Runner) -> FastMCP:
         """
         return index.search(topic, max_chars, include_history)
 
-    async def run(operation: str, file: str | None = None, closure: str = "") -> dict:
+    async def run(operation: str, file: str | None = None, closure: str = "", entry: str = "") -> dict:
         stop = Event()
-        task = asyncio.create_task(asyncio.to_thread(runner.run, operation, file, stop, closure))
+        task = asyncio.create_task(asyncio.to_thread(runner.run, operation, file, stop, closure, entry))
         try:
             return public_result(await asyncio.shield(task))
         except asyncio.CancelledError:
             stop.set()
             with anyio.CancelScope(shield=True):
-                await task  # Persist receipt and kill the owned process tree first.
+                await task
             raise
 
     @mcp.tool(annotations={"readOnlyHint": False, "destructiveHint": False, "openWorldHint": False})
     async def check_file(file: str, phase: Literal["syntax", "static", "translate"] = "syntax",
-                         closure: str = "") -> dict:
-        """Check one project file without running its body/tests. Needs an open compiler window.
+                         closure: str = "", entry: str = "") -> dict:
+        """Check source without executing its body/tests or compiling machine code.
 
-        syntax: P0 parse only. translate: .lm2 to L1 by the accepted frontend.
-        static: the common semantic analysis of one .lm2 source in program context, before the backend's COUNT and
-        emission: no L1, no C, nothing executed;
-        not the normative sys\\check; no library or machine context. Only where the selected bundle declares it, else
-        unavailable/notRun. Logs/receipts go to a fresh run directory. `closure` selects a registered producer closure by
-        NAME only (never a path or a command); empty is the accepted bundle. An unknown, unadmitted, undeclared or
-        changed closure is refused before any process starts. This tool never opens the window.
+        New sources under src/ or lmx-dev/ automatically use python-bootstrap. syntax parses; static validates
+        the bootstrap subset (including C lowering in memory, discarded); translate publishes C and a closure
+        manifest. A nearby bootstrap-check.json declares the source closure and entry; entry may also be given
+        explicitly. The supported subset is not full sys\\check. No entry is guessed. This source-only route
+        shares the machine lock and leaves the legacy permit unchanged.
+
+        Other files keep the configured legacy route: syntax=P0, static=hosted CHECK where declared,
+        translate=L1. Legacy static is not the normative sys\\check and has no library or machine context.
+        A nonempty closure selects a registered legacy bundle or python-bootstrap by NAME,
+        never an executable or command. Legacy checks require their existing permit and pins. This tool
+        never opens a compiler window. Every started check has a fresh log and receipt.
         """
-        return await run("check:" + phase, file, closure)
+        return await run("check:" + phase, file, closure, entry)
 
     @mcp.tool(annotations={"readOnlyHint": False, "destructiveHint": True, "openWorldHint": False})
     async def bootstrap(profile: Literal["smoke", "selfHost"] = "smoke") -> dict:

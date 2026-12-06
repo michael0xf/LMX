@@ -7,6 +7,38 @@ The **pure graph** is the grammatical representation of the written Structures a
 
 The entire grammar describes Structures. For example, `f(1)` is a Structure with head `f` and one atom, `1`, in its body. The parser does not mark it as a call or declaration. Treating that Structure as executable code—the CODE role—is described in [semantics](LMX_semantics.en.md#data-code-roles). In other contexts it remains data even while the program is running.
 
+<a id="parser-semantic-boundary"></a>
+## Source levels and semantic roles
+
+P0 builds the source tree from indentation and the common structural boundaries. A decrease to any established level completes the intervening vertical blocks and selects the next field's parent. This rule applies equally to DATA and CODE, including decreases through several levels. Indentation is sufficient to complete a block; an explicit closing word or fence is optional.
+
+`return`, `end` and `until` use ordinary atom and Frame forms. Every occurrence stays at its written level. In DATA, `return` describes the result contract. In CODE, it performs the return from the enclosing callable. A written `end` receives its optional completion meaning from the semantic handler for its context.
+
+In this method-body fragment, `if`, `else` and the last `return` are siblings:
+
+```lmx
+@size_t: place reserve_query\find(arena; item)
+if: place = 0
+    \result := item.length
+else:
+    \result := \place
+return: 0
+```
+
+Both branches continue to `return: 0` in the enclosing method. A headed Structure in CODE calls its target; the following sibling return belongs to that enclosing CODE. [Return and end](#close).
+
+The same indentation rule applies to stored data. The following root has three fields: Document, end and return. The end and return fields keep their written data:
+
+```lmx
+Document:
+    section:
+        leaf: 1
+end: heading
+return: "label"
+```
+
+A fence of 3–80 dashes remains an explicit structural boundary. Blank physical lines, paired delimiters and protected literals follow their own structural rules. A local Mix document uses the same parser; the Mix consumer interprets its end occurrences.
+
 ## One notation for data and marks
 
 The following record contains a hierarchy and a table: `meta` describes the report, `columns` describes five table fields, and `rows` supplies their values in order.
@@ -347,10 +379,10 @@ Both forms put two fields in the body of `Point`: `int: x 4` and `int: y 5`. One
 | K → K | Continue with a sibling, subject to the open short or bounded context |
 | K → K − 1 | Complete the current vertical Structure |
 | Increase by more than one | Invalid jump |
-| Decrease by more than one | Requires an admitted completion marker |
+| Decrease through several levels | Complete the intervening blocks and follow the indicated established level, in DATA and CODE |
 | Blank physical line | Complete all open short/vertical forms to this document's root |
 
-A deeper line after a scalar opens an anonymous Structure field. A one-level decrease closes the preceding block without a separate closing word.
+A deeper line after a scalar opens an anonymous Structure field. A decrease to any established level closes the intervening blocks in DATA and CODE.
 
 Nested forms within a line do not change that line’s own level. The next indentation is relative to that level, so extra colons do not allow a nesting level to be skipped.
 
@@ -395,18 +427,16 @@ A closing bracket without an opener is an error. A bracket inside Mix cannot clo
 A square region can stand alone, precede a head or follow another item. Parsing preserves its position and attachment. These forms are described under [composite heads](#paths) and [square regions](#array-rank-and-values).
 
 <a id="trailers"></a>
-### 2.6 Trailers: completing Structures
+### 2.6 Structural boundaries
 
-A **trailer** completes an open Structure and is retained separately from its body fields.
+A structural boundary completes a parsed region. A decrease to an established level is sufficient in DATA and CODE. Written end and return forms are ordinary fields with roles supplied by their own context.
 
 | Boundary | What it completes |
 |---|---|
 | `;` with an open short form | That short form at the current depth |
 | A matching `)` or `]` | Its bounded region and any short forms open within it |
-| A one-level decrease in source level | The current vertical block |
+| A decrease to an established source level | The intervening vertical blocks; no closing word is awaited |
 | A level marker or `---` fence | The open tail down to the marker's level |
-| `end: head` | The open Structure with the specified head |
-| A terminal form at the opening head's level | The body whose final field is that form |
 | A blank physical line | All blocks down to the document root, resetting the level to 0 |
 | End of input, EOF | Remaining forms that need no matching closing bracket |
 
@@ -432,12 +462,12 @@ match: value
 
 The indented fences delimit two anonymous child sections within `match`. The final fence is at level 0 and completes `match` as a whole.
 
-An anonymous section ends at another marker at K, an ordinary item at K − 1, an appropriate named or terminal trailer, a blank line or EOF. A blank line closes to the document root without opening the next anonymous sibling at K.
+An anonymous section ends structurally at the applicable lower level, another marker, a bounded delimiter, a blank line or EOF. The same boundaries complete it in DATA and CODE; a written end is optional and handled semantically. A blank line closes to the document root without opening a new anonymous sibling.
 
 <a id="close"></a>
-#### 2.6.2 Closing by head
+#### 2.6.2 Optional semantic end
 
-The trailer `end: head` closes the open Structure headed by `head`. Its head is repeated literally after the colon:
+A written `end: head` is an ordinary Frame at its source level. Its optional completion role belongs to the semantic handler of the consuming context. That handler matches the complete written head and source position of the corresponding Structure. For `dataset: harvest`, the head is dataset; for `[]: matrix`, it is []. Exact-identifier spelling is retained.
 
 ```lmx
 D:
@@ -448,36 +478,25 @@ D:
     int: y 2
 ```
 
-`end: Point` completes the open tail down to `Point`, after which the field `int: y 2` continues the body of `D`. A one-level decrease needs no such trailer; here it explicitly completes several nested forms.
+P0 gives D the sibling fields Point, end and int. The semantic handler refers to the existing Point while every source parent stays unchanged. The same nesting is valid with the end field omitted: the dedent itself completes the intervening blocks, in DATA and in CODE. If end is written with a completion meaning, the handler checks its target and applicable context. In ordinary stored data, end may be an ordinary field.
 
-The target above is the head `Point`. The Structure `dataset: harvest` is closed by `end: dataset`, while `[]: matrix` is closed by `end: []`. Body fields do not participate in target selection. The head's spelling is retained, including an exact name's enclosing backticks. Bare `end` and the sequence `end head` do not form a trailer.
+A `Name :: description` form has the head and operands of its ordinary expression. An optional completion by head addresses an actual written Frame. Paired `)` and `]` retain their own required parser boundaries. Mix gives its end occurrences the completion meaning of the mark profile.
 
-```lmx
-[]: matrix
-    1 2
-    3 4
-end: []
-```
+#### 2.6.3 Return in DATA and CODE
 
-When Structures with the same head are open at different levels, the closing line's level distinguishes them. A parent-level close selects the parent Structure and cuts its open tail; an inner close selects the inner Structure. An ambiguous target, a target outside the open chain or an inappropriate level is a boundary error.
-
-A named trailer does not replace a matching bracket. `Name :: description` contains no Frame headed by `Name`, so this notation alone opens no `end: Name` target. An explicitly nested Frame retains its own closing rules.
-
-#### 2.6.3 Terminal forms
-
-A body can end with a terminal form at its opening head's level. For example, the final `return` below is at the level of `square`:
+The role of return follows its written DATA or CODE context:
 
 ```lmx
 SquareData:
     int: x
     return: int
     square:
-    return: x * x
+        return: x * x
 ```
 
-That form becomes the final field in the body of `square` and completes it. A `return` written deeper inside the body does not create this outer trailer. `until: condition` can occupy the corresponding completion position. Their behavior is described in the semantics sections on [return](LMX_semantics.en.md#return-in-data) and [control flow](LMX_semantics.en.md#branches).
+`return: int` belongs to SquareData and describes the result of methods using that DATA. `return: x * x` is inside square's CODE and performs square's return. The two occurrences have separate source positions and roles. A return written alongside square belongs to SquareData and has the result-description role there. A return after a call, if or else at the same body level acts in the enclosing callable, as in the [indentation example](#parser-semantic-boundary).
 
-Ordinary Structure completion by a level decrease, fence, blank line or EOF adds no terminal field to its body.
+`until: condition` is an ordinary form whose postcondition-loop meaning is supplied by its consuming semantic contract. Its written occurrence remains at its source level. Completion by indentation, a fence, a blank line or EOF creates no return value. [Return](LMX_semantics.en.md#return-in-data) · [control flow](LMX_semantics.en.md#branches).
 
 <a id="blank-line-boundary"></a>
 #### 2.6.4 Blank physical lines
@@ -969,7 +988,7 @@ Unicode is accepted. CRLF is not normalized; both LF and CRLF are accepted.
 
 Parentheses, square brackets and braces use the same rules for atoms, separators and levels. Each bracketed region ends with its matching bracket; the enclosing Structure then continues.
 
-Inside literals and raw comments, brackets and markup signs are contents. A blank line closes blocks only outside such contents, as described in the [trailer rules](#blank-line-boundary).
+Inside literals and raw comments, brackets and markup signs are contents. A blank line closes blocks only outside such contents, as described in the [blank-line boundaries](#blank-line-boundary).
 
 The document end completes short and vertical forms. Open brackets, quotes, and paired text or comment fences must still be closed.
 
@@ -1168,7 +1187,6 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
 
     line_content        ::= dot_only_marker [ comment_body ]
                           | level_fence [ comment_body ]
-                          | named_trailer [ comment_body ]
                           | comment_body
                           | disabled_body [ comment_body ]
                           | line_item_sequence [ comment_body ]
@@ -1181,18 +1199,9 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
                             where 3 <= N <= 80, with the permitted trailing
                             whitespace, comment and attached Mix markup ?
 
-    named_trailer       ::= "end" ":" closing_head
-
-    closing_head        ::= head
-                            ? the literal head of an open Structure, selected
-                            at the closing line's source level ?
-
-    // A closing target is the complete written head, never a body field:
-    // dataset: harvest closes with end: dataset; []: matrix with end: [].
-    // A named trailer completes the selected open tail but supplies no
-    // missing ) or ]. An isolated end: blue in its own Mix document remains
-    // an ordinary Frame; connecting Mix marks belongs to their semantics.
-    // Bare end and end head do not form this trailer.
+    // return, end and until use ordinary atom/Frame productions.
+    // Their semantic roles follow their written DATA/CODE context.
+    // An optional end is handled semantically; return stays in its own context.
 
     comment_body        ::= "#" ignored_until_newline_or_document_end
 
@@ -1426,7 +1435,7 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
 <a id="normal-form"></a>
 ### 8.2 Structural result
 
-In this projection, `Structure(...)` and `Frame(...)` describe the parse result. A Frame retains its head, body and completion reason separately. A comma separates fields; `;` closes a short form at its depth or, with no such form open, delimits anonymous Structures. Brackets, level changes, a blank line, EOF and closure by head retain their completion reasons. This describes the stored Structure; semantics determines its later use.
+In this projection, `Structure(...)` and `Frame(...)` describe the parse result. A Frame retains its head, body and completion reason separately. A comma separates fields; `;` closes a short form at its depth or, with no such form open, delimits anonymous Structures. Brackets, level changes, fences, blank lines and EOF retain their structural completion reasons. This describes the stored Structure; semantics determines its later use.
 
 ```ebnf
     SourceFile
@@ -1447,7 +1456,7 @@ In this projection, `Structure(...)` and `Frame(...)` describe the parse result.
          |  MixStructure
 
     FrameElement(K)
-        ::= Frame(Head, BodyStructure, FrameTrailer)
+        ::= Frame(Head, BodyStructure, FrameBoundary)
 
     Head
         ::= BareIdentifier
@@ -1483,19 +1492,17 @@ In this projection, `Structure(...)` and `Frame(...)` describe the parse result.
     MixStructure
         ::= Structure(LocalRootBlock, MIX_BRACES)
 
-    FrameTrailer
+    FrameBoundary
         ::= SEMICOLON_SHORT
          |  RPAREN_BOUNDED
          |  RBRACKET_BOUNDED
          |  LEVEL_DECREASE
          |  LEVEL_MARKER
-         |  NAMED_TRAILER
-         |  TERMINAL_TRAILER
          |  BLANK_LINE_TO_ROOT
          |  EOF
 
-    // NAMED_TRAILER records closure by the complete written head and level.
-    // It does not use a body's name-like argument as the closing target.
+    // Written end/return/until remain ordinary fields at their source levels.
+    // Semantic interpretation uses their original occurrences at those levels.
     // All Structures and literal spellings remain as written; evaluating
     // an Expression later does not modify this grammatical result.
 ```

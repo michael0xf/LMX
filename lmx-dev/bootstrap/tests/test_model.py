@@ -6,7 +6,8 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from model import analyze, resolve
+from compiler import Backend
+from model import Type, analyze, resolve
 from syntax import BootstrapError
 
 
@@ -82,7 +83,7 @@ class LexicalVisibility(unittest.TestCase):
 
     def test_code_sees_later_sibling_after_data_is_complete(self):
         probe = Path(__file__).resolve().parents[2] / "redesign/fable/bootstrap-probe/p02_nested_subgroup.lm2"
-        program = analyze([(str(probe), probe.read_text(encoding="utf-8"))])
+        program = analyze([(str(probe), probe.read_text(encoding="utf-8"))], entry="probe\\run")
         owner = program.roots[0].children["buffer"].children["limit_used"]
         method = owner.children["take_before"]
         self.assertIs(resolve(method, "space\\short", token=method.statements[0].tokens[2]),
@@ -96,6 +97,113 @@ class LexicalVisibility(unittest.TestCase):
         scope, other = program.roots
         self.assertIs(resolve(scope, "Other\\value", token=scope.fields["first"].init.token),
                       other.fields["value"])
+
+
+class CompletionContracts(unittest.TestCase):
+    def test_uncompiled_data_dedent_return_and_end_have_no_code_role(self):
+        program = analyze([("data.lm2", """P:
+    Deep:
+        More:
+            int: value 4
+    Shallow:
+        int: end 7
+    end: missing
+    return: 0
+""")])
+        owner = program.roots[0]
+        self.assertEqual([stmt.tokens[0].text for stmt in owner.node.children],
+                         ["Deep", "Shallow", "end", "return"])
+        self.assertEqual(owner.children["Shallow"].fields["end"].init.value, "7")
+        self.assertFalse(program.methods)
+        self.assertFalse(program.semantic_closers)
+
+    def test_data_return_is_never_attached_to_preceding_code(self):
+        program = analyze([("return.lm2", """P:
+    return: int
+    run:
+        int: local 4
+    return: local
+""")], entry="P\\run")
+        owner = program.roots[0]
+        method = owner.children["run"]
+        self.assertEqual([stmt.tokens[0].text for stmt in owner.statements], ["return", "run", "return"])
+        self.assertEqual([stmt.tokens[0].text for stmt in method.statements], ["int"])
+        self.assertEqual(method.node.children, method.statements)
+        self.assertEqual(Backend(program).method_result(method), Type("scalar", "int"))
+        self.assertIs(owner.statements[-1], owner.node.children[-1])
+
+    def test_enclosing_code_return_is_not_an_else_completion(self):
+        program = analyze([("branches.lm2", """P:
+    return: int
+    run:
+        int: value 0
+        if: value = 0
+            value := 11
+        else:
+            value := 22
+        return: value
+""")], entry="P\\run")
+        method = program.roots[0].children["run"]
+        self.assertEqual([stmt.tokens[0].text for stmt in method.statements],
+                         ["int", "if", "else", "return"])
+        self.assertEqual(len(method.statements[2].children), 1)
+        self.assertEqual(method.node.children, method.statements)
+
+    def test_compiled_multilevel_dedent_needs_no_completion_marker(self):
+        source = """P:
+    return: int
+    run:
+        if: 1
+            if: 1
+                return: 1
+        return: 0
+"""
+        for ending in ("        return: 0", "        ---\n        return: 0", "        end: if\n        return: 0"):
+            with self.subTest(ending=ending):
+                program = analyze([("compiled.lm2", source.replace("        return: 0", ending))], entry="P\\run")
+                self.assertEqual(len(program.methods), 1)
+                method = program.roots[0].children["run"]
+                self.assertEqual(method.node.children[-1].tokens[0].text, "return")
+                self.assertEqual(method.statements, method.node.children)
+
+    def test_optional_named_completion_matches_only_in_compiled_context(self):
+        source = "P:\n    return: int\n    run:\n        if: 1\n            return: 1\n        end: missing\n        return: 0\n"
+        raw = analyze([("compiled.lm2", source)])
+        self.assertFalse(raw.methods)
+        with self.assertRaisesRegex(BootstrapError, "semantic end: head"):
+            analyze([("compiled.lm2", source)], entry="P\\run")
+
+    def test_code_frames_are_calls_not_nested_method_declarations(self):
+        source = """P:
+    return: int
+    tick:
+        return: 1
+    run:
+        tick:
+        tick:
+        return: 9
+"""
+        program = analyze([("calls.lm2", source)], entry="P\\run")
+        owner = program.roots[0]
+        method = owner.children["run"]
+        self.assertFalse(method.children)
+        self.assertEqual([stmt.tokens[0].text for stmt in method.node.children], ["tick", "tick", "return"])
+        self.assertEqual(len(program.code_calls), 2)
+        self.assertTrue(owner.children["tick"].is_method)
+        self.assertEqual(method.node.children, method.statements)
+
+    def test_vertical_call_actuals_are_an_explicit_subset_limit(self):
+        source = """P:
+    return: int
+    target:
+        return: 1
+    run:
+        target:
+            int: value 2
+        return: 0
+"""
+        with self.assertRaisesRegex(BootstrapError, "vertical call actuals are outside the bootstrap subset"):
+            analyze([("calls.lm2", source)], entry="P\\run")
 
 
 if __name__ == "__main__":

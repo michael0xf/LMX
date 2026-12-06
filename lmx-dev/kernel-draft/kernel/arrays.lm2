@@ -1,0 +1,285 @@
+include: "<string.h>"
+
+Arrays:
+    facts:
+        @c.KernelArena: arena
+        @c.KernelHeader: description
+        @size_t: product
+        @size_t: unknown
+        return: int
+        read:
+            if: description = 0 || product = 0 || unknown = 0
+                return: 1
+            @c.KernelHeader: family (cast: (@c.KernelHeader) Records\value\read(description; 0U))
+            if: family.length != 5U || c.memcmp(family.storage; "array"; 5U) != 0
+                return: 1
+            @@: shape_place (cast: (@@) Records\value\read(description; 4U))
+            @c.KernelHeader: shape (cast: (@c.KernelHeader) \shape_place)
+            if: shape = 0 || shape.length = 0U
+                return: 1
+            size_t: factor 1U
+            size_t: missing 0U
+            int: zero 0
+            size_t: i 0U
+            while: i < shape.length
+                @byte: value (cast: (@byte) Records\value\read(shape; i))
+                @c.KernelHeader: actual Records\address\type_of(value)
+                if: actual = Types\owner\absent_size(arena)
+                    missing += 1U
+                else:
+                    if: actual != Types\owner\size(arena)
+                        return: 1
+                    @size_t: extent (cast: (@size_t) value)
+                    if: \extent = 0U
+                        zero := 1
+                ---
+                i += 1U
+            ---
+            if: zero != 0
+                factor := 0U
+            else:
+                i := 0U
+                while: i < shape.length
+                    @byte: value (cast: (@byte) Records\value\read(shape; i))
+                    if: Records\address\type_of(value) = Types\owner\size(arena)
+                        @size_t: extent (cast: (@size_t) value)
+                        if: factor > (cast: (size_t) -1) / \extent
+                            return: 1
+                        factor := factor * \extent
+                    ---
+                    i += 1U
+            ---
+            \product := factor
+            \unknown := missing
+            return: 0
+    ---
+    constraint:
+        @c.KernelArena: arena
+        @c.KernelHeader: description
+        size_t: count
+        return: int
+        admits:
+            size_t: product 0U
+            size_t: unknown 0U
+            if: facts\read(arena; description; @product; @unknown) != 0
+                return: 0
+            if: unknown = 0U || product = 0U
+                return: count = product
+            return: count % product = 0U
+    ---
+    element:
+        @c.KernelArena: arena
+        @c.KernelHeader: description
+        return: @c.KernelHeader
+        dense:
+            @@: target_place (cast: (@@) Records\value\read(description; 3U))
+            @c.KernelHeader: target (cast: (@c.KernelHeader) \target_place)
+            if: target = 0
+                return: 0
+            if: target = Types\owner\character(arena) || target = Types\owner\integer(arena) || target = Types\owner\size(arena) || target = Types\owner\real(arena)
+                return: target
+            @c.KernelHeader: family (cast: (@c.KernelHeader) Records\value\read(target; 0U))
+            if: family.length = 7U && c.memcmp(family.storage; "pointer"; 7U) = 0
+                return: target
+            return: 0
+    ---
+    creation:
+        @c.KernelArena: arena
+        @c.KernelHeader: description
+        @c.KernelHeader: parent
+        size_t: count
+        @: source
+        return: @c.KernelHeader
+        create:
+            if: constraint\admits(arena; description; count) = 0
+                return: 0
+            @c.KernelHeader: target element\dense(arena; description)
+            if: target = 0
+                return: 0
+            size_t: item_size Types\description\bytes(target)
+            size_t: alignment Types\description\alignment(target)
+            size_t: product 0U
+            size_t: unknown 0U
+            if: facts\read(arena; description; @product; @unknown) != 0
+                return: 0
+            size_t: capacity count
+            if: unknown != 0U && capacity < product
+                capacity := product
+            if: item_size = 0U || capacity > (cast: (size_t) -1) / item_size
+                return: 0
+            @c.KernelHeader: backing_type Types\buffer\intern(arena; capacity * item_size; alignment)
+            if: backing_type = 0
+                return: 0
+            @c.KernelHeader: item Records\header\create(arena; description; backing_type; parent; capacity)
+            if: item = 0
+                return: 0
+            item.length := count
+            if: count != 0U && source != 0
+                c.memcpy(item.storage; source; count * item_size)
+            if: unknown != 0U && capacity > count
+                if: reserve\put(arena; item; capacity) != 0
+                    return: 0
+            ---
+            return: item
+    ---
+    pair:
+        @c.KernelArena: arena
+        @c.KernelHeader: destination
+        @c.KernelHeader: source
+        return: int
+        assign:
+            if: destination = 0 || source = 0 || destination.length != source.length
+                return: 1
+            @c.KernelHeader: description Records\address\type_of((cast: (@byte) destination))
+            if: description != Records\address\type_of((cast: (@byte) source)) || constraint\admits(arena; description; destination.length) = 0
+                return: 1
+            @c.KernelHeader: target element\dense(arena; description)
+            if: target = 0
+                return: 1
+            size_t: item_size Types\description\bytes(target)
+            if: item_size = 0U || destination.length > (cast: (size_t) -1) / item_size
+                return: 1
+            if: destination.length != 0U
+                c.memmove(destination.storage; source.storage; destination.length * item_size)
+            return: 0
+    ---
+    capacity:
+        @c.KernelArena: arena
+        @c.KernelHeader: item
+        @size_t: result
+        return: int
+        read:
+            if: item = 0 || result = 0
+                return: 1
+            @c.KernelHeader: description Records\address\type_of((cast: (@byte) item))
+            size_t: product 0U
+            size_t: unknown 0U
+            if: facts\read(arena; description; @product; @unknown) != 0 || unknown = 0U
+                return: 1
+            @size_t: place reserve_query\find(arena; item)
+            if: place = 0
+                \result := item.length
+            else:
+                \result := \place
+            return: 0
+    ---
+    extent:
+        @c.KernelArena: arena
+        @c.KernelHeader: item
+        size_t: axis
+        @size_t: result
+        return: int
+        read:
+            if: item = 0 || result = 0
+                return: 1
+            @c.KernelHeader: description Records\address\type_of((cast: (@byte) item))
+            size_t: product 0U
+            size_t: unknown 0U
+            if: facts\read(arena; description; @product; @unknown) != 0
+                return: 1
+            @@: shape_place (cast: (@@) Records\value\read(description; 4U))
+            @c.KernelHeader: shape (cast: (@c.KernelHeader) \shape_place)
+            if: axis >= shape.length
+                return: 1
+            @byte: value (cast: (@byte) Records\value\read(shape; axis))
+            if: Records\address\type_of(value) = Types\owner\size(arena)
+                @size_t: extent (cast: (@size_t) value)
+                \result := \extent
+                return: 0
+            ---
+            if: unknown != 1U || product = 0U || item.length % product != 0U
+                return: 1
+            \result := item.length / product
+            return: 0
+    ---
+    size_change:
+        @c.KernelArena: arena
+        @c.KernelHeader: item
+        size_t: count
+        return: int
+        resize:
+            if: item = 0
+                return: 1
+            @c.KernelHeader: description Records\address\type_of((cast: (@byte) item))
+            size_t: product 0U
+            size_t: unknown 0U
+            if: facts\read(arena; description; @product; @unknown) != 0 || unknown = 0U || constraint\admits(arena; description; count) = 0
+                return: 1
+            @c.KernelHeader: target element\dense(arena; description)
+            if: target = 0
+                return: 1
+            size_t: item_size Types\description\bytes(target)
+            size_t: old_capacity 0U
+            if: capacity\read(arena; item; @old_capacity) != 0
+                return: 1
+            if: count <= old_capacity
+                if: reserve\put(arena; item; old_capacity) != 0
+                    return: 1
+                item.length := count
+                return: 0
+            ---
+            size_t: new_capacity count
+            if: old_capacity <= (cast: (size_t) -1) / 2U && new_capacity < old_capacity * 2U
+                new_capacity := old_capacity * 2U
+            if: product != 0U && new_capacity % product != 0U
+                size_t: padding product - new_capacity % product
+                if: new_capacity > (cast: (size_t) -1) - padding
+                    return: 1
+                new_capacity += padding
+            ---
+            if: item_size = 0U || new_capacity > (cast: (size_t) -1) / item_size
+                return: 1
+            @c.KernelHeader: backing_type Types\buffer\intern(arena; new_capacity * item_size; Types\description\alignment(target))
+            if: backing_type = 0
+                return: 1
+            @byte: backing Records\typed\write(arena; backing_type; 0)
+            if: backing = 0
+                return: 1
+            if: item.length != 0U
+                c.memcpy(backing; item.storage; item.length * item_size)
+            if: reserve\put(arena; item; new_capacity) != 0
+                return: 1
+            item.storage := backing
+            item.length := count
+            return: 0
+    ---
+    reserve_query:
+        @c.KernelArena: arena
+        @c.KernelHeader: item
+        return: @size_t
+        find:
+            @@: head (cast: (@@) Records\value\read(arena.root; 17U))
+            @c.KernelHeader: row (cast: (@c.KernelHeader) \head)
+            while: row != 0
+                @@: key (cast: (@@) Records\value\read(row; 0U))
+                if: \key = item
+                    return: (cast: (@size_t) Records\value\read(row; 1U))
+                @@: next (cast: (@@) Records\value\read(row; 2U))
+                row := (cast: (@c.KernelHeader) \next)
+            return: 0
+    ---
+    reserve:
+        @c.KernelArena: arena
+        @c.KernelHeader: item
+        size_t: capacity
+        return: int
+        put:
+            @size_t: place reserve_query\find(arena; item)
+            if: place != 0
+                \place := capacity
+                return: 0
+            ---
+            @c.KernelHeader: row Records\header\create(arena; Types\owner\structure(arena); Types\owner\slots(arena); arena.root; 3U)
+            if: row = 0
+                return: 1
+            @@: fields (cast: (@@) row.storage)
+            @@: head (cast: (@@) Records\value\read(arena.root; 17U))
+            @: previous \head
+            @: address item
+            fields[0] := Records\typed\write(arena; Types\owner\pointer(arena); @address)
+            fields[1] := Records\typed\write(arena; Types\owner\size(arena); @capacity)
+            fields[2] := Records\typed\write(arena; Types\owner\pointer(arena); @previous)
+            if: fields[0] = 0 || fields[1] = 0 || fields[2] = 0
+                return: 1
+            \head := row
+            return: 0

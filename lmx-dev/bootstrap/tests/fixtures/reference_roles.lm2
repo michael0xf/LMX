@@ -1,0 +1,26 @@
+probe:
+    Seen:
+        int: actual 0
+        int: returned 0
+    Template:
+        return: int
+    Signature :: @Template
+    Methods:
+        return: int
+        one:
+            return: 11
+        two:
+            return: 22
+    Accept:
+        @Signature: chosen
+        return: int
+        invoke:
+            return: chosen()
+    Produce:
+        return: @Signature
+        pick:
+            return: @Methods\two
+    run:
+        probe\Seen\actual := Accept\invoke(@Methods\one)
+        @Signature: chosen Produce\pick()
+        probe\Seen\returned := chosen()

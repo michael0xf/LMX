@@ -2,8 +2,8 @@
   "mcpServers": {
     "lmx-dev": {
       "type": "stdio",
-      "command": "C:/Nyasha_Planet/LMX/build2/lmx_dev/native/lmx-dev.exe",
-      "args": ["--root", "C:/Nyasha_Planet/LMX", "serve"]
+      "command": "C:/Nyasha_Planet/LMX/build2/lmx_dev/venv/Scripts/python.exe",
+      "args": ["-B", "C:/Nyasha_Planet/LMX/tools/lmx_dev/entry.py", "--root", "C:/Nyasha_Planet/LMX", "serve"]
     }
   }
 }

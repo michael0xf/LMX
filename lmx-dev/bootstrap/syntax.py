@@ -42,6 +42,8 @@ class Statement:
     raw: str = ""
     trailers: list[Token] = field(default_factory=list)
     leading_comments: list[str] = field(default_factory=list)
+    level: int = 0
+    block: int = 0
 
 
 @dataclass
@@ -254,11 +256,13 @@ def _statement_head(statement: Statement) -> list[str] | None:
 
 
 def parse_source(text: str, source: str = "<input>") -> list[Statement]:
-    """Read physical levels and retain ordinary statements and their trailers.
+    """Build the written indentation tree without interpreting closing words.
 
     Blank physical lines reset the document level even when later text retains
-    its old indentation. Comments alone do not close a block. Non-marker dedents
-    may decrease only one established level, as required by the source grammar.
+    its old indentation. Comments alone do not close a block. Every decrease to
+    an established level is structural, including a decrease across many levels.
+    return/end are ordinary names here. An optional end handler is semantic;
+    no word is required for indentation to end a body.
     """
     tokens = lex(text, source)
     lines = text.splitlines(keepends=True)
@@ -269,7 +273,6 @@ def parse_source(text: str, source: str = "<input>") -> list[Statement]:
     levels: list[int] = []
     lists: list[list[Statement]] = [roots]
     last_at: dict[int, Statement] = {}
-    previous_level = 0
     previous: Statement | None = None
     comments: list[str] = []
     pending: list[Token] = []
@@ -277,6 +280,7 @@ def parse_source(text: str, source: str = "<input>") -> list[Statement]:
     first_indent = 0
     continuation_indent: int | None = None
     protected_until = 0
+    block = 0
 
     def indent_of(raw: str, number: int) -> int:
         prefix = raw[:len(raw) - len(raw.lstrip(" \t"))]
@@ -293,8 +297,6 @@ def parse_source(text: str, source: str = "<input>") -> list[Statement]:
             return 0
         if indent in levels:
             level = levels.index(indent)
-            if not marker and previous is not None and previous_level - level > 1:
-                raise BootstrapError("dedent across multiple levels needs --- or end: head", token)
             return level
         if indent > levels[-1]:
             if marker:
@@ -318,7 +320,8 @@ def parse_source(text: str, source: str = "<input>") -> list[Statement]:
                 if opened:
                     raise BootstrapError("blank physical line closes a block with a missing bracket", opened[-1])
             levels, lists, last_at = [], [roots], {}
-            previous, previous_level = None, 0
+            previous = None
+            block += 1
             comments = []
             continue
         if not current and not pending:
@@ -354,11 +357,10 @@ def parse_source(text: str, source: str = "<input>") -> list[Statement]:
         statement = Statement(pending, [], source, first_line, pending[0].column,
                               "".join(lines[first_line - 1:number]), leading_comments=comments)
         pending, comments = [], []
-        spelling = [t.text for t in statement.tokens]
         stripped = statement.raw.strip().split("#", 1)[0].rstrip()
         is_fence = re.fullmatch(r"-{3,80}", stripped) is not None
-        is_end = len(spelling) >= 3 and spelling[:2] == ["end", ":"]
-        level = level_of(first_indent, statement.tokens[0], is_fence or is_end)
+        level = level_of(first_indent, statement.tokens[0], is_fence)
+        statement.level, statement.block = level, block
         if is_fence:
             for depth in sorted(last_at, reverse=True):
                 if depth >= level:
@@ -366,37 +368,13 @@ def parse_source(text: str, source: str = "<input>") -> list[Statement]:
                     break
             levels, lists = levels[:level + 1], lists[:level + 1]
             last_at = {k: v for k, v in last_at.items() if k < level}
-            previous, previous_level = None, level
-            continue
-        if is_end:
-            target = spelling[2:]
-            candidates = [(depth, node) for depth, node in last_at.items()
-                          if depth == level and _statement_head(node) == target]
-            if not candidates:
-                raise BootstrapError("end: head does not name an open Frame at this level", statement.tokens[0])
-            _, node = candidates[0]
-            node.trailers.extend(statement.tokens)
-            levels, lists = levels[:level + 1], lists[:level + 1]
-            last_at = {k: v for k, v in last_at.items() if k < level}
-            previous, previous_level = None, level
+            previous = None
             continue
         levels, lists = levels[:level + 1], lists[:level + 1]
-        # A terminal at the opening head's level belongs to that Frame, not its
-        # parent's DATA. A return deeper in a body is an ordinary body field.
-        preceding = last_at.get(level)
-        terminal = spelling[:2] in (["return", ":"], ["until", ":"])
-        if terminal and preceding is not None and _statement_head(preceding) is not None:
-            head_length = len(_statement_head(preceding) or [])
-            if len(preceding.tokens) == head_length + 1:
-                preceding.children.append(statement)
-                preceding.trailers.extend(statement.tokens)
-                last_at = {k: v for k, v in last_at.items() if k < level}
-                previous, previous_level = None, level
-                continue
         lists[level].append(statement)
         last_at = {k: v for k, v in last_at.items() if k <= level}
         last_at[level] = statement
-        previous, previous_level = statement, level
+        previous = statement
     if pending:
         _balanced(pending)
         raise BootstrapError("unfinished source statement", pending[0])
@@ -476,7 +454,26 @@ class _ExpressionParser:
                     break
                 self.take()
                 if op == "(":
-                    left = Expr("call", None, [left, *_actuals(self.region(following))], following)
+                    contents = self.region(following)
+                    if (left.kind == "path" and left.value == "sizeof" and left.token.text == "."
+                            and left.args[0].kind == "name" and left.args[0].value == "c"):
+                        # sizeof has a TYPE-or-expression operand. Keep its
+                        # written region until the common TYPE reader has the
+                        # lexical namespace; raw @ and []T are not expressions.
+                        segments = split_top_level(contents, {";", ","})
+                        if len(segments) > 1 and not segments[-1]:
+                            segments.pop()
+                        if len(segments) != 1 or not segments[0]:
+                            raise BootstrapError("c.sizeof takes one TYPE or expression", following)
+                        contents = segments[0]
+                        try:
+                            parsed = [parse_expression(contents)]
+                        except BootstrapError:
+                            parsed = []
+                        actuals = [Expr("type_or_expression", contents, parsed, contents[0])]
+                    else:
+                        actuals = _actuals(contents)
+                    left = Expr("call", None, [left, *actuals], following)
                 elif op == "[":
                     inner = self.region(following)
                     if not inner:

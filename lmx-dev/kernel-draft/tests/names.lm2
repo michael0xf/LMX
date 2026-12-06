@@ -1,0 +1,86 @@
+include: "<string.h>"
+NamesCheck:
+    return: int
+    run:
+        @c.KernelArena: arena Message\process\open(128U)
+        if: arena = 0
+            return: 1
+        @c.KernelHeader: backing Types\buffer\intern(arena; 2U * c.sizeof(@); c.offsetof(c.KernelPointerAlignment; value))
+        @c.KernelHeader: data Records\header\create(arena; Types\owner\structure(arena); backing; 0; 2U)
+        @c.KernelHeader: child Records\header\create(arena; Types\owner\structure(arena); 0; data; 0U)
+        if: data = 0 || child = 0
+            return: 2
+        @@: slots (cast: (@@) data.storage)
+        slots[0] := child
+        slots[1] := child
+        if: Names\binding\bind(arena; @slots[0]; "alpha"; 5U) != 0 || Names\binding\bind(arena; @slots[1]; "beta"; 4U) != 0
+            return: 3
+        @c.KernelHeader: first Names\slot\lookup(arena; @slots[0])
+        @c.KernelHeader: second Names\slot\lookup(arena; @slots[1])
+        if: first = 0 || second = 0 || first = second || first.length != 5U || second.length != 4U
+            return: 4
+        if: c.memcmp(first.storage; "alpha"; 5U) != 0 || c.memcmp(second.storage; "beta"; 4U) != 0
+            return: 5
+        if: first != Names\text\intern(arena; "alpha"; 5U) || first = Names\text\intern(arena; "`alpha`"; 7U)
+            return: 6
+        if: Names\binding\bind(arena; @slots[0]; "gamma"; 5U) = 0 || Names\binding\bind(arena; @slots[0]; "alpha"; 5U) != 0
+            return: 7
+        if: Names\structure_slot\register(arena; child; @slots[1]) != 0 || Names\structure_slot\register(arena; child; @slots[1]) != 0
+            return: 12
+        if: Names\structure_slot\register(arena; child; @slots[0]) = 0 || Names\structure\find(arena; child) != @slots[1]
+            return: 13
+        int: number 77
+        slots[0] := Records\typed\write(arena; Types\owner\integer(arena); @number)
+        if: Names\slot\lookup(arena; @slots[0]) != first || child.parent != data || slots[1] != child
+            return: 8
+        if: Records\address\type_of((cast: (@byte) first)) != Types\owner\characters(arena)
+            return: 9
+        @c.KernelHeader: empty Names\text\intern(arena; 0; 0U)
+        if: empty = 0 || empty.length != 0U || empty.storage != 0 || empty != Names\text\intern(arena; 0; 0U)
+            return: 10
+        @: foreign 0
+        if: Names\binding\bind(arena; @foreign; "foreign"; 7U) = 0
+            return: 11
+        @c.KernelArena: child_message Message\parent\open(arena; 64U)
+        if: child_message = 0
+            return: 14
+        @size_t: children Message\count\children(arena)
+        @size_t: descendants Message\count\children(child_message)
+        if: children = 0 || descendants = 0 || children = descendants || \children != 1U || \descendants != 0U || Message\context\canonical(child_message) != arena || Message\context\supervisor(child_message) != arena
+            return: 26
+        if: Records\value\read(arena.root; 12U) != Records\value\read(child_message.root; 12U) || Records\value\read(arena.root; 13U) != Records\value\read(child_message.root; 13U)
+            return: 27
+        if: Records\value\read(arena.root; 20U) = Records\value\read(child_message.root; 20U) || Records\value\read(arena.root; 21U) = Records\value\read(child_message.root; 21U) || Arena\address\owns(child_message; (cast: (@byte) descendants)) = 0
+            return: 28
+        if: Names\text\intern(child_message; "alpha"; 5U) != first || Types\owner\integer(child_message) != Types\owner\integer(arena)
+            return: 15
+        if: Types\target\pointer(child_message; Types\owner\integer(child_message)) != Types\target\pointer(arena; Types\owner\integer(arena))
+            return: 16
+        @c.KernelHeader: child_data Graph\shape\create(child_message; 0; 1U)
+        if: child_data = 0
+            return: 17
+        @@: child_slots (cast: (@@) child_data.storage)
+        if: Names\binding\bind(child_message; @child_slots[0]; "alpha"; 5U) != 0 || Names\slot\lookup(child_message; @child_slots[0]) != first
+            return: 18
+        if: Names\slot\lookup(arena; @child_slots[0]) != 0 || Names\slot\lookup(child_message; @slots[0]) != 0
+            return: 19
+        @c.KernelArena: grandchild Message\parent\open(child_message; 32U)
+        if: grandchild = 0 || Names\text\intern(grandchild; "alpha"; 5U) != first
+            return: 23
+        if: \children != 1U || \descendants != 1U || Message\context\supervisor(grandchild) != child_message || Message\context\canonical(grandchild) != arena
+            return: 29
+        if: Message\owner\close(child_message) = 0
+            return: 24
+        if: Message\owner\close(arena) = 0 || Names\text\intern(child_message; "alpha"; 5U) != first
+            return: 20
+        if: Message\owner\close(grandchild) != 0
+            return: 25
+        if: \descendants != 0U || \children != 1U
+            return: 30
+        if: Message\owner\close(child_message) != 0 || first.length != 5U || c.memcmp(first.storage; "alpha"; 5U) != 0
+            return: 21
+        if: \children != 0U
+            return: 31
+        if: Message\owner\close(arena) != 0
+            return: 22
+        return: 0

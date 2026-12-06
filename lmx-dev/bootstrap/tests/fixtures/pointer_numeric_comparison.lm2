@@ -1,0 +1,20 @@
+include: "<stdint.h>"
+probe:
+    Seen:
+        int: nulls 0
+        int: addresses 0
+        int: calls 0
+    SideEffect:
+        return: int
+        zero:
+            probe\Seen\calls += 1
+            return: 0
+    end: SideEffect
+    run:
+        int: zero 0
+        int: cell 7
+        @int: empty 0
+        @int: pointer @cell
+        uintptr_t: address (cast: (uintptr_t) pointer)
+        probe\Seen\nulls := empty = 0 && 0 = empty && empty = zero && zero = empty
+        probe\Seen\addresses := pointer = address && address = pointer && pointer != zero && zero != pointer && pointer != SideEffect\zero()

@@ -98,6 +98,45 @@ existing bridge contract.
 The `return` declaration remains in each method's parent. The test metadata
 stores both callable paths and the LMX file containing them.
 
+### Source structure and semantic completion
+
+Every topic and every generated example uses the same source rule. The parser
+constructs nesting from indentation, records ordinary level decreases, and
+keeps `return` and `end` forms where they are written. Block completion is
+optional everywhere, including CODE and decreases through several indentation
+levels. Neither parsing nor semantic checking requires a fence, return or end
+to close every block. A fence of 3–80 dashes remains an explicit boundary;
+blank-line boundaries and matching brackets retain their structural contracts.
+
+`return` is never a trailer. Its DATA form describes a result, and its CODE
+form acts only at its written level. It never reattaches to an earlier Frame.
+An empty inline tail does not create an exception. The semantic handler may
+interpret the optional completion role of an ordinary `end` node; it preserves
+that node's written graph position. Result and control-flow checks remain
+semantic checks, without an obligatory block-closing rule.
+
+A headed form in CODE calls its target; Structure declarations belong to DATA.
+Keep a method's result description in its DATA and its executable return
+inside its CODE. One occurrence does not simultaneously describe a result and
+complete the preceding method; the [square example](README.md#source-layout-and-completion)
+shows the two forms at their own levels.
+
+For example, a `return: 0` at the same indentation as an `if`/`else` pair
+belongs to their enclosing body; it is not the final field of the `else`
+body. The [complete fragment](README.md#source-layout-and-completion) fixes
+that expected placement for help writers and generators. Existing explicit
+markers can remain in written examples, but a generator must not insert a
+marker merely to compensate for a parser that moves the following return.
+[The parser/checker boundary](../../spec/LMX_grammar.en.md#parser-semantic-boundary)
+and [completion checks](../../spec/LMX_semantics.en.md#completion-semantics)
+are the common contract.
+
+Future MIX support retains this division inside each nested document. The
+help format adds no separate parser or completion mechanism, and does not
+assert MIX support in the temporary first-build translator. The maintenance
+audits below remain source-format checks, not evidence of production semantic
+validation or execution.
+
 A check must call the selected adapter through the example, then compare a
 concrete operation-specific result. Merely finding a signature, reading help
 metadata, checking a checksum or observing `CallResult.ok` is not a behavioral

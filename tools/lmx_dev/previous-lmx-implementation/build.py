@@ -55,7 +55,7 @@ def run():
     parser.add_argument("--stage", type=Path, required=True)
     parser.add_argument("--cc", default=os.environ.get("CC", "cc"))
     parser.add_argument("--cxx", default=os.environ.get("CXX", "c++"))
-    parser.add_argument("--out", type=Path, default=ROOT / "build2/lmx_dev/native/lmx-dev.exe")
+    parser.add_argument("--out", type=Path, default=ROOT / "build2/lmx_dev/previous-lmx-implementation/lmx-dev.exe")
     args = parser.parse_args()
     out = args.out.resolve()
     out.parent.mkdir(parents=True, exist_ok=True)

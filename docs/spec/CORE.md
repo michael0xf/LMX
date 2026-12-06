@@ -96,6 +96,11 @@ over: the code that worked through it is carried onto the mechanism that replace
 <a id="source-tree"></a>
 ### 0.3 The source tree
 
+The author's subsequent draft order reserves `src/` for the checked self-build sources. The current draft
+is developed and checked in `lmx-dev/kernel-draft/`; its accepted closure moves into `src/` after review.
+This is one draft, not a second implementation beside an accepted source tree. The scope, evidence and
+remaining work are in its [handoff](../../lmx-dev/kernel-draft/HANDOFF.md).
+
 ```text
 src/                    the source of the working self-build; the only input of a build
     kernel/<component>/ one folder per component of §0.4
@@ -105,6 +110,7 @@ lmx-dev/                the working directory of the new line
     <step>/<agent>/     working files of a step: probes, inventories, reports
     gate/               the form gate of §0.7
     bootstrap/          the temporary first translator; removed after the first build
+    kernel-draft/       the current LMX draft and its checks, before acceptance into src/
 build2/                 build output; never tracked
 seed/                   the tracked C snapshot that starts a self-build on a clean clone
 ```
@@ -115,10 +121,12 @@ seed/                   the tracked C snapshot that starts a self-build on a cle
 - The former trees (`selfbuild/`, the overlay layers under `dev/`, `l1src/`, `l2src/`, `lm1/`) are read-only
   source material. They are removed when the first build is accepted.
 - The service `lmx-dev` (`tools/lmx_dev`: the MCP server for rule lookup, the compiler window and coordinated
-  checks) serves the new line as it served the former one. Its parse check `check:syntax` accepts the forms of
-  the first build and is run on every file of `src/` from the first commit. Its static and translate checks
-  belong to the former frontend until the components of the new line replace them. The directory `lmx-dev/` is
-  a different thing with the same name.
+  checks) temporarily uses its Python implementation. New `.lm2` files under `src/` and `lmx-dev/` go through
+  the Python bootstrap with their complete manifest: `check:syntax` builds the indentation structure,
+  `check:static` checks the supported semantics and lowering, and `check:translate` emits C. None executes
+  LMX. Native compilation and execution have separate evidence. The former producers retain their permit
+  and lock rules; the former LMX service is archived in `tools/lmx_dev/previous-lmx-implementation/`.
+  The working directory `lmx-dev/` is a different thing with the same name.
 
 <a id="components"></a>
 ### 0.4 Components
@@ -135,7 +143,7 @@ path.
 | `types` | Canonical type descriptions as system Structures, the one interner of a complete normalized requirement, TypeRef, primitive profiles, the conversion table, the table of completed directed TYPE pairs. | [value records](kernel-implementation.en.md#value-record) · [TypeRef](TYPE_REFERENCES.md#type-reference) · [Array TYPE](ARRAY_STORAGE.en.md#type-descriptor) |
 | `records` | The one writer and the one restorer of a leaf, `uninit` of a scalar or a pointer as a TypeRef alone, the instance descriptor an Array has from its declaration, the flat Lmx header, storage of Structures and Arrays, fixed and dynamic allocation, resize. | [value records](kernel-implementation.en.md#value-record) · [Lmx](kernel-implementation.en.md#lmx) · [Array storage](ARRAY_STORAGE.en.md) |
 | `names` | Canonical identifier strings, the table `{slot address → name}`, the table `{Structure address → slot address}`. | [names](kernel-implementation.en.md#names) · [tables](kernel-implementation.en.md#tables) |
-| `parser` | P0: one parser with the square subparser and Mix documents, literals, levels and trailers. It keeps every Frame, group and boundary as written. | [grammar](../../html/LMX_grammar.en.md) · [square contract](BRACKET_SUBPARSER.en.md) |
+| `parser` | P0: one parser with the square subparser and Mix documents, literals, levels and written boundaries. It keeps every Frame and group as written; indentation determines nesting without waiting for semantic terminators. `return` and `end` are ordinary names. | [grammar](../../html/LMX_grammar.en.md) · [square contract](BRACKET_SUBPARSER.en.md) |
 | `graph` | The builder of the clean graph, the constructors shared with the generated loader, `sys\toLmx` and `sys\fromLmx`. The builder checks the grammar only and resolves no names. | [builder and consumers](kernel-implementation.en.md#contract) · [codec](kernel-implementation.en.md#codec) |
 | `expression` | The one semantic grouper, operator shapes and priorities, consumption by the operation's contract. | §5 · [grouping algorithm](EXPRESSION_ALGORITHM.md) |
 | `binding` | The namespace walker, visibility, resolution of the target, DATA frames, the one actual sequence, admission by `satisfies`, `required`, `dynamic`, logical places. Both consumers use it. | §3, §4 · [call and DATA](kernel-implementation.en.md#call-receivers) · [DATA frames](kernel-implementation.en.md#retained-data-frame) |
@@ -164,6 +172,24 @@ arena are ordinary Lmx data. So `arena`, `types` and `records` cannot be finishe
 At no moment is there a numeric registry of types, a second writer of a leaf or a separate world of C metadata.
 Bytes under construction are not shown as ready records ([value records](kernel-implementation.en.md#value-record),
 [TypeRef](TYPE_REFERENCES.md#type-reference)).
+
+The same rule covers lifetime bookkeeping: canonical context, owner/supervisor relations and child counts
+are typed records of the graph. Native arena descriptors contain allocation plumbing and the link to that
+graph, not a separate semantic owner model. A minimal owner boundary does not by itself implement Thread,
+qualification, merge or garbage collection. In particular, `independent: immutable` obeys the general
+[owner rule](../../html/LMX_semantics.en.md#eternal): a borrowed branch keeps its physical address and
+original arena, and the owner retains every created occurrence until its arena is destroyed.
+
+Indentation determines block nesting in every context. A decrease through any number of levels completes
+those levels; an explicit closing marker is optional in both DATA and CODE. A fence of 3–80 dashes keeps
+its explicit structural role. The parser preserves `return` and `end` at their written positions.
+The semantic consumer interprets a written `end` under the applicable context's contract, including Mix.
+
+In CODE an ordinary Structure form is a call; a following sibling return acts in that enclosing CODE.
+A return written in DATA describes a result. Return has no trailer role: the action that returns from
+a method is written inside its body. Parser and semantic views preserve the original occurrence and
+parent instead of attaching a sibling to the preceding Structure. The temporary Python checks and
+the future kernel follow the same [author clarification](../../work_plan.md#parser-semantic-closure-20261206).
 
 `src/tool/` holds the build tool. Its recipe is LMX data: the list of components, their order, their products
 and the checks of the build.
@@ -196,8 +222,9 @@ The tool reads the recipe; it does not carry texts of headers or of generated co
 | 2 | Generation 1 | The first kernel built by the new kernel. |
 | 3 | Generation 2 | The proof of the fixed point. |
 
-The bootstrap translator is the only code of the new line that stands outside `src/`. It translates only the forms
-that `src/` uses for the first build, and it is never an input of generations 2 and 3. "Throwaway" names how long
+The accepted self-build closure is in `src/`; its current unaccepted draft remains in `lmx-dev/kernel-draft/`.
+The temporary bootstrap and development service stand outside that closure. The bootstrap translates only the
+forms that the first build uses, and it is never an input of generations 2 and 3. "Throwaway" names how long
 generation 1 is used; it allows no other semantics in it. The tools of the former line cannot produce
 generation 1: its interpreter executes no C door, and its translators emit no machine code for the methods of a
 group ([probe of 6 December 2026](../../lmx-dev/redesign/fable/bootstrap-probe/REPORT.md)). The author has ordered

@@ -2,10 +2,13 @@
 """Bounded static checks of the catalogue's generated LMX source subset.
 
 This is NOT P0, an LMX parser, type checker, compiler or interpreter. It checks
-literal shielding, paired delimiters, layout/cutters, blank root boundaries and
+literal shielding, paired delimiters, generated indentation, blank root boundaries and
 the explicit L2 placement of c.*. It cannot prove DATA/CODE roles, declarations,
 foreign ABI, effects, overload selection or execution. Unsupported raw constructs
 are reported rather than silently treated as ordinary generated-source syntax.
+Indentation completes vertical blocks in DATA and CODE, including deep dedents.
+Return/end remain ordinary source forms; optional end interpretation belongs to
+the semantic handler, and return has only its written DATA or CODE role.
 """
 from __future__ import annotations
 import argparse
@@ -17,7 +20,7 @@ import re
 
 def check(path: Path):
     errors=[]; unsupported=[]; stack=[]; quote=None; quote_at=None
-    last_indent=None; after_blank=False; l2_levels=[]; calls=0
+    after_blank=False; l2_levels=[]; calls=0
     try:
         with path.open(encoding='utf-8', newline='') as source:
             lines = source.readlines()
@@ -32,7 +35,7 @@ def check(path: Path):
         if not line.strip(' \t') and not quote:
             if stack:
                 errors.append(f'{line_no}: blank physical line closes the block with an unmatched {stack[-1][0]} from line {stack[-1][1]}')
-            last_indent=None; after_blank=True; l2_levels=[]
+            after_blank=True; l2_levels=[]
             continue
         clean=[];i=0;had_literal=quote is not None
         while i<len(line):
@@ -85,11 +88,8 @@ def check(path: Path):
             errors.append(f'{line_no}: tab indentation is outside the generated subset')
         if indent%4:
             errors.append(f'{line_no}: indentation {indent}, expected a multiple of four in generated sources')
-        cutter=bool(re.match(r'^(?:---(?:\s|$)|end\s*:)',code.strip()))
         if after_blank and indent:
             errors.append(f'{line_no}: indented source after a blank-line root closure')
-        if last_indent is not None and indent<last_indent-4 and not cutter:
-            errors.append(f'{line_no}: multi-level decrease {last_indent}->{indent} without an explicit cutter/root boundary')
         after_blank=False
         while l2_levels and indent<=l2_levels[-1]:
             l2_levels.pop()
@@ -100,7 +100,6 @@ def check(path: Path):
         calls+=tokens
         if tokens and path.suffix!='.lm2' and not l2_levels:
             errors.append(f'{line_no}: c.* outside an explicit L2 region')
-        last_indent=indent
     if quote:
         errors.append(f'EOF: unclosed literal from line {quote_at}')
     if stack:

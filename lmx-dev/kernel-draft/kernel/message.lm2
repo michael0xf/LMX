@@ -1,0 +1,110 @@
+Message:
+    process:
+        size_t: chunk_size
+        return: @c.KernelArena
+        open:
+            @c.KernelArena: arena Arena\configuration\create(chunk_size)
+            if: arena = 0
+                return: 0
+            if: Types\initialization\start(arena) != 0
+                Arena\owner\release(arena)
+                return: 0
+            return: arena
+    ---
+    context:
+        @c.KernelArena: arena
+        return: @c.KernelArena
+        canonical:
+            return: field\read(20U)
+        supervisor:
+            return: field\read(21U)
+        field:
+            size_t: index
+            return: @c.KernelArena
+            read:
+                if: arena = 0 || arena.ready = 0 || arena.root = 0 || arena.root.length != 23U
+                    return: 0
+                if: index < 20U || index > 21U
+                    return: 0
+                @byte: record (cast: (@byte) Records\value\read(arena.root; index))
+                if: record = 0 || Records\address\type_of(record) != Types\owner\pointer(arena)
+                    return: 0
+                @@: place (cast: (@@) record)
+                return: (cast: (@c.KernelArena) \place)
+    ---
+    count:
+        @c.KernelArena: arena
+        return: @size_t
+        children:
+            if: arena = 0 || arena.ready = 0 || arena.root = 0 || arena.root.length != 23U
+                return: 0
+            @byte: record (cast: (@byte) Records\value\read(arena.root; 22U))
+            if: record = 0 || Records\address\type_of(record) != Types\owner\size(arena)
+                return: 0
+            return: (cast: (@size_t) record)
+    ---
+    parent:
+        @c.KernelArena: supervisor
+        size_t: chunk_size
+        return: @c.KernelArena
+        open:
+            if: supervisor = 0 || supervisor.ready = 0
+                return: 0
+            @size_t: children count\children(supervisor)
+            if: children = 0 || \children = (cast: (size_t) -1)
+                return: 0
+            @c.KernelArena: canonical context\canonical(supervisor)
+            if: canonical = 0
+                return: 0
+            @c.KernelArena: arena Arena\configuration\create(chunk_size)
+            if: arena = 0
+                return: 0
+            @c.KernelHeader: root Records\header\create(arena; Types\owner\structure(canonical); Types\owner\root_slots(canonical); 0; 23U)
+            if: root = 0
+                Arena\owner\release(arena)
+                return: 0
+            @@: from (cast: (@@) canonical.root.storage)
+            @@: into (cast: (@@) root.storage)
+            size_t: i 0U
+            while: i < 14U
+                into[i] := from[i]
+                i += 1U
+            @: empty 0
+            while: i < 20U
+                into[i] := Records\typed\write(arena; Types\owner\pointer(canonical); @empty)
+                if: into[i] = 0
+                    Arena\owner\release(arena)
+                    return: 0
+                i += 1U
+            ---
+            @: canonical_address canonical
+            @: supervisor_address supervisor
+            size_t: no_children 0U
+            into[20] := Records\typed\write(arena; Types\owner\pointer(canonical); @canonical_address)
+            into[21] := Records\typed\write(arena; Types\owner\pointer(canonical); @supervisor_address)
+            into[22] := Records\typed\write(arena; Types\owner\size(canonical); @no_children)
+            if: into[20] = 0 || into[21] = 0 || into[22] = 0
+                Arena\owner\release(arena)
+                return: 0
+            arena.root := root
+            arena.ready := 1
+            \children += 1U
+            return: arena
+    ---
+    owner:
+        @c.KernelArena: arena
+        return: int
+        close:
+            if: arena = 0
+                return: 0
+            @size_t: children count\children(arena)
+            if: children = 0 || \children != 0U
+                return: 1
+            @c.KernelArena: supervisor context\supervisor(arena)
+            if: supervisor != 0
+                @size_t: parent_children count\children(supervisor)
+                if: parent_children = 0 || \parent_children = 0U
+                    return: 1
+                \parent_children -= 1U
+            Arena\owner\release(arena)
+            return: 0

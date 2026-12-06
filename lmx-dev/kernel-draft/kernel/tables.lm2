@@ -1,0 +1,77 @@
+Tables:
+    association:
+        @c.KernelArena: arena
+        size_t: table_slot
+        @: key
+        return: @c.KernelHeader
+        lookup:
+            @c.KernelHeader: row find()
+            if: row = 0
+                return: 0
+            @@: fields (cast: (@@) row.storage)
+            return: (cast: (@c.KernelHeader) fields[1])
+        find:
+            if: arena = 0 || key = 0 || (table_slot != 16U && table_slot != 18U)
+                return: 0
+            if: arena.root = 0 || table_slot >= arena.root.length
+                return: 0
+            @@: roots (cast: (@@) arena.root.storage)
+            @@: head_place (cast: (@@) roots[table_slot])
+            @c.KernelHeader: row (cast: (@c.KernelHeader) \head_place)
+            while: row != 0
+                @@: fields (cast: (@@) row.storage)
+                @@: key_place (cast: (@@) fields[0])
+                if: \key_place = key
+                    return: row
+                @@: next_place (cast: (@@) fields[2])
+                row := (cast: (@c.KernelHeader) \next_place)
+            return: 0
+    ---
+    installation:
+        @c.KernelArena: arena
+        size_t: table_slot
+        @: key
+        @c.KernelHeader: value
+        return: int
+        install:
+            if: arena = 0 || key = 0 || value = 0 || (table_slot != 16U && table_slot != 18U)
+                return: 1
+            if: arena.root = 0 || table_slot >= arena.root.length
+                return: 1
+            @c.KernelHeader: row association\find(arena; table_slot; key)
+            if: row != 0
+                @@: fields (cast: (@@) row.storage)
+                fields[1] := value
+                return: 0
+            ---
+            @@: roots (cast: (@@) arena.root.storage)
+            @@: head_place (cast: (@@) roots[table_slot])
+            @c.KernelHeader: head (cast: (@c.KernelHeader) \head_place)
+            @c.KernelHeader: added links\create(head)
+            if: added = 0
+                return: 1
+            \head_place := added
+            return: 0
+        ---
+        links:
+            @c.KernelHeader: next
+            return: @c.KernelHeader
+            create:
+                @: next_address next
+                @byte: key_record Records\typed\write(arena; Types\owner\pointer(arena); @key)
+                if: key_record = 0
+                    return: 0
+                @byte: next_record Records\typed\write(arena; Types\owner\pointer(arena); @next_address)
+                if: next_record = 0
+                    return: 0
+                @c.KernelHeader: backing_type Types\buffer\intern(arena; 3U * c.sizeof(@); c.offsetof(c.KernelPointerAlignment; value))
+                if: backing_type = 0
+                    return: 0
+                @c.KernelHeader: row Records\header\create(arena; Types\owner\structure(arena); backing_type; 0; 3U)
+                if: row = 0
+                    return: 0
+                @@: fields (cast: (@@) row.storage)
+                fields[0] := key_record
+                fields[1] := value
+                fields[2] := next_record
+                return: row

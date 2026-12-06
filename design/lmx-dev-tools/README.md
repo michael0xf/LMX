@@ -34,6 +34,64 @@ Python а вы потом проверите».
 - Read-only tools помечены `readOnlyHint`. Длинные ответы режутся с явным `truncated` и продолжением, как у
   `get_spec_rule`.
 
+<a id="reading"></a>
+## Что прочитать перед работой
+
+Общие правила и действующая служба:
+
+- [AGENTS.md](../../AGENTS.md); [AGENT_RULES.md](../../AGENT_RULES.md): `#sync-main-only` (pull, коммит по точным
+  путям, push, только `main`), `#build2-and-seed` (вывод только в `build2/`), `#compiler-window`,
+  `#full-builds-on-wsl`.
+- [tools/lmx_dev/README.md](../../tools/lmx_dev/README.md) (`#python-bootstrap-checks`, `#legacy-window`),
+  [USAGE.md](../../tools/lmx_dev/USAGE.md) (`#docs-mcp-check`), [VERIFICATION.md](../../tools/lmx_dev/VERIFICATION.md).
+- Код службы: `server.py`, `spec.py` (`SpecIndex`, `sectionHash`), `runner.py`, `new_sources.py`,
+  `bootstrap_worker.py`, `closures.py`, `entry.py`, `diagnostics.py`, `incidents.py`, `verify.py`, `catalogue.json`,
+  `mcp.json`; тесты `tools/lmx_dev/tests/` (`test_services.py`, `test_new_sources.py`, `test_closures.py`,
+  `test_static.py`).
+
+Пункт 1:
+
+- Проверки: [tools/check_docs.py](../../tools/check_docs.py), [tools/build_semantics.py](../../tools/build_semantics.py),
+  [tools/build_docs.py](../../tools/build_docs.py), [docs/spec/tools/verify_documentation.py](../../docs/spec/tools/verify_documentation.py)
+  (строка 155 пропускает манифест).
+- Источники сгенерированного: [provenance/semantics-book.md](../../provenance/semantics-book.md) →
+  `docs/spec/LMX_semantics.*.md`; [provenance/grammar.json](../../provenance/grammar.json) (ключ `intro` с
+  `8428b4a87`) → `docs/spec/LMX_grammar.*.md`.
+- [docs/spec/ARCHIVE_MANIFEST.json](../../docs/spec/ARCHIVE_MANIFEST.json); раздел «Простые правила»
+  [docs/short/README.md](../../docs/short/README.md) (`guide.rules`, бюджет 2600); журнал
+  [steps/docs-edits-log.md](../../steps/docs-edits-log.md).
+- Случаи для приёмки: коммиты `227528c14`, `8428b4a87`, `b81c9f988`, `7e2875d2a`.
+
+Пункт 2: `server.py` (`service_status`, описания tools) и `mcp.json`. Сессии запускаются с
+`--mcp-config tools/lmx_dev/mcp.json`; `/mcp` → Reconnect запускает команду, прочитанную при старте сессии, поэтому
+новая команда видна только после перезапуска.
+
+Пункты 3–5:
+
+- Затравка: [lmx-dev/bootstrap/README.md](../../lmx-dev/bootstrap/README.md),
+  [VERIFICATION.md](../../lmx-dev/bootstrap/VERIFICATION.md), `syntax.py`, `graph.py`, `model.py`, `compiler.py`,
+  `completion.py`; границы затравки — [work_plan.md](../../work_plan.md) `#python-bootstrap-order-20261206`,
+  `#kernel-draft-order-20261206`.
+- Устройство графа, которое повторяет схема: [docs/spec/CORE.md](../../docs/spec/CORE.md);
+  [docs/spec/kernel-implementation.en.md](../../docs/spec/kernel-implementation.en.md) (`#value-record`,
+  `#names-not-at-execution`, `#native-table`, `#no-service-structures`); [docs/short/KERNEL.md](../../docs/short/KERNEL.md).
+- Грамматика и семантика: [html/LMX_grammar.en.md](../../html/LMX_grammar.en.md) (`#parser-semantic-boundary`),
+  [html/LMX_semantics.en.md](../../html/LMX_semantics.en.md), [work_plan.md](../../work_plan.md)
+  `#parser-semantic-closure-20261206`, [docs/spec/L2_L3_CODING_INSTRUCTION.md](../../docs/spec/L2_L3_CODING_INSTRUCTION.md)
+  `#door-paths`.
+- Корпус приёмки и таблица `ledger`: [lmx-dev/kernel-draft/](../../lmx-dev/kernel-draft/README.md)
+  (`bootstrap-check.json`, `module-ledger.json`, `PORTING.md`); опись
+  [lmx-dev/redesign/sonnet/closure-inventory-code-20261206.md](../../lmx-dev/redesign/sonnet/closure-inventory-code-20261206.md), раздел 6.
+- Для пункта 4: дословные отрывки `text` в `docs/spec/LMX_grammar.*.md` менять нельзя (их охраняет `check_docs.py`).
+
+Предусловие для пунктов 3 и 4. Каталог и проверка примеров опираются на парсер затравки, и он должен отвергать то,
+что отвергает язык. Сейчас затравка читает точку после любого имени как путь (`item.length`), а язык допускает
+точечный путь только в голове `c.*` и `py.*` одним атомом; поле нативной записи за местом LMX пишется `p\field`
+([`#door-paths`](../../docs/spec/L2_L3_CODING_INSTRUCTION.md#door-paths), найдено Fable 6 декабря; автор, дословно:
+«все правильно, language.* зарезервировано для прямых ворот в другие языки»). Пока это не
+исправлено, `check_file` syntax и оба инструмента принимают форму, которую язык отвергает. Приёмка пункта 4
+включает отказ для примера с `item.length`.
+
 <a id="t1"></a>
 ## 1. `check_docs_edit` — проверка правки документов одним вызовом
 

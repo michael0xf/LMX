@@ -216,6 +216,43 @@ Retention:
                 return: 1
             arena\run -= 1
             return: 0
+    written:
+        @c.KernelArena: arena
+        @c.lmx: record
+        int: passed
+        return: int
+        words:
+            if: arena = 0 || record = 0
+                return: passed
+            @c.lmx: climb record
+            @c.lmx: fast record
+            int: found passed
+            while: climb != 0
+                found := found | word\of(arena; climb)
+                climb := climb\parent
+                if: fast != 0
+                    fast := fast\parent
+                if: fast != 0
+                    fast := fast\parent
+                if: climb != 0 && climb = fast
+                    break
+            return: found
+    word:
+        @c.KernelArena: arena
+        @c.lmx: subject
+        return: int
+        of:
+            @@: slot Names\structure\find(arena; subject)
+            if: slot = 0
+                return: 0
+            @c.lmx: spelling Names\slot\lookup(arena; slot)
+            if: spelling = 0
+                return: 0
+            if: spelling\length = 11U && c.memcmp(spelling\storage; "independent"; 11U) = 0
+                return: 1
+            if: spelling\length = 9U && c.memcmp(spelling\storage; "immutable"; 9U) = 0
+                return: 2
+            return: 0
     sealing:
         @c.KernelArena: arena
         @c.lmx: branch

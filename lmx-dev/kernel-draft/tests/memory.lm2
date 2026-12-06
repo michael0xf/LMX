@@ -31,6 +31,22 @@ MemoryCheck:
             return: 4
         c.puts("kernel memory: PASS")
         return: 0
+    written:
+        @c.KernelArena: arena
+        @c.lmx: holder
+        @c.lmx: parent
+        @char: name
+        size_t: count
+        return: @c.lmx
+        make:
+            @c.lmx: item Graph\shape\create(arena; parent; 1U)
+            if: item = 0 || holder = 0
+                return: 0
+            @@: slots (cast: (@@) holder\storage)
+            slots[0] := item
+            if: Names\binding\bind(arena; @slots[0]; name; count) != 0 || Names\structure_slot\register(arena; item; @slots[0]) != 0
+                return: 0
+            return: item
     arena:
         @c.KernelArena: arena
         return: size_t
@@ -58,6 +74,9 @@ MemoryCheck:
             if: result != 0
                 return: result
             result := walker()
+            if: result != 0
+                return: result
+            result := forms()
             if: result != 0
                 return: result
             return: collection()
@@ -144,6 +163,36 @@ MemoryCheck:
             inner[0] := leaf
             if: ExecutionRoots\token\release(arena; token) != 0
                 return: 65
+            return: 0
+        forms:
+            @c.lmx: top1 Graph\shape\create(arena; 0; 1U)
+            @c.lmx: top2 Graph\shape\create(arena; 0; 1U)
+            @c.lmx: top3 Graph\shape\create(arena; 0; 1U)
+            @c.lmx: top4 Graph\shape\create(arena; 0; 1U)
+            if: top1 = 0 || top2 = 0 || top3 = 0 || top4 = 0
+                return: 70
+            @c.lmx: first_independent written\make(arena; top1; 0; "independent"; 11U)
+            @c.lmx: first_immutable written\make(arena; first_independent; first_independent; "immutable"; 9U)
+            @c.lmx: first_declared written\make(arena; first_immutable; first_immutable; "declared"; 8U)
+            if: first_independent = 0 || first_immutable = 0 || first_declared = 0
+                return: 71
+            if: Retention\written\words(arena; first_declared; 0) != 3 || Retention\written\words(arena; first_immutable; 0) != 3 || Retention\written\words(arena; first_independent; 0) != 1
+                return: 72
+            @c.lmx: second_immutable written\make(arena; top2; top2; "immutable"; 9U)
+            @c.lmx: second_independent written\make(arena; second_immutable; 0; "independent"; 11U)
+            @c.lmx: second_declared written\make(arena; second_independent; second_independent; "declared"; 8U)
+            if: second_immutable = 0 || second_independent = 0 || second_declared = 0
+                return: 73
+            if: Retention\written\words(arena; second_declared; 0) != 1 || Retention\written\words(arena; second_declared; 2) != 3 || Retention\written\words(arena; second_independent; 2) != 3
+                return: 74
+            @c.lmx: third_independent written\make(arena; top3; 0; "independent"; 11U)
+            @c.lmx: third_declared written\make(arena; third_independent; third_independent; "declared"; 8U)
+            if: third_independent = 0 || third_declared = 0 || Retention\written\words(arena; third_declared; 0) != 1
+                return: 75
+            @c.lmx: fourth_immutable written\make(arena; top4; top4; "immutable"; 9U)
+            @c.lmx: fourth_declared written\make(arena; fourth_immutable; fourth_immutable; "declared"; 8U)
+            if: fourth_immutable = 0 || fourth_declared = 0 || Retention\written\words(arena; fourth_declared; 0) != 2
+                return: 76
             return: 0
         collection:
             int: expected 81

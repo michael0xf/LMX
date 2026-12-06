@@ -91,3 +91,23 @@ rule\s answer). The refusing line of k7/k4 = the pointer admission\s reference
 requirement and the form admission\s model paths respectively -- both named as the
 remaining one-read items with the probes that distinguish their branches now in
 ra-probe/d113b/ (d117.d117ref.log).
+
+## The TRACE pass (the scratch interpreter gscratch-d117b, the instrumented\ lmx_graph_run)
+
+The traces (the logs tr.*.log in ra-probe/d113b/) CLOSE the chains:
+
+- k4 AND k13 = THE SAME SITE, trace-confirmed: both print rfv kind10 positional=1
+  raw_kind=10 (the positional flag = the top-call test, not the name -- as the review
+  said) and then form_record cell_kind=10 making_int_named_2slot. The input `value`
+  holds THE SYNTHESIZED int-shaped record in both; the difference between k4 and k13 is
+  only whether the body touches the entered flag -- the refusal 3 = the bodys field
+  read on the synthesized record (no x slot) in both.
+- THE FIX SITE (named): the kind-10 branch of lmx_graph_read_formal_value_in
+  (:9276-9284) -- the lmx_graph_form_record synthesis must be replaced by the written
+  declaration record itself (its own name and fields -- the ordinary Structure the norm
+  reads), with the one admission of the model formal judging it.
+- k7 = NO traces: the group (Q) never reaches the form-1 route -- form 0 -> eval_record
+  -> the group-of-one unwrap -> the name Q evaluated INTO A VALUE; the pointer-model
+  admission refuses the value before the body (entered 0). The contrast use((@Q))
+  passes: the reference survives only written explicitly. The remaining one-read item:
+  the line in the grouped-names operand read where the reference turns into the value.

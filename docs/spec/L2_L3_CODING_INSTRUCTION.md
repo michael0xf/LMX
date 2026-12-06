@@ -176,8 +176,10 @@ tree:
 ```
 
   The nested call stores `here\left` into the shared place `item`. After it returns, `item` is no longer the
-  node of this invocation; `here` is. The group and its input are not named `node`: `node` is a word of the
-  language (`node\x` is an explicit path).
+  node of this invocation; `here` is. The group and its input are not named `node`. In executable code `node`
+  denotes the lexical space above the current method, and a declaration does not replace it; `node\x` reads
+  and writes the value in the graph, not in the frame, without tracing the path to it
+  ([`node`](../../html/LMX_semantics.en.md#node-context)).
 - A body does not assign to an input of a group unless the write is the purpose of the method. The translator
   may pass an input by value only where that keeps the place contract
   ([kernel contract](kernel-implementation.en.md#interpreter)). The inputs that no body rewrites, and that no
@@ -198,6 +200,12 @@ A component gives its public methods short names at its own level, as the adapte
 method's body. A caller writes `math\sdl\sqrt(81.0)`; the body path `math\sdl\double\x\sqrt(81.0)` selects the
 same method. The reference keeps the actual parent of the body, so the DATA of the call is still the group
 ([signatures](../../html/LMX_semantics.en.md#fn-signature)).
+
+The author's documents write these two lines in two ways. The adapters write the path alone, as above. The
+semantics and the current L2 tests write the address sign: `SumSignature :: @SumData` and
+`@SumSignature: sumPtr @SumContext\sum`
+([example](../../html/LMX_semantics.en.md#signature-description-consumption)). `src/` uses one spelling
+throughout, that of the semantics: `Pair :: @a_b`, `@Pair: plus @a_b\add`.
 
 ### 0.6 Data is a tree of typed records
 
